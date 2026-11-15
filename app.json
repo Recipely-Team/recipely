@@ -123,8 +123,9 @@
         {
           "iosBackgroundMode": false,
           "androidForegroundService": false,
-          "androidPermissions": [],
-          "disableFFmpeg": true
+          "androidFSTypes": [],
+          "androidFSStopWithTask": true,
+          "androidPermissions": []
         }
       ],
       [
