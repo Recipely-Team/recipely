@@ -1,4 +1,4 @@
-/** The store product ids of the premium plans, as set up in App Store Connect and Play Console. */
+/** The premium plans' product ids in App Store Connect; Android reads `premium-product-ids.android.ts`. */
 export const PremiumProductIds = {
   Monthly: 'premium_monthly',
   Yearly: 'premium_yearly',
