@@ -1,8 +1,8 @@
-Recipely Premium, fotoğraflara not ve paylaşılabilir alışveriş listesi.
+Recipely Premium ve ekranı gören, daha hızlı sesli asistan.
 
-• Recipely Premium: sınırsız yapay zekâ tarifi, reklamsız; aylık ya da yıllık. Ücretsiz plan: günde 200, ayda 2.000 yapay zekâ isteği.
-• Fotoğraflarına not ekle: yapay zekâya buzdolabında neyi atlayacağını ya da hangi tarifi alacağını söyle.
+• Recipely Premium: sınırsız yapay zekâ tarifi, reklamsız; aylık ya da yıllık. Ücretsiz plan: günde 200, ayda 2.000 istek.
+• Sesli asistan daha hızlı yanıt verir, tüm ekranı görür ve istediğin düğmeye dokunur. Hoparlörde bile sözünü kesebilirsin.
+• Yapay zekâya yol göstermek için fotoğraflarına not ekle.
 • Alışveriş listeni işaretlenebilir liste olarak paylaş.
-• Buzdolabımdan pişir, alışveriş listesi ve düzenleme ekranının dili artık sesle de çalışır.
-• Düzenlerken tarifi başka bir dilde gör.
-• Siri: Recipely açıksa istek hemen çalışır.
+• Buzdolabımdan pişir ve alışveriş listesi sesle çalışır.
+• Recipely açıksa Siri isteği hemen çalıştırır.
