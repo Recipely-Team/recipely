@@ -534,9 +534,9 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
           'app.json: react-native-audio-api must set "androidForegroundService": false — it defaults to true and declares a mediaPlayback foreground service the app has no feature for (CLAUDE.md §23c)',
         );
       }
-      if (liveAudio.disableFFmpeg !== true) {
+      if (liveAudio.enableFFmpeg === true || 'disableFFmpeg' in liveAudio) {
         errors.push(
-          'app.json: react-native-audio-api must set "disableFFmpeg": true — the assistant plays raw PCM and never decodes files, and FFmpeg adds ~6 MB of native libraries per ABI',
+          'app.json: react-native-audio-api must leave FFmpeg off (no "enableFFmpeg": true; 1.0 dropped "disableFFmpeg") — the assistant plays raw PCM and never decodes files, and FFmpeg adds ~6 MB of native libraries per ABI',
         );
       }
       const androidPermissions = liveAudio.androidPermissions;
