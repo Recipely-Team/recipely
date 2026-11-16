@@ -129,6 +129,16 @@ until premium returns.
 dismissible card offers a game. It never interrupts: no pop-up over cooking steps, no sound
 until the user taps, and it remembers "not now" for the day.
 
+**D15. The assistant keeps its size and place** (owner, 2026-11-16). The chef lives in the
+existing assistant panel — the same size and position as today, never full screen. An optional
+full-screen "just talk" mode may come later, but the assistant keeps reading the screen
+underneath (the recipe stays readable to it).
+
+**D16. The look decides it** (owner: "Design will make the real difference"). The chef must be
+polished and genuinely cute; a simple or generic character is not accepted. Every state is a
+smooth looping animation: idle, listening, speaking, thinking, sleeping, happy, hello, goodbye,
+surprised, confused, sorry, working (long tasks), success — each with a reduced-motion pose.
+
 **D13. Everything is voice-reachable** (owner's rule): the assistant can open the wardrobe,
 change the aura colour or an item by name, start a game, and say how many reward days are left
 this month. Each gets an action, a handler and a test.
