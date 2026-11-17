@@ -2214,7 +2214,7 @@ export const hi: TranslationsType = {
   },
   chef: {
     title: "आपका शेफ़",
-    subtitle: "Şef को सजाएँ। मुफ़्त लुक हमेशा आपके हैं।",
+    subtitle: "अपने शेफ़ को सजाएँ। मुफ़्त लुक हमेशा आपके हैं।",
     back: "वापस",
     done: "हो गया",
     free: "मुफ़्त",
@@ -2222,7 +2222,7 @@ export const hi: TranslationsType = {
     equipped: "पहना हुआ",
     lockHint: "Premium लुक। खोलने के लिए टैप करें।",
     rowTitle: "आपका शेफ़",
-    rowSubtitle: "Şef को अपने मुताबिक़ बनाएँ",
+    rowSubtitle: "अपने शेफ़ को अपने मुताबिक़ बनाएँ",
     saveFailed: "आपका शेफ़ सेव नहीं हुआ। फिर से कोशिश करें।",
     previewA11y: "आपका शेफ़: {items}",
     tileA11y: "{name}, {badge}",

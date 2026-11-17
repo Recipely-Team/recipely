@@ -2218,7 +2218,7 @@ export const fr = {
   },
   chef: {
     title: "Ton chef",
-    subtitle: "Habille Şef. Les tenues gratuites sont toujours à toi.",
+    subtitle: "Habille ton chef. Les tenues gratuites sont toujours à toi.",
     back: "Retour",
     done: "Terminé",
     free: "Gratuit",
@@ -2226,7 +2226,7 @@ export const fr = {
     equipped: "Porté",
     lockHint: "Tenue Premium. Touche pour débloquer.",
     rowTitle: "Ton chef",
-    rowSubtitle: "Personnalise Şef",
+    rowSubtitle: "Personnalise ton chef",
     saveFailed: "Impossible d’enregistrer ton chef. Réessaie.",
     previewA11y: "Ton chef : {items}",
     tileA11y: "{name}, {badge}",

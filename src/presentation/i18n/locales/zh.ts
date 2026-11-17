@@ -2222,7 +2222,7 @@ export const zh = {
   },
   chef: {
     title: "你的厨师",
-    subtitle: "给 Şef 换装。免费造型永远属于你。",
+    subtitle: "给你的厨师换装。免费造型永远属于你。",
     back: "返回",
     done: "完成",
     free: "免费",
@@ -2230,7 +2230,7 @@ export const zh = {
     equipped: "已穿戴",
     lockHint: "Premium 造型，轻点解锁。",
     rowTitle: "你的厨师",
-    rowSubtitle: "定制 Şef",
+    rowSubtitle: "定制你的厨师",
     saveFailed: "无法保存你的厨师，请重试。",
     previewA11y: "你的厨师：{items}",
     tileA11y: "{name}，{badge}",

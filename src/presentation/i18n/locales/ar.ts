@@ -2218,7 +2218,7 @@ export const ar = {
   },
   chef: {
     title: "طاهيك",
-    subtitle: "ألبِس Şef. الإطلالات المجانية لك دائمًا.",
+    subtitle: "ألبِس طاهيك. الإطلالات المجانية لك دائمًا.",
     back: "رجوع",
     done: "تم",
     free: "مجاني",
@@ -2226,7 +2226,7 @@ export const ar = {
     equipped: "مرتدى",
     lockHint: "إطلالة Premium. اضغط لفتحها.",
     rowTitle: "طاهيك",
-    rowSubtitle: "خصّص Şef",
+    rowSubtitle: "خصّص طاهيك",
     saveFailed: "تعذّر حفظ طاهيك. حاول مرة أخرى.",
     previewA11y: "طاهيك: {items}",
     tileA11y: "{name}، {badge}",

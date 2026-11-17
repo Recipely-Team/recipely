@@ -2214,7 +2214,7 @@ export const ko: TranslationsType = {
   },
   chef: {
     title: "나의 셰프",
-    subtitle: "Şef를 꾸며 보세요. 무료 스타일은 언제나 당신 거예요.",
+    subtitle: "셰프를 꾸며 보세요. 무료 스타일은 언제나 당신 거예요.",
     back: "뒤로",
     done: "완료",
     free: "무료",
@@ -2222,7 +2222,7 @@ export const ko: TranslationsType = {
     equipped: "착용 중",
     lockHint: "Premium 스타일이에요. 눌러서 잠금 해제하세요.",
     rowTitle: "나의 셰프",
-    rowSubtitle: "Şef 꾸미기",
+    rowSubtitle: "셰프 꾸미기",
     saveFailed: "셰프를 저장하지 못했어요. 다시 시도해 주세요.",
     previewA11y: "나의 셰프: {items}",
     tileA11y: "{name}, {badge}",
