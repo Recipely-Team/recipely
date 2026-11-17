@@ -73,6 +73,7 @@ export const ProfileScreen = (): React.JSX.Element => {
                 {identity}
                 <ProfileStats stats={vm.stats} isGrid />
                 <ProfileActions onEditProfile={vm.onEditProfile} />
+                <ProfilePremiumRow />
                 <ProfileChefRow />
                 <ProfileShoppingListRow />
                 <ProfileAutomationsRow />

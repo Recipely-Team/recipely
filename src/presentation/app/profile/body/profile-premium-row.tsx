@@ -14,15 +14,17 @@ import { useTranslations } from '@presentation/i18n';
  * Profile's way to Premium, under Edit profile (Board · Profile, mobile).
  *
  * @remarks
- * - **Only for users without Premium.** Someone already subscribed has nothing to buy here.
- * - **Phones only**, as the prototype draws it; the wide web card has no Premium row.
+ * - **Always there** (owner, 2026-11-17): Premium must be findable without
+ *   first running into the AI limit — App Review could not find it otherwise.
+ *   Shown on every platform, the wide web card included.
+ * - **A subscriber sees it too**, with "Welcome to Premium" as the second line;
+ *   it opens the same page, where they can restore or review their plan.
  */
-export const ProfilePremiumRow = (): React.JSX.Element | null => {
+export const ProfilePremiumRow = (): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
   const router = useRouter();
   const isPremium = useIsPremium();
-  if (isPremium) return null;
   return (
     <Pressable
       onPress={() => router.push(RoutePaths.premium)}
@@ -40,7 +42,7 @@ export const ProfilePremiumRow = (): React.JSX.Element | null => {
           {t.premium.title}
         </SizedText>
         <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
-          {t.premium.subtitle}
+          {isPremium ? t.premium.welcome : t.premium.subtitle}
         </SizedText>
       </View>
       <Ionicons name="chevron-forward" size={iconSizes.md} color={colors.textSubtle} />

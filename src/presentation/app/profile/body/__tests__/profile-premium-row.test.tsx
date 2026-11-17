@@ -1,6 +1,6 @@
 /**
- * The prototype's phone Profile offers Premium under Edit profile; someone
- * already subscribed is not offered it again.
+ * Premium is always findable from Profile (App Review could not find it
+ * behind the AI limit); a subscriber is welcomed rather than sold to.
  */
 import { createStore } from 'zustand/vanilla';
 import { ok } from '@core/result/result-helpers';
@@ -31,9 +31,12 @@ describe('ProfilePremiumRow', () => {
     expect(textContent(root)).toContain(t().premium.title);
   });
 
-  it('shows nothing to a subscriber', () => {
+  it('stays visible for a subscriber, welcoming them instead of selling', () => {
     const { root } = renderComponent(<ProfilePremiumRow />, { premiumStore: premiumStore(true) } as Partial<ApplicationStores>);
 
-    expect(textContent(root)).not.toContain(t().premium.title);
+    const text = textContent(root);
+    expect(text).toContain(t().premium.title);
+    expect(text).toContain(t().premium.welcome);
+    expect(text).not.toContain(t().premium.subtitle);
   });
 });
