@@ -19,6 +19,8 @@ const STAT_LABEL_TRACKING = letterSpacings.wide;
 
 export interface ProfileStatsProps {
   stats: ProfileStatsState;
+  /** The wide web card's 2×2 tiles instead of the phone's 1×4 strip. */
+  isGrid?: boolean;
 }
 
 /**
@@ -26,7 +28,7 @@ export interface ProfileStatsProps {
  * "Recipes" and "Saved" open those My Recipes tabs — they read as links, so
  * they are; likes and views have nowhere to go and stay plain.
  */
-export const ProfileStats = ({ stats }: ProfileStatsProps): React.JSX.Element | null => {
+export const ProfileStats = ({ stats, isGrid = false }: ProfileStatsProps): React.JSX.Element | null => {
   const t = useTranslations();
   const locale = useLocale();
   const colors = useTheme().colors;
@@ -72,10 +74,11 @@ export const ProfileStats = ({ stats }: ProfileStatsProps): React.JSX.Element | 
 
     return (
       <View
-        style={[
-          styles.statsRow,
-          { backgroundColor: colors.surface, borderColor: colors.cardBorder },
-        ]}
+        style={
+          isGrid
+            ? styles.statsGrid
+            : [styles.statsRow, { backgroundColor: colors.surface, borderColor: colors.cardBorder }]
+        }
       >
         {cells.map((stat, idx, arr) => (
           <Pressable
@@ -85,8 +88,8 @@ export const ProfileStats = ({ stats }: ProfileStatsProps): React.JSX.Element | 
             accessibilityRole={stat.onPress === null ? 'text' : 'link'}
             accessibilityLabel={`${stat.value} ${stat.label}`}
             style={({ pressed }) => [
-              styles.statCell,
-              idx < arr.length - ValueConstants.one
+              isGrid ? [styles.statTile, { backgroundColor: colors.surface }] : styles.statCell,
+              !isGrid && idx < arr.length - ValueConstants.one
                 ? [styles.statDivider, { borderRightColor: colors.border }]
                 : null,
               { opacity: pressed ? opacities.pressedSubtle : opacities.full },
@@ -133,6 +136,22 @@ const styles = StyleSheet.create({
     borderRadius: radii.xl,
     borderWidth: borderWidths.hairline,
     paddingVertical: spacing.md,
+  },
+  // Two tiles a row: each takes just under half, the gap takes the rest.
+  statsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm2,
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.lg,
+  },
+  statTile: {
+    flexBasis: '45%',
+    flexGrow: ValueConstants.one,
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingVertical: spacing.md,
+    borderRadius: radii.lg,
   },
   statCell: {
     flex: ValueConstants.one,

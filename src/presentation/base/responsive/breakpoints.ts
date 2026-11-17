@@ -26,6 +26,8 @@ export const WEB_CONTENT_MAX_WIDTH = {
   recipes: 1720,
   myRecipes: 1720,
   profile: 720,
+  /** Profile's two columns on a wide window: the identity card beside the settings. */
+  profileWide: 1200,
   createRecipe: 760,
   aiGenerate: 760,
   importRecipe: 560,

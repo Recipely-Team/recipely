@@ -11,6 +11,7 @@ import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { ProfileSettingsSections } from '@presentation/app/profile/body/profile-settings-sections';
+import { useSignOutFlow } from '@presentation/app/profile/hooks/use-sign-out-flow';
 import type { AuthStore } from '@application/auth/auth-store-contract';
 import { t } from '@presentation/i18n';
 
@@ -26,6 +27,12 @@ jest.mock('expo-router', () => ({
 jest.mock('@presentation/app/profile/sheets/feedback-sheet', () => ({
   FeedbackSheet: () => null,
 }));
+
+/** The page owns the sign-out flow; tests mount it the way the page does. */
+const Sections = ({ isWide = false }: { isWide?: boolean }): React.JSX.Element => {
+  const signOut = useSignOutFlow();
+  return <ProfileSettingsSections signOut={signOut} isWide={isWide} />;
+};
 
 const signOut = jest.fn<Promise<null>, []>(() => Promise.resolve(null));
 
@@ -72,7 +79,7 @@ describe('ProfileSettingsSections — sign out', () => {
   const render = (): ReactTestInstance => {
     const result = renderComponent(
       <StoresProvider value={makeStores()}>
-        <ProfileSettingsSections />
+        <Sections />
       </StoresProvider>,
     );
     renderer = result.renderer;

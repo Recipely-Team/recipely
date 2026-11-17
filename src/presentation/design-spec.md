@@ -3330,3 +3330,15 @@ tuft under the toque, big glossy eyes); A "Daifuku" and C "Apricot" stay on the 
 - **Implementation.** `src/presentation/base/widgets/chef/`: `art/*-geometry.ts` build the drawing
   as data, `motion/*-animation.ts` the loops, `render/` draws them with react-native-svg and
   Reanimated (transform and opacity computed on the UI thread from one clock per chef).
+
+## Profile on a wide web window (2026-11-17)
+
+Source: Recipely Prototype, `WebProfile` in `src/web-pages2.jsx`; the prototype chat's spec `specs/profile-web-rn-spec.md`.
+
+- **Above 860px: two columns** inside a 1200 cap (`profileWide`), 32 side padding, 36 top, 32 gap.
+  - **Left (320):** one sticky card, radius 22, padding 28 / 24. Identity, stats as a 2×2 grid of tiles (radius 12, `surface`), Edit profile, the chef, shopping list and Instagram rows, then an outlined Sign out in `danger`.
+  - **Right:** H2 headings (20 / 800) over cards (radius 16, hairline `cardBorder`). Appearance holds Mode and Language beside their labels and the theme grid under "Choose your theme". Help & Feedback puts the copy and the "Send a message" button side by side.
+- **The card sticks at the page's top padding (36), not 88.** The page scrolls below the web header, so the prototype's 88 (header plus 20) would count the header twice.
+- **More than the prototype draws.** Reminders, Delete account, Version, Privacy and Terms have no place in the design; they keep their own cards in the right column.
+- **Not built:** the prototype's badges (early user, verified, streak) have no data behind them yet, and it shows English / Türkçe as two buttons where the app keeps its dropdown for its nine languages.
+- **860px and below:** the phone layout, unchanged.
