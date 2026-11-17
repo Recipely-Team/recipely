@@ -84,6 +84,9 @@
  *      code that runs on its own at launch (docs/regressions.md).
  *   BC. Only `HeroCardShell` reads `useTwoPaneSplit`: a screen that returns one
  *      tree stacked and another split remounts its form when the width changes.
+ *   BE. A file that gives a react-native-svg element Reanimated animated props
+ *      has a `.web.tsx` sibling: on the web those props land in the DOM style
+ *      and throw, which took the whole web app down (docs/regressions.md).
  *   T. Ads only on screens carrying publisher content, and the ad loader only
  *      in the widget that mounts a unit — never in a page and never in the web
  *      shell, which wraps every route. AdSense flagged both (CLAUDE.md §23e).
@@ -1123,6 +1126,24 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
     if (isTest(file) || ALLOWED.has(file)) continue;
     if (ASK.test(fs.readFileSync(path.join(SRC, file), 'utf8'))) {
       errors.push(`${file}: asks for notification permission — only NotificationService.requestPermissions may, from a user action (docs/regressions.md)`);
+    }
+  }
+}
+
+// --- BE: Reanimated-animated SVG has a web version --------------------------
+// The chef's motion groups animated an SVG `<G>` with `useAnimatedProps`. On the
+// web Reanimated writes those props into the element's style, the browser throws
+// "Failed to set an indexed property [0] on 'CSSStyleDeclaration'", and the error
+// boundary replaced every page with "Something went wrong".
+{
+  const SVG = /from 'react-native-svg'/;
+  const ANIMATED = /useAnimatedProps\s*\(/;
+  for (const file of files) {
+    if (isTest(file) || !file.endsWith('.tsx') || file.endsWith('.web.tsx')) continue;
+    const src = fs.readFileSync(path.join(SRC, file), 'utf8');
+    if (!SVG.test(src) || !ANIMATED.test(src)) continue;
+    if (!fs.existsSync(path.join(SRC, file.replace(/\.tsx$/, '.web.tsx')))) {
+      errors.push(`${file}: animates react-native-svg with Reanimated but has no .web.tsx — on the web the props land in the DOM style and throw (rule BE, docs/regressions.md)`);
     }
   }
 }
