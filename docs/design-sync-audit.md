@@ -14,4 +14,12 @@ and the local app on the dev API. The Recipes feed is out of scope by an earlier
 | Chefs (web) | Matches | Only data differs | — |
 | Diary (web) | **Fixed** | The Plan / Kayıt switch now sits beside the title, "Günlük hedefler" at the far end | Done |
 | Web header | Owner decision | Prototype shows "Keşfet" (replays onboarding) and the search box to signed-in users on every page; the app shows Keşfet to guests on Recipes only and search on the Recipes list only — both deliberate earlier choices | Keep the app's rules (owner, 2026-11-17) |
-| Create, Notifications, Search, Shopping list, Your chef, mobile views | Not yet compared | | |
+| Create recipe (web) | **Fixed** (#698) | The hero icon (crossed fork and knife) read as an "X"; now the prototype's chef hat | Done |
+| Shopping list (web) | **Fixed** (#698) | The title bar sat at the window's left edge; on a wide window it now lines up with the list | Done |
+| Activity / notifications (web) | **Fixed** (#698, #699) | Mid-page scrollbar hidden; rows are now separate outlined cards, unread ones in the primary colour | Done |
+| Your chef (web) | Matches | Preview, tabs, item grid with badges and "Tamam" as drawn | — |
+| Profile (phone) | **Fixed** | The prototype's "Recipely Premium" row under Edit profile was missing; added for users without Premium | Done |
+| Diary (phone) | Matches | — | — |
+| Search, onboarding, other phone screens | Not yet compared | | |
+
+Side finding (not design): opening two app tabs at the same instant sent the second one to the login page once while the first stayed signed in, which suggests a refresh-token race between tabs. Worth a separate look.
