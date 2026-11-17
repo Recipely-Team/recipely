@@ -127,6 +127,15 @@ describe('useAuthGuard', () => {
     expect(mockReplace).toHaveBeenCalledWith('/login?redirect=%2Fsettings');
   });
 
+  it('redirects a guest on /chef — the wardrobe saves to the account', () => {
+    mockPathname = '/chef';
+    mockStatus = 'unauthenticated';
+
+    renderGuard();
+
+    expect(mockReplace).toHaveBeenCalledWith('/login?redirect=%2Fchef');
+  });
+
   it('does not redirect while the session is still hydrating (idle)', () => {
     mockPathname = '/my-recipes';
     mockStatus = 'idle';
