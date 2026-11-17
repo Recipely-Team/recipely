@@ -14,6 +14,7 @@ import { ProfileActions } from '@presentation/app/profile/body/profile-actions';
 import { ProfileSettingsSections } from '@presentation/app/profile/body/profile-settings-sections';
 import { ProfileAutomationsRow } from '@presentation/app/profile/body/profile-automations-row';
 import { ProfileShoppingListRow } from '@presentation/app/profile/body/profile-shopping-list-row';
+import { ProfileChefRow } from '@presentation/app/profile/body/profile-chef-row';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { useAssistantProfileScreenActions } from '@presentation/app/profile/hooks/use-assistant-profile-screen-actions';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
@@ -59,6 +60,7 @@ export const ProfileScreen = (): React.JSX.Element => {
           <ProfileStats stats={vm.stats} />
 
           <ProfileActions onEditProfile={vm.onEditProfile} />
+          <ProfileChefRow />
           <ProfileShoppingListRow />
           <ProfileAutomationsRow />
 

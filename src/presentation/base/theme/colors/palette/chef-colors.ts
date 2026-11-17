@@ -85,4 +85,6 @@ export const chefColors = {
   scarf: { fill: '#E4572E', line: '#B9401F', tail: '#C94522', stripe: '#FFB59A' },
   mitt: { fill: '#FF8A65', line: '#E06A48', cuff: '#FBE3C8' },
   gold: '#FFD96B',
+  /** The head's rim light when the chef wears no aura. */
+  rimWithoutAura: '#FFD9B8',
 } as const;

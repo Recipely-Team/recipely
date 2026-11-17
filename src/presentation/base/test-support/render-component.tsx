@@ -7,6 +7,8 @@ import { AssistantActionRegistry } from '@application/assistant/actions/assistan
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import { configurePortionChoiceStore } from '@application/recipes/cooking/portion-choice-store';
 import { freePremiumStore } from '@presentation/base/test-support/free-premium-store';
+import { defaultChefStore } from '@presentation/base/test-support/default-chef-store';
+import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import type { ApplicationStores } from '@application/di/application-stores';
 import type { RenderResult } from '@presentation/base/test-support/render-result';
 import { CharConstants, ValueConstants } from '@core/constants';
@@ -74,6 +76,8 @@ export const renderComponent = (element: ReactElement, stores?: Partial<Applicat
     assistantActionRegistry: new AssistantActionRegistry(),
     portionChoiceStore: configurePortionChoiceStore(),
     premiumStore: freePremiumStore(),
+    chefStore: defaultChefStore(),
+    authStore: authStoreOf(null),
     ...stores,
   } as unknown as ApplicationStores;
 

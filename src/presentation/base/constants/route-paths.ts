@@ -47,6 +47,7 @@ export const RoutePaths = {
   editProfileCreatorAccount: `/edit-profile?section=${EditProfileSection.CreatorAccount}`,
   settings: '/settings',
   premium: '/premium',
+  chef: '/chef',
   /** Instagram automations: the creator's comment-to-DM rules. */
   automations: '/automations',
   /** The viewer's shopping list (an account page, not crawlable content). */

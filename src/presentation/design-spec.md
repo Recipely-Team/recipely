@@ -3316,7 +3316,15 @@ tuft under the toque, big glossy eyes); A "Daifuku" and C "Apricot" stay on the 
   (`scale(.95, .62)`), so speaking still reads as speaking.
 - **Wardrobe.** Slots aura · hat · top · apron · accessory, catalogue and free/premium flags in
   `@domain/chef/chef-catalogue`; colours in `chef-colors.ts`. Default look: peach aura, toque, chef
-  jacket, bib apron, no accessory (all free). The wardrobe screen and the saved look come next.
+  jacket, bib apron, no accessory (all free). Aura, hat, apron and accessory may be **None**.
+- **Wardrobe screen** (`/chef`, "Your chef", from `chef-wardrobe.jsx`): back + title; a breathing full-body
+  preview with what it wears in words; the subtitle; one pill per slot; a grid of still tiles (3
+  across, 2 at large text; 4 / 3 on a wide window beside a 360 pt preview column) showing the chef
+  wearing each item, its name, a Free or Premium badge (lock), and "Equipped" on the worn one; a
+  Done button. A free item is worn at once and saved; a premium item without premium opens the
+  paywall. Profile has a "Your chef" row (still chef, title, "Customise Şef", chevron) above the
+  shopping list row. The saved look (`/me/chef`) dresses the assistant on every surface; when premium
+  lapses the backend returns the default item for premium slots.
 - **Accessibility.** The chef is decorative to screen readers; the surface around it states the
   assistant's status in words.
 - **Implementation.** `src/presentation/base/widgets/chef/`: `art/*-geometry.ts` build the drawing

@@ -1,6 +1,7 @@
 import { AssistantStatus, type AssistantStatusType } from '@application/assistant/session/assistant-status';
 import { ChefAvatar } from '@presentation/base/widgets/chef/chef-avatar';
 import { ChefMood, type ChefMoodType } from '@presentation/base/widgets/chef/model/chef-mood';
+import { useChefLook } from '@presentation/base/hooks/chef/use-chef-look';
 
 /** Which mood shows each assistant state. */
 const MOOD_BY_STATUS: Readonly<Record<AssistantStatusType, ChefMoodType>> = {
@@ -30,9 +31,11 @@ export interface AssistantMascotProps {
  * - **The face is the status indicator.** The chef listens, thinks, speaks,
  *   stirs a pot while the app works, and looks sorry when the assistant is
  *   unavailable — the session's state in a vocabulary everyone already reads.
+ * - **Dressed as the user chose** in the wardrobe (the default chef for guests).
  * - **Same size and place as before.** Every assistant surface (launcher, mini
  *   bar, header, bubbles, orb) keeps its own size; only the drawing changed.
  */
-export const AssistantMascot = ({ size, status, isAnimated = true }: AssistantMascotProps): React.JSX.Element => (
-  <ChefAvatar size={size} mood={MOOD_BY_STATUS[status]} isAnimated={isAnimated} />
-);
+export const AssistantMascot = ({ size, status, isAnimated = true }: AssistantMascotProps): React.JSX.Element => {
+  const look = useChefLook();
+  return <ChefAvatar size={size} mood={MOOD_BY_STATUS[status]} look={look} isAnimated={isAnimated} />;
+};

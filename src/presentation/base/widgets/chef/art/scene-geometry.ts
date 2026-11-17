@@ -36,7 +36,7 @@ interface ChefScene {
  */
 export const chefScene = (look: ChefLook, mood: ChefMoodType): ChefScene => {
   const pose = chefPoses[mood];
-  const aura = c.aura[look.aura];
+  const aura = (c.aura as Readonly<Record<string, string | undefined>>)[look.aura];
   const top = c.top[look.top];
   const isHandAccessory = HAND_ACCESSORIES.has(look.accessory);
   const item = pose.prop !== undefined ? handItemArt(pose.prop) : isHandAccessory && look.accessory !== 'mitt' && pose.noItem !== true ? handItemArt(look.accessory) : null;
@@ -46,7 +46,7 @@ export const chefScene = (look: ChefLook, mood: ChefMoodType): ChefScene => {
   ]);
   const head = group(
     [
-      headArt(aura, true),
+      headArt(aura ?? c.rimWithoutAura, look.hat !== 'none'),
       cheeksArt(pose.cheek),
       eyesArt(pose.eyes, pose.brows),
       mouthArt(pose.mouth),
@@ -65,7 +65,7 @@ export const chefScene = (look: ChefLook, mood: ChefMoodType): ChefScene => {
     path(geo.bodyPath, { fill: '@sk' }),
   ]);
   const root = group([
-    group([group([ellipse(geo.auraCentre[0], geo.auraCentre[1], geo.auraRadius, geo.auraRadius, { fill: '@au' })], { motion: 'aura' })], { opacity: pose.aura ?? 1 }),
+    aura === undefined ? null : group([ellipse(geo.auraCentre[0], geo.auraCentre[1], geo.auraRadius, geo.auraRadius, { fill: '@au' })], { motion: 'aura' }),
     ellipse(120, 236, 54, 5.5, { fill: c.ink, opacity: 0.12 }),
     group(
       [
@@ -88,5 +88,5 @@ export const chefScene = (look: ChefLook, mood: ChefMoodType): ChefScene => {
     ),
     worldEffectArt(pose.fx),
   ]);
-  return { gradients: chefGradients(aura), root };
+  return { gradients: chefGradients(aura ?? c.white), root };
 };

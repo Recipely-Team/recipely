@@ -40,6 +40,8 @@ export const WEB_CONTENT_MAX_WIDTH = {
   creatorProfile: 980,
   notifications: 720,
   shoppingList: 720,
+  /** The chef's wardrobe: preview column plus a four-across grid. */
+  chef: 1080,
   diary: 1200,
   settings: 720,
   forms: 480,

@@ -36,4 +36,5 @@ export const createClearSessionCaches = (stores: Omit<ApplicationStores, 'authSt
   stores.creatorProfileStore.getState().clear();
   stores.assistantSessionStore.getState().reset();
   stores.premiumStore.getState().clear();
+  stores.chefStore.getState().clear();
 };
