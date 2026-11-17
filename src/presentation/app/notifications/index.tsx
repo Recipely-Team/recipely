@@ -16,6 +16,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { FeedFooter } from '@presentation/base/widgets/lists/feed-footer';
 import { ListConstants } from '@presentation/base/constants';
 import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsive-container';
+import { useLayout } from '@presentation/base/responsive/use-layout';
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import {
   failureContent,
@@ -23,7 +24,7 @@ import {
   failureSeverity,
 } from '@presentation/base/errors/failure-lookups';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
-import { spacing, fontSizes, fontWeights, letterSpacings, avatarSizes } from '@presentation/base/theme';
+import { spacing, fontSizes, fontWeights, letterSpacings } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
@@ -31,16 +32,13 @@ import { NotifRow } from '@presentation/app/notifications/items/notif-row';
 import { ValueConstants } from '@core/constants';
 import { useNotifItems } from '@presentation/app/notifications/hooks/use-notif-items';
 import { NotificationsHeader } from '@presentation/app/notifications/body/notifications-header';
+import { NotifSeparator } from '@presentation/app/notifications/items/notif-separator';
 import { NotificationFilterPills } from '@presentation/app/notifications/body/notification-filter-pills';
 import { useGoBackOrHome } from '@presentation/base/hooks/navigation/use-go-back-or-home';
 import { useOpenNotificationTarget } from '@presentation/app/notifications/hooks/use-open-notification-target';
 
-// Module-level so their identity is stable: an inline separator remounts on every render.
+// Module-level so its identity is stable across renders.
 const notifKey = (item: NotifItem): string => String(item.id);
-const NotifSeparator = (): React.JSX.Element => {
-  const colors = useTheme().colors;
-  return <View style={[styles.separator, { backgroundColor: colors.cardBorder }]} />;
-};
 
 /**
  * The viewer's notifications, filtered and grouped into sections, paged on scroll.
@@ -55,6 +53,7 @@ export const NotificationsScreen = (): React.JSX.Element => {
   const goBackOrHome = useGoBackOrHome();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
+  const { isExpanded } = useLayout();
 
   const { notificationsStore } = useStores();
   const state = useStore(notificationsStore, (s) => s.state);
@@ -104,7 +103,7 @@ export const NotificationsScreen = (): React.JSX.Element => {
     },
     [markOneRead, openTarget],
   );
-  const renderItem = useCallback(({ item }: { item: NotifItem }) => <NotifRow item={item} onTap={tap} />, [tap]);
+  const renderItem = useCallback(({ item }: { item: NotifItem }) => <NotifRow item={item} onTap={tap} isCard={isExpanded} />, [tap, isExpanded]);
   const sectionBackground = colors.background;
   const renderSectionHeader = useCallback(
     ({ section }: { section: SectionListData<NotifItem, { title: string }> }) => (
@@ -187,7 +186,6 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.bold,
     letterSpacing: letterSpacings.wider,
   },
-  separator: { height: StyleSheet.hairlineWidth, marginLeft: spacing.lg + avatarSizes.md + spacing.md },
   listContent: {},
   empty: {
     padding: spacing.xxxl,
