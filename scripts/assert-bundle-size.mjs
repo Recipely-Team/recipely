@@ -14,6 +14,8 @@
  *   that landed beside it (measured 8.02 MB raw, 1.98 MB gzip). Raised
  *   2026-11-17 to 8.20 MB raw for the chef (its drawing and animation data)
  *   and the "Your chef" wardrobe screen in 14 languages (measured 8.11 MB raw).
+ *   Gzip raised the same day to 2.05 MB for the design sync (two-column web
+ *   Profile, Activity cards) and the always-on Premium row (measured 2.00 MB).
  *
  * Usage: node scripts/assert-bundle-size.mjs dist
  */
@@ -21,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-const BUDGET = { rawBytes: 8_200_000, gzipBytes: 2_000_000 };
+const BUDGET = { rawBytes: 8_200_000, gzipBytes: 2_050_000 };
 
 const dist = process.argv[2] ?? 'dist';
 const jsDir = path.join(dist, '_expo/static/js/web');
