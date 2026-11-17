@@ -4,6 +4,9 @@ import { RecipeCard } from '@presentation/base/widgets/cards/recipe-card';
 import { WebRecipeListItem } from '@presentation/base/widgets/cards/web-recipe-list-item';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { ValueConstants } from '@core/constants';
+import { useTranslations } from '@presentation/i18n';
+import { useTaxonomyLabel } from '@presentation/base/taxonomy/use-taxonomy-label';
+import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
 import { GRID_CELL_INSET, GRID_GAP } from '@presentation/app/my-recipes/model/grid-metrics';
 
 export interface MyRecipeCellProps {
@@ -32,25 +35,29 @@ const MyRecipeCellComponent = ({
   ownedByMe,
   onOpen,
   onToggleSave,
-}: MyRecipeCellProps): React.JSX.Element => (
-  <View style={gridColumns > ValueConstants.one ? styles.gridCell : null}>
-    {isExpanded ? (
-      <WebRecipeListItem recipe={recipe} onOpen={onOpen} onToggleSave={onToggleSave} ownedByMe={ownedByMe} />
-    ) : (
-      <RecipeCard
-        name={recipe.name}
-        image={recipe.image}
-        imageFocus={recipe.imageFocus}
-        cuisine={recipe.cuisine}
-        difficulty={recipe.difficulty}
-        rating={recipe.rating}
-        photoCount={recipe.photoCount}
-        onPress={() => onOpen(recipe.id)}
-        {...(ownedByMe ? { ownerStatus: recipe.ownerStatus, onEditPhotos: () => onOpen(recipe.id) } : {})}
-      />
-    )}
-  </View>
-);
+}: MyRecipeCellProps): React.JSX.Element => {
+  const t = useTranslations();
+  const { cuisineLabel } = useTaxonomyLabel();
+  return (
+    <View style={gridColumns > ValueConstants.one ? styles.gridCell : null}>
+      {isExpanded ? (
+        <WebRecipeListItem recipe={recipe} onOpen={onOpen} onToggleSave={onToggleSave} ownedByMe={ownedByMe} />
+      ) : (
+        <RecipeCard
+          name={recipe.name}
+          image={recipe.image}
+          imageFocus={recipe.imageFocus}
+          cuisine={cuisineLabel(recipe.cuisine).name}
+          difficulty={difficultyLabel(t, recipe.difficulty)}
+          rating={recipe.rating}
+          photoCount={recipe.photoCount}
+          onPress={() => onOpen(recipe.id)}
+          {...(ownedByMe ? { ownerStatus: recipe.ownerStatus, onEditPhotos: () => onOpen(recipe.id) } : {})}
+        />
+      )}
+    </View>
+  );
+};
 
 export const MyRecipeCell = memo(MyRecipeCellComponent);
 
