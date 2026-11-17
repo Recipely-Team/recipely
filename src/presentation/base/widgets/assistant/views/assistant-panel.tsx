@@ -3,14 +3,12 @@ import { assistantNoticeTone } from '@presentation/base/widgets/assistant/assist
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { AssistantComposer } from '@presentation/base/widgets/assistant/views/assistant-composer';
-import { AssistantMascot } from '@presentation/base/widgets/assistant/parts/assistant-mascot';
+import { AssistantOrb } from '@presentation/base/widgets/assistant/parts/assistant-orb';
 import { assistantIsLive } from '@application/assistant/session/assistant-is-live';
 import { AssistantTranscript } from '@presentation/base/widgets/assistant/parts/assistant-transcript';
 import { AssistantVoiceStage } from '@presentation/base/widgets/assistant/views/assistant-voice-stage';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
-import { assistantGradient } from '@presentation/base/widgets/assistant/assistant-gradient';
 import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant-metrics';
 import { assistantNotice } from '@presentation/base/widgets/assistant/assistant-notice';
 import { AssistantNoticeBlock } from '@presentation/base/widgets/assistant/parts/assistant-notice-block';
@@ -129,14 +127,6 @@ export const AssistantPanel = ({
     >
       <View pointerEvents="box-none" style={styles.header}>
         <View style={[styles.chip, shadows.md, { backgroundColor: colors.cardBackground }]}>
-          <LinearGradient
-            colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-            start={assistantGradient.start}
-            end={assistantGradient.end}
-            style={styles.headerMascot}
-          >
-            <AssistantMascot size={assistantMetrics.headerMascot} status={status} />
-          </LinearGradient>
           <ThemedText variant="caption" style={styles.title}>
             {t.assistant.title}
           </ThemedText>
@@ -180,6 +170,10 @@ export const AssistantPanel = ({
         <AssistantTranscript lines={transcript} />
       </View>
 
+      <View style={styles.orb} pointerEvents="none">
+        <AssistantOrb status={status} isMuted={isMuted} />
+      </View>
+
       <View style={[styles.stage, shadows.lg, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }]}>
         {isTyping ? (
           <AssistantComposer onSend={send} onSwitchToVoice={() => setIsTyping(false)} />
@@ -211,14 +205,6 @@ const styles = StyleSheet.create({
     padding: spacing.xxs,
     borderRadius: radii.round,
   },
-  // Pinned: circles, not text boxes.
-  headerMascot: {
-    width: controlSizes.chip,
-    height: controlSizes.chip,
-    borderRadius: radii.round,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   round: {
     width: controlSizes.iconBtnSm,
     height: controlSizes.iconBtnSm,
@@ -237,6 +223,7 @@ const styles = StyleSheet.create({
   // Takes the slack and no touches, so the screen underneath stays usable.
   gap: { flex: ValueConstants.one },
   transcript: { flexShrink: ValueConstants.one, minHeight: ValueConstants.zero },
+  orb: { alignItems: 'center' },
   stage: {
     padding: spacing.md,
     borderRadius: radii.xxl,
