@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2548 source files.
+[architecture.md](architecture.md). 2584 source files.
 
 ## Layers
 
@@ -32,6 +32,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `audio/` _(1)_
 - `auth/` _(10)_
 - `campaigns/` _(5)_
+- `chef/` _(4)_
 - `comments/` _(5)_
 - `common/` _(6)_
 - `creators/` _(14)_
@@ -149,11 +150,11 @@ locale list `application/i18n/locale-constants.ts`.
 - `responsive/` (fold) — breakpoints, LayoutProvider, viewport metrics _(13)_
 - `taxonomy/` — cuisine/category/difficulty display vocabulary _(6)_
 - `test-support/` — render harness for component tests _(7)_
-- `theme/` (colors, context, tokens) — design tokens, palettes, active-theme context _(53)_
+- `theme/` (colors, context, tokens) — design tokens, palettes, active-theme context _(54)_
 - `timers/` — timer control helpers _(9)_
 - `utils/` (diary, instagram, meal-plan, subscriptions) — small pure helpers _(37)_
 - `web-shell/` — web-only shared UI state (header search query) _(3)_
-- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, creators, dialogs, diary, feedback, head, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, settings, sheets, text, timers, tooltip, web-header) — shared components, grouped by category _(239)_
+- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, creators, dialogs, diary, feedback, head, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, settings, sheets, text, timers, tooltip, web-header) — shared components, grouped by category _(270)_
 
 ### Design tokens — `base/theme/tokens/`
 
@@ -186,4 +187,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: b665b6055c6162af -->
+<!-- fingerprint: e5fae102a5348eba -->

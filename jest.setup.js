@@ -14,6 +14,9 @@ jest.mock('react-native-reanimated', () => ({
   // `false` is the unreduced default, matching a device without the OS
   // reduce-motion setting — which is what the suites assert against.
   useReducedMotion: () => false,
+  // Also left out of the mock: the chef's animation clock. In tests the clock
+  // never ticks, so every animated group renders its first frame.
+  useFrameCallback: () => ({ setActive: () => undefined, isActive: false, callbackId: -1 }),
 }));
 
 // The ads SDK's entry point calls `TurboModuleRegistry.getEnforcing` at import

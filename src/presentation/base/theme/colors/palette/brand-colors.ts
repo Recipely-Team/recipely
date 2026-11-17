@@ -110,14 +110,6 @@ export const BrandColors = {
    */
   webChromeLight: '#FFFFFF',
   webChromeDark: '#0B0B0D',
-  /** The assistant mascot (`AssistantMascot`): skin gradient, cheeks, eyes, mouth, chef hat, hat-band shade. */
-  mascotFaceTop: '#F8DCBB',
-  mascotFaceBottom: '#EFC08F',
-  mascotCheek: '#E98A6A',
-  mascotEye: '#3B2A1E',
-  mascotMouth: '#B4483C',
-  mascotHat: '#FFFFFF',
-  mascotBandShade: '#000000',
   /**
    * The web home hero's photo gradient, deep → mid → fade, in the same slate as
    * the modal scrim, and the frosted fill of its Save button. Fixed across
