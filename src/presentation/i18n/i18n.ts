@@ -1,29 +1,47 @@
-import { ar } from '@presentation/i18n/locales/ar';
-import { de } from '@presentation/i18n/locales/de';
 import { en } from '@presentation/i18n/locales/en';
-import { es } from '@presentation/i18n/locales/es';
-import { fr } from '@presentation/i18n/locales/fr';
-import { hi } from '@presentation/i18n/locales/hi';
-import { id } from '@presentation/i18n/locales/id';
-import { it } from '@presentation/i18n/locales/it';
-import { ja } from '@presentation/i18n/locales/ja';
-import { ko } from '@presentation/i18n/locales/ko';
-import { pt } from '@presentation/i18n/locales/pt';
-import { ru } from '@presentation/i18n/locales/ru';
-import { tr } from '@presentation/i18n/locales/tr';
-import { zh } from '@presentation/i18n/locales/zh';
 import type { TranslationsType } from '@presentation/i18n/translations';
 import { getLocaleService } from '@application/i18n/get-locale-service';
+import { bundledCatalogues, loadCatalogue } from '@presentation/i18n/locale-catalogues';
 
 /**
- * Every catalogue the app can render.
- *
- * `ar` is present and complete but deliberately NOT in `LocaleConstants`: the
- * app has no RTL layout yet, and Arabic laid out left-to-right is harder to
- * read than English. The translation waits here for the day the layout lands.
+ * The catalogues on hand: every one on a phone, English on the web until the
+ * reader's language arrives (`locale-catalogues.web.ts`).
  */
-const translations: Record<string, TranslationsType> = {
-  en, tr, es, pt, fr, de, it, ru, id, ja, ar, zh, ko, hi,
+const catalogues = new Map<string, TranslationsType>(Object.entries(bundledCatalogues));
+const pending = new Map<string, Promise<void>>();
+const catalogueListeners = new Set<() => void>();
+
+/**
+ * Makes sure `locale`'s catalogue is on hand, fetching it once if not.
+ *
+ * @remarks
+ * - **Resolves either way**: a failed fetch leaves English showing, never a crash.
+ * - **Listeners hear about an arrival**, so text on screen re-renders in the new language.
+ */
+export const ensureCatalogue = (locale: string): Promise<void> => {
+  if (catalogues.has(locale)) return Promise.resolve();
+  const inFlight = pending.get(locale);
+  if (inFlight !== undefined) return inFlight;
+  const load = loadCatalogue(locale)
+    .then((catalogue) => {
+      if (catalogue === undefined) return;
+      catalogues.set(locale, catalogue);
+      catalogueListeners.forEach((listener) => listener());
+    })
+    .catch(() => undefined)
+    .then(() => {
+      pending.delete(locale);
+    });
+  pending.set(locale, load);
+  return load;
+};
+
+/** Subscribes to catalogue arrivals (for `useSyncExternalStore`). */
+export const subscribeCatalogues = (listener: () => void): (() => void) => {
+  catalogueListeners.add(listener);
+  return () => {
+    catalogueListeners.delete(listener);
+  };
 };
 
 /**
@@ -43,18 +61,31 @@ const translations: Record<string, TranslationsType> = {
 export const t = (): TranslationsType => translationsFor(getLocaleService().getLocale());
 
 /** The catalogue for `locale`, English for one the app does not ship. */
-export const translationsFor = (locale: string): TranslationsType => translations[locale] ?? en;
+export const translationsFor = (locale: string): TranslationsType => catalogues.get(locale) ?? en;
 
 /**
  * Restores the persisted language choice. Awaited during bootstrap before the
  * first request goes out, so a saved preference always beats the device
  * language seed.
  */
-export const hydrateLocale = (): Promise<void> => getLocaleService().hydrate();
+export const hydrateLocale = (): Promise<void> => {
+  void ensureCatalogue(getLocaleService().getLocale());
+  return getLocaleService()
+    .hydrate()
+    .then(() => ensureCatalogue(getLocaleService().getLocale()));
+};
 
-/** Switches the active locale and persists the choice across app restarts. */
+/**
+ * Switches the active locale and persists the choice across app restarts.
+ * On the web the new catalogue is fetched first, so the screen changes language
+ * once, straight from the old one, instead of flashing English in between.
+ */
 export const setLocale = (lang: string): void => {
-  getLocaleService().setLocale(lang);
+  if (catalogues.has(lang)) {
+    getLocaleService().setLocale(lang);
+    return;
+  }
+  void ensureCatalogue(lang).then(() => getLocaleService().setLocale(lang));
 };
 
 export const getLocale = (): string => getLocaleService().getLocale();
