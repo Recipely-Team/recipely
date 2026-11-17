@@ -2,6 +2,8 @@ import { memo, useCallback, useEffect } from 'react';
 import { useStore } from 'zustand';
 import { RecipeCard } from '@presentation/base/widgets/cards/recipe-card';
 import { useStores } from '@presentation/bootstrap/use-stores';
+import { useTranslations } from '@presentation/i18n';
+import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
 import { useTaxonomyLabel } from '@presentation/base/taxonomy/use-taxonomy-label';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { useIsSignedIn } from '@presentation/base/hooks/auth/use-is-signed-in';
@@ -34,6 +36,7 @@ export interface RecipeListItemProps {
 const RecipeListItemComponent = ({ recipe, onOpen, hoverEffect }: RecipeListItemProps): React.JSX.Element => {
   const { likesStore } = useStores();
   const { cuisineLabel } = useTaxonomyLabel();
+  const t = useTranslations();
   const isAuthenticated = useIsSignedIn();
 
   const likeState = useStore(likesStore, (s) => s.byRecipe[recipe.id]);
@@ -53,7 +56,7 @@ const RecipeListItemComponent = ({ recipe, onOpen, hoverEffect }: RecipeListItem
       image={recipe.image}
       imageFocus={recipe.imageFocus}
       cuisine={cuisineLabel(recipe.cuisine).name}
-      difficulty={recipe.difficulty}
+      difficulty={difficultyLabel(t, recipe.difficulty)}
       rating={recipe.rating}
       provenance={recipe.provenanceMarks()}
       photoCount={recipe.photoCount}
