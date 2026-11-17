@@ -9,18 +9,25 @@ import { ValueConstants } from '@core/constants';
 
 export interface DiaryWebTitleProps {
   onOpenGoals: () => void;
+  /** The Plan / Log switch, drawn right after the title as the prototype has it. */
+  modeSwitch?: React.ReactNode;
 }
 
-/** The web page heading: "Diary" and a ghost "Daily goals" button. The site header carries the bell. */
-export const DiaryWebTitle = ({ onOpenGoals }: DiaryWebTitleProps): React.JSX.Element => {
+/**
+ * The web page heading: "Diary", the Plan / Log switch beside it, and a ghost
+ * "Daily goals" button at the far end. The site header carries the bell.
+ */
+export const DiaryWebTitle = ({ onOpenGoals, modeSwitch }: DiaryWebTitleProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
   const strings = t.diary;
   return (
     <View style={styles.row}>
-      <SizedText accessibilityRole="header" size={diarySizes.pageTitleWeb} weight={fontWeights.heavy} style={styles.title}>
+      <SizedText accessibilityRole="header" size={diarySizes.pageTitleWeb} weight={fontWeights.heavy}>
         {strings.title}
       </SizedText>
+      {modeSwitch === undefined ? null : <View style={styles.modeSwitch}>{modeSwitch}</View>}
+      <View style={styles.spacer} />
       <Pressable
         onPress={onOpenGoals}
         accessibilityRole="button"
@@ -37,7 +44,8 @@ export const DiaryWebTitle = ({ onOpenGoals }: DiaryWebTitleProps): React.JSX.El
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  title: { flex: ValueConstants.one },
+  spacer: { flex: ValueConstants.one },
+  modeSwitch: { marginLeft: spacing.sm },
   ghost: {
     flexDirection: 'row',
     alignItems: 'center',

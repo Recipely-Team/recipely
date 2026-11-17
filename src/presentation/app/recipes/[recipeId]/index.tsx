@@ -60,16 +60,17 @@ export const RecipeDetailScreen = (): React.JSX.Element => {
       {/* Every recipe is its own URL; a crawler that finds them all called
           "Recipely" has found one page repeated, not a catalogue. */}
       <PageTitle subject={vm.recipe?.name} />
-      <ResponsiveContainer route="recipeDetail" gutter={false} fill>
-        <ScrollView
-          ref={scrollViewRef}
-          scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
-          onScroll={assistant.onScroll}
-          contentContainerStyle={styles.scroll}
-          {...commentHighlight.scrollViewProps}
-          // After the spread so scrollViewProps cannot override it; handled lets the first tap reach the send button.
-          keyboardShouldPersistTaps="handled"
-        >
+      {/* The scroller spans the window so its bar sits at the window's edge, not mid-page; the cap goes inside. */}
+      <ScrollView
+        ref={scrollViewRef}
+        scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
+        onScroll={assistant.onScroll}
+        contentContainerStyle={styles.scroll}
+        {...commentHighlight.scrollViewProps}
+        // After the spread so scrollViewProps cannot override it; handled lets the first tap reach the send button.
+        keyboardShouldPersistTaps="handled"
+      >
+        <ResponsiveContainer route="recipeDetail" gutter={false} fill>
           <StateView
             status={vm.status}
             failure={vm.failure}
@@ -85,8 +86,8 @@ export const RecipeDetailScreen = (): React.JSX.Element => {
               onBack={goBackOrHome}
             />
           </StateView>
-        </ScrollView>
-      </ResponsiveContainer>
+        </ResponsiveContainer>
+      </ScrollView>
 
       {!isExpanded ? <DetailBackButton label={backLabel} top={insets.top + spacing.sm} /> : null}
 
