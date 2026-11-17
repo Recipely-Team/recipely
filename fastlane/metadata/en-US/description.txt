@@ -25,3 +25,10 @@ THEMES AND 14 LANGUAGES
 Four colour themes with full dark and light mode, in 14 languages.
 
 Download Recipely and cook smarter, from video to plate.
+
+RECIPELY PREMIUM
+Premium is an optional auto-renewable subscription, offered monthly (Premium Monthly) or yearly (Premium Yearly). It raises the voice assistant and AI usage limits. Payment is charged to your Apple ID account when you confirm the purchase. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period, and your account is charged for the renewal within the 24 hours before that. You can manage or cancel it any time in your App Store account settings.
+
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Recipely Terms: https://recipely.net/terms
+Privacy Policy: https://recipely.net/privacy
