@@ -2218,7 +2218,7 @@ export const pt = {
   },
   chef: {
     title: "Seu chef",
-    subtitle: "Vista o Şef. Os visuais grátis são sempre seus.",
+    subtitle: "Vista o seu chef. Os visuais grátis são sempre seus.",
     back: "Voltar",
     done: "Concluído",
     free: "Grátis",
@@ -2226,7 +2226,7 @@ export const pt = {
     equipped: "Em uso",
     lockHint: "Visual Premium. Toque para desbloquear.",
     rowTitle: "Seu chef",
-    rowSubtitle: "Personalize o Şef",
+    rowSubtitle: "Personalize o seu chef",
     saveFailed: "Não foi possível salvar seu chef. Tente de novo.",
     previewA11y: "Seu chef: {items}",
     tileA11y: "{name}, {badge}",

@@ -2218,7 +2218,7 @@ export const it = {
   },
   chef: {
     title: "Il tuo chef",
-    subtitle: "Vesti Şef. I look gratuiti sono sempre tuoi.",
+    subtitle: "Vesti il tuo chef. I look gratuiti sono sempre tuoi.",
     back: "Indietro",
     done: "Fatto",
     free: "Gratis",
@@ -2226,7 +2226,7 @@ export const it = {
     equipped: "Indossato",
     lockHint: "Look Premium. Tocca per sbloccare.",
     rowTitle: "Il tuo chef",
-    rowSubtitle: "Personalizza Şef",
+    rowSubtitle: "Personalizza il tuo chef",
     saveFailed: "Impossibile salvare il tuo chef. Riprova.",
     previewA11y: "Il tuo chef: {items}",
     tileA11y: "{name}, {badge}",

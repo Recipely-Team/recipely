@@ -2262,7 +2262,7 @@ export const en = {
   },
   chef: {
     title: "Your chef",
-    subtitle: "Dress up Şef. Free looks are always yours.",
+    subtitle: "Dress up your chef. Free looks are always yours.",
     back: "Back",
     done: "Done",
     free: "Free",
@@ -2270,7 +2270,7 @@ export const en = {
     equipped: "Equipped",
     lockHint: "Premium look. Tap to unlock.",
     rowTitle: "Your chef",
-    rowSubtitle: "Customise Şef",
+    rowSubtitle: "Customise your chef",
     saveFailed: "Couldn't save your chef. Try again.",
     previewA11y: "Your chef: {items}",
     tileA11y: "{name}, {badge}",

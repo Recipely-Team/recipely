@@ -2218,7 +2218,7 @@ export const id = {
   },
   chef: {
     title: "Kokimu",
-    subtitle: "Dandani Şef. Tampilan gratis selalu milikmu.",
+    subtitle: "Dandani chef-mu. Tampilan gratis selalu milikmu.",
     back: "Kembali",
     done: "Selesai",
     free: "Gratis",
@@ -2226,7 +2226,7 @@ export const id = {
     equipped: "Dipakai",
     lockHint: "Tampilan Premium. Ketuk untuk membuka.",
     rowTitle: "Kokimu",
-    rowSubtitle: "Sesuaikan Şef",
+    rowSubtitle: "Sesuaikan chef-mu",
     saveFailed: "Kokimu tidak bisa disimpan. Coba lagi.",
     previewA11y: "Kokimu: {items}",
     tileA11y: "{name}, {badge}",

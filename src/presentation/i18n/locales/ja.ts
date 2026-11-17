@@ -2218,7 +2218,7 @@ export const ja = {
   },
   chef: {
     title: "あなたのシェフ",
-    subtitle: "Şef を着せ替えよう。無料の見た目はいつでもあなたのもの。",
+    subtitle: "シェフを着せ替えよう。無料の見た目はいつでもあなたのもの。",
     back: "戻る",
     done: "完了",
     free: "無料",
@@ -2226,7 +2226,7 @@ export const ja = {
     equipped: "着用中",
     lockHint: "Premium の見た目。タップして解除。",
     rowTitle: "あなたのシェフ",
-    rowSubtitle: "Şef をカスタマイズ",
+    rowSubtitle: "シェフをカスタマイズ",
     saveFailed: "シェフを保存できませんでした。もう一度お試しください。",
     previewA11y: "あなたのシェフ：{items}",
     tileA11y: "{name}、{badge}",

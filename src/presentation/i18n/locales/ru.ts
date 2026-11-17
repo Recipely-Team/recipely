@@ -2218,7 +2218,7 @@ export const ru = {
   },
   chef: {
     title: "Твой шеф",
-    subtitle: "Наряди Şef. Бесплатные образы всегда твои.",
+    subtitle: "Наряди своего шефа. Бесплатные образы всегда твои.",
     back: "Назад",
     done: "Готово",
     free: "Бесплатно",
@@ -2226,7 +2226,7 @@ export const ru = {
     equipped: "Надето",
     lockHint: "Образ Premium. Нажми, чтобы открыть.",
     rowTitle: "Твой шеф",
-    rowSubtitle: "Настроить Şef",
+    rowSubtitle: "Настроить шефа",
     saveFailed: "Не удалось сохранить шефа. Попробуй ещё раз.",
     previewA11y: "Твой шеф: {items}",
     tileA11y: "{name}, {badge}",

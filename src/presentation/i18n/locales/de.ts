@@ -2218,7 +2218,7 @@ export const de = {
   },
   chef: {
     title: "Dein Koch",
-    subtitle: "Kleide Şef ein. Kostenlose Looks gehören immer dir.",
+    subtitle: "Kleide deinen Koch ein. Kostenlose Looks gehören immer dir.",
     back: "Zurück",
     done: "Fertig",
     free: "Kostenlos",
@@ -2226,7 +2226,7 @@ export const de = {
     equipped: "Angezogen",
     lockHint: "Premium-Look. Zum Freischalten tippen.",
     rowTitle: "Dein Koch",
-    rowSubtitle: "Şef anpassen",
+    rowSubtitle: "Deinen Koch anpassen",
     saveFailed: "Dein Koch konnte nicht gespeichert werden. Versuch es noch einmal.",
     previewA11y: "Dein Koch: {items}",
     tileA11y: "{name}, {badge}",
