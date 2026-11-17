@@ -17,6 +17,7 @@ import { create } from 'zustand';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import { defaultChefStore } from '@presentation/base/test-support/default-chef-store';
+import { freePremiumStore } from '@presentation/base/test-support/free-premium-store';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { ProfileScreen } from '@presentation/app/profile';
@@ -154,6 +155,7 @@ const renderProfile = (
     // any of this file's assertions get to look at it.
     assistantActionRegistry: new AssistantActionRegistry(),
     chefStore: defaultChefStore(),
+    premiumStore: freePremiumStore(),
   } as unknown as ApplicationStores;
 
   return renderComponent(
