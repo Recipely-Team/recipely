@@ -5,6 +5,12 @@ and colours, and that plays the main role in small games inside Recipely. Recipe
 small "super app" that hosts these games. Requested by the owner on 2026-11-15. Nothing here is
 built yet; this file is the plan and the decision record (D1…), which later code comments cite.
 
+**Architecture research, 2026-11-18:** [`games-architecture-research.md`](games-architecture-research.md)
+records the platform review (embedded games first, a standalone flagship app only for a proven
+hit, no "Recipely Play"), the policy facts, the questions for Apple, Game Kit v1, package
+isolation, sign-in for future game apps and backend capacity. Its "Changes this implies" list is
+applied to the decisions below once the owner confirms it.
+
 ## Status board
 
 | Phase | Work | Status | PR |
