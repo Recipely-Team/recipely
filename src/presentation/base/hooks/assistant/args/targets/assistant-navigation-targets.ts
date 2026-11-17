@@ -41,6 +41,10 @@ export const ASSISTANT_NAVIGATION_TARGETS = {
   premium: RoutePaths.premium,
   subscription: RoutePaths.premium,
   upgrade: RoutePaths.premium,
+  // The chef's wardrobe: "dress up the chef", "change your outfit".
+  chef: RoutePaths.chef,
+  wardrobe: RoutePaths.chef,
+  outfit: RoutePaths.chef,
 } as const satisfies Readonly<Record<string, string>>;
 
 /** A screen the assistant can be asked for, by the name the model is given. */

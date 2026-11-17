@@ -7,9 +7,12 @@
  * - **`isFree: false` is premium.** Free users can still see every item; picking
  *   a premium one is what opens the paywall.
  * - **The order is the wardrobe's order** — the grid shows items as listed.
+ * - **`none` leaves a slot empty** (no glow, bare head with a curl, no apron);
+ *   the top is never empty.
  */
 export const chefCatalogue = {
   aura: [
+    { id: 'none', isFree: true },
     { id: 'sky', isFree: true },
     { id: 'peach', isFree: true },
     { id: 'mint', isFree: true },
@@ -20,6 +23,7 @@ export const chefCatalogue = {
     { id: 'cobalt', isFree: false },
   ],
   hat: [
+    { id: 'none', isFree: true },
     { id: 'toque', isFree: true },
     { id: 'beret', isFree: false },
     { id: 'bandana', isFree: true },
@@ -34,6 +38,7 @@ export const chefCatalogue = {
     { id: 'polo', isFree: false },
   ],
   apron: [
+    { id: 'none', isFree: true },
     { id: 'bib', isFree: true },
     { id: 'denim', isFree: true },
     { id: 'terracotta', isFree: false },

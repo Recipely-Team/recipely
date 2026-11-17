@@ -46,6 +46,7 @@ export const TOKENS = {
   AdsService: Symbol.for('AdsService'),
   SubscriptionStore: Symbol.for('SubscriptionStore'),
   SubscriptionVerifier: Symbol.for('SubscriptionVerifier'),
+  ChefLookRepository: Symbol.for('ChefLookRepository'),
   AssistantSession: Symbol.for('AssistantSession'),
   AssistantMicrophone: Symbol.for('AssistantMicrophone'),
   AssistantPlayer: Symbol.for('AssistantPlayer'),

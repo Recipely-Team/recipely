@@ -11,6 +11,7 @@ import { registerShopping } from '@application/di/features/register-shopping';
 import { registerMealPlan } from '@application/di/features/register-meal-plan';
 import { registerFridge } from '@application/di/features/register-fridge';
 import { registerPremium } from '@application/di/features/register-premium';
+import { registerChef } from '@application/di/features/register-chef';
 import { registerCreators } from '@application/di/features/register-creators';
 import { registerAssistant } from '@application/di/features/register-assistant';
 import { registerAuth } from '@application/di/features/register-auth';
@@ -36,6 +37,7 @@ export const registerApplication = (container: Container): ApplicationStores => 
   const mealPlan = registerMealPlan(container);
   const fridge = registerFridge(container);
   const premium = registerPremium(container);
+  const chef = registerChef(container);
   const creators = registerCreators(container);
   const assistant = registerAssistant(container);
   const features = {
@@ -49,6 +51,7 @@ export const registerApplication = (container: Container): ApplicationStores => 
     ...mealPlan,
     ...fridge,
     ...premium,
+    ...chef,
     ...creators,
     ...diary,
     ...instagram,
