@@ -22,6 +22,7 @@ const SCREEN_BY_PATH: ReadonlyMap<string, string> = new Map([
   [RoutePaths.importRecipe, AnalyticsScreen.importRecipe],
   [RoutePaths.fridge, AnalyticsScreen.fridge],
   [RoutePaths.premium, AnalyticsScreen.premium],
+  [RoutePaths.chef, AnalyticsScreen.chef],
   [RoutePaths.notifications, AnalyticsScreen.notifications],
   [RoutePaths.profile, AnalyticsScreen.profile],
   [RoutePaths.editProfile, AnalyticsScreen.editProfile],

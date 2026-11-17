@@ -59,6 +59,8 @@ const creatorLine = (t: TranslationsType, template: string, n: NotifItem): strin
 export interface NotifRowProps {
   item: NotifItem;
   onTap: (item: NotifItem) => void;
+  /** Wide web: each row is its own outlined card, unread ones outlined in the primary colour (the prototype's Activity page). */
+  isCard?: boolean;
 }
 
 const PRESSED_OPACITY = opacities.pressedLight;
@@ -71,7 +73,7 @@ const PRESSED_OPACITY = opacities.pressedLight;
  * a button so assistive tech never offers an action that does nothing.
  * Memoised: the screen passes one stable `onTap` to every row.
  */
-const NotifRowComponent = ({ item, onTap }: NotifRowProps): React.JSX.Element => {
+const NotifRowComponent = ({ item, onTap, isCard = false }: NotifRowProps): React.JSX.Element => {
   const t = useTranslations();
   // Memoised: subscribe to the language so a switch still re-renders the row's copy.
   useLocale();
@@ -91,10 +93,11 @@ const NotifRowComponent = ({ item, onTap }: NotifRowProps): React.JSX.Element =>
       disabled={!isTappable}
       style={({ pressed }) => [
         styles.row,
+        isCard
+          ? [styles.card, { borderColor: item.read ? colors.cardBorder : colors.primary }]
+          : { borderLeftWidth: item.read ? ValueConstants.zero : borderWidths.thick, borderLeftColor: colors.primary },
         {
           backgroundColor: item.read ? colors.cardBackground : colors.chipBackground,
-          borderLeftWidth: item.read ? ValueConstants.zero : borderWidths.thick,
-          borderLeftColor: colors.primary,
           opacity: pressed && isTappable ? PRESSED_OPACITY : opacities.full,
         },
       ]}
@@ -172,6 +175,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
     gap: spacing.md,
+  },
+  card: {
+    marginHorizontal: spacing.lg,
+    borderRadius: radii.lg,
+    borderWidth: borderWidths.hairline,
   },
   iconCircle: {
     width: avatarSizes.md,

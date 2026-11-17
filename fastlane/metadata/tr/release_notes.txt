@@ -1,8 +1,7 @@
-Recipely Premium ve ekranı gören, daha hızlı sesli asistan.
+Şefinle tanış; Recipely Premium artık Profil sayfasında.
 
-• Recipely Premium: sınırsız yapay zekâ tarifi, reklamsız; aylık ya da yıllık. Ücretsiz plan: günde 200, ayda 2.000 istek.
-• Sesli asistan daha hızlı yanıt verir, tüm ekranı görür ve istediğin düğmeye dokunur. Hoparlörde bile sözünü kesebilirsin.
-• Yapay zekâya yol göstermek için fotoğraflarına not ekle.
-• Alışveriş listeni işaretlenebilir liste olarak paylaş.
-• Buzdolabımdan pişir ve alışveriş listesi sesle çalışır.
-• Recipely açıksa Siri isteği hemen çalıştırır.
+• Şefinle tanış: asistan artık dinleyen, düşünen ve konuşan sevimli bir şef. Profil → Şefin bölümünden giydir.
+• Recipely Premium: sınırsız yapay zekâ tarifi, reklamsız; aylık ya da yıllık. Profil sayfasından aç.
+• Sesli asistan daha hızlı yanıt verir, tüm ekranı görür ve istediğin düğmeye dokunur.
+• Tarif kartları zorluk ve mutfağı kendi dilinde gösterir.
+• Webde daha düzenli Profil, Günlük ve Aktivite.

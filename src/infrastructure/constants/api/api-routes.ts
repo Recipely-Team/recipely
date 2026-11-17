@@ -27,6 +27,8 @@ export const ApiRoutes = {
     recipes: '/me/recipes',
     /** The signed-in user's creator claims: PUT `{ platform, handle }` to request one. */
     creator: '/me/creator',
+    /** GET the chef to draw (premium items swapped once premium lapses), PUT a new look. */
+    chef: '/me/chef',
     /** DELETE clears one platform's claim, whatever its status. */
     creatorPlatform: (platform: string): string => `/me/creator/${encodeURIComponent(platform)}`,
     deviceToken: '/me/device-token',

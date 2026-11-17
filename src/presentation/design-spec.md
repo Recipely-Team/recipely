@@ -3292,3 +3292,53 @@ Christmas `#14532D → #991B1B`, Summer `#E8870A → #BF360C`; an invalid colour
 **Admin calendar** — backend `infrastructure/admin/components/campaign-calendar.tsx`: UTC month grid,
 a bar per campaign spanning its days (gradient = its colours, dashed = inactive draft), region chips,
 ‹ Today ›, `+` on a day creates an inactive one-day draft and opens its edit form.
+
+## The chef — the assistant's character (2026-11-16)
+
+Source: Claude Design, Recipely project → `Board · Chef.html` and `src/chef-rig.jsx`. The owner chose
+direction **B "Mochi chef"** (an oversized cream head on a small bean body, tiny arms, an apricot hair
+tuft under the toque, big glossy eyes); A "Daifuku" and C "Apricot" stay on the board, not chosen.
+
+- **Where it shows.** Every assistant surface that drew the old mascot — launcher, mini bar, panel
+  header, transcript bubbles, orb — now draws the chef at **the same size and in the same place**
+  (`assistantMetrics.*Mascot`). The assistant never goes full screen for it.
+- **Frame.** Surfaces use the **bust** crop (viewBox `12 -10 216 216`, square). The whole character
+  (viewBox `0 -36 240 276`) is for the wardrobe and games.
+- **Mood per assistant state.** idle/connecting → idle · listening → listening (leans in, wide eyes,
+  aura pulse) · thinking → thinking (hand at chin, dots) · speaking → speaking (mouth cycles closed /
+  small / wide on an uneven 1.5 s rhythm, head bob) · working → working (stirs a little pot) ·
+  unavailable → sorry (droop, sweat drop). Also drawn and animated, for later surfaces: sleeping,
+  happy, hello, goodbye, surprised, confused, success.
+- **Motion.** Every loop is the board's CSS keyframes, one-to-one (duration, delay, easing, values):
+  squash-and-stretch on the body, the head following a beat later, the hat following the head.
+  Calm — nothing flashes; the fastest loop is the 0.75 s talk bob. Blink every 5.2 s.
+- **Reduce Motion / portraits.** Every part holds its pose; a speaking chef keeps its mouth half open
+  (`scale(.95, .62)`), so speaking still reads as speaking.
+- **Wardrobe.** Slots aura · hat · top · apron · accessory, catalogue and free/premium flags in
+  `@domain/chef/chef-catalogue`; colours in `chef-colors.ts`. Default look: peach aura, toque, chef
+  jacket, bib apron, no accessory (all free). Aura, hat, apron and accessory may be **None**.
+- **Wardrobe screen** (`/chef`, "Your chef", from `chef-wardrobe.jsx`): back + title; a breathing full-body
+  preview with what it wears in words; the subtitle; one pill per slot; a grid of still tiles (3
+  across, 2 at large text; 4 / 3 on a wide window beside a 360 pt preview column) showing the chef
+  wearing each item, its name, a Free or Premium badge (lock), and "Equipped" on the worn one; a
+  Done button. A free item is worn at once and saved; a premium item without premium opens the
+  paywall. Profile has a "Your chef" row (still chef, title, "Customise Şef", chevron) above the
+  shopping list row. The saved look (`/me/chef`) dresses the assistant on every surface; when premium
+  lapses the backend returns the default item for premium slots.
+- **Accessibility.** The chef is decorative to screen readers; the surface around it states the
+  assistant's status in words.
+- **Implementation.** `src/presentation/base/widgets/chef/`: `art/*-geometry.ts` build the drawing
+  as data, `motion/*-animation.ts` the loops, `render/` draws them with react-native-svg and
+  Reanimated (transform and opacity computed on the UI thread from one clock per chef).
+
+## Profile on a wide web window (2026-11-17)
+
+Source: Recipely Prototype, `WebProfile` in `src/web-pages2.jsx`; the prototype chat's spec `specs/profile-web-rn-spec.md`.
+
+- **Above 860px: two columns** inside a 1200 cap (`profileWide`), 32 side padding, 36 top, 32 gap.
+  - **Left (320):** one sticky card, radius 22, padding 28 / 24. Identity, stats as a 2×2 grid of tiles (radius 12, `surface`), Edit profile, the chef, shopping list and Instagram rows, then an outlined Sign out in `danger`.
+  - **Right:** H2 headings (20 / 800) over cards (radius 16, hairline `cardBorder`). Appearance holds Mode and Language beside their labels and the theme grid under "Choose your theme". Help & Feedback puts the copy and the "Send a message" button side by side.
+- **The card sticks at the page's top padding (36), not 88.** The page scrolls below the web header, so the prototype's 88 (header plus 20) would count the header twice.
+- **More than the prototype draws.** Reminders, Delete account, Version, Privacy and Terms have no place in the design; they keep their own cards in the right column.
+- **Not built:** the prototype's badges (early user, verified, streak) have no data behind them yet, and it shows English / Türkçe as two buttons where the app keeps its dropdown for its nine languages.
+- **860px and below:** the phone layout, unchanged.

@@ -5,6 +5,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { ListState } from '@presentation/base/hooks/assistant/args/describing/list-state';
 import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsive-container';
+import { useLayout } from '@presentation/base/responsive/use-layout';
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import { PageTitle } from '@presentation/base/widgets/head/page-title';
 import { ConfirmSheet } from '@presentation/base/widgets/sheets/confirm-sheet';
@@ -34,6 +35,8 @@ export const ShoppingListScreen = (): React.JSX.Element => {
   const scrollable = useAssistantScrollable(list.status !== StoreStatus.Error);
   const copy = t.shopping;
   const share = useShareShoppingList(vm.items);
+  const { isExpanded } = useLayout();
+  const bar = <ShoppingListBar onBack={vm.onBack} onShare={vm.items.length > ValueConstants.zero ? share : null} />;
   useAssistantShoppingActions({
     items: vm.items,
     listState: list.status === StoreStatus.Loaded ? ListState.Ready : list.status === StoreStatus.Error ? ListState.Failed : ListState.Loading,
@@ -55,8 +58,10 @@ export const ShoppingListScreen = (): React.JSX.Element => {
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <PageTitle subject={copy.title} />
-      <ShoppingListBar onBack={vm.onBack} onShare={vm.items.length > ValueConstants.zero ? share : null} />
+      {isExpanded ? null : bar}
       <ResponsiveContainer route="shoppingList" fill>
+        {/* Wide: the title lines up with the list under it, as the prototype draws it. */}
+        {isExpanded ? bar : null}
         {body()}
       </ResponsiveContainer>
       <ShoppingItemEditSheet editor={editor} />

@@ -26,6 +26,8 @@ export const WEB_CONTENT_MAX_WIDTH = {
   recipes: 1720,
   myRecipes: 1720,
   profile: 720,
+  /** Profile's two columns on a wide window: the identity card beside the settings. */
+  profileWide: 1200,
   createRecipe: 760,
   aiGenerate: 760,
   importRecipe: 560,
@@ -40,6 +42,8 @@ export const WEB_CONTENT_MAX_WIDTH = {
   creatorProfile: 980,
   notifications: 720,
   shoppingList: 720,
+  /** The chef's wardrobe: preview column plus a four-across grid. */
+  chef: 1080,
   diary: 1200,
   settings: 720,
   forms: 480,

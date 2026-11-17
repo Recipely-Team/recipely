@@ -84,8 +84,7 @@ export const DiaryScreen = (): React.JSX.Element => {
           contentStyle={contentStyle}
           header={
             <ResponsiveContainer route="diary" gutter={isExpanded}>
-              {isWebShell ? <DiaryWebTitle onOpenGoals={sheets.openGoals} /> : null}
-              <View style={styles.modeRow}>{modeSwitch}</View>
+              {isWebShell ? <DiaryWebTitle onOpenGoals={sheets.openGoals} modeSwitch={modeSwitch} /> : <View style={styles.modeRow}>{modeSwitch}</View>}
             </ResponsiveContainer>
           }
         />
@@ -97,8 +96,8 @@ export const DiaryScreen = (): React.JSX.Element => {
           showsVerticalScrollIndicator={false}
         >
           <ResponsiveContainer route="diary" gutter={isExpanded}>
-            {isWebShell ? <DiaryWebTitle onOpenGoals={sheets.openGoals} /> : null}
-            {modeSwitch === null ? null : <View style={styles.modeRow}>{modeSwitch}</View>}
+            {isWebShell ? <DiaryWebTitle onOpenGoals={sheets.openGoals} modeSwitch={modeSwitch} /> : null}
+            {isWebShell || modeSwitch === null ? null : <View style={styles.modeRow}>{modeSwitch}</View>}
             <View style={hasRailBeside ? styles.columns : styles.stacked}>
               <View style={styles.main}>
                 <View style={isExpanded ? [styles.stripCard, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }] : null}>

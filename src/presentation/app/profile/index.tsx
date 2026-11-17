@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsive-container';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -14,6 +14,11 @@ import { ProfileActions } from '@presentation/app/profile/body/profile-actions';
 import { ProfileSettingsSections } from '@presentation/app/profile/body/profile-settings-sections';
 import { ProfileAutomationsRow } from '@presentation/app/profile/body/profile-automations-row';
 import { ProfileShoppingListRow } from '@presentation/app/profile/body/profile-shopping-list-row';
+import { ProfileChefRow } from '@presentation/app/profile/body/profile-chef-row';
+import { ProfilePremiumRow } from '@presentation/app/profile/body/profile-premium-row';
+import { ProfileWebCard } from '@presentation/app/profile/body/profile-web-card';
+import { useSignOutFlow } from '@presentation/app/profile/hooks/use-sign-out-flow';
+import { profileWebMetrics } from '@presentation/app/profile/model/profile-web-metrics';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { useAssistantProfileScreenActions } from '@presentation/app/profile/hooks/use-assistant-profile-screen-actions';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
@@ -23,8 +28,12 @@ export const ProfileScreen = (): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const { isWebShell } = useLayout();
+  const { isWebShell, isExpanded } = useLayout();
+  const { width } = useWindowDimensions();
   const vm = useProfile();
+  const signOut = useSignOutFlow();
+  // Width, not platform: the prototype's two columns need room for the 320 card beside the settings.
+  const isTwoColumn = isExpanded && width >= profileWebMetrics.twoColumnMinWidth;
 
   useAssistantProfileScreenActions({
     displayName: vm.displayName,
@@ -36,6 +45,19 @@ export const ProfileScreen = (): React.JSX.Element => {
   });
   const scrollable = useAssistantScrollable();
 
+  const identity = (
+    <ProfileIdentity
+      displayName={vm.displayName}
+      handle={vm.handle}
+      bio={vm.bio}
+      photoUri={vm.photoUri}
+      isUploading={vm.isUploading}
+      onPickAvatar={vm.onPickAvatar}
+      onAddBio={vm.onEditProfile}
+      isCreator={vm.isCreator}
+    />
+  );
+
   return (
     <View style={[styles.root, { backgroundColor: colors.background, paddingTop: isWebShell ? ValueConstants.zero : insets.top }]}>
       {isWebShell ? null : <ProfileAppBar />}
@@ -44,28 +66,37 @@ export const ProfileScreen = (): React.JSX.Element => {
         contentContainerStyle={{ paddingBottom: isWebShell ? controlSizes.tabBar + spacing.xxl : spacing.xxl }}
         showsVerticalScrollIndicator={false}
       >
-        <ResponsiveContainer route="profile" gutter={false}>
-          <ProfileIdentity
-            displayName={vm.displayName}
-            handle={vm.handle}
-            bio={vm.bio}
-            photoUri={vm.photoUri}
-            isUploading={vm.isUploading}
-            onPickAvatar={vm.onPickAvatar}
-            onAddBio={vm.onEditProfile}
-            isCreator={vm.isCreator}
-          />
-
-          <ProfileStats stats={vm.stats} />
-
-          <ProfileActions onEditProfile={vm.onEditProfile} />
-          <ProfileShoppingListRow />
-          <ProfileAutomationsRow />
-
-          <View style={styles.settingsSections}>
-            <ProfileSettingsSections />
-          </View>
-        </ResponsiveContainer>
+        {isTwoColumn ? (
+          <ResponsiveContainer route="profileWide" gutter={false}>
+            <View style={styles.columns}>
+              <ProfileWebCard onSignOut={signOut.open}>
+                {identity}
+                <ProfileStats stats={vm.stats} isGrid />
+                <ProfileActions onEditProfile={vm.onEditProfile} />
+                <ProfilePremiumRow />
+                <ProfileChefRow />
+                <ProfileShoppingListRow />
+                <ProfileAutomationsRow />
+              </ProfileWebCard>
+              <View style={styles.rightColumn}>
+                <ProfileSettingsSections signOut={signOut} isWide />
+              </View>
+            </View>
+          </ResponsiveContainer>
+        ) : (
+          <ResponsiveContainer route="profile" gutter={false}>
+            {identity}
+            <ProfileStats stats={vm.stats} />
+            <ProfileActions onEditProfile={vm.onEditProfile} />
+            <ProfilePremiumRow />
+            <ProfileChefRow />
+            <ProfileShoppingListRow />
+            <ProfileAutomationsRow />
+            <View style={styles.settingsSections}>
+              <ProfileSettingsSections signOut={signOut} isWide={false} />
+            </View>
+          </ResponsiveContainer>
+        )}
       </ScrollView>
 
       <FeedbackDialog
@@ -86,6 +117,14 @@ const styles = StyleSheet.create({
   settingsSections: {
     marginTop: spacing.lg,
   },
+  columns: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: profileWebMetrics.columnGap,
+    paddingHorizontal: profileWebMetrics.columnGap,
+    paddingTop: profileWebMetrics.pageTop,
+  },
+  rightColumn: { flex: ValueConstants.one, minWidth: ValueConstants.zero },
 });
 
 export default ProfileScreen;

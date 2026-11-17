@@ -3,6 +3,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';
 import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { EdgeInsets } from 'react-native-safe-area-context';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -90,7 +91,7 @@ export const PromptPhase = ({
         >
           <Ionicons name="sparkles" size={iconSizes.illustration} color={colors.onOverlay} style={styles.heroBgIcon} />
           <View style={[styles.heroBadge, { backgroundColor: colors.gradientSurface, borderColor: colors.gradientBorder }]}>
-            <Ionicons name="restaurant" size={iconSizes.xxl} color={colors.onOverlay} />
+            <MaterialCommunityIcons name="chef-hat" size={iconSizes.xxl} color={colors.onOverlay} />
           </View>
           <ThemedText variant="title" style={[styles.heroTitle, { color: colors.onOverlay }]}>
             {t.createRecipe.promptHeadline}

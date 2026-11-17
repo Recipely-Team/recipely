@@ -11,7 +11,15 @@
  *   Raised 2026-11-14 from 1.95 to 1.98 MB gzip for the premium paywall (its screen,
  *   purchase flow and copy in 14 languages), then to 8.10 MB raw / 2.00 MB gzip
  *   for the limit dialog, the edit-screen language combo and the Siri hand-off
- *   that landed beside it (measured 8.02 MB raw, 1.98 MB gzip).
+ *   that landed beside it (measured 8.02 MB raw, 1.98 MB gzip). Raised
+ *   2026-11-17 to 8.20 MB raw for the chef (its drawing and animation data)
+ *   and the "Your chef" wardrobe screen in 14 languages (measured 8.11 MB raw).
+ * - **2026-11-17: languages load on demand on the web** (`locale-catalogues.web.ts`).
+ *   Fourteen catalogues were ~1.3 MB of everyone's download and every feature
+ *   added fourteen translations, so the budget failed three times in a day. The
+ *   budget now measures what a visitor loads — the entry bundle plus the largest
+ *   single on-demand chunk — measured 6.38 MB raw / 1.62 MB gzip for the entry;
+ *   the budget keeps ~10% headroom above entry plus one language.
  *
  * Usage: node scripts/assert-bundle-size.mjs dist
  */
@@ -19,7 +27,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-const BUDGET = { rawBytes: 8_100_000, gzipBytes: 2_000_000 };
+const BUDGET = { rawBytes: 7_200_000, gzipBytes: 1_850_000 };
 
 const dist = process.argv[2] ?? 'dist';
 const jsDir = path.join(dist, '_expo/static/js/web');
@@ -28,20 +36,28 @@ if (!fs.existsSync(jsDir)) {
   process.exit(1);
 }
 
-let raw = 0;
-let gzip = 0;
-for (const name of fs.readdirSync(jsDir).filter((file) => file.endsWith('.js'))) {
-  const bytes = fs.readFileSync(path.join(jsDir, name));
-  raw += bytes.length;
-  gzip += gzipSync(bytes, { level: 9 }).length;
-}
+// A visitor downloads the entry bundle plus ONE on-demand chunk (their language),
+// so the budget is the entry plus the largest of the others, not the sum of all.
+const sizes = fs
+  .readdirSync(jsDir)
+  .filter((file) => file.endsWith('.js'))
+  .map((name) => {
+    const bytes = fs.readFileSync(path.join(jsDir, name));
+    return { name, raw: bytes.length, gzip: gzipSync(bytes, { level: 9 }).length };
+  });
+const entries = sizes.filter((file) => file.name.startsWith('index-'));
+const lazy = sizes.filter((file) => !file.name.startsWith('index-'));
+const sum = (list, key) => list.reduce((total, file) => total + file[key], 0);
+const largest = (key) => lazy.reduce((max, file) => Math.max(max, file[key]), 0);
+const raw = sum(entries, 'raw') + largest('raw');
+const gzip = sum(entries, 'gzip') + largest('gzip');
 
 const mb = (n) => `${(n / 1_000_000).toFixed(2)} MB`;
 const over = [];
 if (raw > BUDGET.rawBytes) over.push(`raw ${mb(raw)} > ${mb(BUDGET.rawBytes)}`);
 if (gzip > BUDGET.gzipBytes) over.push(`gzip ${mb(gzip)} > ${mb(BUDGET.gzipBytes)}`);
 if (over.length > 0) {
-  console.error(`assert-bundle-size: the web JavaScript is over budget (${over.join(', ')}). Find what grew, or raise BUDGET with the reason (CLAUDE.md §29).`);
+  console.error(`assert-bundle-size: the web JavaScript a visitor loads is over budget (${over.join(', ')}). Find what grew, or raise BUDGET with the reason (CLAUDE.md §29).`);
   process.exit(1);
 }
 console.log(`assert-bundle-size: ${mb(raw)} raw, ${mb(gzip)} gzip — within budget`);

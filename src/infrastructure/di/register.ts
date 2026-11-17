@@ -44,6 +44,7 @@ import { AdsService } from '@infrastructure/ads/ads-service';
 import { IapSubscriptionStore } from '@infrastructure/subscriptions/iap-subscription-store';
 import { reactNativeIapModule } from '@infrastructure/subscriptions/react-native-iap-module';
 import { SubscriptionVerifierRepository } from '@infrastructure/subscriptions/subscription-verifier-repository';
+import { ChefLookRepository } from '@infrastructure/chef/chef-look-repository';
 import { OsAssistantBridge } from '@infrastructure/assistant/os/os-assistant-bridge';
 import { WindowPostureBridge } from '@infrastructure/display/window-posture-bridge';
 import { AssistantMessenger } from '@infrastructure/assistant/message/assistant-messenger';
@@ -184,6 +185,7 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
   container.register(TOKENS.MealPlanRepository, () => new MealPlanRepository(http));
   container.register(TOKENS.FridgeRepository, () => new FridgeRepository(http));
   container.register(TOKENS.SubscriptionVerifier, () => new SubscriptionVerifierRepository(http));
+  container.register(TOKENS.ChefLookRepository, () => new ChefLookRepository(http));
   container.register(TOKENS.UserProfileRepository, () => new UserProfileRepository(http));
   container.register(TOKENS.FeedbackRepository, () => new FeedbackRepository(http));
   container.register(TOKENS.AppVersionRepository, () => new AppVersionRepository(http, appBuild));
