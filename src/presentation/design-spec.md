@@ -3292,3 +3292,33 @@ Christmas `#14532D → #991B1B`, Summer `#E8870A → #BF360C`; an invalid colour
 **Admin calendar** — backend `infrastructure/admin/components/campaign-calendar.tsx`: UTC month grid,
 a bar per campaign spanning its days (gradient = its colours, dashed = inactive draft), region chips,
 ‹ Today ›, `+` on a day creates an inactive one-day draft and opens its edit form.
+
+## The chef — the assistant's character (2026-11-16)
+
+Source: Claude Design, Recipely project → `Board · Chef.html` and `src/chef-rig.jsx`. The owner chose
+direction **B "Mochi chef"** (an oversized cream head on a small bean body, tiny arms, an apricot hair
+tuft under the toque, big glossy eyes); A "Daifuku" and C "Apricot" stay on the board, not chosen.
+
+- **Where it shows.** Every assistant surface that drew the old mascot — launcher, mini bar, panel
+  header, transcript bubbles, orb — now draws the chef at **the same size and in the same place**
+  (`assistantMetrics.*Mascot`). The assistant never goes full screen for it.
+- **Frame.** Surfaces use the **bust** crop (viewBox `12 -10 216 216`, square). The whole character
+  (viewBox `0 -36 240 276`) is for the wardrobe and games.
+- **Mood per assistant state.** idle/connecting → idle · listening → listening (leans in, wide eyes,
+  aura pulse) · thinking → thinking (hand at chin, dots) · speaking → speaking (mouth cycles closed /
+  small / wide on an uneven 1.5 s rhythm, head bob) · working → working (stirs a little pot) ·
+  unavailable → sorry (droop, sweat drop). Also drawn and animated, for later surfaces: sleeping,
+  happy, hello, goodbye, surprised, confused, success.
+- **Motion.** Every loop is the board's CSS keyframes, one-to-one (duration, delay, easing, values):
+  squash-and-stretch on the body, the head following a beat later, the hat following the head.
+  Calm — nothing flashes; the fastest loop is the 0.75 s talk bob. Blink every 5.2 s.
+- **Reduce Motion / portraits.** Every part holds its pose; a speaking chef keeps its mouth half open
+  (`scale(.95, .62)`), so speaking still reads as speaking.
+- **Wardrobe.** Slots aura · hat · top · apron · accessory, catalogue and free/premium flags in
+  `@domain/chef/chef-catalogue`; colours in `chef-colors.ts`. Default look: peach aura, toque, chef
+  jacket, bib apron, no accessory (all free). The wardrobe screen and the saved look come next.
+- **Accessibility.** The chef is decorative to screen readers; the surface around it states the
+  assistant's status in words.
+- **Implementation.** `src/presentation/base/widgets/chef/`: `art/*-geometry.ts` build the drawing
+  as data, `motion/*-animation.ts` the loops, `render/` draws them with react-native-svg and
+  Reanimated (transform and opacity computed on the UI thread from one clock per chef).
