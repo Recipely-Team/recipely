@@ -144,6 +144,8 @@ export const NotificationsScreen = (): React.JSX.Element => {
         maxToRenderPerBatch={ListConstants.rowsPerBatch}
         windowSize={ListConstants.windowSize}
         {...scrollable}
+        // The list sits inside the width cap; a bar there would be drawn mid-page on the web.
+        showsVerticalScrollIndicator={false}
         sections={sections}
         keyExtractor={notifKey}
         renderItem={renderItem}
