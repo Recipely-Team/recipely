@@ -11,7 +11,9 @@
  *   Raised 2026-11-14 from 1.95 to 1.98 MB gzip for the premium paywall (its screen,
  *   purchase flow and copy in 14 languages), then to 8.10 MB raw / 2.00 MB gzip
  *   for the limit dialog, the edit-screen language combo and the Siri hand-off
- *   that landed beside it (measured 8.02 MB raw, 1.98 MB gzip).
+ *   that landed beside it (measured 8.02 MB raw, 1.98 MB gzip). Raised
+ *   2026-11-17 to 8.20 MB raw for the chef (its drawing and animation data)
+ *   and the "Your chef" wardrobe screen in 14 languages (measured 8.11 MB raw).
  *
  * Usage: node scripts/assert-bundle-size.mjs dist
  */
@@ -19,7 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-const BUDGET = { rawBytes: 8_100_000, gzipBytes: 2_000_000 };
+const BUDGET = { rawBytes: 8_200_000, gzipBytes: 2_000_000 };
 
 const dist = process.argv[2] ?? 'dist';
 const jsDir = path.join(dist, '_expo/static/js/web');
