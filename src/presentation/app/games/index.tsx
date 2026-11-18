@@ -22,8 +22,7 @@ import { GamesMetrics as M } from '@presentation/app/games/model/games-metrics';
  * The Games hub (Profile → Games, flag `games`): the chef's games as cards.
  *
  * @remarks
- * - **Composition only.** A card opens the game: full screen in the app on phones, a new tab on
- *   the game's own origin on the web (`useOpenGame`).
+ * - **Composition only.** A card opens the game full screen inside the app (`useOpenGame`).
  * - **Phone:** one column. **Wide:** two.
  */
 export const GamesScreen = (): React.JSX.Element => {
