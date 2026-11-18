@@ -15,6 +15,7 @@ import { ProfileSettingsSections } from '@presentation/app/profile/body/profile-
 import { ProfileAutomationsRow } from '@presentation/app/profile/body/profile-automations-row';
 import { ProfileShoppingListRow } from '@presentation/app/profile/body/profile-shopping-list-row';
 import { ProfileChefRow } from '@presentation/app/profile/body/profile-chef-row';
+import { ProfileGamesRow } from '@presentation/app/profile/body/profile-games-row';
 import { ProfilePremiumRow } from '@presentation/app/profile/body/profile-premium-row';
 import { ProfileWebCard } from '@presentation/app/profile/body/profile-web-card';
 import { useSignOutFlow } from '@presentation/app/profile/hooks/use-sign-out-flow';
@@ -75,6 +76,7 @@ export const ProfileScreen = (): React.JSX.Element => {
                 <ProfileActions onEditProfile={vm.onEditProfile} />
                 <ProfilePremiumRow />
                 <ProfileChefRow />
+                <ProfileGamesRow />
                 <ProfileShoppingListRow />
                 <ProfileAutomationsRow />
               </ProfileWebCard>
@@ -90,6 +92,7 @@ export const ProfileScreen = (): React.JSX.Element => {
             <ProfileActions onEditProfile={vm.onEditProfile} />
             <ProfilePremiumRow />
             <ProfileChefRow />
+            <ProfileGamesRow />
             <ProfileShoppingListRow />
             <ProfileAutomationsRow />
             <View style={styles.settingsSections}>

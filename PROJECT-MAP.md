@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2620 source files.
+[architecture.md](architecture.md). 2640 source files.
 
 ## Layers
 
@@ -16,7 +16,7 @@ Never upward. Exceptions: `infrastructure/constants/*` is importable anywhere;
 
 ## Routes — `src/presentation/app/<segment>/index.tsx`
 
-`ai-generate` · `automations` · `chef` · `create-recipe` · `creators` · `diary` · `edit-profile` · `forgot-password` · `fridge` · `import-recipe` · `instagram-connected` · `login` · `my-recipes` · `notifications` · `onboarding` · `premium` · `profile` · `recipes` · `register` · `reset-password` · `settings` · `shopping-list` · `verify-code`
+`ai-generate` · `automations` · `chef` · `create-recipe` · `creators` · `diary` · `edit-profile` · `forgot-password` · `fridge` · `games` · `import-recipe` · `instagram-connected` · `login` · `my-recipes` · `notifications` · `onboarding` · `premium` · `profile` · `recipes` · `register` · `reset-password` · `settings` · `shopping-list` · `verify-code`
 
 Nested detail pages: `creators/[…]`, `recipes/[…]`.
 Each page folder holds `body/ items/ sheets/ hooks/ model/` (+ `shared/` when
@@ -76,6 +76,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `favorites/` _(5)_
 - `feedback/` _(3)_
 - `fridge/` _(5)_
+- `games/` _(3)_
 - `i18n/` _(5)_
 - `instagram/` — activity, connect, rules, stats _(37)_
 - `likes/` _(5)_
@@ -100,7 +101,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `campaigns/` _(6)_
 - `chef/` — dtos _(3)_
 - `comments/` — dtos _(3)_
-- `constants/` — analytics, api _(22)_
+- `constants/` — analytics, api _(23)_
 - `creators/` — dtos _(14)_
 - `crypto/` _(3)_
 - `device/` _(8)_
@@ -148,7 +149,7 @@ locale list `application/i18n/locale-constants.ts`.
 - `errors/` — Failure → user-facing copy/severity lookups _(9)_
 - `feedback/` — toast store, host and helpers _(10)_
 - `forms/` — shared field limits _(1)_
-- `hooks/` (accessibility, ads, assistant, auth, chef, diary, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(126)_
+- `hooks/` (accessibility, ads, assistant, auth, chef, diary, games, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(128)_
 - `responsive/` (fold) — breakpoints, LayoutProvider, viewport metrics _(13)_
 - `taxonomy/` — cuisine/category/difficulty display vocabulary _(6)_
 - `test-support/` — render harness for component tests _(8)_
@@ -189,4 +190,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: 5e7b5e5f78c8db5d -->
+<!-- fingerprint: 2c6d360cb8bdb982 -->

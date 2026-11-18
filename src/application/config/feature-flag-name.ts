@@ -9,4 +9,5 @@ export const FeatureFlagName = {
   MealPlanner: 'mealPlanner',
   FridgeToRecipe: 'fridgeToRecipe',
   AppAttestation: 'appAttestation',
+  Games: 'games',
 } as const satisfies Record<string, keyof typeof FeatureFlags>;
