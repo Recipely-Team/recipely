@@ -63,3 +63,52 @@ post-processing. Target 60 fps on mid phones; measure on a real device before sh
 - Bain — Gamer Survey 2026: https://www.bain.com/insights/gamer-survey-the-end-of-the-average-gamer-gaming-report-2026/
 - itch.io — top Three.js games: https://itch.io/games/top-rated/made-with-threejs
 - Utsubo — 100 Three.js tips (2026): https://www.utsubo.com/blog/threejs-best-practices-100-tips
+
+## Round 2 (2026-11-19): what makes a good game, and the next games
+
+### Principles to build by
+
+| Principle | What the sources say | How our games follow it |
+|---|---|---|
+| Short sessions | Design for 30–90 s bursts, with longer arcs for players who stay; players quit when sessions feel demanding or unfinished | Catch & Cook rounds ~1–2 min; Tiny Diner days 90–120 s; Kitchen Dash levels 2–4 min with checkpoints |
+| Interruption-safe | Pause cleanly on notifications; let players shelve progress without penalty | Every game pauses on `visibilitychange` and on the host's `pause`; the app sends `pause` when it goes to background |
+| First session decides | The best tutorial gets the player playing immediately | Tiny Diner Day 1 guide arrow; Kitchen Dash Level 1 teaches one idea per section |
+| Juice serves the mechanic | Feedback should reinforce core actions, tuned to the feeling wanted, not maximised | Squash/stretch on jumps and catches, sizzle + ring on the grill, haptics only on success/fail |
+| Visible progress loop | "Generate → merge → fulfil → unlock" with constant feedback is what makes merge games stick | Tiny Diner savings + upgrades; next: a shared Chef's Diner meta |
+| Fairness | Every reachable thing must be reachable; physics must not glitch (shaking trays, endless springs were real bugs we fixed) | Level checks in tests, physics regression tests, bot playthroughs |
+| No aggressive ads in the loop | Aggressive ad monetisation is a top churn reason in merge/puzzle reviews | Games stay ad-free; value goes back to Recipely (premium days, capped by the backend) |
+
+### What award juries praised in 2026
+
+Apple Design Awards 2026 games: *Is This Seat Taken?* (cozy logic puzzles about everyday situations — Delight & Fun),
+*Pine Hearts* (feel-good, accessible, no pressure — Inclusivity), *Blue Prince* (layered mystery puzzles — Innovation),
+*Sago Mini Jinja's Garden* (planting, harvesting and cooking with simple swipes — Interaction). The pattern: everyday
+themes, gentle pressure, one clear verb, accessible to every skill level. Cooking fits all four.
+
+### Cooking inside food apps
+
+Food brands have used mini games for years (Domino's *Pizza Hero*: make a pizza from scratch; Bite Squad: catch
+falling food for discounts). Newer recipe apps lean on habit: streaks, XP and a kitchen that fills one object per
+milestone (Crumble), or a daily cooking word puzzle (CoChefy). Thin content gets punished (*Ratatouille: Food Frenzy*).
+
+### Next games, ranked
+
+| # | Game | Mechanic (genre, not a copy) | Why |
+|---|---|---|---|
+| 4 | **Recipe of the Day** | A daily puzzle: put a real Recipely recipe's steps and ingredients in order; one per day, streak | Daily puzzles are the proven habit loop inside non-game apps (LinkedIn Games, NYT); ties play to real recipes |
+| 5 | **Kitchen Drop** | Drop-and-merge physics: two of the same ingredient merge into the next (tomato → sauce → pizza…) | Drop-and-merge is the most-praised merge style; one-thumb; satisfying physics |
+| 6 | **Pantry Sort** | Sort ingredients onto shelves until each shelf holds one kind | Sort puzzles are a top casual trend; calm, no timer; fits the cozy lane |
+| — | **Chef's Diner (meta)** | One diner every game decorates with what you earn | The "visible progress" layer that keeps players across games |
+
+Sources (round 2):
+- Studio playbook, session design: https://sunstrikestudios.com/en/blog/mastering_mobile_game_design_in_2025/
+- Session design over graphics: https://amourvert.com/articles/mobile-gaming-in-2026-why-session-design-will-matter-more-than-graphics
+- GameAnalytics on juice: https://www.gameanalytics.com/blog/squeezing-more-juice-out-of-your-game-design
+- Game feel and emotion (ACM): https://dl.acm.org/doi/10.1145/3723498.3723808
+- Designing for engagement: https://www.gamedeveloper.com/design/getting-and-keeping-players-designing-for-engagement
+- 2026 Apple Design Award winners: https://9to5mac.com/2026/06/02/apple-reveals-apple-design-awards-app-and-game-winners-for-2026/
+- Merge games love and hate: https://wellgames.com/news/merge-games-love-and-hate-713562/
+- Merge games tested (Jan 2026): https://www.fightmatrix.com/2026/02/23/top-10-merge-games-january-2026/
+- Gamified cooking app (Crumble): https://crumble.me/guides/gamified-cooking-app
+- CoChefy daily cooking game: https://www.10grounds.com/blog/feature-focus-how-cochefys-daily-cooking-game-drives-habit-building-and-engagement
+- Food brand gamification: https://www.smartico.ai/blog-post/gamified-innovations-reshaping-culinary-world
