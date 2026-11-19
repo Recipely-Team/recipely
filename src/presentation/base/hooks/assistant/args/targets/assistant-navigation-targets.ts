@@ -48,6 +48,14 @@ export const ASSISTANT_NAVIGATION_TARGETS = {
   // The Games hub: "open games", "let's play a game".
   games: RoutePaths.games,
   play: RoutePaths.games,
+  // Cook from my fridge: "what can I cook with what I have", "scan my fridge".
+  fridge: RoutePaths.fridge,
+  // The shopping list: "open my shopping list", "what do I need to buy".
+  shoppingList: RoutePaths.shoppingList,
+  shopping: RoutePaths.shoppingList,
+  // The Chefs tab — other cooks' profiles (not `chef`, which is the user's own chef).
+  chefs: RoutePaths.creators,
+  creators: RoutePaths.creators,
 } as const satisfies Readonly<Record<string, string>>;
 
 /** A screen the assistant can be asked for, by the name the model is given. */
