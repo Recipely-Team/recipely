@@ -20,6 +20,8 @@ import { GameFrame } from '@presentation/app/games/play/body/game-frame';
 import type { GameToHost } from '@presentation/app/games/play/model/game-to-host';
 import { useGameOrientation } from '@presentation/app/games/play/hooks/use-game-orientation';
 import { useGameLaunchUrl } from '@presentation/app/games/play/hooks/use-game-launch-url';
+import { useGameLoadTimeout } from '@presentation/app/games/play/hooks/use-game-load-timeout';
+import { GamesMetrics as M } from '@presentation/app/games/model/games-metrics';
 
 /**
  * One game, full screen (Games hub → Play).
@@ -32,6 +34,7 @@ import { useGameLaunchUrl } from '@presentation/app/games/play/hooks/use-game-la
  *   player from Recipely. The frame is a WebView on phones and an iframe on the web; Game Kit v1
  *   carries `ready` → `launch` (locale, sound), `exit` and `haptic`.
  * - **Orientation:** landscape games turn the phone (`useGameOrientation`), portrait ones don't.
+ * - **Never stuck loading:** a game that is not ready in `loadTimeoutMs` shows the retry.
  * - **Always closable:** a close button sits over the game in the safe area.
  */
 export const GamePlayScreen = (): React.JSX.Element => {
@@ -56,6 +59,7 @@ export const GamePlayScreen = (): React.JSX.Element => {
   const phase = isUnknown ? 'failed' : loadPhase;
   useGameOrientation(entry?.orientation ?? 'portrait');
   const launchUrl = useGameLaunchUrl(entry?.id ?? null, entry?.url ?? null);
+  useGameLoadTimeout(launchUrl !== null && phase === 'loading', reloadKey, M.loadTimeoutMs, () => setPhase('failed'));
   const close = (): void => (router.canGoBack() ? router.back() : router.replace(RoutePaths.games));
   const launch = { kitVersion: 1, gameId: entry?.id ?? CharConstants.empty, locale, chef: look, settings: { sound: true, haptics: true } };
   const onMessage = (m: GameToHost): void => {

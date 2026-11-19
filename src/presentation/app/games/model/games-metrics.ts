@@ -6,4 +6,6 @@ export const GamesMetrics = {
   coverFadeMs: 180,
   /** A wide window shows the cards in two columns. */
   columnsWide: 2,
+  /** A game that has not said `ready` by then is shown as failed, with a retry (a blocked frame never errors). */
+  loadTimeoutMs: 20_000,
 } as const;

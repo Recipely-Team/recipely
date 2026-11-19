@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2659 source files.
+[architecture.md](architecture.md). 2660 source files.
 
 ## Layers
 
@@ -192,4 +192,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: 3f1e23f0981f8c87 -->
+<!-- fingerprint: 509fcb1abbc07930 -->
