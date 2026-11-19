@@ -22,12 +22,12 @@ import { FeatureAvailability } from '@application/config/feature-availability';
  *   `monitor` (2026-10-25); production follows through the admin panel once its
  *   server is in `monitor` too (docs/security.md §Attestation).
  * - `games`: the Games hub (Profile → Games) that opens the chef's web games in a WebView.
- *   Dev only until the hub is designed in Claude Design and the games pass a real-device test.
+ *   On since the owner chose to release it (2026-11-19); the admin panel can still turn it off.
  */
 export const FeatureFlags = {
   instagramAutomations: FeatureAvailability.DevOnly,
   mealPlanner: FeatureAvailability.On,
   fridgeToRecipe: FeatureAvailability.On,
   appAttestation: FeatureAvailability.DevOnly,
-  games: FeatureAvailability.DevOnly,
+  games: FeatureAvailability.On,
 } as const;
