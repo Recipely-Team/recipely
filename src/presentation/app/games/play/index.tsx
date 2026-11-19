@@ -17,13 +17,16 @@ import { GameEntries } from '@presentation/app/games/shared/game-entries';
 import { GameFrame } from '@presentation/app/games/play/body/game-frame';
 import type { GameToHost } from '@presentation/app/games/play/model/game-to-host';
 import { useGameOrientation } from '@presentation/app/games/play/hooks/use-game-orientation';
+import { useGameLaunchUrl } from '@presentation/app/games/play/hooks/use-game-launch-url';
 
 /**
  * One game, full screen (Games hub → Play).
  *
  * @remarks
- * - **Composition only.** The frame is a WebView on phones and an iframe on the web; both speak
- *   Game Kit v1 (`ready` → `launch` with the chef look, locale and sound setting; `exit`, `haptic`).
+ * - **Composition only.** The game opens at its own origin with a Recipely game token (signed in)
+ *   and the device's guest id in the fragment (`useGameLaunchUrl`); the game's server reads the
+ *   player from Recipely. The frame is a WebView on phones and an iframe on the web; Game Kit v1
+ *   carries `ready` → `launch` (locale, sound), `exit` and `haptic`.
  * - **Orientation:** landscape games turn the phone (`useGameOrientation`), portrait ones don't.
  * - **Always closable:** a close button sits over the game in the safe area.
  */
@@ -40,6 +43,7 @@ export const GamePlayScreen = (): React.JSX.Element => {
   const [reloadKey, setReloadKey] = useState(ValueConstants.zero);
   const [phase, setPhase] = useState<'loading' | 'playing' | 'failed'>('loading');
   useGameOrientation(entry.link.orientation);
+  const launchUrl = useGameLaunchUrl(entry.link.id, entry.link.url);
   const close = (): void => (router.canGoBack() ? router.back() : router.replace(RoutePaths.games));
   const launch = { kitVersion: 1, gameId: entry.link.id, locale, chef: look, settings: { sound: true, haptics: true } };
   const onMessage = (m: GameToHost): void => {
@@ -62,7 +66,7 @@ export const GamePlayScreen = (): React.JSX.Element => {
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <StatusBar hidden />
-      <GameFrame url={entry.link.url} launch={launch} reloadKey={reloadKey} onMessage={onMessage} onLoadError={() => setPhase('failed')} />
+      {launchUrl !== null ? <GameFrame url={launchUrl} launch={launch} reloadKey={reloadKey} onMessage={onMessage} onLoadError={() => setPhase('failed')} /> : null}
       {phase !== 'playing' ? (
         <View style={[styles.cover, { backgroundColor: colors.background }]} accessibilityLiveRegion="polite">
           {phase === 'loading' ? (

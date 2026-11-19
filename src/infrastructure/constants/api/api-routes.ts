@@ -4,6 +4,10 @@
  * encodeURIComponent their segments, matching the former inline templates.
  */
 export const ApiRoutes = {
+  games: {
+    /** POST: a 10-minute token the game's own server verifies (signed in only). */
+    session: (gameId: string): string => `/games/${encodeURIComponent(gameId)}/session`,
+  },
   auth: {
     login: '/auth/login',
     register: '/auth/register',

@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2639 source files.
+[architecture.md](architecture.md). 2647 source files.
 
 ## Layers
 
@@ -45,6 +45,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `feedback/` _(4)_
 - `flags/` _(1)_
 - `fridge/` — ideas, scan _(13)_
+- `games/` _(2)_
 - `i18n/` _(1)_
 - `instagram/` — activity, connect, dm, stats _(33)_
 - `likes/` _(1)_
@@ -76,7 +77,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `favorites/` _(5)_
 - `feedback/` _(3)_
 - `fridge/` _(5)_
-- `games/` _(3)_
+- `games/` _(6)_
 - `i18n/` _(5)_
 - `instagram/` — activity, connect, rules, stats _(37)_
 - `likes/` _(5)_
@@ -115,6 +116,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `firebase/` _(7)_
 - `flags/` _(2)_
 - `fridge/` — dtos, read, write _(11)_
+- `games/` — dtos _(2)_
 - `i18n/` _(1)_
 - `instagram/` — dtos, read, stats, write _(27)_
 - `integrity/` — dtos _(9)_
@@ -190,4 +192,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: fbd8f3e7f02c7c32 -->
+<!-- fingerprint: dcb4556e49c11626 -->

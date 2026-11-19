@@ -19,6 +19,7 @@ const post = (msg: string): string => `window.postMessage(${JSON.stringify(msg)}
  */
 export const GameFrame = ({ url, launch, reloadKey, onMessage, onLoadError }: GameFrameProps): React.JSX.Element => {
   const ref = useRef<WebView>(null);
+  const origin = new URL(url).origin;
   useEffect(() => {
     const sub = AppState.addEventListener('change', (s) => {
       if (s !== 'active') ref.current?.injectJavaScript(post(hostMessage('pause')));
@@ -37,8 +38,8 @@ export const GameFrame = ({ url, launch, reloadKey, onMessage, onLoadError }: Ga
       ref={ref}
       source={{ uri: url }}
       style={styles.web}
-      originWhitelist={[url]}
-      onShouldStartLoadWithRequest={(r) => r.url.startsWith(url)}
+      originWhitelist={[origin]}
+      onShouldStartLoadWithRequest={(r) => r.url.startsWith(origin)}
       setSupportMultipleWindows={false}
       javaScriptEnabled
       domStorageEnabled

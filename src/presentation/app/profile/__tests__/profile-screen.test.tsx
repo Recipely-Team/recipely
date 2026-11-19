@@ -158,7 +158,7 @@ const renderProfile = (
     chefStore: defaultChefStore(),
     premiumStore: freePremiumStore(),
     // The Games row asks its flag on mount; off here, so the row renders nothing.
-    gamesStore: configureGamesStore({ isEnabled: () => Promise.resolve(false) }),
+    gamesStore: configureGamesStore({ isEnabled: () => Promise.resolve(false), openSession: { execute: jest.fn() } as never, guestId: { execute: jest.fn() } as never }),
   } as unknown as ApplicationStores;
 
   return renderComponent(

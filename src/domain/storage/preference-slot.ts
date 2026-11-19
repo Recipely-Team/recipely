@@ -13,6 +13,8 @@ export const PreferenceSlot = {
   FirstOpenAt: 'firstOpenAt',
   /** Until when "Not now" keeps the optional update prompt away (epoch ms). */
   UpdateSnoozedUntil: 'updateSnoozedUntil',
+  /** This device's guest id in the games (random UUID), so a guest's progress follows the device. */
+  GameGuestId: 'gameGuestId',
 } as const;
 
 export type PreferenceSlotType = (typeof PreferenceSlot)[keyof typeof PreferenceSlot];
