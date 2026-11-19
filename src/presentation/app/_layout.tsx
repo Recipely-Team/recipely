@@ -183,7 +183,7 @@ const RootStack = (): React.JSX.Element => {
         <Stack.Screen name="premium/index" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="chef/index" options={{ headerShown: false }} />
         <Stack.Screen name="games/index" options={{ headerShown: false }} />
-        <Stack.Screen name="games/play/index" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="games/play/index" options={{ headerShown: false, gestureEnabled: false, animation: 'none' }} />
         <Stack.Screen name="forgot-password/index" options={{ headerShown: false }} />
         <Stack.Screen name="reset-password/index" options={{ headerShown: false }} />
         <Stack.Screen name="ai-generate/index" options={{ headerShown: false }} />
