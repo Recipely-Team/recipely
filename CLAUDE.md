@@ -105,7 +105,7 @@ details: the `pr-flow` skill.
 3. **Quality gate** — all must pass: `npm run lint`, `npx tsc --noEmit`, `npx jest --ci --coverage` (CI's command — plain `npx jest` skips the coverage minimums), `npm run check:structure`. Work is never "done" with a red gate. **Coverage only goes up**: the per-layer minimums in `package.json` sit just under the measured numbers; a PR that adds tests raises them, none lowers them.
 4. **`code-reviewer` must approve** before merge. If it requests changes, loop back to the developer agent; never merge over a blocked review.
 5. **Push and open a PR → `dev`**: `git push -u origin <branch>` then `gh pr create --base dev …`.
-6. **Merge to `dev`**: `gh pr merge <pr> --squash --delete-branch`, then `git checkout dev && git pull` — only once CI is green.
+6. **Merge to `dev`**: `gh pr merge <pr> --auto --squash --delete-branch` (merges itself on green), then `git checkout dev && git pull` — only once CI is green. **Never poll CI** (`--watch`, loops): the owner's GitHub account was suspended twice in Nov 2026 for automated activity. Fewer, bigger PRs; a day's GitHub writes stay in single digits. Limits for every outside service: `~/.claude/docs/third-party-limits.md`, enforced by the `github-guard` / `services-guard` hooks.
 7. **Report** the PR # and the merged commit. Stop.
 
 **Dev mobile builds are opt-in**: never put a dev-build marker in a PR title or dispatch a dev
