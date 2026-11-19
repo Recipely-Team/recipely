@@ -8,4 +8,6 @@ export const GamesMetrics = {
   columnsWide: 2,
   /** A game that has not said `ready` by then is shown as failed, with a retry (a blocked frame never errors). */
   loadTimeoutMs: 20_000,
+  /** The landscape turn waits until the player is on screen: iOS dropped a screen turned mid-appearance. */
+  orientationDelayMs: 350,
 } as const;
