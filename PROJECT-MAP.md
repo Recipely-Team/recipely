@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2647 source files.
+[architecture.md](architecture.md). 2659 source files.
 
 ## Layers
 
@@ -45,7 +45,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `feedback/` _(4)_
 - `flags/` _(1)_
 - `fridge/` — ideas, scan _(13)_
-- `games/` _(2)_
+- `games/` _(5)_
 - `i18n/` _(1)_
 - `instagram/` — activity, connect, dm, stats _(33)_
 - `likes/` _(1)_
@@ -77,7 +77,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `favorites/` _(5)_
 - `feedback/` _(3)_
 - `fridge/` _(5)_
-- `games/` _(6)_
+- `games/` — states _(12)_
 - `i18n/` _(5)_
 - `instagram/` — activity, connect, rules, stats _(37)_
 - `likes/` _(5)_
@@ -102,7 +102,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `campaigns/` _(6)_
 - `chef/` — dtos _(3)_
 - `comments/` — dtos _(3)_
-- `constants/` — analytics, api _(23)_
+- `constants/` — analytics, api _(22)_
 - `creators/` — dtos _(14)_
 - `crypto/` _(3)_
 - `device/` _(8)_
@@ -116,7 +116,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `firebase/` _(7)_
 - `flags/` _(2)_
 - `fridge/` — dtos, read, write _(11)_
-- `games/` — dtos _(2)_
+- `games/` — dtos _(6)_
 - `i18n/` _(1)_
 - `instagram/` — dtos, read, stats, write _(27)_
 - `integrity/` — dtos _(9)_
@@ -154,7 +154,7 @@ locale list `application/i18n/locale-constants.ts`.
 - `hooks/` (accessibility, ads, assistant, auth, chef, diary, games, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(128)_
 - `responsive/` (fold) — breakpoints, LayoutProvider, viewport metrics _(13)_
 - `taxonomy/` — cuisine/category/difficulty display vocabulary _(6)_
-- `test-support/` — render harness for component tests _(8)_
+- `test-support/` — render harness for component tests _(9)_
 - `theme/` (colors, context, tokens) — design tokens, palettes, active-theme context _(54)_
 - `timers/` — timer control helpers _(9)_
 - `utils/` (diary, instagram, meal-plan, subscriptions) — small pure helpers _(37)_
@@ -192,4 +192,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: dcb4556e49c11626 -->
+<!-- fingerprint: 3f1e23f0981f8c87 -->

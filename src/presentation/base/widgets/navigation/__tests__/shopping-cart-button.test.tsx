@@ -18,6 +18,7 @@ jest.mock('@presentation/bootstrap/use-stores', () => {
     useStores: jest.fn(() => ({
       shoppingListStore,
       authStore: mockStoreReading(() => ({ state: { status: mockGuest ? 'unauthenticated' : 'authenticated' } })),
+      gamesStore: mockStoreReading(() => ({ availability: 'off', checkAvailability: async () => undefined })),
     })),
   };
 });

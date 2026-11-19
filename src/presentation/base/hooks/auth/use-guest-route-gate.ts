@@ -7,6 +7,8 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 import type { SignInPromptSheetProps } from '@presentation/base/widgets/sheets/sign-in-prompt-sheet';
 import { RoutePaths } from '@presentation/base/constants';
 import { useTranslations } from '@presentation/i18n';
+import { GamesAvailability } from '@application/games/games-availability';
+import { useGamesAvailability } from '@presentation/base/hooks/games/use-games-availability';
 
 interface GuestRouteGate {
   /**
@@ -48,6 +50,8 @@ const guestReasonFor = (t: TranslationsType, path: string): string | undefined =
  * - **Guest-first launch is unchanged.** Browsing stays open to everyone (App
  *   Review 5.1.1(v)); only the four account pages ask. The auth guard remains
  *   the safety net for deep links into them.
+ * - **Games stay open to guests.** On Profile — the only place the Games hub is
+ *   listed — the sheet adds a "Play games" link while the `games` flag is on.
  * - **Only a settled guest is asked.** While the session is still hydrating the
  *   press navigates as before, so a signed-in user is never shown the sheet.
  */
@@ -57,6 +61,7 @@ export const useGuestRouteGate = (): GuestRouteGate => {
   const { authStore } = useStores();
   const isGuest = useStore(authStore, (s) => s.state.status === StoreStatus.Unauthenticated);
   const [pending, setPending] = useState<string | null>(null);
+  const isGamesOn = useGamesAvailability() === GamesAvailability.On;
 
   const open = useCallback(
     (path: string, navigate: (path: string) => void): void => {
@@ -82,6 +87,16 @@ export const useGuestRouteGate = (): GuestRouteGate => {
     prompt: {
       visible: pending !== null,
       message: pending !== null ? guestReasonFor(t, pending) : undefined,
+      extra:
+        pending === RoutePaths.profile && isGamesOn
+          ? {
+              label: t.signInPrompt.playGames,
+              onPress: () => {
+                setPending(null);
+                router.push(RoutePaths.games);
+              },
+            }
+          : undefined,
       onClose,
       onSignIn,
     },

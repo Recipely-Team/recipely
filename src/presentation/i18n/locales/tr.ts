@@ -1398,6 +1398,7 @@ export const tr: TranslationsType = {
     profile: "Profilini, hatırlatıcılarını ve ayarlarını görmek için giriş yap.",
     notifications: "Bildirimlerini görmek için giriş yap.",
     cta: 'Giriş yap',
+    playGames: "Oyun oyna",
   },
   register: {
     title: 'Hesap oluştur',
@@ -2231,9 +2232,7 @@ export const tr: TranslationsType = {
     loading: "Oyun yükleniyor…",
     offline: "Oyun yüklenemedi. Bağlantını kontrol edip tekrar dene.",
     retry: "Tekrar dene",
-    kitchenDash: { name: "Kitchen Dash", blurb: "Koş, zıpla ve tarifin malzemelerini topla. Üç bölüm.", kind: "Platform" },
-    catchAndCook: { name: "Catch & Cook", blurb: "Siparişin istediğini yakala, huysuz filizlerden kaç.", kind: "Arcade" },
-    tinyDiner: { name: "Tiny Diner", blurb: "Sıcacık 3B bir lokantada ızgara yap, doğra ve servis et.", kind: "3B yemek" },
+    empty: "Şu an oyun yok. Yakında tekrar bak.",
   },
   chef: {
     title: "Şefin",

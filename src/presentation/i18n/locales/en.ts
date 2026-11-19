@@ -1406,6 +1406,7 @@ export const en = {
     profile: "Sign in to see your profile, reminders and settings.",
     notifications: "Sign in to see your notifications.",
     cta: 'Sign In',
+    playGames: "Play games",
   },
   register: {
     title: 'Create account',
@@ -2271,9 +2272,7 @@ export const en = {
     loading: "Loading the game…",
     offline: "The game couldn't load. Check your connection and try again.",
     retry: "Try again",
-    kitchenDash: { name: "Kitchen Dash", blurb: "Run, jump and collect the recipe's ingredients. Three levels.", kind: "Platformer" },
-    catchAndCook: { name: "Catch & Cook", blurb: "Catch what the order needs, dodge the grumpy sprouts.", kind: "Arcade" },
-    tinyDiner: { name: "Tiny Diner", blurb: "Grill, chop and serve your guests in a cozy 3D diner.", kind: "3D cooking" },
+    empty: "No games right now. Check back soon.",
   },
   chef: {
     title: "Your chef",

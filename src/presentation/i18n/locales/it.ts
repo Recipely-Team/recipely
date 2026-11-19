@@ -1394,6 +1394,7 @@ export const it = {
     profile: "Accedi per vedere il tuo profilo, i promemoria e le impostazioni.",
     notifications: "Accedi per vedere le tue notifiche.",
     cta: 'Accedi',
+    playGames: "Gioca",
   },
   register: {
     title: 'Crea account',
@@ -2227,9 +2228,7 @@ export const it = {
     loading: "Caricamento del gioco…",
     offline: "Impossibile caricare il gioco. Controlla la connessione e riprova.",
     retry: "Riprova",
-    kitchenDash: { name: "Kitchen Dash", blurb: "Corri, salta e raccogli gli ingredienti della ricetta. Tre livelli.", kind: "Platform" },
-    catchAndCook: { name: "Catch & Cook", blurb: "Prendi ciò che serve all'ordine, evita i germogli brontoloni.", kind: "Arcade" },
-    tinyDiner: { name: "Tiny Diner", blurb: "Griglia, taglia e servi i clienti in un accogliente diner 3D.", kind: "Cucina 3D" },
+    empty: "Nessun gioco al momento. Torna presto.",
   },
   chef: {
     title: "Il tuo chef",

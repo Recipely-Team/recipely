@@ -1390,6 +1390,7 @@ export const ko: TranslationsType = {
     profile: "프로필, 알림 설정, 환경설정을 보려면 로그인해 주세요.",
     notifications: "알림을 보려면 로그인해 주세요.",
     cta: '로그인',
+    playGames: "게임하기",
   },
   register: {
     title: '계정 만들기',
@@ -2223,9 +2224,7 @@ export const ko: TranslationsType = {
     loading: "게임을 불러오는 중…",
     offline: "게임을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
     retry: "다시 시도",
-    kitchenDash: { name: "Kitchen Dash", blurb: "달리고 점프하며 레시피 재료를 모으세요. 3개 레벨.", kind: "플랫포머" },
-    catchAndCook: { name: "Catch & Cook", blurb: "주문에 필요한 재료를 받고 심술궂은 새싹은 피하세요.", kind: "아케이드" },
-    tinyDiner: { name: "Tiny Diner", blurb: "아늑한 3D 식당에서 굽고, 썰고, 손님에게 대접하세요.", kind: "3D 요리" },
+    empty: "지금은 게임이 없어요. 곧 다시 확인해 주세요.",
   },
   chef: {
     title: "나의 셰프",

@@ -64,4 +64,17 @@ describe('SignInPromptSheet', () => {
       renderComponent(<SignInPromptSheet visible={false} onClose={jest.fn()} onSignIn={onSignIn} />),
     ).not.toThrow();
   });
+
+  it('draws an extra text link under Sign In and calls it on press', () => {
+    const onPress = jest.fn();
+    const { root } = renderComponent(<SignInPromptSheet visible onClose={jest.fn()} onSignIn={jest.fn()} extra={{ label: 'Play games', onPress }} />);
+    const link = root.find((node) => node.props['accessibilityLabel'] === 'Play games' && typeof node.props['onPress'] === 'function');
+    act(() => (link.props['onPress'] as () => void)());
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('draws no extra link unless one is given', () => {
+    const { root } = renderComponent(<SignInPromptSheet visible onClose={jest.fn()} onSignIn={jest.fn()} />);
+    expect(root.findAll((node) => node.props['accessibilityLabel'] === 'Play games')).toHaveLength(0);
+  });
 });

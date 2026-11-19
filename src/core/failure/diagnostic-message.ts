@@ -181,6 +181,9 @@ export const DiagnosticMessage = {
     foodSourceInvalid: (raw: string): string => `Not a food source: ${raw}`,
     foodKindInvalid: (raw: string): string => `Not a food kind: ${raw}`,
   },
+  games: {
+    invalidCatalogItem: 'Game catalogue row is missing its id, name or https url',
+  },
   fridge: {
     noPhotos: 'A fridge scan needs at least one photo',
     tooManyPhotos: 'A fridge scan takes at most 3 photos',

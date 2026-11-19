@@ -1394,6 +1394,7 @@ export const id = {
     profile: "Masuk untuk melihat profil, pengingat, dan pengaturan Anda.",
     notifications: "Masuk untuk melihat notifikasi Anda.",
     cta: 'Masuk',
+    playGames: "Main game",
   },
   register: {
     title: 'Buat akun',
@@ -2227,9 +2228,7 @@ export const id = {
     loading: "Memuat game…",
     offline: "Game tidak bisa dimuat. Periksa koneksimu lalu coba lagi.",
     retry: "Coba lagi",
-    kitchenDash: { name: "Kitchen Dash", blurb: "Lari, lompat, dan kumpulkan bahan resepnya. Tiga level.", kind: "Platformer" },
-    catchAndCook: { name: "Catch & Cook", blurb: "Tangkap yang dibutuhkan pesanan, hindari kecambah yang cemberut.", kind: "Arcade" },
-    tinyDiner: { name: "Tiny Diner", blurb: "Panggang, potong, dan sajikan untuk tamu di restoran 3D yang nyaman.", kind: "Masak 3D" },
+    empty: "Belum ada game saat ini. Cek lagi nanti.",
   },
   chef: {
     title: "Kokimu",

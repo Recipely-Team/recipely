@@ -5,6 +5,8 @@
  */
 export const ApiRoutes = {
   games: {
+    /** GET: the live games, localised (public). The hub is built from it, so new games need no release. */
+    catalog: '/games',
     /** POST: a 10-minute token the game's own server verifies (signed in only). */
     session: (gameId: string): string => `/games/${encodeURIComponent(gameId)}/session`,
   },

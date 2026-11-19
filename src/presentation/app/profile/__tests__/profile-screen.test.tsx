@@ -19,7 +19,7 @@ import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import { defaultChefStore } from '@presentation/base/test-support/default-chef-store';
 import { freePremiumStore } from '@presentation/base/test-support/free-premium-store';
 import type { ApplicationStores } from '@application/di/application-stores';
-import { configureGamesStore } from '@application/games/games-store';
+import { gamesStoreOf } from '@presentation/base/test-support/games-store-of';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { ProfileScreen } from '@presentation/app/profile';
 import type { AuthStore } from '@application/auth/auth-store-contract';
@@ -158,7 +158,7 @@ const renderProfile = (
     chefStore: defaultChefStore(),
     premiumStore: freePremiumStore(),
     // The Games row asks its flag on mount; off here, so the row renders nothing.
-    gamesStore: configureGamesStore({ isEnabled: () => Promise.resolve(false), openSession: { execute: jest.fn() } as never, guestId: { execute: jest.fn() } as never }),
+    gamesStore: gamesStoreOf(),
   } as unknown as ApplicationStores;
 
   return renderComponent(

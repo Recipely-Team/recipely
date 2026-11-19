@@ -1394,6 +1394,7 @@ export const de = {
     profile: "Melde dich an, um dein Profil, deine Erinnerungen und Einstellungen zu sehen.",
     notifications: "Melde dich an, um deine Benachrichtigungen zu sehen.",
     cta: 'Anmelden',
+    playGames: "Spiele spielen",
   },
   register: {
     title: 'Konto erstellen',
@@ -2227,9 +2228,7 @@ export const de = {
     loading: "Spiel wird geladen …",
     offline: "Das Spiel konnte nicht geladen werden. Prüfe deine Verbindung und versuch es erneut.",
     retry: "Erneut versuchen",
-    kitchenDash: { name: "Kitchen Dash", blurb: "Lauf, spring und sammle die Zutaten des Rezepts. Drei Level.", kind: "Jump 'n' Run" },
-    catchAndCook: { name: "Catch & Cook", blurb: "Fang, was die Bestellung braucht, und weich den grummeligen Sprossen aus.", kind: "Arcade" },
-    tinyDiner: { name: "Tiny Diner", blurb: "Grillen, schneiden und servieren in einem gemütlichen 3D-Diner.", kind: "3D-Kochen" },
+    empty: "Gerade gibt es keine Spiele. Schau bald wieder vorbei.",
   },
   chef: {
     title: "Dein Koch",

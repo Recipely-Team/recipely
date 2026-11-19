@@ -1394,6 +1394,7 @@ export const ja = {
     profile: "プロフィール、リマインダー、設定を見るにはログインしてください。",
     notifications: "通知を見るにはログインしてください。",
     cta: 'ログイン',
+    playGames: "ゲームで遊ぶ",
   },
   register: {
     title: 'アカウントを作成',
@@ -2227,9 +2228,7 @@ export const ja = {
     loading: "ゲームを読み込み中…",
     offline: "ゲームを読み込めませんでした。接続を確認してもう一度お試しください。",
     retry: "もう一度",
-    kitchenDash: { name: "Kitchen Dash", blurb: "走って跳んで、レシピの材料を集めよう。全3ステージ。", kind: "アクション" },
-    catchAndCook: { name: "Catch & Cook", blurb: "注文に必要な食材をキャッチ、不機嫌な芽はよけよう。", kind: "アーケード" },
-    tinyDiner: { name: "Tiny Diner", blurb: "居心地のいい3Dダイナーで焼いて、切って、お客さんに出そう。", kind: "3D料理" },
+    empty: "今はゲームがありません。また後で見てね。",
   },
   chef: {
     title: "あなたのシェフ",

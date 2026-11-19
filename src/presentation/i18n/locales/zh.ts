@@ -1398,6 +1398,7 @@ export const zh = {
     profile: "登录后即可查看你的个人资料、提醒和设置。",
     notifications: "登录后即可查看你的通知。",
     cta: '登录',
+    playGames: "玩游戏",
   },
   register: {
     title: '创建账户',
@@ -2231,9 +2232,7 @@ export const zh = {
     loading: "游戏加载中…",
     offline: "游戏无法加载。请检查网络后重试。",
     retry: "重试",
-    kitchenDash: { name: "Kitchen Dash", blurb: "奔跑、跳跃，收集食谱所需的食材。共三关。", kind: "平台跳跃" },
-    catchAndCook: { name: "Catch & Cook", blurb: "接住订单需要的食材，躲开生气的小芽。", kind: "街机" },
-    tinyDiner: { name: "Tiny Diner", blurb: "在温馨的 3D 小餐馆里烤肉、切菜、招待客人。", kind: "3D 烹饪" },
+    empty: "暂时没有游戏，稍后再来看看。",
   },
   chef: {
     title: "你的厨师",

@@ -1390,6 +1390,7 @@ export const hi: TranslationsType = {
     profile: "अपनी प्रोफ़ाइल, रिमाइंडर और सेटिंग देखने के लिए साइन इन करें।",
     notifications: "अपनी सूचनाएँ देखने के लिए साइन इन करें।",
     cta: 'साइन इन',
+    playGames: "गेम खेलें",
   },
   register: {
     title: 'खाता बनाएँ',
@@ -2223,9 +2224,7 @@ export const hi: TranslationsType = {
     loading: "गेम लोड हो रहा है…",
     offline: "गेम लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
     retry: "फिर कोशिश करें",
-    kitchenDash: { name: "Kitchen Dash", blurb: "दौड़ें, कूदें और रेसिपी की सामग्री इकट्ठा करें। तीन लेवल।", kind: "प्लेटफ़ॉर्मर" },
-    catchAndCook: { name: "Catch & Cook", blurb: "ऑर्डर की ज़रूरत की चीज़ें पकड़ें, चिड़चिड़े अंकुरों से बचें।", kind: "आर्केड" },
-    tinyDiner: { name: "Tiny Diner", blurb: "एक आरामदायक 3D ढाबे में ग्रिल करें, काटें और मेहमानों को परोसें।", kind: "3D कुकिंग" },
+    empty: "अभी कोई गेम नहीं है। जल्द फिर देखें।",
   },
   chef: {
     title: "आपका शेफ़",

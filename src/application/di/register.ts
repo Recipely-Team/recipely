@@ -12,6 +12,8 @@ import { registerMealPlan } from '@application/di/features/register-meal-plan';
 import { registerFridge } from '@application/di/features/register-fridge';
 import { configureGamesStore } from '@application/games/games-store';
 import { OpenGameSessionUseCase } from '@application/games/open-game-session-use-case';
+import { GetGameCatalogUseCase } from '@application/games/get-game-catalog-use-case';
+import type { GameCatalogRepositoryInterface } from '@domain/games/game-catalog-repository-interface';
 import { GetGameGuestIdUseCase } from '@application/games/get-game-guest-id-use-case';
 import type { GameSessionRepositoryInterface } from '@domain/games/game-session-repository-interface';
 import type { PreferenceStoreInterface } from '@domain/storage/preference-store-interface';
@@ -50,6 +52,7 @@ export const registerApplication = (container: Container): ApplicationStores => 
     gamesStore: configureGamesStore({
       isEnabled: () => flags.isOn(FeatureFlagName.Games),
       openSession: new OpenGameSessionUseCase(container.resolve<GameSessionRepositoryInterface>(TOKENS.GameSessionRepository)),
+      catalog: new GetGameCatalogUseCase(container.resolve<GameCatalogRepositoryInterface>(TOKENS.GameCatalogRepository)),
       guestId: new GetGameGuestIdUseCase(container.resolve<PreferenceStoreInterface>(TOKENS.PreferenceStore), container.resolve<() => string>(TOKENS.RandomId)),
     }),
   };
