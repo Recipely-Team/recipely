@@ -1394,6 +1394,7 @@ export const pt = {
     profile: "Entre para ver seu perfil, lembretes e configurações.",
     notifications: "Entre para ver suas notificações.",
     cta: 'Entrar',
+    playGames: "Jogar",
   },
   register: {
     title: 'Criar conta',
@@ -2215,6 +2216,19 @@ export const pt = {
     fridgePlaceholder: "ex.: Ignore os molhos, a prateleira de cima não é minha",
     importPlaceholder: "ex.: Só a segunda receita da página",
     counterA11y: "{count} de {max} caracteres",
+  },
+  games: {
+    title: "Jogos",
+    subtitle: "Jogue com o seu chef. Jogos novos chegam sem atualizar o app.",
+    rowTitle: "Jogos",
+    rowSubtitle: "Minijogos com o seu chef",
+    back: "Voltar",
+    close: "Fechar jogo",
+    play: "Jogar",
+    loading: "Carregando o jogo…",
+    offline: "Não foi possível carregar o jogo. Verifique sua conexão e tente de novo.",
+    retry: "Tentar de novo",
+    empty: "Nenhum jogo agora. Volte em breve.",
   },
   chef: {
     title: "Seu chef",

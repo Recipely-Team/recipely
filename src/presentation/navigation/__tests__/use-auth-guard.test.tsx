@@ -91,6 +91,15 @@ describe('useAuthGuard', () => {
     expect(mockReplace).not.toHaveBeenCalled();
   });
 
+  it.each(['/games', '/games/play'])('does not redirect a guest on %s — the games are played as a guest too', (pathname) => {
+    mockPathname = pathname;
+    mockStatus = 'unauthenticated';
+
+    renderGuard();
+
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
   it('redirects a guest on a path nested under a creator page', () => {
     mockPathname = '/creators/u-1/edit';
     mockStatus = 'unauthenticated';

@@ -3,7 +3,7 @@
     "name": "Recipely",
     "slug": "recipely",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#F5F5F4",
@@ -87,7 +87,7 @@
             "enableProguardInReleaseBuilds": true,
             "enableShrinkResourcesInReleaseBuilds": true,
             "useLegacyPackaging": true,
-            "extraProguardRules": "# expo-modules-core converts JS option objects into @Field-annotated Kotlin\n# Record classes (e.g. SecureStoreOptions) via kotlin-reflect at runtime. R8\n# full-mode optimization (proguard-android-optimize.txt) rewrites the reflection\n# helpers this relies on, so SecureStore.getItemAsync(key) throws \"cannot be cast\n# to type SecureStoreOptions (received ReadableNativeMap)\". expo ships a keep for\n# Record subclasses but not for the converter machinery \u2014 keep both.\n-keep class expo.modules.kotlin.records.** { *; }\n-keep class expo.modules.kotlin.types.** { *; }\n-keep class kotlin.Metadata { *; }\n-keep class kotlin.reflect.jvm.internal.** { *; }\n-keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault,Signature,InnerClasses,EnclosingMethod,Metadata"
+            "extraProguardRules": "# expo-modules-core converts JS option objects into @Field-annotated Kotlin\n# Record classes (e.g. SecureStoreOptions) via kotlin-reflect at runtime. R8\n# full-mode optimization (proguard-android-optimize.txt) rewrites the reflection\n# helpers this relies on, so SecureStore.getItemAsync(key) throws \"cannot be cast\n# to type SecureStoreOptions (received ReadableNativeMap)\". expo ships a keep for\n# Record subclasses but not for the converter machinery — keep both.\n-keep class expo.modules.kotlin.records.** { *; }\n-keep class expo.modules.kotlin.types.** { *; }\n-keep class kotlin.Metadata { *; }\n-keep class kotlin.reflect.jvm.internal.** { *; }\n-keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault,Signature,InnerClasses,EnclosingMethod,Metadata"
           }
         }
       ],
@@ -246,7 +246,13 @@
       "./plugins/withAndroidSplashForceDark",
       "./plugins/withAndroidReleaseSigning",
       "./plugins/withAndroidR8Optimization",
-      "./plugins/withApiCertificatePinning"
+      "./plugins/withApiCertificatePinning",
+      [
+        "expo-screen-orientation",
+        {
+          "initialOrientation": "PORTRAIT_UP"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

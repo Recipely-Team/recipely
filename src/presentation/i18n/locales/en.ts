@@ -1406,6 +1406,7 @@ export const en = {
     profile: "Sign in to see your profile, reminders and settings.",
     notifications: "Sign in to see your notifications.",
     cta: 'Sign In',
+    playGames: "Play games",
   },
   register: {
     title: 'Create account',
@@ -2259,6 +2260,19 @@ export const en = {
     fridgePlaceholder: "e.g. Ignore the sauces, the top shelf isn't mine",
     importPlaceholder: "e.g. Only the second recipe on the page",
     counterA11y: "{count} of {max} characters",
+  },
+  games: {
+    title: "Games",
+    subtitle: "Play with your chef. New games arrive without an app update.",
+    rowTitle: "Games",
+    rowSubtitle: "Play mini games with your chef",
+    back: "Back",
+    close: "Close game",
+    play: "Play",
+    loading: "Loading the game…",
+    offline: "The game couldn't load. Check your connection and try again.",
+    retry: "Try again",
+    empty: "No games right now. Check back soon.",
   },
   chef: {
     title: "Your chef",

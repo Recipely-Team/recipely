@@ -18,6 +18,8 @@ Disallow: /onboarding
 Disallow: /settings
 Disallow: /premium
 Disallow: /chef
+Disallow: /games
+Disallow: /games/play
 Disallow: /profile
 Disallow: /edit-profile
 Disallow: /notifications

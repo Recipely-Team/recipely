@@ -17,6 +17,8 @@ const CLOSED_TO_ASSISTANT: readonly string[] = [
   RoutePaths.forgotPassword,
   RoutePaths.verifyCode,
   RoutePaths.resetPassword,
+  // A game is full screen and has its own controls; the orb would cover them.
+  RoutePaths.gamePlayPath,
 ];
 
 /**

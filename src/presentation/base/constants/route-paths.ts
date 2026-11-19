@@ -63,6 +63,11 @@ export const RoutePaths = {
   instagramConnected: '/instagram-connected',
   /** The Chefs tab: every approved creator, as cards. */
   creators: '/creators',
+  /** The Games hub: the chef's games (flag `games`). An app page, not crawlable content. */
+  games: '/games',
+  /** One game, full screen; `game` rides the query. */
+  gamePlayPath: '/games/play',
+  gamePlay: (gameId: string): string => `/games/play?game=${encodeURIComponent(gameId)}`,
   recipeDetail: (recipeId: string): string => `/recipes/${recipeId}`,
   /** Cook mode: the recipe's steps one at a time, full screen. */
   recipeCook: (recipeId: string): string => `/recipes/${encodeURIComponent(recipeId)}/cook`,

@@ -32,6 +32,8 @@ export const AnalyticsScreen = {
   importRecipe: 'ImportRecipeScreen',
   premium: 'PremiumScreen',
   chef: 'ChefWardrobeScreen',
+  games: 'GamesScreen',
+  gamePlay: 'GamePlayScreen',
   fridge: 'FridgeScreen',
   notifications: 'NotificationsScreen',
   profile: 'ProfileScreen',

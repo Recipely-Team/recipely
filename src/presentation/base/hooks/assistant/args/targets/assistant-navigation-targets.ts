@@ -45,6 +45,9 @@ export const ASSISTANT_NAVIGATION_TARGETS = {
   chef: RoutePaths.chef,
   wardrobe: RoutePaths.chef,
   outfit: RoutePaths.chef,
+  // The Games hub: "open games", "let's play a game".
+  games: RoutePaths.games,
+  play: RoutePaths.games,
 } as const satisfies Readonly<Record<string, string>>;
 
 /** A screen the assistant can be asked for, by the name the model is given. */

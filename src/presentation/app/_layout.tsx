@@ -30,6 +30,7 @@ import { useWindowBackground } from '@presentation/navigation/use-window-backgro
 import { useIconFonts } from '@presentation/navigation/use-icon-fonts';
 import { alarmStore } from '@application/timers/alarm-store';
 import { ValueConstants } from '@core/constants';
+import { usePortraitByDefault } from '@presentation/base/hooks/lifecycle/use-portrait-by-default';
 import { RoutePaths } from '@presentation/base/constants';
 import { AiLimitDialog } from '@presentation/base/widgets/dialogs/ai-limit-dialog';
 
@@ -69,6 +70,7 @@ const HEADERLESS_PATHS = new Set<string>([
   RoutePaths.verifyCode,
   RoutePaths.forgotPassword,
   RoutePaths.resetPassword,
+  RoutePaths.gamePlayPath,
 ]);
 
 /**
@@ -113,6 +115,7 @@ const RootEffects = (): null => {
   useAuthGuard();
   useInstagramShareImport();
   usePushNotificationTap();
+  usePortraitByDefault();
   useWindowBackground(colors.background);
   return null;
 };
@@ -179,6 +182,8 @@ const RootStack = (): React.JSX.Element => {
         <Stack.Screen name="settings/index" options={{ headerShown: false }} />
         <Stack.Screen name="premium/index" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="chef/index" options={{ headerShown: false }} />
+        <Stack.Screen name="games/index" options={{ headerShown: false }} />
+        <Stack.Screen name="games/play/index" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="forgot-password/index" options={{ headerShown: false }} />
         <Stack.Screen name="reset-password/index" options={{ headerShown: false }} />
         <Stack.Screen name="ai-generate/index" options={{ headerShown: false }} />

@@ -1398,6 +1398,7 @@ export const tr: TranslationsType = {
     profile: "Profilini, hatırlatıcılarını ve ayarlarını görmek için giriş yap.",
     notifications: "Bildirimlerini görmek için giriş yap.",
     cta: 'Giriş yap',
+    playGames: "Oyun oyna",
   },
   register: {
     title: 'Hesap oluştur',
@@ -2219,6 +2220,19 @@ export const tr: TranslationsType = {
     fridgePlaceholder: "ör. Sosları sayma, üst raf benim değil",
     importPlaceholder: "ör. Sayfadaki yalnızca ikinci tarif",
     counterA11y: "{count} / {max} karakter",
+  },
+  games: {
+    title: "Oyunlar",
+    subtitle: "Şefinle oyna. Yeni oyunlar uygulama güncellemesi olmadan gelir.",
+    rowTitle: "Oyunlar",
+    rowSubtitle: "Şefinle mini oyunlar oyna",
+    back: "Geri",
+    close: "Oyunu kapat",
+    play: "Oyna",
+    loading: "Oyun yükleniyor…",
+    offline: "Oyun yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+    retry: "Tekrar dene",
+    empty: "Şu an oyun yok. Yakında tekrar bak.",
   },
   chef: {
     title: "Şefin",
