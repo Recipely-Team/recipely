@@ -5,12 +5,14 @@ import type { ChefNode } from '@presentation/base/widgets/chef/model/chef-node';
 import type { ChefKeyframe } from '@presentation/base/widgets/chef/motion/chef-keyframe';
 import type { ChefTrack } from '@presentation/base/widgets/chef/motion/chef-track';
 import { chefOrigins } from '@presentation/base/widgets/chef/motion/origins-geometry';
+import { poseTransform, restPose } from '@presentation/base/widgets/chef/motion/rest-pose-animation';
 import { ChefMotionGroup } from '@presentation/base/widgets/chef/render/chef-motion-group';
 
 /** What every node of one chef shares while it is drawn. */
 interface ChefDrawContext {
   readonly prefix: string;
-  readonly clock: SharedValue<number>;
+  /** Null for a still chef: its groups are plain SVG at their rest pose, with nothing animated. */
+  readonly clock: SharedValue<number> | null;
   readonly tracks: Readonly<Record<string, ChefTrack>> | null;
   readonly rest: Readonly<Record<string, Omit<ChefKeyframe, 'at'>>>;
 }
@@ -32,8 +34,9 @@ const paint = (value: string | undefined, prefix: string): string | undefined =>
  * Draws one node of the chef and, for a group, everything inside it.
  *
  * @remarks
- * - **A named motion group** becomes an animated group following its track
- *   (or its rest pose when the chef is still); every other node is plain SVG.
+ * - **A named motion group** of a moving chef becomes an animated group following
+ *   its track; in a still chef it is a plain group at its rest pose, so a grid of
+ *   still chefs mounts no animated component at all.
  */
 export const ChefNodeView = ({ node, context }: ChefNodeViewProps): React.JSX.Element => {
   const { prefix } = context;
@@ -61,10 +64,20 @@ export const ChefNodeView = ({ node, context }: ChefNodeViewProps): React.JSX.El
       const motion = node.motion;
       const plain = <G {...common}>{children}</G>;
       if (motion === undefined) return plain;
-      const motionKey = motion.replace(/\d+$/, CharConstants.empty);
+      const rest = context.rest[motion] ?? context.rest[motion.replace(/\d+$/, CharConstants.empty)];
+      if (context.clock === null) {
+        const pose = restPose(rest);
+        return (
+          <G {...common}>
+            <G transform={poseTransform(chefOrigins[motion], pose)} opacity={pose.opacity}>
+              {children}
+            </G>
+          </G>
+        );
+      }
       return (
         <G {...common}>
-          <ChefMotionGroup clock={context.clock} track={context.tracks?.[motion]} rest={context.rest[motion] ?? context.rest[motionKey]} origin={chefOrigins[motion]}>
+          <ChefMotionGroup clock={context.clock} track={context.tracks?.[motion]} rest={rest} origin={chefOrigins[motion]}>
             {children}
           </ChefMotionGroup>
         </G>

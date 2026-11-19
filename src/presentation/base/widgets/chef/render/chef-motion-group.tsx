@@ -3,6 +3,7 @@ import Animated, { useAnimatedProps } from 'react-native-reanimated';
 import { ValueConstants } from '@core/constants';
 import { sampleTrack } from '@presentation/base/widgets/chef/motion/sample-track-animation';
 import { toMatrix } from '@presentation/base/widgets/chef/motion/matrix-animation';
+import { restPose } from '@presentation/base/widgets/chef/motion/rest-pose-animation';
 import type { ChefMotionGroupProps } from '@presentation/base/widgets/chef/render/chef-motion-group-props';
 
 const AnimatedG = Animated.createAnimatedComponent(G);
@@ -19,8 +20,7 @@ const ORIGIN_ZERO = [ValueConstants.zero, ValueConstants.zero] as const;
  *   animated props to the DOM style there, which the browser rejects.
  */
 export const ChefMotionGroup = ({ clock, track, rest, origin, children }: ChefMotionGroupProps): React.JSX.Element => {
-  const { zero, one } = ValueConstants;
-  const resting = { rotate: rest?.rotate ?? zero, tx: rest?.tx ?? zero, ty: rest?.ty ?? zero, sx: rest?.sx ?? one, sy: rest?.sy ?? one, opacity: rest?.opacity ?? one };
+  const resting = restPose(rest);
   const pivot = origin ?? ORIGIN_ZERO;
   const animatedProps = useAnimatedProps(() => {
     const v = track === undefined ? resting : sampleTrack(track, resting, clock.get());
