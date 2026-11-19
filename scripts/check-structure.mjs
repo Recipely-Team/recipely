@@ -1957,6 +1957,8 @@ function openingTag(src, at) {
   // AdSense loads scripts AND frames from each of these; the CSP blocked the ad-quality frame
   // (ep2.adtrafficquality.google) and the unit served unverified, so both directives must allow every one.
   const ADSENSE_HOSTS = ['*.googlesyndication.com', '*.doubleclick.net', '*.adtrafficquality.google', '*.google.com'];
+  // The web Games player frames each game from its own Cloudflare Pages origin (from the server's catalogue).
+  const GAME_FRAME_HOST = '*.pages.dev';
   const directiveAllows = (csp, directive, host) =>
     (csp.split(';').map((d) => d.trim()).find((d) => d.startsWith(`${directive} `)) ?? '').split(' ').includes(`https://${host}`);
   // Value checks, not just presence: 'ALLOWALL' must not pass for 'X-Frame-Options'.
@@ -1970,7 +1972,8 @@ function openingTag(src, at) {
       /object-src 'none'/.test(v) &&
       /script-src [^;]*'sha256-/.test(v) &&
       !/script-src [^;]*'unsafe-(inline|eval)'/.test(v) &&
-      ADSENSE_HOSTS.every((host) => directiveAllows(v, 'script-src', host) && directiveAllows(v, 'frame-src', host)),
+      ADSENSE_HOSTS.every((host) => directiveAllows(v, 'script-src', host) && directiveAllows(v, 'frame-src', host)) &&
+      directiveAllows(v, 'frame-src', GAME_FRAME_HOST),
     'Referrer-Policy': (v) => /^(strict-origin-when-cross-origin|no-referrer|same-origin|strict-origin)$/.test(v),
     'Permissions-Policy': (v) => /geolocation=\(\)/.test(v),
     'Cross-Origin-Opener-Policy': (v) => /^same-origin(-allow-popups)?$/.test(v),
