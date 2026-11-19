@@ -1,17 +1,10 @@
-import { useId } from 'react';
-import { View } from 'react-native';
-import Svg from 'react-native-svg';
 import type { ChefLook } from '@domain/chef/chef-look';
 import { defaultChefLook } from '@domain/chef/default-chef-look';
 import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-reduce-motion';
-import { chefScene } from '@presentation/base/widgets/chef/art/scene-geometry';
 import { ChefFrame, type ChefFrameType } from '@presentation/base/widgets/chef/model/chef-frame';
-import { chefGeometry } from '@presentation/base/widgets/chef/model/chef-geometry';
 import { ChefMood, type ChefMoodType } from '@presentation/base/widgets/chef/model/chef-mood';
-import { chefMotion } from '@presentation/base/widgets/chef/motion/chef-motion-animation';
-import { ChefDefs } from '@presentation/base/widgets/chef/render/chef-defs';
-import { ChefNodeView } from '@presentation/base/widgets/chef/render/chef-node-view';
-import { useChefClock } from '@presentation/base/widgets/chef/render/use-chef-clock';
+import { ChefMoving } from '@presentation/base/widgets/chef/render/chef-moving';
+import { ChefStill } from '@presentation/base/widgets/chef/render/chef-still';
 
 export interface ChefAvatarProps {
   /** Width in points; a full-body chef is taller than wide. */
@@ -19,7 +12,7 @@ export interface ChefAvatarProps {
   mood?: ChefMoodType;
   look?: ChefLook;
   frame?: ChefFrameType;
-  /** False for portraits (a transcript avatar): the chef holds its pose. */
+  /** False for portraits (a transcript avatar, a wardrobe tile): the chef holds its pose. */
   isAnimated?: boolean;
 }
 
@@ -28,28 +21,18 @@ export interface ChefAvatarProps {
  *
  * @remarks
  * - **Drawn from data.** `chefScene` builds the drawing and `chefMotion` its
- *   loops; this component only puts them on screen, so a game can draw the same
- *   chef from the same data.
+ *   loops (`ChefDrawing`), so a game can draw the same chef from the same data.
+ * - **Moving or still are different components.** A still chef (`ChefStill`)
+ *   mounts no clock and no animated group and redraws only when its outfit
+ *   changes; a moving one (`ChefMoving`) ticks at `ChefMotionPace`.
  * - **Still under Reduce Motion**: every group holds its pose, and a speaking
  *   chef keeps its mouth half open so speaking still reads as speaking.
- * - **Decorative to screen readers.** The surface around it says what the
- *   assistant is doing; the chef only shows it.
  */
 export const ChefAvatar = ({ size, mood = ChefMood.Idle, look = defaultChefLook, frame = ChefFrame.Bust, isAnimated = true }: ChefAvatarProps): React.JSX.Element => {
-  const prefix = `chef${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const shouldReduceMotion = useReduceMotion();
-  const isMoving = isAnimated && !shouldReduceMotion;
-  const clock = useChefClock(isMoving);
-  const scene = chefScene(look, mood);
-  const motion = chefMotion(mood);
-  const isBust = frame === ChefFrame.Bust;
-  const height = isBust ? size : size * chefGeometry.fullAspect;
-  return (
-    <View style={{ width: size, height }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none">
-      <Svg width={size} height={height} viewBox={isBust ? chefGeometry.viewBox.bust : chefGeometry.viewBox.full}>
-        <ChefDefs gradients={scene.gradients} prefix={prefix} />
-        <ChefNodeView node={scene.root} context={{ prefix, clock, tracks: isMoving ? motion.tracks : null, rest: motion.rest }} />
-      </Svg>
-    </View>
+  return isAnimated && !shouldReduceMotion ? (
+    <ChefMoving size={size} mood={mood} look={look} frame={frame} />
+  ) : (
+    <ChefStill size={size} mood={mood} look={look} frame={frame} />
   );
 };
