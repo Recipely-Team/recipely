@@ -30,6 +30,8 @@ export const LEGACY_SESSION_STORAGE_KEY = 'layerly.session.v1';
 export const SIGNED_IN_MARKER_STORAGE_KEY = 'recipely.session.marker.v1';
 export const TIMERS_STORAGE_KEY = 'recipely.timers.v1';
 export const LANGUAGE_STORAGE_KEY = 'recipely.language.v1';
+/** This device's guest id in the games; a guest who later signs in keeps their progress. */
+export const GAME_GUEST_ID_STORAGE_KEY = 'recipely.games.guest.v1';
 export const ONBOARDING_SEEN_STORAGE_KEY = 'recipely.onboarding.seen.v1';
 export const REMINDERS_CHOICE_STORAGE_KEY = 'recipely.reminders.choice.v1';
 export const FIRST_OPEN_AT_STORAGE_KEY = 'recipely.first-open-at.v1';

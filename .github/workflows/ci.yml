@@ -290,6 +290,8 @@ jobs:
 
       - name: Upload Web Build
         uses: actions/upload-artifact@v4
+        # Nothing downloads it; a full artifact quota must not stop the deploy or distribution after it.
+        continue-on-error: true
         with:
           name: web-build-prod-${{ github.run_number }}
           path: dist
@@ -346,6 +348,8 @@ jobs:
 
       - name: Upload Web Build
         uses: actions/upload-artifact@v4
+        # Nothing downloads it; a full artifact quota must not stop the deploy or distribution after it.
+        continue-on-error: true
         with:
           name: web-build-dev-${{ github.run_number }}
           path: dist
@@ -907,6 +911,8 @@ jobs:
       # expensive to lose to a transient distribution error.
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
+        # Nothing downloads it; a full artifact quota must not stop the deploy or distribution after it.
+        continue-on-error: true
         with:
           name: ios-dev-${{ github.run_number }}
           path: ${{ env.IPA_PATH }}
@@ -1476,6 +1482,8 @@ jobs:
       # too expensive to lose to a transient distribution error.
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
+        # Nothing downloads it; a full artifact quota must not stop the deploy or distribution after it.
+        continue-on-error: true
         with:
           name: ios-prod-${{ github.run_number }}
           path: ${{ env.IPA_PATH }}

@@ -1394,6 +1394,7 @@ export const ja = {
     profile: "プロフィール、リマインダー、設定を見るにはログインしてください。",
     notifications: "通知を見るにはログインしてください。",
     cta: 'ログイン',
+    playGames: "ゲームで遊ぶ",
   },
   register: {
     title: 'アカウントを作成',
@@ -2215,6 +2216,19 @@ export const ja = {
     fridgePlaceholder: "例：ソースは除外、上の段は私のものではありません",
     importPlaceholder: "例：ページの2番目のレシピだけ",
     counterA11y: "{max}文字中{count}文字",
+  },
+  games: {
+    title: "ゲーム",
+    subtitle: "シェフと一緒に遊ぼう。新しいゲームはアプリの更新なしで届きます。",
+    rowTitle: "ゲーム",
+    rowSubtitle: "シェフとミニゲームで遊ぶ",
+    back: "戻る",
+    close: "ゲームを閉じる",
+    play: "プレイ",
+    loading: "ゲームを読み込み中…",
+    offline: "ゲームを読み込めませんでした。接続を確認してもう一度お試しください。",
+    retry: "もう一度",
+    empty: "今はゲームがありません。また後で見てね。",
   },
   chef: {
     title: "あなたのシェフ",

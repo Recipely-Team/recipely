@@ -15,6 +15,7 @@ jest.mock('@presentation/bootstrap/use-stores', () => ({
   useStores: jest.fn(() => ({
     notificationsStore: mockStoreReading(() => ({ unreadCount: mockUnread })),
     authStore: mockStoreReading(() => ({ state: { status: mockGuest ? 'unauthenticated' : 'authenticated' } })),
+    gamesStore: mockStoreReading(() => ({ availability: 'off', checkAvailability: async () => undefined })),
   })),
 }));
 jest.mock('@expo/vector-icons/Ionicons', () => {

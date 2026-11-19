@@ -19,6 +19,9 @@ import { ValueConstants } from '@core/constants';
  * screens (favorite, like, comment, create, AI generate) still route the guest
  * to login on tap; only the gated sub-routes — my-recipes, profile, create,
  * settings, notifications, and the AI generator — remain guarded.
+ *
+ * The Games hub and its player are public too: a guest plays with the device's
+ * guest id, and signing in later keeps the progress.
  */
 const PUBLIC_PATHS = new Set<string>([
   RoutePaths.root,
@@ -30,6 +33,8 @@ const PUBLIC_PATHS = new Set<string>([
   RoutePaths.resetPassword,
   RoutePaths.recipes,
   RoutePaths.creators,
+  RoutePaths.games,
+  RoutePaths.gamePlayPath,
 ]);
 
 /**

@@ -47,6 +47,10 @@ export const TOKENS = {
   SubscriptionStore: Symbol.for('SubscriptionStore'),
   SubscriptionVerifier: Symbol.for('SubscriptionVerifier'),
   ChefLookRepository: Symbol.for('ChefLookRepository'),
+  GameSessionRepository: Symbol.for('GameSessionRepository'),
+  GameCatalogRepository: Symbol.for('GameCatalogRepository'),
+  /** A random UUID generator (expo-crypto), for ids the app creates itself. */
+  RandomId: Symbol.for('RandomId'),
   AssistantSession: Symbol.for('AssistantSession'),
   AssistantMicrophone: Symbol.for('AssistantMicrophone'),
   AssistantPlayer: Symbol.for('AssistantPlayer'),

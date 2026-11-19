@@ -1390,6 +1390,7 @@ export const hi: TranslationsType = {
     profile: "अपनी प्रोफ़ाइल, रिमाइंडर और सेटिंग देखने के लिए साइन इन करें।",
     notifications: "अपनी सूचनाएँ देखने के लिए साइन इन करें।",
     cta: 'साइन इन',
+    playGames: "गेम खेलें",
   },
   register: {
     title: 'खाता बनाएँ',
@@ -2211,6 +2212,19 @@ export const hi: TranslationsType = {
     fridgePlaceholder: "जैसे: सॉस छोड़ दें, ऊपर वाला खाना मेरा नहीं है",
     importPlaceholder: "जैसे: पेज पर सिर्फ़ दूसरी रेसिपी",
     counterA11y: "{max} में से {count} अक्षर",
+  },
+  games: {
+    title: "गेम्स",
+    subtitle: "अपने शेफ़ के साथ खेलें। नए गेम बिना ऐप अपडेट के आते हैं।",
+    rowTitle: "गेम्स",
+    rowSubtitle: "अपने शेफ़ के साथ मिनी गेम खेलें",
+    back: "वापस",
+    close: "गेम बंद करें",
+    play: "खेलें",
+    loading: "गेम लोड हो रहा है…",
+    offline: "गेम लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
+    retry: "फिर कोशिश करें",
+    empty: "अभी कोई गेम नहीं है। जल्द फिर देखें।",
   },
   chef: {
     title: "आपका शेफ़",

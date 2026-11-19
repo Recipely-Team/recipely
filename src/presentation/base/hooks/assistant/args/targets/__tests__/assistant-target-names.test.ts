@@ -21,8 +21,16 @@ describe('assistant target names — the words a model actually sends', () => {
     ['Edit Profile', 'editProfile'],
     ['create-recipe', 'createRecipe'],
     ['settings', 'settings'],
+    ['Shopping List', 'shoppingList'],
+    ['fridge', 'fridge'],
+    ['games', 'games'],
   ])('resolves "%s" to the %s key', (spoken, key) => {
     expect(resolveAssistantScreenName(spoken)).toBe(key);
+  });
+
+  it('keeps the user\'s own chef and the Chefs tab apart', () => {
+    expect(ASSISTANT_NAVIGATION_TARGETS[resolveAssistantScreenName('chef') ?? 'recipes']).toBe(ASSISTANT_NAVIGATION_TARGETS.wardrobe);
+    expect(ASSISTANT_NAVIGATION_TARGETS[resolveAssistantScreenName('Chefs') ?? 'recipes']).toBe(ASSISTANT_NAVIGATION_TARGETS.creators);
   });
 
   it('still refuses a word that names no screen', () => {

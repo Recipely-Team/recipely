@@ -22,6 +22,7 @@ import type { DmArrivalStore } from '@application/instagram/stats/dm-arrival-sto
 import type { ShoppingListStore } from '@application/shopping/shopping-list-store-contract';
 import type { MealPlanStore } from '@application/meal-plan/meal-plan-store-contract';
 import type { FridgeStore } from '@application/fridge/fridge-store-contract';
+import type { GamesStore } from '@application/games/games-store-contract';
 import type { PremiumStore } from '@application/subscriptions/premium-store-contract';
 import type { ListRecentFoodPageUseCase } from '@application/diary/foods/browse/list-recent-food-page-use-case';
 import type { FavoritesStore } from '@application/favorites/favorites-store-contract';
@@ -114,6 +115,8 @@ export interface ApplicationStores {
   mealPlanStore: StoreApi<MealPlanStore>;
   /** Cook from my fridge: its flag and its two AI calls. Not user-scoped. */
   fridgeStore: StoreApi<FridgeStore>;
+  /** The Games hub: its flag. Not user-scoped. */
+  gamesStore: StoreApi<GamesStore>;
   /** Premium: plans, purchase, restore and the confirmed entitlement. User-scoped. */
   premiumStore: StoreApi<PremiumStore>;
   /** The user's chef look, read by the assistant and the wardrobe. User-scoped. */

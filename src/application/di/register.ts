@@ -10,6 +10,16 @@ import { registerMisc } from '@application/di/features/register-misc';
 import { registerShopping } from '@application/di/features/register-shopping';
 import { registerMealPlan } from '@application/di/features/register-meal-plan';
 import { registerFridge } from '@application/di/features/register-fridge';
+import { configureGamesStore } from '@application/games/games-store';
+import { OpenGameSessionUseCase } from '@application/games/open-game-session-use-case';
+import { GetGameCatalogUseCase } from '@application/games/get-game-catalog-use-case';
+import type { GameCatalogRepositoryInterface } from '@domain/games/game-catalog-repository-interface';
+import { GetGameGuestIdUseCase } from '@application/games/get-game-guest-id-use-case';
+import type { GameSessionRepositoryInterface } from '@domain/games/game-session-repository-interface';
+import type { PreferenceStoreInterface } from '@domain/storage/preference-store-interface';
+import { TOKENS } from '@application/di/tokens';
+import { FeatureFlagName } from '@application/config/feature-flag-name';
+import type { FeatureFlagResolver } from '@application/config/feature-flag-resolver';
 import { registerPremium } from '@application/di/features/register-premium';
 import { registerChef } from '@application/di/features/register-chef';
 import { registerCreators } from '@application/di/features/register-creators';
@@ -36,6 +46,16 @@ export const registerApplication = (container: Container): ApplicationStores => 
   const shopping = registerShopping(container);
   const mealPlan = registerMealPlan(container);
   const fridge = registerFridge(container);
+  // The Games hub is only a flag for now; it gets its own feature file when it grows.
+  const flags = container.resolve<FeatureFlagResolver>(TOKENS.FeatureFlagResolver);
+  const games = {
+    gamesStore: configureGamesStore({
+      isEnabled: () => flags.isOn(FeatureFlagName.Games),
+      openSession: new OpenGameSessionUseCase(container.resolve<GameSessionRepositoryInterface>(TOKENS.GameSessionRepository)),
+      catalog: new GetGameCatalogUseCase(container.resolve<GameCatalogRepositoryInterface>(TOKENS.GameCatalogRepository)),
+      guestId: new GetGameGuestIdUseCase(container.resolve<PreferenceStoreInterface>(TOKENS.PreferenceStore), container.resolve<() => string>(TOKENS.RandomId)),
+    }),
+  };
   const premium = registerPremium(container);
   const chef = registerChef(container);
   const creators = registerCreators(container);
@@ -50,6 +70,7 @@ export const registerApplication = (container: Container): ApplicationStores => 
     ...shopping,
     ...mealPlan,
     ...fridge,
+    ...games,
     ...premium,
     ...chef,
     ...creators,

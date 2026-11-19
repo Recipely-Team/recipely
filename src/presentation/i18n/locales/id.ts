@@ -1394,6 +1394,7 @@ export const id = {
     profile: "Masuk untuk melihat profil, pengingat, dan pengaturan Anda.",
     notifications: "Masuk untuk melihat notifikasi Anda.",
     cta: 'Masuk',
+    playGames: "Main game",
   },
   register: {
     title: 'Buat akun',
@@ -2215,6 +2216,19 @@ export const id = {
     fridgePlaceholder: "mis. Abaikan sausnya, rak atas bukan punyaku",
     importPlaceholder: "mis. Hanya resep kedua di halaman",
     counterA11y: "{count} dari {max} karakter",
+  },
+  games: {
+    title: "Game",
+    subtitle: "Main bersama chef-mu. Game baru hadir tanpa update aplikasi.",
+    rowTitle: "Game",
+    rowSubtitle: "Main mini game bersama chef-mu",
+    back: "Kembali",
+    close: "Tutup game",
+    play: "Main",
+    loading: "Memuat game…",
+    offline: "Game tidak bisa dimuat. Periksa koneksimu lalu coba lagi.",
+    retry: "Coba lagi",
+    empty: "Belum ada game saat ini. Cek lagi nanti.",
   },
   chef: {
     title: "Kokimu",

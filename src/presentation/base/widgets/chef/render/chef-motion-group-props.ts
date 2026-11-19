@@ -4,7 +4,7 @@ import type { ChefTrack } from '@presentation/base/widgets/chef/motion/chef-trac
 
 /** What a motion group of the chef needs, on phones (`.tsx`) and on the web (`.web.tsx`). */
 export interface ChefMotionGroupProps {
-  /** The chef's UI-thread clock; the web version keeps its own frame loop instead. */
+  /** The chef's UI-thread clock; the web version reads the shared `chefTicker` instead. */
   clock: SharedValue<number>;
   track: ChefTrack | undefined;
   rest: Omit<ChefKeyframe, 'at'> | undefined;

@@ -1390,6 +1390,7 @@ export const ko: TranslationsType = {
     profile: "프로필, 알림 설정, 환경설정을 보려면 로그인해 주세요.",
     notifications: "알림을 보려면 로그인해 주세요.",
     cta: '로그인',
+    playGames: "게임하기",
   },
   register: {
     title: '계정 만들기',
@@ -2211,6 +2212,19 @@ export const ko: TranslationsType = {
     fridgePlaceholder: "예: 소스는 빼 주세요, 맨 위 칸은 제 것이 아니에요",
     importPlaceholder: "예: 페이지의 두 번째 레시피만",
     counterA11y: "{max}자 중 {count}자",
+  },
+  games: {
+    title: "게임",
+    subtitle: "셰프와 함께 놀아요. 새 게임은 앱 업데이트 없이 찾아와요.",
+    rowTitle: "게임",
+    rowSubtitle: "셰프와 미니 게임 하기",
+    back: "뒤로",
+    close: "게임 닫기",
+    play: "플레이",
+    loading: "게임을 불러오는 중…",
+    offline: "게임을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
+    retry: "다시 시도",
+    empty: "지금은 게임이 없어요. 곧 다시 확인해 주세요.",
   },
   chef: {
     title: "나의 셰프",

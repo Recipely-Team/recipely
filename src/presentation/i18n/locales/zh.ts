@@ -1398,6 +1398,7 @@ export const zh = {
     profile: "登录后即可查看你的个人资料、提醒和设置。",
     notifications: "登录后即可查看你的通知。",
     cta: '登录',
+    playGames: "玩游戏",
   },
   register: {
     title: '创建账户',
@@ -2219,6 +2220,19 @@ export const zh = {
     fridgePlaceholder: "例如：忽略酱料，最上层不是我的",
     importPlaceholder: "例如：只要页面上的第二个食谱",
     counterA11y: "{count}/{max} 个字符",
+  },
+  games: {
+    title: "游戏",
+    subtitle: "和你的厨师一起玩。新游戏无需更新应用即可上线。",
+    rowTitle: "游戏",
+    rowSubtitle: "和你的厨师玩小游戏",
+    back: "返回",
+    close: "关闭游戏",
+    play: "开始",
+    loading: "游戏加载中…",
+    offline: "游戏无法加载。请检查网络后重试。",
+    retry: "重试",
+    empty: "暂时没有游戏，稍后再来看看。",
   },
   chef: {
     title: "你的厨师",

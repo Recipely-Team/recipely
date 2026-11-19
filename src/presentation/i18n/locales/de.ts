@@ -1394,6 +1394,7 @@ export const de = {
     profile: "Melde dich an, um dein Profil, deine Erinnerungen und Einstellungen zu sehen.",
     notifications: "Melde dich an, um deine Benachrichtigungen zu sehen.",
     cta: 'Anmelden',
+    playGames: "Spiele spielen",
   },
   register: {
     title: 'Konto erstellen',
@@ -2215,6 +2216,19 @@ export const de = {
     fridgePlaceholder: "z. B. Soßen ignorieren, das obere Fach gehört nicht mir",
     importPlaceholder: "z. B. Nur das zweite Rezept auf der Seite",
     counterA11y: "{count} von {max} Zeichen",
+  },
+  games: {
+    title: "Spiele",
+    subtitle: "Spiel mit deinem Koch. Neue Spiele kommen ohne App-Update.",
+    rowTitle: "Spiele",
+    rowSubtitle: "Minispiele mit deinem Koch",
+    back: "Zurück",
+    close: "Spiel schließen",
+    play: "Spielen",
+    loading: "Spiel wird geladen …",
+    offline: "Das Spiel konnte nicht geladen werden. Prüfe deine Verbindung und versuch es erneut.",
+    retry: "Erneut versuchen",
+    empty: "Gerade gibt es keine Spiele. Schau bald wieder vorbei.",
   },
   chef: {
     title: "Dein Koch",
