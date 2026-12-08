@@ -23,7 +23,8 @@ if (dist === undefined) {
   process.exit(1);
 }
 
-const APP_BUNDLE = /<script src="\/_expo\/static\/js\//;
+/** Any attributes may come first: SDK 58 writes `<script defer="" src=…>`. */
+const APP_BUNDLE = /<script\b[^>]*\bsrc="\/_expo\/static\/js\//;
 // `animation: name 1.2s …` or `animation-name: name`, in a style attribute or a stylesheet.
 const ANIMATION_USE = /animation(?:-name)?\s*:\s*([A-Za-z_][\w-]*)/g;
 const KEYWORDS = new Set(['none', 'inherit', 'initial', 'unset', 'revert']);
