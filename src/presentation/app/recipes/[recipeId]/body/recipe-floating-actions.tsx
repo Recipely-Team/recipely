@@ -16,7 +16,8 @@ export interface RecipeFloatingActionsProps {
   liked: boolean;
   isSaved: boolean;
   saveDisabled: boolean;
-  onShare: () => void;
+  /** Null while the recipe is not published: its link would open for nobody else. */
+  onShare: (() => void) | null;
   onCopyToDraft: () => void;
   onToggleLike: () => void;
   onToggleSave: () => void;
@@ -54,14 +55,16 @@ export const RecipeFloatingActions = ({
           <Ionicons name="restaurant-outline" size={iconSizes.xl} color={colors.onOverlay} />
         </Pressable>
       ) : null}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t.recipes.share}
-        onPress={onShare}
-        style={[styles.floatingBtn, { backgroundColor: colors.overlayLight }]}
-      >
-        <Ionicons name="share-social-outline" size={iconSizes.xl} color={colors.onOverlay} />
-      </Pressable>
+      {onShare !== null ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t.recipes.share}
+          onPress={onShare}
+          style={[styles.floatingBtn, { backgroundColor: colors.overlayLight }]}
+        >
+          <Ionicons name="share-social-outline" size={iconSizes.xl} color={colors.onOverlay} />
+        </Pressable>
+      ) : null}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t.recipes.copyToDrafts}

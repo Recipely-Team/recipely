@@ -43,10 +43,13 @@ Pattern from #447 and #449 (and #417, #420, #422, #426).
    deleted):
 
    ```bash
-   if gh pr checks <n> --watch --fail-fast; then gh pr merge <n> --merge; fi
+   gh pr merge <n> --auto --merge   # merges itself when the required checks pass
    ```
 
-   Re-run the watch if checks have not registered yet.
+   Never `--watch` CI (the owner's GitHub account was suspended twice for automated activity;
+   `~/.claude/docs/third-party-limits.md`). Without auto-merge: check once with `gh pr checks <n>`
+   about 10 minutes later, then `gh pr merge <n> --merge` only on all green.
+   Release work is a handful of GitHub calls per release — never a loop.
 5. Report the PR number, the merge commit and the tag CI created.
 
 A rejected store build is fixed on `dev` and re-released the same way (#449 followed #447).
@@ -62,8 +65,9 @@ git checkout -b <branch>-to-main origin/main
 git cherry-pick <dev-squash-sha>
 git push -u origin <branch>-to-main
 gh pr create --base main --title "<same as dev PR>" --body "Promotes #<dev-pr> to main"
-gh pr checks <pr> --watch
-gh pr merge <pr> --squash --delete-branch
+# ~10 minutes later, once (no --watch):
+gh pr checks <pr>
+gh pr merge <pr> --squash --delete-branch      # only when every check is green
 git checkout dev && git pull --ff-only
 ```
 

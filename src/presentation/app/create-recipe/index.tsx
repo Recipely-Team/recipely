@@ -109,7 +109,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
     return (
       <View style={[styles.root, { backgroundColor: colors.background }]}>
         <ResponsiveContainer route="createRecipe" gutter={false} fill>
-          <ResumingView isWebShell={vm.isWebShell} topInset={vm.insets.top} onClose={vm.onClose} />
+          <ResumingView hasTopNavigation={vm.hasTopNavigation} topInset={vm.insets.top} onClose={vm.onClose} />
         </ResponsiveContainer>
       </View>
     );
@@ -119,7 +119,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
     return (
       <View style={[styles.root, { backgroundColor: colors.background }]}>
         <ResponsiveContainer route="createRecipe" gutter={false} fill>
-          <GeneratingView activeStep={vm.genStep} onCancel={vm.onCancelGenerate} topInset={vm.isWebShell ? ValueConstants.zero : vm.insets.top} />
+          <GeneratingView activeStep={vm.genStep} onCancel={vm.onCancelGenerate} topInset={vm.hasTopNavigation ? ValueConstants.zero : vm.insets.top} />
         </ResponsiveContainer>
       </View>
     );

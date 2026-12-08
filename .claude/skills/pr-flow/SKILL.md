@@ -78,19 +78,22 @@ The PR title becomes the squash-merge subject, and CI scans that subject for the
 mobile-build markers (see the `release` skill). Put a marker in the title **only** when the
 user asked for a dev Android/iOS build.
 
-## 6. Merge only on green
+## 6. Merge only on green — without polling
+
+The owner's GitHub account was suspended twice (Nov 2026) for too much automated activity; a
+`--watch` loop alone is ~360 API calls an hour. **Never watch or loop on CI.**
+(`~/.claude/docs/third-party-limits.md`; the `github-guard` hook refuses `--watch`.)
 
 ```bash
-if gh pr checks <n> --watch --fail-fast; then gh pr merge <n> --squash --delete-branch; fi
-git checkout dev && git pull
+gh pr merge <n> --auto --squash --delete-branch   # GitHub merges it itself when the required checks pass
 ```
 
-- Right after `gh pr create` the checks may not have registered yet and `gh pr checks` exits
-  with "no checks reported". Wait ~30 s and run the same `if … --watch` line again; never merge
-  without a green watch.
-- A red check: fix, push, and watch again. Do not merge red.
-- The plain form is `gh pr merge <pr-number> --squash --delete-branch`; never run it outside the green `if`.
-- If a stale local branch remains after the squash merge: `git branch -D <branch-name>`.
+- If auto-merge is not enabled on the repo, check **once** about 10 minutes after pushing
+  (`gh pr checks <n>`, no `--watch`), then merge with `gh pr merge <n> --squash --delete-branch`
+  only if every check is green. At most three checks per PR, minutes apart.
+- A red check: fix, push once, check again later. Do not merge red.
+- Batch related changes into one PR; a day's PRs stay in single digits.
+- After the merge: `git checkout dev && git pull`; a stale local branch: `git branch -D <branch-name>`.
 
 ## 7. Report
 

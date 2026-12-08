@@ -46,10 +46,10 @@ export const ProfileIdentity = ({
 }: ProfileIdentityProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
 
   return (
-    <View style={[styles.identityBlock, { paddingTop: isWebShell ? spacing.xxl : spacing.lg }]}>
+    <View style={[styles.identityBlock, { paddingTop: hasTopNavigation ? spacing.xxl : spacing.lg }]}>
       <View style={styles.avatarWrap}>
         <View
           style={[
@@ -86,7 +86,7 @@ export const ProfileIdentity = ({
           {displayName}
         </ThemedText>
         {isCreator ? (
-          <CreatorBadge size={isWebShell ? creatorMarkGeometry.badgeProfileWeb : creatorMarkGeometry.badgeProfile} />
+          <CreatorBadge size={hasTopNavigation ? creatorMarkGeometry.badgeProfileWeb : creatorMarkGeometry.badgeProfile} />
         ) : null}
       </View>
       {handle.length > ValueConstants.zero ? (

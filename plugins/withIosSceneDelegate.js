@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { withDangerousMod, withInfoPlist, withXcodeProject } = require('@expo/config-plugins');
+const { withDangerousMod, withInfoPlist, withXcodeProject } = require('expo/config-plugins');
 
 /**
  * Adopts the iOS scene life cycle, which the iOS 27 SDK requires.

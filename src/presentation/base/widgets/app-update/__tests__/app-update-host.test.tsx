@@ -49,7 +49,7 @@ describe('AppUpdateHost', () => {
   });
 
   it('blocks the app when an update is required: store link, try again, back does nothing', () => {
-    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     const addBack = jest.spyOn(BackHandler, 'addEventListener');
     const { store, check } = storeIn({ status: 'updateRequired', verdict: verdict() });
     const { root } = renderComponent(<AppUpdateHost />, { appVersionStore: store });

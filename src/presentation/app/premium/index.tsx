@@ -15,6 +15,7 @@ import { usePaywallAssistant } from '@presentation/app/premium/hooks/use-paywall
 import { PaywallBenefits } from '@presentation/app/premium/body/paywall-benefits';
 import { PaywallActions } from '@presentation/app/premium/body/paywall-actions';
 import { PlanCard } from '@presentation/app/premium/items/plan-card';
+import { PremiumActive } from '@presentation/app/premium/body/premium-active';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 
 /**
@@ -22,6 +23,7 @@ import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actio
  *
  * @remarks
  * - **Composition only.** The flow is `usePaywall`; voice is `usePaywallAssistant`.
+ * - **A subscriber sees "You're Premium"** (`PremiumActive`) instead of the plans.
  * - **Prices are the store's own strings.** Nothing here formats or invents a price;
  *   while the store answers, the price lines show a skeleton.
  */
@@ -52,52 +54,60 @@ export const PremiumScreen = (): React.JSX.Element => {
           <Ionicons name="close" size={iconSizes.lg} color={colors.text} />
         </Pressable>
       </View>
-      <ScrollView {...scrollable} contentContainerStyle={styles.scroll}>
-        <View style={styles.hero}>
-          <View style={[styles.tile, { backgroundColor: colors.primary }]}>
-            <Ionicons name="sparkles" size={PaywallMetrics.iconGlyph} color={colors.primaryText} />
+      {paywall.isPremium ? (
+        <ScrollView {...scrollable} contentContainerStyle={styles.scroll}>
+          <PremiumActive expiresAt={paywall.expiresAt} onDone={paywall.close} />
+        </ScrollView>
+      ) : (
+        <>
+          <ScrollView {...scrollable} contentContainerStyle={styles.scroll}>
+            <View style={styles.hero}>
+              <View style={[styles.tile, { backgroundColor: colors.primary }]}>
+                <Ionicons name="sparkles" size={PaywallMetrics.iconGlyph} color={colors.primaryText} />
+              </View>
+              <ThemedText variant="headline" style={styles.title} accessibilityRole="header">
+                {t.premium.title}
+              </ThemedText>
+              <ThemedText variant="body" style={[styles.subtitle, { color: colors.textSubtle }]}>
+                {t.premium.subtitle}
+              </ThemedText>
+            </View>
+            <PaywallBenefits benefits={[t.premium.benefitUnlimitedAi, t.premium.benefitNoAds]} />
+            {paywall.phase === PaywallPhase.Unavailable ? null : (
+              <View style={styles.plans} accessibilityRole="radiogroup">
+                {plans.map((plan) => {
+                  const price = priceOf(plan.id);
+                  const shown = price === null ? CharConstants.empty : plan.period.replace('{price}', price);
+                  return (
+                    <PlanCard
+                      key={plan.id}
+                      name={plan.name}
+                      price={shown}
+                      isSelected={paywall.selected === plan.id}
+                      bestValueLabel={plan.bestValue}
+                      isDisabled={!isChoosable}
+                      accessibilityLabel={[
+                        t.premium.a11yPlan.replace('{plan}', plan.name).replace('{price}', shown),
+                        ...(plan.bestValue === null ? [] : [t.premium.a11yBestValue]),
+                      ].join(CharConstants.commaSpace)}
+                      onPress={() => paywall.select(plan.id)}
+                    />
+                  );
+                })}
+              </View>
+            )}
+          </ScrollView>
+          <View style={styles.bottom}>
+            <PaywallActions
+              phase={paywall.phase}
+              message={paywall.message}
+              onContinue={() => void paywall.purchase()}
+              onRestore={() => void paywall.restore()}
+              onClose={paywall.close}
+            />
           </View>
-          <ThemedText variant="headline" style={styles.title} accessibilityRole="header">
-            {t.premium.title}
-          </ThemedText>
-          <ThemedText variant="body" style={[styles.subtitle, { color: colors.textSubtle }]}>
-            {t.premium.subtitle}
-          </ThemedText>
-        </View>
-        <PaywallBenefits benefits={[t.premium.benefitUnlimitedAi, t.premium.benefitNoAds]} />
-        {paywall.phase === PaywallPhase.Unavailable ? null : (
-          <View style={styles.plans} accessibilityRole="radiogroup">
-            {plans.map((plan) => {
-              const price = priceOf(plan.id);
-              const shown = price === null ? CharConstants.empty : plan.period.replace('{price}', price);
-              return (
-                <PlanCard
-                  key={plan.id}
-                  name={plan.name}
-                  price={shown}
-                  isSelected={paywall.selected === plan.id}
-                  bestValueLabel={plan.bestValue}
-                  isDisabled={!isChoosable}
-                  accessibilityLabel={[
-                    t.premium.a11yPlan.replace('{plan}', plan.name).replace('{price}', shown),
-                    ...(plan.bestValue === null ? [] : [t.premium.a11yBestValue]),
-                  ].join(CharConstants.commaSpace)}
-                  onPress={() => paywall.select(plan.id)}
-                />
-              );
-            })}
-          </View>
-        )}
-      </ScrollView>
-      <View style={styles.bottom}>
-        <PaywallActions
-          phase={paywall.phase}
-          message={paywall.message}
-          onContinue={() => void paywall.purchase()}
-          onRestore={() => void paywall.restore()}
-          onClose={paywall.close}
-        />
-      </View>
+        </>
+      )}
     </View>
   );
 };

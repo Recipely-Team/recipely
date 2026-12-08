@@ -1,14 +1,15 @@
 import { forwardRef, useState } from 'react';
 import {
   StyleSheet,
-  TextInput,
   View,
   type KeyboardTypeOptions,
   type ReturnKeyTypeOptions,
   type StyleProp,
   type TextInputProps,
   type ViewStyle,
+  type TextInputInstance,
 } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { AuthAutofill, type AuthAutofillType } from '@presentation/base/widgets/inputs/auth-autofill';
 import { PasswordEyeToggle } from '@presentation/base/widgets/inputs/password-eye-toggle';
@@ -54,7 +55,7 @@ export interface AuthTextFieldProps {
  *   Google's password manager suggest, generate and save credentials; without it
  *   no sign-in field got a suggestion.
  */
-export const AuthTextField = forwardRef<TextInput, AuthTextFieldProps>(
+export const AuthTextField = forwardRef<TextInputInstance, AuthTextFieldProps>(
   function AuthTextField(
     {
       iconName,
@@ -83,8 +84,9 @@ export const AuthTextField = forwardRef<TextInput, AuthTextFieldProps>(
     return (
       <View style={[styles.inputWrapper, containerStyle]}>
         <Ionicons name={iconName} size={iconSizes.xl} color={colors.textMuted} style={styles.inputIcon} />
-        <TextInput
+        <ReadableTextInput
           ref={ref}
+          isSecret={password}
           style={[
             styles.input,
             {

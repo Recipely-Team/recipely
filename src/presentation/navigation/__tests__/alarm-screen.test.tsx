@@ -15,10 +15,10 @@ jest.mock('expo-haptics', () => ({
 }));
 
 import { act, type ReactTestInstance } from 'react-test-renderer';
-import { StyleSheet } from 'react-native';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 import { AlarmScreen } from '@presentation/navigation/alarm-screen';
 import { t } from '@presentation/i18n';
+import { flatStyle } from '@presentation/base/test-support/flat-style';
 
 const RECIPE_NAME = 'Microwave Chocolate Mug Cake';
 
@@ -36,7 +36,7 @@ describe('AlarmScreen', () => {
     );
 
     for (const label of [t().alarm.title, RECIPE_NAME, t().alarm.dismiss]) {
-      const style = StyleSheet.flatten(textNode(root, label).props['style']) as {
+      const style = flatStyle(textNode(root, label).props['style']) as {
         fontSize: number;
         lineHeight: number;
       };

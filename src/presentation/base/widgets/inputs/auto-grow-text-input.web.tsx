@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { StyleSheet, TextInput, type TextStyle } from 'react-native';
+import { StyleSheet, type TextStyle, type TextInputInstance } from 'react-native';
 import type { AutoGrowTextInputProps } from '@presentation/base/widgets/inputs/auto-grow-text-input-props';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { CharConstants, ValueConstants } from '@core/constants';
 
 /**
@@ -31,7 +32,7 @@ export const AutoGrowTextInput = ({
   value,
   ...rest
 }: AutoGrowTextInputProps): React.JSX.Element => {
-  const hostRef = useRef<TextInput | null>(null);
+  const hostRef = useRef<TextInputInstance | null>(null);
 
   const resize = useCallback((): void => {
     const node = hostRef.current;
@@ -55,7 +56,7 @@ export const AutoGrowTextInput = ({
   );
 
   return (
-    <TextInput
+    <ReadableTextInput
       ref={hostRef}
       multiline
       value={value}

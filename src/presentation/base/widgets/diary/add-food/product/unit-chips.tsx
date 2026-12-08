@@ -25,7 +25,7 @@ export const UnitChips = ({ units, baseUnit, selected, onSelect }: UnitChipsProp
   const t = useTranslations();
   const colors = useTheme().colors;
   const locale = useLocale();
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   const label = (unit: FoodUnit): string => {
     if (isBaseUnitKey(unit.key) || baseUnit === null) return unitWord(t, unit.key, ValueConstants.zero);
     const inBase = formatFoodPortion(t, { key: baseUnit, amount: ValueConstants.one }, unit.amount, baseUnit, locale);
@@ -44,7 +44,7 @@ export const UnitChips = ({ units, baseUnit, selected, onSelect }: UnitChipsProp
             accessibilityState={{ checked: isSelected }}
             style={[
               styles.chip,
-              { minHeight: isWebShell ? diarySizes.unitChipMinHeightWeb : diarySizes.unitChipMinHeight },
+              { minHeight: hasTopNavigation ? diarySizes.unitChipMinHeightWeb : diarySizes.unitChipMinHeight },
               isSelected
                 ? { backgroundColor: colors.primary, borderColor: colors.primary }
                 : { backgroundColor: colors.surface, borderColor: colors.cardBorder },

@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useState } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, View, type ViewInstance } from 'react-native';
+import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import { LinearGradient } from 'expo-linear-gradient';
 import { RecipelyLogo } from '@presentation/base/widgets/brand/recipely-logo';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -42,7 +43,7 @@ const FIXED_TEXT = { allowFontScaling: false, maxFontSizeMultiplier: L.fontScale
  * - **Drawn off-screen, captured as an image** by `useShareCard`; it is never
  *   seen inside the app, so it is hidden from accessibility.
  */
-export const RecipeShareCard = forwardRef<View, RecipeShareCardProps>(
+export const RecipeShareCard = forwardRef<ViewInstance, RecipeShareCardProps>(
   ({ recipeName, cuisine, totalMinutes, servings, ingredients, imageUrl, onReady }, ref) => {
     const t = useTranslations();
   const locale = useLocale();
@@ -91,50 +92,50 @@ export const RecipeShareCard = forwardRef<View, RecipeShareCardProps>(
         <View style={styles.bottom}>
           <LinearGradient colors={fade} locations={[...L.fadeLocations]} style={styles.fade} />
           <View style={[styles.content, { backgroundColor: paper }]}>
-            <Text
+            <ReadableText
               {...FIXED_TEXT}
               numberOfLines={tier.lines}
               style={[styles.name, { color: colors.text, fontSize: tier.size, lineHeight: tier.lineHeight, letterSpacing: tier.tracking }]}
             >
               {recipeName}
-            </Text>
+            </ReadableText>
             {meta.length > ValueConstants.zero ? (
-              <Text {...FIXED_TEXT} numberOfLines={ValueConstants.one} style={[styles.meta, accent]}>
+              <ReadableText {...FIXED_TEXT} numberOfLines={ValueConstants.one} style={[styles.meta, accent]}>
                 {meta}
-              </Text>
+              </ReadableText>
             ) : null}
             {shown.length > ValueConstants.zero ? (
               <>
                 <View style={[styles.rule, { backgroundColor: rule }]} />
-                <Text {...FIXED_TEXT} style={[styles.label, { color: colors.textSubtle }]}>
+                <ReadableText {...FIXED_TEXT} style={[styles.label, { color: colors.textSubtle }]}>
                   {t.recipes.shareCardNeed.toLocaleUpperCase(locale)}
-                </Text>
-                <Text {...FIXED_TEXT} numberOfLines={L.ingredients.lines} style={[styles.ingredients, { color: colors.text }]}>
+                </ReadableText>
+                <ReadableText {...FIXED_TEXT} numberOfLines={L.ingredients.lines} style={[styles.ingredients, { color: colors.text }]}>
                   {shown.map((name, index) => (
-                    <Text key={`${String(index)}-${name}`}>
-                      {index > ValueConstants.zero ? <Text style={[styles.strong, accent]}>{L.separator}</Text> : null}
+                    <ReadableText key={`${String(index)}-${name}`}>
+                      {index > ValueConstants.zero ? <ReadableText style={[styles.strong, accent]}>{L.separator}</ReadableText> : null}
                       {name}
-                    </Text>
+                    </ReadableText>
                   ))}
                   {hidden > ValueConstants.zero ? (
-                    <Text style={[styles.strong, accent]}>
+                    <ReadableText style={[styles.strong, accent]}>
                       {CharConstants.space + CharConstants.space + t.recipes.shareCardMore.replace('{n}', String(hidden))}
-                    </Text>
+                    </ReadableText>
                   ) : null}
-                </Text>
+                </ReadableText>
               </>
             ) : null}
             <View style={[styles.footer, { borderTopColor: rule }]}>
               <View style={styles.brand}>
                 <RecipelyLogo size={L.footer.logoSize} />
-                <Text {...FIXED_TEXT} style={[styles.wordmark, { color: colors.text }]}>
+                <ReadableText {...FIXED_TEXT} style={[styles.wordmark, { color: colors.text }]}>
                   {SiteMetadata.appName}
-                </Text>
+                </ReadableText>
               </View>
-              <Text {...FIXED_TEXT} numberOfLines={ValueConstants.one} style={[styles.footerText, { color: colors.textSubtle }]}>
+              <ReadableText {...FIXED_TEXT} numberOfLines={ValueConstants.one} style={[styles.footerText, { color: colors.textSubtle }]}>
                 {footerBefore}
-                <Text style={[styles.strong, { color: colors.text }]}>{PROD_WEB_APP_DOMAIN + footerAfter}</Text>
-              </Text>
+                <ReadableText style={[styles.strong, { color: colors.text }]}>{PROD_WEB_APP_DOMAIN + footerAfter}</ReadableText>
+              </ReadableText>
             </View>
           </View>
         </View>

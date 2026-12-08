@@ -2,6 +2,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import { FakeAuthRepository } from '@application/__fixtures__/fake-auth-repository';
 import { configureAuthStore } from '@application/auth/auth-store';
 import { GetSessionUseCase } from '@application/auth/session/get-session-use-case';
+import { GetStoredSessionUseCase } from '@application/auth/session/get-stored-session-use-case';
 import { SignInUseCase } from '@application/auth/sign-in/sign-in-use-case';
 import { RequestRegistrationUseCase } from '@application/auth/registration/request-registration-use-case';
 import { VerifyRegistrationUseCase } from '@application/auth/registration/verify-registration-use-case';
@@ -108,6 +109,7 @@ const makeStore = (
     resendRegistrationCode: new ResendRegistrationCodeUseCase(repo),
     signOut: new SignOutUseCase(repo),
     getSession: new GetSessionUseCase(repo),
+    getStoredSession: new GetStoredSessionUseCase(repo),
     loadFavorites: fakeLoadFavorites,
     savedRecipesStore,
     signInWithGoogle: new SignInWithGoogleUseCase(repo),
@@ -338,6 +340,65 @@ describe('auth-store', () => {
     await store.getState().hydrate();
 
     expect(store.getState().state.status).toBe('unauthenticated');
+  });
+
+  // Symptom: on a slow connection the app sat on its splash for 7-10 s (a
+  // timeout offline) — start-up drew nothing until an expired access token had
+  // been renewed over the network. A saved session now opens the app at once.
+  describe('a saved session opens the app without waiting for the network', () => {
+    /** A device whose saved session the server may renew, refuse, or never answer for. */
+    class DeviceWithSavedSession extends FakeAuthRepository {
+      constructor(
+        private saved: AuthSessionEntity | null,
+        private readonly renew: () => Promise<Result<AuthSessionEntity | null, Failure>>,
+      ) {
+        super();
+      }
+      override getStoredSession(): Promise<Result<AuthSessionEntity | null, Failure>> {
+        return Promise.resolve(ok(this.saved));
+      }
+      override getCurrentSession(): Promise<Result<AuthSessionEntity | null, Failure>> {
+        return this.renew();
+      }
+      forget(): void {
+        this.saved = null;
+      }
+    }
+    const expired = (): AuthSessionEntity => buildSession({ expiresAt: new Date(Date.now() - 1000) });
+    const flush = async (): Promise<void> => {
+      for (let i = 0; i < 5; i += 1) await Promise.resolve();
+    };
+
+    it('is signed in at once while the expired token is still being renewed', async () => {
+      const store = makeStore(new DeviceWithSavedSession(expired(), () => new Promise(() => undefined)));
+
+      await store.getState().hydrate();
+
+      expect(store.getState().state.status).toBe('authenticated');
+    });
+
+    it('stays signed in when the renewal cannot reach the server (offline)', async () => {
+      const saved = expired();
+      const store = makeStore(new DeviceWithSavedSession(saved, () => Promise.resolve(ok(saved))));
+
+      await store.getState().hydrate();
+      await flush();
+
+      expect(store.getState().state.status).toBe('authenticated');
+    });
+
+    it('signs out when the server refuses the renewal', async () => {
+      const device = new DeviceWithSavedSession(expired(), () => {
+        device.forget();
+        return Promise.resolve(ok(null));
+      });
+      const store = makeStore(device);
+
+      await store.getState().hydrate();
+      await flush();
+
+      expect(store.getState().state.status).toBe('unauthenticated');
+    });
   });
 
   it('requestPasswordReset returns null when the use case succeeds', async () => {

@@ -14,7 +14,7 @@ const layout = (width: number, height: number, fold: WindowPosture | null): Layo
   aspectRatio: width / height,
   orientation: width >= height ? OrientationType.Landscape : OrientationType.Portrait,
   breakpoint: width >= 900 ? 'desktop' : 'tablet',
-  isWebShell: false,
+  hasTopNavigation: false,
   isExpanded: width >= 900,
   isCompact: false,
   fold,

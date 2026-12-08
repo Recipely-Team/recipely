@@ -44,14 +44,14 @@ export const CookModeScreen = (): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   const vm = useCookMode();
   useKeepAwakeWhileFocused();
   useCookModeAssistant(vm);
   const { state, navigation } = vm;
   useReportFailure(state.status === CookRecipeStatus.Error ? state.failure : null, 'CookModeScreen');
 
-  const padding = isWebShell
+  const padding = hasTopNavigation
     ? { paddingTop: spacing.lg, paddingBottom: spacing.lg }
     : { paddingTop: insets.top + spacing.sm, paddingBottom: insets.bottom + spacing.md };
 

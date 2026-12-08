@@ -91,7 +91,7 @@ export const RecipeListScreen = (): React.JSX.Element => {
 
       {/* Mobile filter bottom sheet (web uses the centered WebFilterModal below). */}
       <MobileFilterSheet
-        visible={!vm.isWebShell && vm.sheetOpen === RecipeSheet.Filter}
+        visible={!vm.hasTopNavigation && vm.sheetOpen === RecipeSheet.Filter}
         activeFilterCount={vm.activeFilterCount}
         pendingFilters={vm.pendingFilters}
         pendingSort={vm.pendingSort}
@@ -107,7 +107,7 @@ export const RecipeListScreen = (): React.JSX.Element => {
 
       {/* Web filter dialog — centered modal; mobile uses the bottom sheet above. */}
       <WebFilterModal
-        visible={vm.isWebShell && vm.sheetOpen === RecipeSheet.Filter}
+        visible={vm.hasTopNavigation && vm.sheetOpen === RecipeSheet.Filter}
         pending={vm.pendingFilters}
         hasActiveFilters={countActiveFilters(vm.pendingFilters) > ValueConstants.zero}
         onToggleCuisine={vm.onTogglePendingCuisine}

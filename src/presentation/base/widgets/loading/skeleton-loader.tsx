@@ -1,15 +1,12 @@
-import { useEffect } from 'react';
 import { isWeb } from '@infrastructure/constants/platform';
 import { StyleSheet, type ViewStyle } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withRepeat,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
-import { radii, opacities, durations } from '@presentation/base/theme';
+import { radii, opacities } from '@presentation/base/theme';
 import { WebShimmer } from '@presentation/base/widgets/loading/web-shimmer';
+import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-reduce-motion';
+import { useShimmerClock } from '@presentation/base/widgets/loading/shimmer-clock';
+import { shimmerBand } from '@presentation/base/widgets/loading/shimmer-band';
 import { ValueConstants } from '@core/constants';
 
 /**
@@ -29,7 +26,6 @@ export interface SkeletonLoaderProps {
   style?: ViewStyle;
 }
 
-const SHIMMER_SWEEP_WIDTH = 120;
 
 
 /**
@@ -39,6 +35,14 @@ const SHIMMER_SWEEP_WIDTH = 120;
  * reads as a "mobile" effect, so the web path instead sweeps a CSS gradient via
  * `background-position` — the idiomatic web loading shimmer. Both paths live in
  * one file so resolution never falls back to the native effect on the web.
+ *
+ * @remarks
+ * - **The band crosses the whole block.** It travelled a fixed −120 → +120 px,
+ *   so on a phone card the right 40 % never lit and on a tablet or the Mac most
+ *   of the block stayed flat. It now runs from off the left edge to off the
+ *   right one, measured with `onLayout`, and widens with the block.
+ * - **One shared clock** (`useShimmerClock`): every bar on screen sweeps together.
+ * - **Still under Reduce Motion**: the grey block alone, no sweep.
  */
 export const SkeletonLoader = ({
   width,
@@ -47,21 +51,15 @@ export const SkeletonLoader = ({
   style,
 }: SkeletonLoaderProps): React.JSX.Element => {
   const colors = useTheme().colors;
+  const shouldReduceMotion = useReduceMotion();
   // Hooks run on every platform (rules of hooks); only native consumes them.
-  const translateX = useSharedValue(-SHIMMER_SWEEP_WIDTH);
+  const clock = useShimmerClock(!isWeb() && !shouldReduceMotion);
+  const blockWidth = useSharedValue(ValueConstants.zero);
 
-  useEffect(() => {
-    if (isWeb()) return;
-    translateX.set(withRepeat(
-      withTiming(SHIMMER_SWEEP_WIDTH, { duration: durations.shimmer }),
-      ValueConstants.minusOne,
-      false,
-    ));
-  }, [translateX]);
-
-  const shimmerStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.get() }],
-  }));
+  const shimmerStyle = useAnimatedStyle(() => {
+    const { band, left } = shimmerBand(clock.get(), blockWidth.get());
+    return { width: band, transform: [{ translateX: left }] };
+  });
 
   if (isWeb()) {
     WebShimmer.ensureKeyframes();
@@ -84,14 +82,21 @@ export const SkeletonLoader = ({
         { width, height, borderRadius, backgroundColor: colors.skeleton, overflow: 'hidden' },
         style,
       ]}
+      onLayout={(event) => blockWidth.set(event.nativeEvent.layout.width)}
     >
-      <Animated.View
-        style={[
-          StyleSheet.absoluteFill,
-          { backgroundColor: colors.skeletonHighlight, width: SHIMMER_SWEEP_WIDTH, opacity: opacities.disabledFaint },
-          shimmerStyle,
-        ]}
-      />
+      {shouldReduceMotion ? null : (
+        <Animated.View
+          style={[
+            styles.band,
+            { backgroundColor: colors.skeletonHighlight, opacity: opacities.disabledFaint },
+            shimmerStyle,
+          ]}
+        />
+      )}
     </Animated.View>
   );
 };
+
+const styles = StyleSheet.create({
+  band: { position: 'absolute', top: ValueConstants.zero, bottom: ValueConstants.zero, left: ValueConstants.zero },
+});

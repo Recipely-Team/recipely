@@ -7,13 +7,14 @@
 
 import { useState } from 'react';
 import { act } from 'react-test-renderer';
-import { Modal, ScrollView, StyleSheet } from 'react-native';
+import { Modal, ScrollView } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import type { RenderResult } from '@presentation/base/test-support/render-result';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
 import { t } from '@presentation/i18n';
+import { flatStyle } from '@presentation/base/test-support/flat-style';
 
 /**
  * The explicit header "×" and the grabber both use role `button` + the same
@@ -167,7 +168,7 @@ describe('BottomSheet', () => {
       // pushes the footer past the sheet's bottom edge — the same invisible
       // button, just one layer down.
       const scroll = root.findAllByType(ScrollView)[0];
-      expect(StyleSheet.flatten(scroll!.props['style'] as StyleProp<ViewStyle>).flexShrink).toBe(1);
+      expect(flatStyle(scroll!.props['style'] as StyleProp<ViewStyle>).flexShrink).toBe(1);
     });
 
     it('renders no footer container when a consumer passes none', () => {
@@ -194,12 +195,12 @@ describe('BottomSheet — the scrim does not travel with the panel', () => {
   /** The absolutely-filled layer carrying the overlay colour. */
   const backdropOpacity = (root: RenderResult['root']): number => {
     const layer = root.findAll((node) => {
-      const style = StyleSheet.flatten(node.props['style'] as StyleProp<ViewStyle>);
+      const style = flatStyle(node.props['style'] as StyleProp<ViewStyle>);
       return style?.position === 'absolute' && style?.backgroundColor !== undefined
         && style?.opacity !== undefined && style?.top === 0 && style?.left === 0;
     })[0];
     if (layer === undefined) throw new Error('no backdrop rendered');
-    const style = StyleSheet.flatten(layer.props['style'] as StyleProp<ViewStyle>) ?? {};
+    const style = flatStyle(layer.props['style'] as StyleProp<ViewStyle>) ?? {};
     return (style.opacity as unknown as { __getValue: () => number }).__getValue();
   };
 

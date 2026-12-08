@@ -1,7 +1,7 @@
 const {
   withAppBuildGradle,
   withGradleProperties,
-} = require('@expo/config-plugins');
+} = require('expo/config-plugins');
 
 /**
  * Applies the two Android release-build optimizations Play Console asks for

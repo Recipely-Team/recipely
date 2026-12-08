@@ -1,4 +1,4 @@
-import { StyleSheet, View, type TextInput } from 'react-native';
+import { StyleSheet, View, type TextInputInstance } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { AuthAutofill } from '@presentation/base/widgets/inputs/auth-autofill';
 import { AuthTextField } from '@presentation/base/widgets/inputs/auth-text-field';
@@ -15,7 +15,7 @@ interface ResetPasswordFormViewProps {
   onChangeNew: (v: string) => void;
   confirmPassword: string;
   onChangeConfirm: (v: string) => void;
-  confirmRef: React.RefObject<TextInput | null>;
+  confirmRef: React.RefObject<TextInputInstance | null>;
   loading: boolean;
   error: string | undefined;
   onSubmit: () => void;

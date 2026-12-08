@@ -15,6 +15,7 @@ import { PremiumScreen } from '@presentation/app/premium';
 const mockRouter = { back: jest.fn(), replace: jest.fn(), canGoBack: jest.fn(() => true) };
 jest.mock('expo-router', () => ({ useRouter: () => mockRouter }));
 jest.mock('@presentation/base/feedback/show-toast', () => ({ showSuccessToast: jest.fn() }));
+jest.mock('@presentation/base/hooks/auth/use-is-signed-in', () => ({ useIsSignedIn: () => true }));
 
 const PLANS = [
   { id: 'premium_monthly', displayPrice: '$4.99' },
@@ -22,12 +23,16 @@ const PLANS = [
 ];
 
 function premiumStore(overrides: Partial<PremiumStore> = {}) {
-  return createStore<PremiumStore>(() => ({
+  return createStore<PremiumStore>((set) => ({
     entitlement: null,
     hasChecked: true,
     refresh: async () => undefined,
     loadPlans: async () => ok(PLANS),
-    purchase: async () => ok({ isPremium: true, expiresAt: null }),
+    purchase: async () => {
+      const entitlement = { isPremium: true, expiresAt: '2026-12-21T10:00:00.000Z' };
+      set({ entitlement });
+      return ok(entitlement);
+    },
     restore: async () => ok(null),
     clear: () => undefined,
     ...overrides,
@@ -87,14 +92,29 @@ describe('PremiumScreen', () => {
     expect(textContent(root)).toContain(en.premium.purchaseFailed);
   });
 
-  it('buys the selected plan and closes on success', async () => {
-    const purchase = jest.fn(async () => ok({ isPremium: true, expiresAt: null }));
-    const root = await render(premiumStore({ purchase }));
+  it('buys the selected plan and shows "You\'re Premium" instead of closing', async () => {
+    const store = premiumStore();
+    const purchase = jest.spyOn(store.getState(), 'purchase');
+    const root = await render(store);
 
     await act(async () => press(radios(root)[0]));
     await act(async () => press(pressable(root, en.premium.continue)));
 
     expect(purchase).toHaveBeenCalledWith('premium_monthly');
+    const text = textContent(root);
+    expect(text).toContain(en.premium.activeTitle);
+    expect(text).not.toContain(en.premium.continue);
+    expect(mockRouter.back).not.toHaveBeenCalled();
+  });
+
+  it('shows a subscriber their active plan, not the plans to buy', async () => {
+    const root = await render(premiumStore({ entitlement: { isPremium: true, expiresAt: '2026-12-21T10:00:00.000Z' } }));
+
+    const text = textContent(root);
+    expect(text).toContain(en.premium.activeTitle);
+    expect(text).toContain(en.premium.manage);
+    expect(radios(root)).toHaveLength(0);
+    await act(async () => press(pressable(root, en.premium.done)));
     expect(mockRouter.back).toHaveBeenCalled();
   });
 

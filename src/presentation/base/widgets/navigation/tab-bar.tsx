@@ -36,9 +36,9 @@ export const TabBar = ({ active, onChange }: TabBarProps): React.JSX.Element | n
   const t = useTranslations();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   const bottomPad = Math.max(insets.bottom, spacing.md);
-  if (isWebShell) return null;
+  if (hasTopNavigation) return null;
 
   const tabs: TabItem<TabBarKey>[] = [
     { key: 'recipes', label: t.navigation.recipes, icon: { family: TabIconFamily.Ionicons, name: 'restaurant-outline' } },

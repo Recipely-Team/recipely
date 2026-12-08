@@ -74,7 +74,7 @@ const layout = (isExpanded: boolean): LayoutContextValue => ({
   aspectRatio: 1,
   orientation: OrientationType.Portrait,
   breakpoint: isExpanded ? 'desktop' : 'mobile',
-  isWebShell: false,
+  hasTopNavigation: false,
   isExpanded,
   isCompact: !isExpanded,
   fold: null,

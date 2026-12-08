@@ -21,7 +21,7 @@
  */
 
 import { act } from 'react-test-renderer';
-import { Platform, RefreshControl, ScrollView, StyleSheet } from 'react-native';
+import { Platform, RefreshControl, ScrollView } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import type { ReactTestInstance } from 'react-test-renderer';
 import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
@@ -42,6 +42,7 @@ import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';
 import { Difficulty } from '@domain/recipes/difficulty';
 import { RecipeOrigin } from '@domain/recipes/provenance/recipe-origin';
+import { flatStyle } from '@presentation/base/test-support/flat-style';
 
 jest.mock('@presentation/app/recipes/items/banners/fridge-camera-button', () => ({
   FridgeCameraButton: () => null,
@@ -116,7 +117,7 @@ const makeStores = (): ApplicationStores =>
 const baseVm = (): Omit<UseRecipeListResult, 'scrollY' | 'headerTranslateY' | 'scrollHandler'> => ({
   state: { status: 'loaded', query: '', recipes: RECIPES, page: 1, hasMore: false },
   recipes: RECIPES,
-  isWebShell: false,
+  hasTopNavigation: false,
   isExpanded: false,
   isSearching: false,
   isRefetching: false,
@@ -353,7 +354,7 @@ describe('RecipeListBody — empty state is pullable', () => {
     // Without flexGrow the content collapses to its natural height and there is
     // nothing tall enough to pull on. The style arrives as an array of the
     // list's two content styles, so flatten before asserting.
-    const contentStyle = StyleSheet.flatten(
+    const contentStyle = flatStyle(
       root.findByType(ScrollView).props['contentContainerStyle'] as StyleProp<ViewStyle>,
     );
     expect(contentStyle.flexGrow).toBe(1);

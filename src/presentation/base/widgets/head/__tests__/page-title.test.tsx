@@ -20,7 +20,7 @@
  *   tested is helmet's, so a fake would only assert my belief about it.
  */
 import { act, create } from 'react-test-renderer';
-import { HelmetProvider, type HelmetServerState } from 'expo-router/vendor/react-helmet-async/lib/index';
+import { HelmetProvider, type HelmetServerState } from '@/node_modules/expo-router/vendor/react-helmet-async/lib/index';
 
 import { PageTitle } from '@presentation/base/widgets/head/page-title.web';
 import { SiteMetadata } from '@presentation/base/constants/site-metadata';
@@ -33,7 +33,7 @@ import { SiteMetadata } from '@presentation/base/constants/site-metadata';
  */
 jest.mock('expo-router/head', () => ({
   __esModule: true,
-  default: jest.requireActual('expo-router/vendor/react-helmet-async/lib/index').Helmet,
+  default: jest.requireActual('@/node_modules/expo-router/vendor/react-helmet-async/lib/index').Helmet,
 }));
 
 /**

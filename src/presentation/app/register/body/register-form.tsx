@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { StoreStatus } from '@application/store/store-status';
-import { StyleSheet, View, type TextInput } from 'react-native';
+import { StyleSheet, View, type TextInputInstance } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { resolveRedirect } from '@presentation/navigation/resolve-redirect';
@@ -55,9 +55,9 @@ export const RegisterForm = (): React.JSX.Element => {
   const [hasAgreed, setAgree] = useState(false);
   const [localError, setLocalError] = useState<string | undefined>(undefined);
 
-  const emailRef = useRef<TextInput>(null);
-  const passwordRef = useRef<TextInput>(null);
-  const confirmRef = useRef<TextInput>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
+  const confirmRef = useRef<TextInputInstance>(null);
 
   const isEmailValid = Email.create(email).ok;
   const doPasswordsMatch = password.length > ValueConstants.zero && password === confirm;

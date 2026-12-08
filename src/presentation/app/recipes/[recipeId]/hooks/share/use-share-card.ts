@@ -1,5 +1,5 @@
 import { useCallback, useRef, type RefObject } from 'react';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import * as Sharing from 'expo-sharing';
 import { ShareCardLayout } from '@presentation/app/recipes/[recipeId]/model/share/share-card-layout';
@@ -21,11 +21,11 @@ const PNG_UTI = 'public.png';
  *   or the capture fails, and the sheet falls back to sharing the link.
  */
 export const useShareCard = (): {
-  cardRef: RefObject<View | null>;
+  cardRef: RefObject<ViewInstance | null>;
   onCardReady: () => void;
   shareCard: (dialogTitle: string) => Promise<boolean>;
 } => {
-  const cardRef = useRef<View | null>(null);
+  const cardRef = useRef<ViewInstance | null>(null);
   const ready = useRef(false);
   const waiters = useRef<(() => void)[]>([]);
 

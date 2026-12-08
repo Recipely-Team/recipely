@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet } from 'react-native';
+import { ValueConstants } from '@core/constants';
 import type { ChefLook } from '@domain/chef/chef-look';
 import { ChefSlot } from '@domain/chef/chef-slot';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
@@ -12,12 +13,18 @@ export interface WardrobeSlotTabsProps {
   onSelect: (slot: keyof ChefLook) => void;
 }
 
-/** One pill per slot (Aura, Hat, Top, Apron, Accessory); the open one is filled. */
+/**
+ * One pill per slot (Aura, Hat, Top, Apron, Accessory); the open one is filled.
+ *
+ * @remarks
+ * - **The strip never grows.** A `ScrollView` defaults to `flexGrow: 1`; beside the
+ *   wide preview it filled the column and stretched every pill into a tall slab (Mac, 2026-11-26).
+ */
 export const WardrobeSlotTabs = ({ slot, onSelect }: WardrobeSlotTabsProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityRole="tablist">
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.strip} contentContainerStyle={styles.row} accessibilityRole="tablist">
       {Object.values(ChefSlot).map((key) => {
         const isOn = key === slot;
         return (
@@ -39,7 +46,8 @@ export const WardrobeSlotTabs = ({ slot, onSelect }: WardrobeSlotTabsProps): Rea
 };
 
 const styles = StyleSheet.create({
-  row: { gap: spacing.sm, paddingBottom: spacing.xxs },
+  strip: { flexGrow: ValueConstants.zero },
+  row: { gap: spacing.sm, paddingBottom: spacing.xxs, alignItems: 'center' },
   tab: {
     minHeight: controlSizes.iconBtn,
     paddingHorizontal: spacing.lg,

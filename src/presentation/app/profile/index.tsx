@@ -29,7 +29,7 @@ export const ProfileScreen = (): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const { isWebShell, isExpanded } = useLayout();
+  const { hasTopNavigation, isExpanded } = useLayout();
   const { width } = useWindowDimensions();
   const vm = useProfile();
   const signOut = useSignOutFlow();
@@ -60,11 +60,11 @@ export const ProfileScreen = (): React.JSX.Element => {
   );
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: isWebShell ? ValueConstants.zero : insets.top }]}>
-      {isWebShell ? null : <ProfileAppBar />}
+    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: hasTopNavigation ? ValueConstants.zero : insets.top }]}>
+      {hasTopNavigation ? null : <ProfileAppBar />}
       <ScrollView
         {...scrollable}
-        contentContainerStyle={{ paddingBottom: isWebShell ? controlSizes.tabBar + spacing.xxl : spacing.xxl }}
+        contentContainerStyle={{ paddingBottom: hasTopNavigation ? controlSizes.tabBar + spacing.xxl : spacing.xxl }}
         showsVerticalScrollIndicator={false}
       >
         {isTwoColumn ? (

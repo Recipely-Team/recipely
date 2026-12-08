@@ -2,7 +2,7 @@ const path = require('node:path');
 
 // The mods normally defer until prebuild runs them against a real project.
 // Running each callback immediately lets the plugin be driven with stubs.
-jest.mock('@expo/config-plugins', () => ({
+jest.mock('expo/config-plugins', () => ({
   withDangerousMod: (config, [, callback]) => callback(config),
   withXcodeProject: (config, callback) => callback(config),
   withInfoPlist: (config, callback) => callback(config),

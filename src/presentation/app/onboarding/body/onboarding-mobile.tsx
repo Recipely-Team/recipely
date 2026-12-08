@@ -10,6 +10,7 @@ import {
   ScrollView,
   StyleSheet,
   View,
+  type ScrollViewInstance,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -37,7 +38,7 @@ export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): Re
   const t = useTranslations();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [size, setSize] = useState({ width: ValueConstants.zero, height: ValueConstants.zero });
   const [index, setIndex] = useState(ValueConstants.zero);
   const width = size.width;

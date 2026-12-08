@@ -1,5 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { Linking, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Linking, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import { ProvenanceMark, type ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
 import { CharConstants, UrlConstants, ValueConstants } from '@core/constants';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -150,14 +151,14 @@ export const ProvenanceNote = ({ marks, sourceHandle, sourceUrl, style }: Proven
         {before}
         {sourceHandle !== undefined && href === null ? shownHandle : null}
         {href !== null ? (
-          <Text
+          <ReadableText
             accessibilityRole="link"
             accessibilityLabel={words.open(t).replace(HANDLE_SLOT, shownHandle)}
             onPress={() => void Linking.openURL(href).catch(() => undefined)}
             style={[styles.handle, { color: colors.chipText }]}
           >
             {shownHandle}
-          </Text>
+          </ReadableText>
         ) : null}
         {after}
         {tail}

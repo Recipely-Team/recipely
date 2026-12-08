@@ -23,10 +23,10 @@ export const EditorFooter = ({ isLast, canContinue, isSaving, onBack, onNext }: 
   const t = useTranslations();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   const copy = t.instagram;
   return (
-    <View style={[styles.footer, { borderTopColor: colors.border, paddingBottom: (isWebShell ? ValueConstants.zero : insets.bottom) + spacing.md }]}>
+    <View style={[styles.footer, { borderTopColor: colors.border, paddingBottom: (hasTopNavigation ? ValueConstants.zero : insets.bottom) + spacing.md }]}>
       <Pressable onPress={onBack} accessibilityRole="button" style={[styles.back, { borderColor: colors.cardBorder }]}>
         <SizedText size={fontSizes.body} weight={fontWeights.bold}>
           {copy.back}

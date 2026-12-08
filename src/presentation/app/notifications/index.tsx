@@ -7,7 +7,7 @@ import { buildSections } from '@presentation/app/notifications/model/build-secti
 import { NotificationsEmpty } from '@presentation/app/notifications/body/notifications-empty';
 import { NotificationFilter, type NotificationFilterType } from '@presentation/app/notifications/model/notification-filter';
 import { StoreStatus } from '@application/store/store-status';
-import { ActivityIndicator, RefreshControl, SectionList, StyleSheet, View, type SectionListData } from 'react-native';
+import { RefreshControl, SectionList, StyleSheet, View, type SectionListData } from 'react-native';
 import { useInboxActions } from '@presentation/app/notifications/hooks/use-inbox-actions';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStores } from '@presentation/bootstrap/use-stores';
@@ -29,6 +29,7 @@ import { useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
 import { NotifRow } from '@presentation/app/notifications/items/notif-row';
+import { NotifListSkeleton } from '@presentation/app/notifications/items/notif-list-skeleton';
 import { ValueConstants } from '@core/constants';
 import { useNotifItems } from '@presentation/app/notifications/hooks/use-notif-items';
 import { NotificationsHeader } from '@presentation/app/notifications/body/notifications-header';
@@ -123,9 +124,7 @@ export const NotificationsScreen = (): React.JSX.Element => {
       <NotificationFilterPills filter={filter} totalCount={state.status === StoreStatus.Loaded ? Math.max(state.total, items.length) : items.length} unreadCount={unreadCount} onChange={setFilter} />
 
       {state.status === StoreStatus.Loading || state.status === StoreStatus.Idle ? (
-        <View style={styles.empty}>
-          <ActivityIndicator color={colors.primary} />
-        </View>
+        <NotifListSkeleton />
       ) : state.status === StoreStatus.Error ? (
         <ErrorState
           severity={failureSeverity(state.failure)}
@@ -187,10 +186,6 @@ const styles = StyleSheet.create({
     letterSpacing: letterSpacings.wider,
   },
   listContent: {},
-  empty: {
-    padding: spacing.xxxl,
-    alignItems: 'center',
-  },
 });
 
 export default NotificationsScreen;

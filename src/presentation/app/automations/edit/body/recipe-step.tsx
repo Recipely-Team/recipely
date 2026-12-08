@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
-import { ActivityIndicator, FlatList, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { StoreStatus } from '@application/store/store-status';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { useStores } from '@presentation/bootstrap/use-stores';
@@ -62,7 +63,7 @@ export const RecipeStep = ({ selected, onSelect, scrollable }: RecipeStepProps):
           <SizedText size={fontSizes.caption} color={colors.textSubtle}>
             {copy.recipeBody}
           </SizedText>
-          <TextInput
+          <ReadableTextInput
             value={query}
             onChangeText={setQuery}
             placeholder={copy.recipeSearch}
@@ -82,7 +83,7 @@ export const RecipeStep = ({ selected, onSelect, scrollable }: RecipeStepProps):
           </SizedText>
         )
       }
-      ListFooterComponent={recipes.status === StoreStatus.Loaded && recipes.isLoadingMore ? <ActivityIndicator color={colors.primary} /> : null}
+      ListFooterComponent={recipes.status === StoreStatus.Loaded && recipes.isLoadingMore ? <ActivityIndicator color={colors.primary} /> : undefined}
       onEndReached={() => void automationsStore.getState().loadMoreRecipes()}
       onEndReachedThreshold={ListConstants.endReachedThreshold}
       keyboardShouldPersistTaps="handled"

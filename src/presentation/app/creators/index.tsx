@@ -42,7 +42,8 @@ export const CreatorsScreen = (): React.JSX.Element => {
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <PageTitle subject={t.creators.title} />
       <ResponsiveContainer route="creators" gutter={false} fill>
-        <ChefsHeading showSubtitle={vm.creators.length > ValueConstants.zero} />
+        {/* Shown while loading too, so the grid does not drop a line when the chefs arrive. */}
+        <ChefsHeading showSubtitle={vm.creators.length > ValueConstants.zero || vm.listState.status === StoreStatus.Loading || vm.listState.status === StoreStatus.Idle} />
         <CreatorsGrid vm={vm} scrollable={scrollable} />
       </ResponsiveContainer>
     </View>

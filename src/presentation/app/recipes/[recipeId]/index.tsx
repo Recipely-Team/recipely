@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { KeyboardAvoider } from '@presentation/base/widgets/layout/keyboard-avoider';
@@ -39,7 +39,7 @@ export const RecipeDetailScreen = (): React.JSX.Element => {
   const { isExpanded } = useLayout();
   const insets = useSafeAreaInsets();
   // The screen renders the ScrollView, so it owns the handle; the hooks borrow it.
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const vm = useRecipeDetail(scrollViewRef);
   useReportFailure(vm.failure ?? null, 'RecipeDetailScreen');
   const assistant = useRecipeDetailAssistant(vm, scrollViewRef);
@@ -124,7 +124,7 @@ export const RecipeDetailScreen = (): React.JSX.Element => {
               liked={vm.liked}
               isSaved={vm.isSaved}
               saveDisabled={vm.saveDisabled}
-              onShare={vm.onOpenShare}
+              onShare={vm.canShare ? vm.onOpenShare : null}
               onCopyToDraft={vm.onCopyToDraft}
               onToggleLike={vm.onToggleLike}
               onToggleSave={vm.onToggleSave}

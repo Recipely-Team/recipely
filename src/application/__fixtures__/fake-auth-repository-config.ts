@@ -11,6 +11,8 @@ export interface FakeAuthRepositoryConfig {
   resendRegistrationCodeResult?: Result<RegistrationChallenge, Failure>;
   signOutResult?: Result<void, Failure>;
   currentSessionResult?: Result<AuthSessionEntity | null, Failure>;
+  /** What is saved on the device; defaults to nothing, so hydrate takes the network path. */
+  storedSessionResult?: Result<AuthSessionEntity | null, Failure>;
   signInWithGoogleResult?: Result<AuthSessionEntity, Failure>;
   signInWithAppleResult?: Result<AuthSessionEntity, Failure>;
   uploadAvatarResult?: Result<AuthSessionEntity, Failure>;

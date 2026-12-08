@@ -11,6 +11,7 @@ import { VerifyRegistrationLinkUseCase } from '@application/auth/registration/ve
 import { ResendRegistrationCodeUseCase } from '@application/auth/registration/resend-registration-code-use-case';
 import { SignOutUseCase } from '@application/auth/session/sign-out-use-case';
 import { GetSessionUseCase } from '@application/auth/session/get-session-use-case';
+import { GetStoredSessionUseCase } from '@application/auth/session/get-stored-session-use-case';
 import { SignInWithGoogleUseCase } from '@application/auth/sign-in/sign-in-with-google-use-case';
 import { SignInWithAppleUseCase } from '@application/auth/sign-in/sign-in-with-apple-use-case';
 import { RequestPasswordResetUseCase } from '@application/auth/password-reset/request-password-reset-use-case';
@@ -59,6 +60,7 @@ export const registerAuth = (
     requestPasswordReset: new RequestPasswordResetUseCase(authRepo),
     resetPassword: new ResetPasswordUseCase(authRepo),
     getSession: new GetSessionUseCase(authRepo),
+    getStoredSession: new GetStoredSessionUseCase(authRepo),
     signOut: new SignOutUseCase(authRepo),
     deleteAccount: new DeleteAccountUseCase(accountRepo),
     uploadAvatar: new UploadAvatarUseCase(accountRepo),

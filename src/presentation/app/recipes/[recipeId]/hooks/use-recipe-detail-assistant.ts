@@ -1,5 +1,5 @@
 import { type RefObject, useCallback, useMemo, useRef, useState } from 'react';
-import { Dimensions, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView } from 'react-native';
+import { Dimensions, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
 import { recipeFacts } from '@presentation/app/recipes/[recipeId]/model/recipe-facts';
 import { usePortionScaling } from '@presentation/app/recipes/[recipeId]/hooks/use-portion-scaling';
 import { spokenIngredientLines } from '@presentation/app/recipes/[recipeId]/model/portions/spoken-ingredient-lines';
@@ -37,7 +37,7 @@ interface RecipeDetailAssistant {
  */
 export const useRecipeDetailAssistant = (
   vm: UseRecipeDetailResult,
-  scrollViewRef: RefObject<ScrollView | null>,
+  scrollViewRef: RefObject<ScrollViewInstance | null>,
 ): RecipeDetailAssistant => {
   const [isUnsavePending, setUnsavePending] = useState(false);
   const scrollOffset = useRef(ValueConstants.zero);
@@ -76,6 +76,7 @@ export const useRecipeDetailAssistant = (
     onPostComment: vm.onPostComment,
     onOpenDelete: vm.onOpenDelete,
     onRequestUnsave: () => setUnsavePending(true),
+    canShare: vm.canShare,
     onOpenShare: vm.onOpenShare,
     onCopyToDraft: vm.onCopyToDraft,
     onStartCookTimer: startCookTimer,

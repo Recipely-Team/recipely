@@ -12,6 +12,8 @@ export const CreatorsGridMetrics = {
   minCardWidthExpanded: scale(180),
   /** Each side of the grid. */
   gutter: spacing.lg,
+  /** Placeholder rows while the list loads — enough to fill a phone screen. */
+  skeletonRows: 3,
   /** Above the web h1, under the header. */
   webTopPadding: scale(40),
   /** Under the web subtitle, before the grid. */

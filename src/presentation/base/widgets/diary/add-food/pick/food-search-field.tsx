@@ -1,4 +1,5 @@
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -22,18 +23,18 @@ export interface FoodSearchFieldProps {
 export const FoodSearchField = ({ value, onChangeText, placeholder }: FoodSearchFieldProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   const strings = t.diary;
   return (
     <View style={[styles.box, { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder }]}>
       <Ionicons name="search" size={iconSizes.lg} color={colors.textMuted} />
-      <TextInput
+      <ReadableTextInput
         value={value}
         onChangeText={onChangeText}
         accessibilityLabel={placeholder ?? strings.searchPlaceholder}
         placeholder={placeholder ?? strings.searchPlaceholder}
         placeholderTextColor={colors.textMuted}
-        autoFocus={isWebShell}
+        autoFocus={hasTopNavigation}
         autoCorrect={false}
         returnKeyType="search"
         style={[styles.input, { color: colors.text }]}

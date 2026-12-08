@@ -16,7 +16,7 @@ import { CharConstants, ValueConstants } from '@core/constants';
  * - **Requests follow the debounced text**, the screen's spinner the trimmed
  *   one, so typing shows "searching" at once and asks once.
  */
-export const useFeedSearch = (isWebShell: boolean) => {
+export const useFeedSearch = (hasTopNavigation: boolean) => {
   const { searchQuery: webSearchQuery, setSearchQuery: setWebSearchQuery } = useWebShellState();
   const [search, setSearch] = useState(CharConstants.empty);
 
@@ -29,7 +29,7 @@ export const useFeedSearch = (isWebShell: boolean) => {
     setWebSearchQuery(queryParam);
   }, [queryParam, setWebSearchQuery]);
 
-  const trimmedSearch = (isWebShell ? webSearchQuery : search).trim();
+  const trimmedSearch = (hasTopNavigation ? webSearchQuery : search).trim();
   const debouncedSearch = useDebouncedValue(trimmedSearch, SEARCH_DEBOUNCE_MS);
 
   return {

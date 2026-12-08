@@ -12,8 +12,7 @@
  */
 
 import { act } from 'react-test-renderer';
-import { Keyboard } from 'react-native';
-import type { ScrollView } from 'react-native';
+import { Keyboard, type ScrollViewInstance } from 'react-native';
 import type { RefObject } from 'react';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 import { useScrollToEndOnKeyboard } from '@presentation/app/recipes/[recipeId]/hooks/use-scroll-to-end-on-keyboard';
@@ -28,7 +27,7 @@ const flushAnimationFrames = async (): Promise<void> => {
 };
 
 const scrollToEnd = jest.fn();
-const scrollRef = { current: { scrollToEnd } as unknown as ScrollView } as RefObject<ScrollView>;
+const scrollRef = { current: { scrollToEnd } as unknown as ScrollViewInstance } as RefObject<ScrollViewInstance>;
 
 let keyboardVisible = false;
 const listeners: { event: string; cb: () => void; remove: jest.Mock }[] = [];

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import type { TextInput } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { isString } from '@core/guards/type-guards';
 import { CharConstants, ValueConstants } from '@core/constants';
@@ -18,7 +18,7 @@ export const ResetPasswordScreen = (): React.JSX.Element => {
   const tokenValue = isString(token) ? token.trim() : CharConstants.empty;
 
   const form = useResetPasswordForm(tokenValue);
-  const confirmRef = useRef<TextInput>(null);
+  const confirmRef = useRef<TextInputInstance>(null);
   const backToLogin = (): void => router.replace(RoutePaths.login);
 
   let cardBody: React.JSX.Element;

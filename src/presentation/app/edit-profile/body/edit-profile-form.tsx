@@ -1,4 +1,5 @@
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -35,7 +36,7 @@ export const EditProfileForm = ({
         <ThemedText variant="caption" muted style={styles.label}>
           {upperCase(t.editProfile.displayName)}
         </ThemedText>
-        <TextInput
+        <ReadableTextInput
           value={displayName}
           onChangeText={onChangeName}
           placeholder={t.editProfile.displayNamePlaceholder}

@@ -1,7 +1,8 @@
 import { isBlank } from '@core/guards/type-guards';
 import { useState } from 'react';
 import { TaxonomyPickerKind } from '@presentation/app/create-recipe/model/taxonomy-picker-kind';
-import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -126,7 +127,7 @@ export const RecipePreviewEditor = ({
       <View style={styles.body}>
         {importReview ? <ImportReviewBlock review={importReview} showLegend={hasGuessedLine(recipe, importReview.guessed)} /> : null}
         <View>
-          <TextInput
+          <ReadableTextInput
             value={recipe.name}
             onChangeText={onChangeName}
             placeholder={t.createRecipe.namePlaceholder}

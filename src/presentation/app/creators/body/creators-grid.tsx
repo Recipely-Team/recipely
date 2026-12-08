@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { StoreStatus } from '@application/store/store-status';
 import type { CreatorSummaryEntity } from '@domain/creators/creator-summary-entity';
@@ -11,6 +11,7 @@ import { failureContent, failureIcon, failureSeverity } from '@presentation/base
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import { FeedFooter } from '@presentation/base/widgets/lists/feed-footer';
 import { CreatorCard } from '@presentation/base/widgets/creators/creator-card';
+import { CreatorCardSkeleton } from '@presentation/base/widgets/creators/creator-card-skeleton';
 import { ChefsComingSoon } from '@presentation/app/creators/items/chefs-coming-soon';
 import type { AssistantScrollableProps } from '@presentation/base/hooks/assistant/actions/assistant-scrollable-props';
 import { CreatorsGridMetrics } from '@presentation/app/creators/model/creators-grid-metrics';
@@ -53,9 +54,18 @@ export const CreatorsGrid = ({ vm, scrollable }: CreatorsGridProps): React.JSX.E
   switch (listState.status) {
     case StoreStatus.Idle:
     case StoreStatus.Loading:
+      // The loaded grid's own columns, insets and gaps, so nothing moves when it fills in.
       return (
-        <View style={styles.centre}>
-          <ActivityIndicator color={colors.primary} />
+        <View
+          style={[styles.content, styles.skeletonGrid, { paddingHorizontal: CreatorsGridMetrics.gutter - cellInset }]}
+          accessibilityLabel={t.common.loading}
+          accessibilityState={{ busy: true }}
+        >
+          {Array.from({ length: vm.columns * CreatorsGridMetrics.skeletonRows }, (_, i) => (
+            <View key={i} style={{ width: `${ValueConstants.percent / vm.columns}%`, paddingHorizontal: cellInset, paddingBottom: gap }}>
+              <CreatorCardSkeleton />
+            </View>
+          ))}
         </View>
       );
     case StoreStatus.Error: {
@@ -104,10 +114,9 @@ export const CreatorsGrid = ({ vm, scrollable }: CreatorsGridProps): React.JSX.E
 };
 
 const styles = StyleSheet.create({
-  centre: {
-    flex: ValueConstants.one,
-    alignItems: 'center',
-    justifyContent: 'center',
+  skeletonGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
   },
   content: {
     paddingBottom: spacing.xxl,

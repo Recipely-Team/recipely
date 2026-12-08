@@ -30,7 +30,7 @@ export const CreateRecipePreview = ({ vm }: CreateRecipePreviewProps): React.JSX
         showAiBadge={!vm.isEditingSaved}
         saveLabel={vm.saveLabel}
         isSaving={vm.isSaving}
-        isWebShell={vm.isWebShell}
+        hasTopNavigation={vm.hasTopNavigation}
         topInset={vm.insets.top}
         onClose={vm.onClose}
         onSave={vm.onSave}
@@ -95,7 +95,7 @@ export const CreateRecipePreview = ({ vm }: CreateRecipePreviewProps): React.JSX
         proposal={vm.proposal}
         onAcceptProposal={vm.onAcceptProposal}
         onRejectProposal={vm.onRejectProposal}
-        bottomInset={vm.isWebShell ? ValueConstants.zero : vm.insets.bottom}
+        bottomInset={vm.hasTopNavigation ? ValueConstants.zero : vm.insets.bottom}
       />
     </>
   );

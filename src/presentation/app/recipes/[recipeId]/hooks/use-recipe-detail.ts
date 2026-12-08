@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type RefObject } from 'react
 import { useStore } from 'zustand';
 import { isString } from '@core/guards/type-guards';
 import { StoreStatus } from '@application/store/store-status';
-import type { ScrollView } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { type Href, useLocalSearchParams, usePathname, useRouter } from 'expo-router';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useGoBackOrHome } from '@presentation/base/hooks/navigation/use-go-back-or-home';
@@ -52,7 +52,7 @@ const NO_INGREDIENT_TICKS: { forCount: number; checked: readonly boolean[] } = {
  *   profile store; resolving it through the shared store would clobber the
  *   signed-in user's cached profile, so other authors load in `useRecipeAuthor`.
  */
-export const useRecipeDetail = (scrollViewRef: RefObject<ScrollView | null>): UseRecipeDetailResult => {
+export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | null>): UseRecipeDetailResult => {
   const t = useTranslations();
   const router = useRouter();
   const goBackOrHome = useGoBackOrHome();
@@ -216,6 +216,7 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollView | null>): Us
   const failure: Failure | undefined = current.status === StoreStatus.Error ? current.failure : undefined;
 
   const recipe = current.status === StoreStatus.Loaded ? current.recipe : null;
+  const canShare = recipe?.isShareable ?? false;
   // heroPhotos() builds a new array on every call; one per recipe keeps the photo viewer memoised.
   const media: readonly MediaItem[] = useMemo(() => recipe?.heroPhotos() ?? NO_MEDIA, [recipe]);
   const firstImageUrl = media[ValueConstants.zero]?.url ?? CharConstants.empty;
@@ -262,12 +263,9 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollView | null>): Us
     /**
      * Opens the create screen seeded from this recipe.
      *
-     * Behind the guest gate because a copy becomes a DRAFT, which is server
-     * state a signed-out visitor has nowhere to put — they would have reached
-     * the editor, filled it in and lost the lot on save. Same route the
-     * assistant's `duplicateRecipe` uses, so both paths land the user in the
-     * editor looking at the copy rather than being told one was made
-     * somewhere they cannot see.
+     * Behind the guest gate: a copy becomes a server DRAFT a signed-out visitor
+     * would fill in and lose on save. Same route as the assistant's
+     * `duplicateRecipe`, so both land the user in the editor on the copy.
      */
     onCopyToDraft: () =>
       requestGate(
@@ -281,8 +279,9 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollView | null>): Us
     commentDeletePending: comments.removal.pendingId !== null,
     onConfirmDeleteComment: comments.removal.confirm,
     onCancelDeleteComment: comments.removal.cancel,
-    shareOpen: isShareOpen,
-    onOpenShare: () => setShareOpen(true),
+    canShare,
+    shareOpen: isShareOpen && canShare,
+    onOpenShare: () => setShareOpen(canShare),
     onCloseShare: () => setShareOpen(false),
     showDeleteSheet: shouldShowDeleteSheet,
     deleteError,

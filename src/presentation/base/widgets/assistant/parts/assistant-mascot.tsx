@@ -2,6 +2,7 @@ import { AssistantStatus, type AssistantStatusType } from '@application/assistan
 import { ChefAvatar } from '@presentation/base/widgets/chef/chef-avatar';
 import { ChefMood, type ChefMoodType } from '@presentation/base/widgets/chef/model/chef-mood';
 import { useChefLook } from '@presentation/base/hooks/chef/use-chef-look';
+import { useAssistantVoiceLevel } from '@presentation/base/hooks/assistant/use-assistant-voice-level';
 
 /** Which mood shows each assistant state. */
 const MOOD_BY_STATUS: Readonly<Record<AssistantStatusType, ChefMoodType>> = {
@@ -37,5 +38,8 @@ export interface AssistantMascotProps {
  */
 export const AssistantMascot = ({ size, status, isAnimated = true }: AssistantMascotProps): React.JSX.Element => {
   const look = useChefLook();
-  return <ChefAvatar size={size} mood={MOOD_BY_STATUS[status]} look={look} isAnimated={isAnimated} />;
+  const isSpeaking = status === AssistantStatus.Speaking && isAnimated;
+  // Lip-sync: while the assistant talks, the mouth follows its voice.
+  const voice = useAssistantVoiceLevel(isSpeaking);
+  return <ChefAvatar size={size} mood={MOOD_BY_STATUS[status]} look={look} isAnimated={isAnimated} voice={isSpeaking ? voice : null} />;
 };

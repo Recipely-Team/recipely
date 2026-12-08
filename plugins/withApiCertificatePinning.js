@@ -4,7 +4,7 @@ const {
   withAndroidManifest,
   withDangerousMod,
   withInfoPlist,
-} = require('@expo/config-plugins');
+} = require('expo/config-plugins');
 
 /**
  * Pins the production API's TLS certificate chain to Let's Encrypt's root keys,

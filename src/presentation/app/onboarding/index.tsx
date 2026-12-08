@@ -14,11 +14,11 @@ import { OnboardingWeb } from '@presentation/app/onboarding/body/onboarding-web'
 export const OnboardingScreen = (): React.JSX.Element => {
   const t = useTranslations();
   useLocale(); // re-read slide copy when the language changes
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   const slides = buildOnboardingSlides(t);
   const actions = useOnboarding();
 
-  return isWebShell ? (
+  return hasTopNavigation ? (
     <OnboardingWeb slides={slides} actions={actions} />
   ) : (
     <OnboardingMobile slides={slides} actions={actions} />

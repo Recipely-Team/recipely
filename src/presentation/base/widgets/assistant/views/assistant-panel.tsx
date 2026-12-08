@@ -68,7 +68,7 @@ export const AssistantPanel = ({
 }: AssistantPanelProps): React.JSX.Element => {
   const t = useTranslations();
   const { colors } = useTheme();
-  const { isExpanded, isWebShell } = useLayout();
+  const { isExpanded, hasTopNavigation } = useLayout();
   const { height } = useWindowDimensions();
   const {
     status,
@@ -110,7 +110,7 @@ export const AssistantPanel = ({
                 Math.max(
                   assistantMetrics.panelMinHeight,
                   height -
-                    (isWebShell ? assistantMetrics.panelWebTopClearance : spacing.xl) -
+                    (hasTopNavigation ? assistantMetrics.panelWebTopClearance : spacing.xl) -
                     bottomOffset,
                 ),
               ),

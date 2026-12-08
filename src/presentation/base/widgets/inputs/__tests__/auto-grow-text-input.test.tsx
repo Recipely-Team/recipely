@@ -8,13 +8,14 @@
  */
 
 import type { ReactTestInstance } from 'react-test-renderer';
-import { TextInput, StyleSheet, type StyleProp, type TextStyle } from 'react-native';
+import { TextInput, type StyleProp, type TextStyle } from 'react-native';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';
 import { spacing, controlSizes } from '@presentation/base/theme';
+import { flatStyle } from '@presentation/base/test-support/flat-style';
 
 const inputStyle = (root: ReactTestInstance): TextStyle =>
-  StyleSheet.flatten(root.findByType(TextInput).props['style'] as StyleProp<TextStyle>);
+  flatStyle(root.findByType(TextInput).props['style'] as StyleProp<TextStyle>);
 
 describe('AutoGrowTextInput (native)', () => {
   it('renders a multiline field floored at minHeight and never pinned', () => {

@@ -1109,15 +1109,20 @@ Dynamic portions may be inline; combine with `[styles.base, { color: dynamic }]`
 
 ### Rule 6b2
 
-**Name the capability, not the platform.** `isWebShell` answered two questions at once — *is
-there room for the wide layout* and *is the browser chrome mounted* — and 38 files asked it. An
-iPad answers yes to the first and no to the second, so the tablet shipped the phone layout
-stretched across 13 inches. It is now `isExpanded` (pure width: grids, columns, content caps,
-centred dialogs) beside `isWebShell` (browser chrome only: the sticky header, the absent TabBar
-and safe-area insets). **Ask each call site which one it means** — the tablet keeps its native
-chrome, so the TabBar, the app header and the safe-area paddings stay on `isWebShell`, and so do
-the web header's search and sort fields, because moving those would have made sort unreachable
-on iPad.
+**Name the capability, not the platform.** The flag was `isWebShell` and answered two questions at
+once — *is there room for the wide layout* and *is the browser chrome mounted* — and 38 files asked
+it. An iPad answers yes to the first and no to the second, so the tablet shipped the phone layout
+stretched across 13 inches. It was split into `isExpanded` (pure width: grids, columns, content caps,
+centred dialogs) and the chrome flag, and at first the tablet kept its native chrome (bottom TabBar,
+its own app bars).
+
+**2026-12-02, the owner reversed that half:** on the Mac app and a wide iPad the phone's tab bar ran
+across the whole window with five small icons a hand apart, far from the pointer and nothing like the
+platform's own top or side navigation. The chrome flag became `hasTopNavigation` — width only, on
+every platform — so any wide window gets the top header (navigation, search, sort, actions) and no
+TabBar. The header pads the status bar itself (`useSafeAreaInsets`; zero in a browser). The old name
+said "web", and a name that says a platform is the trap this rule is about, so it was renamed with the
+change. **Ask each call site which one it means.**
 
 Because the breakpoint is pure width, a Split View pane drops back to the phone layout on its
 own — a device check would not have managed that. **A boolean whose name describes a PLATFORM

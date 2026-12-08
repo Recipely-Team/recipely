@@ -29,6 +29,8 @@ export interface AuthRepositoryInterface {
   resendRegistrationCode(email: string): Promise<Result<RegistrationChallenge, Failure>>;
   signOut(): Promise<Result<void, Failure>>;
   getCurrentSession(): Promise<Result<AuthSessionEntity | null, Failure>>;
+  /** The session saved on this device, as it is: no network, and its access token may have expired. */
+  getStoredSession(): Promise<Result<AuthSessionEntity | null, Failure>>;
   signInWithGoogle(): Promise<Result<AuthSessionEntity, Failure>>;
   signInWithApple(): Promise<Result<AuthSessionEntity, Failure>>;
   /**

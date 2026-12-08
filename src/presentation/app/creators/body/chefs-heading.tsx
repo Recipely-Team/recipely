@@ -27,9 +27,9 @@ export const ChefsHeading = ({ showSubtitle }: ChefsHeadingProps): React.JSX.Ele
   const t = useTranslations();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
 
-  if (!isWebShell) {
+  if (!hasTopNavigation) {
     return (
       <View style={{ paddingTop: insets.top }}>
         <TabAppBar

@@ -4,6 +4,8 @@ import { splitIngredientText } from '@domain/recipes/ingredients/quantity/split-
 import type { IngredientTextParts } from '@domain/recipes/ingredients/ingredient-text-parts';
 import type { Quantity } from '@domain/recipes/ingredients/quantity/quantity';
 import { UnitSystem, type UnitSystemType } from '@domain/recipes/ingredients/unit-system';
+import { densityOf } from '@domain/recipes/ingredients/density/density-of';
+import { convertByDensity } from '@domain/recipes/ingredients/density/convert-by-density';
 
 interface IngredientLineProps {
   raw: string;
@@ -110,8 +112,10 @@ export class IngredientLine extends BaseValueObject<IngredientLineProps> {
   }
 
   inSystem(system: UnitSystemType): IngredientLine {
-    if (system === UnitSystem.Original) return this;
-    return this.withQuantity(this._value.quantity?.inSystem(system) ?? null);
+    const { quantity } = this._value;
+    if (system === UnitSystem.Original || quantity === null) return this;
+    const density = densityOf(this.name);
+    return this.withQuantity(density === null ? quantity.inSystem(system) : convertByDensity(quantity, system, density));
   }
 
   /** The line as text: the original when nothing changed, else "<qty> <name>". */

@@ -87,7 +87,7 @@ describe('ProvenanceSeal', () => {
 
 describe('ProvenanceNote', () => {
   it('tells the whole truth in one sentence, with the handle as the only link', () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     const { root } = renderComponent(
       <ProvenanceNote marks={[ProvenanceMark.TikTok, ProvenanceMark.Ai]} sourceHandle={HANDLE} />,
     );
@@ -103,7 +103,7 @@ describe('ProvenanceNote', () => {
   });
 
   it('opens the video itself when its address is known, still named by the account', () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     const VIDEO = 'https://www.instagram.com/reel/Cx1y2z3/';
     const { root } = renderComponent(<ProvenanceNote marks={[ProvenanceMark.Instagram]} sourceHandle={HANDLE} sourceUrl={VIDEO} />);
 
@@ -136,7 +136,7 @@ describe('ProvenanceNote', () => {
     });
 
     it.each(['instagram', 'tiktok', 'facebook', 'youtube', 'pinterest', 'web'])('%s: imported, then edited with AI, and the name opens the video', (key) => {
-      const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+      const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
       const w = words()[key];
       if (w === undefined) throw new Error(key);
       const plain = w.sentence.replace('{handle}', w.shown);

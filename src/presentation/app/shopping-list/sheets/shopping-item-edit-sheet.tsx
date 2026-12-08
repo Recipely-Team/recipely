@@ -1,4 +1,5 @@
-import { StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
+import { StyleSheet, View, type KeyboardTypeOptions } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { ValueConstants } from '@core/constants';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
@@ -27,7 +28,7 @@ export const ShoppingItemEditSheet = ({ editor }: ShoppingItemEditSheetProps): R
       <ThemedText variant="caption" muted>
         {label}
       </ThemedText>
-      <TextInput
+      <ReadableTextInput
         value={value}
         onChangeText={onText}
         accessibilityLabel={label}

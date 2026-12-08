@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { isWeb } from '@infrastructure/constants/platform';
-import { StyleSheet, View, ScrollView } from 'react-native';
+import { StyleSheet, View, ScrollView, type ScrollViewInstance } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -36,7 +36,7 @@ export const CuisineStrip = ({ selectedCuisines, onToggle, gutter = true }: Cuis
   const colors = useTheme().colors;
   const { cuisineLabel } = useTaxonomyLabel();
   const { cuisineKeys } = useTaxonomyOptions();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   useEffect(() => {
     if (!isWeb()) return;

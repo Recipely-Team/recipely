@@ -35,7 +35,7 @@ export const MyRecipesScreen = (): React.JSX.Element => {
   const t = useTranslations();
   const router = useRouter();
   const colors = useTheme().colors;
-  const { isWebShell, isExpanded, width } = useLayout();
+  const { hasTopNavigation, isExpanded, width } = useLayout();
   const { draftsStore } = useStores();
   const { toggleSave } = useSaveRecipe();
   const {
@@ -120,7 +120,7 @@ export const MyRecipesScreen = (): React.JSX.Element => {
       />
       <ScreenContainer scrollable={false} padded={false}>
         <ResponsiveContainer route="myRecipes" gutter={false} fill>
-          {isWebShell ? (
+          {hasTopNavigation ? (
             <View style={styles.webHeaderWrap}>
               <WebMyRecipesHeader onCreate={openCreate} />
             </View>
@@ -128,7 +128,7 @@ export const MyRecipesScreen = (): React.JSX.Element => {
             <MyRecipesHeader onCreate={openCreate} />
           )}
 
-          {isWebShell ? (
+          {hasTopNavigation ? (
             <View style={styles.webTabsWrap}>
               <WebMyRecipesTabs tabs={tabDefs} active={tab} onChange={setTab} />
             </View>
