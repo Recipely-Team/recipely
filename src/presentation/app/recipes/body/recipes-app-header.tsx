@@ -9,8 +9,8 @@ import { useTranslations } from '@presentation/i18n';
 /** The static Recipes bar on an expanded native viewport, where the collapsing band is not used (design spec → Tab app bar). */
 export const RecipesAppHeader = (): React.JSX.Element | null => {
   const t = useTranslations();
-  const { isWebShell } = useLayout();
-  if (isWebShell) return null;
+  const { hasTopNavigation } = useLayout();
+  if (hasTopNavigation) return null;
   return (
     <TabAppBar
       title={t.recipes.title}

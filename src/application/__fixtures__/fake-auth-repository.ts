@@ -64,6 +64,10 @@ export class FakeAuthRepository
     return Promise.resolve(this.config.currentSessionResult ?? ok(null));
   }
 
+  getStoredSession(): Promise<Result<AuthSessionEntity | null, Failure>> {
+    return Promise.resolve(this.config.storedSessionResult ?? ok(null));
+  }
+
   signInWithGoogle(): Promise<Result<AuthSessionEntity, Failure>> {
     return Promise.resolve(
       this.config.signInWithGoogleResult ?? fail(new UnknownFailure('not configured')),

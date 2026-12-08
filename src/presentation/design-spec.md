@@ -1222,9 +1222,9 @@ key is still used as the bottom-sheet title.
 
 ### Web shell — explicitly untouched
 
-This entire section applies **only** when `isWebShell === false`. The web shell keeps its current
+This entire section applies **only** when `hasTopNavigation === false`. The web shell keeps its current
 layout verbatim: no collapsing band, no FAB, no header morph. In code, the new `Animated` band, the
-FAB, and the scroll handler must be gated behind `!isWebShell` (the web path continues to render the
+FAB, and the scroll handler must be gated behind `!hasTopNavigation` (the web path continues to render the
 existing sticky header + `WebShellState` search and the standard `FlatList`/grid). Do not move
 `AiBannerCard`/`CuisineStrip` into the list header on web — the web shell already positions them and
 the grid differently. `gridColumns > 1` (web grid) is unaffected.
@@ -1473,7 +1473,7 @@ All already exist except confirm the saved label. Reuse:
 
 ## Web Home (`WebRecipesPage`) Redesign (Jun 2026)
 
-**Date:** 2026-06-19. **Scope:** web shell only (`isWebShell === true`). Mobile layout, mobile
+**Date:** 2026-06-19. **Scope:** web shell only (`hasTopNavigation === true`). Mobile layout, mobile
 collapsing header, and the mobile `TrendingStrip` are untouched by this section.
 
 **Source of truth:** Claude Design prototype `src/web-pages.jsx` (`WebRecipesPage` component).
@@ -1498,7 +1498,7 @@ recipe grid with inline difficulty segmented control and a sort dropdown.
 
 ### A. Component Breakdown
 
-The rn-developer must create these files. All are web-only components (`isWebShell` is their exclusive
+The rn-developer must create these files. All are web-only components (`hasTopNavigation` is their exclusive
 render context and they are **never** imported by mobile screens). One declaration + its `Props`
 interface per file.
 
@@ -1533,7 +1533,7 @@ from the web render path is part of `WebHeroSection`'s job: it owns its own data
 
 ### B. Layout — `RecipeListScreen` web branch
 
-The web branch of `RecipeListScreen` (`isWebShell === true`) currently renders:
+The web branch of `RecipeListScreen` (`hasTopNavigation === true`) currently renders:
 
 ```
 RecipesAppHeader
@@ -2206,7 +2206,7 @@ a moderation flag — ships with three things, together, or it does not ship:
 2. A **hover explanation on web**, via the shared `HoverTooltip` primitive below, gated on
    `isWeb()` — the same capability gate `RecipeCard`'s existing hover-lift already uses, because
    "can this surface receive a mouse hover" is a pointer capability, not a layout width, so it is
-   neither `isWebShell` nor `isExpanded` (CLAUDE.md rule 6b2) — it is closest to `isWebShell`'s
+   neither `hasTopNavigation` nor `isExpanded` (CLAUDE.md rule 6b2) — it is closest to `hasTopNavigation`'s
    family (chrome/input capability) but the codebase has no `isWeb()`-adjacent alias for it beyond
    the one `isWeb()` helper already in use for hover, so that is what this reuses.
 3. **i18n copy for both**, en + tr, added alongside the feature — never a hard-coded string,

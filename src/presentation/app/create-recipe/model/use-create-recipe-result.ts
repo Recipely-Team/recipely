@@ -11,7 +11,7 @@ import type { ImportReview } from '@presentation/app/create-recipe/model/review/
 /** View model returned by {@link useCreateRecipe} for the create-recipe screen. */
 export interface UseCreateRecipeResult {
   phase: PhaseType;
-  isWebShell: boolean;
+  hasTopNavigation: boolean;
   insets: EdgeInsets;
 
   // Prompt phase.

@@ -32,9 +32,9 @@ export const CreatorsPageHeader = ({ onBack, backLabel, trailing }: CreatorsPage
   const t = useTranslations();
   const insets = useSafeAreaInsets();
   const colors = useTheme().colors;
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
 
-  if (isWebShell) {
+  if (hasTopNavigation) {
     const label = backLabel ?? t.creators.back;
     return (
       <View style={styles.web}>

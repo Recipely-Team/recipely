@@ -1,11 +1,11 @@
 /**
- * The iPad shipped the phone layout. `isWebShell` answered two questions at
+ * The iPad shipped the phone layout. `hasTopNavigation` answered two questions at
  * once — "is there room for the wide layout" and "is the browser chrome
  * mounted" — and because a tablet is not a browser, a 13" iPad (1032pt
  * portrait, well past the 900pt desktop breakpoint) fell through to the
  * single-column phone layout stretched across the screen.
  *
- * These pin the split: `isExpanded` asks only about width, `isWebShell` still
+ * These pin the split: `isExpanded` asks only about width, `hasTopNavigation` still
  * requires the web. The tablet case is the one that was broken.
  */
 import { useContext } from 'react';
@@ -61,17 +61,18 @@ describe('LayoutProvider — width and chrome are separate questions', () => {
     const layout = readLayout(390, 844, false);
 
     expect(layout.isExpanded).toBe(false);
-    expect(layout.isWebShell).toBe(false);
+    expect(layout.hasTopNavigation).toBe(false);
     expect(layout.isCompact).toBe(true);
   });
 
-  // The bug: an iPad is wide enough for the grids and the columned recipe
-  // detail, but it is not a browser, so it must keep its native chrome.
-  it('gives a 13" iPad the wide layout but not the web chrome', () => {
+  // An iPad (and the Mac app) once kept the phone's bottom tab bar, stretched
+  // across 13 inches with five icons a hand apart. The owner decided on
+  // 2026-12-02 that a wide window gets the top header on every platform.
+  it('gives a 13" iPad the wide layout and the top navigation', () => {
     const layout = readLayout(1032, 1376, false);
 
     expect(layout.isExpanded).toBe(true);
-    expect(layout.isWebShell).toBe(false);
+    expect(layout.hasTopNavigation).toBe(true);
     expect(layout.isCompact).toBe(false);
   });
 
@@ -79,7 +80,7 @@ describe('LayoutProvider — width and chrome are separate questions', () => {
     const layout = readLayout(1440, 900, true);
 
     expect(layout.isExpanded).toBe(true);
-    expect(layout.isWebShell).toBe(true);
+    expect(layout.hasTopNavigation).toBe(true);
   });
 
   // Width, not device class: a tablet dragged into a Split View column is a

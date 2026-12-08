@@ -22,7 +22,7 @@ describe('IngredientList', () => {
 
   it('presents every line scaled and converted, headings untouched', () => {
     const lines = ['# Hamur', '2 su bardağı un', 'tuz', '1 tutam karabiber'];
-    expect(IngredientList.of(lines).present(2, UnitSystem.Metric)).toEqual(['# Hamur', '800 ml un', 'tuz', '2 tutam karabiber']);
+    expect(IngredientList.of(lines).present(2, UnitSystem.Metric)).toEqual(['# Hamur', '425 g un', 'tuz', '2 tutam karabiber']);
   });
 
   it('writes a new decimal with the fallback mark when the recipe wrote none', () => {

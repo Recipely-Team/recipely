@@ -194,9 +194,10 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
    (`useTextLineHeight` / `lineHeightFor`); `aspectRatio` over pinned image heights, capping **width** not
    height; divide by flex proportion; reading and browsing caps differ; multi-line fields use
    `AutoGrowTextInput`; `maxFontSizeMultiplier` only where a shape cannot grow. `check:structure` rule H.
-6b2. **Name the capability, not the platform** — `isExpanded` (pure width: grids, columns, caps, centred
-   dialogs) vs `isWebShell` (browser chrome only: sticky header, no TabBar, no safe-area insets, header
-   search/sort). Ask each call site which one it means.
+6b2. **Name the capability, not the platform** — `isExpanded` (content width: grids, columns, caps, centred
+   dialogs) vs `hasTopNavigation` (the top header carries navigation, search and sort; no TabBar; screens drop
+   their own app bars). Both are width only, on every platform — a wide iPad or the Mac app gets the top header
+   (owner, 2026-12-02). Ask each call site which one it means.
 6c. **Every list says `removeClippedSubviews={false}`** — the prop re-parents views behind Fabric and crashed the app,
    and `FlatList` turns it ON by default on Android, so leaving it out is not enough (v1.7.0). Bound mounted rows with
    `windowSize` / `maxToRenderPerBatch` / `initialNumToRender` from `ListConstants`. `check:structure` rules R and AY.
@@ -244,7 +245,7 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
     `PROJECT-MAP.md`. `check:structure` rule J.
 16. **Structure gate** — `npm run check:structure` must be green before any commit/PR. It also runs `knip` (no unused files,
     exports or types in `src/`) and `assert-i18n-keys-used` (no translation key nothing reads). It enforces rules 1,
-    6b, 8, 14, 14c, 15, 15b, 18, 21, 22, 23, 23b, 23c, 25, 24 (rules AB, AC, AQ, AR, AS and others), 27 (rule AD), 29 (rules AY, AZ, BA) and the
+    6b, 8, 14, 14c, 15, 15b, 18, 21, 22, 23, 23b, 23c, 25, 24 (rules AB, AC, AQ, AR, AS and others), 27 (rule AD), 29 (rules AY, AZ, BA), 30 (rule BF), the recipe-link gate (rule BG) and the
     vocabulary half of rule 5 (rule P); the full letter list heads `scripts/check-structure.mjs`. `KNOWN_DEBT`
     only shrinks; never add to it without user approval. New rules land here from rule 24.
 17. **Ports over direct infrastructure** — presentation/application reach infrastructure capabilities only
@@ -311,6 +312,11 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
     `useNativeDriver: false` carries `// JS driver: <why>`; the web bundle stays under the budget in
     `scripts/assert-bundle-size.mjs` (raising it is a stated decision); a performance fix ships a render-count
     test (`*-renders.test.tsx`). `check:structure` rules AY, AZ, BA; `npm run build:web`.
+30. **The assistant can read every page** — text renders through `ThemedText` / `ReadableText`, fields through
+   `AutoGrowTextInput` / `ReadableTextInput`, buttons through the app's `Pressable`; each registers itself, so
+   "read me this page" covers every screen with no per-screen work. Never a raw react-native `Text` / `TextInput`;
+   a secret field (password, one-time code, card) is never read — pass `isSecret` when its visibility can toggle.
+   `check:structure` rule BF.
 
 ### Pre-commit quality gate
 

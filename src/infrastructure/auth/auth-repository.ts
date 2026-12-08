@@ -129,6 +129,10 @@ export class AuthRepository implements AuthRepositoryInterface {
     return ok(undefined);
   }
 
+  getStoredSession(): Promise<Result<AuthSessionEntity | null, Failure>> {
+    return this.storage.loadSession();
+  }
+
   /**
    * The stored session, renewed first when its access token has expired, or
    * restored from the refresh cookie on a web reload. A refresh the server

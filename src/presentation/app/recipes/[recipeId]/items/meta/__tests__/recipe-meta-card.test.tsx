@@ -14,7 +14,7 @@ jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
  * down to an ellipsis.
  */
 import { act } from 'react-test-renderer';
-import { StyleSheet, Text, type ViewStyle } from 'react-native';
+import { Text, type ViewStyle } from 'react-native';
 import type { ReactTestInstance } from 'react-test-renderer';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { RecipeMetaCard, type RecipeMetaCardProps } from '@presentation/app/recipes/[recipeId]/items/meta/recipe-meta-card';
@@ -24,6 +24,7 @@ import { portionScalingFixture } from '@presentation/app/recipes/[recipeId]/mode
 import { Difficulty } from '@domain/recipes/difficulty';
 import { t } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
+import { flatStyle } from '@presentation/base/test-support/flat-style';
 
 const PROPS: RecipeMetaCardProps = {
   prepTimeMinutes: 15,
@@ -54,7 +55,7 @@ const layOut = (root: ReactTestInstance, width: number): void => {
 const cellWidths = (root: ReactTestInstance): number[] => {
   return cardOf(root).children
     .filter((child): child is ReactTestInstance => typeof child !== 'string')
-    .map((cell) => Number(StyleSheet.flatten(cell.props['style'] as ViewStyle).width));
+    .map((cell) => Number(flatStyle(cell.props['style'] as ViewStyle).width));
 };
 
 describe('RecipeMetaCard', () => {

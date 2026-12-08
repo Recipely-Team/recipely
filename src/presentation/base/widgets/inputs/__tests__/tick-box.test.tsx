@@ -1,10 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { View, type ViewStyle } from 'react-native';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 import { TickBox } from '@presentation/base/widgets/inputs/tick-box';
+import { flatStyle } from '@presentation/base/test-support/flat-style';
 
 const boxStyle = (root: ReturnType<typeof renderComponent>['root']): ViewStyle =>
-  StyleSheet.flatten(root.findAllByType(View)[0]!.props['style'] as ViewStyle);
+  flatStyle(root.findAllByType(View)[0]!.props['style'] as ViewStyle);
 
 describe('TickBox', () => {
   it('draws a tick on a filled box when checked', () => {

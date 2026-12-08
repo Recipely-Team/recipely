@@ -71,7 +71,7 @@ export const useRecipeList = (): UseRecipeListResult => {
   const userId = useSignedInUserId();
   const { promptVisible, promptMessage, requestGate, closePrompt } = useGuestGate(userId);
   const { cuisineLabel } = useTaxonomyLabel();
-  const { isWebShell, isExpanded, width, height } = useLayout();
+  const { hasTopNavigation, isExpanded, width, height } = useLayout();
   const shouldReduceMotion = useReducedMotion();
 
   const [sortBy, setSortBy] = useState<SortKey>(SortKey.Popular);
@@ -80,7 +80,7 @@ export const useRecipeList = (): UseRecipeListResult => {
   const [pendingSort, setPendingSort] = useState<SortKey>(SortKey.Popular);
   const [sheetOpen, setSheetOpen] = useState<RecipeSheet | null>(null);
 
-  const search = useFeedSearch(isWebShell);
+  const search = useFeedSearch(hasTopNavigation);
   const { debouncedSearch } = search;
   const { state, load, reload, loadMore, onRefresh, isPullRefreshing, isReloading } = useFeedLoader({ filters, sortBy, debouncedSearch });
   const { gridColumns, gridCellMaxWidth } = useFeedGrid(isExpanded, width);
@@ -110,7 +110,7 @@ export const useRecipeList = (): UseRecipeListResult => {
   };
   const onApplyFilters = (): void => {
     // On mobile the sheet owns sort; on web sort is separate so pendingSort mirrors sortBy.
-    const nextSort = isWebShell ? sortBy : pendingSort;
+    const nextSort = hasTopNavigation ? sortBy : pendingSort;
     setFilters(pendingFilters);
     setSortBy(nextSort);
     setSheetOpen(null);
@@ -155,7 +155,7 @@ export const useRecipeList = (): UseRecipeListResult => {
   return {
     state,
     recipes,
-    isWebShell,
+    hasTopNavigation,
     isExpanded,
     isSearching: search.isSearching,
     isRefetching: isRecipeListRefreshing(state) || isAwaitingAnswer,

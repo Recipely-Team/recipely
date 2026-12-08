@@ -83,6 +83,8 @@ export const renderComponent = (element: ReactElement, stores?: Partial<Applicat
     authStore: authStoreOf(null),
     // Recipe cards name their cuisine through it; empty lists fall back to the raw value.
     taxonomyStore: createVanillaStore(() => ({ cuisines: [], categories: [] })),
+    // A silent assistant: a speaking chef reads its voice level for lip-sync.
+    assistantSessionStore: createVanillaStore(() => ({ level: 0 })),
     ...stores,
   } as unknown as ApplicationStores;
 

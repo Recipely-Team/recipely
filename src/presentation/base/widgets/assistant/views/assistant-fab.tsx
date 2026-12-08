@@ -29,13 +29,27 @@ export interface AssistantFabProps {
  * - **The ring only pulses while idle**, because that is the whole message: it
  *   is available. Once a session is live the FAB is gone — the mini bar has the
  *   floor — so a ring that kept beating would be advertising nothing.
+ * - **Then it rests, in every state.** Each status gets the chef moving for
+ *   `ringPulses` ring lengths (and the ring, when idle), then both hold still
+ *   until the status changes. The button sits on every screen, and an endless
+ *   loop there — a ring over a shadow plus a chef of ~16 animated parts — cost a
+ *   third of a slow phone's core all day; the "sorry" chef left after a refused
+ *   microphone did the same (docs/regressions.md).
  */
 export const AssistantFab = ({ status, onOpen }: AssistantFabProps): React.JSX.Element => {
   const t = useTranslations();
   const { colors } = useTheme();
   const shouldReduceMotion = useReduceMotion();
   const [ring] = useState(() => new Animated.Value(ValueConstants.zero));
+  // The status the button has settled in; a new status moves again until it settles too.
+  const [restedStatus, setRestedStatus] = useState<AssistantStatusType | null>(null);
+  const isResting = restedStatus === status;
   const isIdle = status === AssistantStatus.Idle;
+
+  useEffect(() => {
+    const rest = setTimeout(() => setRestedStatus(status), assistantMetrics.ringDurationMs * assistantMetrics.ringPulses);
+    return () => clearTimeout(rest);
+  }, [status]);
 
   useEffect(() => {
     if (shouldReduceMotion || !isIdle) {
@@ -49,6 +63,7 @@ export const AssistantFab = ({ status, onOpen }: AssistantFabProps): React.JSX.E
         easing: Easing.out(Easing.ease),
         useNativeDriver: true,
       }),
+      { iterations: assistantMetrics.ringPulses },
     );
     loop.start();
     return () => loop.stop();
@@ -88,7 +103,7 @@ export const AssistantFab = ({ status, onOpen }: AssistantFabProps): React.JSX.E
         end={assistantGradient.end}
         style={[styles.fab, shadows.lg]}
       >
-        <AssistantMascot size={assistantMetrics.fabMascot} status={status} />
+        <AssistantMascot size={assistantMetrics.fabMascot} status={status} isAnimated={!isResting} />
       </LinearGradient>
     </Pressable>
   );

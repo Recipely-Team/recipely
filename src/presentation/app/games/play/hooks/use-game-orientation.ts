@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import { isWeb } from '@infrastructure/constants/platform';
 import { GamesMetrics as M } from '@presentation/app/games/model/games-metrics';
+import { restoreDefaultOrientation } from '@presentation/base/hooks/lifecycle/restore-default-orientation';
 
 /**
  * Turns the phone to landscape for a landscape game and back to portrait when the game closes.
@@ -21,7 +22,7 @@ export const useGameOrientation = (orientation: 'landscape' | 'portrait'): void 
     }, M.orientationDelayMs);
     return () => {
       clearTimeout(turn);
-      void ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP).catch(() => undefined);
+      void restoreDefaultOrientation().catch(() => undefined);
     };
   }, [orientation]);
 };

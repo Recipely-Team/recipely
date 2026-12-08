@@ -5,6 +5,10 @@ import { ValueConstants } from '@core/constants';
 import { hostMessage, parseGameMessage } from '@presentation/app/games/play/model/game-kit-message';
 import type { GameFrameProps } from '@presentation/app/games/play/body/game-frame-props';
 
+// react-native-webview 14 types props as `WebViewProps & P` with `P = undefined`,
+// which collapses to `never`; `object` is the neutral extra-props type.
+const GameWebView = WebView<object>;
+
 /** Posts an envelope into the page the way a game's `message` listener receives it. */
 const post = (msg: string): string => `window.postMessage(${JSON.stringify(msg)}, '*'); true;`;
 
@@ -18,7 +22,7 @@ const post = (msg: string): string => `window.postMessage(${JSON.stringify(msg)}
  * - **Pause on background:** leaving the app sends `pause`, so a timer never runs on unseen.
  */
 export const GameFrame = ({ url, launch, reloadKey, onMessage, onLoadError }: GameFrameProps): React.JSX.Element => {
-  const ref = useRef<WebView>(null);
+  const ref = useRef<InstanceType<typeof GameWebView>>(null);
   const origin = new URL(url).origin;
   useEffect(() => {
     const sub = AppState.addEventListener('change', (s) => {
@@ -33,7 +37,7 @@ export const GameFrame = ({ url, launch, reloadKey, onMessage, onLoadError }: Ga
     onMessage(m);
   };
   return (
-    <WebView
+    <GameWebView
       key={reloadKey}
       ref={ref}
       source={{ uri: url }}

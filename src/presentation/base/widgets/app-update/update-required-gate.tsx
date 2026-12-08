@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, BackHandler, findNodeHandle, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, BackHandler, findNodeHandle, ScrollView, StyleSheet, View, type ViewInstance } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
@@ -43,7 +43,7 @@ export const UpdateRequiredGate = ({ verdict }: UpdateRequiredGateProps): React.
   const { appVersionStore } = useStores();
   const check = useStore(appVersionStore, (s) => s.check);
   const [isChecking, setChecking] = useState(false);
-  const titleRef = useRef<View>(null);
+  const titleRef = useRef<ViewInstance>(null);
   const isBlocked = verdict.reason === UpdateRequiredReason.Blocked;
   const required = (isBlocked ? verdict.latestVersion : verdict.minimumVersion) ?? verdict.latestVersion ?? CharConstants.empty;
   const versionValues = { current: appVersion, required };
@@ -51,7 +51,7 @@ export const UpdateRequiredGate = ({ verdict }: UpdateRequiredGateProps): React.
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => true);
     const node = titleRef.current === null ? null : findNodeHandle(titleRef.current);
-    if (node !== null) AccessibilityInfo.setAccessibilityFocus(node);
+    if (typeof node === 'number') AccessibilityInfo.setAccessibilityFocus(node);
     return () => subscription.remove();
   }, []);
 

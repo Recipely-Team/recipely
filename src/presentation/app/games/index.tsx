@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useStore } from 'zustand';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,6 +19,7 @@ import type { GameCatalogItem } from '@domain/games/game-catalog-item';
 import { GamesCatalogStatus } from '@application/games/games-catalog-status';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useOpenGame } from '@presentation/app/games/shared/use-open-game';
+import { GameCardSkeleton } from '@presentation/app/games/items/game-card-skeleton';
 import { GameCard } from '@presentation/app/games/items/game-card';
 import { GamesMetrics as M } from '@presentation/app/games/model/games-metrics';
 
@@ -68,7 +69,15 @@ export const GamesScreen = (): React.JSX.Element => {
           <SizedText size={fontSizes.small} color={colors.textSubtle}>
             {t.games.subtitle}
           </SizedText>
-          {catalog.status === GamesCatalogStatus.Loading ? <ActivityIndicator color={colors.primary} style={styles.status} /> : null}
+          {catalog.status === GamesCatalogStatus.Loading
+            ? Array.from({ length: M.skeletonRows }, (_, r) => (
+                <View key={`skeleton${r}`} style={styles.row} accessibilityElementsHidden>
+                  {Array.from({ length: columns }, (__, k) => (
+                    <GameCardSkeleton key={k} />
+                  ))}
+                </View>
+              ))
+            : null}
           {catalog.status === GamesCatalogStatus.Failed ? (
             <View style={styles.status} accessibilityLiveRegion="polite">
               <SizedText size={fontSizes.medium} color={colors.text} style={styles.center}>

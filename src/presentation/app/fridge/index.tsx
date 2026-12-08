@@ -43,7 +43,7 @@ export const FridgeScreen = (): React.JSX.Element => {
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { isExpanded, isWebShell } = useLayout();
+  const { isExpanded, hasTopNavigation } = useLayout();
   const flow = useFridgeFlow();
   const scrollable = useAssistantScrollable();
   useAssistantPhotoNote(flow.changeNote);
@@ -58,7 +58,7 @@ export const FridgeScreen = (): React.JSX.Element => {
   const maxWidth = view.step === FridgeStep.Ideas && isExpanded ? WEB_CONTENT_MAX_WIDTH.fridgeIdeas : WEB_CONTENT_MAX_WIDTH.fridge;
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: isWebShell ? ValueConstants.zero : insets.top }]}>
+    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: hasTopNavigation ? ValueConstants.zero : insets.top }]}>
       <PageTitle subject={strings.title} />
       <FridgeHeader step={FridgeProgress.numberOf(view.step)} isClose={isClose} onBack={onBack} />
       <KeyboardAvoider style={styles.root}>

@@ -73,6 +73,7 @@ export const ChefWardrobeScreen = (): React.JSX.Element => {
                     look={{ ...wardrobe.look, [wardrobe.slot]: item.id }}
                     name={t.chef.items[item.id as keyof typeof t.chef.items]}
                     isFree={item.isFree}
+                    isUnlocked={wardrobe.isPremium}
                     isWorn={wardrobe.look[wardrobe.slot] === item.id}
                     chefSize={isExpanded ? M.tileChefWide : M.tileChefPhone}
                     artHeight={isExpanded ? M.tileArtWide : M.tileArtPhone}

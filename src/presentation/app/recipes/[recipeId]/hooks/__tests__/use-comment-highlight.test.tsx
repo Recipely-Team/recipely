@@ -27,7 +27,7 @@ import type { UseCommentHighlightResult } from "@presentation/app/recipes/[recip
 import { renderComponent } from "@presentation/base/test-support/render-component";
 import { spacing } from "@presentation/base/theme";
 import { useState } from "react";
-import type { ScrollView } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import { act } from "react-test-renderer";
 
 const RECIPE_ID = "r-1";
@@ -89,7 +89,7 @@ const INNER_NODE = {};
 interface ScrollFakes {
   scrollTo: jest.Mock;
   node: CommentNodeType;
-  scrollViewRef: { current: ScrollView | null };
+  scrollViewRef: { current: ScrollViewInstance | null };
 }
 
 /**
@@ -107,7 +107,7 @@ const makeScrollFakes = (ys: number[]): ScrollFakes => {
     current: {
       getInnerViewNode: () => INNER_NODE,
       scrollTo,
-    } as unknown as ScrollView,
+    } as unknown as ScrollViewInstance,
   };
 
   let pass = 0;

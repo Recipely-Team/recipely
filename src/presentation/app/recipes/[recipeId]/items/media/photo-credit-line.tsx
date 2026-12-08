@@ -1,4 +1,5 @@
-import { Linking, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import { Linking, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { ImageCredit } from '@domain/recipes/media/image-credit';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -52,7 +53,7 @@ export const PhotoCreditLine = ({ credit, framed = false, style }: PhotoCreditLi
     >
       <ThemedText style={[styles.text, { color: colors.textSubtle, lineHeight }]}>
         {before}
-        <Text style={styles.author}>{credit.author}</Text>
+        <ReadableText style={styles.author}>{credit.author}</ReadableText>
         {after}
       </ThemedText>
     </Pressable>

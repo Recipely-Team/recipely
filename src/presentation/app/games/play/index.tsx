@@ -14,6 +14,7 @@ import { controlSizes, fontSizes, fontWeights, iconSizes, opacities, radii, spac
 import { RoutePaths } from '@presentation/base/constants';
 import { useTranslations, useLocale } from '@presentation/i18n';
 import { useChefLook } from '@presentation/base/hooks/chef/use-chef-look';
+import { useSignedInUser } from '@presentation/base/hooks/auth/use-signed-in-user';
 import { GamesCatalogStatus } from '@application/games/games-catalog-status';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { GameFrame } from '@presentation/app/games/play/body/game-frame';
@@ -32,7 +33,7 @@ import { GamesMetrics as M } from '@presentation/app/games/model/games-metrics';
  * - **Composition only.** The game opens at its own origin with a Recipely game token (signed in)
  *   and the device's guest id in the fragment (`useGameLaunchUrl`); the game's server reads the
  *   player from Recipely. The frame is a WebView on phones and an iframe on the web; Game Kit v1
- *   carries `ready` → `launch` (locale, sound), `exit` and `haptic`.
+ *   carries `ready` → `launch` (locale, sound, the player's name for co-op; null for a guest), `exit` and `haptic`.
  * - **Orientation:** landscape games turn the phone (`useGameOrientation`), portrait ones don't.
  * - **Never stuck loading:** a game that is not ready in `loadTimeoutMs` shows the retry.
  * - **Always closable:** a close button sits over the game in the safe area.
@@ -44,6 +45,7 @@ export const GamePlayScreen = (): React.JSX.Element => {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const look = useChefLook();
+  const user = useSignedInUser();
   const { game } = useLocalSearchParams<{ game?: string }>();
   const { gamesStore } = useStores();
   const catalog = useStore(gamesStore, (s) => s.catalog);
@@ -61,7 +63,7 @@ export const GamePlayScreen = (): React.JSX.Element => {
   const launchUrl = useGameLaunchUrl(entry?.id ?? null, entry?.url ?? null);
   useGameLoadTimeout(launchUrl !== null && phase === 'loading', reloadKey, M.loadTimeoutMs, () => setPhase('failed'));
   const close = (): void => (router.canGoBack() ? router.back() : router.replace(RoutePaths.games));
-  const launch = { kitVersion: 1, gameId: entry?.id ?? CharConstants.empty, locale, chef: look, settings: { sound: true, haptics: true } };
+  const launch = { kitVersion: 1, gameId: entry?.id ?? CharConstants.empty, locale, chef: look, player: { name: user?.displayName ?? null }, settings: { sound: true, haptics: true } };
   const onMessage = (m: GameToHost): void => {
     if (m.type === 'ready') setPhase('playing');
     else if (m.type === 'exit') close();

@@ -262,6 +262,7 @@ export const useRecipeGeneration = ({
     importReview: importReviewOf(carried),
     flushDraft,
     stopAutosave: cancelAutosave,
+    markSaved: exit.markSaved,
     phase,
     genStep,
     refining: isRefining,

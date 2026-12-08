@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { SEVERITY_ICON } from '@presentation/base/theme/colors/surfaces/severity-icon';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
+import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -106,9 +107,9 @@ export const Toast = ({ item, onDismiss }: ToastProps): React.JSX.Element => {
       <View style={[styles.iconChip, { backgroundColor: accent + ICON_CHIP_ALPHA }]}>
         <Ionicons name={SEVERITY_ICON[item.severity]} size={iconSizes.md} color={accent} />
       </View>
-      <Text numberOfLines={TOAST_MAX_LINES} style={[styles.message, { color: TOAST_FOREGROUND }]}>
+      <ReadableText numberOfLines={TOAST_MAX_LINES} style={[styles.message, { color: TOAST_FOREGROUND }]}>
         {item.message}
-      </Text>
+      </ReadableText>
       {item.actionLabel !== undefined ? (
         <Pressable
           onPress={handleAction}
@@ -116,7 +117,7 @@ export const Toast = ({ item, onDismiss }: ToastProps): React.JSX.Element => {
           accessibilityRole="button"
           accessibilityLabel={item.actionLabel}
         >
-          <Text style={[styles.action, { color: accent }]}>{item.actionLabel}</Text>
+          <ReadableText style={[styles.action, { color: accent }]}>{item.actionLabel}</ReadableText>
         </Pressable>
       ) : (
         <Pressable

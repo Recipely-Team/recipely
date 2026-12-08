@@ -1,4 +1,4 @@
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { type Href, useRouter } from 'expo-router';
 import { RoutePaths } from '@presentation/base/constants';
@@ -11,11 +11,14 @@ import { upperCase } from '@presentation/i18n/upper-case';
 import type { ProfileStatsState } from '@presentation/app/profile/model/profile-stats-state';
 import { ValueConstants } from '@core/constants';
 import { formatCompactCount } from '@presentation/base/utils/format-compact-count';
+import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 
 const STAT_VALUE_SIZE = fontSizes.subtitle;
 const STAT_VALUE_LINE = lineHeightFor(STAT_VALUE_SIZE, lineHeights.tight);
 const STAT_LABEL_SIZE = fontSizes.tiny;
 const STAT_LABEL_TRACKING = letterSpacings.wide;
+/** The shimmer standing in for a number while the stats load. */
+const STAT_VALUE_PLACEHOLDER_WIDTH = '45%';
 
 export interface ProfileStatsProps {
   stats: ProfileStatsState;
@@ -27,6 +30,12 @@ export interface ProfileStatsProps {
  * Renders the recipes / likes / views / saved row with loading + error branches.
  * "Recipes" and "Saved" open those My Recipes tabs — they read as links, so
  * they are; likes and views have nowhere to go and stay plain.
+ *
+ * @remarks
+ * - **Loading takes the loaded shape.** A spinner stood where the row goes, and
+ *   the card changed height when the numbers came (reported on the Mac,
+ *   2026-12-02). The placeholder is the same row or grid with the real labels
+ *   and a shimmer the height of a number, so nothing moves when it fills in.
  */
 export const ProfileStats = ({ stats, isGrid = false }: ProfileStatsProps): React.JSX.Element | null => {
   const t = useTranslations();
@@ -34,10 +43,26 @@ export const ProfileStats = ({ stats, isGrid = false }: ProfileStatsProps): Reac
   const colors = useTheme().colors;
   const router = useRouter();
 
+  const frameStyle = isGrid
+    ? styles.statsGrid
+    : [styles.statsRow, { backgroundColor: colors.surface, borderColor: colors.cardBorder }];
+  const cellStyle = (idx: number, count: number) => [
+    isGrid ? [styles.statTile, { backgroundColor: colors.surface }] : styles.statCell,
+    !isGrid && idx < count - ValueConstants.one ? [styles.statDivider, { borderRightColor: colors.border }] : null,
+  ];
+
   if (stats.status === StoreStatus.Loading) {
+    const labels = [t.profile.recipes, t.profile.likes, t.profile.views, t.profile.saved];
     return (
-      <View style={styles.statsLoading}>
-        <ActivityIndicator color={colors.primary} />
+      <View style={frameStyle} accessibilityLabel={t.common.loading} accessibilityState={{ busy: true }}>
+        {labels.map((label, idx) => (
+          <View key={label} style={cellStyle(idx, labels.length)}>
+            <SkeletonLoader width={STAT_VALUE_PLACEHOLDER_WIDTH} height={STAT_VALUE_LINE} borderRadius={radii.sm} />
+            <ThemedText variant="caption" muted style={styles.statLabel}>
+              {upperCase(label)}
+            </ThemedText>
+          </View>
+        ))}
       </View>
     );
   }
@@ -73,13 +98,7 @@ export const ProfileStats = ({ stats, isGrid = false }: ProfileStatsProps): Reac
     ];
 
     return (
-      <View
-        style={
-          isGrid
-            ? styles.statsGrid
-            : [styles.statsRow, { backgroundColor: colors.surface, borderColor: colors.cardBorder }]
-        }
-      >
+      <View style={frameStyle}>
         {cells.map((stat, idx, arr) => (
           <Pressable
             key={stat.label}
@@ -88,10 +107,7 @@ export const ProfileStats = ({ stats, isGrid = false }: ProfileStatsProps): Reac
             accessibilityRole={stat.onPress === null ? 'text' : 'link'}
             accessibilityLabel={`${stat.value} ${stat.label}`}
             style={({ pressed }) => [
-              isGrid ? [styles.statTile, { backgroundColor: colors.surface }] : styles.statCell,
-              !isGrid && idx < arr.length - ValueConstants.one
-                ? [styles.statDivider, { borderRightColor: colors.border }]
-                : null,
+              ...cellStyle(idx, arr.length),
               { opacity: pressed ? opacities.pressedSubtle : opacities.full },
             ]}
           >
@@ -109,11 +125,6 @@ export const ProfileStats = ({ stats, isGrid = false }: ProfileStatsProps): Reac
 };
 
 const styles = StyleSheet.create({
-  statsLoading: {
-    marginTop: spacing.lg,
-    paddingVertical: spacing.lg,
-    alignItems: 'center',
-  },
   statsError: {
     marginHorizontal: spacing.lg,
     marginTop: spacing.lg,

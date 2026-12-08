@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -70,14 +71,14 @@ export const AvatarImage = ({ uri, name, size }: AvatarImageProps): React.JSX.El
         {isBlank(name) ? (
           <Ionicons name="person" size={size * PERSON_ICON_RATIO} color={colors.primaryText} />
         ) : (
-          <Text
+          <ReadableText
             style={[
               styles.initials,
               { fontSize: size * AVATAR_INITIALS_FONT_RATIO, color: colors.primaryText },
             ]}
           >
             {initialsFor(name)}
-          </Text>
+          </ReadableText>
         )}
       </View>
     </LinearGradient>

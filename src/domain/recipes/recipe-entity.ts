@@ -200,6 +200,13 @@ export class RecipeEntity extends BaseEntity<RecipeEntityProps> {
   get ownerStatus(): OwnerStatusType {
     return toOwnerStatus(this.props.isPublished, this.props.moderationStatus);
   }
+  /**
+   * Whether a link to it opens for anyone else. Private, in-review and rejected
+   * recipes are the owner's alone, so a shared link would land on "not found".
+   */
+  get isShareable(): boolean {
+    return this.ownerStatus === OwnerStatus.Published;
+  }
   /** A private recipe with nothing left on its checklist. Rejected is never publishable. */
   get canPublish(): boolean {
     return this.ownerStatus === OwnerStatus.Private && this.publishBlockers.length === ValueConstants.zero;

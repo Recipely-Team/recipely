@@ -1,4 +1,5 @@
-import { ActivityIndicator, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { isBlank } from '@core/guards/type-guards';
@@ -20,7 +21,7 @@ export const ShoppingAddField = (): React.JSX.Element => {
   const isDisabled = isAdding || isBlank(value);
   return (
     <View style={[styles.field, { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder }]}>
-      <TextInput
+      <ReadableTextInput
         style={[styles.input, { color: colors.text }]}
         value={value}
         onChangeText={onChangeText}

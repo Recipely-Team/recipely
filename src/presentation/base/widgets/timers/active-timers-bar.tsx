@@ -57,9 +57,9 @@ export const ActiveTimersBar = (): React.JSX.Element | null => {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   // Clear the tab bar only on routes that have one.
-  const hasTabBar = useTabBarState() !== null && !isWebShell;
+  const hasTabBar = useTabBarState() !== null && !hasTopNavigation;
   const timers = useStore(timerStore, (s) => s.timers);
   const isCollapsed = useStore(timersBarStore, (s) => s.collapsed);
   const setCollapsed = useStore(timersBarStore, (s) => s.setCollapsed);

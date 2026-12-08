@@ -246,6 +246,7 @@
       "./plugins/withAndroidSplashForceDark",
       "./plugins/withAndroidReleaseSigning",
       "./plugins/withAndroidR8Optimization",
+      "./plugins/withAndroidTv",
       "./plugins/withApiCertificatePinning",
       [
         "expo-screen-orientation",

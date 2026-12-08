@@ -1,7 +1,8 @@
-import { StyleSheet, Text } from 'react-native';
+import { Text } from 'react-native';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 import { AuthHeroLayout } from '@presentation/base/widgets/layout/auth-hero-layout';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
+import { flatStyle } from '@presentation/base/test-support/flat-style';
 
 /**
  * Review finding: the hero's title and subtitle sat in a box pinned to a fixed
@@ -19,7 +20,7 @@ describe('AuthHeroLayout', () => {
     let node = subtitle?.parent ?? null;
     const boxes: Record<string, unknown>[] = [];
     while (node !== null) {
-      const style = StyleSheet.flatten(node.props['style']) as Record<string, unknown> | undefined;
+      const style = flatStyle(node.props['style']) as Record<string, unknown> | undefined;
       if (style !== undefined) boxes.push(style);
       node = node.parent;
     }

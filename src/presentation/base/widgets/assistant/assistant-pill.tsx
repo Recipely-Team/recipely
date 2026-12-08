@@ -66,7 +66,7 @@ import { ValueConstants } from '@core/constants';
 export const AssistantPill = (): React.JSX.Element | null => {
   const t = useTranslations();
   const insets = useSafeAreaInsets();
-  const { isWebShell, isExpanded } = useLayout();
+  const { hasTopNavigation, isExpanded } = useLayout();
   const {
     status,
     view,
@@ -97,7 +97,7 @@ export const AssistantPill = (): React.JSX.Element | null => {
   const isOffered = useAssistantIsOffered();
   const isLive = assistantIsLive(status);
   const floatingClearance = useAssistantFloatingClearance();
-  const hasTabBar = useTabBarState() !== null && !isWebShell;
+  const hasTabBar = useTabBarState() !== null && !hasTopNavigation;
   const edge = isExpanded ? spacing.xl : spacing.lg;
   const bottom =
     insets.bottom +

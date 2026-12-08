@@ -23,18 +23,18 @@ export const ShoppingListBar = ({ onBack, onShare }: ShoppingListBarProps): Reac
   const t = useTranslations();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   return (
     <View
       style={[
         styles.bar,
-        { paddingTop: isWebShell ? spacing.lg : insets.top + spacing.xs, borderBottomColor: isWebShell ? colors.background : colors.border },
+        { paddingTop: hasTopNavigation ? spacing.lg : insets.top + spacing.xs, borderBottomColor: hasTopNavigation ? colors.background : colors.border },
       ]}
     >
       <RoundIconButton icon="chevron-back" accessibilityLabel={t.common.back} onPress={onBack} size={controlSizes.touchTarget} />
       <SizedText
         accessibilityRole="header"
-        size={isWebShell ? fontSizes.title : fontSizes.heading}
+        size={hasTopNavigation ? fontSizes.title : fontSizes.heading}
         weight={fontWeights.heavy}
         numberOfLines={ValueConstants.one}
         style={styles.title}

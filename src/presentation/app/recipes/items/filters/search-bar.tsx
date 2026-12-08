@@ -1,4 +1,5 @@
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -20,7 +21,7 @@ export const SearchBar = ({ value, onChangeText, placeholder }: SearchBarProps):
   return (
     <View style={[styles.container, { backgroundColor: colors.inputBackground }]}>
       <Ionicons name="search" size={iconSizes.lg} color={colors.textMuted} style={styles.icon} />
-      <TextInput
+      <ReadableTextInput
         style={[styles.input, { color: colors.text }]}
         value={value}
         onChangeText={onChangeText}

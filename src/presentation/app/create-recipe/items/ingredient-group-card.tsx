@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -108,7 +109,7 @@ export const IngredientGroupCard = ({
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.cardBorder }]}>
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
         <View style={[styles.accent, { backgroundColor: colors.primary }]} />
-        <TextInput
+        <ReadableTextInput
           value={group.label ?? undefined}
           onChangeText={onRenameGroup}
           placeholder={copy.groupPlaceholder}

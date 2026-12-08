@@ -1,4 +1,5 @@
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -35,7 +36,7 @@ export const WebHeaderSearch = ({
       ]}
     >
       <Ionicons name="search" size={iconSizes.md} color={colors.textMuted} />
-      <TextInput
+      <ReadableTextInput
         value={value}
         onChangeText={onChange}
         placeholder={placeholder}

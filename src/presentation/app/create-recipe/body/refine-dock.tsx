@@ -1,11 +1,6 @@
 import { useEffect, useRef } from 'react';
-import {
-  Keyboard,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-} from 'react-native';
+import { Keyboard, ScrollView, StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -172,7 +167,7 @@ export const RefineDock = ({
       <View style={[styles.inputRow, { paddingBottom: resolvedBottomInset + spacing.md }]}>
         <View style={[styles.inputField, { backgroundColor: colors.background, borderColor: colors.inputBorder }]}>
           <Ionicons name="sparkles" size={iconSizes.md} color={colors.primary} />
-          <TextInput
+          <ReadableTextInput
             value={chatInput}
             onChangeText={onChangeChatInput}
             onFocus={onExpand}

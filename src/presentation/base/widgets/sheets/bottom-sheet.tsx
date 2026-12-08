@@ -55,7 +55,7 @@ export interface BottomSheetProps {
  *   touch idiom with nothing to reach for it there, and the grabber promises a
  *   drag gesture a mouse never performs. A 13" tablet lands on the same answer
  *   for its own reason — the bottom edge is a thumb-stretch away and iPadOS
- *   centres its sheets — so this asks `isExpanded`, not `isWebShell`. Every
+ *   centres its sheets — so this asks `isExpanded`, not `hasTopNavigation`. Every
  *   sheet in the app goes through this component, so the rule holds app-wide
  *   rather than per call site.
  * - **The window does not animate itself.** `Modal`'s own `animationType`

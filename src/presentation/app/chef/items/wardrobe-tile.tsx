@@ -14,6 +14,8 @@ export interface WardrobeTileProps {
   look: ChefLook;
   name: string;
   isFree: boolean;
+  /** The account has premium: a premium item is open, so it shows no lock. */
+  isUnlocked: boolean;
   isWorn: boolean;
   chefSize: number;
   artHeight: number;
@@ -22,12 +24,17 @@ export interface WardrobeTileProps {
 
 /**
  * One wardrobe item: the chef wearing it (still), its name, a Free or Premium
- * badge (with a lock), and "Equipped" when it is the one worn.
+ * badge, and "Equipped" when it is the one worn.
+ *
+ * @remarks
+ * - **The lock is for free accounts only.** A premium item shows a lock and the
+ *   "opens Premium" hint until the account has premium; then a sparkle instead.
  */
-export const WardrobeTile = ({ look, name, isFree, isWorn, chefSize, artHeight, onPress }: WardrobeTileProps): React.JSX.Element => {
+export const WardrobeTile = ({ look, name, isFree, isUnlocked, isWorn, chefSize, artHeight, onPress }: WardrobeTileProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
   const badge = isFree ? t.chef.free : t.chef.premium;
+  const isLocked = !isFree && !isUnlocked;
   const label = t.chef.tileA11y.replace('{name}', name).replace('{badge}', badge) + (isWorn ? `, ${t.chef.equipped}` : CharConstants.empty);
   return (
     <Pressable
@@ -35,7 +42,7 @@ export const WardrobeTile = ({ look, name, isFree, isWorn, chefSize, artHeight, 
       accessibilityRole="radio"
       accessibilityState={{ checked: isWorn }}
       accessibilityLabel={label}
-      {...(isFree ? {} : { accessibilityHint: t.chef.lockHint })}
+      {...(isLocked ? { accessibilityHint: t.chef.lockHint } : {})}
       style={[styles.tile, { backgroundColor: colors.cardBackground, borderColor: isWorn ? colors.primary : colors.cardBorder }]}
     >
       <View style={[styles.art, { minHeight: artHeight, backgroundColor: colors.primaryLight }]}>
@@ -46,7 +53,7 @@ export const WardrobeTile = ({ look, name, isFree, isWorn, chefSize, artHeight, 
       </SizedText>
       <View style={styles.badges}>
         <View style={[styles.badge, { backgroundColor: isFree ? colors.chipBackground : colors.primary }]}>
-          {isFree ? null : <Ionicons name="lock-closed" size={iconSizes.xs} color={colors.primaryText} />}
+          {isFree ? null : <Ionicons name={isLocked ? 'lock-closed' : 'sparkles'} size={iconSizes.xs} color={colors.primaryText} />}
           <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={isFree ? colors.chipText : colors.primaryText}>
             {badge}
           </SizedText>

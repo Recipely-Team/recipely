@@ -1,4 +1,5 @@
-import { StyleSheet, TextInput, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
@@ -31,7 +32,7 @@ export const SuffixField = ({
   const colors = useTheme().colors;
   return (
     <View style={[styles.box, { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder }, style]}>
-      <TextInput
+      <ReadableTextInput
         value={value}
         onChangeText={onChangeText}
         accessibilityLabel={accessibilityLabel}

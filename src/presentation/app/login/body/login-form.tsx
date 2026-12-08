@@ -2,7 +2,7 @@ import { FailureReporter } from '@presentation/base/errors/failure-reporter';
 import { useStore } from 'zustand';
 import { useCallback, useRef, useState } from 'react';
 import { StoreStatus } from '@application/store/store-status';
-import { StyleSheet, View, type TextInput } from 'react-native';
+import { StyleSheet, View, type TextInputInstance } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useStores } from '@presentation/bootstrap/use-stores';
@@ -51,7 +51,7 @@ export const LoginForm = (): React.JSX.Element => {
   // Page-scoped error: dies with the screen.
   const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined);
 
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
   // Closing the provider sheet is an answer, not an error.
   const runSocial = useCallback(

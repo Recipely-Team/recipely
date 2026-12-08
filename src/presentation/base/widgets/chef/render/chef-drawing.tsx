@@ -18,6 +18,8 @@ export interface ChefDrawingProps {
   frame: ChefFrameType;
   /** The moving chef's clock; null draws the chef still, with nothing animated. */
   clock: SharedValue<number> | null;
+  /** The live voice level while speaking; absent, the mouth keeps its talk loop. */
+  voice?: SharedValue<number> | null;
 }
 
 /**
@@ -27,7 +29,7 @@ export interface ChefDrawingProps {
  * - **Decorative to screen readers.** The surface around it says what the
  *   assistant is doing; the chef only shows it.
  */
-export const ChefDrawing = ({ size, mood, look, frame, clock }: ChefDrawingProps): React.JSX.Element => {
+export const ChefDrawing = ({ size, mood, look, frame, clock, voice = null }: ChefDrawingProps): React.JSX.Element => {
   const prefix = `chef${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const scene = chefScene(look, mood);
   const motion = chefMotion(mood);
@@ -37,7 +39,7 @@ export const ChefDrawing = ({ size, mood, look, frame, clock }: ChefDrawingProps
     <View style={{ width: size, height }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none">
       <Svg width={size} height={height} viewBox={isBust ? chefGeometry.viewBox.bust : chefGeometry.viewBox.full}>
         <ChefDefs gradients={scene.gradients} prefix={prefix} />
-        <ChefNodeView node={scene.root} context={{ prefix, clock, tracks: clock === null ? null : motion.tracks, rest: motion.rest }} />
+        <ChefNodeView node={scene.root} context={{ prefix, clock, voice, tracks: clock === null ? null : motion.tracks, rest: motion.rest }} />
       </Svg>
     </View>
   );

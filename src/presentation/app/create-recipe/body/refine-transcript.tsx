@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { ChatRole } from '@domain/drafts/chat-role';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -21,7 +21,7 @@ export interface RefineTranscriptProps {
 export const RefineTranscript = ({ chatHistory, refining, onClose }: RefineTranscriptProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   return (
     <View style={{ borderBottomColor: colors.border, borderBottomWidth: StyleSheet.hairlineWidth }}>

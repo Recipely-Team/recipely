@@ -89,5 +89,7 @@ export const assistantMetrics = {
   bobDurationMs: 1400,
   bobTravel: scale(ValueConstants.two),
   ringDurationMs: 2600,
+  /** Pulses before the idle button rests; an endless loop kept every screen drawing. */
+  ringPulses: 3,
   ringScale: 1.6,
 } as const;

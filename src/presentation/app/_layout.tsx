@@ -79,9 +79,9 @@ const HEADERLESS_PATHS = new Set<string>([
  * as the LayoutProvider switches into the web shell breakpoint.
  */
 const useShouldRenderWebHeader = (): boolean => {
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   const pathname = usePathname();
-  if (!isWebShell) return false;
+  if (!hasTopNavigation) return false;
   return !HEADERLESS_PATHS.has(pathname);
 };
 
