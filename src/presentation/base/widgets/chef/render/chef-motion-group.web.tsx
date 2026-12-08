@@ -19,10 +19,12 @@ const NEVER = (): (() => void) => () => undefined;
  * - **Time comes from `chefTicker`**, one shared loop at `ChefMotionPace`; a group
  *   without a track never subscribes. Its children are the same elements every
  *   tick, so React skips them.
+ * - **The server renders the rest pose** (`STILL` as the server snapshot): the
+ *   static web export has no clock, and without it the /chef page failed to export.
  */
 export const ChefMotionGroup = ({ track, rest, origin, children }: ChefMotionGroupProps): React.JSX.Element => {
   const isMoving = track !== undefined;
-  const now = useSyncExternalStore(isMoving ? chefTicker.subscribe : NEVER, isMoving ? chefTicker.now : STILL);
+  const now = useSyncExternalStore(isMoving ? chefTicker.subscribe : NEVER, isMoving ? chefTicker.now : STILL, STILL);
   const resting = restPose(rest);
   const pose = track === undefined ? resting : sampleTrack(track, resting, now);
   return (

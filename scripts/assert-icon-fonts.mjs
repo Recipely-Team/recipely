@@ -35,7 +35,8 @@ if (registeredSets !== ICON_FONT_FAMILIES.length) {
   console.error(`assert-icon-fonts: use-icon-fonts.ts registers ${String(registeredSets)} icon set(s) but this check knows ${String(ICON_FONT_FAMILIES.length)} family name(s) — add the new family to ICON_FONT_FAMILIES`);
   process.exit(1);
 }
-const APP_BUNDLE = /<script src="\/_expo\/static\/js\//;
+/** Any attributes may come first: SDK 58 writes `<script defer="" src=…>`. */
+const APP_BUNDLE = /<script\b[^>]*\bsrc="\/_expo\/static\/js\//;
 const FONT_STYLE = /<style id="expo-generated-fonts">([\s\S]*?)<\/style>/;
 
 /** Every `.html` the export produced, at any depth. */
