@@ -1,3 +1,5 @@
-• Games now open on the first tap on iPhone.
-• New: Games! Play mini games with your chef in Profile → Games. No account needed, and new games arrive without an app update.
-• The app feels faster: your chef moves more smoothly and the "Your chef" screen responds quicker.
+• Metric recipes weigh dry ingredients: "1 cup flour" becomes "125 g flour".
+• Lists, chefs, games, notifications, comments and the shopping list show a soft preview while they load, so nothing jumps.
+• Premium subscribers see their plan and can manage it.
+• The assistant reads what you type, and your chef's lips move as it speaks.
+• A newer app platform and many small fixes.
