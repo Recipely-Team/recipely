@@ -1,7 +1,5 @@
-Grams for flour, and screens that load without jumping.
+Better AI recipes and a new voice for your chef.
 
-• Metric recipes weigh dry ingredients: "1 cup flour" becomes "125 g flour".
-• Lists, chefs, games, notifications, comments and the shopping list show a soft preview while they load, so nothing jumps.
-• Premium subscribers see their plan and can manage it.
-• The assistant reads what you type, and your chef's lips move as it speaks.
-• A newer app platform and many small fixes.
+• Recipes made with AI come out more reliable: each one is now checked against proven recipes for the same dish.
+• Your chef has a new, lighter voice when you talk to the assistant.
+• Newer app components and many small fixes for a steadier app.
