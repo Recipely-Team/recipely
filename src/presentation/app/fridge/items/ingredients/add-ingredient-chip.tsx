@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View, type NativeSyntheticEvent, type TextInputKeyPressEventData } from 'react-native';
+import { StyleSheet, View, type TextInputKeyPressEvent } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -41,7 +42,7 @@ export const AddIngredientChip = ({ startOpen, dense, onAdd }: AddIngredientChip
     onAdd(text);
     setText(CharConstants.empty);
   };
-  const onKeyPress = (event: NativeSyntheticEvent<TextInputKeyPressEventData>): void => {
+  const onKeyPress = (event: TextInputKeyPressEvent): void => {
     if (event.nativeEvent.key === ESCAPE_KEY) close();
   };
 
@@ -63,7 +64,7 @@ export const AddIngredientChip = ({ startOpen, dense, onAdd }: AddIngredientChip
 
   return (
     <View style={[styles.chip, styles.field, { minHeight, borderColor: colors.inputBorderFocused, backgroundColor: colors.surface }]}>
-      <TextInput
+      <ReadableTextInput
         autoFocus
         value={text}
         onChangeText={setText}

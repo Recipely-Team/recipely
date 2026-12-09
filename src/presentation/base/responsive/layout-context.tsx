@@ -16,7 +16,7 @@ const DEFAULT_VALUE: LayoutContextValue = {
   aspectRatio: ValueConstants.one,
   orientation: OrientationType.Portrait,
   breakpoint: 'mobile',
-  isWebShell: false,
+  hasTopNavigation: false,
   isExpanded: false,
   isCompact: true,
   fold: null,
@@ -55,12 +55,12 @@ export const LayoutProvider = ({ children, postureSource }: LayoutProviderProps)
     if (isGated) return DEFAULT_VALUE;
     const breakpoint = resolveBreakpoint(width);
     const orientation: OrientationType = width >= height ? OrientationType.Landscape : OrientationType.Portrait;
-    // isExpanded is width only (iPad gets grids, Split View falls back); isWebShell is browser chrome.
+    // Width only, on every platform (rule 6b2): a wide window gets the top header, not the tabs.
     const isExpanded = width >= BREAKPOINTS.desktop;
-    const isWebShell = isWeb() && isExpanded;
+    const hasTopNavigation = isExpanded;
     const isCompact = breakpoint === BreakpointType.Mobile;
     const aspectRatio = height === ValueConstants.zero ? ValueConstants.one : width / height;
-    return { width, height, aspectRatio, orientation, breakpoint, isWebShell, isExpanded, isCompact, fold };
+    return { width, height, aspectRatio, orientation, breakpoint, hasTopNavigation, isExpanded, isCompact, fold };
   }, [isGated, width, height, fold]);
 
   return <LayoutContext.Provider value={value}>{children}</LayoutContext.Provider>;

@@ -1,5 +1,6 @@
 import { memo } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { CommentListSkeleton } from '@presentation/app/recipes/[recipeId]/items/comment-list-skeleton';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';
 import { COMMENT_MAX_LENGTH } from '@presentation/app/recipes/[recipeId]/model/comments/comment-limits';
@@ -58,7 +59,7 @@ const RecipeCommentsSectionComponent = ({
       />
 
       {commentState?.isLoading ? (
-        <ActivityIndicator size="small" color={colors.primary} style={styles.commentsLoader} />
+        <CommentListSkeleton />
       ) : !commentState || commentState.items.length === ValueConstants.zero ? (
         <ThemedText variant="caption" muted style={styles.commentsEmpty}>
           {t.comments.empty}
@@ -152,9 +153,6 @@ const RecipeCommentsSectionComponent = ({
 export const RecipeCommentsSection = memo(RecipeCommentsSectionComponent);
 
 const styles = StyleSheet.create({
-  commentsLoader: {
-    marginVertical: spacing.md,
-  },
   commentsEmpty: {
     marginTop: spacing.sm,
   },

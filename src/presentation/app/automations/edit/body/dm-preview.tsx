@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import { CreatorPlatform } from '@domain/creators/creator-platform';
 import { ValueConstants } from '@core/constants';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -47,9 +48,9 @@ export const DmPreview = ({ handle, dmText, recipeName, recipeImage, publicReply
       <View style={[styles.bubble, { backgroundColor: colors.primary }]}>
         <SizedText size={fontSizes.caption} color={colors.primaryText}>
           {parts.map((part, index) => (
-            <Text key={`${index}:${part.text}`} style={part.isLink ? styles.link : null}>
+            <ReadableText key={`${index}:${part.text}`} style={part.isLink ? styles.link : null}>
               {part.text}
-            </Text>
+            </ReadableText>
           ))}
         </SizedText>
       </View>

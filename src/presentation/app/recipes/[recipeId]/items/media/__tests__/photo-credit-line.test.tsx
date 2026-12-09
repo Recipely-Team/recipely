@@ -16,7 +16,7 @@ describe('PhotoCreditLine', () => {
   });
 
   it('is one link named for the author and licence, opening the source page', () => {
-    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     const credit = imageCreditOf('Jane Doe', 'CC-BY-4.0', 'https://commons.wikimedia.org/wiki/File:Menemen.jpg');
     const { root } = renderComponent(<PhotoCreditLine credit={credit} />);
 

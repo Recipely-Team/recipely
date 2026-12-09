@@ -26,7 +26,7 @@ jest.mock('@presentation/base/web-shell/use-web-shell-state', () => ({
 }));
 jest.mock('@presentation/base/responsive/use-layout', () => {
   const actual = jest.requireActual<typeof import('@presentation/base/responsive/use-layout')>('@presentation/base/responsive/use-layout');
-  return { useLayout: () => ({ ...actual.useLayout(), isExpanded: true, isWebShell: true, width: 1280, height: 900 }) };
+  return { useLayout: () => ({ ...actual.useLayout(), isExpanded: true, hasTopNavigation: true, width: 1280, height: 900 }) };
 });
 jest.mock('@presentation/base/taxonomy/use-taxonomy-label', () => ({
   useTaxonomyLabel: jest.fn(() => ({

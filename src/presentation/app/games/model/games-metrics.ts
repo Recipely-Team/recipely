@@ -6,6 +6,8 @@ export const GamesMetrics = {
   coverFadeMs: 180,
   /** A wide window shows the cards in two columns. */
   columnsWide: 2,
+  /** Placeholder rows while the catalogue loads. */
+  skeletonRows: 2,
   /** A game that has not said `ready` by then is shown as failed, with a retry (a blocked frame never errors). */
   loadTimeoutMs: 20_000,
   /** The landscape turn waits until the player is on screen: iOS dropped a screen turned mid-appearance. */

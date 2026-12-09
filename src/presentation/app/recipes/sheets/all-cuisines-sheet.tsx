@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { foldForMatch } from '@presentation/base/hooks/assistant/args/resolving/fold-for-match';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
@@ -81,7 +82,7 @@ export const AllCuisinesSheet = ({
     <BottomSheet visible={visible} title={t.recipes.allCuisines} onClose={onClose} footer={footer}>
       <View style={[styles.search, { backgroundColor: colors.cardBackground, borderColor: colors.inputBorder }]}>
         <Ionicons name="search" size={iconSizes.md} color={colors.textMuted} />
-        <TextInput
+        <ReadableTextInput
           value={query}
           onChangeText={setQuery}
           placeholder={t.recipes.searchCuisine}

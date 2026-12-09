@@ -9,6 +9,7 @@ jest.mock('@presentation/base/timers/timer-controls', () => ({
 
 import { act } from 'react-test-renderer';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
+import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { StoreStatus } from '@application/store/store-status';
@@ -183,5 +184,21 @@ describe('useRecipeDetailAssistant', () => {
     });
 
     expect(answer).toMatchObject({ ok: false });
+  });
+
+  it('will not share a recipe that is not published, so no dead link goes out', async () => {
+    const { vm, registry } = harness({ canShare: false });
+    let answer: unknown;
+    await act(async () => {
+      answer = await registry.run(AssistantAction.ShareRecipe);
+    });
+    expect(answer).toMatchObject({ ok: false, error: AssistantActionError.NotPublished });
+    expect(vm.onOpenShare).not.toHaveBeenCalled();
+  });
+
+  it('opens the share sheet for a published recipe', async () => {
+    const { run, vm } = harness({ canShare: true });
+    await run(AssistantAction.ShareRecipe);
+    expect(vm.onOpenShare).toHaveBeenCalledTimes(1);
   });
 });

@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2660 source files.
+[architecture.md](architecture.md). 2687 source files.
 
 ## Layers
 
@@ -51,7 +51,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `likes/` _(1)_
 - `meal-plan/` — shopping, suggest, week _(19)_
 - `notifications/` — reminders _(21)_
-- `recipes/` — create, edit, import, import-file, ingredients, list, media, nutrition, provenance, publishing, refine, taxonomy _(76)_
+- `recipes/` — create, edit, import, import-file, ingredients, list, media, nutrition, provenance, publishing, refine, taxonomy _(79)_
 - `shopping/` — items, outbox, recipe _(18)_
 - `storage/` _(4)_
 - `subscriptions/` _(9)_
@@ -64,7 +64,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `app-version/` — states _(10)_
 - `assistant/` — actions, screen, session _(33)_
 - `audio/` _(2)_
-- `auth/` — password-reset, profile, registration, session, sign-in, states _(22)_
+- `auth/` — password-reset, profile, registration, session, sign-in, states _(23)_
 - `campaigns/` — states _(9)_
 - `chef/` _(4)_
 - `comments/` — add, delete, like, list _(12)_
@@ -151,19 +151,19 @@ locale list `application/i18n/locale-constants.ts`.
 - `errors/` — Failure → user-facing copy/severity lookups _(9)_
 - `feedback/` — toast store, host and helpers _(10)_
 - `forms/` — shared field limits _(1)_
-- `hooks/` (accessibility, ads, assistant, auth, chef, diary, games, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(128)_
+- `hooks/` (accessibility, ads, assistant, auth, chef, diary, games, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(131)_
 - `responsive/` (fold) — breakpoints, LayoutProvider, viewport metrics _(13)_
 - `taxonomy/` — cuisine/category/difficulty display vocabulary _(6)_
-- `test-support/` — render harness for component tests _(9)_
-- `theme/` (colors, context, tokens) — design tokens, palettes, active-theme context _(54)_
+- `test-support/` — render harness for component tests _(10)_
+- `theme/` (colors, context, tokens) — design tokens, palettes, active-theme context _(55)_
 - `timers/` — timer control helpers _(9)_
 - `utils/` (diary, instagram, meal-plan, subscriptions) — small pure helpers _(37)_
 - `web-shell/` — web-only shared UI state (header search query) _(3)_
-- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, creators, dialogs, diary, feedback, head, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, settings, sheets, text, timers, tooltip, web-header) — shared components, grouped by category _(278)_
+- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, creators, dialogs, diary, feedback, head, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, settings, sheets, text, timers, tooltip, web-header) — shared components, grouped by category _(289)_
 
 ### Design tokens — `base/theme/tokens/`
 
-  - `effects/` — color-alphas, durations, opacities, shadows, z-indices
+  - `effects/` — color-alphas, durations, focus-ring, opacities, shadows, z-indices
   - `sizing/` — aspect-ratios, avatar-sizes, border-widths, brand-mark-sizes, control-sizes, decor-sizes, diary-sizes, fridge-sizes, icon-sizes, layout-sizes, meal-plan-sizes, media-sizes, radii, spacing, target-sizes
   - `typography/` — font-sizes, font-weights, letter-spacings, line-height-for, line-heights, max-font-scales, use-text-line-height
 
@@ -192,4 +192,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: 561b64e43bedcd09 -->
+<!-- fingerprint: fe181c7f580c2bb7 -->

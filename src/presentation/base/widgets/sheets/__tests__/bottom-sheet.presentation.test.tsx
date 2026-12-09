@@ -6,7 +6,7 @@
  * presentation here, once: sheet on a phone, centred dialog once expanded.
  *
  * The last case is the one that made this ask `isExpanded` rather than
- * `isWebShell`: an iPad is not the web shell, so it used to keep the phone's
+ * `hasTopNavigation`: an iPad is not the web shell, so it used to keep the phone's
  * bottom sheet — glued to the bottom edge of a 13" tablet.
  */
 /* eslint-disable import/first -- jest.mock() must be hoisted above imports */
@@ -16,7 +16,7 @@ let mockIsWebShell = false;
 
 jest.mock('@presentation/base/responsive/use-layout', () => ({
   useLayout: () => ({
-    isWebShell: mockIsWebShell,
+    hasTopNavigation: mockIsWebShell,
     isExpanded: mockIsExpanded,
     width: mockIsExpanded ? 1280 : 390,
   }),
@@ -31,10 +31,10 @@ import { t } from '@presentation/i18n';
 
 const render = (
   isExpanded: boolean,
-  isWebShell: boolean = isExpanded,
+  hasTopNavigation: boolean = isExpanded,
 ): { root: ReactTestInstance; renderer: ReactTestRenderer } => {
   mockIsExpanded = isExpanded;
-  mockIsWebShell = isWebShell;
+  mockIsWebShell = hasTopNavigation;
   return renderComponent(
     <BottomSheet visible title="Sheet title" onClose={jest.fn()}>
       <ThemedText>body</ThemedText>

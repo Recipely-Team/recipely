@@ -17,6 +17,10 @@ jest.mock('react-native-reanimated', () => ({
   // Also left out of the mock: the chef's animation clock. In tests the clock
   // never ticks, so every animated group renders its first frame.
   useFrameCallback: () => ({ setActive: () => undefined, isActive: false, callbackId: -1 }),
+  // The mock's `makeMutable` returns the bare initial value, so a module-level
+  // shared value (the skeletons' one shimmer clock) had no `.get()`. Same
+  // object as the mock's own `useSharedValue`.
+  makeMutable: (init) => require('react-native-reanimated/mock').useSharedValue(init),
 }));
 
 // The ads SDK's entry point calls `TurboModuleRegistry.getEnforcing` at import

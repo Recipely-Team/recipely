@@ -62,7 +62,10 @@ export interface UseRecipeDetailResult {
   onConfirmDeleteComment: () => void;
   onCancelDeleteComment: () => void;
 
+  /** Published and approved: only then does a shared link open for anyone else. */
+  canShare: boolean;
   shareOpen: boolean;
+  /** Does nothing while `canShare` is false. */
   onOpenShare: () => void;
   onCloseShare: () => void;
 

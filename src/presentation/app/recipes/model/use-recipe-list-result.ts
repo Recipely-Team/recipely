@@ -15,7 +15,7 @@ export interface UseRecipeListResult {
    * search query are query params, so there is no client-side pass over this.
    */
   recipes: RecipeSummaryEntity[];
-  isWebShell: boolean;
+  hasTopNavigation: boolean;
   isExpanded: boolean;
   isSearching: boolean;
   /**

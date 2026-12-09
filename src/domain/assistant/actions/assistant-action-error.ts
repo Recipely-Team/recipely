@@ -36,6 +36,8 @@ export const AssistantActionError = {
    * never pass.
    */
   NotReady: 'not_ready',
+  /** The recipe is private or in review: a link to it opens for nobody else. */
+  NotPublished: 'not_published',
   NotYours: 'not_yours',
   NothingBehind: 'nothing_behind',
   NothingToScroll: 'nothing_to_scroll',

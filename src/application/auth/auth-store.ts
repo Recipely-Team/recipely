@@ -10,6 +10,7 @@ import type { VerifyRegistrationLinkUseCase } from '@application/auth/registrati
 import type { ResendRegistrationCodeUseCase } from '@application/auth/registration/resend-registration-code-use-case';
 import type { SignOutUseCase } from '@application/auth/session/sign-out-use-case';
 import type { GetSessionUseCase } from '@application/auth/session/get-session-use-case';
+import type { GetStoredSessionUseCase } from '@application/auth/session/get-stored-session-use-case';
 import type { SignInWithGoogleUseCase } from '@application/auth/sign-in/sign-in-with-google-use-case';
 import type { SignInWithAppleUseCase } from '@application/auth/sign-in/sign-in-with-apple-use-case';
 import type { RequestPasswordResetUseCase } from '@application/auth/password-reset/request-password-reset-use-case';
@@ -34,6 +35,7 @@ interface AuthStoreDeps {
   resendRegistrationCode: ResendRegistrationCodeUseCase;
   signOut: SignOutUseCase;
   getSession: GetSessionUseCase;
+  getStoredSession: GetStoredSessionUseCase;
   loadFavorites: LoadFavoritesUseCase;
   savedRecipesStore: StoreApi<SavedRecipesStore>;
   signInWithGoogle: SignInWithGoogleUseCase;
@@ -94,6 +96,22 @@ export const configureAuthStore = (deps: AuthStoreDeps): StoreApi<AuthStore> => 
     type SessionCall = () => Promise<Result<AuthSessionEntity, Failure>>;
 
     /** The signed-in user's id, or `null` — read when a claim call starts. */
+    /**
+     * Renews a session restored with an expired access token. A server that
+     * refuses it signs the user out (the repository cleared the device); one
+     * that cannot be reached leaves them signed in, as the stored session is.
+     */
+    const renewRestored = async (): Promise<void> => {
+      const renewed = await deps.getSession.execute();
+      if (!renewed.ok) return;
+      if (renewed.value !== null) {
+        set({ state: { status: StoreStatus.Authenticated, session: renewed.value } });
+        return;
+      }
+      const stillSaved = await deps.getStoredSession.execute();
+      if (stillSaved.ok && stillSaved.value === null) set({ state: { status: StoreStatus.Unauthenticated } });
+    };
+
     const sessionUserId = (): string | null => {
       const { state } = get();
       return state.status === StoreStatus.Authenticated ? state.session.user.id : null;
@@ -152,12 +170,16 @@ export const configureAuthStore = (deps: AuthStoreDeps): StoreApi<AuthStore> => 
 
       hydrate: async () => {
         set({ state: { status: StoreStatus.Loading } });
-        const result = await deps.getSession.execute();
+        // A saved session opens the app signed in at once; an expired token is renewed behind it.
+        const stored = await deps.getStoredSession.execute();
+        const saved = stored.ok ? stored.value : null;
+        const result = saved !== null ? stored : await deps.getSession.execute();
         if (!result.ok || result.value === null) {
           set({ state: { status: StoreStatus.Unauthenticated } });
           return;
         }
         set({ state: { status: StoreStatus.Authenticated, session: result.value } });
+        if (saved !== null && saved.isExpired()) void renewRestored();
         deps.onSessionRestored();
         // Background pre-load; nothing waits on it.
         const favorites = await deps.loadFavorites.execute();

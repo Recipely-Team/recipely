@@ -22,7 +22,7 @@ export interface CategoryChipsProps {
 export const CategoryChips = ({ categories, selected, onSelect, onEndReached }: CategoryChipsProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   const chips: readonly { key: string | null; name: string }[] = [{ key: null, name: t.diary.allShelves }, ...categories];
   return (
     <FlatList
@@ -48,7 +48,7 @@ export const CategoryChips = ({ categories, selected, onSelect, onEndReached }: 
             accessibilityState={{ checked: isSelected }}
             style={[
               styles.chip,
-              { minHeight: isWebShell ? diarySizes.unitChipMinHeightWeb : diarySizes.unitChipMinHeight },
+              { minHeight: hasTopNavigation ? diarySizes.unitChipMinHeightWeb : diarySizes.unitChipMinHeight },
               isSelected
                 ? { backgroundColor: colors.primary, borderColor: colors.primary }
                 : { backgroundColor: colors.surface, borderColor: colors.cardBorder },

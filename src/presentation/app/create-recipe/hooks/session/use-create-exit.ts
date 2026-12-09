@@ -41,6 +41,11 @@ interface CreateExitArgs {
  *   whichever answer it gets, the thing the user asked for still happens.
  * - **The system's own back** (Android back, iOS swipe) asks the same question
  *   as the close button.
+ * - **A save leaves on purpose.** Saving navigates to the recipe's page (or back
+ *   to it when editing), which removes this screen and so trips the same leave
+ *   guard — the editor still holds the saved content. `markSaved()` records that
+ *   a save is taking us out, and the guard then lets that navigation through
+ *   instead of re-asking "keep this draft?".
  * - **Discard cancels autosave before deleting**, or a pending save re-creates
  *   the draft.
  */
@@ -51,6 +56,8 @@ export const useCreateExit = (args: CreateExitArgs) => {
   const { draftsStore } = useStores();
   const [isExitOpen, setExitOpen] = useState(false);
   const afterExit = useRef<(() => void) | null>(null);
+  // Set the instant before a save navigates away: that removal is intended, not a leave to question.
+  const committedSave = useRef(false);
 
   const isUnchanged = openedAs !== null && openedAs === JSON.stringify(editableToSnapshot(recipe, carried));
   const hasUnkeptWork =
@@ -67,6 +74,11 @@ export const useCreateExit = (args: CreateExitArgs) => {
   };
 
   useLeaveGuard(hasUnkeptWork, (release) => {
+    // A save is taking us to the saved recipe: replay the navigation, do not ask.
+    if (committedSave.current) {
+      release();
+      return;
+    }
     afterExit.current = release;
     setExitOpen(true);
   });
@@ -81,6 +93,10 @@ export const useCreateExit = (args: CreateExitArgs) => {
 
   return {
     isExitOpen,
+    // Called right before a successful save navigates away, so the leave guard lets it pass.
+    markSaved: (): void => {
+      committedSave.current = true;
+    },
     onClose: (): boolean => leaveFor(goBackOrHome),
     onGenerateAnother: (wanted: string): boolean =>
       leaveFor(() => router.replace(RoutePaths.createRecipeWithPrompt(wanted) as Href)),

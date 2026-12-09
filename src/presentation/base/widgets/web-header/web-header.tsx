@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { type Href, useRouter, usePathname } from 'expo-router';
 import { useGuestRouteGate } from '@presentation/base/hooks/auth/use-guest-route-gate';
 import { SignInPromptSheet } from '@presentation/base/widgets/sheets/sign-in-prompt-sheet';
@@ -42,7 +43,7 @@ const isProfileRoute = (pathname: string): boolean =>
 
 /**
  * Sticky desktop chrome that replaces the mobile bottom TabBar and per-screen
- * TopAppBars whenever the LayoutProvider reports `isWebShell === true`. Mounted
+ * TopAppBars whenever the LayoutProvider reports `hasTopNavigation === true`. Mounted
  * by the root layout so screens stay platform-agnostic.
  *
  * @remarks
@@ -57,6 +58,8 @@ export const WebHeader = (): React.JSX.Element => {
   const gate = useGuestRouteGate();
   const pathname = usePathname();
   const colors = useTheme().colors;
+  // The status bar on an iPad or the Mac app; zero in a browser.
+  const insets = useSafeAreaInsets();
   const { notificationsStore, shoppingListStore } = useStores();
   const toBuy = useStore(shoppingListStore, (s) => s.toBuy) ?? ValueConstants.zero;
   const user = useSignedInUser();
@@ -110,6 +113,7 @@ export const WebHeader = (): React.JSX.Element => {
         {
           backgroundColor: colors.background,
           borderBottomColor: colors.cardBorder,
+          paddingTop: insets.top,
         },
       ]}
     >

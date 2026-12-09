@@ -20,7 +20,8 @@
       "@domain/*": ["./src/domain/*"],
       "@infrastructure/*": ["./src/infrastructure/*"],
       "@application/*": ["./src/application/*"],
-      "@presentation/*": ["./src/presentation/*"]
+      "@presentation/*": ["./src/presentation/*"],
+      "react-native-view-shot": ["./node_modules/react-native-view-shot/lib/index.d.ts"]
     }
   },
   "include": [

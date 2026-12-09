@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
 import type { Failure } from '@core/failure';
-import { ActivityIndicator, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -81,7 +82,7 @@ export const FeedbackSheet = ({ visible, onClose }: FeedbackSheetProps): React.J
             <ThemedText variant="caption" muted style={styles.fieldLabel}>
               {upperCase(t.support.subject)}
             </ThemedText>
-            <TextInput
+            <ReadableTextInput
               value={subject}
               onChangeText={setSubject}
               placeholder={t.support.subjectPlaceholder}

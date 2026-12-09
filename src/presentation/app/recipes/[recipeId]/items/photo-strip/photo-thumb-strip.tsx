@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { ScrollView, StyleSheet, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
 import { PhotoThumb } from '@presentation/app/recipes/[recipeId]/items/photo-strip/photo-thumb';
 import { PhotoAddTile } from '@presentation/app/recipes/[recipeId]/items/photo-strip/photo-add-tile';
 import { PhotoViewerVariant, type PhotoViewerVariantType } from '@presentation/app/recipes/[recipeId]/model/photos/photo-viewer-variant';
@@ -28,7 +28,7 @@ export interface PhotoThumbStripProps {
  * either side of it are always the ones in view.
  */
 export const PhotoThumbStrip = ({ media, current, thumbWidth, variant, onSelect, owner }: PhotoThumbStripProps): React.JSX.Element => {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [viewport, setViewport] = useState(ValueConstants.zero);
 
   useEffect(() => {

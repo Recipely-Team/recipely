@@ -14,7 +14,7 @@ export interface CreateRecipeHeaderProps {
   showAiBadge: boolean;
   saveLabel: string;
   isSaving: boolean;
-  isWebShell: boolean;
+  hasTopNavigation: boolean;
   topInset: number;
   onClose: () => void;
   onSave: () => void;
@@ -30,7 +30,7 @@ export const CreateRecipeHeader = ({
   showAiBadge,
   saveLabel,
   isSaving,
-  isWebShell,
+  hasTopNavigation,
   topInset,
   onClose,
   onSave,
@@ -45,7 +45,7 @@ export const CreateRecipeHeader = ({
         {
           backgroundColor: colors.background,
           borderBottomColor: colors.border,
-          paddingTop: isWebShell ? spacing.md : topInset + spacing.sm,
+          paddingTop: hasTopNavigation ? spacing.md : topInset + spacing.sm,
         },
       ]}
     >

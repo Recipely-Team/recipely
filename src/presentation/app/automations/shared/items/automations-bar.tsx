@@ -30,13 +30,13 @@ export const AutomationsBar = ({ title, subtitle, icon, onBack, right }: Automat
   const t = useTranslations();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   const backLabel = icon === CLOSE ? t.instagram.close : t.common.back;
   return (
     <View
       style={[
         styles.bar,
-        { paddingTop: isWebShell ? spacing.lg : insets.top + spacing.xs, borderBottomColor: isWebShell ? colors.background : colors.border },
+        { paddingTop: hasTopNavigation ? spacing.lg : insets.top + spacing.xs, borderBottomColor: hasTopNavigation ? colors.background : colors.border },
       ]}
     >
       <RoundIconButton
@@ -46,7 +46,7 @@ export const AutomationsBar = ({ title, subtitle, icon, onBack, right }: Automat
         size={controlSizes.touchTarget}
       />
       <View style={styles.titles}>
-        <SizedText accessibilityRole="header" size={isWebShell ? fontSizes.title : fontSizes.heading} weight={fontWeights.heavy} numberOfLines={ValueConstants.one}>
+        <SizedText accessibilityRole="header" size={hasTopNavigation ? fontSizes.title : fontSizes.heading} weight={fontWeights.heavy} numberOfLines={ValueConstants.one}>
           {title}
         </SizedText>
         {subtitle === null ? null : (

@@ -81,11 +81,13 @@ export const WebHeroSection = ({
     // The placeholder reserves the same slots as the loaded band, so it does not jump on load.
     return (
       <View style={[styles.row, isStacked ? styles.stacked : null]} testID={WEB_HERO_ROW_TEST_ID}>
-        <View
-          style={[styles.featured, featuredFlex, styles.featuredRatio]}
-          testID={WEB_HERO_SKELETON_FEATURED_TEST_ID}
-        >
-          <SkeletonLoader width="100%" height="100%" borderRadius={radii.xxl2} />
+        {/* The ratio sits INSIDE the flex wrapper, as on the loaded card: on the
+            flex-growing wrapper itself, native layout took its height from the
+            stretched row and the Mac showed three window-tall boxes (2026-12-02). */}
+        <View style={[styles.featured, featuredFlex]}>
+          <View style={styles.featuredRatio} testID={WEB_HERO_SKELETON_FEATURED_TEST_ID}>
+            <SkeletonLoader width="100%" height="100%" borderRadius={radii.xxl2} />
+          </View>
         </View>
         {isStacked ? null : (
           <View style={[styles.mini, miniFlex]}>
@@ -157,6 +159,7 @@ const styles = StyleSheet.create({
   },
   // The placeholder borrows the card ratio so the band does not resize on load.
   featuredRatio: {
+    width: '100%',
     aspectRatio: aspectRatios.heroWide,
   },
   miniSlot: {

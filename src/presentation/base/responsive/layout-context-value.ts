@@ -11,11 +11,14 @@ export interface LayoutContextValue {
   orientation: OrientationType;
   breakpoint: BreakpointType;
   /**
-   * The browser chrome is mounted: sticky WebHeader instead of the native app
-   * bar, no TabBar, no safe-area insets. Web only — a tablet keeps its native
-   * chrome, so ask {@link isExpanded} instead for anything about content width.
+   * The wide-window shell is mounted: the top header (`WebHeader`) carries the
+   * navigation, search and actions, so there is no TabBar and screens drop their
+   * own app bars. Width only, on every platform — a browser, an iPad or the Mac
+   * app past the desktop breakpoint (owner's decision, 2026-12-02: a phone's tab
+   * bar stretched across a 13-inch window was the wrong control). Ask
+   * {@link isExpanded} instead for anything about content width.
    */
-  isWebShell: boolean;
+  hasTopNavigation: boolean;
   /**
    * There is room for the wide content layout: multi-column grids, the columned
    * recipe detail, per-route max-width caps, centred dialogs instead of bottom

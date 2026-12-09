@@ -1,6 +1,6 @@
 // `withXcodeProject` normally defers the callback until prebuild runs it against
 // a real project. Running it immediately lets the plugin be driven with a stub.
-jest.mock('@expo/config-plugins', () => ({
+jest.mock('expo/config-plugins', () => ({
   withXcodeProject: (config, callback) => callback(config),
 }));
 

@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
-import { ActivityIndicator, RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, StyleSheet, View } from 'react-native';
+import { ShoppingListSkeleton } from '@presentation/app/shopping-list/items/shopping-list-skeleton';
 import { FlashList } from '@shopify/flash-list';
 import { ValueConstants } from '@core/constants';
 import { StoreStatus } from '@application/store/store-status';
@@ -66,7 +67,7 @@ export const ShoppingListBody = ({ vm, scrollable, onEdit }: ShoppingListBodyPro
         list.status === StoreStatus.Loaded ? (
           <ErrorState icon="cart-outline" severity={SeverityType.Neutral} title={copy.emptyTitle} body={copy.emptyBody} />
         ) : (
-          <ActivityIndicator color={colors.primary} style={styles.spinner} />
+          <ShoppingListSkeleton />
         )
       }
       ListFooterComponent={
@@ -94,5 +95,4 @@ const styles = StyleSheet.create({
   header: { gap: spacing.md, marginBottom: spacing.md },
   heading: { marginTop: spacing.sm },
   separator: { height: spacing.sm },
-  spinner: { marginTop: spacing.xl },
 });

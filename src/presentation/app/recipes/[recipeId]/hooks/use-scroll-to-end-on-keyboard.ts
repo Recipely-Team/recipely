@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { isWeb } from '@infrastructure/constants/platform';
-import { Keyboard } from 'react-native';
-import type { EmitterSubscription, ScrollView } from 'react-native';
+import { Keyboard, type EmitterSubscription, type ScrollViewInstance } from 'react-native';
 import type { RefObject } from 'react';
 
 /**
@@ -19,7 +18,7 @@ import type { RefObject } from 'react';
  * to reveal the input) it scrolls on the next frames instead.
  */
 export const useScrollToEndOnKeyboard = (
-  scrollRef: RefObject<ScrollView | null>,
+  scrollRef: RefObject<ScrollViewInstance | null>,
 ): (() => void) => {
   const subscription = useRef<EmitterSubscription | null>(null);
 

@@ -87,6 +87,14 @@
  *   BE. A file that gives a react-native-svg element Reanimated animated props
  *      has a `.web.tsx` sibling: on the web those props land in the DOM style
  *      and throw, which took the whole web app down (docs/regressions.md).
+ *   BF. Text and fields reach the screen only through `ReadableText` /
+ *      `ReadableTextInput` (or `ThemedText` / `AutoGrowTextInput` built on them):
+ *      no value import of react-native's `Text` / `TextInput` elsewhere, and an
+ *      `Animated.Text` only when hidden from accessibility. Anything else is text
+ *      the voice assistant cannot read (CLAUDE.md §30).
+ *   BG. A presentation file that builds a recipe link (`recipeWebUrl`) also
+ *      reads `canShare` / `isShareable`: a private or in-review recipe's link
+ *      opens for nobody else, so it is never handed out.
  *   T. Ads only on screens carrying publisher content, and the ad loader only
  *      in the widget that mounts a unit — never in a page and never in the web
  *      shell, which wraps every route. AdSense flagged both (CLAUDE.md §23e).
@@ -1144,6 +1152,54 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
     if (!SVG.test(src) || !ANIMATED.test(src)) continue;
     if (!fs.existsSync(path.join(SRC, file.replace(/\.tsx$/, '.web.tsx')))) {
       errors.push(`${file}: animates react-native-svg with Reanimated but has no .web.tsx — on the web the props land in the DOM style and throw (rule BE, docs/regressions.md)`);
+    }
+  }
+}
+
+// --- BF: the assistant can read every text and field ------------------------
+// The voice assistant reads a page from what registered itself on mount. A raw
+// react-native `Text` or `TextInput` registers nothing, so the draft editor's
+// fields, toasts, photo credits and the search box were silent to "read me
+// this page" (docs/regressions.md).
+{
+  const WIDGETS = new Set([
+    'presentation/base/widgets/text/readable-text.tsx',
+    'presentation/base/widgets/inputs/readable-text-input.tsx',
+  ]);
+  const RN_IMPORT = /import\s*\{([^}]*)\}\s*from\s*'react-native'/g;
+  const RAW = /^(Text|TextInput)$/;
+  const ANIMATED_TEXT = /<Animated\.Text\b[^>]*>/g;
+  const ANIMATED_RAW = /createAnimatedComponent\(\s*(Text|TextInput)\s*\)/;
+  for (const file of files) {
+    if (isTest(file) || WIDGETS.has(file) || !file.startsWith('presentation/') || !/\.tsx?$/.test(file)) continue;
+    const src = fs.readFileSync(path.join(SRC, file), 'utf8');
+    for (const match of src.matchAll(RN_IMPORT)) {
+      const raw = match[1].split(',').map((name) => name.trim()).filter((name) => RAW.test(name));
+      if (raw.length > 0) {
+        errors.push(`${file}: imports react-native's ${raw.join(' / ')} — render ReadableText / ReadableTextInput (or ThemedText / AutoGrowTextInput) so the assistant can read it; import it as \`type\` for refs (rule BF)`);
+      }
+    }
+    if (ANIMATED_RAW.test(src)) {
+      errors.push(`${file}: animates a raw Text / TextInput — animate ReadableText / ReadableTextInput instead (rule BF)`);
+    }
+    for (const tag of src.matchAll(ANIMATED_TEXT)) {
+      if (!/accessibilityElementsHidden/.test(tag[0])) {
+        errors.push(`${file}: <Animated.Text> the assistant cannot read — use ReadableText, or hide a decorative glyph from accessibility (rule BF)`);
+      }
+    }
+  }
+}
+
+// --- BG: a recipe link goes out only for a published recipe -----------------
+// The share sheet handed out a link to a private recipe; whoever opened it got
+// "not found" (docs/regressions.md). Any presentation file that builds a recipe
+// link must also read whether the recipe is shareable.
+{
+  for (const file of files) {
+    if (isTest(file) || !file.startsWith('presentation/') || !/\.tsx?$/.test(file)) continue;
+    const src = fs.readFileSync(path.join(SRC, file), 'utf8');
+    if (/\brecipeWebUrl\(/.test(src) && !/\b(canShare|isShareable)\b/.test(src)) {
+      errors.push(`${file}: builds a recipe link without checking it can be shared — gate it on RecipeEntity.isShareable / vm.canShare; a private recipe's link opens for nobody else (rule BG)`);
     }
   }
 }

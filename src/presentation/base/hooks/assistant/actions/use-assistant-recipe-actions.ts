@@ -46,6 +46,8 @@ interface AssistantRecipeActionsDeps {
   onPostComment: (text: string) => void;
   onOpenDelete: () => void;
   onRequestUnsave: () => void;
+  /** Published and approved; otherwise `shareRecipe` answers `not_published`. */
+  canShare: boolean;
   onOpenShare: () => void;
   /** Opens the create screen seeded from this recipe; carries the guest gate. */
   onCopyToDraft: () => void;
@@ -96,6 +98,7 @@ export const useAssistantRecipeActions = (deps: AssistantRecipeActionsDeps): voi
     onPostComment,
     onOpenDelete,
     onRequestUnsave,
+    canShare,
     onOpenShare,
     onCopyToDraft,
     onStartCookTimer,
@@ -275,10 +278,12 @@ export const useAssistantRecipeActions = (deps: AssistantRecipeActionsDeps): voi
   useAssistantAction(
     AssistantAction.ShareRecipe,
     useCallback(async (): Promise<AssistantActionResultType> => {
+      // A private or in-review recipe's link opens for nobody else.
+      if (!canShare) return { ok: false, error: AssistantActionError.NotPublished };
       // Opens the share sheet; the user picks the destination.
       onOpenShare();
       return { ok: true, awaiting: true, title: recipeName };
-    }, [onOpenShare, recipeName]),
+    }, [canShare, onOpenShare, recipeName]),
   );
 
   useAssistantAction(

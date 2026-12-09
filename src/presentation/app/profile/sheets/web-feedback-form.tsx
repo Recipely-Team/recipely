@@ -1,4 +1,5 @@
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -32,7 +33,7 @@ export const WebFeedbackForm = ({
         <ThemedText variant="caption" muted style={styles.fieldLabel}>
           {upperCase(t.support.subject)}
         </ThemedText>
-        <TextInput
+        <ReadableTextInput
           value={subject}
           onChangeText={onChangeSubject}
           placeholder={t.support.subjectPlaceholder}

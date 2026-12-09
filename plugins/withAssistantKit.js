@@ -7,7 +7,7 @@ const {
   withInfoPlist,
   withXcodeProject,
   AndroidConfig,
-} = require('@expo/config-plugins');
+} = require('expo/config-plugins');
 
 /**
  * Wires `modules/recipely-assistant-kit` into the generated native projects.

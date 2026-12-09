@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { act, create } from 'react-test-renderer';
+import { Dimensions } from 'react-native';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import { useGameOrientation } from '@presentation/app/games/play/hooks/use-game-orientation';
 import { GamesMetrics as M } from '@presentation/app/games/model/games-metrics';
 
 jest.mock('expo-screen-orientation', () => ({
   lockAsync: jest.fn(() => Promise.resolve()),
+  unlockAsync: jest.fn(() => Promise.resolve()),
   OrientationLock: { LANDSCAPE: 'landscape', PORTRAIT_UP: 'portrait-up' },
 }));
 jest.mock('@infrastructure/constants/platform', () => ({ isWeb: () => false }));
@@ -17,9 +19,15 @@ jest.mock('@infrastructure/constants/platform', () => ({ isWeb: () => false }));
  */
 describe('useGameOrientation', () => {
   const lockAsync = ScreenOrientation.lockAsync as jest.Mock;
+  const unlockAsync = ScreenOrientation.unlockAsync as jest.Mock;
+  const onScreen = (width: number, height: number): void => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height, scale: 3, fontScale: 1 });
+  };
   beforeEach(() => {
     jest.useFakeTimers();
     lockAsync.mockClear();
+    unlockAsync.mockClear();
+    onScreen(390, 844);
   });
   afterEach(() => jest.useRealTimers());
 
@@ -45,6 +53,19 @@ describe('useGameOrientation', () => {
     act(() => r.unmount());
     act(() => jest.advanceTimersByTime(M.orientationDelayMs * 2));
     expect(lockAsync.mock.calls).toEqual([['portrait-up']]);
+  });
+
+  // A tablet is never held upright: closing a game hands it back its free rotation.
+  it('lets a tablet turn freely again when the game closes', () => {
+    onScreen(800, 1280);
+    let r!: ReturnType<typeof create>;
+    act(() => {
+      r = create(<Probe orientation="landscape" />);
+    });
+    act(() => jest.advanceTimersByTime(M.orientationDelayMs));
+    act(() => r.unmount());
+    expect(lockAsync.mock.calls).toEqual([['landscape']]);
+    expect(unlockAsync).toHaveBeenCalledTimes(1);
   });
 
   it('leaves a portrait game alone', () => {

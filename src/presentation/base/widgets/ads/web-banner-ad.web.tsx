@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type ViewInstance } from 'react-native';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTranslations } from '@presentation/i18n';
 import { CharConstants } from '@core/constants';
@@ -49,7 +49,7 @@ let wasReported = false;
  */
 export const WebBannerAd = ({ slotId, accessibilityLabel }: WebBannerAdProps): React.JSX.Element | null => {
   const t = useTranslations();
-  const hostRef = useRef<View | null>(null);
+  const hostRef = useRef<ViewInstance | null>(null);
 
   const [status, setStatus] = useState<AdUnitStatus | null>(null);
 

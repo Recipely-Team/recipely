@@ -4,15 +4,16 @@
  * card covered "Join Recipely to save and share recipes." entirely.
  */
 
-import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { View, type ViewStyle } from 'react-native';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 import { RegisterHero } from '@presentation/app/register/body/register-hero';
 import { decorSizes } from '@presentation/base/theme';
+import { flatStyle } from '@presentation/base/test-support/flat-style';
 
 describe('RegisterHero', () => {
   it('reserves room below the subtitle for the card that overlaps it', () => {
     const { root } = renderComponent(<RegisterHero isLandscapeShell={false} />);
-    const style = StyleSheet.flatten(root.findAllByType(View)[0]!.props['style'] as ViewStyle);
+    const style = flatStyle(root.findAllByType(View)[0]!.props['style'] as ViewStyle);
 
     expect(Number(style.paddingBottom)).toBeGreaterThan(decorSizes.cardOverlap);
   });

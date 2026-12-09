@@ -1,4 +1,5 @@
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { SocialProvider } from '@presentation/app/login/model/social-provider';
 import { GoogleLogo } from '@presentation/app/login/items/google-logo';
@@ -47,9 +48,9 @@ export const SocialSignInButton = ({
       {isGoogle ? <GoogleLogo size={LOGO_SIZE} /> : <AppleLogo size={LOGO_SIZE} color={BrandColors.white} />}
       {/* Bare Text on purpose: brand surfaces are fixed white/black regardless of theme,
           so the label color must not follow ThemedText's theme-derived color. */}
-      <Text style={[styles.label, { color: isGoogle ? BrandColors.googleLabel : BrandColors.white }]}>
+      <ReadableText style={[styles.label, { color: isGoogle ? BrandColors.googleLabel : BrandColors.white }]}>
         {label}
-      </Text>
+      </ReadableText>
     </Pressable>
   );
 };

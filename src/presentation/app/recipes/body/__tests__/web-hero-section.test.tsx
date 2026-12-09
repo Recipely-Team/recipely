@@ -10,7 +10,6 @@
  */
 
 import { create } from 'zustand';
-import { StyleSheet } from 'react-native';
 import { isString } from '@core/guards/type-guards';
 import { ValueConstants } from '@core/constants';
 import type { ReactTestInstance } from 'react-test-renderer';
@@ -35,6 +34,7 @@ import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';
 import { Difficulty } from '@domain/recipes/difficulty';
 import { RecipeOrigin } from '@domain/recipes/provenance/recipe-origin';
+import { flatStyle } from '@presentation/base/test-support/flat-style';
 
 // The three blocks are stood in for: this suite is about the row that holds
 // them, and the real cards pull images, gradients and the favourites store.
@@ -93,7 +93,7 @@ const layoutAt = (width: number): LayoutContextValue => ({
   aspectRatio: width / 900,
   orientation: OrientationType.Landscape,
   breakpoint: 'wide',
-  isWebShell: true,
+  hasTopNavigation: true,
   isExpanded: true,
   isCompact: false,
   fold: null,
@@ -116,7 +116,7 @@ const renderBand = (state: TrendingRecipesState): ReactTestInstance => {
 
 /** The flattened style of the single node carrying `testID`. */
 const styleOf = (root: ReactTestInstance, testID: string): Record<string, unknown> =>
-  StyleSheet.flatten(
+  flatStyle(
     root.find((node: ReactTestInstance) => node.props['testID'] === testID).props['style'],
   ) as unknown as Record<string, unknown>;
 
@@ -133,7 +133,7 @@ const slotWidths = (root: ReactTestInstance): unknown[] => {
   const row = root.find((node: ReactTestInstance) => node.props['testID'] === WEB_HERO_ROW_TEST_ID);
   const host = instancesIn(row.children)[ValueConstants.zero];
   return instancesIn(host!.children).map((slot: ReactTestInstance) => {
-    const style = StyleSheet.flatten(slot.props['style']) as unknown as Record<string, unknown>;
+    const style = flatStyle(slot.props['style']) as unknown as Record<string, unknown>;
     return { flexGrow: style['flexGrow'], flexBasis: style['flexBasis'], maxWidth: style['maxWidth'] };
   });
 };

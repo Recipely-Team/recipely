@@ -30,7 +30,7 @@ afterEach(async () => {
 
 describe('CreatorTagChip', () => {
   it('shows the @handle and opens the Instagram account', () => {
-    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     const { root } = renderComponent(<CreatorTagChip tag={tagOf('instagram', 'aysemutfakta')} />);
 
     expect(textContent(root)).toContain('@aysemutfakta');
@@ -41,7 +41,7 @@ describe('CreatorTagChip', () => {
   });
 
   it('opens a TikTok account at its @ address and says it is verified', () => {
-    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     const { root } = renderComponent(<CreatorTagChip tag={tagOf('tiktok', 'sefkerem')} />);
 
     const link = pressable(root, 'link');

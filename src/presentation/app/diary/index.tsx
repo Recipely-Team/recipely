@@ -46,7 +46,7 @@ export const DiaryScreen = (): React.JSX.Element => {
   const router = useRouter();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const { isWebShell, isExpanded, width } = useLayout();
+  const { hasTopNavigation, isExpanded, width } = useLayout();
   const vm = useDiaryDay();
   const dayLook = useWeekLooks(vm.selected);
   const sheets = useDiarySheets(vm.selected);
@@ -61,9 +61,9 @@ export const DiaryScreen = (): React.JSX.Element => {
   const contentStyle = isExpanded ? styles.webContent : styles.content;
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: isWebShell ? ValueConstants.zero : insets.top }]}>
+    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: hasTopNavigation ? ValueConstants.zero : insets.top }]}>
       <PageTitle subject={t.diary.title} />
-      {isWebShell ? null : (
+      {hasTopNavigation ? null : (
         <DiaryAppBar showCalendar={!isExpanded} onOpenCalendar={() => router.push(RoutePaths.diaryCalendar)} onOpenGoals={sheets.openGoals} />
       )}
       {diaryMode.mode === DiaryMode.Plan ? (
@@ -84,7 +84,7 @@ export const DiaryScreen = (): React.JSX.Element => {
           contentStyle={contentStyle}
           header={
             <ResponsiveContainer route="diary" gutter={isExpanded}>
-              {isWebShell ? <DiaryWebTitle onOpenGoals={sheets.openGoals} modeSwitch={modeSwitch} /> : <View style={styles.modeRow}>{modeSwitch}</View>}
+              {hasTopNavigation ? <DiaryWebTitle onOpenGoals={sheets.openGoals} modeSwitch={modeSwitch} /> : <View style={styles.modeRow}>{modeSwitch}</View>}
             </ResponsiveContainer>
           }
         />
@@ -96,8 +96,8 @@ export const DiaryScreen = (): React.JSX.Element => {
           showsVerticalScrollIndicator={false}
         >
           <ResponsiveContainer route="diary" gutter={isExpanded}>
-            {isWebShell ? <DiaryWebTitle onOpenGoals={sheets.openGoals} modeSwitch={modeSwitch} /> : null}
-            {isWebShell || modeSwitch === null ? null : <View style={styles.modeRow}>{modeSwitch}</View>}
+            {hasTopNavigation ? <DiaryWebTitle onOpenGoals={sheets.openGoals} modeSwitch={modeSwitch} /> : null}
+            {hasTopNavigation || modeSwitch === null ? null : <View style={styles.modeRow}>{modeSwitch}</View>}
             <View style={hasRailBeside ? styles.columns : styles.stacked}>
               <View style={styles.main}>
                 <View style={isExpanded ? [styles.stripCard, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }] : null}>

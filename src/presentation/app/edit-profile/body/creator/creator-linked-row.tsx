@@ -1,4 +1,5 @@
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
+import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import type { CreatorClaim } from '@domain/creators/creator-claim';
 import { CreatorStatus } from '@domain/creators/creator-status';
 import { ValueConstants } from '@core/constants';
@@ -53,7 +54,7 @@ export const CreatorLinkedRow = ({ claim, isBusy, onRemove, onTryAgain }: Creato
           </SizedText>
           <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
             {isApproved ? (
-              <Text
+              <ReadableText
                 accessibilityRole="link"
                 onPress={() =>
                   void Linking.openURL(creatorProfileUrl(tag)).catch((err: unknown) => {
@@ -63,7 +64,7 @@ export const CreatorLinkedRow = ({ claim, isBusy, onRemove, onTryAgain }: Creato
                 style={styles.link}
               >
                 {tag.displayHandle}
-              </Text>
+              </ReadableText>
             ) : (
               tag.displayHandle
             )}

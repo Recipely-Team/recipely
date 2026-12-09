@@ -174,6 +174,8 @@ interface HookDriver {
   repo: FakeRecipeRepository;
   /** What happened, in order: `flush` / `create-seen` / `stop`. */
   events: string[];
+  /** Spy for the leave-guard release the save fires before it navigates away. */
+  markSaved: jest.Mock;
   latest: () => Save;
   fieldErrors: () => CreateRecipeFieldErrors;
   save: () => Promise<void>;
@@ -198,6 +200,7 @@ const driveHook = (
   const stopAutosave = jest.fn(() => {
     events.push(repo.lastCreateInput === null ? 'stop-before-create' : 'stop');
   });
+  const markSaved = jest.fn();
   let latest!: Save;
   let fieldErrors: CreateRecipeFieldErrors = NO_CREATE_RECIPE_FIELD_ERRORS;
 
@@ -211,6 +214,7 @@ const driveHook = (
       editRecipeId,
       flushDraft,
       stopAutosave,
+      markSaved,
     });
     return null;
   };
@@ -230,6 +234,7 @@ const driveHook = (
   return {
     repo,
     events,
+    markSaved,
     latest: () => latest,
     fieldErrors: () => fieldErrors,
     save: () => flush(() => latest.onSave()),
@@ -253,6 +258,8 @@ describe('useRecipeSave — pre-submit guards', () => {
     expect(driver.fieldErrors().fields.name).toBe(en.createRecipe.nameRequired);
     expect(driver.fieldErrors().fields.ingredients).toBe(en.createRecipe.ingredientsRequired);
     expect(mockReplace).not.toHaveBeenCalled();
+    // Nothing was saved, so the leave guard must stay armed.
+    expect(driver.markSaved).not.toHaveBeenCalled();
   });
 });
 
@@ -265,6 +272,8 @@ describe('useRecipeSave — publish', () => {
     expect(driver.repo.lastCreateInput?.visibility).toBe('private');
     expect(mockReplace).toHaveBeenCalledWith(`/recipes/${CREATED_ID}`);
     expect(showSuccessToast).toHaveBeenCalledWith(en.createRecipe.savedPrivately);
+    // The navigation to the saved recipe must tell the leave guard a save is leaving.
+    expect(driver.markSaved).toHaveBeenCalled();
   });
 
   // The symptom: a recipe saved straight after "Generate recipe" lost its AI

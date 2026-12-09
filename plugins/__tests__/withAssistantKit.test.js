@@ -6,7 +6,7 @@ const path = require('node:path');
 // reproduce that: a test puts the shapes it cares about in `__mods` and asserts
 // on them afterwards. Running them all against one object, the way a naive stub
 // would, is not how prebuild works and hides ordering bugs.
-jest.mock('@expo/config-plugins', () => {
+jest.mock('expo/config-plugins', () => {
   const run = (key) => (config, cb) => cb({ ...config, modResults: config.__mods[key] });
   return {
     withInfoPlist: run('infoPlist'),

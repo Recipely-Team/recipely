@@ -8,6 +8,8 @@ import { PaywallPhase } from '@presentation/app/premium/model/paywall-phase';
 import { RoutePaths } from '@presentation/base/constants';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { useStores } from '@presentation/bootstrap/use-stores';
+import { useStore } from 'zustand';
+import { useIsPremium } from '@presentation/base/hooks/subscriptions/use-is-premium';
 import { useTranslations } from '@presentation/i18n';
 
 /**
@@ -19,6 +21,8 @@ import { useTranslations } from '@presentation/i18n';
  *   the screen says where to subscribe instead of showing a dead button.
  * - **A cancelled store sheet is silent.** The user closed it on purpose; only a
  *   real failure shows a message.
+ * - **Success stays on the page.** A purchase or restore turns the page into the
+ *   "You're Premium" state (`isPremium`) instead of closing, so the buyer sees it worked.
  */
 export const usePaywall = () => {
   const { premiumStore } = useStores();
@@ -53,9 +57,11 @@ export const usePaywall = () => {
     else router.replace(RoutePaths.profile);
   };
 
+  const isPremium = useIsPremium();
+  const expiresAt = useStore(premiumStore, (s) => s.entitlement?.expiresAt ?? null);
+
   const welcome = (): void => {
     showSuccessToast(t.premium.welcome);
-    close();
   };
 
   const purchase = async (): Promise<void> => {
@@ -80,5 +86,5 @@ export const usePaywall = () => {
     else welcome();
   };
 
-  return { phase, plans, selected, select: setSelected, purchase, restore, close, message };
+  return { phase, plans, selected, select: setSelected, purchase, restore, close, message, isPremium, expiresAt };
 };

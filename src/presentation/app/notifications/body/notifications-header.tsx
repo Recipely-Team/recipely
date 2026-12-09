@@ -23,9 +23,9 @@ export const NotificationsHeader = ({ unreadCount, onBack, onMarkAllRead }: Noti
   const t = useTranslations();
   const colors = useTheme().colors;
   const insets = useSafeAreaInsets();
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
   return (
-    <View style={[styles.header, { paddingTop: isWebShell ? spacing.md : insets.top + spacing.sm, borderBottomColor: colors.cardBorder }]}>
+    <View style={[styles.header, { paddingTop: hasTopNavigation ? spacing.md : insets.top + spacing.sm, borderBottomColor: colors.cardBorder }]}>
       <Pressable
         onPress={onBack}
         hitSlop={TARGET_SLOP}

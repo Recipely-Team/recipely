@@ -7,7 +7,7 @@ import { useStores } from "@presentation/bootstrap/use-stores";
 import { useLocalSearchParams } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { ScrollView, ScrollViewProps } from "react-native";
+import type { ScrollViewInstance, ScrollViewProps } from "react-native";
 
 import type { RecipeCommentsState } from "@application/comments/list/recipe-comments-state";
 
@@ -15,7 +15,7 @@ import type { RecipeCommentsState } from "@application/comments/list/recipe-comm
 interface UseCommentHighlightArgs {
   recipeId: string;
   commentState: RecipeCommentsState | undefined;
-  scrollViewRef: RefObject<ScrollView | null>;
+  scrollViewRef: RefObject<ScrollViewInstance | null>;
 }
 
 /**

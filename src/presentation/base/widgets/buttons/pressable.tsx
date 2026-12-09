@@ -1,12 +1,15 @@
+import { useState } from 'react';
 // eslint-disable-next-line no-restricted-imports -- the one place the native Pressable is wrapped
-import { Pressable as NativePressable, type GestureResponderEvent, type PressableProps as NativePressableProps, type View } from 'react-native';
+import { Pressable as NativePressable, type GestureResponderEvent, type NativeSyntheticEvent, type PressableProps as NativePressableProps, type TargetedEvent, type ViewInstance } from 'react-native';
 import { CharConstants } from '@core/constants';
 import { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { useScreenElement } from '@presentation/base/hooks/assistant/screen/use-screen-element';
 import { textOfChildren } from '@presentation/base/hooks/assistant/screen/text-of-children';
+import { useTheme } from '@presentation/base/theme/context/use-theme';
+import { focusRing } from '@presentation/base/theme/tokens/effects/focus-ring';
 
 export interface PressableProps extends NativePressableProps {
-  ref?: React.Ref<View>;
+  ref?: React.Ref<ViewInstance>;
 }
 
 /** What a handler receives when the assistant presses: no touch, and nothing to stop. */
@@ -28,6 +31,9 @@ const ASSISTANT_PRESS = {
  *   the words inside it.
  * - **The assistant's press is the user's tap**: the same `onPress`, refused
  *   while disabled.
+ * - **A TV remote (or keyboard) shows where it is**: the focused control gets a
+ *   ring in the theme's primary colour, drawn as an outline so nothing moves.
+ *   Touch does not focus a Pressable, so phones look the same.
  */
 export const Pressable = ({ ref, ...props }: PressableProps): React.JSX.Element => {
   useScreenElement(ScreenElementKind.Control, () => ({
@@ -38,5 +44,23 @@ export const Pressable = ({ ref, ...props }: PressableProps): React.JSX.Element 
     isEnabled: props.disabled !== true && props.accessibilityState?.disabled !== true && props.onPress != null,
     press: () => props.onPress?.(ASSISTANT_PRESS),
   }));
-  return <NativePressable ref={ref} {...props} />;
+  const { colors } = useTheme();
+  const [isFocused, setIsFocused] = useState(false);
+  const { style, onFocus, onBlur } = props;
+  const ring = isFocused ? { outlineWidth: focusRing.width, outlineOffset: focusRing.offset, outlineColor: colors.primary, outlineStyle: 'solid' as const } : null;
+  return (
+    <NativePressable
+      ref={ref}
+      {...props}
+      onFocus={(e: NativeSyntheticEvent<TargetedEvent>) => {
+        setIsFocused(true);
+        onFocus?.(e);
+      }}
+      onBlur={(e: NativeSyntheticEvent<TargetedEvent>) => {
+        setIsFocused(false);
+        onBlur?.(e);
+      }}
+      style={(state) => [typeof style === 'function' ? style(state) : style, ring]}
+    />
+  );
 };

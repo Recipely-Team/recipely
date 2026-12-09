@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { DmKeywords } from '@domain/instagram/dm/dm-keywords';
 import { CharConstants, ValueConstants } from '@core/constants';
@@ -51,7 +52,7 @@ export const KeywordsStep = ({ keywords, input, error, onInput, onAdd, onRemove,
         {copy.keywordsBody}
       </SizedText>
       <View style={styles.addRow}>
-        <TextInput
+        <ReadableTextInput
           value={input}
           onChangeText={(text) => (text.endsWith(SEPARATOR) ? onAdd(text.slice(ValueConstants.zero, -SEPARATOR.length)) : onInput(text))}
           onSubmitEditing={() => onAdd(input)}
@@ -95,7 +96,7 @@ export const KeywordsStep = ({ keywords, input, error, onInput, onAdd, onRemove,
         <SizedText size={fontSizes.small} weight={fontWeights.bold}>
           {copy.tryComment}
         </SizedText>
-        <TextInput
+        <ReadableTextInput
           value={comment}
           onChangeText={setComment}
           placeholder={copy.tryPlaceholder}

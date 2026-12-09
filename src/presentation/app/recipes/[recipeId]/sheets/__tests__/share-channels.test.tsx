@@ -59,7 +59,7 @@ describe('ShareChannels', () => {
 
   it('falls back to sharing the link when the device cannot share files', async () => {
     jest.mocked(Sharing.isAvailableAsync).mockResolvedValueOnce(false);
-    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     const { root } = renderChannels();
 
     await press(t().recipes.shareChannelStory, root);
@@ -69,7 +69,7 @@ describe('ShareChannels', () => {
   });
 
   it('opens a WhatsApp chat carrying the recipe link', async () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     const { root } = renderChannels();
 
     await press(t().recipes.shareChannelWhatsApp, root);

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { CreatorHandle } from '@domain/creators/creator-handle';
 import { CreatorHandleRules } from '@domain/creators/creator-handle-rules';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';
@@ -60,7 +61,7 @@ export const CreatorLinkForm = (props: CreatorLinkFormProps): React.JSX.Element 
           <SizedText size={fontSizes.body} color={colors.textSubtle}>
             {CreatorHandleRules.Prefix}
           </SizedText>
-          <TextInput
+          <ReadableTextInput
             value={props.handle}
             onChangeText={props.onChangeHandle}
             onFocus={() => setFocused(true)}

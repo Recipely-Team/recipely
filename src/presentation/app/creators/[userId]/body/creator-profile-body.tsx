@@ -15,6 +15,7 @@ import type { AssistantScrollableProps } from '@presentation/base/hooks/assistan
 import { useTranslations } from '@presentation/i18n';
 import { CreatorProfileSummary } from '@presentation/app/creators/[userId]/body/creator-profile-summary';
 import { CreatorRecipeCell } from '@presentation/app/creators/[userId]/items/creator-recipe-cell';
+import { CreatorProfileSkeleton } from '@presentation/app/creators/[userId]/items/creator-profile-skeleton';
 import { CreatorProfileMetrics } from '@presentation/app/creators/[userId]/model/creator-profile-metrics';
 import type { UseCreatorProfileResult } from '@presentation/app/creators/[userId]/model/use-creator-profile-result';
 
@@ -81,11 +82,7 @@ export const CreatorProfileBody = ({ vm, scrollable }: CreatorProfileBodyProps):
     );
   }
   if (profileState.status !== StoreStatus.Loaded) {
-    return (
-      <View style={styles.centre}>
-        <ActivityIndicator color={colors.primary} />
-      </View>
-    );
+    return <CreatorProfileSkeleton isExpanded={isExpanded} columns={gridColumns} />;
   }
 
   const emptyNote =
@@ -133,11 +130,6 @@ export const CreatorProfileBody = ({ vm, scrollable }: CreatorProfileBodyProps):
 };
 
 const styles = StyleSheet.create({
-  centre: {
-    flex: ValueConstants.one,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   content: {
     paddingBottom: spacing.xxl,
   },

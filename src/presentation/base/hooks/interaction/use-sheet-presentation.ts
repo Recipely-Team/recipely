@@ -15,7 +15,7 @@ interface SheetPresentation {
   /** The dimming layer's opacity. */
   scrim: Animated.Value;
   /** The panel's own motion — a slide on a phone, a fade once expanded. */
-  panelMotion: Animated.WithAnimatedObject<ViewStyle>;
+  panelMotion: Animated.WithAnimatedValue<ViewStyle>;
   /** Hand the panel's measured height back, so it travels its own height. */
   measure: (event: LayoutChangeEvent) => void;
 }

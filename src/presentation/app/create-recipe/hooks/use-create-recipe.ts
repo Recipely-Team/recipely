@@ -17,7 +17,7 @@ import type { UseCreateRecipeResult } from '@presentation/app/create-recipe/mode
  */
 export const useCreateRecipe = (): UseCreateRecipeResult => {
   const insets = useSafeAreaInsets();
-  const { isWebShell } = useLayout();
+  const { hasTopNavigation } = useLayout();
 
   const params = useLocalSearchParams<{ draftId?: string; editRecipeId?: string }>();
   const draftId = isString(params.draftId) ? params.draftId : undefined;
@@ -42,12 +42,13 @@ export const useCreateRecipe = (): UseCreateRecipeResult => {
     editRecipeId,
     flushDraft: generation.flushDraft,
     stopAutosave: generation.stopAutosave,
+    markSaved: generation.markSaved,
   });
 
   return {
     phase: generation.phase,
     importReview: generation.importReview,
-    isWebShell,
+    hasTopNavigation,
     insets,
     prompt: generation.prompt,
     generateError: generation.generateError,

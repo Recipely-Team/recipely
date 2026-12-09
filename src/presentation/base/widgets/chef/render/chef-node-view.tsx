@@ -7,12 +7,15 @@ import type { ChefTrack } from '@presentation/base/widgets/chef/motion/chef-trac
 import { chefOrigins } from '@presentation/base/widgets/chef/motion/origins-geometry';
 import { poseTransform, restPose } from '@presentation/base/widgets/chef/motion/rest-pose-animation';
 import { ChefMotionGroup } from '@presentation/base/widgets/chef/render/chef-motion-group';
+import { ChefVoiceMouth } from '@presentation/base/widgets/chef/render/chef-voice-mouth';
 
 /** What every node of one chef shares while it is drawn. */
 interface ChefDrawContext {
   readonly prefix: string;
   /** Null for a still chef: its groups are plain SVG at their rest pose, with nothing animated. */
   readonly clock: SharedValue<number> | null;
+  /** The live voice level while the chef speaks; the mouth follows it instead of its loop. */
+  readonly voice: SharedValue<number> | null;
   readonly tracks: Readonly<Record<string, ChefTrack>> | null;
   readonly rest: Readonly<Record<string, Omit<ChefKeyframe, 'at'>>>;
 }
@@ -23,6 +26,9 @@ export interface ChefNodeViewProps {
 }
 
 /** The props with an `undefined` value left out — react-native-svg takes no explicit `undefined`. */
+/** The mouth group the speaking mood animates (`face-geometry.ts`). */
+const TALK_MOTION = 'talk';
+
 const definedOnly = <T extends Record<string, unknown>>(props: T): { [K in keyof T]?: Exclude<T[K], undefined> } =>
   Object.fromEntries(Object.entries(props).filter(([, value]) => value !== undefined)) as { [K in keyof T]?: Exclude<T[K], undefined> };
 
@@ -75,11 +81,16 @@ export const ChefNodeView = ({ node, context }: ChefNodeViewProps): React.JSX.El
           </G>
         );
       }
+      const group = { clock: context.clock, track: context.tracks?.[motion], rest, origin: chefOrigins[motion] };
       return (
         <G {...common}>
-          <ChefMotionGroup clock={context.clock} track={context.tracks?.[motion]} rest={rest} origin={chefOrigins[motion]}>
-            {children}
-          </ChefMotionGroup>
+          {motion === TALK_MOTION && context.voice !== null ? (
+            <ChefVoiceMouth {...group} voice={context.voice}>
+              {children}
+            </ChefVoiceMouth>
+          ) : (
+            <ChefMotionGroup {...group}>{children}</ChefMotionGroup>
+          )}
         </G>
       );
     }

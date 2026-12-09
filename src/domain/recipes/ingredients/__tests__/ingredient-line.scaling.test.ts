@@ -105,9 +105,9 @@ describe('scaling a line', () => {
 
 describe('converting a line', () => {
   it('turns Turkish household measures into millilitres through the documented constants', () => {
-    expect(converted('2 su bardağı un', UnitSystem.Metric)).toBe('400 ml un');
+    expect(converted('2 su bardağı un', UnitSystem.Metric)).toBe('210 g un');
     expect(converted('1 yemek kaşığı yağ', UnitSystem.Metric)).toBe('15 ml yağ');
-    expect(converted('1 çay kaşığı tuz', UnitSystem.Metric)).toBe('5 ml tuz');
+    expect(converted('1 çay kaşığı tuz', UnitSystem.Metric)).toBe('6 g tuz');
     expect(converted('1 kahve fincanı süt', UnitSystem.Metric)).toBe('75 ml süt');
   });
 

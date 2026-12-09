@@ -39,7 +39,7 @@ jest.mock('@presentation/base/widgets/text/themed-text', () => ({ ThemedText: 'T
 jest.mock('@presentation/base/widgets/feedback/form-banner', () => ({ FormBanner: 'FormBanner' }));
 jest.mock('@presentation/base/errors/auth-form-message', () => ({ authFormMessage: jest.fn(() => undefined) }));
 jest.mock('@presentation/base/responsive/layout-context', () => ({
-  useLayout: jest.fn(() => ({ isWebShell: false, orientation: 'portrait' })),
+  useLayout: jest.fn(() => ({ hasTopNavigation: false, orientation: 'portrait' })),
 }));
 jest.mock('@presentation/base/theme/context/use-theme', () => ({
   useTheme: jest.fn(() => ({ colors: {} })),

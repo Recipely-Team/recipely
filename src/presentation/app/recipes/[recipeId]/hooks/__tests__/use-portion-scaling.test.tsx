@@ -65,7 +65,7 @@ describe('usePortionScaling with the stepper', () => {
     const view = mount(SOUP);
     act(() => view.latest().onIncrement());
     act(() => view.latest().onChangeUnitSystem(UnitSystem.Metric));
-    expect(view.latest().ingredients[1]).toBe('300 ml mercimek');
+    expect(view.latest().ingredients[1]).toBe('240 g mercimek');
   });
 
   it('does not step below the minimum, and says so to assistive tech', () => {

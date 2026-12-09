@@ -32,6 +32,8 @@ interface UseRecipeSaveArgs {
   flushDraft: () => Promise<void>;
   /** Stops autosaving for good; called before the saved draft is retired. */
   stopAutosave: () => void;
+  /** Tells the leave guard a save is navigating away, so it does not ask to keep the draft. */
+  markSaved: () => void;
 }
 
 /**
@@ -56,6 +58,7 @@ export const useRecipeSave = ({
   editRecipeId,
   flushDraft,
   stopAutosave,
+  markSaved,
 }: UseRecipeSaveArgs) => {
   const t = useTranslations();
   const router = useRouter();
@@ -141,6 +144,8 @@ export const useRecipeSave = ({
 
   const openSaved = useCallback(
     (recipeId: string): void => {
+      // Leaving the editor now is the save landing, not work to question — let the guard pass.
+      markSaved();
       // Opened from the recipe page: go back rather than stack a copy.
       if (editRecipeId !== undefined && router.canGoBack()) {
         router.back();
@@ -148,7 +153,7 @@ export const useRecipeSave = ({
       }
       router.replace(RoutePaths.recipeDetail(recipeId) as Href);
     },
-    [router, editRecipeId],
+    [router, editRecipeId, markSaved],
   );
 
   const onSave = (): void => {

@@ -16,7 +16,7 @@ import { useTranslations } from '@presentation/i18n';
 import { ValueConstants } from '@core/constants';
 
 export interface ResumingViewProps {
-  isWebShell: boolean;
+  hasTopNavigation: boolean;
   topInset: number;
   onClose: () => void;
 }
@@ -37,7 +37,7 @@ const ROW_WIDTHS = ['92%', '78%', '86%', '64%'] as const;
  * - **The close button is live from the first frame.** The fetch can be slow or
  *   fail; a wait with no way out is the thing that made this feel stuck.
  */
-export const ResumingView = ({ isWebShell, topInset, onClose }: ResumingViewProps): React.JSX.Element => {
+export const ResumingView = ({ hasTopNavigation, topInset, onClose }: ResumingViewProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
 
@@ -49,7 +49,7 @@ export const ResumingView = ({ isWebShell, topInset, onClose }: ResumingViewProp
           {
             backgroundColor: colors.background,
             borderBottomColor: colors.border,
-            paddingTop: isWebShell ? spacing.md : topInset + spacing.sm,
+            paddingTop: hasTopNavigation ? spacing.md : topInset + spacing.sm,
           },
         ]}
       >

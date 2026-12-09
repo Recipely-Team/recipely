@@ -1,3 +1,4 @@
+import type { SharedValue } from 'react-native-reanimated';
 import type { ChefLook } from '@domain/chef/chef-look';
 import { defaultChefLook } from '@domain/chef/default-chef-look';
 import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-reduce-motion';
@@ -14,6 +15,8 @@ export interface ChefAvatarProps {
   frame?: ChefFrameType;
   /** False for portraits (a transcript avatar, a wardrobe tile): the chef holds its pose. */
   isAnimated?: boolean;
+  /** The live voice level while speaking; a moving chef's mouth follows it (lip-sync). */
+  voice?: SharedValue<number> | null;
 }
 
 /**
@@ -28,10 +31,10 @@ export interface ChefAvatarProps {
  * - **Still under Reduce Motion**: every group holds its pose, and a speaking
  *   chef keeps its mouth half open so speaking still reads as speaking.
  */
-export const ChefAvatar = ({ size, mood = ChefMood.Idle, look = defaultChefLook, frame = ChefFrame.Bust, isAnimated = true }: ChefAvatarProps): React.JSX.Element => {
+export const ChefAvatar = ({ size, mood = ChefMood.Idle, look = defaultChefLook, frame = ChefFrame.Bust, isAnimated = true, voice = null }: ChefAvatarProps): React.JSX.Element => {
   const shouldReduceMotion = useReduceMotion();
   return isAnimated && !shouldReduceMotion ? (
-    <ChefMoving size={size} mood={mood} look={look} frame={frame} />
+    <ChefMoving size={size} mood={mood} look={look} frame={frame} voice={voice} />
   ) : (
     <ChefStill size={size} mood={mood} look={look} frame={frame} />
   );
