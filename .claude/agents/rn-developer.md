@@ -1,6 +1,6 @@
 ---
 name: rn-developer
-description: React Native + Expo UI developer for src/presentation — screens, expo-router routes, themed widgets, platform-specific components, hooks, and wiring presentation to application stores. Knows Expo SDK 57, React Native 0.86 (New Architecture), React 19.2 and expo-router file-based routing.
+description: React Native + Expo UI developer for src/presentation — screens, expo-router routes, themed widgets, platform-specific components, hooks, and wiring presentation to application stores. Knows Expo SDK 58, React Native 0.88 (New Architecture), React 19.3 and expo-router file-based routing.
 tools: Read, Edit, Write, Glob, Grep, Bash
 skills:
   - architecture-rules

@@ -129,7 +129,7 @@ APK/IPA unless the user asks for one (`release` skill).
 
 ## Architecture
 
-Recipely is an Expo SDK 57 + React Native 0.86 + React 19.2 app using **DDD / Clean Architecture** with **expo-router** file-based routing. See `architecture.md` for the full structure and coding rules.
+Recipely is an Expo SDK 58 + React Native 0.88 + React 19.3 app using **DDD / Clean Architecture** with **expo-router** file-based routing. See `architecture.md` for the full structure and coding rules.
 
 TypeScript runs at its strictest: `strict` plus `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
 `noPropertyAccessFromIndexSignature`, `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch` and
