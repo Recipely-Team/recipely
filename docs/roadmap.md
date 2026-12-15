@@ -218,6 +218,27 @@ on purpose. Each line is what, why, and what decides it.
 | Rename `HttpMediaType.cookieSession` | It is the value of a session-mode header, not a media type. | None; small. |
 | TanStack Query | Evaluated in October 2026 and not adopted: it fights the Result-not-throw model and made tests flaky, and the stores already cache, page and drop late answers. | Revisit only for a concrete need. |
 
+## 17. "I cooked this" photos
+
+**Status:** `idea` — chosen by the owner on 2026-12-15 after comparing other recipe apps; nothing built
+
+**What:** someone who cooked a recipe adds a photo of their dish to it. The photos show on the
+recipe's page, and the recipe's creator sees that people really cook it.
+
+**Why:** a real dish from a real kitchen is proof that a recipe works, which a like is not. It also
+gives creators a reason to come back. Cookpad built its community on the same idea ("Cooksnaps").
+
+**Depends on:** a backend aggregate and endpoints in `recipely-backend` (photo, recipe id, user id,
+optional note, paged list), image upload, a Claude Design pass first (rule 28), and an assistant
+action (the assistant reaches every feature).
+
+**Open:**
+- Moderation: who sees a photo before it is checked, plus report, block and delete. Both stores
+  require this for user content, so it decides the size of the work.
+- Whether a photo is its own thing or a comment with an image; comments already have likes and paging.
+- Whether cooking mode asks for the photo on its last step, and whether the creator gets a notification.
+- Account deletion must remove the photos too.
+
 ## Adding to this file
 
 Keep the shape: **what**, **why**, **what it depends on**, **what is still
