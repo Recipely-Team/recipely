@@ -81,4 +81,8 @@ export const diarySizes = {
   webPaddingBottom: 64,
   addFoodDialogMaxWidth: 520,
   goalsDialogMaxWidth: 480,
+  workOutRowMinHeight: scale(60),
+  activityRowMinHeight: scale(56),
+  /** Height and weight share a line until each would get narrower than this. */
+  bodyFieldMinWidth: scale(130),
 } as const;

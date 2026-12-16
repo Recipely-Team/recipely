@@ -111,24 +111,20 @@ right, adjusts servings, and logs it.
 - The candidates are estimates, so the UI must say so and let every number be
   edited before it is saved.
 
-## 8. Diary: height, weight and computed daily goals
+## 8. Diary: daily goals from height and weight
 
-**Status:** `idea` · **Extends:** Daily goals
+**Status:** `built` on `dev` (December 2026), not released. App only, no flag.
 
-Goals are typed by hand today. With **height, weight, age, sex, activity level
-and aim** (lose / keep / gain) the app can propose goals (e.g. Mifflin-St Jeor
-for energy, protein per kg of body weight). Every field is **optional**: the
-calculation uses what it has and falls back to the defaults for the rest.
+**What:** "Work out my goals" in the Daily goals sheet asks for aim, height, weight, age, sex and
+activity, then fills in calories, protein, carbs, fat and fiber. The user checks them and saves.
 
-- These are health data: stored per user, removed with the account (like the
-  diary rows), never shown publicly.
-- The proposal is a suggestion the user accepts or edits, never a silent
-  overwrite of goals they set themselves.
-- The voice assistant can already compute goals from what the user tells it;
-  stored body data lets it do so without asking every time.
+**How it works:** Mifflin–St Jeor, times activity, times aim, between 1,200 and 4,000 kcal. Adults
+only. Someone underweight who asks to lose weight gets goals that keep it steady. The sums are in
+`src/domain/diary/goals/body-profile.ts`; the design is on the board `Board · Work Out My Goals`.
 
-**Open:** where the fields live (profile vs diary goals sheet), and whether a
-weight log over time is wanted (it turns a setting into a chart).
+**Privacy:** the answers are never stored or sent, so there is no health data to protect or delete.
+
+**Left out:** keeping a weight log over time. It would mean storing health data.
 
 ## 9. Comment-to-DM recipe delivery for creators
 

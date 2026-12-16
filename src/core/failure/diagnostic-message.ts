@@ -173,6 +173,7 @@ export const DiagnosticMessage = {
     mealInvalid: (raw: string): string => `Not a meal slot: ${raw}`,
     nutrientInvalid: (field: string): string => `Nutrient ${field} must be a finite, non-negative number`,
     goalInvalid: (field: string): string => `Nutrition goal ${field} is outside its allowed range`,
+    bodyInvalid: (field: string): string => `Body measurement ${field} is outside the range the goals formula works for`,
     waterInvalid: (glasses: number): string => `Water must be whole glasses within the daily range, got ${glasses}`,
     servingsOffStep: 'Servings must be a multiple of the serving step within its range',
     foodNameRequired: 'Food name must be non-empty',

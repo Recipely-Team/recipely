@@ -78,6 +78,8 @@ export const useGoalsForm = (isVisible: boolean, onSaved: () => void): GoalsForm
     setField,
     stepCalories,
     resetToDefaults: () => setValues(toFields(NutritionGoals.defaults())),
+    fill: (next) => setValues(toFields(next)),
+    waterGlasses: goals.waterGlasses,
     candidate,
     isSaving,
     save: () => void save(),
