@@ -50,3 +50,19 @@ export const registerPushToken = async (register: RegisterTokenFn): Promise<void
     if (__DEV__) console.warn(`${LogTag.pushTokenRegistrar} ${LogMessage.androidPushSkipped}`, err);
   }
 };
+
+/**
+ * Voids this phone's push token, so a signed-out account's notifications stop
+ * arriving here; the backend drops a token Firebase calls dead. Timers and
+ * reminders are local and keep working. The next sign-in gets a new token.
+ */
+export const unregisterPushToken = async (): Promise<void> => {
+  if (!isAndroid()) return;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const Notifications = require('expo-notifications') as typeof NotificationsType;
+    await Notifications.unregisterForNotificationsAsync();
+  } catch (err) {
+    if (__DEV__) console.warn(`${LogTag.pushTokenRegistrar} ${LogMessage.androidPushSkipped}`, err);
+  }
+};

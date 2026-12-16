@@ -1,6 +1,5 @@
 import '@presentation/bootstrap/crypto-polyfill';
 import { useTranslations } from '@presentation/i18n';
-import { StoreStatus } from '@application/store/store-status';
 import { type ReactNode, useEffect } from 'react';
 import { timerStore } from '@application/timers/timer-store';
 import { timersBarStore } from '@presentation/base/timers/timers-bar-store';
@@ -19,8 +18,7 @@ import { registerApplication } from '@application/di/register';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { AppSyncs } from '@presentation/bootstrap/app-syncs';
-import { registerPushToken } from '@infrastructure/notifications/push-token-registrar';
-import { setPushRegistrationHandler } from '@application/notifications/ensure-push-registration';
+import { usePushRegistration } from '@presentation/bootstrap/use-push-registration';
 import { hydrateLocale } from '@presentation/i18n/i18n';
 import type { AiUsageLimit } from '@domain/subscriptions/ai-usage-limit';
 
@@ -93,23 +91,7 @@ export const AppBootstrap = ({ children }: AppBootstrapProps): React.JSX.Element
     void onboardingStore.getState().hydrate();
   }, [t]);
 
-  // Register the push token once signed in (Android FCM, web Firebase JS; iOS pending).
-  useEffect(() => {
-    let wasRegistered = false;
-    const register = (): void => {
-      if (stores.authStore.getState().state.status !== StoreStatus.Authenticated) return;
-      wasRegistered = true;
-      void registerPushToken((token, platform) => stores.registerDeviceToken.execute(token, platform));
-    };
-    // Exposed so a screen that promises a notification can retry after permission is granted.
-    const maybeRegister = (): void => {
-      if (wasRegistered) return;
-      register();
-    };
-    setPushRegistrationHandler(register);
-    maybeRegister();
-    return stores.authStore.subscribe(maybeRegister);
-  }, []);
+  usePushRegistration(stores);
 
   return (
     <StoresProvider value={stores}>
