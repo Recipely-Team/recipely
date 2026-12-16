@@ -113,6 +113,21 @@ jobs:
           echo "tag=$tag" >>"$GITHUB_OUTPUT"
           echo "version=${tag#v}" >>"$GITHUB_OUTPUT"
 
+      # The repo page's "Releases" box lists GitHub Release entries, not tags: without
+      # this it kept showing a hand-made v1.0.15 as "Latest" while main was on v1.15.x.
+      # One GitHub call per production release; skipped when the tag already has one.
+      - name: Publish the GitHub release entry
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.bump.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"
+          else
+            gh release create "$TAG" --title "$TAG" --generate-notes --latest
+          fi
+
   # A dev merge no longer ships a mobile build. Every push to dev used to burn a
   # Gradle run plus a macOS runner and push a fresh APK/IPA at the testers, which
   # is noise when most merges are backend/web/refactor work. Mobile dev builds are
