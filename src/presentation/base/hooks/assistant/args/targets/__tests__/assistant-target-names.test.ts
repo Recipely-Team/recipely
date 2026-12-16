@@ -23,6 +23,7 @@ describe('assistant target names — the words a model actually sends', () => {
     ['settings', 'settings'],
     ['Shopping List', 'shoppingList'],
     ['fridge', 'fridge'],
+    ['Blocked people', 'blockedPeople'],
     ['games', 'games'],
   ])('resolves "%s" to the %s key', (spoken, key) => {
     expect(resolveAssistantScreenName(spoken)).toBe(key);

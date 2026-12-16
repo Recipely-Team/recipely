@@ -2,7 +2,7 @@
 
 Started 2026-11-17 at the owner's request: "Claude design and app code is so different … sync the design"
 (app → match the prototype, every screen). Compared at desktop width, Turkish, against the
-[Recipely Prototype](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Recipely+Prototype.html)
+[Recipely Prototype](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 and the local app on the dev API. The Recipes feed is out of scope by an earlier owner decision
 (the scroll-hiding app bar stays; the prototype's feed page is not the target).
 

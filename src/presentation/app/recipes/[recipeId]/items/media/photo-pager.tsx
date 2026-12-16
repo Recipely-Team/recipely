@@ -17,7 +17,13 @@ export interface PhotoPagerProps {
   height: number;
   current: number;
   onSwipe: (index: number) => void;
+  /** How one photo is drawn; the hero's cropped-or-whole photo when omitted. */
+  renderPhoto?: (item: MediaItem, label: string) => React.JSX.Element;
 }
+
+const heroPhoto = (item: MediaItem, label: string): React.JSX.Element => (
+  <SmartPhoto url={item.url} focus={item.focus} accessibilityLabel={label} />
+);
 
 /**
  * The swipeable row of photos: one per page, snapping.
@@ -37,11 +43,11 @@ export interface PhotoPagerProps {
  * - **Keys are the photo's id, else its url** — never the index, which would
  *   remount every later photo when an earlier one is removed.
  */
-export const PhotoPager = ({ media, width, height, current, onSwipe }: PhotoPagerProps): React.JSX.Element => {
+export const PhotoPager = ({ media, width, height, current, onSwipe, renderPhoto = heroPhoto }: PhotoPagerProps): React.JSX.Element => {
   const t = useTranslations();
   const listRef = useRef<FlatList<MediaItem>>(null);
   const swiped = useRef(false);
-  const shown = useRef<number>(ValueConstants.zero);
+  const shown = useRef<number>(current);
   const target = useRef<number | null>(null);
   const total = media.length;
 
@@ -88,10 +94,11 @@ export const PhotoPager = ({ media, width, height, current, onSwipe }: PhotoPage
           accessible
           accessibilityLabel={fillPhotoPosition(t.photoViewer.position, index, total)}
         >
-          <SmartPhoto url={item.url} focus={item.focus} accessibilityLabel={fillPhotoPosition(t.photoViewer.position, index, total)} />
+          {renderPhoto(item, fillPhotoPosition(t.photoViewer.position, index, total))}
         </View>
       )}
       getItemLayout={(_, index) => ({ length: width, offset: width * index, index })}
+      initialScrollIndex={current}
       horizontal
       pagingEnabled
       scrollEnabled={total > ValueConstants.one}

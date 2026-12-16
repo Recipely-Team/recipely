@@ -22,6 +22,7 @@ const actionText = (t: TranslationsType, n: NotifItem): string => {
   const labels = t.notifications;
   switch (n.kind) {
     case NotifKind.Comment: return `${labels.commented} ${n.recipeName ?? CharConstants.empty}`;
+    case NotifKind.CookedPhoto: return `${labels.cooked} ${n.recipeName ?? CharConstants.empty}`;
     case NotifKind.Like: return `${labels.liked} ${n.recipeName ?? CharConstants.empty}`;
     case NotifKind.Favorite: return `${labels.saved} ${n.recipeName ?? CharConstants.empty}`;
     case NotifKind.AiDone: return labels.aiDoneLabel;

@@ -14,6 +14,7 @@ import { CookStepPane } from '@presentation/app/recipes/[recipeId]/cook/body/coo
 import { CookControls } from '@presentation/app/recipes/[recipeId]/cook/body/cook-controls';
 import { CookProgressBar } from '@presentation/app/recipes/[recipeId]/cook/items/cook-progress-bar';
 import { CookIngredientsSheet } from '@presentation/app/recipes/[recipeId]/cook/sheets/cook-ingredients-sheet';
+import { CookedDoneSheet } from '@presentation/app/recipes/[recipeId]/cook/sheets/cooked-done-sheet';
 import { useCookMode } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-cook-mode';
 import { useCookModeAssistant } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-cook-mode-assistant';
 import { useKeepAwakeWhileFocused } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-keep-awake-while-focused';
@@ -100,6 +101,7 @@ export const CookModeScreen = (): React.JSX.Element => {
         ingredients={vm.ingredients}
         onClose={vm.closeIngredients}
       />
+      <CookedDoneSheet offer={vm.photoOffer} />
     </View>
   );
 };

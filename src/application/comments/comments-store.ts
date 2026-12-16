@@ -16,12 +16,14 @@ import { commentsThreadView } from '@application/comments/list/comments-thread-v
 import type { ListCommentsUseCase } from '@application/comments/list/list-comments-use-case';
 import type { AddCommentUseCase } from '@application/comments/add/add-comment-use-case';
 import type { DeleteCommentUseCase } from '@application/comments/delete/delete-comment-use-case';
+import type { ReportCommentUseCase } from '@application/comments/report/report-comment-use-case';
 import type { SetCommentLikeUseCase } from '@application/comments/like/set-comment-like-use-case';
 
 interface CommentsStoreDeps {
   listComments: ListCommentsUseCase;
   addComment: AddCommentUseCase;
   deleteComment: DeleteCommentUseCase;
+  reportComment: ReportCommentUseCase;
   setCommentLike: SetCommentLikeUseCase;
 }
 
@@ -47,7 +49,7 @@ const commentKey = (view: CommentView): string => view.comment.id;
  * - **No try/catch:** the use cases return `Result` and the HTTP client never throws.
  */
 export const configureCommentsStore = (deps: CommentsStoreDeps): StoreApi<CommentsStore> => {
-  const { listComments, addComment, deleteComment, setCommentLike } = deps;
+  const { listComments, addComment, deleteComment, reportComment, setCommentLike } = deps;
   const lists = new Map<string, PagedList<CommentView>>();
   const loaders = new Map<string, PagedListLoader<CommentView>>();
   const sessions = new RequestEpoch();
@@ -99,6 +101,14 @@ export const configureCommentsStore = (deps: CommentsStoreDeps): StoreApi<Commen
         patch(recipeId, () => ({ error: result.ok ? null : result.failure }));
         return result.ok;
       },
+      reportComment: async (recipeId, commentId, reason) => {
+        const isCurrent = isSessionCurrent;
+        const result = await reportComment.execute(recipeId, commentId, reason);
+        if (!result.ok) return result.failure;
+        if (isCurrent()) loaderFor(recipeId).removeItem(commentId);
+        return null;
+      },
+      removeAuthor: (userId) => loaders.forEach((loader) => loader.removeWhere(({ comment }) => comment.isAuthoredBy(userId))),
       toggleLike: async (recipeId, commentId): Promise<Result<void, Failure>> => {
         const original = get().byRecipe[recipeId]?.items.find((c) => c.comment.id === commentId);
         if (original === undefined) return ok(undefined);

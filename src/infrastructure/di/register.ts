@@ -22,6 +22,8 @@ import { FoodDiaryRepository } from '@infrastructure/diary/food-diary-repository
 import { FoodCatalogRepository } from '@infrastructure/diary/foods/food-catalog-repository';
 import { InstagramRepository } from '@infrastructure/instagram/instagram-repository';
 import { CommentRepository } from '@infrastructure/comments/comment-repository';
+import { BlockRepository } from '@infrastructure/blocks/block-repository';
+import { CookedPhotoRepository } from '@infrastructure/cooked-photos/cooked-photo-repository';
 import { LikeRepository } from '@infrastructure/likes/like-repository';
 import { NotificationRepository } from '@infrastructure/notifications/notification-repository';
 import { UserProfileRepository } from '@infrastructure/user-profile/user-profile-repository';
@@ -180,6 +182,8 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
   container.register(TOKENS.FoodCatalogRepository, () => new FoodCatalogRepository(http));
   container.register(TOKENS.InstagramRepository, () => new InstagramRepository(http));
   container.register(TOKENS.CommentRepository, () => new CommentRepository(http));
+  container.register(TOKENS.CookedPhotoRepository, () => new CookedPhotoRepository(http));
+  container.register(TOKENS.BlockRepository, () => new BlockRepository(http));
   container.register(TOKENS.LikeRepository, () => new LikeRepository(http));
   container.register(TOKENS.NotificationRepository, () => new NotificationRepository(http));
   container.register(TOKENS.ShoppingListRepository, () => new ShoppingListRepository(http, new FirstPageCache(kvStore, SHOPPING_FIRST_PAGE_STORAGE_KEY)));

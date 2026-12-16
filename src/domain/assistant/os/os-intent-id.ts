@@ -31,6 +31,10 @@ export const OsIntentId = {
   GenerateRecipe: 'generateRecipe',
   ImportRecipe: 'importRecipe',
   OpenMyRecipes: 'openMyRecipes',
+  /** Any screen by its spoken name, for everything without an entry of its own. */
+  OpenScreen: 'openScreen',
+  LogMeal: 'logMeal',
+  AddWater: 'addWater',
 } as const;
 
 export type OsIntentIdType = (typeof OsIntentId)[keyof typeof OsIntentId];

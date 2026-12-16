@@ -11,6 +11,7 @@ import type { OsIntentLink } from '@presentation/navigation/os-intent-link-shape
 import { PendingOsIntent } from '@presentation/navigation/pending-os-intent';
 import { useLocale } from '@presentation/i18n/use-locale';
 import { useStores } from '@presentation/bootstrap/use-stores';
+import { runOsRequest } from '@presentation/base/hooks/assistant/os/run-os-request';
 
 /** What both roads carry, and all `perform` needs. */
 type OsIntentRequest = OsIntentLink | OsIntentInvocation;
@@ -80,7 +81,7 @@ export const useOsAssistantInvocations = (): void => {
     async (request: OsIntentRequest): Promise<void> => {
       // The action decides, not the id — see "carrying an instruction" above.
       if (request.action !== null) {
-        await registry.run(request.action, request.arg ?? undefined);
+        await runOsRequest(registry, { id: request.id, action: request.action, arg: request.arg });
         return;
       }
       if (request.id === OsIntentId.AskRecipely) {

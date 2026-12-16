@@ -11,6 +11,10 @@
  */
 export const PageSizes = {
   comments: 20,
+  /** "I cooked this" photos on a recipe: three phone widths of tiles. */
+  cookedPhotos: 12,
+  /** The viewer's blocked people. */
+  blockedPeople: 20,
   /** The Explore creators strip; the backend defaults to 20 and caps at 50. */
   creators: 20,
   /** A creator's recipes on their profile page; the backend caps pageSize at 100. */

@@ -30,7 +30,7 @@ Exports are flattened PNGs with no alpha — both consoles reject transparency.
 ## Required assets
 
 `assets/images/icon.png` is copied from the app and is already here. **The rest are captures that
-live in the [Claude Design project](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1),
+live in the [Claude Design project](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk),
 not in this repo** — drop them in before the page will render completely:
 
 ```

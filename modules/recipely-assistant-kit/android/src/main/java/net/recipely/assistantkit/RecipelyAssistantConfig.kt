@@ -16,6 +16,7 @@ import android.content.pm.PackageManager
 object RecipelyAssistantConfig {
   private const val SCHEME_META_DATA = "net.recipely.assistantkit.SCHEME"
   private const val ENVELOPE_KEY_META_DATA = "net.recipely.assistantkit.ENVELOPE_KEY"
+  private const val API_BASE_URL_META_DATA = "net.recipely.assistantkit.API_BASE_URL"
   private const val FALLBACK_SCHEME = "recipely"
 
   fun scheme(context: Context): String = metaData(context)?.getString(SCHEME_META_DATA) ?: FALLBACK_SCHEME
@@ -30,6 +31,10 @@ object RecipelyAssistantConfig {
    */
   fun envelopeKeyHex(context: Context): String? =
     metaData(context)?.getString(ENVELOPE_KEY_META_DATA)?.takeIf { it.length == Envelope.KEY_BYTES * 2 }
+
+  /** Where the API lives, `/api/v1` included; written per variant, like the scheme. */
+  fun apiBaseUrl(context: Context): String? =
+    metaData(context)?.getString(API_BASE_URL_META_DATA)?.takeIf { it.isNotEmpty() }
 
   private fun metaData(context: Context) = runCatching {
     context.packageManager

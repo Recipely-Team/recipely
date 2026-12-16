@@ -1,7 +1,7 @@
 # OS assistants — Siri (iOS) + shortcuts/Gemini (Android)
 
 Opens the in-app voice assistant's action vocabulary to the phone's own assistant.
-Shipped in #423 (released in v1.1.9). This file keeps the measured findings (D1–D27),
+Shipped in #423 (released in v1.1.9). This file keeps the measured findings (D1–D28),
 which code comments cite, and the work still open. The finished phase checklists were
 removed; git history has them.
 
@@ -12,22 +12,21 @@ removed; git history has them.
 | 0 | Measurement and decision gate | ✅ **done** (except the on-device Siri trial) | — |
 | 1 | Module skeleton + shared store | ✅ **done** | [#423](https://github.com/Recipely-Team/recipely/pull/423) |
 | 2 | Headless path | ✅ **done**: envelope parity, backend route, credential sync, and the native call that spends the token (D24). On-device timing still unmeasured | [#423](https://github.com/Recipely-Team/recipely/pull/423) |
-| 3 | iOS App Intents | 🟢 shipped: 11 intents, entity, 10 phrases x 14 languages, Core Spotlight indexing (#445). Control Center + semantic search still blocked (D20) | [#423](https://github.com/Recipely-Team/recipely/pull/423) |
-| 4 | Android shortcuts + AppFunctions | 🟢 shipped: shortcuts, tile, widget, R8 clean. AppFunctions backed out (D22) | [#423](https://github.com/Recipely-Team/recipely/pull/423) |
+| 3 | iOS App Intents | 🟢 shipped: 16 intents (14 of them Siri tools on iOS 27.3), entity, 15 phrases for 10 shortcuts x 14 languages, Core Spotlight indexing (#445). Control Center + semantic search still blocked (D20) | [#423](https://github.com/Recipely-Team/recipely/pull/423) |
+| 4 | Android shortcuts + AppFunctions | 🟢 shipped: shortcuts, tile, widget, R8 clean. nine AppFunctions for Gemini (D28) | [#423](https://github.com/Recipely-Team/recipely/pull/423) |
 | 5 | Gates and docs | ✅ **done**: rules W, X, AD, AE; CI asserts the kit in both generated projects and runs both parity suites; regression classes recorded | [#423](https://github.com/Recipely-Team/recipely/pull/423) |
 
 ## Open work
 
 - [ ] On device: does Siri actually invoke it by VOICE, in TR and EN — the simulator cannot recognise speech; the same intents were run through Shortcuts there (D26)
-- [ ] Follow-up, not quick: one phrase per intent is all the provider declares. Apple
-  recommends several per shortcut; adding them means the catalogue, the generator and all
-  fourteen languages, so it is a change of its own rather than part of a fix.
 - [ ] `IndexedEntity` for Spotlight semantic search — **still blocked on an entry point, see D20.**
   The Core Spotlight stopgap (#445) finds a recipe by its NAME; the entity would find it by meaning.
 - [ ] Control Center control — needs a widget extension target, which prebuild does not create today
 - [ ] Onscreen entity annotation on recipe detail — needs `NSUserActivity` plumbed from the RN side
 - [ ] Action Button — free once the intents exist; needs on-device confirmation only
-- [ ] AppFunctions service — **deferred on purpose, see D22.** alpha11 now matches the docs; what is missing is a caller — the EAP is at capacity and Gemini calls nothing without it.
+- [ ] Gemini: the owner applies for the Connected Apps preview and connects the Play app (D28). Until Google
+  approves it, only listed testers can use the functions.
+- [ ] On an iOS 27.3 phone: one sentence ("create a lentil soup recipe in Recipely") starts the tool
 
 ### Carried debt from Phase 2
 - [ ] A `notBase64` reject vector. The three disagree today: Swift refuses an
@@ -293,6 +292,32 @@ validate the alphabet and both native bad-key lists carry the signed forms. And
 `withAssistantKit.test.js` cleared `EXPO_PUBLIC_API_AES_KEY` only in `afterEach`,
 so its "built without a key" case passed only because CI's test job is the one job
 without that variable — D15's trap biting the test instead of the build.
+
+### D28 — Gemini's functions and Siri's tools (2026-12-16)
+
+**Android.** `androidx.appfunctions` 1.0.0 is stable since 2026-11-18, and Expo already resolves the
+KSP version for our Kotlin, so both of D22's reasons are gone. `RecipelyFunctionService` has nine
+functions. Searching and reading a recipe answer in place, signed out, from the public API; the rest
+return a `PendingIntent` on the same `assistant/run` link the launcher shortcuts use. Measured on an
+API 37 emulator with a release (R8) build: all nine are listed, and a search with the app closed
+returned a real recipe. Test them with:
+
+```
+adb shell "cmd app_function execute-app-function --package com.recipely.app.dev \
+  --function 'net.recipely.assistantkit.functions.RecipelyFunctionService#searchRecipes' \
+  --parameters '{\"searchQuery\":\"lentil\"}' --brief-yaml"
+```
+
+- There is no "ask Recipely" function on purpose: Google's policy forbids a generic dispatcher and
+  forwarding to another AI. Nor may a function show a third party's ads or do anything destructive.
+- **Owner steps:** apply at developers.google.com/connected-apps, accept the terms, create an
+  "Android MCP" connected app linked to the Play app BEFORE uploading the AAB, and add testers.
+
+**iOS.** From 27.3 an intent marked `ToolIntent` can be called by Siri from one sentence that names
+the app, with its text parameters filled in; before it, a phrase starts the intent and Siri asks.
+The marker is an empty conformance in `RecipelyTools.swift`, behind `compiler(>=6.4.4)`; the built
+metadata lists `systemProtocol.ToolIntent` for all fourteen. An older Xcode builds the app without
+them and only CI's warning says so, hence `runs-on: xcode-27`.
 
 ### D27 — The titles Shortcuts shows are localized too, and the prompt still is not
 Every string the intents display — 11 titles, 10 descriptions, 5 parameter

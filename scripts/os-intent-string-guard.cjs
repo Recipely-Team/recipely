@@ -70,7 +70,8 @@ function findBareString(source) {
   }
 
   for (const block of code.matchAll(CASE_BLOCK)) {
-    if (/:\s*"/.test(block[1])) return { form: 'caseDisplayRepresentations literal', snippet: block[0].slice(0, 80) };
+    // `table:` is the argument that makes a label translated, not a label.
+    if (/(?<!\btable):\s*"/.test(block[1])) return { form: 'caseDisplayRepresentations literal', snippet: block[0].slice(0, 80) };
   }
 
   return null;

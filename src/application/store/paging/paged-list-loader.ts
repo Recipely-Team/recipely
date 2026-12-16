@@ -112,6 +112,13 @@ export class PagedListLoader<T> {
     this.write({ ...current, items, total: Math.max(ValueConstants.zero, current.total - ValueConstants.one) });
   }
 
+  /** Drops every loaded row `isGone` answers yes to, and counts each one out. */
+  removeWhere(isGone: (item: T) => boolean): void {
+    const current = this.read();
+    if (current.status !== StoreStatus.Loaded) return;
+    for (const item of current.items.filter(isGone)) this.removeItem(this.keyOf(item));
+  }
+
   /**
    * Rewrites a loaded list's rows and moves its total by `totalDelta`. Every row
    * that leaves the window — deleted, or moved past it on the server — counts as

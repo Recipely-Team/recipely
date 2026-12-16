@@ -4,6 +4,8 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { fontSizes, fontWeights, spacing } from '@presentation/base/theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
+import { UnblockButton } from '@presentation/base/widgets/buttons/unblock-button';
+import { withName } from '@presentation/base/utils/with-name';
 import { useTranslations } from '@presentation/i18n';
 import { CreatorProfileHero } from '@presentation/app/creators/[userId]/body/creator-profile-hero';
 import { CreatorProfileStats } from '@presentation/app/creators/[userId]/body/creator-profile-stats';
@@ -25,6 +27,7 @@ export interface CreatorProfileSummaryProps {
  *   460 on an expanded viewport (design spec → Creators §6.5–6.6).
  * - **The button names the creator for assistive tech** ("Follow Ayşe"), through
  *   a `{name}` template so each language places the name itself.
+ * - **Blocked, Unblock takes Follow's place** and the recipes heading goes.
  */
 export const CreatorProfileSummary = ({ viewed, vm }: CreatorProfileSummaryProps): React.JSX.Element => {
   const t = useTranslations();
@@ -49,16 +52,26 @@ export const CreatorProfileSummary = ({ viewed, vm }: CreatorProfileSummaryProps
         />
         {vm.isOwnProfile ? null : (
           <View style={styles.follow}>
-            <FollowButton
-              isFollowing={viewed.isFollowedByMe}
-              label={followLabel}
-              accessibilityLabel={followA11yLabel}
-              isPending={vm.isFollowPending}
-              onPress={vm.onToggleFollow}
-            />
+            {viewed.isBlockedByMe ? (
+              <>
+                <SizedText size={fontSizes.medium} color={colors.textMuted} style={styles.blocked}>
+                  {withName(t.blocks.youBlocked, profile.displayName)}
+                </SizedText>
+                <UnblockButton personName={profile.displayName} isPending={vm.block.isUnblocking} onPress={vm.block.unblock} />
+              </>
+            ) : (
+              <FollowButton
+                isFollowing={viewed.isFollowedByMe}
+                label={followLabel}
+                accessibilityLabel={followA11yLabel}
+                isPending={vm.isFollowPending}
+                onPress={vm.onToggleFollow}
+              />
+            )}
           </View>
         )}
       </View>
+      {viewed.isBlockedByMe ? null : (
       <View style={styles.heading}>
         <SizedText size={isExpanded ? fontSizes.display : fontSizes.subtitle} weight={fontWeights.heavy} accessibilityRole="header">
           {t.creators.recipesTitle}
@@ -67,6 +80,7 @@ export const CreatorProfileSummary = ({ viewed, vm }: CreatorProfileSummaryProps
           {t.creators.recipeCount.replace('{n}', vm.formatCount(profile.recipeCount))}
         </SizedText>
       </View>
+      )}
     </View>
   );
 };
@@ -83,6 +97,10 @@ const styles = StyleSheet.create({
   },
   follow: {
     marginTop: spacing.md,
+  },
+  blocked: {
+    textAlign: 'center',
+    marginBottom: spacing.md,
   },
   heading: {
     flexDirection: 'row',

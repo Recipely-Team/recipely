@@ -90,3 +90,11 @@ describe('toNotifItem — a followed creator’s new recipe', () => {
     expect(n.actorPhotoUrl).toBe('https://x.test/a.jpg');
   });
 });
+
+describe('toNotifItem — someone cooked the user’s recipe', () => {
+  it('is its own kind and opens the recipe', () => {
+    const n = toNotifItem(importRow({ type: 'cooked_photo', senderDisplayName: 'Elif K.', recipeId: 'r1', sourcePlatform: null }));
+    expect(n.kind).toBe(NotifKind.CookedPhoto);
+    expect(n.target).toEqual({ kind: 'recipe', recipeId: 'r1' });
+  });
+});

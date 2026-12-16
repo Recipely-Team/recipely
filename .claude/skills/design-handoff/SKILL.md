@@ -7,29 +7,32 @@ description: The Recipely design flow (CLAUDE.md rule 28) — draw the thing in 
 
 The prototype is the visual source of truth, not a document about it.
 
-**Prototype:** [Recipely Prototype](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Recipely+Prototype.html)
+**Prototype:** [Recipely Prototype](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 
 It carries the real screens (Onboarding, Login, Register, Reset, Recipes, Detail, My Recipes,
 Create (AI + Manual), Profile, Notifs, Settings, IG paste link, IG importing, Alarm, Search). Its
 TWEAKS panel switches platform (Auto / Mobil / Web), mode (System / Light / Dark), language
 (English / Türkçe) and the four theme palettes — review every combination the design will ship in.
 
+The project moved from the old Claude Design app into this private multi-file artifact (December
+2026). Read and change its files with the `claude-artifacts` tools (`list_files`, `read_file`,
+`publish_files`), from a local copy rendered in a browser first. Boards are `project/Board · <Name>.html`,
+specs are `project/specs/*.md`.
+
 If the link is dead or you have no access, STOP and ask for it. Never substitute something else
 and call it the design.
 
 ## 1. Draw it in the prototype
 
-The thing itself, on the screen it belongs to — in Claude Design, **not** in an Artifact, not as
+The thing itself, on the screen it belongs to — in this prototype, **not** in a separate artifact, not as
 a description, not as a token table. Do not invent measurements (*"designdan tasarımı al, kafana
 göre saçma tasarım yapma."*).
 
 ## 2. Get the developer spec out of the prototype
 
-- In the prototype's chat, ask it to **write an "RN implementation spec" `.md` file into the
-  project** (tokens, measurements, states, per-platform differences). Asking it to "paste verbatim
-  source" gets refused — ask for the spec file.
-- Open that file in Claude Design, click its **Copy** button, then read it locally with `pbpaste`.
-- The preview canvas cannot be clicked or scripted; do not try to drive it with browser automation.
+- Write an "RN implementation spec" into the project as `project/specs/<name>-rn-spec.md` (tokens,
+  measurements, states, per-platform differences, copy), beside the board it describes.
+- Build from that file; it is also what the built screen is compared against.
 
 ## 3. Write it down
 

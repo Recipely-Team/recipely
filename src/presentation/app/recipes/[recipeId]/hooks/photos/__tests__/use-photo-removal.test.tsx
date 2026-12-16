@@ -27,6 +27,7 @@ const PHOTOS: MediaItem[] = [
 ];
 
 const noop = (): void => undefined;
+const noReport = { target: null, isOpen: false, opening: 0, isBusy: false, error: undefined, request: noop, close: noop, send: noop, blockAuthor: noop };
 
 /** The screen's wiring, cut down to the viewer and the sheets that answer it. */
 const Screen = ({ remove }: { remove: (item: MediaItem) => Promise<void> }): React.JSX.Element => {
@@ -47,6 +48,7 @@ const Screen = ({ remove }: { remove: (item: MediaItem) => Promise<void> }): Rea
         onCancelRemovePhoto={removal.cancel}
         photoError={null}
         onDismissPhotoError={noop}
+        commentReport={noReport}
         commentDeletePending={false}
         onConfirmDeleteComment={noop}
         onCancelDeleteComment={noop}

@@ -9,6 +9,8 @@ import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-cl
 import type { CommentDto } from '@infrastructure/comments/dtos/comment-dto';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { ValueConstants } from '@core/constants';
+import type { CommentReportReasonType } from '@domain/comments/comment-report-reason';
+import type { ReportCommentRequestDto } from '@infrastructure/comments/dtos/report-comment-request-dto';
 import type { AddCommentRequestDto } from '@infrastructure/comments/dtos/add-comment-request-dto';
 import type { Page } from '@domain/common/page';
 import type { CommentView } from '@domain/comments/comment-view';
@@ -55,6 +57,12 @@ export class CommentRepository implements CommentRepositoryInterface {
       return result;
     }
     return ok(undefined);
+  }
+
+  async report(recipeId: string, commentId: string, reason: CommentReportReasonType): Promise<Result<void, Failure>> {
+    const body = { reason } satisfies ReportCommentRequestDto;
+    const result = await this.http.post<unknown>(ApiRoutes.recipes.commentReport(recipeId, commentId), body);
+    return result.ok ? ok(undefined) : result;
   }
 
   async like(recipeId: string, commentId: string): Promise<Result<void, Failure>> {

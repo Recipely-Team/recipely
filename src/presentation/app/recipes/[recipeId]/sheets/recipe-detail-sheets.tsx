@@ -1,5 +1,6 @@
 import { ConfirmSheet } from '@presentation/base/widgets/sheets/confirm-sheet';
 import { DeleteRecipeSheet } from '@presentation/app/recipes/[recipeId]/sheets/delete-recipe-sheet';
+import { ReportCommentSheet, type ReportCommentSheetProps } from '@presentation/app/recipes/[recipeId]/sheets/report/report-comment-sheet';
 import { FeedbackDialog } from '@presentation/base/widgets/dialogs/feedback-dialog';
 import { SignInPromptSheet } from '@presentation/base/widgets/sheets/sign-in-prompt-sheet';
 import { useTranslations } from '@presentation/i18n';
@@ -21,6 +22,7 @@ export interface RecipeDetailSheetsProps {
   commentDeletePending: boolean;
   onConfirmDeleteComment: () => void;
   onCancelDeleteComment: () => void;
+  commentReport: ReportCommentSheetProps['report'];
   showDeleteSheet: boolean;
   deleteError: string | null;
   isDeleting: boolean;
@@ -90,6 +92,8 @@ export const RecipeDetailSheets = (props: RecipeDetailSheetsProps): React.JSX.El
       onConfirm={props.onConfirmDeleteComment}
       onClose={props.onCancelDeleteComment}
     />
+
+    <ReportCommentSheet report={props.commentReport} />
 
     <DeleteRecipeSheet
       visible={props.showDeleteSheet}

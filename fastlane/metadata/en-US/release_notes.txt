@@ -1,5 +1,5 @@
-Better AI recipes and a new voice for your chef.
+Show what you cooked, and keep the comments kind.
 
-• Recipes made with AI come out more reliable: each one is now checked against proven recipes for the same dish.
-• Your chef has a new, lighter voice when you talk to the assistant.
-• Newer app components and many small fixes for a steadier app.
+• Cooked a recipe? Add a photo of your dish and see how it turned out for others.
+• Report a comment that crosses the line, or block a person. Profile > Blocked people takes it back.
+• Siri and Shortcuts can now find a recipe, log a meal, add water and open any part of the app.

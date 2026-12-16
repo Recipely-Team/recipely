@@ -15,4 +15,6 @@ export interface ViewedUserProfile {
   readonly profile: UserProfileEntity;
   readonly followerCount: number;
   readonly isFollowedByMe: boolean;
+  /** The viewer blocked this person. Someone who blocked the viewer has no profile to show at all. */
+  readonly isBlockedByMe: boolean;
 }

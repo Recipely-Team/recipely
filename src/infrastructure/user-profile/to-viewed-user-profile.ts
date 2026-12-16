@@ -17,5 +17,6 @@ export const toViewedUserProfile: Mapper<UserProfileDto, ViewedUserProfile, Vali
     profile: profile.value,
     followerCount: dto.followerCount ?? ValueConstants.zero,
     isFollowedByMe: dto.isFollowedByMe ?? false,
+    isBlockedByMe: dto.isBlockedByMe ?? false,
   });
 };

@@ -304,7 +304,7 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
     npm `@live-assistant/*` (`core`, `gemini`, `audio` here). A library change is a PR + release there; Recipely
     specifics live in the adapter under `src/application/assistant/`. `check:structure` rule AD.
 28. **Design happens in Claude Design first, and is checked back against it after** — draw it in the
-    [Recipely Prototype](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Recipely+Prototype.html),
+    [Recipely Prototype](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk),
     then write `src/presentation/design-spec.md`, then build and compare. A written spec is not a design; a
     dead or missing link means STOP and ask. `design-handoff` skill.
 29. **Performance is guarded by machines** — a `useStore` selector returns a stored value, never a new array,

@@ -16,6 +16,7 @@ struct RecipelyGenerateRecipeIntent: AppIntent {
 
   @Parameter(
     title: LocalizedStringResource("Description", table: "RecipelyIntents"),
+    description: LocalizedStringResource("The dish to create, with any wishes such as servings, diet or ingredients.", table: "RecipelyIntents"),
     requestValueDialog: IntentDialog(LocalizedStringResource("What would you like to cook?", table: "RecipelyIntents"))
   )
   var prompt: String

@@ -2108,7 +2108,7 @@ omits it.
 
 ## Provenance Seal (supersedes the Provenance Badge below)
 
-Drawn in the [Recipely Prototype](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Recipely+Prototype.html)
+Drawn in the [Recipely Prototype](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 (`src/widgets.jsx` → `SourceCapsule`, `RecipeSourceNote`; `src/web-pages.jsx` → the web card).
 This section explains that drawing; the prototype is the design.
 
@@ -2153,7 +2153,7 @@ has no such assertion.
 
 ### Pinterest (added 2026-10-15)
 
-Drawn in the prototype's [Board · Pinterest Import](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Board+%C2%B7+Pinterest+Import.html)
+Drawn in the prototype's [Board · Pinterest Import](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 board (paste, importing and detail screens, light and dark), from its `pinterest-import-spec.md`.
 Nothing else changes: same seal, same paste and importing screens, same sizes and strokes.
 
@@ -2458,7 +2458,7 @@ dark background/surface or its `textMuted`, which are outside this badge's blast
 
 ## Food Diary / Günlük (Sep 2026)
 
-**Source of truth:** the [Recipely Prototype](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Recipely+Prototype.html)
+**Source of truth:** the [Recipely Prototype](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 (files `src/diary-data.js`, `src/diary.jsx`, `src/diary-sheets.jsx`; Tweaks → Starting screen →
 `Diary · filled / first day / over goal / month / add food / goals`). This section is the RN spec
 the prototype wrote (`food-diary-rn-spec.md` in the design project), trimmed of the palette table
@@ -2608,7 +2608,7 @@ expose selected and a spoken label with kcal and status. Status = text + shape +
 
 ## Diary · Add food v2 (Oct 2026 — supersedes "Food Diary" §6)
 
-**Source of truth:** the [Recipely Prototype](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Recipely+Prototype.html)
+**Source of truth:** the [Recipely Prototype](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 (files `src/diary-sheets.jsx`, `src/diary-products.js`, `src/diary-data.js`, `src/diary.jsx`; Tweaks →
 Starting screen → `Diary · add food`, `Add food · search results`, `Add food · products tab`,
 `Add food · product (Ayran)`, `Add food · branded product`; all palettes, light + dark, Mobil + Web,
@@ -2702,7 +2702,7 @@ action for the daily limit / unavailable). The confirm list: a `warningLight` no
 
 ## Instagram connect + Automations (Oct 2026)
 
-**Source of truth:** the [Recipely Prototype](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Recipely+Prototype.html)
+**Source of truth:** the [Recipely Prototype](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 (`src/ig-automations.jsx`, `src/social.jsx`, `src/app.jsx`; Tweaks → Starting screen → `IG · connect /
 login cancelled / connected / token expired`, `Automations (· empty / · paused / · not connected)`,
 `Rule · 1–4`, `Automation · activity`). Written per rule 28 step 3; backend contract #374. Built in
@@ -2835,7 +2835,7 @@ same): light — in review 6.39, approved 4.76, not approved 5.72; dark — 11.8
 
 ## Creators + Recipely Kitchen (Oct 2026 — supersedes "Creators (Sept 2026)" where they differ)
 
-**Source of truth:** the [Recipely Prototype](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Recipely+Prototype.html)
+**Source of truth:** the [Recipely Prototype](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 (`src/social.jsx`, `src/widgets.jsx`, `src/photos.jsx`, `src/theme.js`); Tweaks → Starting screen *Detail · Kitchen,
 Creators, Creator profile, Creator · form / in review / approved / rejected*. Spacing `xs 4 · sm 8 · md 12 · lg 16 ·
 xl 24 · xxl 32`; radii `lg 12 · xl 16 · round`.
@@ -3143,7 +3143,7 @@ every number lives in `model/share/share-card-layout.ts`.
 
 ## Notification: new recipe from a followed creator (added 2026-10-16)
 
-Drawn in the prototype's [Board · Import Review & Plan My Week](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Board+%C2%B7+Import+Review+%26+Plan+My+Week.html)
+Drawn in the prototype's [Board · Import Review & Plan My Week](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 board, Notifications tab, from its `import-review-plan-week-spec.md` §3.
 
 - Type `creator_recipe` (backend: recipely-backend #420). Same row container as every other kind.
@@ -3156,7 +3156,7 @@ board, Notifications tab, from its `import-review-plan-week-spec.md` §3.
 
 ## Import draft review (added 2026-10-16)
 
-Drawn in the prototype's [Board · Import Review & Plan My Week](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Board+%C2%B7+Import+Review+%26+Plan+My+Week.html)
+Drawn in the prototype's [Board · Import Review & Plan My Week](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 board, "Import draft review" tab, from its `import-review-plan-week-spec.md` §1. Data: the draft's
 server-owned `importReading` (recipely-backend #418).
 
@@ -3180,7 +3180,7 @@ it `guessedLines` (the field the backend accepts on upsert).
 
 ## Plan my week (added 2026-10-16)
 
-Drawn in the prototype's [Board · Import Review & Plan My Week](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Board+%C2%B7+Import+Review+%26+Plan+My+Week.html)
+Drawn in the prototype's [Board · Import Review & Plan My Week](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 board, "Plan my week" tab, from `import-review-plan-week-spec.md` §2. Data: `GET /me/meal-plan/suggestion`
 (recipely-backend #419); the picking rules are the backend's.
 
@@ -3206,7 +3206,7 @@ from the prototype's sample logic.
 
 ## Onboarding 2026 (added 2026-10-16)
 
-Drawn in the prototype's [Board · Onboarding 2026](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Board+%C2%B7+Onboarding+2026.html)
+Drawn in the prototype's [Board · Onboarding 2026](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 board, from its `onboarding-2026-spec.md`. Replaces the three-slide carousel and its claims ("1000+
 recipes", "thousands of tried recipes"); `onboarding-claims.test.ts` keeps any count off the slides.
 
@@ -3236,7 +3236,7 @@ recipes", "thousands of tried recipes"); `onboarding-claims.test.ts` keeps any c
 
 ## App version check (2026-10-29)
 
-Prototype: [Board · App Version Check](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Board+%C2%B7+App+Version+Check.html).
+Prototype: [Board · App Version Check](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk).
 iOS + Android only; the web always serves the latest build and shows nothing.
 
 - **Up to date** — no UI.
@@ -3256,7 +3256,7 @@ iOS + Android only; the web always serves the latest build and shows nothing.
 
 ## Launch campaign (2026-10-30)
 
-Prototype: [Board · Launch Campaign](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Board+%C2%B7+Launch+Campaign.html)
+Prototype: [Board · Launch Campaign](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk)
 (Tweaks → Launch Campaign: variant Off / Splash / Dialog, theme Ramadan / Christmas / Summer, "Replay over home feed").
 Source in the prototype: `src/launch-campaign.jsx` (app) and `src/campaign-admin.jsx` (admin calendar).
 
@@ -3342,3 +3342,91 @@ Source: Recipely Prototype, `WebProfile` in `src/web-pages2.jsx`; the prototype 
 - **More than the prototype draws.** Reminders, Delete account, Version, Privacy and Terms have no place in the design; they keep their own cards in the right column.
 - **Not built:** the prototype's badges (early user, verified, streak) have no data behind them yet, and it shows English / Türkçe as two buttons where the app keeps its dropdown for its nine languages.
 - **860px and below:** the phone layout, unchanged.
+
+## I cooked this (2026-12-16)
+
+Source: the prototype's `Board · I Cooked This.html` and `project/specs/cooked-photos-rn-spec.md`.
+
+Reference: `Board · I Cooked This.html`, `src/cooked-photos.jsx`. Prototype: any recipe page, above Comments, on phone and web.
+
+### What it is
+Someone who cooked a recipe adds a photo of their dish. It has a photo, a person and a date. There is no text: comments hold that.
+Every photo is checked automatically before anyone else can see it. Nothing is shown as "pending": the photo is either on the page or the sheet says why not.
+
+### Where it appears
+| Place | What |
+|---|---|
+| Recipe page, between Tips and Comments | The section: strip on a phone, grid on the web |
+| End of cooking mode, after the last step | `CookedDoneSheet` |
+| Private and unpublished recipes | Nothing. There is nobody to show it to |
+
+Guests see the photos. Add yours and Report open the sign-in prompt.
+
+### Section
+Header: the shared `SectionHeader`, "Made by cooks · 12". No count at zero. TR "Pişirenler".
+
+| Part | Spec |
+|---|---|
+| Strip (phone) | Horizontal list, gap 12, bleeds to the screen edge, pages on scroll |
+| Grid (web) | Columns of at least 132, gap 12, pages on scroll or with the list's own footer |
+| Tile | Width 124. Photo 3:4, radius 12, border 1 `cardBorder`. Under it, gap 8: name 13/18 600 `text`, one line; age 13/18 `textMuted` |
+| Own tile | "You" in place of the name |
+| Add tile | Always first. Same size, dashed 1.5 `primary`, bg `chipBackground`, camera 24 `primary`, "Add yours" 13/18 700 `chipText` |
+| Empty | Card, radius 16, padding 16: camera in a 44 circle, "Cooked this?" 15/22 700, "Add a photo of your dish. It helps the next cook." 13/18 `textMuted`, primary pill 44 high "Add a photo". Wraps at large text sizes |
+
+### Viewer
+Full screen on a phone (swipe between photos), centred dialog 560 wide on the web (arrows, arrow keys, Escape). Black ground in both schemes.
+Top: close 44, "2 of 12". Bottom: avatar 36, name 15/22 700, age 13/18, one action pill 44 high.
+
+| Who looks | Action |
+|---|---|
+| The person who added it | Delete, then the confirm sheet |
+| The recipe's creator | Remove, then the confirm sheet |
+| Everyone else | Report, then the report sheet |
+
+### Add sheet
+Opens after the camera or library returns a photo. Photo 3:4, max width 260, radius 16.
+
+| State | Looks |
+|---|---|
+| Ready | "Everyone who opens this recipe can see it, with your name." Buttons: Choose another, Share photo |
+| Checking | Band on the photo "Checking your photo…". Both buttons off |
+| Not allowed | Danger banner. One button: Choose another, primary |
+| Could not check | Danger banner. Share photo tries the same photo again |
+
+On success the sheet closes and the photo is first in the list.
+
+### Report sheet
+"You won't see it again. We'll review it." Four choices, 48 high, radio: Not this dish, Offensive or unsafe, Spam or advertising, Uses my photo. Send report is off until one is picked. Afterwards the photo leaves the list and a toast says "Thanks. The photo is hidden for you."
+
+### Copy
+All 14 languages: `cookedPhotos` in the catalogues.
+
+### Accessibility
+- A tile is one button: "Photo by Elif K."
+- Report choices are a radio group. Close, Previous and Next have labels.
+- Boxes with text use a minimum height. Nothing is cut off at the largest text size.
+
+### As built
+- Cooking mode offers the photo to signed-in cooks of a published recipe; everyone else leaves at once.
+  The offer and the picked photo share one sheet, because iOS drops a second modal opened while the
+  first is closing. The viewer's confirm and report sheets are inside the viewer for the same reason.
+- The viewer closes after a delete, removal or report, so its toast can be seen.
+- The grid's next page is a "Show more photos" button; the strip pages as it is scrolled.
+
+## Report and block (2026-12-16)
+
+Source: the prototype's `Board · Report and Block.html` and `project/specs/report-and-block-rn-spec.md`.
+
+| Place | What |
+|---|---|
+| Someone else's comment | "…" in a 44 target, where the writer's own bin sits |
+| A cooked photo's report sheet | The same Block row under Send report |
+| A creator's page | "…" beside Share, opening the block question |
+| Profile → Account | "Blocked people", opening `/blocked` |
+
+- **Report sheet:** four reasons as 48-high radio rows, Send report (off until one is picked), a hairline, then the Block row: `person-remove-outline` 20, "Block {name}" 15 / 700 `danger`, hint 13 `textMuted`.
+- **Block replaces the sheet's content** with the question; Cancel goes back to the reasons. Never a second modal: iOS drops one opened while another closes.
+- **Creator page, blocked:** "You blocked {name}." 14 `textMuted`, Unblock where Follow was, no "…", no recipes.
+- **Blocked people:** avatar 40, name 15 / 600, Unblock pill 44 high; capped at 720 on a wide window; pages on scroll. Unblocking asks nothing first.
+- **Guests** get the sign-in prompt. The blocked person is never told.

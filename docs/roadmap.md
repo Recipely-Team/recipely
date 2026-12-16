@@ -218,6 +218,40 @@ on purpose. Each line is what, why, and what decides it.
 | Rename `HttpMediaType.cookieSession` | It is the value of a session-mode header, not a media type. | None; small. |
 | TanStack Query | Evaluated in October 2026 and not adopted: it fights the Result-not-throw model and made tests flaky, and the stores already cache, page and drop late answers. | Revisit only for a concrete need. |
 
+## 17. "I cooked this" photos
+
+**Status:** `shipped` — in app 1.16.0 (December 2026). The admin panel's `cookedPhotos` flag can
+turn it off
+
+**What:** someone who cooked a recipe adds a photo of their dish to it. The photos show on the
+recipe's page, and the recipe's creator sees that people really cook it.
+
+**How it works:** a cooked photo is its own thing, without text. The server checks it before storing
+it (no answer from the check means it is refused and can be retried), 10 a day per cook. The cook
+deletes their own, the recipe's creator removes any on their recipe, everyone else reports, which
+hides the photo from them at once and queues it in the admin panel. The creator is notified once per
+cook. Deleting an account deletes its photos. Cooking mode offers it after the last step. The
+assistant's word is `addCookedPhoto`.
+
+**Left before it is turned on:** the backend in production (it has a migration), one real photo
+through the dev server's check, a look on a real phone, then the flag to `On`.
+
+## 18. Report a comment, block a person
+
+**Status:** `built, not released` — app and backend, December 2026. No flag.
+
+**What:** a reader reports someone else's comment, or blocks the person. Apple asks for both on user
+content (guideline 1.2).
+
+**How it works:** a report hides the comment from the reporter at once and queues it in the admin
+panel, where keeping or removing it closes every open report. A block works both ways: neither sees
+the other's comments, photos, recipes in lists, creator card or notifications, and follows end. The
+blocked person is not told, and cannot comment on, add a photo to or follow the other. Recipe links
+still open, because guests can open them too. Profile → Blocked people takes it back.
+
+**Left before a release:** the backend in production first (it has a migration); without it the new
+buttons answer with an error.
+
 ## Adding to this file
 
 Keep the shape: **what**, **why**, **what it depends on**, **what is still

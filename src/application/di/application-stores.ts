@@ -6,6 +6,8 @@ import type { StoreApi } from 'zustand/vanilla';
 import type { LoadFavoritesUseCase } from '@application/favorites/load-favorites-use-case';
 import type { AuthStore } from '@application/auth/auth-store-contract';
 import type { CommentsStore } from '@application/comments/comments-store-contract';
+import type { BlocksStore } from '@application/blocks/blocks-store-contract';
+import type { CookedPhotosStore } from '@application/cooked-photos/cooked-photos-store-contract';
 import type { MyRecipesStore } from '@application/recipes/my-recipes/my-recipes-store-contract';
 import type { RecipeAuthoringStore } from '@application/recipes/create/recipe-authoring-store-contract';
 import type { DraftsStore } from '@application/drafts/drafts-store-contract';
@@ -80,6 +82,10 @@ export interface ApplicationStores {
   fileImportStore: StoreApi<FileImportStore>;
   favoritesStore: StoreApi<FavoritesStore>;
   commentsStore: StoreApi<CommentsStore>;
+  /** "I cooked this" photos per recipe. Leaves out what the viewer reported, so cleared on sign-out. */
+  cookedPhotosStore: StoreApi<CookedPhotosStore>;
+  /** The people the viewer blocked. User-scoped. */
+  blocksStore: StoreApi<BlocksStore>;
   likesStore: StoreApi<LikesStore>;
   /** Ticked instruction steps per recipe, shared by the recipe page and cook mode. */
   stepProgressStore: StoreApi<StepProgressStore>;

@@ -8,6 +8,8 @@ import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import { configurePortionChoiceStore } from '@application/recipes/cooking/portion-choice-store';
 import { freePremiumStore } from '@presentation/base/test-support/free-premium-store';
 import { defaultChefStore } from '@presentation/base/test-support/default-chef-store';
+import { cookedPhotosStoreOf } from '@application/__fixtures__/cooked-photos-store-of';
+import { blocksStoreOf } from '@application/__fixtures__/blocks-store-of';
 import { gamesStoreOf } from '@presentation/base/test-support/games-store-of';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import { createStore as createVanillaStore } from 'zustand/vanilla';
@@ -80,6 +82,8 @@ export const renderComponent = (element: ReactElement, stores?: Partial<Applicat
     premiumStore: freePremiumStore(),
     chefStore: defaultChefStore(),
     gamesStore: gamesStoreOf(),
+    cookedPhotosStore: cookedPhotosStoreOf(),
+    blocksStore: blocksStoreOf(),
     authStore: authStoreOf(null),
     // Recipe cards name their cuisine through it; empty lists fall back to the raw value.
     taxonomyStore: createVanillaStore(() => ({ cuisines: [], categories: [] })),

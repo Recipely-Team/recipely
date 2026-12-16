@@ -5,7 +5,9 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { InstructionCard } from '@presentation/app/recipes/[recipeId]/items/steps/instruction-card';
 import { WebRecipeDetailHeader } from '@presentation/app/recipes/[recipeId]/body/web-recipe-detail-header';
 import { WebRecipeDetailSidebar } from '@presentation/app/recipes/[recipeId]/body/web-recipe-detail-sidebar';
+import { CookedPhotosSection } from '@presentation/app/recipes/[recipeId]/body/cooked-photos/cooked-photos-section';
 import { WebRecipeDetailComments } from '@presentation/app/recipes/[recipeId]/body/web-recipe-detail-comments';
+import type { CommentEntity } from '@domain/comments/comment-entity';
 import type { PortionScaling } from '@presentation/app/recipes/[recipeId]/model/portions/portion-scaling';
 import type { RecipeAuthorState } from '@presentation/app/recipes/[recipeId]/model/author/recipe-author-state';
 import type { UseCommentHighlightResult } from '@presentation/app/recipes/[recipeId]/model/comments/use-comment-highlight-result';
@@ -66,6 +68,7 @@ export interface WebRecipeDetailProps {
   onLoadMoreComments: () => void;
   onToggleCommentLike: (commentId: string) => void;
   onDeleteComment: (commentId: string) => void;
+  onReportComment: (comment: CommentEntity) => void;
   commentHighlight: UseCommentHighlightResult;
 }
 
@@ -148,6 +151,8 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
             </View>
           </View>
 
+          <CookedPhotosSection recipe={recipe} isRecipeOwner={props.isOwner} isGrid />
+
           <WebRecipeDetailComments
             commentState={props.commentState}
             userId={props.userId}
@@ -156,6 +161,7 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
             onLoadMore={props.onLoadMoreComments}
             onToggleCommentLike={props.onToggleCommentLike}
             onDeleteComment={props.onDeleteComment}
+            onReportComment={props.onReportComment}
             commentHighlight={props.commentHighlight}
           />
         </View>

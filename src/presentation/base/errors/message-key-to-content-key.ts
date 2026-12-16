@@ -51,6 +51,8 @@ export const MESSAGE_KEY_TO_CONTENT_KEY: Record<string, FailureContentKeyType> =
   [ErrorMessageKey.promptMeaningless]: 'promptMeaningless',
   [ErrorMessageKey.photoRejected]: 'photoRejected',
   [ErrorMessageKey.photoUnchecked]: 'photoUnchecked',
+  [ErrorMessageKey.userUnavailable]: 'userUnavailable',
+  [ErrorMessageKey.cookedPhotoLimit]: 'cookedPhotoLimit',
   [ErrorMessageKey.publishRejected]: 'publishRejected',
   [ErrorMessageKey.publishBlockedCopyright]: 'publishBlockedCopyright',
   [ErrorMessageKey.editPublished]: 'editPublished',

@@ -32,8 +32,8 @@ final class AskRecipelyProbeTests: XCTestCase {
     let app = XCUIApplication(bundleIdentifier: env["PROBE_BUNDLE_ID"] ?? "net.recipely.app.dev")
 
     shortcuts.launch()
-    let tile = shortcuts.buttons["bubble.left.and.text.bubble.right"].firstMatch
-    XCTAssertTrue(tile.waitForExistence(timeout: 10), "the Ask Recipely tile is not in Shortcuts")
+    let tile = shortcuts.buttons[env["PROBE_TILE"] ?? "bubble.left.and.text.bubble.right"].firstMatch
+    XCTAssertTrue(tile.waitForExistence(timeout: 10), "the tile is not in Shortcuts")
     // The tile labels are the app's own localized metadata; the prompt below is
     // the system's run-time context. Recording both is what separated them (D27).
     let tiles = XCTAttachment(string: shortcuts.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | "))

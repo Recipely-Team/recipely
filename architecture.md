@@ -121,6 +121,8 @@ references are **by id only**.
 |---|---|
 | `RecipeEntity` | Root. `RecipeSummaryEntity` and `RecipeDetail` (the recipe plus the viewer's like) are read models of it (not separate aggregates). `MediaItem`, `RecipeNutrition` are VO-shaped members. `IngredientList` / `IngredientLine` (with `Quantity`) are value objects over its `ingredients` lines; `RecipeServings` is the reader's chosen servings, a value object. `commentCount` / `likeCount` are server-maintained denormalizations. |
 | `CommentEntity` | Own root (own identity + lifecycle); references its recipe by `recipeId`. `CommentView` (the comment plus the viewer's like) is a read model. |
+| `CookedPhotoEntity` | Own root (an "I cooked this" photo: own identity + lifecycle, checked before it is stored); references its recipe by `recipeId` and its cook by `cookId`. `PhotoFile` is a transient write model. |
+| `BlockedPersonEntity` | Own root (someone the viewer blocked: created and removed on its own); its id is the blocked user's id. |
 | `UserEntity` | Root (auth identity). Holds the user's own `CreatorClaim` (value object: `CreatorTag` + review status). |
 | `UserProfileEntity` | Own root (profile lifecycle independent of auth session); references `UserEntity` by id. `CreatorSummaryEntity` (the Explore creators strip) is a read model of it, not a separate aggregate; `CreatorTag` / `CreatorHandle` are value objects. |
 | `AuthSessionEntity` | Root (token lifecycle). |
@@ -1566,7 +1568,7 @@ is none, which is the intended state.
 **Design happens in Claude Design first, and is checked back against it after** —
 the prototype is the visual source of truth, not a document about it.
 
-**The prototype:** [Recipely Prototype](https://claude.ai/design/p/174d3c66-20f8-49e9-bffa-3bf97ef8aaf1?file=Recipely+Prototype.html).
+**The prototype:** [Recipely Prototype](https://claude.ai/artifact/QdaiBE4vRNGxzLEpRk8HCk).
 It carries the real screens (Onboarding, Login, Register, Reset, Recipes,
 Detail, My Recipes, Create (AI + Manual), Profile, Notifs, Settings, IG paste
 link, IG importing, Alarm, Search), and its TWEAKS panel switches platform

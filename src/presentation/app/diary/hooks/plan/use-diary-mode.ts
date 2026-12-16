@@ -11,6 +11,11 @@ interface DiaryModeModel {
   setMode: (mode: DiaryModeType) => void;
 }
 
+/** Narrowed to this tab's one param: inferring it over the whole typed-routes union exceeds TypeScript's depth limit. */
+interface ModeParamRouter {
+  setParams: (params: { mode: DiaryModeType }) => void;
+}
+
 /**
  * Plan or Log on the Diary tab — the route's `mode` query, so a recipe
  * opened from the plan comes back to the plan, and a link can open either.
@@ -29,6 +34,6 @@ export const useDiaryMode = (): DiaryModeModel => {
   return {
     mode: canPlan && params.mode === DiaryMode.Plan ? DiaryMode.Plan : DiaryMode.Log,
     canPlan,
-    setMode: useCallback((mode: DiaryModeType) => router.setParams({ mode }), [router]),
+    setMode: useCallback((mode: DiaryModeType) => (router as ModeParamRouter).setParams({ mode }), [router]),
   };
 };

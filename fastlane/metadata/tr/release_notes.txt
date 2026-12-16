@@ -1,5 +1,5 @@
-Daha iyi yapay zekâ tarifleri ve şefin için yeni bir ses.
+Pişirdiğini göster, yorumlar güzel kalsın.
 
-• Yapay zekâ ile oluşturulan tarifler daha güvenilir: her biri artık aynı yemeğin denenmiş tarifleriyle karşılaştırılıyor.
-• Asistanla konuşurken şefinin sesi artık daha genç ve hafif.
-• Daha yeni uygulama bileşenleri ve daha kararlı bir uygulama için birçok küçük düzeltme.
+• Bir tarifi pişirdin mi? Yemeğinin fotoğrafını ekle, başkalarının nasıl yaptığına bak.
+• Uygunsuz bir yorumu bildir ya da bir kişiyi engelle. Profil > Engellenen kişiler ile geri alabilirsin.
+• Siri ve Kestirmeler artık tarif bulabiliyor, öğün ve su ekleyebiliyor, uygulamanın her bölümünü açabiliyor.
