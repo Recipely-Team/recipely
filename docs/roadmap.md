@@ -97,7 +97,7 @@ create screen and the draft fills in. The recipe text never enters the voice ses
 
 ## 7. Diary: log a meal by describing it or photographing it
 
-**Status:** `idea` · **Extends:** the Food Diary's Quick add (PR #494)
+**Status:** `shipped` — `POST /diary/meal-parse` takes text or a photo and lists the foods to check
 
 Quick add today asks for a name and numbers. Most people know what they ate,
 not its calories. The user writes "a plate of menemen and two slices of bread"
@@ -110,10 +110,6 @@ right, adjusts servings, and logs it.
   the import pipeline's vision step).
 - The candidates are estimates, so the UI must say so and let every number be
   edited before it is saved.
-
-**Open:** do we estimate from a nutrition database (accurate, needs a source)
-or from the model alone (fast, drifts)? Does the photo go through the backend
-(key stays server-side), and what is the daily cap?
 
 ## 8. Diary: height, weight and computed daily goals
 
@@ -153,18 +149,16 @@ a TikTok handle may stand in.
 
 ## 11. Recipely Kitchen: curated, copyright-free recipes
 
-**Status:** `building` — contract in [recipely-kitchen-contract.md](recipely-kitchen-contract.md);
-the first 33 recipes are in the backend's `data/curated-recipes/`.
+**Status:** `shipped` — in production since October 2026; contract in
+[recipely-kitchen-contract.md](recipely-kitchen-contract.md), recipes in the backend's
+`data/curated-recipes/`.
 
 Recipes Recipely publishes itself under the official account, with original steps, USDA
 nutrition and freely licensed, credited photos.
 
-**Blocked:** copying the 33 to production — the import needs the production database, so
-the owner runs it on the prod box (dry-run first).
-
 ## 12. Creator stats
 
-**Status:** v1 `shipped` to dev (#562, backend #390) · v2/v3 `idea` — plan in [creator-stats-plan.md](creator-stats-plan.md)
+**Status:** v1 `shipped` (#562, backend #390) · v2/v3 `idea` — plan in [creator-stats-plan.md](creator-stats-plan.md)
 
 A stats panel for creators who run comment-to-DM automations: v1 shows the
 funnel only Recipely can see (comment → DM → recipe opened → saved) and a
@@ -238,7 +232,7 @@ through the dev server's check, a look on a real phone, then the flag to `On`.
 
 ## 18. Report a comment, block a person
 
-**Status:** `built, not released` — app and backend, December 2026. No flag.
+**Status:** `shipped` — in app 1.16.0 (December 2026). No flag.
 
 **What:** a reader reports someone else's comment, or blocks the person. Apple asks for both on user
 content (guideline 1.2).
@@ -248,9 +242,6 @@ panel, where keeping or removing it closes every open report. A block works both
 the other's comments, photos, recipes in lists, creator card or notifications, and follows end. The
 blocked person is not told, and cannot comment on, add a photo to or follow the other. Recipe links
 still open, because guests can open them too. Profile → Blocked people takes it back.
-
-**Left before a release:** the backend in production first (it has a migration); without it the new
-buttons answer with an error.
 
 ## Adding to this file
 
