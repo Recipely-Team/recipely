@@ -1,4 +1,5 @@
 import type { CookRecipeState } from '@presentation/app/recipes/[recipeId]/cook/model/cook-recipe-state';
+import type { CookedPhotoOffer } from '@presentation/app/recipes/[recipeId]/cook/model/cooked-photo-offer';
 import type { StepNavigation } from '@presentation/app/recipes/[recipeId]/cook/model/step-navigation';
 
 /** What `useCookMode` hands the cook-mode screen. */
@@ -24,6 +25,8 @@ export interface UseCookModeResult {
   isIngredientsOpen: boolean;
   openIngredients: () => void;
   closeIngredients: () => void;
+  /** "Enjoy your meal!", offered after the last step when the recipe takes photos. */
+  photoOffer: CookedPhotoOffer;
   onExit: () => void;
   onRetry: () => void;
 }

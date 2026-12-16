@@ -63,6 +63,7 @@ export const ErrorMessageKey = {
   photoRejected: 'errors.recipe.photo_rejected',
   /** The moderator could not answer, so the upload was refused rather than published unchecked. */
   photoUnchecked: 'errors.recipe.photo_unchecked',
+  cookedPhotoLimit: 'errors.cooked_photo.daily_limit',
   /** The moderator rejected the recipe; it cannot be offered again. */
   publishRejected: 'errors.recipe.publish_rejected',
   /** A website import still carries the site's photo or wording (409, `details.blockers`). */

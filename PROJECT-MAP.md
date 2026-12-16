@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2688 source files.
+[architecture.md](architecture.md). 2731 source files.
 
 ## Layers
 
@@ -35,6 +35,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `chef/` _(7)_
 - `comments/` _(5)_
 - `common/` _(6)_
+- `cooked-photos/` _(5)_
 - `creators/` _(14)_
 - `device/` _(3)_
 - `diagnostics/` _(1)_
@@ -69,9 +70,10 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `chef/` _(4)_
 - `comments/` — add, delete, like, list _(12)_
 - `config/` _(6)_
+- `cooked-photos/` _(6)_
 - `creators/` — claim, list, profile _(14)_
 - `device/` _(2)_
-- `di/` — features _(19)_
+- `di/` — features _(20)_
 - `diary/` — day, entries, foods, goals, meal, month, states _(36)_
 - `drafts/` — list, read, write _(8)_
 - `favorites/` _(5)_
@@ -103,6 +105,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `chef/` — dtos _(3)_
 - `comments/` — dtos _(3)_
 - `constants/` — analytics, api _(22)_
+- `cooked-photos/` — dtos _(3)_
 - `creators/` — dtos _(14)_
 - `crypto/` _(3)_
 - `device/` _(8)_
@@ -192,4 +195,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: 8c6326f7f55a6a0c -->
+<!-- fingerprint: a8281197d44836f5 -->

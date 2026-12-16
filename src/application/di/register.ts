@@ -1,11 +1,12 @@
 import type { Container } from '@core/di/container';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { registerRecipes } from '@application/di/features/register-recipes';
-import { registerLikes } from '@application/di/features/register-likes';
+import { registerLikes } from '@application/di/features/community/register-likes';
 import { registerDrafts } from '@application/di/features/register-drafts';
 import { registerDiary } from '@application/di/features/register-diary';
 import { registerInstagram } from '@application/di/features/register-instagram';
-import { registerComments } from '@application/di/features/register-comments';
+import { registerComments } from '@application/di/features/community/register-comments';
+import { registerCookedPhotos } from '@application/di/features/community/register-cooked-photos';
 import { registerMisc } from '@application/di/features/register-misc';
 import { registerShopping } from '@application/di/features/register-shopping';
 import { registerMealPlan } from '@application/di/features/register-meal-plan';
@@ -42,6 +43,7 @@ export const registerApplication = (container: Container): ApplicationStores => 
   const diary = registerDiary(container);
   const instagram = registerInstagram(container);
   const comments = registerComments(container);
+  const cookedPhotos = registerCookedPhotos(container);
   const misc = registerMisc(container);
   const shopping = registerShopping(container);
   const mealPlan = registerMealPlan(container);
@@ -66,6 +68,7 @@ export const registerApplication = (container: Container): ApplicationStores => 
     ...likes,
     ...drafts,
     ...comments,
+    ...cookedPhotos,
     ...misc,
     ...shopping,
     ...mealPlan,

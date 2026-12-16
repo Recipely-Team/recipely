@@ -19,6 +19,8 @@ export const NotifKind = {
   CreatorRejected: CreatorNotificationType.Rejected,
   /** A creator the user follows published a recipe; the row leads with their avatar. */
   CreatorRecipe: 'creator_recipe',
+  /** Someone added a photo of the user's recipe; the row opens the recipe. */
+  CookedPhoto: 'cooked_photo',
   Generic: 'generic',
 } as const;
 

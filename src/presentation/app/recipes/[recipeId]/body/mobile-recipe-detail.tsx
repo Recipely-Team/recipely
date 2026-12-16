@@ -6,6 +6,7 @@ import { mobileContentOverlap } from '@presentation/app/recipes/[recipeId]/model
 import { RecipeOverview } from '@presentation/app/recipes/[recipeId]/body/recipe-overview';
 import { RecipeSteps } from '@presentation/app/recipes/[recipeId]/body/recipe-steps';
 import { PhotoCreditLine } from '@presentation/app/recipes/[recipeId]/items/media/photo-credit-line';
+import { CookedPhotosSection } from '@presentation/app/recipes/[recipeId]/body/cooked-photos/cooked-photos-section';
 import { RecipeCommentsSection } from '@presentation/app/recipes/[recipeId]/body/recipe-comments-section';
 import type { PortionScaling } from '@presentation/app/recipes/[recipeId]/model/portions/portion-scaling';
 import type { RecipeAuthorState } from '@presentation/app/recipes/[recipeId]/model/author/recipe-author-state';
@@ -103,6 +104,8 @@ export const MobileRecipeDetail = (props: MobileRecipeDetailProps): React.JSX.El
           onToggleStep={props.onToggleStep}
           onDelete={props.onDelete}
         />
+
+        <CookedPhotosSection recipe={recipe} isRecipeOwner={props.isOwner} isGrid={false} />
 
         <RecipeCommentsSection
           commentState={commentState}

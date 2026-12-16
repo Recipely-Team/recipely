@@ -46,6 +46,7 @@ const KEY_TO_SEVERITY: Partial<Record<FailureContentKeyType, SeverityType>> = {
   // Waiting or retrying, not an error: neutral.
   cancelled: SeverityType.Neutral,
   aiCooldown: SeverityType.Warning,
+  cookedPhotoLimit: SeverityType.Warning,
   aiUsageLimit: SeverityType.Warning,
   codeCooldown: SeverityType.Warning,
   tooManyAttempts: SeverityType.Warning,
