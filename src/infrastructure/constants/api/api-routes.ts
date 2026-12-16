@@ -110,6 +110,11 @@ export const ApiRoutes = {
       `/recipes/${encodeURIComponent(recipeId)}/comments/${encodeURIComponent(commentId)}`,
     commentLike: (recipeId: string, commentId: string): string =>
       `/recipes/${encodeURIComponent(recipeId)}/comments/${encodeURIComponent(commentId)}/like`,
+    cookedPhotos: (recipeId: string): string => `/recipes/${encodeURIComponent(recipeId)}/cooked-photos`,
+    cookedPhoto: (recipeId: string, photoId: string): string =>
+      `/recipes/${encodeURIComponent(recipeId)}/cooked-photos/${encodeURIComponent(photoId)}`,
+    cookedPhotoReport: (recipeId: string, photoId: string): string =>
+      `/recipes/${encodeURIComponent(recipeId)}/cooked-photos/${encodeURIComponent(photoId)}/report`,
   },
   users: {
     /** Approved creators with a published recipe; the backend registers it before `/users/:id`. */

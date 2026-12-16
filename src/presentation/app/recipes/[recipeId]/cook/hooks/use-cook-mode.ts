@@ -8,6 +8,7 @@ import { isString } from '@core/guards/type-guards';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { usePortionScaling } from '@presentation/app/recipes/[recipeId]/hooks/use-portion-scaling';
 import { useCookRecipe } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-cook-recipe';
+import { useCookedPhotoOffer } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-cooked-photo-offer';
 import { useStepNavigation } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-step-navigation';
 import { CookRecipeStatus } from '@presentation/app/recipes/[recipeId]/cook/model/cook-recipe-status';
 import { stepDurationMinutes } from '@presentation/app/recipes/[recipeId]/cook/model/step-duration-minutes';
@@ -26,7 +27,7 @@ const NONE: readonly never[] = [];
  *   chosen there (`usePortionScaling`), for the sheet, its shopping button and the assistant.
  * - **"Next" means "done with this one".** Moving forward ticks the step being
  *   left — the cook has finished it — and on the last step it finishes cook
- *   mode. Going back ticks nothing.
+ *   mode, by way of the photo offer when there is one (`useCookedPhotoOffer`). Going back ticks nothing.
  * - **Exit goes back when there is somewhere to go back to**, and otherwise
  *   (a reload, a deep link) to the recipe page rather than to nothing.
  */
@@ -53,12 +54,15 @@ export const useCookMode = (): UseCookModeResult => {
     else router.replace(RoutePaths.recipeDetail(recipeId) as Href);
   }, [router, recipeId]);
 
+  const photoOffer = useCookedPhotoOffer(recipe, onExit);
+  const { finish } = photoOffer;
+
   const onNext = useCallback(() => {
     if (steps.length === ValueConstants.zero) return;
     setStepDone(recipeId, navigation.index, true);
-    if (navigation.isLast) onExit();
+    if (navigation.isLast) finish();
     else navigation.next();
-  }, [steps.length, setStepDone, recipeId, navigation, onExit]);
+  }, [steps.length, setStepDone, recipeId, navigation, finish]);
 
   const onSwipe = useCallback(
     (direction: number) => {
@@ -85,6 +89,7 @@ export const useCookMode = (): UseCookModeResult => {
     isIngredientsOpen,
     openIngredients: useCallback(() => setIngredientsOpen(true), []),
     closeIngredients: useCallback(() => setIngredientsOpen(false), []),
+    photoOffer,
     onExit,
     onRetry: useCallback(() => void load(recipeId), [load, recipeId]),
   };

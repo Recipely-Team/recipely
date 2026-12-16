@@ -220,24 +220,24 @@ on purpose. Each line is what, why, and what decides it.
 
 ## 17. "I cooked this" photos
 
-**Status:** `idea` — chosen by the owner on 2026-12-15 after comparing other recipe apps; nothing built
+**Status:** `built, not released` — backend and app on `dev` (December 2026), behind the
+`cookedPhotos` flag (dev builds only)
 
 **What:** someone who cooked a recipe adds a photo of their dish to it. The photos show on the
 recipe's page, and the recipe's creator sees that people really cook it.
 
-**Why:** a real dish from a real kitchen is proof that a recipe works, which a like is not. It also
-gives creators a reason to come back. Cookpad built its community on the same idea ("Cooksnaps").
+**How it works:** a cooked photo is its own thing, without text. The server checks it before storing
+it (no answer from the check means it is refused and can be retried), 10 a day per cook. The cook
+deletes their own, the recipe's creator removes any on their recipe, everyone else reports, which
+hides the photo from them at once and queues it in the admin panel. The creator is notified once per
+cook. Deleting an account deletes its photos. Cooking mode offers it after the last step. The
+assistant's word is `addCookedPhoto`.
 
-**Depends on:** a backend aggregate and endpoints in `recipely-backend` (photo, recipe id, user id,
-optional note, paged list), image upload, a Claude Design pass first (rule 28), and an assistant
-action (the assistant reaches every feature).
+**Left before it is turned on:** the backend in production (it has a migration), one real photo
+through the dev server's check, a look on a real phone, then the flag to `On`.
 
-**Open:**
-- Moderation: who sees a photo before it is checked, plus report, block and delete. Both stores
-  require this for user content, so it decides the size of the work.
-- Whether a photo is its own thing or a comment with an image; comments already have likes and paging.
-- Whether cooking mode asks for the photo on its last step, and whether the creator gets a notification.
-- Account deletion must remove the photos too.
+**Open:** comments still have no report button and nobody can block another user. Apple asks for both
+on user content (guideline 1.2).
 
 ## Adding to this file
 

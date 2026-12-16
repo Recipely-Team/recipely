@@ -129,6 +129,11 @@ export const DiagnosticMessage = {
       authorIdRequired: 'Comment authorId must be non-empty',
       bodyRequired: 'Comment body must be non-empty',
     },
+    cookedPhoto: {
+      idRequired: 'Cooked photo id must be non-empty',
+      urlRequired: 'Cooked photo url must be non-empty',
+      cookIdRequired: 'Cooked photo cookId must be non-empty',
+    },
     notification: {
       idRequired: 'Notification id must be non-empty',
     },

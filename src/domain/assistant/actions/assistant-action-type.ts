@@ -129,6 +129,8 @@ export const AssistantAction = {
    * `toggleIngredient`, and reading the list is `readScreen`.
    */
   AddToShoppingList: 'addToShoppingList',
+  /** On a recipe: picks a photo of the dish the user cooked; they press Share themselves. */
+  AddCookedPhoto: 'addCookedPhoto',
   /** Reads a described meal into Add food's confirm list; the user ticks and adds. */
   LogMeal: 'logMeal',
   /**

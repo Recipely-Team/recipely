@@ -5,6 +5,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { InstructionCard } from '@presentation/app/recipes/[recipeId]/items/steps/instruction-card';
 import { WebRecipeDetailHeader } from '@presentation/app/recipes/[recipeId]/body/web-recipe-detail-header';
 import { WebRecipeDetailSidebar } from '@presentation/app/recipes/[recipeId]/body/web-recipe-detail-sidebar';
+import { CookedPhotosSection } from '@presentation/app/recipes/[recipeId]/body/cooked-photos/cooked-photos-section';
 import { WebRecipeDetailComments } from '@presentation/app/recipes/[recipeId]/body/web-recipe-detail-comments';
 import type { PortionScaling } from '@presentation/app/recipes/[recipeId]/model/portions/portion-scaling';
 import type { RecipeAuthorState } from '@presentation/app/recipes/[recipeId]/model/author/recipe-author-state';
@@ -147,6 +148,8 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
               ))}
             </View>
           </View>
+
+          <CookedPhotosSection recipe={recipe} isRecipeOwner={props.isOwner} isGrid />
 
           <WebRecipeDetailComments
             commentState={props.commentState}

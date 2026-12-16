@@ -21,6 +21,9 @@ jest.mock('@presentation/app/recipes/[recipeId]/items/diary/add-to-diary-button'
 jest.mock('@presentation/app/recipes/[recipeId]/items/diary/add-to-plan-button', () => ({
   AddToPlanButton: () => null,
 }));
+jest.mock('@presentation/app/recipes/[recipeId]/body/cooked-photos/cooked-photos-section', () => ({
+  CookedPhotosSection: () => null,
+}));
 jest.mock('@presentation/app/recipes/[recipeId]/items/shopping/add-to-shopping-button', () => ({
   AddToShoppingButton: () => null,
 }));

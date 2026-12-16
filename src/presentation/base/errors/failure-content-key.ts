@@ -49,6 +49,7 @@ export type FailureContentKeyType =
   | 'promptMeaningless'
   | 'photoRejected'
   | 'photoUnchecked'
+  | 'cookedPhotoLimit'
   // ── key-tier: publishing / editing ─────────────────────────────────────────
   | 'publishRejected'
   | 'publishBlockedCopyright'

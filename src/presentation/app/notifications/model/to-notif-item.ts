@@ -19,6 +19,7 @@ const KNOWN_KINDS = new Set<NotifKind>([
   NotifKind.CreatorApproved,
   NotifKind.CreatorRejected,
   NotifKind.CreatorRecipe,
+  NotifKind.CookedPhoto,
 ]);
 
 /** What a notification with no sender is attributed to. */

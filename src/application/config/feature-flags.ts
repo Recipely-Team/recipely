@@ -23,6 +23,8 @@ import { FeatureAvailability } from '@application/config/feature-availability';
  *   server is in `monitor` too (docs/security.md §Attestation).
  * - `games`: the Games hub (Profile → Games) that opens the chef's web games in a WebView.
  *   On since the owner chose to release it (2026-11-19); the admin panel can still turn it off.
+ * - `cookedPhotos`: "I cooked this" photos on a recipe and at the end of cook mode. DevOnly
+ *   until `/recipes/:id/cooked-photos` reaches production.
  */
 export const FeatureFlags = {
   instagramAutomations: FeatureAvailability.DevOnly,
@@ -30,4 +32,5 @@ export const FeatureFlags = {
   fridgeToRecipe: FeatureAvailability.On,
   appAttestation: FeatureAvailability.DevOnly,
   games: FeatureAvailability.On,
+  cookedPhotos: FeatureAvailability.DevOnly,
 } as const;
