@@ -26,6 +26,8 @@ export interface CreatorProfileStore {
    * putting it back if the server refuses. Returns null or the Failure.
    */
   toggleFollow: () => Promise<Failure | null>;
+  /** Shows the open page as blocked (or not) when it is this user's, then re-reads it. */
+  applyBlock: (userId: string, isBlocked: boolean) => void;
   /** Forgets the page — on sign-out, since the follow standing was the old viewer's. */
   clear: () => void;
 }

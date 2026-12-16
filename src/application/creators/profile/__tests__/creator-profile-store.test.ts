@@ -287,4 +287,16 @@ describe('creator profile store', () => {
     expect(store.getState().profileState).toEqual({ status: StoreStatus.Idle });
     expect(store.getState().recipes).toEqual({ status: StoreStatus.Idle });
   });
+
+  it('a block shows at once on the open page, and only on that person\'s', async () => {
+    const repo = loadedRepo({ followerCount: 10, isFollowedByMe: true });
+    const store = storeOver(repo);
+    await store.getState().open('u-1');
+
+    store.getState().applyBlock('u-2', true);
+    expect(store.getState().profileState).toMatchObject({ viewed: { isBlockedByMe: false } });
+
+    store.getState().applyBlock('u-1', true);
+    expect(store.getState().profileState).toMatchObject({ viewed: { isBlockedByMe: true, isFollowedByMe: false, followerCount: 9 } });
+  });
 });

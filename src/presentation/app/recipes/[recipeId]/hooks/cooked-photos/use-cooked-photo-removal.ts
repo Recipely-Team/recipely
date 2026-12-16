@@ -1,50 +1,24 @@
-import { useState } from 'react';
-import type { Failure } from '@core/failure';
+import type { CookedPhotoEntity } from '@domain/cooked-photos/cooked-photo-entity';
 import type { CookedPhotoReportReasonType } from '@domain/cooked-photos/cooked-photo-report-reason';
 import { useStores } from '@presentation/bootstrap/use-stores';
-import { failureContent } from '@presentation/base/errors/failure-lookups';
-import { showSuccessToast } from '@presentation/base/feedback/show-toast';
+import { useSheetRequest } from '@presentation/base/hooks/interaction/use-sheet-request';
+import { withName } from '@presentation/base/utils/with-name';
 import { useTranslations } from '@presentation/i18n';
 
-interface CookedPhotoRemoval {
-  isBusy: boolean;
-  /** Why the last try failed, for the sheet that is still open. */
-  error: string | undefined;
-  clearError: () => void;
-  remove: (photoId: string) => Promise<void>;
-  report: (photoId: string, reason: CookedPhotoReportReasonType) => Promise<void>;
-}
-
-/**
- * The two ways a photo leaves the viewer's list: taken down, or reported.
- * `onGone` closes the viewer first, because a toast is drawn under a modal.
- */
-export const useCookedPhotoRemoval = (recipeId: string, onGone: () => void): CookedPhotoRemoval => {
+/** The ways a photo leaves the viewer's list: taken down, reported, or its cook blocked. */
+export const useCookedPhotoRemoval = (recipeId: string, onGone: () => void) => {
   const t = useTranslations();
-  const { cookedPhotosStore } = useStores();
-  const [isBusy, setBusy] = useState(false);
-  const [error, setError] = useState<string | undefined>(undefined);
-
-  const run = async (request: () => Promise<Failure | null>, doneMessage: string): Promise<void> => {
-    if (isBusy) return;
-    setBusy(true);
-    setError(undefined);
-    const failure = await request();
-    setBusy(false);
-    if (failure !== null) {
-      setError(failureContent(t, failure).body);
-      return;
-    }
-    onGone();
-    showSuccessToast(doneMessage);
-  };
+  const { cookedPhotosStore, blocksStore } = useStores();
+  const { isBusy, error, clearError, run } = useSheetRequest(onGone);
 
   return {
     isBusy,
     error,
-    clearError: () => setError(undefined),
-    remove: (photoId) => run(() => cookedPhotosStore.getState().remove(recipeId, photoId), t.recipes.photoRemoved),
-    report: (photoId, reason) =>
+    clearError,
+    remove: (photoId: string) => run(() => cookedPhotosStore.getState().remove(recipeId, photoId), t.recipes.photoRemoved),
+    report: (photoId: string, reason: CookedPhotoReportReasonType) =>
       run(() => cookedPhotosStore.getState().report(recipeId, photoId, reason), t.cookedPhotos.reported),
+    blockCook: (photo: CookedPhotoEntity) =>
+      run(() => blocksStore.getState().block(photo.cookId), withName(t.blocks.blocked, photo.cookDisplayName)),
   };
 };

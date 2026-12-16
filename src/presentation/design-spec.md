@@ -3413,3 +3413,20 @@ All 14 languages: `cookedPhotos` in the catalogues.
   first is closing. The viewer's confirm and report sheets are inside the viewer for the same reason.
 - The viewer closes after a delete, removal or report, so its toast can be seen.
 - The grid's next page is a "Show more photos" button; the strip pages as it is scrolled.
+
+## Report and block (2026-12-16)
+
+Source: the prototype's `Board · Report and Block.html` and `project/specs/report-and-block-rn-spec.md`.
+
+| Place | What |
+|---|---|
+| Someone else's comment | "…" in a 44 target, where the writer's own bin sits |
+| A cooked photo's report sheet | The same Block row under Send report |
+| A creator's page | "…" beside Share, opening the block question |
+| Profile → Account | "Blocked people", opening `/blocked` |
+
+- **Report sheet:** four reasons as 48-high radio rows, Send report (off until one is picked), a hairline, then the Block row: `person-remove-outline` 20, "Block {name}" 15 / 700 `danger`, hint 13 `textMuted`.
+- **Block replaces the sheet's content** with the question; Cancel goes back to the reasons. Never a second modal: iOS drops one opened while another closes.
+- **Creator page, blocked:** "You blocked {name}." 14 `textMuted`, Unblock where Follow was, no "…", no recipes.
+- **Blocked people:** avatar 40, name 15 / 600, Unblock pill 44 high; capped at 720 on a wide window; pages on scroll. Unblocking asks nothing first.
+- **Guests** get the sign-in prompt. The blocked person is never told.

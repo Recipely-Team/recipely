@@ -31,7 +31,7 @@ interface FeedQuery {
  * - **Refocus refetches only a stale feed** — one older than
  *   `FEED_STALE_AFTER_MS` since its last successful load. Every return from a
  *   detail page used to re-request page 1. A change to the user's own recipes
- *   (publish, create) or a different viewer (sign-in, sign-out) makes the next
+ *   (publish, create), a block or a different viewer (sign-in, sign-out) makes the next
  *   focus refetch at once: the rows carry the viewer's liked and saved state.
  * - **A language switch and a new query reload**; both skip their mount run,
  *   which the idle load has already covered.
@@ -43,7 +43,7 @@ interface FeedQuery {
  *   (filter, sort, search, language), so the feed can blank while they run.
  */
 export const useFeedLoader = ({ filters, sortBy, debouncedSearch }: FeedQuery) => {
-  const { recipeListStore, myRecipesStore } = useStores();
+  const { recipeListStore, myRecipesStore, blocksStore } = useStores();
   const userId = useSignedInUserId();
   const language = useLocale();
   const state = useStore(recipeListStore, (s) => s.state);
@@ -110,14 +110,21 @@ export const useFeedLoader = ({ filters, sortBy, debouncedSearch }: FeedQuery) =
     reloadCurrent();
   }, [debouncedSearch]);
 
-  const ownRecipesChangedRef = useRef(false);
+  const feedChangedRef = useRef(false);
   useEffect(
     () =>
       // The Created list, not the authoring store: a generation's progress is not a change to my recipes.
       myRecipesStore.subscribe(() => {
-        ownRecipesChangedRef.current = true;
+        feedChangedRef.current = true;
       }),
     [myRecipesStore],
+  );
+  useEffect(
+    () =>
+      blocksStore.subscribe((now, before) => {
+        if (now.changes !== before.changes) feedChangedRef.current = true;
+      }),
+    [blocksStore],
   );
   // Focus as state, not useFocusEffect: the refetch is an Effect Event, which runs only inside an effect.
   const isFocused = useIsScreenFocused();
@@ -126,8 +133,8 @@ export const useFeedLoader = ({ filters, sortBy, debouncedSearch }: FeedQuery) =
     const lastLoadedAt = lastLoadedAtRef.current;
     const isFresh = lastLoadedAt !== null && Date.now() - lastLoadedAt < FEED_STALE_AFTER_MS;
     const isSameViewer = loadedForRef.current === userId;
-    if (isFresh && isSameViewer && !ownRecipesChangedRef.current) return;
-    ownRecipesChangedRef.current = false;
+    if (isFresh && isSameViewer && !feedChangedRef.current) return;
+    feedChangedRef.current = false;
     void load(toRecipeFilters(filters, sortBy, debouncedSearch));
   });
   useEffect(() => {

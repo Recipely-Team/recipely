@@ -2,6 +2,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
 import { ValueConstants } from '@core/constants';
+import { withBlocked } from '@domain/user-profile/with-blocked';
 import { withFollowing } from '@domain/user-profile/with-following';
 import { RequestEpoch } from '@application/store/request-epoch';
 import { PagedListLoader } from '@application/store/paging/paged-list-loader';
@@ -101,6 +102,12 @@ export const configureCreatorProfileStore = (deps: CreatorProfileStoreDeps): Sto
               : shown,
         });
         return result.failure;
+      },
+      applyBlock: (userId, isBlocked) => {
+        const { profileState, refresh } = get();
+        if (profileState.status !== StoreStatus.Loaded || profileState.viewed.profile.id !== userId) return;
+        set({ profileState: { status: StoreStatus.Loaded, viewed: withBlocked(profileState.viewed, isBlocked) } });
+        void refresh();
       },
       clear: () => {
         profileEpoch.invalidate();

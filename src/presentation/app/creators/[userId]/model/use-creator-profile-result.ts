@@ -1,6 +1,7 @@
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import type { CreatorProfileState } from '@application/creators/profile/creator-profile-state';
 import type { PagedList } from '@application/store/paging/paged-list';
+import type { useCreatorBlock } from '@presentation/app/creators/[userId]/hooks/use-creator-block';
 
 /** View model returned by {@link useCreatorProfile} for /creators/[userId]. */
 export interface UseCreatorProfileResult {
@@ -10,6 +11,8 @@ export interface UseCreatorProfileResult {
   /** The signed-in user looking at their own page: no follow button. */
   isOwnProfile: boolean;
   isFollowPending: boolean;
+  /** Blocking this creator, and taking it back. */
+  block: ReturnType<typeof useCreatorBlock>;
   isPullRefreshing: boolean;
   gridColumns: number;
   /** Saves / unsaves a recipe; a guest gets the sign-in prompt instead. */

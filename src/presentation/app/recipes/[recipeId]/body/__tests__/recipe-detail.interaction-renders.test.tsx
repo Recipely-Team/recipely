@@ -77,6 +77,7 @@ import { configureCommentsStore } from '@application/comments/comments-store';
 import type { AddCommentUseCase } from '@application/comments/add/add-comment-use-case';
 import type { ListCommentsUseCase } from '@application/comments/list/list-comments-use-case';
 import type { DeleteCommentUseCase } from '@application/comments/delete/delete-comment-use-case';
+import type { ReportCommentUseCase } from '@application/comments/report/report-comment-use-case';
 import type { SetCommentLikeUseCase } from '@application/comments/like/set-comment-like-use-case';
 import { configureStepProgressStore } from '@application/recipes/cooking/step-progress-store';
 import { StoreStatus } from '@application/store/store-status';
@@ -165,6 +166,7 @@ const mount = () => {
       listComments: { execute: jest.fn().mockResolvedValue(fail(new NetworkFailure('offline'))) } as unknown as ListCommentsUseCase,
       deleteComment: { execute: jest.fn() } as unknown as DeleteCommentUseCase,
       setCommentLike: { execute: jest.fn() } as unknown as SetCommentLikeUseCase,
+      reportComment: { execute: jest.fn() } as unknown as ReportCommentUseCase,
     }),
     likesStore: create(() => ({ byRecipe: {}, syncFromApi: jest.fn(), seed: jest.fn() })),
     userProfileStore: create(() => ({ state: { status: 'idle' }, load: jest.fn() })),

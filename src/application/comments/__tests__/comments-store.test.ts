@@ -2,6 +2,7 @@ import { configureCommentsStore } from '@application/comments/comments-store';
 import type { ListCommentsUseCase } from '@application/comments/list/list-comments-use-case';
 import type { AddCommentUseCase } from '@application/comments/add/add-comment-use-case';
 import type { DeleteCommentUseCase } from '@application/comments/delete/delete-comment-use-case';
+import type { ReportCommentUseCase } from '@application/comments/report/report-comment-use-case';
 import type { SetCommentLikeUseCase } from '@application/comments/like/set-comment-like-use-case';
 import { NetworkFailure, type Failure } from '@core/failure';
 import { fail, ok } from '@core/result/result-helpers';
@@ -43,6 +44,7 @@ interface StubConfig {
   list?: (recipeId: string, page: number) => Promise<Result<Page<CommentView>, Failure>>;
   add?: Result<CommentEntity, Failure>;
   remove?: Result<void, Failure>;
+  report?: Result<void, Failure>;
 }
 
 const pageOf = (items: CommentView[], total = items.length, page = 1, pageSize = 20): Page<CommentView> => ({
@@ -66,6 +68,9 @@ const makeStore = (config: StubConfig) => {
   const deleteComment = {
     execute: () => Promise.resolve(config.remove ?? notConfigured),
   } as unknown as DeleteCommentUseCase;
+  const reportComment = {
+    execute: () => Promise.resolve(config.report ?? notConfigured),
+  } as unknown as ReportCommentUseCase;
   const setCommentLike = {
     execute: (recipeId: string, commentId: string, like: boolean) => {
       likeCalls.push({ recipeId, commentId, like });
@@ -73,7 +78,7 @@ const makeStore = (config: StubConfig) => {
     },
   } as unknown as SetCommentLikeUseCase;
 
-  const store = configureCommentsStore({ listComments, addComment, deleteComment, setCommentLike });
+  const store = configureCommentsStore({ listComments, addComment, deleteComment, reportComment, setCommentLike });
 
   return { store, likeCalls };
 };
@@ -393,5 +398,30 @@ describe('commentsStore — a write before the next page', () => {
     await store.getState().loadMore(RECIPE_ID);
 
     expect(store.getState().byRecipe[RECIPE_ID]!.items.map((c) => c.comment.id)).toEqual(['c2', 'c3', 'c4']);
+  });
+
+  it('a reported comment leaves the thread once the server agreed', async () => {
+    const seed = [makeComment({ id: 'c1' }), makeComment({ id: 'c2' })];
+    const refused = makeStore({ seed }).store;
+    await refused.getState().load(RECIPE_ID);
+    expect(await refused.getState().reportComment(RECIPE_ID, 'c1', 'spam')).toBeInstanceOf(NetworkFailure);
+    expect(refused.getState().byRecipe[RECIPE_ID]!.items).toHaveLength(2);
+
+    const { store } = makeStore({ seed, report: ok(undefined) });
+    await store.getState().load(RECIPE_ID);
+    expect(await store.getState().reportComment(RECIPE_ID, 'c1', 'spam')).toBeNull();
+    expect(store.getState().byRecipe[RECIPE_ID]).toMatchObject({ total: 1, items: [{ comment: expect.objectContaining({ id: 'c2' }) }] });
+  });
+
+  it('a blocked person leaves every loaded thread, and the counts follow', async () => {
+    const seed = [makeComment({ id: 'c1', authorId: 'gone' }), makeComment({ id: 'c2' }), makeComment({ id: 'c3', authorId: 'gone' })];
+    const { store } = makeStore({ seed });
+    await store.getState().load(RECIPE_ID);
+    await store.getState().load('other');
+    store.getState().removeAuthor('gone');
+    for (const id of [RECIPE_ID, 'other']) {
+      expect(store.getState().byRecipe[id]!.items.map((c) => c.comment.id)).toEqual(['c2']);
+      expect(store.getState().byRecipe[id]!.total).toBe(1);
+    }
   });
 });

@@ -8,6 +8,7 @@ import { RecipeSteps } from '@presentation/app/recipes/[recipeId]/body/recipe-st
 import { PhotoCreditLine } from '@presentation/app/recipes/[recipeId]/items/media/photo-credit-line';
 import { CookedPhotosSection } from '@presentation/app/recipes/[recipeId]/body/cooked-photos/cooked-photos-section';
 import { RecipeCommentsSection } from '@presentation/app/recipes/[recipeId]/body/recipe-comments-section';
+import type { CommentEntity } from '@domain/comments/comment-entity';
 import type { PortionScaling } from '@presentation/app/recipes/[recipeId]/model/portions/portion-scaling';
 import type { RecipeAuthorState } from '@presentation/app/recipes/[recipeId]/model/author/recipe-author-state';
 import type { UseCommentHighlightResult } from '@presentation/app/recipes/[recipeId]/model/comments/use-comment-highlight-result';
@@ -44,6 +45,7 @@ export interface MobileRecipeDetailProps {
   onLoadMoreComments: () => void;
   onToggleCommentLike: (commentId: string) => void;
   onDeleteComment: (commentId: string) => void;
+  onReportComment: (comment: CommentEntity) => void;
   commentHighlight: UseCommentHighlightResult;
   /**
    * The gallery's owner controls, or undefined for everyone else.
@@ -116,6 +118,7 @@ export const MobileRecipeDetail = (props: MobileRecipeDetailProps): React.JSX.El
           onLoadMoreComments={props.onLoadMoreComments}
           onToggleCommentLike={props.onToggleCommentLike}
           onDeleteComment={props.onDeleteComment}
+          onReportComment={props.onReportComment}
           commentHighlight={props.commentHighlight}
         />
       </View>

@@ -28,6 +28,9 @@ import { cookedPhotoOf } from '@domain/cooked-photos/__fixtures__/cooked-photo-o
 import { fakeCookedPhotoRepository } from '@application/__fixtures__/fake-cooked-photo-repository';
 import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
+import { blocksStoreOf } from '@application/__fixtures__/blocks-store-of';
+import { fakeBlockRepository } from '@application/__fixtures__/fake-block-repository';
+import { withName } from '@presentation/base/utils/with-name';
 import { cookedPhotosStoreOf } from '@application/__fixtures__/cooked-photos-store-of';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { CookedPhotosSection } from '@presentation/app/recipes/[recipeId]/body/cooked-photos/cooked-photos-section';
@@ -57,16 +60,19 @@ const userOf = (id: string): UserEntity => {
 const open = async ({ photos = [], userId = 'me', isRecipeOwner = false, isPublished = true }: Scene = {}) => {
   const repo = fakeCookedPhotoRepository(photos);
   const registry = new AssistantActionRegistry();
+  const blocks = fakeBlockRepository();
+  const cookedPhotosStore = cookedPhotosStoreOf(repo);
   const { root } = renderComponent(
     <CookedPhotosSection recipe={recipeEntityOf({ isPublished, moderationStatus: 'approved' })} isRecipeOwner={isRecipeOwner} isGrid={false} />,
     {
-      cookedPhotosStore: cookedPhotosStoreOf(repo),
+      cookedPhotosStore,
+      blocksStore: blocksStoreOf(blocks, (userId) => cookedPhotosStore.getState().removeCook(userId)),
       authStore: authStoreOf(userId === null ? null : userOf(userId)),
       assistantActionRegistry: registry,
     },
   );
   await act(async () => undefined);
-  return { root, repo, registry };
+  return { root, repo, registry, blocks };
 };
 
 const buttonsNamed = (root: ReactTestInstance, label: string): ReactTestInstance[] =>
@@ -179,6 +185,17 @@ describe('CookedPhotosSection', () => {
     expect(repo.report).toHaveBeenCalledWith('recipe-1', 'p1', 'stolen_photo');
     expect(mockSuccessToast).toHaveBeenCalledWith(copy.reported);
     expect(textContent(root)).toContain(copy.emptyTitle);
+  });
+
+  it('blocks the cook from the report sheet and closes the photo', async () => {
+    const { root, blocks } = await open({ photos: [cookedPhotoOf()] });
+    await press(root, 'Photo by Elif K.');
+    await press(root, copy.report);
+    await press(root, withName(t().blocks.block, 'Elif K.'));
+    await press(root, t().blocks.confirm);
+    expect(blocks.block).toHaveBeenCalledWith('cook-1');
+    expect(textContent(root)).toContain(copy.emptyTitle);
+    expect(mockSuccessToast).toHaveBeenCalledWith(withName(t().blocks.blocked, 'Elif K.'));
   });
 
   it('offers a retry when the photos did not load', async () => {

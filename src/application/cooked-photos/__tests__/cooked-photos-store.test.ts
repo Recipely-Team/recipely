@@ -75,4 +75,12 @@ describe('cooked photos store', () => {
     await Promise.all([store.getState().checkEnabled(), store.getState().checkEnabled()]);
     expect(store.getState().enabled).toBe(true);
   });
+
+  it('a blocked cook\'s photos leave the list', async () => {
+    const repo = fakeCookedPhotoRepository([cookedPhotoOf({ id: 'a', cookId: 'gone' }), cookedPhotoOf({ id: 'b' })]);
+    const store = cookedPhotosStoreOf(repo);
+    await store.getState().load('r1');
+    store.getState().removeCook('gone');
+    expect(store.getState().byRecipe['r1']).toMatchObject({ total: 1, items: [expect.objectContaining({ id: 'b' })] });
+  });
 });

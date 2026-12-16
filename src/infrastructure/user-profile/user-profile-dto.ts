@@ -19,6 +19,8 @@ export interface UserProfileDto {
   followerCount?: number;
   followingCount?: number;
   isFollowedByMe?: boolean;
+  /** Optional because a backend older than blocking does not send it; that reads as not blocked. */
+  isBlockedByMe?: boolean;
   joinedAt: string;
   /**
    * The approved creator tags, one per platform, Instagram first; `[]` for

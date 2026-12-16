@@ -7,6 +7,7 @@ import { type Href, useLocalSearchParams, usePathname, useRouter } from 'expo-ro
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useGoBackOrHome } from '@presentation/base/hooks/navigation/use-go-back-or-home';
 import { useGuestGate } from '@presentation/base/hooks/auth/use-guest-gate';
+import { useCommentReport } from '@presentation/app/recipes/[recipeId]/hooks/comments/use-comment-report';
 import { useRecipeComments } from '@presentation/app/recipes/[recipeId]/hooks/comments/use-recipe-comments';
 import { useScrollToEndOnKeyboard } from '@presentation/app/recipes/[recipeId]/hooks/use-scroll-to-end-on-keyboard';
 import { useRecipeAuthor } from '@presentation/app/recipes/[recipeId]/hooks/use-recipe-author';
@@ -113,6 +114,7 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const revealCommentInput = useScrollToEndOnKeyboard(scrollViewRef);
   const comments = useRecipeComments({ recipeId, userId, requestGate });
+  const commentReport = useCommentReport(recipeId, requestGate);
 
   const onConfirmDelete = async (): Promise<void> => {
     setDeleteError(null);
@@ -129,7 +131,6 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
     }
   };
 
-
   const handleToggleSave = useCallback(async () => {
     if (isLoading || !userId) return;
     const failure = isSaved
@@ -141,8 +142,6 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
       dmArrivalStore.getState().saved(recipeId);
     }
   }, [isSaved, isLoading, recipeId, userId, favoritesStore, dmArrivalStore]);
-
-
 
   const onToggleLike = (): void =>
     requestGate(() => {
@@ -276,6 +275,7 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
     onLoadMoreComments: comments.onLoadMoreComments,
     onToggleCommentLike: comments.onToggleCommentLike,
     onDeleteComment: comments.removal.request,
+    commentReport,
     commentDeletePending: comments.removal.pendingId !== null,
     onConfirmDeleteComment: comments.removal.confirm,
     onCancelDeleteComment: comments.removal.cancel,

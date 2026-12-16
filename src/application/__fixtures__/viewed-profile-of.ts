@@ -5,7 +5,7 @@ import type { ViewedUserProfile } from '@domain/user-profile/viewed-user-profile
 /** An approved Instagram creator's profile as a viewer sees it. */
 export const viewedProfileOf = (
   id: string,
-  standing: { followerCount?: number; isFollowedByMe?: boolean } = {},
+  standing: { followerCount?: number; isFollowedByMe?: boolean; isBlockedByMe?: boolean } = {},
 ): ViewedUserProfile => {
   const tag = CreatorTag.create('instagram', `chef_${id.replace(/[^a-z0-9]/gi, '_')}`);
   if (!tag.ok) throw new Error('fixture creator tag invalid');
@@ -25,5 +25,6 @@ export const viewedProfileOf = (
     profile: profile.value,
     followerCount: standing.followerCount ?? 12400,
     isFollowedByMe: standing.isFollowedByMe ?? false,
+    isBlockedByMe: standing.isBlockedByMe ?? false,
   };
 };
