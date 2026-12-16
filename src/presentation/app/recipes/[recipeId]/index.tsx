@@ -103,6 +103,7 @@ export const RecipeDetailScreen = (): React.JSX.Element => {
         commentDeletePending={vm.commentDeletePending}
         onConfirmDeleteComment={vm.onConfirmDeleteComment}
         onCancelDeleteComment={vm.onCancelDeleteComment}
+        commentReport={vm.commentReport}
         showDeleteSheet={vm.showDeleteSheet}
         deleteError={vm.deleteError}
         isDeleting={vm.isDeleting}

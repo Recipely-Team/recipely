@@ -46,6 +46,8 @@ export const RoutePaths = {
   /** Edit Profile scrolled to its creator account section — where a claim decision is acted on. */
   editProfileCreatorAccount: `/edit-profile?section=${EditProfileSection.CreatorAccount}`,
   settings: '/settings',
+  /** The people the viewer blocked (an account page, not crawlable content). */
+  blocked: '/blocked',
   premium: '/premium',
   chef: '/chef',
   /** Instagram automations: the creator's comment-to-DM rules. */

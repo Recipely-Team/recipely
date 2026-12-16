@@ -23,6 +23,10 @@ export class CookedPhotoEntity extends BaseEntity<CookedPhotoEntityProps> {
     return this.props.url;
   }
 
+  get cookId(): string {
+    return this.props.cookId;
+  }
+
   get cookDisplayName(): string {
     return this.props.cookDisplayName;
   }

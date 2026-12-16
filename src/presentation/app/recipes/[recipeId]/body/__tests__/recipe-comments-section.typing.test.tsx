@@ -32,6 +32,7 @@ const render = () => {
         onLoadMoreComments={() => undefined}
         onToggleCommentLike={() => undefined}
         onDeleteComment={() => undefined}
+        onReportComment={() => undefined}
         commentHighlight={highlight}
       />
     );

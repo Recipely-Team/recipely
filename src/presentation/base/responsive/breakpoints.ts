@@ -42,6 +42,7 @@ export const WEB_CONTENT_MAX_WIDTH = {
   creatorProfile: 980,
   notifications: 720,
   shoppingList: 720,
+  blocked: 720,
   /** The chef's wardrobe: preview column plus a four-across grid. */
   chef: 1080,
   /** The Games hub: two columns of game cards. */

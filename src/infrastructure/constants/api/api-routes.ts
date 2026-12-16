@@ -31,6 +31,8 @@ export const ApiRoutes = {
     favorites: '/me/favorites',
     likes: '/me/likes',
     recipes: '/me/recipes',
+    /** The people the viewer blocked. */
+    blocks: '/me/blocks',
     /** The signed-in user's creator claims: PUT `{ platform, handle }` to request one. */
     creator: '/me/creator',
     /** GET the chef to draw (premium items swapped once premium lapses), PUT a new look. */
@@ -110,6 +112,8 @@ export const ApiRoutes = {
       `/recipes/${encodeURIComponent(recipeId)}/comments/${encodeURIComponent(commentId)}`,
     commentLike: (recipeId: string, commentId: string): string =>
       `/recipes/${encodeURIComponent(recipeId)}/comments/${encodeURIComponent(commentId)}/like`,
+    commentReport: (recipeId: string, commentId: string): string =>
+      `/recipes/${encodeURIComponent(recipeId)}/comments/${encodeURIComponent(commentId)}/report`,
     cookedPhotos: (recipeId: string): string => `/recipes/${encodeURIComponent(recipeId)}/cooked-photos`,
     cookedPhoto: (recipeId: string, photoId: string): string =>
       `/recipes/${encodeURIComponent(recipeId)}/cooked-photos/${encodeURIComponent(photoId)}`,
@@ -124,6 +128,8 @@ export const ApiRoutes = {
     recipes: (userId: string): string => `/users/${encodeURIComponent(userId)}/recipes`,
     /** POST to follow, DELETE to stop following (auth). */
     follow: (userId: string): string => `/users/${encodeURIComponent(userId)}/follow`,
+    /** POST to block, DELETE to unblock (auth). */
+    block: (userId: string): string => `/users/${encodeURIComponent(userId)}/block`,
   },
   feedback: '/feedback',
   /** The admin panel's on/off overrides of the app's feature flags; open to guests. */

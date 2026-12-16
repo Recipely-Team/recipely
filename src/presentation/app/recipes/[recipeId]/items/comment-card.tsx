@@ -15,6 +15,7 @@ import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, avatarSizes, borderWidths, opacities, targetSizes } from '@presentation/base/theme';
 import { formatTimeAgo } from '@presentation/base/utils/format-time-ago';
+import { withName } from '@presentation/base/utils/with-name';
 import { useTranslations } from '@presentation/i18n';
 import type { CommentNodeType } from '@presentation/app/recipes/[recipeId]/model/comments/comment-node';
 import { ValueConstants } from '@core/constants';
@@ -31,6 +32,8 @@ export interface CommentCardProps {
   canLike: boolean;
   onToggleLike: () => void;
   onDelete?: () => void;
+  /** Opens "report or block" on someone else's comment. */
+  onReport?: () => void;
   /** When true the card flashes a primary tint once, then settles back. */
   highlighted?: boolean;
   /** Registers the card's root node so a deep link can scroll to it. */
@@ -43,7 +46,7 @@ const FLASH_IN_MS = 220;
 const FLASH_HOLD_MS = 700;
 const FLASH_OUT_MS = 900;
 
-/** Displays a single recipe comment: author avatar, name, relative time, body, and an owner-only delete button. */
+/** Displays a single recipe comment: author avatar, name, relative time, body, and one action: the writer deletes it, anyone else reports it. */
 export const CommentCard = ({
   body,
   authorDisplayName,
@@ -55,6 +58,7 @@ export const CommentCard = ({
   canLike,
   onToggleLike,
   onDelete,
+  onReport,
   highlighted = false,
   nodeRef,
 }: CommentCardProps): React.JSX.Element => {
@@ -105,11 +109,21 @@ export const CommentCard = ({
             accessibilityRole="button"
             accessibilityLabel={t.comments.delete}
             hitSlop={spacing.sm}
-            style={styles.deleteBtn}
+            style={styles.actionBtn}
           >
             <Ionicons name="trash-outline" size={iconSizes.md} color={colors.danger} />
           </Pressable>
-        ) : null}
+        ) : (
+          <Pressable
+            onPress={onReport}
+            accessibilityRole="button"
+            accessibilityLabel={withName(t.blocks.commentOptions, authorDisplayName)}
+            hitSlop={spacing.sm}
+            style={styles.actionBtn}
+          >
+            <Ionicons name="ellipsis-horizontal" size={iconSizes.lg} color={colors.textMuted} />
+          </Pressable>
+        )}
       </View>
       <ThemedText variant="body" style={styles.bodyText}>
         {body}
@@ -170,7 +184,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     minHeight: targetSizes.min,
   },
-  deleteBtn: {
+  actionBtn: {
     minWidth: targetSizes.min,
     minHeight: targetSizes.min,
     alignItems: 'center',

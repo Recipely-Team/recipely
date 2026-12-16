@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Modal, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { CookedPhotoReportReason } from '@domain/cooked-photos/cooked-photo-report-reason';
 import type { CookedPhotoEntity } from '@domain/cooked-photos/cooked-photo-entity';
 import { MediaType } from '@domain/recipes/media/media-type';
 import { isWeb } from '@infrastructure/constants/platform';
@@ -19,7 +20,8 @@ import { PhotoArrows } from '@presentation/app/recipes/[recipeId]/items/media/ph
 import { PhotoPager } from '@presentation/app/recipes/[recipeId]/items/media/photo-pager';
 import { cookedPhotoSizes } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-sizes';
 import { fillPhotoPosition } from '@presentation/app/recipes/[recipeId]/model/photos/fill-photo-position';
-import { ReportCookedPhotoSheet } from '@presentation/app/recipes/[recipeId]/sheets/cooked-photos/report-cooked-photo-sheet';
+import { reportReasonLabel } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/report-reason-label';
+import { ReportSheet } from '@presentation/app/recipes/[recipeId]/sheets/report/report-sheet';
 import { useTranslations } from '@presentation/i18n';
 import { ValueConstants } from '@core/constants';
 
@@ -38,6 +40,7 @@ export interface CookedPhotoViewerProps {
 
 /** Photos left before the end at which the next page is asked for. */
 const LOAD_AHEAD = 2;
+const REASONS = Object.values(CookedPhotoReportReason);
 
 /**
  * The cooked photos one at a time: full screen on a phone, a centred dialog on
@@ -45,7 +48,7 @@ const LOAD_AHEAD = 2;
  *
  * @remarks
  * - **One action per viewer**: their own photo is deleted, a photo on their
- *   recipe is removed, anyone else's is reported.
+ *   recipe is removed, anyone else's is reported (or its cook blocked).
  * - **The confirm and report sheets live inside this modal**, because iOS only
  *   presents a second modal from the one in front.
  */
@@ -59,6 +62,8 @@ export const CookedPhotoViewer = (props: CookedPhotoViewerProps): React.JSX.Elem
   const [active, setActive] = useState(props.initialIndex);
   const [frame, setFrame] = useState({ width: ValueConstants.zero, height: ValueConstants.zero });
   const [isAsking, setAsking] = useState(false);
+  // Keys the report sheet, so every opening starts on the reasons.
+  const [opening, setOpening] = useState<number>(ValueConstants.zero);
   const removal = useCookedPhotoRemoval(recipeId, onClose);
 
   const current = Math.min(active, photos.length - ValueConstants.one);
@@ -78,7 +83,10 @@ export const CookedPhotoViewer = (props: CookedPhotoViewerProps): React.JSX.Elem
   const actionLabel = isOwn ? t.cookedPhotos.delete : isRecipeOwner ? t.cookedPhotos.remove : t.cookedPhotos.report;
   const onAction = (): void => {
     if (!canTakeDown && userId === null) props.onSignInToReport();
-    else setAsking(true);
+    else {
+      setOpening((n) => n + ValueConstants.one);
+      setAsking(true);
+    }
   };
   const stopAsking = (): void => {
     if (removal.isBusy) return;
@@ -144,11 +152,16 @@ export const CookedPhotoViewer = (props: CookedPhotoViewerProps): React.JSX.Elem
           onClose={stopAsking}
         />
       ) : (
-        <ReportCookedPhotoSheet
+        <ReportSheet
+          key={opening}
           visible={isAsking}
+          title={t.cookedPhotos.reportTitle}
+          options={REASONS.map((reason) => ({ reason, label: reportReasonLabel(t, reason) }))}
+          personName={photo.cookDisplayName}
           isBusy={removal.isBusy}
           error={removal.error}
           onSend={(reason) => void removal.report(photo.id, reason)}
+          onBlock={() => void removal.blockCook(photo)}
           onClose={stopAsking}
         />
       )}

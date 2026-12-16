@@ -2,8 +2,11 @@ import { StyleSheet, View } from 'react-native';
 import { StoreStatus } from '@application/store/store-status';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
+import { spacing } from '@presentation/base/theme';
+import { withName } from '@presentation/base/utils/with-name';
 import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsive-container';
 import { PageTitle } from '@presentation/base/widgets/head/page-title';
+import { ConfirmSheet } from '@presentation/base/widgets/sheets/confirm-sheet';
 import { SignInPromptSheet } from '@presentation/base/widgets/sheets/sign-in-prompt-sheet';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { useAssistantScreenContent } from '@presentation/base/hooks/assistant/use-assistant-screen-content';
@@ -55,10 +58,30 @@ export const CreatorProfileScreen = (): React.JSX.Element => {
         <CreatorsPageHeader
           onBack={vm.onBack}
           backLabel={t.creators.backToChefs}
-          trailing={loaded !== null ? <CreatorsRoundButton icon="share-outline" label={t.creators.share} onPress={vm.onShare} /> : null}
+          trailing={
+            loaded === null ? null : (
+              <View style={styles.actions}>
+                <CreatorsRoundButton icon="share-outline" label={t.creators.share} onPress={vm.onShare} />
+                {vm.isOwnProfile || loaded.isBlockedByMe ? null : (
+                  <CreatorsRoundButton icon="ellipsis-horizontal" label={withName(t.blocks.block, name)} onPress={vm.block.ask} />
+                )}
+              </View>
+            )
+          }
         />
         <CreatorProfileBody vm={vm} scrollable={scrollable} />
       </ResponsiveContainer>
+      <ConfirmSheet
+        visible={vm.block.isAsking}
+        title={withName(t.blocks.question, name)}
+        message={t.blocks.body}
+        confirmLabel={t.blocks.confirm}
+        destructive
+        loading={vm.block.isBusy}
+        error={vm.block.error}
+        onConfirm={vm.block.confirm}
+        onClose={vm.block.close}
+      />
       <SignInPromptSheet visible={vm.promptVisible} onClose={vm.onClosePrompt} onSignIn={vm.onGoToSignIn} message={vm.promptMessage} />
     </View>
   );
@@ -66,6 +89,7 @@ export const CreatorProfileScreen = (): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   root: { flex: ValueConstants.one },
+  actions: { flexDirection: 'row', gap: spacing.sm },
 });
 
 export default CreatorProfileScreen;

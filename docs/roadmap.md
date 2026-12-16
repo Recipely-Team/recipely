@@ -236,8 +236,21 @@ assistant's word is `addCookedPhoto`.
 **Left before it is turned on:** the backend in production (it has a migration), one real photo
 through the dev server's check, a look on a real phone, then the flag to `On`.
 
-**Open:** comments still have no report button and nobody can block another user. Apple asks for both
-on user content (guideline 1.2).
+## 18. Report a comment, block a person
+
+**Status:** `built, not released` — app and backend, December 2026. No flag.
+
+**What:** a reader reports someone else's comment, or blocks the person. Apple asks for both on user
+content (guideline 1.2).
+
+**How it works:** a report hides the comment from the reporter at once and queues it in the admin
+panel, where keeping or removing it closes every open report. A block works both ways: neither sees
+the other's comments, photos, recipes in lists, creator card or notifications, and follows end. The
+blocked person is not told, and cannot comment on, add a photo to or follow the other. Recipe links
+still open, because guests can open them too. Profile → Blocked people takes it back.
+
+**Left before a release:** the backend in production first (it has a migration); without it the new
+buttons answer with an error.
 
 ## Adding to this file
 

@@ -158,4 +158,11 @@ describe('CommentRepository.listByRecipe — like mapping', () => {
 
     expect(calls[0]!.url).toBe('/recipes/recipe%2F3%20a/comments');
   });
+
+  it('reports a comment with the reason the backend reads', async () => {
+    const { http, calls } = makeHttp(ok(undefined));
+    const result = await new CommentRepository(http).report('r/1', 'c/1', 'harassment');
+    expect(result.ok).toBe(true);
+    expect(calls[0]).toMatchObject({ method: 'POST', url: '/recipes/r%2F1/comments/c%2F1/report', data: { reason: 'harassment' } });
+  });
 });

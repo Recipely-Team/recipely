@@ -15,6 +15,7 @@ import { useGuestGate } from '@presentation/base/hooks/auth/use-guest-gate';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { getLocale, useTranslations } from '@presentation/i18n';
 import { useCreatorsBack } from '@presentation/app/creators/[userId]/hooks/use-creators-back';
+import { useCreatorBlock } from '@presentation/app/creators/[userId]/hooks/use-creator-block';
 import { useShareCreator } from '@presentation/app/creators/[userId]/hooks/use-share-creator';
 import { formatCompactCount } from '@presentation/base/utils/format-compact-count';
 import { CreatorProfileMetrics } from '@presentation/app/creators/[userId]/model/creator-profile-metrics';
@@ -57,6 +58,7 @@ export const useCreatorProfile = (): UseCreatorProfileResult => {
   const toggleFollow = useStore(creatorProfileStore, (s) => s.toggleFollow);
   const viewerId = useSignedInUserId();
   const { promptVisible, promptMessage, requestGate, closePrompt } = useGuestGate(viewerId);
+  const block = useCreatorBlock(profileState.status === StoreStatus.Loaded ? profileState.viewed.profile : null, requestGate);
   const [isPullRefreshing, setPullRefreshing] = useState(false);
 
   useFocusEffect(
@@ -84,6 +86,7 @@ export const useCreatorProfile = (): UseCreatorProfileResult => {
     // The address may be a handle: compare against the id the profile came back with.
     isOwnProfile: viewerId !== null && profileState.status === StoreStatus.Loaded && viewerId === profileState.viewed.profile.id,
     isFollowPending,
+    block,
     isPullRefreshing,
     gridColumns,
     onToggleSave: (id) => requestGate(() => void toggleSave(id), t.recipes.signInToSave),

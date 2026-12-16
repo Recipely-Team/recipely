@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useRouter } from 'expo-router';
+import { RoutePaths } from '@presentation/base/constants';
 import { useDeleteAccount } from '@presentation/base/hooks/auth/use-delete-account';
 import { isWeb } from '@infrastructure/constants/platform';
 import { StyleSheet, View, Linking } from 'react-native';
@@ -48,6 +50,8 @@ export const ProfileSettingsSections = ({ signOut, isWide }: ProfileSettingsSect
   const { themeId, preference, setThemeId, setPreference, colors } = useTheme();
 
   const language = useLocale() as 'en' | 'tr';
+  const router = useRouter();
+  const openBlocked = (): void => router.push(RoutePaths.blocked);
   const [isFeedbackOpen, setFeedbackOpen] = useState(false);
   const deleteAccountFlow = useDeleteAccount();
 
@@ -73,6 +77,7 @@ export const ProfileSettingsSections = ({ signOut, isWide }: ProfileSettingsSect
           themeId={themeId}
           onSetThemeId={setThemeId}
           onSendFeedback={() => setFeedbackOpen(true)}
+          onOpenBlocked={openBlocked}
           onDeleteAccount={deleteAccountFlow.open}
         />
       ) : (
@@ -103,6 +108,12 @@ export const ProfileSettingsSections = ({ signOut, isWide }: ProfileSettingsSect
 
           <SectionHeader title={t.settings.account} />
           <View style={[styles.group, { backgroundColor: colors.cardBackground }]}>
+            <SettingsRow
+              icon="person-remove-outline"
+              label={t.blocks.title}
+              onPress={openBlocked}
+            />
+            <View style={[styles.rowSeparator, { backgroundColor: colors.border }]} />
             <SettingsRow
               icon="log-out-outline"
               label={t.settings.signOut}

@@ -15,7 +15,7 @@ const viewedOf = (followerCount: number, isFollowedByMe: boolean): ViewedUserPro
     creatorTags: [],
   });
   if (!profile.ok) throw new Error('fixture profile invalid');
-  return { profile: profile.value, followerCount, isFollowedByMe };
+  return { profile: profile.value, followerCount, isFollowedByMe, isBlockedByMe: false };
 };
 
 describe('withFollowing', () => {

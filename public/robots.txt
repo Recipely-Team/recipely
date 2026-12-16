@@ -31,6 +31,7 @@ Disallow: /automations/edit
 Disallow: /automations/activity
 Disallow: /automations/stats
 Disallow: /shopping-list
+Disallow: /blocked
 Disallow: /instagram-connected
 
 # Authoring flows: wait screens and wizards.

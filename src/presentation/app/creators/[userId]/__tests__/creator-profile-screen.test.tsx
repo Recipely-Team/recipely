@@ -13,6 +13,8 @@ import { GetViewedUserProfileUseCase } from '@application/user-profile/get-viewe
 import { ListUserRecipesUseCase } from '@application/user-profile/recipes/list-user-recipes-use-case';
 import { SetFollowingUseCase } from '@application/user-profile/follow/set-following-use-case';
 import { FakeUserProfileRepository } from '@application/__fixtures__/fake-user-profile-repository';
+import { blocksStoreOf } from '@application/__fixtures__/blocks-store-of';
+import { fakeBlockRepository } from '@application/__fixtures__/fake-block-repository';
 import { recipePageOf } from '@application/__fixtures__/recipe-page-of';
 import { viewedProfileOf } from '@application/__fixtures__/viewed-profile-of';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
@@ -59,12 +61,14 @@ const renderScreen = async (viewer: UserEntity | null, standing: { followerCount
     listUserRecipes: new ListUserRecipesUseCase(repo),
     setFollowing: new SetFollowingUseCase(repo),
   });
-  const rendered = renderComponent(<CreatorProfileScreen />, { ...savedStores(), creatorProfileStore, authStore: authStoreOf(viewer) });
+  const blocks = fakeBlockRepository();
+  const blocksStore = blocksStoreOf(blocks, (userId, isBlocked) => creatorProfileStore.getState().applyBlock(userId, isBlocked));
+  const rendered = renderComponent(<CreatorProfileScreen />, { ...savedStores(), blocksStore, creatorProfileStore, authStore: authStoreOf(viewer) });
   await act(async () => {
     await Promise.resolve();
     await Promise.resolve();
   });
-  return { ...rendered, repo };
+  return { ...rendered, repo, blocks };
 };
 
 const followButton = (root: ReactTestInstance): ReactTestInstance =>
@@ -137,5 +141,22 @@ describe('CreatorProfileScreen — follow', () => {
     const { root } = await renderScreen(userOf('u-1'), { followerCount: 12, isFollowedByMe: false });
 
     expect(() => followButton(root)).toThrow();
+  });
+
+  it('blocks the creator after the question: Unblock replaces Follow, and unblocking brings it back', async () => {
+    const { root, blocks } = await renderScreen(userOf('viewer'), { followerCount: 12, isFollowedByMe: true });
+    const named = (label: string): ReactTestInstance | undefined =>
+      root.findAll((node) => node.props['accessibilityLabel'] === label && typeof node.props['onPress'] === 'function').at(-1);
+
+    await press(named(t().blocks.block.replace('{name}', 'Creator u-1'))!);
+    expect(blocks.block).not.toHaveBeenCalled();
+    await press(named(t().blocks.confirm)!);
+    expect(blocks.block).toHaveBeenCalledWith('u-1');
+    expect(textContent(root)).toContain(t().blocks.youBlocked.replace('{name}', 'Creator u-1'));
+    expect(textContent(root)).not.toContain(t().creators.following);
+
+    await press(named(t().blocks.unblockName.replace('{name}', 'Creator u-1'))!);
+    expect(blocks.unblock).toHaveBeenCalledWith('u-1');
+    expect(textContent(root)).toContain(t().creators.follow);
   });
 });

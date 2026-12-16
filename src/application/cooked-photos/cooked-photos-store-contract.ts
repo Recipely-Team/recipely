@@ -16,6 +16,8 @@ export interface CookedPhotosStore {
   remove(recipeId: string, photoId: string): Promise<Failure | null>;
   /** On success the photo leaves the reporter's list. */
   report(recipeId: string, photoId: string, reason: CookedPhotoReportReasonType): Promise<Failure | null>;
+  /** Takes a blocked person's photos out of every loaded list. */
+  removeCook(userId: string): void;
   /** Drops every list. Called when the session ends: lists leave out what the viewer reported. */
   clear(): void;
 }

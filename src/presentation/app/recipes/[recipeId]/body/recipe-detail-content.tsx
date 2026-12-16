@@ -53,6 +53,7 @@ export const RecipeDetailContent = ({
           onLoadMoreComments={vm.onLoadMoreComments}
           onToggleCommentLike={vm.onToggleCommentLike}
           onDeleteComment={vm.onDeleteComment}
+          onReportComment={vm.commentReport.request}
           commentHighlight={commentHighlight}
         />
       ) : (
@@ -81,6 +82,7 @@ export const RecipeDetailContent = ({
           onLoadMoreComments={vm.onLoadMoreComments}
           onToggleCommentLike={vm.onToggleCommentLike}
           onDeleteComment={vm.onDeleteComment}
+          onReportComment={vm.commentReport.request}
           photos={ownerPhotoControls}
           commentHighlight={commentHighlight}
         />

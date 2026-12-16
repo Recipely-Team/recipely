@@ -178,6 +178,9 @@ const makeSavedRecipesStore = () =>
 /** The user's own recipes; a change to it means the feed may be missing a just-published recipe. */
 const ownRecipes = create<{ version: number }>(() => ({ version: 0 }));
 
+/** Blocks taken and lifted; a change means the feed may hold someone who should be gone. */
+const blocks = create<{ changes: number }>(() => ({ changes: 0 }));
+
 /** The viewer the feed hook reads; a test signs in by setting it. Reset before each test. */
 const viewer = makeAuthStore();
 beforeEach(() => viewer.setState({ state: { status: 'unauthenticated' } } as unknown as AuthStore));
@@ -190,6 +193,7 @@ const makeStores = (recipeListStore: StoreApi<RecipeListStore>): ApplicationStor
     savedRecipesStore: makeSavedRecipesStore(),
     loadFavoritesUseCase: { execute: jest.fn().mockResolvedValue(ok([])) },
     myRecipesStore: ownRecipes,
+    blocksStore: blocks,
   }) as unknown as ApplicationStores;
 
 /** One render of the hook: the spinner flag next to what the store reports. */
@@ -828,6 +832,23 @@ describe('useRecipeList — pull-to-refresh spinner and load parameters', () => 
     await mountLoaded(execute);
     execute.mockReturnValueOnce(Promise.resolve(ok(recipePageOf([makeRecipe('mine')]))));
     act(() => ownRecipes.setState((st) => ({ version: st.version + 1 })));
+    now.mockReturnValue(loadedAt + 1_000);
+
+    try {
+      await refocus();
+      expect(execute).toHaveBeenCalledTimes(2);
+    } finally {
+      now.mockRestore();
+    }
+  });
+
+  it('refetches at once on focus after the user blocked someone, however fresh the feed', async () => {
+    const execute = jest.fn();
+    const loadedAt = Date.now();
+    const now = jest.spyOn(Date, 'now').mockReturnValue(loadedAt);
+    await mountLoaded(execute);
+    execute.mockReturnValueOnce(Promise.resolve(ok(recipePageOf([makeRecipe('r2')]))));
+    act(() => blocks.setState((st) => ({ changes: st.changes + 1 })));
     now.mockReturnValue(loadedAt + 1_000);
 
     try {

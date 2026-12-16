@@ -89,6 +89,7 @@ export const configureCookedPhotosStore = (deps: CookedPhotosStoreDeps): StoreAp
         if (isCurrent()) loaderFor(recipeId).removeItem(photoId);
         return null;
       },
+      removeCook: (userId) => loaders.forEach((loader) => loader.removeWhere((photo) => photo.isCookedBy(userId))),
       clear: () => {
         isSessionCurrent = sessions.start();
         loaders.forEach((loader) => loader.reset());

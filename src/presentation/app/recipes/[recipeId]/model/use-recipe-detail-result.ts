@@ -1,4 +1,5 @@
 import { type StateViewStatus } from '@presentation/app/recipes/[recipeId]/model/state-view-status';
+import type { useCommentReport } from '@presentation/app/recipes/[recipeId]/hooks/comments/use-comment-report';
 import type { RecipeAuthorState } from '@presentation/app/recipes/[recipeId]/model/author/recipe-author-state';
 import type { Failure } from '@presentation/base/types';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
@@ -57,6 +58,8 @@ export interface UseRecipeDetailResult {
   onToggleCommentLike: (commentId: string) => void;
   /** Asks before deleting: opens the confirm sheet for that comment. */
   onDeleteComment: (commentId: string) => void;
+  /** The "report or block" sheet of someone else's comment. */
+  commentReport: ReturnType<typeof useCommentReport>;
   /** True while the "Delete this comment?" sheet is open. */
   commentDeletePending: boolean;
   onConfirmDeleteComment: () => void;

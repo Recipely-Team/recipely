@@ -10,6 +10,7 @@ import { spacing, radii, fontSizes, fontWeights, letterSpacings, iconSizes, cont
 import { useTranslations } from '@presentation/i18n';
 import type { UseCommentHighlightResult } from '@presentation/app/recipes/[recipeId]/model/comments/use-comment-highlight-result';
 import type { RecipeCommentsState } from '@application/comments/list/recipe-comments-state';
+import type { CommentEntity } from '@domain/comments/comment-entity';
 import { ValueConstants } from '@core/constants';
 import { useCommentDraft } from '@presentation/app/recipes/[recipeId]/hooks/comments/use-comment-draft';
 
@@ -21,6 +22,7 @@ export interface WebRecipeDetailCommentsProps {
   onLoadMore: () => void;
   onToggleCommentLike: (commentId: string) => void;
   onDeleteComment: (commentId: string) => void;
+  onReportComment: (comment: CommentEntity) => void;
   commentHighlight: UseCommentHighlightResult;
 }
 
@@ -41,6 +43,7 @@ export const WebRecipeDetailComments = ({
   onLoadMore,
   onToggleCommentLike,
   onDeleteComment,
+  onReportComment,
   commentHighlight,
 }: WebRecipeDetailCommentsProps): React.JSX.Element => {
   const t = useTranslations();
@@ -111,6 +114,7 @@ export const WebRecipeDetailComments = ({
               canLike
               onToggleLike={() => onToggleCommentLike(comment.id)}
               onDelete={() => onDeleteComment(comment.id)}
+              onReport={() => onReportComment(comment)}
               highlighted={comment.id === commentHighlight.highlightedCommentId}
               nodeRef={
                 comment.id === commentHighlight.targetCommentId

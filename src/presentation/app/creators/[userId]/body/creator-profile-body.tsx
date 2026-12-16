@@ -38,7 +38,7 @@ const keyOf = (cell: GridCell): string => cell.id;
 /**
  * The creator page below its top bar, by profile state: a spinner, the error
  * with a retry, or the page — summary on top, recipe grid under it, paging as
- * it scrolls and pull-to-refresh throughout.
+ * it scrolls and pull-to-refresh throughout. Someone the viewer blocked has no grid.
  */
 export const CreatorProfileBody = ({ vm, scrollable }: CreatorProfileBodyProps): React.JSX.Element => {
   const t = useTranslations();
@@ -48,10 +48,12 @@ export const CreatorProfileBody = ({ vm, scrollable }: CreatorProfileBodyProps):
   const rowGap = isExpanded ? CreatorProfileMetrics.gapExpanded : CreatorProfileMetrics.rowGap;
   const columnGap = isExpanded ? CreatorProfileMetrics.gapExpanded : CreatorProfileMetrics.columnGap;
 
+  const isBlocked = profileState.status === StoreStatus.Loaded && profileState.viewed.isBlockedByMe;
   const cells = useMemo<GridCell[]>(() => {
+    if (isBlocked) return [];
     const short = (gridColumns - (vm.recipes.length % gridColumns)) % gridColumns;
     return [...vm.recipes, ...Array.from({ length: short }, (_, index) => ({ filler: true as const, id: `filler-${index}` }))];
-  }, [vm.recipes, gridColumns]);
+  }, [vm.recipes, gridColumns, isBlocked]);
 
   const renderItem = useCallback(
     ({ item }: { item: GridCell }) =>
@@ -100,7 +102,7 @@ export const CreatorProfileBody = ({ vm, scrollable }: CreatorProfileBodyProps):
       renderItem={renderItem}
       ListHeaderComponent={<CreatorProfileSummary viewed={profileState.viewed} vm={vm} />}
       ListEmptyComponent={
-        recipesState.status === StoreStatus.Loaded || recipesState.status === StoreStatus.Error ? (
+        isBlocked ? undefined : recipesState.status === StoreStatus.Loaded || recipesState.status === StoreStatus.Error ? (
           <SizedText size={fontSizes.body} color={colors.textSubtle} style={styles.note}>
             {emptyNote}
           </SizedText>

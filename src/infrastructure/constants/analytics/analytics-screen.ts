@@ -40,6 +40,7 @@ export const AnalyticsScreen = {
   editProfile: 'EditProfileScreen',
   automations: 'AutomationsScreen',
   shoppingList: 'ShoppingListScreen',
+  blocked: 'BlockedPeopleScreen',
   automationEdit: 'AutomationEditScreen',
   automationActivity: 'AutomationActivityScreen',
   creatorStats: 'CreatorStatsScreen',
