@@ -41,6 +41,8 @@ export interface BottomSheetProps {
    * same-direction scroll view never virtualises and never reaches its end.
    */
   scrollsItself?: boolean;
+  /** Change it when the body turns into something else, so the new content starts at its top. */
+  contentKey?: string;
   children: ReactNode;
 }
 
@@ -73,6 +75,7 @@ export const BottomSheet = ({
   footer,
   dialogMaxWidth,
   scrollsItself = false,
+  contentKey,
   children,
 }: BottomSheetProps): React.JSX.Element => {
   const t = useTranslations();
@@ -141,6 +144,7 @@ export const BottomSheet = ({
             <View style={[styles.scroll, styles.content]}>{children}</View>
           ) : (
             <ScrollView
+              key={contentKey}
               style={styles.scroll}
               contentContainerStyle={styles.content}
               showsVerticalScrollIndicator={false}

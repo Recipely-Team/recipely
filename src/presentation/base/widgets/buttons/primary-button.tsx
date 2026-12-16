@@ -3,6 +3,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, controlSizes, opacities } from '@presentation/base/theme';
+import { ValueConstants } from '@core/constants';
 
 export interface PrimaryButtonProps {
   label: string;
@@ -41,7 +42,7 @@ export const PrimaryButton = ({
         {loading ? (
           <ActivityIndicator color={colors.primaryText} />
         ) : (
-          <ThemedText variant="subtitle" style={{ color: colors.primaryText }}>
+          <ThemedText variant="subtitle" style={[styles.label, { color: colors.primaryText }]}>
             {label}
           </ThemedText>
         )}
@@ -64,4 +65,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  label: { flexShrink: ValueConstants.one, textAlign: 'center' },
 });
