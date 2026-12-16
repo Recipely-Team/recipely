@@ -76,19 +76,4 @@ struct RecipelyAskIntent: AppIntent, ForegroundContinuableIntent {
   private static var openingApp: IntentDialog {
     IntentDialog(LocalizedStringResource("Opening Recipely.", table: "RecipelyIntents"))
   }
-
-  private func comeForward(running invocationId: String) async throws {
-    do {
-      if #available(iOS 26.0, *) {
-        try await continueInForeground(alwaysConfirm: false)
-      } else {
-        try await requestToContinueInForeground()
-      }
-    } catch {
-      RecipelyRequest.withdraw(invocationId)
-      throw error
-    }
-    // The user said yes: only now may a running app act on the request.
-    RecipelyRequest.announce(invocationId)
-  }
 }

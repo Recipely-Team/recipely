@@ -97,9 +97,11 @@ const localeCodes = fs
   .map((name) => name.replace(/\.ts$/, ''))
   .sort();
 
-const swiftPhrases = [
-  ...fs.readFileSync(SWIFT, 'utf8').matchAll(/phrases:\s*\["([^"]*)\\\(\.applicationName\)([^"]*)"\]/g),
-].map((m) => `${m[1]}${APP_TOKEN}${m[2]}`);
+// One array per shortcut, one or more wordings in it. Every literal is taken, so a
+// wording without the application name fails below instead of being skipped.
+const swiftPhrases = [...fs.readFileSync(SWIFT, 'utf8').matchAll(/phrases:\s*\[([^\]]*)\]/g)].flatMap((block) =>
+  [...block[1].matchAll(/"([^"]*)"/g)].map((m) => m[1].split('\\(.applicationName)').join(APP_TOKEN)),
+);
 
 if (swiftPhrases.length === 0) {
   throw new Error('No App Shortcut phrases found — every phrase must interpolate .applicationName');

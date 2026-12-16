@@ -13,24 +13,40 @@ internal import RecipelyAssistantKit
 /// - Note: **`suggestedEntities` is what the Shortcuts editor shows** before the
 ///   user has typed anything, so it is the catalogue in the order the app
 ///   published it — saved recipes first, since those are the ones someone comes
-///   back to.
+///   back to. With none, the top of the feed: an empty list is a question
+///   whose only answer is Cancel.
+/// - Note: **The user's own recipes first, then everyone's.** Only a name the
+///   catalogue cannot place goes to the network, so "open my lentil soup" never
+///   waits for it and "save a lentil soup" still finds one nobody saved yet.
 @available(iOS 17.2, *)
 struct RecipeEntityQuery: EntityStringQuery {
   private static let entityKind = "recipe"
 
   func entities(for identifiers: [String]) async throws -> [RecipeAppEntity] {
     let wanted = Set(identifiers)
-    return catalogue().filter { wanted.contains($0.id) }
+    let own = catalogue().filter { wanted.contains($0.id) }
+    let known = Set(own.map(\.id))
+    var found = own
+    for id in identifiers where !known.contains(id) {
+      if let row = await RecipelyRecipeClient.row(ofRecipe: id), let recipe = RecipeAppEntity(row: row) {
+        found.append(recipe)
+      }
+    }
+    return found
   }
 
   func entities(matching string: String) async throws -> [RecipeAppEntity] {
     let needle = fold(string)
-    guard !needle.isEmpty else { return catalogue() }
-    return catalogue().filter { fold($0.title).contains(needle) }
+    guard !needle.isEmpty else { return try await suggestedEntities() }
+    let own = catalogue().filter { fold($0.title).contains(needle) }
+    guard own.isEmpty else { return own }
+    return await RecipelyRecipeClient.rows(matching: string).compactMap(RecipeAppEntity.init(row:))
   }
 
   func suggestedEntities() async throws -> [RecipeAppEntity] {
-    catalogue()
+    let own = catalogue()
+    guard own.isEmpty else { return own }
+    return await RecipelyRecipeClient.rows().compactMap(RecipeAppEntity.init(row:))
   }
 
   private func catalogue() -> [RecipeAppEntity] {

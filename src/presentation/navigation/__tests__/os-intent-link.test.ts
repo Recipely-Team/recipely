@@ -52,6 +52,22 @@ describe('parseOsIntentLink — what a launcher shortcut may ask for', () => {
   });
 });
 
+describe('parseOsIntentLink — a launcher shortcut opened the app and did nothing', () => {
+  // The router passes the URL whole. The parser knew only the path after the scheme, refused every
+  // real link, and the not-found route covered for it by showing the feed.
+  it.each(['recipely', 'recipely-dev'])('reads the link as Android delivers it, on %s', (scheme) => {
+    expect(parseOsIntentLink(`${scheme}://assistant/run?id=searchRecipes&action=search&arg=k%C3%B6fte`)).toEqual({
+      id: OsIntentId.SearchRecipes,
+      action: AssistantAction.Search,
+      arg: 'köfte',
+    });
+  });
+
+  it('still refuses the same words on a web address', () => {
+    expect(parseOsIntentLink('https://recipely.net/assistant/run?id=searchRecipes&action=search')).toBeNull();
+  });
+});
+
 describe('parseOsIntentLink — what it must refuse', () => {
   // A shortcut pinned to the launcher outlives the build that created it. A
   // user who pinned a recipe last year can tap it after an update renamed the

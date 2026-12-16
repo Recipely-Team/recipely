@@ -43,7 +43,7 @@ const files = execSync("git ls-files 'src/**/*.ts' 'src/**/*.tsx' 'scripts/**' '
 const corpus = files.map((file) => fs.readFileSync(file, 'utf8')).join('\n');
 const mentions = (name) => new RegExp(`(?<![\\w$])${name}(?![\\w$])`).test(corpus);
 /** Sections the native intents and the shortcuts generator read whole, by section name. */
-const WHOLE_SECTIONS = new Set(['osIntentStrings']);
+const WHOLE_SECTIONS = new Set(['osIntentStrings', 'osIntentPhrases']);
 const indexed = (section) => new RegExp(`(?<![\\w$])${section}\\s*\\[`).test(corpus);
 
 const unused = leaves.filter((trail) => {

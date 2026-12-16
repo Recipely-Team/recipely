@@ -74,7 +74,7 @@ export class AssistantActionRegistry {
    */
   private readonly fallbacks = new Map<AssistantActionType, AssistantActionHandlerType>();
   /** Woken whenever a handler registers, so a caller can wait for a screen to arrive. */
-  private readonly watchers = new Set<() => void>();
+  private readonly watchers = new Set<(action: AssistantActionType) => void>();
   private describeScreen: () => string = () => CharConstants.empty;
   /**
    * What each mounted screen is showing, innermost last.
@@ -111,7 +111,7 @@ export class AssistantActionRegistry {
     const stack = this.handlers.get(action) ?? [];
     stack.push(handler);
     this.handlers.set(action, stack);
-    for (const wake of this.watchers) wake();
+    for (const wake of this.watchers) wake(action);
 
     return () => {
       const current = this.handlers.get(action);
@@ -160,6 +160,28 @@ export class AssistantActionRegistry {
       };
       const check = (): void => {
         if (this.hasScreenHandler(action)) settle(true);
+      };
+      const timer = setTimeout(() => settle(false), timeoutMs);
+      this.watchers.add(check);
+    });
+  }
+
+  /**
+   * Waits for a screen to START answering `action`, ignoring any that already does.
+   *
+   * For a caller about to open a second screen of a kind that may be on show:
+   * {@link waitForScreenHandler} would be satisfied by the one being left. Call
+   * it before navigating, or the arrival is missed.
+   */
+  async waitForNextScreenHandler(action: AssistantActionType, timeoutMs: number): Promise<boolean> {
+    return new Promise<boolean>((resolve) => {
+      const settle = (hasArrived: boolean): void => {
+        clearTimeout(timer);
+        this.watchers.delete(check);
+        resolve(hasArrived);
+      };
+      const check = (registered: AssistantActionType): void => {
+        if (registered === action) settle(true);
       };
       const timer = setTimeout(() => settle(false), timeoutMs);
       this.watchers.add(check);

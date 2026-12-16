@@ -44,6 +44,7 @@ concurrency:
 # Oldest Xcode major an iOS build may use without a warning (ITMS-90725).
 env:
   MIN_XCODE_MAJOR: '27'
+  SIRI_TOOLS_XCODE: '27.3'
 
 jobs:
   tag-release:
@@ -592,7 +593,7 @@ jobs:
 
   distribute-ios-dev:
     name: Distribute iOS Dev (Firebase IPA)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [lint-and-typecheck, test, dev-distribution-gate]
     # Opt-in only — see dev-distribution-gate. IOS_CI_ENABLED stays as the kill
     # switch: set the repo variable to '0' to pause iOS builds even when asked for.
@@ -620,12 +621,15 @@ jobs:
       # April 2027), so iOS builds use the newest stable Xcode the runner has.
       - name: Select the newest stable Xcode
         run: |
-          app="$(ls -d /Applications/Xcode_*.app | grep -iv beta | sort -V | tail -n1)"
-          sudo xcode-select -s "$app/Contents/Developer"
+          app="$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -iv beta | sort -V | tail -n1 || true)"
+          if [ -n "$app" ]; then sudo xcode-select -s "$app/Contents/Developer"; fi
           xcodebuild -version | tee -a "$GITHUB_STEP_SUMMARY"
           major="$(xcodebuild -version | awk 'NR==1 { split($2, v, "."); print v[1] }')"
           if [ "$major" -lt "$MIN_XCODE_MAJOR" ]; then
             echo "::warning::Newest Xcode on this runner is $major; Apple wants $MIN_XCODE_MAJOR+ from April 2027. Move runs-on to a newer macOS image."
+          fi
+          if [ "$(printf '%s\n' "$SIRI_TOOLS_XCODE" "$(xcodebuild -version | awk 'NR==1 { print $2 }')" | sort -V | head -n1)" != "$SIRI_TOOLS_XCODE" ]; then
+            echo "::warning::This Xcode is older than $SIRI_TOOLS_XCODE, so the build has the Siri phrases but not the Siri tools (RecipelyTools.swift)."
           fi
 
       - run: npm ci
@@ -1184,8 +1188,8 @@ jobs:
   distribute-ios-prod:
     name: Distribute iOS Prod (TestFlight)
     # App Store Connect requires a recent SDK (iOS 27 / Xcode 27 from April
-    # 2027); macos-26 is the newest image, and a step picks its newest Xcode.
-    runs-on: macos-26
+    # 2027), and Siri's tools compile only from Xcode 27.3 (RecipelyTools.swift).
+    runs-on: xcode-27
     needs: [lint-and-typecheck, test, tag-release]
     # Same IOS_CI_ENABLED gate as distribute-ios-dev — see that job's comment.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.IOS_CI_ENABLED == '1'
@@ -1218,12 +1222,15 @@ jobs:
       # April 2027), so iOS builds use the newest stable Xcode the runner has.
       - name: Select the newest stable Xcode
         run: |
-          app="$(ls -d /Applications/Xcode_*.app | grep -iv beta | sort -V | tail -n1)"
-          sudo xcode-select -s "$app/Contents/Developer"
+          app="$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -iv beta | sort -V | tail -n1 || true)"
+          if [ -n "$app" ]; then sudo xcode-select -s "$app/Contents/Developer"; fi
           xcodebuild -version | tee -a "$GITHUB_STEP_SUMMARY"
           major="$(xcodebuild -version | awk 'NR==1 { split($2, v, "."); print v[1] }')"
           if [ "$major" -lt "$MIN_XCODE_MAJOR" ]; then
             echo "::warning::Newest Xcode on this runner is $major; Apple wants $MIN_XCODE_MAJOR+ from April 2027. Move runs-on to a newer macOS image."
+          fi
+          if [ "$(printf '%s\n' "$SIRI_TOOLS_XCODE" "$(xcodebuild -version | awk 'NR==1 { print $2 }')" | sort -V | head -n1)" != "$SIRI_TOOLS_XCODE" ]; then
+            echo "::warning::This Xcode is older than $SIRI_TOOLS_XCODE, so the build has the Siri phrases but not the Siri tools (RecipelyTools.swift)."
           fi
 
       - run: npm ci

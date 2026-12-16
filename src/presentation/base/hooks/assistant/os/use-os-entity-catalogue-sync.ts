@@ -5,6 +5,7 @@ import { StoreStatus } from '@application/store/store-status';
 import type { OsRecipeHandle } from '@domain/assistant/os/os-recipe-handle';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { useStores } from '@presentation/bootstrap/use-stores';
+import { useTaxonomyLabel } from '@presentation/base/taxonomy/use-taxonomy-label';
 import { loadedItems } from '@application/store/paging/loaded-items';
 
 const CATALOGUE_LIMIT = 24;
@@ -24,6 +25,8 @@ const CATALOGUE_LIMIT = 24;
  * - **A signed-out user publishes nothing.** The catalogue outlives the session
  *   in the shared container, so leaving it behind would let the next person to
  *   hold the phone read the previous one's recipe titles out of Spotlight.
+ * - **The cuisine is published as a word, not the API's code.** Siri and the
+ *   launcher show it as it is written here, and "MIDDLE_EASTERN" reached users.
  */
 export const useOsEntityCatalogueSync = (): void => {
   const { osAssistant, savedRecipesStore, myRecipesStore, authStore } = useStores();
@@ -31,13 +34,14 @@ export const useOsEntityCatalogueSync = (): void => {
   const mine = useStore(myRecipesStore, (state) => state.mine);
   const savedRecipes = useMemo(() => loadedItems(saved), [saved]);
   const createdRecipes = useMemo(() => loadedItems(mine), [mine]);
+  const { cuisineLabel } = useTaxonomyLabel();
   const isSignedIn = useStore(authStore, (state) => state.state.status === StoreStatus.Authenticated);
 
   useEffect(() => {
     if (!osAssistant.isAvailable) return;
-    const handles = isSignedIn ? toHandles(savedRecipes, createdRecipes) : [];
+    const handles = isSignedIn ? toHandles(savedRecipes, createdRecipes, (code) => cuisineLabel(code).name) : [];
     void osAssistant.publishRecipes(handles);
-  }, [osAssistant, savedRecipes, createdRecipes, isSignedIn]);
+  }, [osAssistant, savedRecipes, createdRecipes, isSignedIn, cuisineLabel]);
 };
 
 /**
@@ -48,6 +52,7 @@ export const useOsEntityCatalogueSync = (): void => {
 const toHandles = (
   saved: readonly RecipeSummaryEntity[],
   created: readonly RecipeSummaryEntity[],
+  cuisineName: (code: string) => string,
 ): OsRecipeHandle[] => {
   const seen = new Set<string>();
   const handles: OsRecipeHandle[] = [];
@@ -59,7 +64,7 @@ const toHandles = (
     handles.push({
       id: recipe.id,
       title: recipe.name,
-      subtitle: recipe.cuisine.length > ValueConstants.zero ? recipe.cuisine : null,
+      subtitle: recipe.cuisine.length > ValueConstants.zero ? cuisineName(recipe.cuisine) : null,
     });
   }
 

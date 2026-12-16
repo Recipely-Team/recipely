@@ -8,6 +8,9 @@
 # PROBE_DECLINE=1 answers Siri's "continue in the app" with Cancel instead, to
 # check that the queued request is withdrawn.
 #
+# PROBE_TILE=<SF Symbol> runs another shortcut that asks one question, such as
+# magnifyingglass ("Find a recipe"); the token may then be any text.
+#
 # The .app must be a simulator build SIGNED ad hoc (CODE_SIGN_IDENTITY=-): with
 # CODE_SIGNING_ALLOWED=NO the App Group entitlement is not embedded and the
 # intent cannot read the token. The token file holds a real intent token from
@@ -45,7 +48,7 @@ prefs write recipely.assistant.language -string "${LANGUAGE:-en}"
 
 cp -R "$HERE/." "$OUT/"
 (cd "$OUT" && xcodegen generate >/dev/null)
-TEST_RUNNER_PROBE_QUESTION="$QUESTION" TEST_RUNNER_PROBE_BUNDLE_ID="$BUNDLE_ID" TEST_RUNNER_PROBE_DECLINE="${PROBE_DECLINE:-0}" \
+TEST_RUNNER_PROBE_TILE="${PROBE_TILE:-bubble.left.and.text.bubble.right}" TEST_RUNNER_PROBE_QUESTION="$QUESTION" TEST_RUNNER_PROBE_BUNDLE_ID="$BUNDLE_ID" TEST_RUNNER_PROBE_DECLINE="${PROBE_DECLINE:-0}" \
   xcodebuild test -project "$OUT/IntentProbe.xcodeproj" -scheme IntentProbe \
   -destination "id=$SIM" -resultBundlePath "$OUT/result.xcresult" >"$OUT/test.log" 2>&1 \
   || { echo "probe failed — see $OUT/test.log" >&2; exit 1; }
