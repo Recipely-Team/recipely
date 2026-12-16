@@ -1,5 +1,9 @@
 # Chef character and mini-games
 
+> **History, kept for its reasoning.** Written in November 2026, before any of it was built. The
+> chef, the wardrobe and the Games hub have shipped since, so the status board and "nothing is
+> built yet" below are out of date. The code is the current truth.
+
 The voice assistant "Şef" gets a body: a cute chef character that talks, that the user dresses
 and colours, and that plays the main role in small games inside Recipely. Recipely becomes a
 small "super app" that hosts these games. Requested by the owner on 2026-11-15. Nothing here is
