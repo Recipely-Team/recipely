@@ -220,8 +220,8 @@ on purpose. Each line is what, why, and what decides it.
 
 ## 17. "I cooked this" photos
 
-**Status:** `built, not released` — backend and app on `dev` (December 2026), behind the
-`cookedPhotos` flag (dev builds only)
+**Status:** `shipped` — in app 1.16.0 (December 2026). The admin panel's `cookedPhotos` flag can
+turn it off
 
 **What:** someone who cooked a recipe adds a photo of their dish to it. The photos show on the
 recipe's page, and the recipe's creator sees that people really cook it.
