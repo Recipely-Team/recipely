@@ -1,0 +1,54 @@
+# Deletes a branch once its work is merged, so only main, dev and open work stay.
+#
+# WHY: 106 finished branches had piled up in the local list, 11 of them still on
+# GitHub (2026-12-16). Two ways in: a merged pull request, and a push to dev that
+# carries branches merged by hand on the owner's machine.
+#
+# main and dev are never deleted (scripts/delete-merged-branches.sh). That guards
+# this workflow only; the rule that stops everyone else is the repository ruleset.
+name: Branch cleanup
+
+on:
+  pull_request:
+    types: [closed]
+  push:
+    branches: [dev]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: branch-cleanup
+  cancel-in-progress: false
+
+jobs:
+  delete-merged:
+    name: Delete merged branches
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # A pull request closed without merging keeps its branch; a fork's is not ours.
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The base branch's script, never the one a pull request brings.
+          ref: ${{ github.event.pull_request.base.ref || github.ref }}
+          fetch-depth: 0
+
+      # Branch names are chosen by people: passed as env, never pasted into the script.
+      - name: After a merged pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: scripts/delete-merged-branches.sh pr "$BRANCH" "$HEAD_SHA"
+
+      - name: After a push to dev
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: scripts/delete-merged-branches.sh push "$BEFORE" "$AFTER"

@@ -93,6 +93,9 @@ gh pr merge <n> --auto --squash --delete-branch   # GitHub merges it itself when
   only if every check is green. At most three checks per PR, minutes apart.
 - A red check: fix, push once, check again later. Do not merge red.
 - Batch related changes into one PR; a day's PRs stay in single digits.
+- Merged branches are deleted on GitHub by `branch-cleanup.yml`, after a merged PR and after a push to
+  `dev` that carries local `--no-ff` merges. `main` and `dev` are held by the repository ruleset
+  (`.github/rulesets/protect-main-and-dev.json`, imported by hand in the repo settings).
 - After the merge: `git checkout dev && git pull`; a stale local branch: `git branch -D <branch-name>`.
 
 ## 7. Report
