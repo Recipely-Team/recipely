@@ -4,11 +4,10 @@ internal import RecipelyAssistantKit
 
 /// A recipe as Siri and Spotlight know it.
 ///
-/// - Note: **Resolved from disk, never from the API.** An intent runs with no
-///   session and often no network, so the only recipes the user can name out
-///   loud are the ones the app has already written to the shared container.
-///   `useOsEntityCatalogueSync` is what puts them there, and it publishes
-///   nothing at all once the user signs out.
+/// - Note: **The user's own come from disk, the rest from the public list.** An
+///   intent has no session, so saved and created recipes are the ones the app
+///   has written to the shared container (`useOsEntityCatalogueSync`, which
+///   publishes nothing once the user signs out). See `RecipeEntityQuery`.
 /// - Note: **`subtitle` is the cuisine, and may be absent.** It is shown under
 ///   the title when Siri disambiguates between two similar names, which is the
 ///   only reason it is carried at all.

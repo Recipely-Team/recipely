@@ -27,6 +27,7 @@ describe('os-intent-string-guard — what reaches the user in English', () => {
     ['let s = String(localized: "Recipe")'],
     ['DisplayRepresentation(title: "\\(name) recipe")'],
     ['static var caseDisplayRepresentations: [Kind: DisplayRepresentation] = [.main: "Main course"]'],
+    ['static let caseDisplayRepresentations: [Kind: DisplayRepresentation] = [.a: DisplayRepresentation(title: LocalizedStringResource("A", table: "RecipelyIntents")), .b: "Bare"]'],
   ])('refuses %s', (line) => {
     expect(findBareString(line)).not.toBeNull();
   });
@@ -37,6 +38,7 @@ describe('os-intent-string-guard — what reaches the user in English', () => {
     ['return DisplayRepresentation(title: "\\(title)", subtitle: "\\(subtitle)")'],
     ['return .result(dialog: IntentDialog(stringLiteral: reply.text))'],
     ['return .result(dialog: "\\(answer)")'],
+    ['static let caseDisplayRepresentations: [Kind: DisplayRepresentation] = [.main: DisplayRepresentation(title: LocalizedStringResource("Main course", table: "RecipelyIntents"))]'],
     ['/// requestValueDialog: "quoted in a doc comment"'],
     ['// title: "an inline comment"'],
     ['phrases: ["Ask \\(.applicationName)"]'],

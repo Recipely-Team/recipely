@@ -5,6 +5,8 @@ import type { OsIntentIdType } from '@domain/assistant/os/os-intent-id';
 import type { OsIntentLink } from '@presentation/navigation/os-intent-link-shape';
 
 const LINK_PATH = 'assistant/run';
+/** `recipely:`, `recipely-dev:` — whichever variant this build answers to. */
+const SCHEME = /^[a-z][a-z0-9+.-]*:(?=\/)/i;
 const ID_PARAM = 'id';
 const ACTION_PARAM = 'action';
 const ARG_PARAM = 'arg';
@@ -16,15 +18,16 @@ const isOsIntentId = (value: string): value is OsIntentIdType => OS_INTENT_IDS.h
 /**
  * The query string of a path whose route is exactly the intent link.
  *
- * A scheme URL reaches expo-router with its host already collapsed into the
- * path, and the leading slashes differ between a cold launch and a warm one, so
- * both shapes are normalised before comparing. The path is MATCHED, not
+ * expo-router hands `redirectSystemPath` the URL as the system delivered it,
+ * scheme included (`recipely://assistant/run?…`), and `assistant` is then the
+ * host rather than a folder. The scheme and the outer slashes come off before
+ * comparing. The path is MATCHED, not
  * searched: `includes('assistant/run')` would have accepted a recipe whose id
  * happened to contain the phrase.
  */
 const queryOf = (path: string): string | null => {
   const [route, ...rest] = path.split(CharConstants.questionMark);
-  const normalised = (route ?? CharConstants.empty).replace(/^\/+|\/+$/g, CharConstants.empty);
+  const normalised = (route ?? CharConstants.empty).replace(SCHEME, CharConstants.empty).replace(/^\/+|\/+$/g, CharConstants.empty);
   if (normalised !== LINK_PATH) return null;
   return rest.join(CharConstants.questionMark);
 };

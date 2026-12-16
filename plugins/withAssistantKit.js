@@ -49,6 +49,7 @@ const APP_GROUP_ENTITLEMENT = 'com.apple.security.application-groups';
 const ANDROID_SCHEME_META_DATA = 'net.recipely.assistantkit.SCHEME';
 const ANDROID_SHORTCUTS_META_DATA = 'android.app.shortcuts';
 const ANDROID_SHORTCUTS_RESOURCE = '@xml/recipely_shortcuts';
+const ANDROID_API_BASE_URL_META_DATA = 'net.recipely.assistantkit.API_BASE_URL';
 const ENVELOPE_KEY_INFO_KEY = 'RecipelyAssistantEnvelopeKey';
 const ANDROID_ENVELOPE_KEY_META_DATA = 'net.recipely.assistantkit.ENVELOPE_KEY';
 const ENVELOPE_KEY_HEX_LENGTH = 64;
@@ -439,6 +440,11 @@ const withSchemeMetaData = (config) =>
       ANDROID_SCHEME_META_DATA,
       primarySchemeOf(mod.scheme),
     );
+    AndroidConfig.Manifest.addMetaDataItemToMainApplication(
+      application,
+      ANDROID_API_BASE_URL_META_DATA,
+      apiBaseUrl(mod),
+    );
     const key = envelopeKeyHex();
     if (key) {
       AndroidConfig.Manifest.addMetaDataItemToMainApplication(
@@ -611,6 +617,7 @@ module.exports.appGroupFor = appGroupFor;
 module.exports.APP_GROUP_INFO_KEY = APP_GROUP_INFO_KEY;
 module.exports.API_BASE_URL_INFO_KEY = API_BASE_URL_INFO_KEY;
 module.exports.APP_GROUP_ENTITLEMENT = APP_GROUP_ENTITLEMENT;
+module.exports.ANDROID_API_BASE_URL_META_DATA = ANDROID_API_BASE_URL_META_DATA;
 module.exports.ANDROID_SCHEME_META_DATA = ANDROID_SCHEME_META_DATA;
 module.exports.ENVELOPE_KEY_INFO_KEY = ENVELOPE_KEY_INFO_KEY;
 module.exports.ANDROID_ENVELOPE_KEY_META_DATA = ANDROID_ENVELOPE_KEY_META_DATA;

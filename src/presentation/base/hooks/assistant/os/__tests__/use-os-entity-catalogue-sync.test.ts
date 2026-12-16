@@ -35,6 +35,9 @@ jest.mock('@presentation/bootstrap/use-stores', () => ({
   }),
 }));
 
+const mockCuisineLabel = (code: string) => ({ name: code === 'MIDDLE_EASTERN' ? 'Middle Eastern' : code, emoji: '' });
+jest.mock('@presentation/base/taxonomy/use-taxonomy-label', () => ({ useTaxonomyLabel: () => ({ cuisineLabel: mockCuisineLabel }) }));
+
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { useOsEntityCatalogueSync } = require('@presentation/base/hooks/assistant/os/use-os-entity-catalogue-sync') as typeof import('@presentation/base/hooks/assistant/os/use-os-entity-catalogue-sync');
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -93,6 +96,14 @@ describe('useOsEntityCatalogueSync — what the OS may resolve by name', () => {
       { id: 's1', title: 'Köfte', subtitle: 'Turkish' },
       { id: 's2', title: 'Salata', subtitle: null },
     ]);
+  });
+
+  it('never shows the cuisine as the code the API sends', async () => {
+    mockState.saved = [recipe('s1', 'Şakşuka', 'MIDDLE_EASTERN')];
+
+    await render();
+
+    expect(mockState.published.calls.at(-1)?.[0]?.subtitle).toBe('Middle Eastern');
   });
 
   it('stops at the catalogue limit', async () => {

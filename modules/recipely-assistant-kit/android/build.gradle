@@ -1,7 +1,16 @@
+buildscript {
+  dependencies {
+    // The version Expo resolved for this Kotlin; KSP is pinned to the compiler it was built against.
+    classpath "com.google.devtools.ksp:symbol-processing-gradle-plugin:${rootProject["kspVersion"]}"
+  }
+}
+
 plugins {
   id 'com.android.library'
   id 'expo-module-gradle-plugin'
 }
+
+apply plugin: 'com.google.devtools.ksp'
 
 group = 'net.recipely'
 version = '0.1.0'
@@ -16,6 +25,9 @@ android {
 
 dependencies {
   implementation "androidx.core:core-ktx:1.17.0"
+  // What Gemini calls: functions/RecipelyFunctionService.kt. Android 16 and up; inert below.
+  implementation "androidx.appfunctions:appfunctions:1.0.0"
+  ksp "androidx.appfunctions:appfunctions-compiler:1.0.0"
   // The envelope parity suite runs on the JVM, not on a device: a cipher that
   // can only be tested on hardware is a cipher that gets tested after it ships.
   // Gson rather than `org.json`, which is an android.jar stub in unit tests and

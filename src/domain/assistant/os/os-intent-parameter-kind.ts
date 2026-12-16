@@ -15,6 +15,9 @@
 export const OsIntentParameterKind = {
   Text: 'text',
   RecipeEntity: 'recipeEntity',
+  /** One of a fixed list of screens; the native lists are tested against the app's own. */
+  Screen: 'screen',
+  Number: 'number',
 } as const;
 
 export type OsIntentParameterKindType =

@@ -1,4 +1,6 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools">
   <application>
     <!--
       Declared in the library manifest rather than injected by the config
@@ -30,5 +32,28 @@
         android:name="android.appwidget.provider"
         android:resource="@xml/recipely_assistant_widget_info" />
     </receiver>
+
+    <!--
+      Gemini's way in. The class is generated from RecipelyFunctionService by KSP, as is the XML
+      that lists its functions. Only the system may bind it, and Android below 16 ignores it.
+    -->
+    <service
+      android:name="net.recipely.assistantkit.functions.RecipelyAppFunctionService"
+      android:exported="true"
+      android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+      tools:targetApi="36">
+      <property
+        android:name="android.app.appfunctions.schema"
+        android:value="app_functions_schema.xsd" />
+      <property
+        android:name="android.app.appfunctions.v2"
+        android:value="recipely_app_functions.xml" />
+      <intent-filter>
+        <action android:name="android.app.appfunctions.AppFunctionService" />
+      </intent-filter>
+    </service>
+    <property
+      android:name="android.app.appfunctions.app_metadata"
+      android:resource="@xml/recipely_app_metadata" />
   </application>
 </manifest>

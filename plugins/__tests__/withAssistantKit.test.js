@@ -208,6 +208,12 @@ describe('withAssistantKit — variant-derived identifiers', () => {
           'android:value': 'recipely-dev',
         },
       },
+      {
+        $: {
+          'android:name': 'net.recipely.assistantkit.API_BASE_URL',
+          'android:value': 'https://api.recipely.net/api/v1',
+        },
+      },
     ]);
   });
 });
