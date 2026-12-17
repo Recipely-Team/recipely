@@ -2,4 +2,5 @@ Pişirdiğini göster, yorumlar güzel kalsın.
 
 • Bir tarifi pişirdin mi? Yemeğinin fotoğrafını ekle, başkalarının nasıl yaptığına bak.
 • Uygunsuz bir yorumu bildir ya da bir kişiyi engelle. Profil > Engellenen kişiler ile geri alabilirsin.
+• Günde ne kadar yemelisin? Günlük hedefler artık kalorini boyuna, kilona ve hareketine göre hesaplıyor.
 • Siri ve Kestirmeler artık tarif bulabiliyor, öğün ve su ekleyebiliyor, uygulamanın her bölümünü açabiliyor.
