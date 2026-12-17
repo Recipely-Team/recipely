@@ -8,9 +8,9 @@ import path from 'node:path';
  * throw before the regex could be looked at. The regex is the whole contract,
  * and it is a literal — reading it back out of the source is enough.
  */
-const contextSource = (): string =>
+const contextSource = (file = 'route-context.js'): string =>
   fs.readFileSync(
-    path.join(process.cwd(), 'src/presentation/navigation/route-context.js'),
+    path.join(process.cwd(), 'src/presentation/navigation', file),
     'utf8',
   );
 
@@ -23,6 +23,12 @@ const admittedFiles = (): RegExp => {
 };
 
 describe('the custom expo-router route context', () => {
+  it('gives the browser the same routes when it fetches them one by one', () => {
+    const call = (file?: string): string => /require\.context\([\s\S]*?\/,\n/.exec(contextSource(file))?.[0] ?? '';
+    expect(call()).not.toBe('');
+    expect(call('route-context-lazy.js')).toBe(call());
+  });
+
   // The symptom: sharing a reel from Instagram on iOS opened the app on
   // "Unmatched Route — recipely-dev://dataUrl=recipely-devShareKey?nonce=…".
   //

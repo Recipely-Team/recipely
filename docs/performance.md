@@ -84,3 +84,27 @@ and the assistant's audio engine (`react-native-audio-api`, 2.8 MB).
 2. **Real-phone smoothness check** on a cheap Android phone over USB — the emulator
    cannot judge jank.
 3. A live voice session on a real phone (audio + orb), measured per thread.
+
+## Web: one file per page (2026-12-17)
+
+The web app was one 6.3 MB script (1.63 MB gzip). The web export now writes one file per page, and
+the browser fetches each when it is opened. Measured with Chromium on a 1.6 Mbit/s line and a CPU
+slowed four times, against local exports:
+
+| Page | JavaScript (gzip) | Page loaded |
+|---|---|---|
+| One file, any page | 1,639 KB | 12.8 s |
+| Recipes | 1,188 KB | 10.3 s |
+| Sign in | 1,150 KB | 10.2 s |
+| A recipe | 1,230 KB | 10.6 s |
+
+- `asyncRoutes` alone did nothing: our own route context has to ask for lazy loading with a literal, so
+  the browser gets `route-context-lazy.js`. The server half of the export still needs every page at once.
+- `app.config.ts` and `metro.config.js` both look for `expo export --platform web`. `app.json`, **the npm
+  scripts in `package.json`** and any file `app.config.ts` imports are part of the native fingerprint:
+  changing one cuts installed apps off from over-the-air fixes until the next
+  store release.
+- Once the page has loaded, the app has the browser fetch the other pages (`prefetch-pages.web.ts`), so
+  an open tab keeps working offline and across a deploy. As plain tags in the HTML they cost the whole gain.
+- A page file that is gone reloads the tab once (`reload-for-missing-page.web.ts`).
+- What is left is shared: `__common` 479 KB, the root layout 286 KB and the entry 369 KB, gzip.
