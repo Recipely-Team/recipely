@@ -2,4 +2,5 @@ Show what you cooked, and keep the comments kind.
 
 • Cooked a recipe? Add a photo of your dish and see how it turned out for others.
 • Report a comment that crosses the line, or block a person. Profile > Blocked people takes it back.
+• Not sure how much to eat in a day? Daily goals can now work out your calories from your height, weight and activity.
 • Siri and Shortcuts can now find a recipe, log a meal, add water and open any part of the app.

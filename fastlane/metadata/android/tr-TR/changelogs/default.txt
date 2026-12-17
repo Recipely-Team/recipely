@@ -1,3 +1,4 @@
 • Bir tarifi pişirdin mi? Yemeğinin fotoğrafını ekle, başkalarının nasıl yaptığına bak.
 • Uygunsuz bir yorumu bildir ya da bir kişiyi engelle. Profil > Engellenen kişiler ile geri alabilirsin.
+• Günde ne kadar yemelisin? Günlük hedefler artık kalorini boyuna, kilona ve hareketine göre hesaplıyor.
 • Ana ekran kısayolları, widget ve hızlı ayarlar kutucuğu yeniden çalışıyor.
