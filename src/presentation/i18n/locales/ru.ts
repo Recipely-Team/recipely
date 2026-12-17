@@ -2007,6 +2007,9 @@ export const ru = {
     startTimer: "Таймер",
     openMyRecipes: "Мои рецепты",
   },
+  osAppFunctions: {
+    displayDescription: "Находите и читайте рецепты, создавайте или импортируйте новые и ведите дневник питания.",
+  },
   osIntentStrings: {
     askWhat: "Что ты хочешь спросить?",
     openingApp: "Открываю Recipely.",

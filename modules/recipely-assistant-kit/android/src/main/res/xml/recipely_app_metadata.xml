@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- What agents read first. Key information in front: they may not read to the end. -->
+<!--
+  instructions: what agents read first. Key information in front: they may not read to the end.
+  displayDescription: what people read. Google Play refuses the bundle when it is missing.
+-->
 <AppFunctionAppMetadata
   xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
-  appfn:instructions="Recipely is a cooking app: find recipes, read their ingredients and steps, create a recipe from a description, import one from a link, save recipes, and keep a food diary. Search first to get a recipe's ID before reading or saving it. If a search finds nothing, a recipe can be created from the same description." />
+  appfn:instructions="Recipely is a cooking app: find recipes, read their ingredients and steps, create a recipe from a description, import one from a link, save recipes, and keep a food diary. Search first to get a recipe's ID before reading or saving it. If a search finds nothing, a recipe can be created from the same description."
+  appfn:displayDescription="@string/recipely_app_functions_description" />

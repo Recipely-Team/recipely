@@ -2007,6 +2007,9 @@ export const id = {
     startTimer: "Timer",
     openMyRecipes: "Resep saya",
   },
+  osAppFunctions: {
+    displayDescription: "Temukan dan baca resep, buat atau impor resep baru, dan catat buku harian makananmu.",
+  },
   osIntentStrings: {
     askWhat: "Mau tanya apa?",
     openingApp: "Membuka Recipely.",

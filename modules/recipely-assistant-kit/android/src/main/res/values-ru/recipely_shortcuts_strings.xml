@@ -5,4 +5,5 @@
   <string name="recipely_shortcut_startTimer">Таймер</string>
   <string name="recipely_shortcut_generateRecipe">Создать рецепт</string>
   <string name="recipely_shortcut_openMyRecipes">Мои рецепты</string>
+  <string name="recipely_app_functions_description">Находите и читайте рецепты, создавайте или импортируйте новые и ведите дневник питания.</string>
 </resources>

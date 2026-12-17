@@ -2007,6 +2007,9 @@ export const ja = {
     startTimer: "タイマー",
     openMyRecipes: "マイレシピ",
   },
+  osAppFunctions: {
+    displayDescription: "レシピを探して読み、新しいレシピを作成・インポートし、食事日記をつけられます。",
+  },
   osIntentStrings: {
     askWhat: "何を聞きたい？",
     openingApp: "Recipelyを開いています。",

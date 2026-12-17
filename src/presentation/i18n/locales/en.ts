@@ -2042,6 +2042,13 @@ export const en = {
     openMyRecipes: "My recipes",
   },
   /**
+   * What Gemini's functions do, shown to the person by Android. Google Play refuses an
+   * app bundle whose functions have no such line.
+   */
+  osAppFunctions: {
+    displayDescription: "Find and read recipes, create or import new ones, and keep your food diary.",
+  },
+  /**
    * Everything the intents show or say, other than the phrases the user speaks:
    * Siri's follow-up questions, and the titles, descriptions, parameter names
    * and tile labels that Shortcuts and Spotlight display.

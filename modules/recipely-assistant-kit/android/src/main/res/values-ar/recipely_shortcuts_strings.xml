@@ -5,4 +5,5 @@
   <string name="recipely_shortcut_startTimer">المؤقت</string>
   <string name="recipely_shortcut_generateRecipe">أنشئ وصفة</string>
   <string name="recipely_shortcut_openMyRecipes">وصفاتي</string>
+  <string name="recipely_app_functions_description">ابحث عن الوصفات واقرأها، وأنشئ وصفات جديدة أو استوردها، وسجّل يومياتك الغذائية.</string>
 </resources>

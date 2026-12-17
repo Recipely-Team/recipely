@@ -5,6 +5,7 @@
   <string name="recipely_shortcut_startTimer">Start timer</string>
   <string name="recipely_shortcut_generateRecipe">Create a recipe</string>
   <string name="recipely_shortcut_openMyRecipes">My recipes</string>
+  <string name="recipely_app_functions_description">Find and read recipes, create or import new ones, and keep your food diary.</string>
   <!-- How many launcher slots the static shortcuts hold. Static and dynamic
        share one budget, so the publisher subtracts this rather than guessing;
        a fifth launcher entry would otherwise silently cost a recipe. -->

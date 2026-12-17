@@ -2011,6 +2011,9 @@ export const zh = {
     startTimer: "计时器",
     openMyRecipes: "我的食谱",
   },
+  osAppFunctions: {
+    displayDescription: "查找和阅读食谱，创建或导入新食谱，并记录你的饮食日记。",
+  },
   osIntentStrings: {
     askWhat: "你想问什么？",
     openingApp: "正在打开 Recipely。",

@@ -2007,6 +2007,9 @@ export const it = {
     startTimer: "Timer",
     openMyRecipes: "Le mie ricette",
   },
+  osAppFunctions: {
+    displayDescription: "Trova e leggi ricette, creane o importane di nuove e tieni il tuo diario alimentare.",
+  },
   osIntentStrings: {
     askWhat: "Cosa vuoi chiedere?",
     openingApp: "Apro Recipely.",

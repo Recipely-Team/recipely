@@ -2003,6 +2003,9 @@ export const hi: TranslationsType = {
     startTimer: "टाइमर",
     openMyRecipes: "मेरी रेसिपी",
   },
+  osAppFunctions: {
+    displayDescription: "रेसिपी खोजें और पढ़ें, नई रेसिपी बनाएँ या इंपोर्ट करें और अपनी फ़ूड डायरी रखें।",
+  },
   osIntentStrings: {
     askWhat: "तुम क्या पूछना चाहते हो?",
     openingApp: "Recipely खोल रहे हैं।",

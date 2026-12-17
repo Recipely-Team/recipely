@@ -5,4 +5,5 @@
   <string name="recipely_shortcut_startTimer">टाइमर</string>
   <string name="recipely_shortcut_generateRecipe">रेसिपी बनाएं</string>
   <string name="recipely_shortcut_openMyRecipes">मेरी रेसिपी</string>
+  <string name="recipely_app_functions_description">रेसिपी खोजें और पढ़ें, नई रेसिपी बनाएँ या इंपोर्ट करें और अपनी फ़ूड डायरी रखें।</string>
 </resources>

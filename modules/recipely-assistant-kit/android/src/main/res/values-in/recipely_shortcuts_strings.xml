@@ -5,4 +5,5 @@
   <string name="recipely_shortcut_startTimer">Timer</string>
   <string name="recipely_shortcut_generateRecipe">Buat resep</string>
   <string name="recipely_shortcut_openMyRecipes">Resep saya</string>
+  <string name="recipely_app_functions_description">Temukan dan baca resep, buat atau impor resep baru, dan catat buku harian makananmu.</string>
 </resources>

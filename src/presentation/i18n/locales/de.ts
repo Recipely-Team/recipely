@@ -2007,6 +2007,9 @@ export const de = {
     startTimer: "Timer starten",
     openMyRecipes: "Meine Rezepte",
   },
+  osAppFunctions: {
+    displayDescription: "Rezepte finden und lesen, neue erstellen oder importieren und dein Ernährungstagebuch führen.",
+  },
   osIntentStrings: {
     askWhat: "Was möchtest du fragen?",
     openingApp: "Recipely wird geöffnet.",
