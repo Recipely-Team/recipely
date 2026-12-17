@@ -98,6 +98,33 @@ describe('generated Android labels', () => {
   });
 });
 
+describe("the description of Gemini's functions", () => {
+  // Google Play refused the 1.16.0 bundle: "App metadata xml is missing or has empty
+  // description or display description". Nothing before the upload reads this file.
+  const metadata = read(path.join(ANDROID_RES, 'xml/recipely_app_metadata.xml'));
+
+  it('says what agents and people read, as Google Play demands', () => {
+    expect(metadata).toMatch(/appfn:instructions="[^"]+"/);
+    expect(metadata).toContain(
+      'appfn:displayDescription="@string/recipely_app_functions_description"',
+    );
+  });
+
+  it('has the line people read in every shipped language', () => {
+    const folders = fs.readdirSync(ANDROID_RES).filter((name) => name.startsWith('values'));
+    const lines = folders.map(
+      (folder) =>
+        /name="recipely_app_functions_description">([^<]+)</.exec(
+          read(path.join(ANDROID_RES, folder, 'recipely_shortcuts_strings.xml')),
+        )?.[1],
+    );
+
+    expect(lines).toHaveLength(localeCodes.length);
+    expect(lines).not.toContain(undefined);
+    expect(new Set(lines).size).toBe(localeCodes.length);
+  });
+});
+
 describe('generated Siri phrases', () => {
   it('has a catalogue for every shipped language', () => {
     for (const code of localeCodes) {

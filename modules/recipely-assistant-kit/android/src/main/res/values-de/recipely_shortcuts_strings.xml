@@ -5,4 +5,5 @@
   <string name="recipely_shortcut_startTimer">Timer starten</string>
   <string name="recipely_shortcut_generateRecipe">Rezept erstellen</string>
   <string name="recipely_shortcut_openMyRecipes">Meine Rezepte</string>
+  <string name="recipely_app_functions_description">Rezepte finden und lesen, neue erstellen oder importieren und dein Ernährungstagebuch führen.</string>
 </resources>

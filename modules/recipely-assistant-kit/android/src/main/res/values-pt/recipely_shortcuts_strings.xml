@@ -5,4 +5,5 @@
   <string name="recipely_shortcut_startTimer">Temporizador</string>
   <string name="recipely_shortcut_generateRecipe">Criar receita</string>
   <string name="recipely_shortcut_openMyRecipes">Minhas receitas</string>
+  <string name="recipely_app_functions_description">Encontre e leia receitas, crie ou importe novas e mantenha seu diário alimentar.</string>
 </resources>

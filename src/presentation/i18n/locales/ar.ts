@@ -2007,6 +2007,9 @@ export const ar = {
     startTimer: "المؤقت",
     openMyRecipes: "وصفاتي",
   },
+  osAppFunctions: {
+    displayDescription: "ابحث عن الوصفات واقرأها، وأنشئ وصفات جديدة أو استوردها، وسجّل يومياتك الغذائية.",
+  },
   osIntentStrings: {
     askWhat: "ماذا تريد أن تسأل؟",
     openingApp: "جارٍ فتح Recipely.",

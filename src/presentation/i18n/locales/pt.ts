@@ -2007,6 +2007,9 @@ export const pt = {
     startTimer: "Temporizador",
     openMyRecipes: "Minhas receitas",
   },
+  osAppFunctions: {
+    displayDescription: "Encontre e leia receitas, crie ou importe novas e mantenha seu diário alimentar.",
+  },
   osIntentStrings: {
     askWhat: "O que você quer perguntar?",
     openingApp: "Abrindo o Recipely.",

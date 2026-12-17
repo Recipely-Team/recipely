@@ -2003,6 +2003,9 @@ export const ko: TranslationsType = {
     startTimer: "타이머",
     openMyRecipes: "내 레시피",
   },
+  osAppFunctions: {
+    displayDescription: "레시피를 찾아 읽고, 새 레시피를 만들거나 가져오고, 식단 일기를 기록하세요.",
+  },
   osIntentStrings: {
     askWhat: "무엇을 물어볼까?",
     openingApp: "Recipely를 여는 중이야.",

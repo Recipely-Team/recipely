@@ -5,4 +5,5 @@
   <string name="recipely_shortcut_startTimer">计时器</string>
   <string name="recipely_shortcut_generateRecipe">创建食谱</string>
   <string name="recipely_shortcut_openMyRecipes">我的食谱</string>
+  <string name="recipely_app_functions_description">查找和阅读食谱，创建或导入新食谱，并记录你的饮食日记。</string>
 </resources>

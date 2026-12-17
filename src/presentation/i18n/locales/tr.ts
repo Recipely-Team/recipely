@@ -2011,6 +2011,9 @@ export const tr: TranslationsType = {
     startTimer: "Zamanlayıcı",
     openMyRecipes: "Tariflerim",
   },
+  osAppFunctions: {
+    displayDescription: "Tarif bul ve oku, yeni tarif oluştur veya içe aktar, yemek günlüğünü tut.",
+  },
   osIntentStrings: {
     askWhat: "Ne sormak istersin?",
     openingApp: "Recipely açılıyor.",
