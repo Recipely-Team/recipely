@@ -2589,6 +2589,17 @@ calories for P/C/F, 104 px numeric input with "g". Hint "Protein, carbs and fat 
 kcal"; > 10% off the calorie goal adds a warning (triangle marker + text). Footer "Save goals" →
 toast "Goals updated"; everything recomputes immediately.
 
+**Work out my goals** (Dec 2026, prototype `Board · Work Out My Goals.html`, spec
+`specs/work-out-my-goals-rn-spec.md`). The sheet's first row (min 60, `surface`, radius 12, calculator
+icon, hint, chevron) swaps the sheet's content for the questions; never a second modal. Title "Work out
+my goals", no Defaults; footer Back (`surface`) and "Show my goals" (primary, twice as wide). Questions,
+20 apart: aim (segmented) · units (kg, cm / lb, ft) with height and weight side by side until narrower
+than 130, then age · sex (Skip is preselected) · activity (radio rows, min 56, 1.5 border, `primary`
+when chosen) · a small note: an estimate, not medical advice, not saved. A wrong number gets its range
+in `danger` under the field, only after the first try. Switching units converts what was typed. The
+result fills the goal fields, unsaved, and a line with a `primary` border replaces the first row. The
+sums are in `src/domain/diary/goals/body-profile.ts`.
+
 ### 8. States
 
 | State | What shows |

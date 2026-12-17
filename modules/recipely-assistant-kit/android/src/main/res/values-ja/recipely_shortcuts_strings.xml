@@ -5,4 +5,5 @@
   <string name="recipely_shortcut_startTimer">タイマー</string>
   <string name="recipely_shortcut_generateRecipe">レシピを作る</string>
   <string name="recipely_shortcut_openMyRecipes">マイレシピ</string>
+  <string name="recipely_app_functions_description">レシピを探して読み、新しいレシピを作成・インポートし、食事日記をつけられます。</string>
 </resources>

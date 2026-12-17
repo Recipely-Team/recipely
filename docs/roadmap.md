@@ -97,7 +97,7 @@ create screen and the draft fills in. The recipe text never enters the voice ses
 
 ## 7. Diary: log a meal by describing it or photographing it
 
-**Status:** `idea` · **Extends:** the Food Diary's Quick add (PR #494)
+**Status:** `shipped` — `POST /diary/meal-parse` takes text or a photo and lists the foods to check
 
 Quick add today asks for a name and numbers. Most people know what they ate,
 not its calories. The user writes "a plate of menemen and two slices of bread"
@@ -111,28 +111,20 @@ right, adjusts servings, and logs it.
 - The candidates are estimates, so the UI must say so and let every number be
   edited before it is saved.
 
-**Open:** do we estimate from a nutrition database (accurate, needs a source)
-or from the model alone (fast, drifts)? Does the photo go through the backend
-(key stays server-side), and what is the daily cap?
+## 8. Diary: daily goals from height and weight
 
-## 8. Diary: height, weight and computed daily goals
+**Status:** `built` on `dev` (December 2026), not released. App only, no flag.
 
-**Status:** `idea` · **Extends:** Daily goals
+**What:** "Work out my goals" in the Daily goals sheet asks for aim, height, weight, age, sex and
+activity, then fills in calories, protein, carbs, fat and fiber. The user checks them and saves.
 
-Goals are typed by hand today. With **height, weight, age, sex, activity level
-and aim** (lose / keep / gain) the app can propose goals (e.g. Mifflin-St Jeor
-for energy, protein per kg of body weight). Every field is **optional**: the
-calculation uses what it has and falls back to the defaults for the rest.
+**How it works:** Mifflin–St Jeor, times activity, times aim, between 1,200 and 4,000 kcal. Adults
+only. Someone underweight who asks to lose weight gets goals that keep it steady. The sums are in
+`src/domain/diary/goals/body-profile.ts`; the design is on the board `Board · Work Out My Goals`.
 
-- These are health data: stored per user, removed with the account (like the
-  diary rows), never shown publicly.
-- The proposal is a suggestion the user accepts or edits, never a silent
-  overwrite of goals they set themselves.
-- The voice assistant can already compute goals from what the user tells it;
-  stored body data lets it do so without asking every time.
+**Privacy:** the answers are never stored or sent, so there is no health data to protect or delete.
 
-**Open:** where the fields live (profile vs diary goals sheet), and whether a
-weight log over time is wanted (it turns a setting into a chart).
+**Left out:** keeping a weight log over time. It would mean storing health data.
 
 ## 9. Comment-to-DM recipe delivery for creators
 
@@ -153,18 +145,16 @@ a TikTok handle may stand in.
 
 ## 11. Recipely Kitchen: curated, copyright-free recipes
 
-**Status:** `building` — contract in [recipely-kitchen-contract.md](recipely-kitchen-contract.md);
-the first 33 recipes are in the backend's `data/curated-recipes/`.
+**Status:** `shipped` — in production since October 2026; contract in
+[recipely-kitchen-contract.md](recipely-kitchen-contract.md), recipes in the backend's
+`data/curated-recipes/`.
 
 Recipes Recipely publishes itself under the official account, with original steps, USDA
 nutrition and freely licensed, credited photos.
 
-**Blocked:** copying the 33 to production — the import needs the production database, so
-the owner runs it on the prod box (dry-run first).
-
 ## 12. Creator stats
 
-**Status:** v1 `shipped` to dev (#562, backend #390) · v2/v3 `idea` — plan in [creator-stats-plan.md](creator-stats-plan.md)
+**Status:** v1 `shipped` (#562, backend #390) · v2/v3 `idea` — plan in [creator-stats-plan.md](creator-stats-plan.md)
 
 A stats panel for creators who run comment-to-DM automations: v1 shows the
 funnel only Recipely can see (comment → DM → recipe opened → saved) and a
@@ -209,12 +199,10 @@ on purpose. Each line is what, why, and what decides it.
 | App Attest and Play Integrity instead of relying on the envelope | The envelope key ships in every app, so it detects tampering but cannot prove a request came from a real install. | App half built behind `appAttestation` (#637), on in dev builds (#645); the server-side verifier (backend) is still to do before it is on in production. |
 | Count voice time per user, not per credential | The backend caps one minted credential at the remaining budget, but a client that skips heartbeats and re-mints is never charged. | Charge or reserve seconds at mint, or charge the time between mints (backend). |
 | Restore web sessions on `*.web.app` and `localhost` | The refresh cookie is `SameSite=Strict`, so from those origins a reload sends no cookie and the session is not restored. | Decide whether those origins matter; if so, `Lax` or `None` per host (backend). |
-| Prune old refresh tokens | `refresh_tokens` gains a row on every renewal and nothing deletes expired or revoked rows. | A scheduled sweep (backend). |
 | A lost renewal reply on native signs the user out | If the reply to `/auth/refresh` is lost, the app keeps only the spent token, and the grace window refuses it. | Retry the renewal once with the same token inside the grace window, or accept and document it. |
 | Timer, alarm and onboarding stores into the DI container | They are device-scoped and work, but bypass the container. | Threading stores through plain modules such as `timer-controls.ts`. |
 | Remove the legacy session key | Old installs still migrate from it on first read. | A minimum supported app version first, so older installs are not signed out. |
 | Split the screens over 250 lines | They are under the 300-line block but hard to read; the gate lists them as a warning. | A visual check at every width for each split. |
-| Code-split the web bundle | The web app ships one 7.7 MB (1.9 MB gzip) JavaScript file; the budget in `assert-bundle-size.mjs` stops growth but does not shrink it. | Route-level lazy loading on web, and a check that prerendered pages still hydrate. |
 | Rename `HttpMediaType.cookieSession` | It is the value of a session-mode header, not a media type. | None; small. |
 | TanStack Query | Evaluated in October 2026 and not adopted: it fights the Result-not-throw model and made tests flaky, and the stores already cache, page and drop late answers. | Revisit only for a concrete need. |
 
@@ -238,7 +226,7 @@ through the dev server's check, a look on a real phone, then the flag to `On`.
 
 ## 18. Report a comment, block a person
 
-**Status:** `built, not released` — app and backend, December 2026. No flag.
+**Status:** `shipped` — in app 1.16.0 (December 2026). No flag.
 
 **What:** a reader reports someone else's comment, or blocks the person. Apple asks for both on user
 content (guideline 1.2).
@@ -248,9 +236,6 @@ panel, where keeping or removing it closes every open report. A block works both
 the other's comments, photos, recipes in lists, creator card or notifications, and follows end. The
 blocked person is not told, and cannot comment on, add a photo to or follow the other. Recipe links
 still open, because guests can open them too. Profile → Blocked people takes it back.
-
-**Left before a release:** the backend in production first (it has a migration); without it the new
-buttons answer with an error.
 
 ## Adding to this file
 

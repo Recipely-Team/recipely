@@ -59,6 +59,18 @@ describe('AppErrorBoundary', () => {
     expect(texts).toContain(t().common.retry);
   });
 
+  it('says the connection failed when a web page file did not arrive', () => {
+    const MissingPage = (): React.JSX.Element => {
+      throw new Error('Loading module /_expo/static/js/web/index-old.js failed.');
+    };
+    const { root } = renderComponent(
+      <AppErrorBoundary onError={jest.fn()}>
+        <MissingPage />
+      </AppErrorBoundary>,
+    );
+    expect(textContent(root)).toContain(t().errors.network.title);
+  });
+
   it('hands the crash to the reporter, with the component stack that says where', () => {
     const onError = jest.fn();
 

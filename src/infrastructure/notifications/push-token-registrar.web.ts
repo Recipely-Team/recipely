@@ -1,6 +1,6 @@
 import type { RegisterTokenFn } from '@infrastructure/notifications/register-token-fn';
 import { LogTag, LogMessage } from '@infrastructure/constants/log-tag';
-import { getMessaging, getToken, isSupported } from 'firebase/messaging';
+import { deleteToken, getMessaging, getToken, isSupported } from 'firebase/messaging';
 import { getFirebaseApp } from '@infrastructure/firebase/firebase-init.web';
 import { ValueConstants } from '@core/constants';
 import { DevicePlatform } from '@domain/notifications/device-platform';
@@ -47,5 +47,17 @@ export const registerPushToken = async (register: RegisterTokenFn): Promise<void
     }
   } catch (err) {
     if (__DEV__) console.warn('[push-token-registrar] web push registration skipped:', err);
+  }
+};
+
+/** Voids this browser's push token, so a signed-out account's notifications stop arriving here. */
+export const unregisterPushToken = async (): Promise<void> => {
+  try {
+    if (VAPID_KEY === undefined || typeof window === 'undefined' || !(WEB_NOTIFICATION_API in window)) return;
+    if (Notification.permission !== 'granted' || !(await isSupported())) return;
+    const app = getFirebaseApp();
+    if (app !== null) await deleteToken(getMessaging(app));
+  } catch (err) {
+    if (__DEV__) console.warn('[push-token-registrar] web push unregistration skipped:', err);
   }
 };

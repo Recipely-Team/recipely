@@ -10,6 +10,15 @@ const config = getDefaultConfig(__dirname);
 // files (index.tsx, _layout.tsx, +special, [param]).
 const routeContext = path.resolve(__dirname, 'src/presentation/navigation/route-context.js');
 
+// In the web export the browser fetches each page when it is opened. The server
+// half of the export still renders every page at once, and app.config.ts tells
+// expo-router the same thing by the same check.
+const isWebExport =
+  process.argv.includes('export') && process.argv[process.argv.indexOf('--platform') + 1] === 'web';
+const lazyRouteContext = path.resolve(__dirname, 'src/presentation/navigation/route-context-lazy.js');
+const isBrowserBundle = (context, platform) =>
+  platform === 'web' && context.customResolverOptions?.environment !== 'node';
+
 // The client entry imports the context as `expo-router/_ctx`, but the static
 // web export (getServerManifest / renderStaticContent) imports the SAME module
 // via the relative specifier `../../_ctx` from expo-router/build/static/*.
@@ -36,7 +45,8 @@ const isAssistantAudioRequest = (context, moduleName) =>
 const defaultResolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (isRouterCtxRequest(context, moduleName)) {
-    return context.resolveRequest(context, routeContext, platform);
+    const isLazy = isWebExport && isBrowserBundle(context, platform);
+    return context.resolveRequest(context, isLazy ? lazyRouteContext : routeContext, platform);
   }
   if (platform !== 'web' && isAssistantAudioRequest(context, moduleName)) {
     return context.resolveRequest({ ...context, mainFields: NATIVE_MAIN_FIELDS }, moduleName, platform);

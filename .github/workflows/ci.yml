@@ -1143,6 +1143,10 @@ jobs:
           ./gradlew :recipely-assistant-kit:testDebugUnitTest --no-daemon
           ./gradlew bundleRelease --no-daemon
 
+      # Play refused 1.16.0 for a description no earlier step had read.
+      - name: Verify Gemini's functions are described
+        run: node scripts/assert-app-functions-bundle.cjs android/app/build/outputs/bundle/release/app-release.aab
+
       - name: Verify AAB is signed with the upload key
         run: |
           # Guard against silent debug-signing (e.g. a missing/mangled signing

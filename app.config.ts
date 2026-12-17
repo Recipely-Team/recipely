@@ -33,6 +33,7 @@ const EAS_PROJECT_ID = 'ee3b91f6-fe05-4bfa-a3c7-e39604b68f53';
 const EAS_OWNER = 'recepeksi';
 
 const GOOGLE_SIGNIN_PLUGIN = '@react-native-google-signin/google-signin';
+const ROUTER_PLUGIN = 'expo-router';
 const ADMOB_PLUGIN = 'react-native-google-mobile-ads';
 
 const variant: Variant =
@@ -111,6 +112,24 @@ const withVariantGoogleUrlScheme = (
       : plugin,
   );
 
+/** True in `expo export --platform web`; metro.config.js asks the same question.
+ *
+ * Written out in both: app.json, the npm scripts and any file this one imports
+ * are part of the native fingerprint, and changing it cuts installed apps off
+ * from over-the-air fixes. */
+const isWebExport =
+  process.argv.includes('export') && process.argv[process.argv.indexOf('--platform') + 1] === 'web';
+
+/** Asks expo-router for one file per page, in the web export only. */
+const withWebRouteChunks = (plugins: ExpoConfig['plugins']): ExpoConfig['plugins'] =>
+  !isWebExport
+    ? plugins
+    : plugins?.map((plugin) =>
+        Array.isArray(plugin) && plugin[0] === ROUTER_PLUGIN
+          ? [ROUTER_PLUGIN, { ...(plugin[1] ?? {}), asyncRoutes: { web: 'production', default: false } }]
+          : plugin,
+      );
+
 /** Swaps the AdMob plugin's app ids for the real ones when the build supplies
  * them, leaving app.json's Google test ids in place when it does not.
  *
@@ -164,7 +183,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       fallbackToCacheTimeout: 0,
       requestHeaders: { 'expo-channel-name': updatesChannel },
     },
-    plugins: withRealAdMobAppIds(withVariantGoogleUrlScheme(config.plugins)) ?? [],
+    plugins: withWebRouteChunks(withRealAdMobAppIds(withVariantGoogleUrlScheme(config.plugins))) ?? [],
     ios: {
       ...config.ios,
       bundleIdentifier: iosBundleId,

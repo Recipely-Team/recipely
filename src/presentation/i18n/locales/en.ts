@@ -1354,6 +1354,40 @@ export const en = {
     goalsSaved: 'Goals updated',
     fewerCalories: '50 kcal less',
     moreCalories: '50 kcal more',
+    workOut: {
+      title: "Work out my goals",
+      hint: "From your height, weight and activity",
+      aim: "What do you want?",
+      aims: { lose: "Lose weight", keep: "Stay the same", gain: "Gain weight" },
+      metric: "kg, cm",
+      imperial: "lb, ft",
+      height: "Height",
+      weight: "Weight",
+      age: "Age",
+      units: { cm: "cm", kg: "kg", feet: "ft", inches: "in", pounds: "lb", years: "years" },
+      sex: "Sex",
+      sexHint: "It changes the estimate a little.",
+      sexes: { female: "Female", male: "Male", unspecified: "Skip" },
+      activity: "How active are you?",
+      activities: {
+        sitting: "Mostly sitting",
+        light: "A bit active",
+        moderate: "Active",
+        very: "Very active",
+      },
+      activityHints: {
+        sitting: "Desk work, little exercise",
+        light: "Exercise 1–3 days a week",
+        moderate: "Exercise 3–5 days a week",
+        very: "Hard exercise most days, or a physical job",
+      },
+      note: "An estimate for healthy adults, not medical advice. If you are pregnant or have a health condition, ask your doctor. We don’t save these answers.",
+      show: "Show my goals",
+      done: "Worked out for you. Change anything you like, then save.",
+      keepsSteady: "Your weight is already low for your height, so these goals keep it steady.",
+      adultsOnly: "This works for adults, from 18 to 100.",
+      range: "Enter {a} to {b} {u}.",
+    },
   },
   shopping: {
     share: "Share list",
@@ -2006,6 +2040,13 @@ export const en = {
     generateRecipe: "Create a recipe",
     startTimer: "Start timer",
     openMyRecipes: "My recipes",
+  },
+  /**
+   * What Gemini's functions do, shown to the person by Android. Google Play refuses an
+   * app bundle whose functions have no such line.
+   */
+  osAppFunctions: {
+    displayDescription: "Find and read recipes, create or import new ones, and keep your food diary.",
   },
   /**
    * Everything the intents show or say, other than the phrases the user speaks:

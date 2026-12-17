@@ -5,4 +5,5 @@
   <string name="recipely_shortcut_startTimer">Zamanlayıcı</string>
   <string name="recipely_shortcut_generateRecipe">Tarif oluştur</string>
   <string name="recipely_shortcut_openMyRecipes">Tariflerim</string>
+  <string name="recipely_app_functions_description">Tarif bul ve oku, yeni tarif oluştur veya içe aktar, yemek günlüğünü tut.</string>
 </resources>

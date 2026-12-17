@@ -1,5 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { isMissingPageError } from '@presentation/base/widgets/feedback/is-missing-page-error';
+import { reloadForMissingPage } from '@presentation/base/widgets/feedback/reload-for-missing-page';
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import { t } from '@presentation/i18n';
 import { CharConstants, ValueConstants } from '@core/constants';
@@ -13,6 +15,7 @@ export interface AppErrorBoundaryProps {
 
 interface AppErrorBoundaryState {
   hasError: boolean;
+  error?: unknown;
 }
 
 const CONTEXT = 'AppErrorBoundary';
@@ -31,34 +34,37 @@ const CONTEXT = 'AppErrorBoundary';
  * - **Recovery is a remount, not a reload.** Clearing the flag re-renders the
  *   children; if the cause was transient (a half-loaded response) the user is
  *   back where they were, and if it was not they get this screen again rather
- *   than a loop of restarts.
+ *   than a loop of restarts. A web page whose file is gone does reload.
  */
 export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorBoundaryState> {
   override state: AppErrorBoundaryState = { hasError: false };
 
-  static getDerivedStateFromError(): AppErrorBoundaryState {
-    return { hasError: true };
+  static getDerivedStateFromError(error: unknown): AppErrorBoundaryState {
+    return { hasError: true, error };
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo): void {
+    if (reloadForMissingPage(error, false)) return;
     // The component stack says where.
     this.props.onError(error, `${CONTEXT}${info.componentStack ?? CharConstants.empty}`);
   }
 
   private readonly handleRetry = (): void => {
+    if (reloadForMissingPage(this.state.error, true)) return;
     this.setState({ hasError: false });
   };
 
   override render(): ReactNode {
     if (!this.state.hasError) return this.props.children;
 
+    const copy = isMissingPageError(this.state.error) ? t().errors.network : t().errors.unknown;
     return (
       <View style={styles.root}>
         <ErrorState
           severity={SeverityType.Danger}
           icon="sad-outline"
-          title={t().errors.unknown.title}
-          body={t().errors.unknown.body}
+          title={copy.title}
+          body={copy.body}
           primaryLabel={t().common.retry}
           onPrimary={this.handleRetry}
         />
