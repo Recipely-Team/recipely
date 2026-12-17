@@ -20,14 +20,18 @@
  *   budget now measures what a visitor loads — the entry bundle plus the largest
  *   single on-demand chunk — measured 6.38 MB raw / 1.62 MB gzip for the entry;
  *   the budget keeps ~10% headroom above entry plus one language.
+ * - **2026-12-17: every page is its own file** (`route-context-lazy.js`). The budget
+ *   measures the heaviest page plus the heaviest language: 5.18 MB raw / 1.26 MB
+ *   gzip, against 6.64 / 1.67 for the single file before it.
  *
  * Usage: node scripts/assert-bundle-size.mjs dist
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { appPages } from './app-page-scripts.mjs';
 
-const BUDGET = { rawBytes: 7_200_000, gzipBytes: 1_850_000 };
+const BUDGET = { rawBytes: 5_700_000, gzipBytes: 1_400_000 };
 
 const dist = process.argv[2] ?? 'dist';
 const jsDir = path.join(dist, '_expo/static/js/web');
@@ -36,21 +40,25 @@ if (!fs.existsSync(jsDir)) {
   process.exit(1);
 }
 
-// A visitor downloads the entry bundle plus ONE on-demand chunk (their language),
-// so the budget is the entry plus the largest of the others, not the sum of all.
-const sizes = fs
-  .readdirSync(jsDir)
-  .filter((file) => file.endsWith('.js'))
-  .map((name) => {
-    const bytes = fs.readFileSync(path.join(jsDir, name));
-    return { name, raw: bytes.length, gzip: gzipSync(bytes, { level: 9 }).length };
-  });
-const entries = sizes.filter((file) => file.name.startsWith('index-'));
-const lazy = sizes.filter((file) => !file.name.startsWith('index-'));
-const sum = (list, key) => list.reduce((total, file) => total + file[key], 0);
-const largest = (key) => lazy.reduce((max, file) => Math.max(max, file[key]), 0);
-const raw = sum(entries, 'raw') + largest('raw');
-const gzip = sum(entries, 'gzip') + largest('gzip');
+// A visitor downloads the scripts of ONE page plus one language, so the budget is
+// the heaviest page plus the heaviest language, not the sum of all.
+const weigh = (file) => {
+  const bytes = fs.readFileSync(path.join(dist, file));
+  return { raw: bytes.length, gzip: gzipSync(bytes, { level: 9 }).length };
+};
+const sum = (files, key) => files.reduce((total, file) => total + file[key], 0);
+const max = (files, key) => files.reduce((most, file) => Math.max(most, file[key]), 0);
+const pages = appPages(dist).map(({ scripts }) => {
+  const files = scripts.map(weigh);
+  return { raw: sum(files, 'raw'), gzip: sum(files, 'gzip') };
+});
+const languages = fs.readdirSync(jsDir).filter((file) => /^[a-z]{2}-[0-9a-f]+\.js$/.test(file)).map((file) => weigh(path.join('_expo/static/js/web', file)));
+if (pages.length === 0 || languages.length === 0) {
+  console.error('assert-bundle-size: found no app pages or no language files — the export changed shape, fix this check');
+  process.exit(1);
+}
+const raw = max(pages, 'raw') + max(languages, 'raw');
+const gzip = max(pages, 'gzip') + max(languages, 'gzip');
 
 const mb = (n) => `${(n / 1_000_000).toFixed(2)} MB`;
 const over = [];

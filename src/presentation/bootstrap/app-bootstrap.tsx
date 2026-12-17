@@ -18,6 +18,7 @@ import { registerApplication } from '@application/di/register';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { AppSyncs } from '@presentation/bootstrap/app-syncs';
+import { prefetchPages } from '@presentation/bootstrap/prefetch-pages';
 import { usePushRegistration } from '@presentation/bootstrap/use-push-registration';
 import { hydrateLocale } from '@presentation/i18n/i18n';
 import type { AiUsageLimit } from '@domain/subscriptions/ai-usage-limit';
@@ -72,6 +73,7 @@ export const AppBootstrap = ({ children }: AppBootstrapProps): React.JSX.Element
     void initFirebase();
     // After Firebase, once per launch.
     reportDeviceProfile();
+    prefetchPages();
     stores.authStore.getState().hydrate().catch((err: unknown) => {
       if (__DEV__) console.error('[AppBootstrap] hydrate failed:', err);
       recordCrash(err, 'AppBootstrap.authStore.hydrate');

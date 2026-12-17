@@ -14,6 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { writePageLinks } from './write-page-links.mjs';
 
 const dist = process.argv[2] ?? 'dist';
 if (!fs.existsSync(dist)) {
@@ -57,3 +58,4 @@ const dropEmpty = (dir) => {
 dropEmpty(dist);
 
 console.log(`prune-web-export: removed ${pruned} co-located page file(s) from ${dist}`);
+console.log(`prune-web-export: linked the page files in ${writePageLinks(dist)} page(s)`);
