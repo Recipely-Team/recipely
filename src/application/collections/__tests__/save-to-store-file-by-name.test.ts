@@ -87,4 +87,28 @@ describe('save to store — filing by name', () => {
     expect(repo.create).not.toHaveBeenCalled();
     expect(repo.addRecipe).toHaveBeenCalledWith('c-3', 'r-1');
   });
+
+  // Review finding: only the first page (20) was searched, so "save it to Tacos" with Tacos as the
+  // 23rd collection made a second Tacos and the server answered "taken".
+  describe('a name past the first page', () => {
+    const many = (): CollectionEntity[] =>
+      Array.from({ length: 25 }, (_, i) => collectionOf({ id: `c-${String(i + 1)}`, name: i === 22 ? 'Tacos' : `Folder ${String(i + 1)}` }));
+
+    it('reads on to the page that has it, instead of creating it twice', async () => {
+      const { repo, store } = setup(many(), []);
+      const result = await store.getState().fileByName('r-1', 'tacos');
+      expect(result.ok && result.value).toMatchObject({ collection: { id: 'c-23' }, wasCreated: false });
+      expect(repo.listChoices).toHaveBeenCalledWith('r-1', 2, expect.any(Number));
+      expect(repo.create).not.toHaveBeenCalled();
+    });
+
+    it('creates nothing when a later page cannot be read, and says why', async () => {
+      const { repo, store } = setup(many(), []);
+      const offline = new NetworkFailure('offline');
+      const firstPage = repo.listChoices.getMockImplementation()!;
+      repo.listChoices.mockImplementationOnce(firstPage).mockResolvedValueOnce(fail(offline));
+      expect(await store.getState().fileByName('r-1', 'Tacos')).toEqual(fail(offline));
+      expect(repo.create).not.toHaveBeenCalled();
+    });
+  });
 });

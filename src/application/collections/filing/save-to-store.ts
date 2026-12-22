@@ -116,7 +116,16 @@ export const configureSaveToStore = (deps: SaveToStoreDeps): StoreApi<SaveToStor
         if (!isSheetCurrent) await start(recipeId, current === recipeId && isOpen);
         const choices = get().choices;
         if (choices.status === StoreStatus.Error) return fail(choices.failure);
-        const choice = loadedItems(choices).find((item) => item.collection.isNamed(name.value));
+        const find = (): CollectionChoice | undefined => loadedItems(get().choices).find((item) => item.collection.isNamed(name.value));
+        let choice = find();
+        // The name may sit past the loaded pages: read on before deciding it does not exist.
+        for (let list = get().choices; choice === undefined && list.status === StoreStatus.Loaded && list.hasMore; list = get().choices) {
+          await loader.loadMore();
+          const after = get().choices;
+          if (after.status === StoreStatus.Loaded && after.moreFailure !== null) return fail(after.moreFailure);
+          if (after.status !== StoreStatus.Loaded || after.page === list.page) break;
+          choice = find();
+        }
         if (choice === undefined) {
           const created = await get().createAndFile(name.value.value);
           return created.ok ? ok({ collection: created.value, wasCreated: true }) : created;

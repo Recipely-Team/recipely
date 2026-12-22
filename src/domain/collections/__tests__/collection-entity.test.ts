@@ -3,9 +3,16 @@ import { CollectionEntity } from '@domain/collections/collection-entity';
 import type { CollectionEntityProps } from '@domain/collections/collection-entity-props';
 import { CollectionName } from '@domain/collections/collection-name';
 
-const props = (overrides: Partial<CollectionEntityProps> = {}): CollectionEntityProps => ({
-  id: 'c-1', name: 'Weeknight', recipeCount: 3, covers: ['a.jpg'], createdAt: new Date('2026-12-20T10:00:00.000Z'), ...overrides,
-});
+const nameOf = (raw: string): CollectionName => {
+  const name = CollectionName.create(raw);
+  if (!name.ok) throw new Error(name.failure.message);
+  return name.value;
+};
+
+const props = (overrides: Partial<Omit<CollectionEntityProps, 'name'>> & { name?: string } = {}): CollectionEntityProps => {
+  const { name = 'Weeknight', ...rest } = overrides;
+  return { id: 'c-1', recipeCount: 3, covers: ['a.jpg'], createdAt: new Date('2026-12-20T10:00:00.000Z'), ...rest, name: nameOf(name) };
+};
 
 describe('CollectionEntity.create', () => {
   it('builds a collection from valid props', () => {
@@ -23,22 +30,13 @@ describe('CollectionEntity.create', () => {
     }
   });
 
-  it('returns ValidationFailure on name when the name is blank', () => {
-    const created = CollectionEntity.create(props({ name: ' ' }));
-    expect(created.ok).toBe(false);
-    if (!created.ok) {
-      expect(created.failure).toBeInstanceOf(ValidationFailure);
-      expect(created.failure.field).toBe('name');
-    }
+  it('reads its name back as the cleaned text the value object holds', () => {
+    const created = CollectionEntity.create(props({ name: '  Sunday   lunch ' }));
+    expect(created.ok && created.value.name).toBe('Sunday lunch');
   });
 });
 
 describe('CollectionEntity.isNamed', () => {
-  const nameOf = (raw: string): CollectionName => {
-    const name = CollectionName.create(raw);
-    if (!name.ok) throw new Error(name.failure.message);
-    return name.value;
-  };
 
   it('finds "desserts" when the collection is called "Desserts"', () => {
     const created = CollectionEntity.create(props({ name: 'Desserts' }));
