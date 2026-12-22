@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2839 source files.
+[architecture.md](architecture.md). 2840 source files.
 
 ## Layers
 
@@ -122,7 +122,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `drafts/` — dtos _(5)_
 - `favorites/` _(1)_
 - `feedback/` _(3)_
-- `firebase/` _(7)_
+- `firebase/` _(8)_
 - `flags/` _(2)_
 - `fridge/` — dtos, read, write _(11)_
 - `games/` — dtos _(6)_
@@ -201,4 +201,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: 5d114e304f652acb -->
+<!-- fingerprint: bad6dd9c8eb36a2d -->

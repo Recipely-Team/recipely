@@ -42,12 +42,26 @@ const isAssistantAudioRequest = (context, moduleName) =>
   moduleName.startsWith('@live-assistant/audio') ||
   context.originModulePath.includes(`@live-assistant${path.sep}audio${path.sep}`);
 
+// The web draws its icons from font subsets (scripts/subset-icon-fonts.mjs), so
+// it gets their cut glyph maps too: the full MaterialCommunityIcons map alone
+// was 180 KB of the web's first download. Native keeps the full maps.
+const SUBSET_GLYPH_MAPS = {
+  'Ionicons.json': path.resolve(__dirname, 'assets/fonts/icons/ionicons-glyphmap.json'),
+  'MaterialCommunityIcons.json': path.resolve(__dirname, 'assets/fonts/icons/material-community-glyphmap.json'),
+};
+const subsetGlyphMap = (context, moduleName) =>
+  context.originModulePath.includes(`@expo${path.sep}vector-icons${path.sep}`) && moduleName.includes('/glyphmaps/')
+    ? SUBSET_GLYPH_MAPS[path.basename(moduleName)]
+    : undefined;
+
 const defaultResolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (isRouterCtxRequest(context, moduleName)) {
     const isLazy = isWebExport && isBrowserBundle(context, platform);
     return context.resolveRequest(context, isLazy ? lazyRouteContext : routeContext, platform);
   }
+  const glyphMap = platform === 'web' ? subsetGlyphMap(context, moduleName) : undefined;
+  if (glyphMap !== undefined) return { type: 'sourceFile', filePath: glyphMap };
   if (platform !== 'web' && isAssistantAudioRequest(context, moduleName)) {
     return context.resolveRequest({ ...context, mainFields: NATIVE_MAIN_FIELDS }, moduleName, platform);
   }

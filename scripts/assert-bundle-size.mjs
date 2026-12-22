@@ -23,6 +23,9 @@
  * - **2026-12-17: every page is its own file** (`route-context-lazy.js`). The budget
  *   measures the heaviest page plus the heaviest language: 5.18 MB raw / 1.26 MB
  *   gzip, against 6.64 / 1.67 for the single file before it.
+ * - **2026-12-22: the web stops carrying native-only code** — React Native
+ *   Firebase behind the no-op crash reporter, the full icon glyph maps: 4.69 MB
+ *   raw / 1.14 MB gzip. Budget lowered to keep ~10% headroom.
  *
  * Usage: node scripts/assert-bundle-size.mjs dist
  */
@@ -31,7 +34,7 @@ import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { appPages } from './app-page-scripts.mjs';
 
-const BUDGET = { rawBytes: 5_700_000, gzipBytes: 1_400_000 };
+const BUDGET = { rawBytes: 5_150_000, gzipBytes: 1_250_000 };
 
 const dist = process.argv[2] ?? 'dist';
 const jsDir = path.join(dist, '_expo/static/js/web');

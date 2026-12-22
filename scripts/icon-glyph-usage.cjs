@@ -4,7 +4,7 @@
  * @remarks
  * - **Why.** The web loads the icon fonts on every first visit. The full
  *   Ionicons and MaterialCommunityIcons files are 1.6 MB (0.75 MB gzip) for the
- *   ~200 glyphs we use, and they were preloaded beside the app's JavaScript.
+ *   ~400 glyphs we use, and they were preloaded beside the app's JavaScript.
  *   The web ships subsets instead (`assets/fonts/icons/`), cut by
  *   `scripts/subset-icon-fonts.mjs` from the names this module finds.
  * - **Over-includes on purpose.** Every quoted string under `src/` that is a
@@ -12,6 +12,9 @@
  *   few bytes, a missing one draws a blank icon.
  * - **Derived names.** The tab bar draws `x` for a tab declared `x-outline`
  *   (`tab-icon.tsx`), so each used `-outline` name brings its filled twin.
+ * - **The glyph maps are cut too.** `@expo/vector-icons` bundles each family's
+ *   full name → code point map (180 KB for MaterialCommunityIcons alone);
+ *   `metro.config.js` hands the web the subset's map instead.
  * - Shared by the generator and `scripts/__tests__/icon-font-subset.test.js`,
  *   which fails when the source uses a glyph the committed subset lacks.
  */
@@ -22,7 +25,6 @@ const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
 const GLYPHMAPS = path.join(ROOT, 'node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps');
 const SUBSET_DIR = path.join(ROOT, 'assets/fonts/icons');
-const MANIFEST = path.join(SUBSET_DIR, 'subset-manifest.json');
 const OUTLINE = '-outline';
 
 /** Each family the web subsets: its glyph map, the full font and the subset file. */
@@ -32,12 +34,14 @@ const FAMILIES = [
     glyphMap: 'Ionicons.json',
     font: 'node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf',
     subset: 'ionicons-subset.woff2',
+    subsetGlyphMap: 'ionicons-glyphmap.json',
   },
   {
     key: 'material-community',
     glyphMap: 'MaterialCommunityIcons.json',
     font: 'node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf',
     subset: 'material-community-subset.woff2',
+    subsetGlyphMap: 'material-community-glyphmap.json',
   },
 ];
 
@@ -78,10 +82,10 @@ const usedGlyphs = () => {
   );
 };
 
-/** The code point of each glyph name, from the family's glyph map. */
-const codePoints = (family, names) => {
+/** The family's full glyph map cut to `names`: `{ name: code point }`. */
+const subsetGlyphMap = (family, names) => {
   const map = JSON.parse(fs.readFileSync(path.join(GLYPHMAPS, family.glyphMap), 'utf8'));
-  return names.map((name) => map[name]);
+  return Object.fromEntries(names.map((name) => [name, map[name]]));
 };
 
-module.exports = { FAMILIES, MANIFEST, ROOT, SUBSET_DIR, codePoints, usedGlyphs };
+module.exports = { FAMILIES, GLYPHMAPS, ROOT, SUBSET_DIR, subsetGlyphMap, usedGlyphs };
