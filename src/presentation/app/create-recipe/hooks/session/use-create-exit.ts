@@ -46,6 +46,10 @@ interface CreateExitArgs {
  *   guard — the editor still holds the saved content. `markSaved()` records that
  *   a save is taking us out, and the guard then lets that navigation through
  *   instead of re-asking "keep this draft?".
+ * - **An answer in the sheet leaves on the first press.** "Discard" and "save
+ *   draft" navigate out the same way a save does, so they pass the guard too;
+ *   without that the sheet came straight back and Discard had to be pressed
+ *   twice, deleting the draft twice.
  * - **Discard cancels autosave before deleting**, or a pending save re-creates
  *   the draft.
  */
@@ -56,8 +60,8 @@ export const useCreateExit = (args: CreateExitArgs) => {
   const { draftsStore } = useStores();
   const [isExitOpen, setExitOpen] = useState(false);
   const afterExit = useRef<(() => void) | null>(null);
-  // Set the instant before a save navigates away: that removal is intended, not a leave to question.
-  const committedSave = useRef(false);
+  // Set the instant before a save or a sheet answer navigates away: that removal is intended.
+  const isLeavingOnPurpose = useRef(false);
 
   const isUnchanged = openedAs !== null && openedAs === JSON.stringify(editableToSnapshot(recipe, carried));
   const hasUnkeptWork =
@@ -74,8 +78,8 @@ export const useCreateExit = (args: CreateExitArgs) => {
   };
 
   useLeaveGuard(hasUnkeptWork, (release) => {
-    // A save is taking us to the saved recipe: replay the navigation, do not ask.
-    if (committedSave.current) {
+    // A save or an answer in the sheet is taking us out: replay the navigation, do not ask.
+    if (isLeavingOnPurpose.current) {
       release();
       return;
     }
@@ -85,6 +89,7 @@ export const useCreateExit = (args: CreateExitArgs) => {
 
   /** Either the errand the user was on, or the plain way out. */
   const leave = (): void => {
+    isLeavingOnPurpose.current = true;
     const next = afterExit.current;
     afterExit.current = null;
     if (next === null) goBackOrHome();
@@ -95,7 +100,7 @@ export const useCreateExit = (args: CreateExitArgs) => {
     isExitOpen,
     // Called right before a successful save navigates away, so the leave guard lets it pass.
     markSaved: (): void => {
-      committedSave.current = true;
+      isLeavingOnPurpose.current = true;
     },
     onClose: (): boolean => leaveFor(goBackOrHome),
     onGenerateAnother: (wanted: string): boolean =>
