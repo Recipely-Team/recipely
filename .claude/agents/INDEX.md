@@ -9,17 +9,28 @@ user before any multi-agent effort (`CLAUDE.md` token budget B1–B6).
 
 ## Roster
 
-| Agent | When to invoke | Preloaded skills |
-|-------|----------------|------------------|
-| **ts-developer** | `domain` / `application` / `infrastructure` / `core` — entities, value objects, use cases, repositories, DTOs, mappers, DI, type-level modeling. | architecture-rules, bug-fix, pr-flow, i18n-copy, dev-db |
-| **rn-developer** | `src/presentation/` UI — screens, widgets, expo-router routes, themed components, custom hooks. | architecture-rules, design-handoff, new-screen, i18n-copy, bug-fix, pr-flow |
-| **test-developer** | New harnesses or large suites — use cases, repositories, mappers, stores, value objects, presentation hooks. | bug-fix, live-e2e |
-| **ui-designer** | A genuinely new visual surface: Claude Design prototype first, then `src/presentation/design-spec.md`. No production code. | design-handoff |
-| **code-reviewer** | Final read-only, diff-scoped audit before merge — layering, TS strictness, the mandatory coding standards. Blocks on any violation. | architecture-rules, pr-flow, bug-fix |
+| Agent | When to invoke | Model / effort | Preloaded skills |
+|-------|----------------|----------------|------------------|
+| **ts-developer** | Large brief in `domain` / `application` / `infrastructure` / `core`. | sonnet / medium | architecture-rules, paged-list, i18n-copy, bug-fix |
+| **rn-developer** | Large brief in `src/presentation/` — screens, routes, widgets, hooks. | sonnet / medium | architecture-rules, design-handoff, new-screen, paged-list, i18n-copy, bug-fix |
+| **test-developer** | A new harness or a large suite; routine specs stay inline. | sonnet / medium | bug-fix |
+| **ui-designer** | A genuinely new visual surface in the Claude Design prototype (claude-artifacts + Chrome tools), then `design-spec.md`; design review of a built screen against the prototype. No production code. | opus / high | design-handoff |
+| **code-reviewer** | The one read-only, diff-scoped review of a non-trivial PR. Blocks on any violation. | opus / high | architecture-rules, bug-fix |
+| **researcher** | Outside APIs, SDKs, libraries, services; read-only, report to a file. Skips `CLAUDE.md` (`omitClaudeMd`). | sonnet / medium | — |
+
+The lead may override `model` per spawn. Git, GitHub, gates before a PR, live E2E, dev-db and releases
+are the lead's, inline (skills `pr-flow`, `live-e2e`, `dev-db`, `release`) — there is no agent for them.
+
+## Checkpoints and restarts
+
+Every agent overwrites `.claude/checkpoints/<agent>-<task-slug>.md` (gitignored) after each finished
+step: ≤ 20 lines — Done / Next / Open problems / files touched. When an agent stops (the 5-hour limit, an
+error), it is **not** resumed with its full context: the lead spawns a fresh agent whose brief names the
+checkpoint, and it reads only that and continues from Next.
 
 ## Pipelines
 
-**Feature**: (Claude Design, then `ui-designer` if it has a visual surface — rule 28) → `ts-developer` and/or `rn-developer` → `test-developer` → `code-reviewer` → compare the built screen with the prototype
+**Feature**: (Claude Design, then `ui-designer` if it has a visual surface — rule 28) → `ts-developer` and/or `rn-developer` → `test-developer` (only for a new harness) → `code-reviewer` → compare the built screen with the prototype (lead, or `ui-designer` for a large surface)
 **Bug fix**: `ts-developer` or `rn-developer` (reproduce → minimal fix → regression test → guard + `docs/regressions.md` row) → `code-reviewer`
 
 Run agents in parallel when their files don't overlap.
@@ -36,9 +47,10 @@ Run agents in parallel when their files don't overlap.
 
 - DDD / Clean Architecture inward deps: `presentation` / `infrastructure` → `application` → `domain` → `core`
 - Business logic returns `Result<T, Failure>` — never throws in domain / application code
-- The mandatory coding standards in root `CLAUDE.md` (rules 1–28) are blocking; their full text is under
+- The mandatory coding standards in root `CLAUDE.md` (rules 1–30) are blocking; their full text is under
   `### Rule N` in `architecture.md`, located through the `architecture-rules` skill
 - **DDD guardrails** (CLAUDE.md §17-20 + `architecture.md` §DDD Guardrails) are blocking: ports + DI, no
   new `KNOWN_DEBT`; no `.tsx` over 300 lines and routed `index.tsx` composition-only; rich entities with
   private ctor + `create(): Result`; new entities in the Aggregates table, cross-aggregate refs by id
-- Quality gate before merge: `npm run lint`, `npx tsc --noEmit`, `npx jest`, `npm run check:structure` all green
+- Quality gate before merge: `npm run lint`, `npx tsc --noEmit`, `npx jest --ci --coverage`, `npm run check:structure` all green
+- No agent commits, pushes or calls GitHub unless its brief says so; every file is English (rule 26)
