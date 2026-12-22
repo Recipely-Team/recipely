@@ -26,6 +26,7 @@ export const TOKENS = {
   CommentRepository: Symbol.for('CommentRepository'),
   CookedPhotoRepository: Symbol.for('CookedPhotoRepository'),
   BlockRepository: Symbol.for('BlockRepository'),
+  CollectionRepository: Symbol.for('CollectionRepository'),
   LikeRepository: Symbol.for('LikeRepository'),
   NotificationRepository: Symbol.for('NotificationRepository'),
   ShoppingListRepository: Symbol.for('ShoppingListRepository'),

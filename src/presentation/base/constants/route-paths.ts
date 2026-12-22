@@ -63,6 +63,9 @@ export const RoutePaths = {
   automationActivity: (ruleId: string): string => `/automations/activity?ruleId=${encodeURIComponent(ruleId)}`,
   /** Where the Instagram login returns to (web same-tab, and Android's deep link). */
   instagramConnected: '/instagram-connected',
+  /** One collection of saved recipes; `id` rides the query (an account page, not crawlable content). */
+  collectionPath: '/collections',
+  collection: (collectionId: string): string => `/collections?id=${encodeURIComponent(collectionId)}`,
   /** The Chefs tab: every approved creator, as cards. */
   creators: '/creators',
   /** The Games hub: the chef's games (flag `games`). An app page, not crawlable content. */

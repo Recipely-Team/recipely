@@ -40,6 +40,8 @@ export const WEB_CONTENT_MAX_WIDTH = {
   creators: 1200,
   /** A creator's header reads like a profile; their recipe grid below shares the cap. */
   creatorProfile: 980,
+  /** One collection: a recipe grid, three across at most. */
+  collection: 980,
   notifications: 720,
   shoppingList: 720,
   blocked: 720,

@@ -202,26 +202,26 @@
     "coverageThreshold": {
       "global": {
         "lines": 72,
-        "statements": 70.5,
-        "branches": 61,
+        "statements": 71,
+        "branches": 61.5,
         "functions": 67.5
       },
       "./src/domain/": {
         "lines": 96,
-        "statements": 95.5,
+        "statements": 96,
         "branches": 92,
         "functions": 95
       },
       "./src/application/": {
         "lines": 92,
         "statements": 90,
-        "branches": 81.5,
+        "branches": 82,
         "functions": 90
       },
       "./src/core/": {
         "lines": 92.5,
-        "statements": 93,
-        "branches": 90.5,
+        "statements": 93.5,
+        "branches": 91,
         "functions": 89
       },
       "./src/infrastructure/": {
@@ -231,10 +231,10 @@
         "functions": 74.5
       },
       "./src/presentation/": {
-        "lines": 65,
+        "lines": 65.5,
         "statements": 64,
         "branches": 55,
-        "functions": 53
+        "functions": 55
       }
     }
   },

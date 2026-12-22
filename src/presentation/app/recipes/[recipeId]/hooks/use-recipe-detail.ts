@@ -25,6 +25,7 @@ import { CharConstants, ValueConstants } from '@core/constants';
 import { RoutePaths } from '@presentation/base/constants';
 import { durations } from '@presentation/base/theme';
 import { useSignedInUser } from '@presentation/base/hooks/auth/use-signed-in-user';
+import { useOfferCollections } from '@presentation/base/hooks/recipes/use-offer-collections';
 
 /** No step ticked yet: one shared empty list, so the selector result stays stable. */
 const NO_STEPS_DONE: readonly boolean[] = [];
@@ -71,6 +72,7 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
   const isLoading = useStore(favoritesStore, (s) => s.pending.has(recipeId));
   const signedInUser = useSignedInUser();
   const userId = signedInUser?.id ?? null;
+  const offerCollections = useOfferCollections();
   const { promptVisible, promptMessage, requestGate, closePrompt } = useGuestGate(userId);
   const onGoToSignIn = (): void => {
     closePrompt();
@@ -104,7 +106,6 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
       void loadOwnProfile(userId);
     }
   }, [isOwner, userId, ownProfileState.status, loadOwnProfile]);
-
   const likeState = useStore(likesStore, (s) => s.byRecipe[recipeId]);
   const commentState = useStore(commentsStore, (s) => s.byRecipe[recipeId]);
   const deleteState = useStore(recipeAuthoringStore, (s) => s.deleteState);
@@ -140,8 +141,9 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
       showErrorToast(failure);
     } else if (!isSaved) {
       dmArrivalStore.getState().saved(recipeId);
+      offerCollections(recipeId);
     }
-  }, [isSaved, isLoading, recipeId, userId, favoritesStore, dmArrivalStore]);
+  }, [isSaved, isLoading, recipeId, userId, favoritesStore, dmArrivalStore, offerCollections]);
 
   const onToggleLike = (): void =>
     requestGate(() => {

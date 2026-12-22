@@ -31,6 +31,7 @@ const SCREEN_BY_PATH: ReadonlyMap<string, string> = new Map([
   [RoutePaths.automations, AnalyticsScreen.automations],
   [RoutePaths.shoppingList, AnalyticsScreen.shoppingList],
   [RoutePaths.blocked, AnalyticsScreen.blocked],
+  [RoutePaths.collectionPath, AnalyticsScreen.collection],
   [RoutePaths.automationEdit, AnalyticsScreen.automationEdit],
   [RoutePaths.automationActivityPath, AnalyticsScreen.automationActivity],
   [RoutePaths.automationStats, AnalyticsScreen.creatorStats],

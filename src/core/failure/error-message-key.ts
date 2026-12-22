@@ -169,4 +169,9 @@ export const ErrorMessageKey = {
   resetLinkExpired: 'errors.validation.token_expired',
   resetLinkUsed: 'errors.validation.token_already_used',
   passwordTooShort: 'errors.validation.password_too_short',
+
+  // Collections of saved recipes
+  collectionNameTaken: 'errors.conflict.collection_name_taken',
+  collectionsFull: 'errors.conflict.collections_full',
+  collectionNotFound: 'errors.not_found.collection',
 } as const;

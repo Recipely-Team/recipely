@@ -3051,7 +3051,7 @@ Starting screen *Plan · …*), written up there as `meal-planner-rn-spec.md`. B
 the default and unchanged). Plan owns its own `ScrollView` so the phone's "Add week to shopping list" bar can sit
 fixed under it. Recipe detail gets **Add to plan** (mobile under *Add to diary*, web in the sidebar under it).
 
-**Tokens:** every measurement is in `mealPlanSizes` (`theme/tokens/sizing/meal-plan-sizes.ts`), copied from the
+**Tokens:** every measurement is in `mealPlanSizes` (`theme/tokens/sizing/features/meal-plan-sizes.ts`), copied from the
 prototype: strip day h66, slot card header 16/700, planned row thumb 56 / title 14.5, stepper h32 (web h26, 44 pt via
 `hitSlop`), eaten badge 22, web grid `84 + 7 × min 128`, min width 1036 (scrolls sideways below), cell min-h112,
 add dialog max 520, shopping dialog max 560. Colours are theme tokens only; the over-goal tone is
