@@ -56,7 +56,7 @@ export const MonthCard = ({ month, diaryMonth, selected, today, cellHeight, cell
       </View>
       <View style={[styles.row, { gap: cellGap }]}>
         {month.firstDay.weekDays().map((day) => (
-          <SizedText key={day.value} size={fontSizes.micro} weight={fontWeights.semibold} muted style={styles.weekday}>
+          <SizedText key={day.value} size={fontSizes.small} weight={fontWeights.semibold} muted style={styles.weekday}>
             {formatWeekdayShort(day, locale)}
           </SizedText>
         ))}

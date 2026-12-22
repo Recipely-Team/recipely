@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     gap: spacing.xxs,
   },
   label: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     maxWidth: '100%',
     textAlign: 'center',
   },

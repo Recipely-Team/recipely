@@ -50,7 +50,7 @@ export const IngredientChip = ({ chip, dense, onRemove }: IngredientChipProps): 
       >
         {chip.sure ? null : (
           <View style={[styles.marker, { borderColor: colors.textMuted }]}>
-            <SizedText size={fontSizes.tiny} weight={fontWeights.heavy} color={colors.textMuted}>
+            <SizedText size={fontSizes.small} weight={fontWeights.heavy} color={colors.textMuted}>
               {CharConstants.questionMark}
             </SizedText>
           </View>

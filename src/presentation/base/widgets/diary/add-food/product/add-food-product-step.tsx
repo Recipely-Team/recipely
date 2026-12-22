@@ -87,7 +87,7 @@ export const AddFoodProductStep = (props: AddFoodProductStepProps): React.JSX.El
         <MealPicker value={props.meal} onChange={props.onMealChange} />
       </View>
       {product.isBranded && product.baseUnit !== null ? (
-        <SizedText size={fontSizes.micro} muted>
+        <SizedText size={fontSizes.small} muted>
           {strings.sourceNote.replace('{u}', unitWord(t, product.baseUnit, ValueConstants.zero))}
         </SizedText>
       ) : null}

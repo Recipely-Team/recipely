@@ -87,6 +87,6 @@ const styles = StyleSheet.create({
   },
   pillText: {
     fontWeight: fontWeights.bold,
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
   },
 });

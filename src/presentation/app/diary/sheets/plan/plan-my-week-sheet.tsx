@@ -73,7 +73,7 @@ export const PlanMyWeekSheet = ({ vm, rangeLabel, onBrowseRecipes }: PlanMyWeekS
       ) : vm.step === PlanWeekStep.Meals ? (
         <View style={styles.stack}>
           <SizedText size={fontSizes.body} color={colors.textMuted}>{strings.lead.replace('{range}', rangeLabel)}</SizedText>
-          <SizedText size={fontSizes.tiny} weight={fontWeights.bold} color={colors.textMuted}>{upperCase(strings.label)}</SizedText>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted}>{upperCase(strings.label)}</SizedText>
           <View style={styles.chips}>
             {Object.values(MealSlot).map((meal) => {
               const isOn = vm.meals.has(meal);
@@ -114,7 +114,7 @@ export const PlanMyWeekSheet = ({ vm, rangeLabel, onBrowseRecipes }: PlanMyWeekS
           ) : null}
           {vm.days.map((day) => (
             <View key={day.key} style={styles.day}>
-              <SizedText size={fontSizes.tiny} weight={fontWeights.bold} color={colors.textMuted}>{upperCase(day.label)}</SizedText>
+              <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted}>{upperCase(day.label)}</SizedText>
               {day.rows.map((row) => (
                 <PlanProposalRow key={row.key} row={row} onSwap={vm.toggleSwap} />
               ))}

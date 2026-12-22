@@ -16,6 +16,20 @@ interface ContrastPair {
 
 const CONTRAST_PAIRS: ContrastPair[] = [
   { label: "text vs background", fg: "text", bg: "background", minRatio: 4.5 },
+  // Contrast and type floor (design-spec.md, 2026-12-23): light textMuted read 4.07–4.47 as text,
+  // input boundaries 1.36, light danger 3.71 and success-as-text 2.7 before it.
+  { label: "textMuted vs background", fg: "textMuted", bg: "background", minRatio: 4.5 },
+  { label: "textMuted vs surface", fg: "textMuted", bg: "surface", minRatio: 4.5 },
+  { label: "tabBarInactive vs surface", fg: "tabBarInactive", bg: "surface", minRatio: 4.5 },
+  { label: "inputBorder vs background", fg: "inputBorder", bg: "background", minRatio: 3 },
+  { label: "inputBorder vs surface", fg: "inputBorder", bg: "surface", minRatio: 3 },
+  { label: "danger vs background", fg: "danger", bg: "background", minRatio: 4.5 },
+  { label: "danger vs surface", fg: "danger", bg: "surface", minRatio: 4.5 },
+  { label: "onDanger vs danger", fg: "onDanger", bg: "danger", minRatio: 4.5 },
+  { label: "success vs background", fg: "success", bg: "background", minRatio: 4.5 },
+  { label: "success vs surface", fg: "success", bg: "surface", minRatio: 4.5 },
+  { label: "onSuccess vs success", fg: "onSuccess", bg: "success", minRatio: 4.5 },
+  { label: "starEmpty vs surface", fg: "starEmpty", bg: "surface", minRatio: 3 },
   {
     label: "primaryText vs primary",
     fg: "primaryText",

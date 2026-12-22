@@ -52,7 +52,7 @@ export const PlanShoppingRow = ({ line, checked, onToggle }: PlanShoppingRowProp
           </SizedText>
           {line.isStaple ? (
             <View style={[styles.tag, { backgroundColor: colors.chipBackground }]}>
-              <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={colors.chipText}>
+              <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.chipText}>
                 {strings.staple}
               </SizedText>
             </View>

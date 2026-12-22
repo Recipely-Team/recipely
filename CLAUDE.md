@@ -204,7 +204,8 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
 6b. **Responsive sizing** — `minHeight`, never `height`, on boxes with text; never an absolute `lineHeight`
    (`useTextLineHeight` / `lineHeightFor`); `aspectRatio` over pinned image heights, capping **width** not
    height; divide by flex proportion; reading and browsing caps differ; multi-line fields use
-   `AutoGrowTextInput`; `maxFontSizeMultiplier` only where a shape cannot grow. `check:structure` rule H.
+   `AutoGrowTextInput`; `maxFontSizeMultiplier` only where a shape cannot grow; no text below 12 (`fontSizes.small`) —
+   11 (`micro`) only in badge discs and chart axes. `check:structure` rules H and BH.
 6b2. **Name the capability, not the platform** — `isExpanded` (content width: grids, columns, caps, centred
    dialogs) vs `hasTopNavigation` (the top header carries navigation, search and sort; no TabBar; screens drop
    their own app bars). Both are width only, on every platform — a wide iPad or the Mac app gets the top header

@@ -23,7 +23,7 @@ export const MacroTile = ({ reading, compact }: MacroTileProps): React.JSX.Eleme
   const locale = useLocale();
   const valueLineHeight = useTextLineHeight(fontSizes.subtitle, lineHeights.tight);
   const smallLineHeight = useTextLineHeight(fontSizes.small, lineHeights.snug);
-  const dvLineHeight = useTextLineHeight(fontSizes.micro, lineHeights.snug);
+  const dvLineHeight = useTextLineHeight(fontSizes.small, lineHeights.snug);
   const percent = reading.dailyValuePercent;
 
   return (
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     borderRadius: nutritionPanelSizes.barRadius,
   },
   dv: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.medium,
   },
 });

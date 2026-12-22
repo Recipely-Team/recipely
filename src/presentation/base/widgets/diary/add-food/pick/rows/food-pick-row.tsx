@@ -46,7 +46,7 @@ export const FoodPickRow = ({ name, tag, meta, sourceNote, imageUrl, icon, onPre
           {meta}
         </SizedText>
         {sourceNote === null ? null : (
-          <SizedText size={fontSizes.micro} muted numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.small} muted numberOfLines={ValueConstants.one}>
             {sourceNote}
           </SizedText>
         )}

@@ -35,14 +35,14 @@ export const PostsSection = ({ posts, wide, onOpen }: PostsSectionProps): React.
       </SizedText>
       {wide ? (
         <View style={styles.head}>
-          <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={ValueConstants.one} style={[styles.caps, { width: StatsMetrics.postColumn }]}>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={ValueConstants.one} style={[styles.caps, { width: StatsMetrics.postColumn }]}>
             {copy.colPost.toUpperCase()}
           </SizedText>
-          <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={ValueConstants.one} style={[styles.caps, styles.grow]}>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={ValueConstants.one} style={[styles.caps, styles.grow]}>
             {copy.colKeywords.toUpperCase()}
           </SizedText>
           {columns.map((c) => (
-            <SizedText key={c.key} size={fontSizes.micro} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={ValueConstants.one} style={[styles.caps, styles.right, { width: c.width }]}>
+            <SizedText key={c.key} size={fontSizes.small} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={ValueConstants.one} style={[styles.caps, styles.right, { width: c.width }]}>
               {c.label.toUpperCase()}
             </SizedText>
           ))}

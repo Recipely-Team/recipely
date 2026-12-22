@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.round,
   },
   count: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.bold,
     fontVariant: ['tabular-nums'],
   },

@@ -67,7 +67,7 @@ export const PostRow = ({ post, wide, onPress }: PostRowProps): React.JSX.Elemen
             <SizedText size={fontSizes.heading} weight={fontWeights.heavy} style={styles.tabular}>
               {rate}
             </SizedText>
-            <SizedText size={fontSizes.tiny} color={colors.textSubtle} style={styles.caps}>
+            <SizedText size={fontSizes.small} color={colors.textSubtle} style={styles.caps}>
               {copy.rateCaption.toUpperCase()}
             </SizedText>
           </View>

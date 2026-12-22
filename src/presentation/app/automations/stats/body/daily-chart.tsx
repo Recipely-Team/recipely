@@ -66,7 +66,7 @@ export const DailyChart = ({ days, wide }: DailyChartProps): React.JSX.Element =
               <Line key={`g-${line.value}`} x1={g.left} x2={width} y1={line.y} y2={line.y} stroke={colors.border} strokeWidth={borderWidths.hairline} />
             ))}
             {g.grid.map((line) => (
-              <SvgText key={`l-${line.value}`} x={g.left - AXIS_LABEL_GAP} y={line.y + AXIS_LABEL_GAP / HALF} fontSize={fontSizes.tiny} fontFamily={StatsMetrics.axisFont} fill={colors.textSubtle} textAnchor="end">
+              <SvgText key={`l-${line.value}`} x={g.left - AXIS_LABEL_GAP} y={line.y + AXIS_LABEL_GAP / HALF} fontSize={fontSizes.micro} fontFamily={StatsMetrics.axisFont} fill={colors.textSubtle} textAnchor="end">
                 {formatWholeNumber(line.value, locale)}
               </SvgText>
             ))}
@@ -82,7 +82,7 @@ export const DailyChart = ({ days, wide }: DailyChartProps): React.JSX.Element =
                   key={`x-${n}`}
                   x={g.centreOf(i)}
                   y={g.labelY}
-                  fontSize={fontSizes.tiny}
+                  fontSize={fontSizes.micro}
                   fontFamily={StatsMetrics.axisFont}
                   fill={colors.textSubtle}
                   textAnchor={n === ValueConstants.zero ? 'start' : n === ticks.length - ValueConstants.one ? 'end' : 'middle'}

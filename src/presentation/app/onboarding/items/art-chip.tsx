@@ -18,7 +18,7 @@ export const ArtChip = ({ label, active, delay, strong = false }: ArtChipProps):
   return (
     <OnboardingReveal active={active} delay={delay}>
       <View style={[styles.chip, { backgroundColor: strong ? colors.primary : colors.chipBackground }]}>
-        <SizedText size={fontSizes.tiny} weight={fontWeights.bold} color={strong ? colors.primaryText : colors.chipText}>
+        <SizedText size={fontSizes.small} weight={fontWeights.bold} color={strong ? colors.primaryText : colors.chipText}>
           {label}
         </SizedText>
       </View>

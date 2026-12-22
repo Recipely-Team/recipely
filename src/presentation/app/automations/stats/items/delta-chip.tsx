@@ -45,7 +45,7 @@ export const DeltaChip = ({ current, previous, days }: DeltaChipProps): React.JS
       ]}
     >
       {surface !== null ? <Ionicons name={isUp ? 'arrow-up' : 'arrow-down'} size={iconSizes.xs} color={surface.icon} /> : null}
-      <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={surface?.text ?? colors.textSubtle}>
+      <SizedText size={fontSizes.small} weight={fontWeights.bold} color={surface?.text ?? colors.textSubtle}>
         {percent}
       </SizedText>
     </View>

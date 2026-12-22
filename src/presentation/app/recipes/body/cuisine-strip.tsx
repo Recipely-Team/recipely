@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.subheading,
   },
   label: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     textAlign: 'center',
     fontWeight: fontWeights.medium,
   },

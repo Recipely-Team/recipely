@@ -53,7 +53,7 @@ export const StripDayButton = ({ date, selected, isToday, mealCount, kcal, goal,
       ]}
     >
       <SizedText
-        size={fontSizes.micro}
+        size={fontSizes.small}
         weight={isToday && !selected ? fontWeights.heavy : fontWeights.semibold}
         color={selected ? colors.primaryText : isToday ? colors.primary : colors.textMuted}
       >

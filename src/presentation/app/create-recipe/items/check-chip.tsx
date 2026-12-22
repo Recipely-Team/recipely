@@ -38,5 +38,5 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     marginTop: spacing.xs,
   },
-  label: { fontSize: fontSizes.tiny, fontWeight: fontWeights.bold },
+  label: { fontSize: fontSizes.small, fontWeight: fontWeights.bold },
 });

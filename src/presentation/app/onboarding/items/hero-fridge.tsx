@@ -67,7 +67,7 @@ export const HeroFridge = ({ active = true }: HeroProps): React.JSX.Element => {
             {[a.found1, a.found2, a.found3, a.found4].map((item, i) => (
               <OnboardingReveal key={item} active={active} delay={CHIP_DELAY_START_MS + i * CHIP_DELAY_STEP_MS}>
                 <View style={[styles.foundChip, { backgroundColor: BrandColors.white }]}>
-                  <SizedText size={fontSizes.tiny} weight={fontWeights.bold} color={BrandColors.viewfinderInk}>{item}</SizedText>
+                  <SizedText size={fontSizes.small} weight={fontWeights.bold} color={BrandColors.viewfinderInk}>{item}</SizedText>
                 </View>
               </OnboardingReveal>
             ))}
