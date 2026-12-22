@@ -12,6 +12,14 @@ const readToday = (): CalendarDate => {
   return today;
 };
 
+/**
+ * The day the static web export and the browser's hydration pass both render.
+ * Any fixed day works; what matters is that both sides agree.
+ */
+const PRERENDER_YEAR = 2000;
+const PRERENDER_DAY = CalendarDate.of(PRERENDER_YEAR, ValueConstants.one, ValueConstants.one);
+const readPrerenderDay = (): CalendarDate => PRERENDER_DAY;
+
 /** Milliseconds from `now` to the next local midnight. */
 const untilMidnight = (now: Date): number => {
   const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ValueConstants.one);
@@ -44,5 +52,10 @@ const subscribe = (onChange: () => void): (() => void) => {
  *   caches with the component: a diary left open overnight kept calling
  *   yesterday "Today". This re-renders its readers at local midnight and when
  *   the app returns to the foreground, and never otherwise.
+ * - **The web pre-render does not know the day.** The static export is built
+ *   on one day and hydrated on another; reading the clock for the server
+ *   snapshot made /diary's date text differ and threw React error #418. Both
+ *   sides render {@link PRERENDER_DAY}; React re-renders with the real day
+ *   straight after (native never hydrates, so it starts on the real day).
  */
-export const useToday = (): CalendarDate => useSyncExternalStore(subscribe, readToday, readToday);
+export const useToday = (): CalendarDate => useSyncExternalStore(subscribe, readToday, readPrerenderDay);
