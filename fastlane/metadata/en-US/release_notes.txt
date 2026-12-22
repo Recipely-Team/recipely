@@ -1,6 +1,6 @@
-Small fixes that make the app more dependable.
+Collections, and an app that is easier to read.
 
-• Discarding an unfinished recipe now works on the first press.
-• Nutrition values come back even when one AI service is busy.
-• Cooked a recipe? Add a photo of your dish and see how it turned out for others.
-• Report a comment that crosses the line, or block a person. Profile > Blocked people takes it back.
+• Collections: sort your saved recipes into folders like "Weeknight" or "Desserts". Tap the bookmark and pick one, or tell the assistant "save it to Desserts".
+• Easier to read: stronger text and button colours, and no text smaller than 12 points.
+• The voice assistant runs on a newer model and stays connected longer while you cook.
+• The website opens about twice as fast on phones.

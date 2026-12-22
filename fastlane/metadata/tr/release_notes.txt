@@ -1,6 +1,6 @@
-Uygulamayı daha güvenilir kılan küçük düzeltmeler.
+Koleksiyonlar ve okuması daha kolay bir uygulama.
 
-• Yarım kalan bir tarifi silmek artık ilk dokunuşta çalışıyor.
-• Bir yapay zekâ servisi meşgulken bile besin değerleri geliyor.
-• Bir tarifi pişirdin mi? Yemeğinin fotoğrafını ekle, başkalarının nasıl yaptığına bak.
-• Uygunsuz bir yorumu bildir ya da bir kişiyi engelle. Profil > Engellenen kişiler ile geri alabilirsin.
+• Koleksiyonlar: kaydettiğin tarifleri "Hafta içi" ya da "Tatlılar" gibi klasörlere ayır. Yer imine dokunup birini seç ya da asistana "Tatlılar'a kaydet" de.
+• Okuması daha kolay: daha belirgin yazı ve buton renkleri, 12 puntodan küçük yazı yok.
+• Sesli asistan daha yeni bir modelde çalışıyor ve yemek yaparken bağlantıda daha uzun kalıyor.
+• Web sitesi telefonda yaklaşık iki kat hızlı açılıyor.
