@@ -56,6 +56,13 @@ const checkbox = (root: ReactTestInstance, name: string): ReactTestInstance => {
   return found[0];
 };
 
+/** New collection is an action, not something to tick: a button with no checked state. */
+const actionRow = (root: ReactTestInstance, name: string): ReactTestInstance => {
+  const found = root.findAll((n) => n.props['accessibilityRole'] === 'button' && String(n.props['accessibilityLabel']).startsWith(`${name}, `));
+  if (found[0] === undefined) throw new Error(`no action row for "${name}"`);
+  return found[0];
+};
+
 const checkboxNames = (root: ReactTestInstance): string[] => [
   ...new Set(root.findAll((n) => n.props['accessibilityRole'] === 'checkbox').map((n) => String(n.props['accessibilityLabel']))),
 ];
@@ -123,7 +130,7 @@ describe('SaveToSheet', () => {
   it('New collection swaps in the name form; Create makes and files it, then the list comes back', async () => {
     const { root, saveToStore } = await renderSheet();
 
-    await press(checkbox(root, tr.collections.newCollection));
+    await press(actionRow(root, tr.collections.newCollection));
     expect(checkboxNames(root)).toHaveLength(0);
     const field = root.find((n) => n.props['accessibilityLabel'] === tr.collections.nameLabel && typeof n.props['onChangeText'] === 'function');
     act(() => (field.props['onChangeText'] as (text: string) => void)('Desserts'));
@@ -137,7 +144,7 @@ describe('SaveToSheet', () => {
   it('Cancel on the name form goes back to the list without making anything', async () => {
     const { root, saveToStore } = await renderSheet();
 
-    await press(checkbox(root, tr.collections.newCollection));
+    await press(actionRow(root, tr.collections.newCollection));
     await press(pressableWithText(root, tr.collections.cancel));
 
     expect(saveToStore.getState().createAndFile).not.toHaveBeenCalled();

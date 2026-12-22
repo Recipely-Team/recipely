@@ -37,5 +37,5 @@ const styles = StyleSheet.create({
   badge: { width: collectionSizes.emptyBadge, height: collectionSizes.emptyBadge, borderRadius: radii.round, alignItems: 'center', justifyContent: 'center' },
   center: { textAlign: 'center' },
   body: { maxWidth: collectionSizes.emptyTextMaxWidth },
-  button: { alignSelf: 'stretch', maxWidth: collectionSizes.emptyTextMaxWidth, width: '100%', marginTop: spacing.sm },
+  button: { alignSelf: 'center', width: collectionSizes.emptyTextMaxWidth, maxWidth: '100%', marginTop: spacing.sm },
 });

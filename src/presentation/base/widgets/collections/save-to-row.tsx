@@ -11,7 +11,8 @@ export interface SaveToRowProps {
   name: string;
   detail: string;
   leading: ReactNode;
-  isChecked: boolean;
+  /** Left out for an action row (New collection): a button, with no tick. */
+  isChecked?: boolean;
   /** Locked rows (Saved) and rows whose tick is on its way. */
   disabled?: boolean;
   onPress?: () => void;
@@ -24,9 +25,9 @@ export const SaveToRow = ({ name, detail, leading, isChecked, disabled = false, 
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      accessibilityRole="checkbox"
+      accessibilityRole={isChecked === undefined ? 'button' : 'checkbox'}
       accessibilityLabel={`${name}, ${detail}`}
-      accessibilityState={{ checked: isChecked, disabled }}
+      accessibilityState={isChecked === undefined ? { disabled } : { checked: isChecked, disabled }}
       style={({ pressed }) => [styles.row, { opacity: pressed ? opacities.pressedSubtle : opacities.full }]}
     >
       {leading}
@@ -38,14 +39,16 @@ export const SaveToRow = ({ name, detail, leading, isChecked, disabled = false, 
           {detail}
         </SizedText>
       </View>
-      <View
-        style={[
-          styles.check,
-          isChecked ? { backgroundColor: colors.primary, borderColor: colors.primary } : { borderColor: colors.border },
-        ]}
-      >
-        {isChecked ? <Ionicons name="checkmark" size={iconSizes.md} color={colors.primaryText} /> : null}
-      </View>
+      {isChecked === undefined ? null : (
+        <View
+          style={[
+            styles.check,
+            isChecked ? { backgroundColor: colors.primary, borderColor: colors.primary } : { borderColor: colors.border },
+          ]}
+        >
+          {isChecked ? <Ionicons name="checkmark" size={iconSizes.md} color={colors.primaryText} /> : null}
+        </View>
+      )}
     </Pressable>
   );
 };

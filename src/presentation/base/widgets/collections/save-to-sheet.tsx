@@ -79,7 +79,6 @@ export const SaveToSheet = (): React.JSX.Element => {
       <SaveToRow
         name={t.collections.newCollection}
         detail={t.collections.nameHint}
-        isChecked={false}
         onPress={() => setNamingFor(recipeId)}
         leading={thumb(
           <View style={[styles.badge, styles.dashed, { borderColor: colors.primary, backgroundColor: colors.chipBackground }]}>
