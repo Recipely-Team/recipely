@@ -24,7 +24,7 @@ export interface StatTileTextProps {
 export const StatTileText = ({ value, label, valueColor }: StatTileTextProps): React.JSX.Element => {
   const colors = useTheme().colors;
   const valueLineHeight = useTextLineHeight(fontSizes.body, lineHeights.solid);
-  const labelLineHeight = useTextLineHeight(fontSizes.micro, lineHeights.tight);
+  const labelLineHeight = useTextLineHeight(fontSizes.small, lineHeights.tight);
   return (
     <>
       <ThemedText style={[styles.value, { color: valueColor ?? colors.text, lineHeight: valueLineHeight }]}>
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   label: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.bold,
     textAlign: 'center',
   },

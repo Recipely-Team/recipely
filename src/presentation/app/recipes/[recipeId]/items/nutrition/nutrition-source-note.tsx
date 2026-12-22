@@ -40,6 +40,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xxs,
     paddingHorizontal: spacing.xs2,
   },
-  tagText: { fontSize: fontSizes.tiny, fontWeight: fontWeights.heavy, letterSpacing: letterSpacings.wide },
+  tagText: { fontSize: fontSizes.small, fontWeight: fontWeights.heavy, letterSpacing: letterSpacings.wide },
   text: { flex: ValueConstants.one, fontSize: fontSizes.small },
 });

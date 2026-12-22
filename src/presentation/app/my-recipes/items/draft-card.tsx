@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
   },
   badgeLabel: {
     fontWeight: fontWeights.bold,
-    fontSize: fontSizes.nano,
+    fontSize: fontSizes.small,
     letterSpacing: letterSpacings.wide,
   },
   name: {

@@ -40,10 +40,10 @@ describe.each(CASES)('creators contrast — $id $variant', ({ id, variant }) => 
 });
 
 describe('textSubtle on Pearl White (the prototype palette)', () => {
-  it('lifts the light handle grey past the 4.12:1 textMuted gives', () => {
+  it('needs no lift now that textMuted itself reads at AA', () => {
     const light = getThemeColors('pearl-white', 'light');
 
-    expect(contrastRatio(light.textMuted, light.background)).toBeLessThan(AA_BODY);
-    expect(contrastRatio(light.textSubtle, light.background)).toBeGreaterThanOrEqual(AA_BODY);
+    expect(contrastRatio(light.textMuted, light.background)).toBeGreaterThanOrEqual(AA_BODY);
+    expect(light.textSubtle).toBe(light.textMuted);
   });
 });

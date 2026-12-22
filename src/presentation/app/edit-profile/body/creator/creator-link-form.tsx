@@ -54,7 +54,7 @@ export const CreatorLinkForm = (props: CreatorLinkFormProps): React.JSX.Element 
         </SizedText>
       </View>
       <View style={styles.field}>
-        <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={colors.textMuted} style={styles.label}>
+        <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted} style={styles.label}>
           {upperCase(copy.handleLabel)}
         </SizedText>
         <View style={[styles.input, { borderColor: fieldBorder, backgroundColor: colors.background }]}>

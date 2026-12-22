@@ -74,5 +74,5 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     zIndex: zIndices.raised,
   },
-  label: { fontSize: fontSizes.micro },
+  label: { fontSize: fontSizes.small },
 });

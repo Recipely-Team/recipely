@@ -64,7 +64,7 @@ export const CreateRecipeHeader = ({
         </ThemedText>
         {showAiBadge ? (
           <View style={[styles.aiBadge, { backgroundColor: colors.chipBackground }]}>
-            <Ionicons name="sparkles" size={fontSizes.micro} color={colors.primary} />
+            <Ionicons name="sparkles" size={fontSizes.small} color={colors.primary} />
             <ThemedText variant="caption" style={[styles.aiBadgeLabel, { color: colors.primary }]}>
               {t.createRecipe.aiBadge}
             </ThemedText>
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   },
   aiBadgeLabel: {
     fontWeight: fontWeights.bold,
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
   },
   saveBtn: {
     height: controlSizes.iconBtn,

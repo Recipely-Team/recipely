@@ -155,7 +155,7 @@ export const WebHeaderActions = ({
               { backgroundColor: colors.danger, borderColor: colors.background },
             ]}
           >
-            <ThemedText style={styles.badgeText}>{badgeText}</ThemedText>
+            <ThemedText style={[styles.badgeText, { color: colors.onDanger }]}>{badgeText}</ThemedText>
           </View>
         ) : null}
       </Pressable>
@@ -229,8 +229,7 @@ const styles = StyleSheet.create({
   },
   cartBadge: { top: -spacing.xs, right: -spacing.xs },
   badgeText: {
-    color: BrandColors.white,
-    fontSize: fontSizes.tiny,
+    fontSize: fontSizes.micro,
     fontWeight: fontWeights.bold,
     lineHeight: decorSizes.notifBadgeLineHeight,
     includeFontPadding: false,

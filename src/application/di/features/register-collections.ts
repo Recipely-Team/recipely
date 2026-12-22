@@ -22,7 +22,8 @@ type CollectionStores = Pick<ApplicationStores, 'collectionsStore' | 'saveToStor
  * @remarks
  * - **Filing saves.** A filed recipe joins the saved set, so its bookmark fills everywhere.
  * - **The three stores follow each other**: a tick refreshes the strip's counts and the open page;
- *   a rename or delete reaches the open page.
+ *   a rename or delete reaches the open page; an unsave anywhere refreshes both, because the
+ *   server takes an unsaved recipe out of every collection.
  */
 export const registerCollections = (
   container: Container,
@@ -52,6 +53,12 @@ export const registerCollections = (
       collectionsStore.getState().refreshIfLoaded();
       if (collectionPageStore.getState().collectionId === collectionId) void collectionPageStore.getState().open(collectionId);
     },
+  });
+  recipes.savedRecipesStore.subscribe((now, before) => {
+    if (now.unsaves === before.unsaves) return;
+    collectionsStore.getState().refreshIfLoaded();
+    const openId = collectionPageStore.getState().collectionId;
+    if (openId !== null) void collectionPageStore.getState().open(openId);
   });
   return { collectionsStore, saveToStore, collectionPageStore };
 };

@@ -60,7 +60,7 @@ const PostTileComponent = ({ media, selected, hasRule, onPress }: PostTileProps)
       ) : null}
       {hasRule ? (
         <View style={[styles.tag, { backgroundColor: colors.chipBackground }]}>
-          <SizedText size={fontSizes.tiny} weight={fontWeights.bold} color={colors.chipText} numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.chipText} numberOfLines={ValueConstants.one}>
             {t.instagram.hasRule}
           </SizedText>
         </View>

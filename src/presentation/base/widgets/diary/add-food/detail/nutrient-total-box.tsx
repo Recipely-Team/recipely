@@ -45,7 +45,7 @@ export const NutrientTotalBox = ({ nutrients }: NutrientTotalBoxProps): React.JS
               <SizedText size={fontSizes.body} weight={fontWeights.bold}>
                 {macro.value === null ? CharConstants.emDash : `${formatWholeNumber(macro.value, locale)} ${strings.g}`}
               </SizedText>
-              <SizedText size={fontSizes.micro} muted numberOfLines={ValueConstants.one}>
+              <SizedText size={fontSizes.small} muted numberOfLines={ValueConstants.one}>
                 {macro.label}
               </SizedText>
             </View>

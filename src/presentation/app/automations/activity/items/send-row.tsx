@@ -51,11 +51,11 @@ const SendRowComponent = ({ send }: SendRowProps): React.JSX.Element => {
         )}
         <View style={[styles.pill, { backgroundColor: surface.bg, borderColor: surface.border }]}>
           <Ionicons name={look.icon} size={iconSizes.xs} color={surface.icon} />
-          <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={surface.text}>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={surface.text}>
             {look.label}
           </SizedText>
           {send.publicReplied ? (
-            <SizedText size={fontSizes.micro} color={surface.text}>
+            <SizedText size={fontSizes.small} color={surface.text}>
               {`${CharConstants.middotSpaced}${t.instagram.publicReplied}`}
             </SizedText>
           ) : null}

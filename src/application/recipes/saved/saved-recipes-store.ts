@@ -1,3 +1,4 @@
+import { ValueConstants } from '@core/constants';
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
@@ -33,13 +34,14 @@ export const configureSavedRecipesStore = (deps: SavedRecipesStoreDeps): StoreAp
     const forget = (id: string): void => {
       const next = new Set(get().savedIds);
       next.delete(id);
-      set({ savedIds: next });
+      set({ savedIds: next, unsaves: get().unsaves + ValueConstants.one });
       loader.removeItem(id);
     };
 
     return {
       saved: { status: StoreStatus.Idle },
       savedIds: new Set<string>(),
+      unsaves: ValueConstants.zero,
       has: (id) => get().savedIds.has(id),
       toggle: (id) => (get().savedIds.has(id) ? forget(id) : get().addLocal(id)),
       addLocal: (id) => {

@@ -59,7 +59,7 @@ export const HeroCook = ({ active = true }: HeroProps): React.JSX.Element => {
         <SizedText size={fontSizes.caption} color={colors.chipText}>{a.reply}</SizedText>
       </OnboardingReveal>
       <ArtCard active={active} delay={STEP_DELAY_MS}>
-        <SizedText size={fontSizes.tiny} weight={fontWeights.bold} color={colors.primary}>{upperCase(a.stepLabel)}</SizedText>
+        <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.primary}>{upperCase(a.stepLabel)}</SizedText>
         <SizedText size={fontSizes.body} weight={fontWeights.semibold}>{a.step}</SizedText>
       </ArtCard>
       <View style={styles.bottomRow}>
@@ -69,7 +69,7 @@ export const HeroCook = ({ active = true }: HeroProps): React.JSX.Element => {
         <ArtCard active={active} delay={TIMER_DELAY_MS} style={styles.timer}>
           <Ionicons name="timer-outline" size={iconSizes.md} color={colors.primary} />
           <View>
-            <SizedText size={fontSizes.tiny} weight={fontWeights.bold} color={colors.textMuted}>{upperCase(a.timerLabel)}</SizedText>
+            <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted}>{upperCase(a.timerLabel)}</SizedText>
             <SizedText size={fontSizes.subheading} weight={fontWeights.heavy} style={styles.digits}>
               {`${pad(Math.floor(left / TimeConstants.secondsPerMinute))}:${pad(left % TimeConstants.secondsPerMinute)}`}
             </SizedText>

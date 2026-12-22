@@ -95,6 +95,8 @@
  *   BG. A presentation file that builds a recipe link (`recipeWebUrl`) also
  *      reads `canShare` / `isShareable`: a private or in-review recipe's link
  *      opens for nobody else, so it is never handed out.
+ *   BH. No text below 12: `fontSizes.micro` (11) only in the badge discs and chart
+ *      axes design-spec.md names, and no literal `fontSize` under 12 (CLAUDE.md §6b).
  *   T. Ads only on screens carrying publisher content, and the ad loader only
  *      in the widget that mounts a unit — never in a page and never in the web
  *      shell, which wraps every route. AdSense flagged both (CLAUDE.md §23e).
@@ -1200,6 +1202,38 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
     const src = fs.readFileSync(path.join(SRC, file), 'utf8');
     if (/\brecipeWebUrl\(/.test(src) && !/\b(canShare|isShareable)\b/.test(src)) {
       errors.push(`${file}: builds a recipe link without checking it can be shared — gate it on RecipeEntity.isShareable / vm.canShare; a private recipe's link opens for nobody else (rule BG)`);
+    }
+  }
+}
+
+// --- BH: nothing reads below 12 -------------------------------------------------
+// Readability pass (design-spec.md, "Contrast and type floor"): 84 call sites set
+// 9–11 px text. 11 survives only where digits sit in an 18 px disc or on a chart axis.
+{
+  const MICRO_ALLOWED = new Set([
+    'presentation/base/widgets/text/count-badge.tsx',
+    'presentation/app/recipes/items/filters/filter-sort-fab.tsx',
+    'presentation/base/widgets/web-header/web-header-actions.tsx',
+    'presentation/app/automations/stats/body/daily-chart.tsx',
+  ]);
+  const MIN_FONT = 12;
+  for (const file of files) {
+    if (isTest(file) || !file.startsWith('presentation/') || !/\.tsx?$/.test(file)) continue;
+    const src = fs.readFileSync(path.join(SRC, file), 'utf8');
+    if (/\bfontSizes\.micro\b/.test(src) && !MICRO_ALLOWED.has(file)) {
+      errors.push(`${file}: fontSizes.micro (11) outside the badge/axis exceptions — text starts at fontSizes.small (rule BH)`);
+    }
+    for (const m of src.matchAll(/\bfontSize[=:]\s*\{?\s*(\d+(?:\.\d+)?)/g)) {
+      if (Number(m[1]) < MIN_FONT) errors.push(`${file}: literal fontSize ${m[1]} below 12 — use fontSizes.small or larger (rule BH)`);
+    }
+    for (const m of src.matchAll(/<SizedText\b[^>]*?\bsize=\{\s*(\d+(?:\.\d+)?)\s*\}/g)) {
+      if (Number(m[1]) < MIN_FONT) errors.push(`${file}: SizedText size ${m[1]} below 12 (rule BH)`);
+    }
+    const isFontScale = file === 'presentation/base/theme/tokens/typography/font-sizes.ts';
+    for (const m of src.matchAll(/\bscaleFont\(\s*(\d+(?:\.\d+)?)\s*\)/g)) {
+      if (Number(m[1]) < MIN_FONT && !(isFontScale && Number(m[1]) === MIN_FONT - 1)) {
+        errors.push(`${file}: scaleFont(${m[1]}) below 12 — a type size starts at 12 (rule BH)`);
+      }
     }
   }
 }

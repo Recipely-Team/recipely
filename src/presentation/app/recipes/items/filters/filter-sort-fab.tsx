@@ -11,7 +11,7 @@ import Animated, {
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
-import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, decorSizes, layoutSizes, borderWidths, zIndices, opacities, BrandColors, durations, maxFontScales } from '@presentation/base/theme';
+import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, decorSizes, layoutSizes, borderWidths, zIndices, opacities, durations, maxFontScales } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTranslations } from '@presentation/i18n';
 import { ValueConstants } from '@core/constants';
@@ -129,7 +129,7 @@ export const FilterSortFab = ({
 
       {activeCount > ValueConstants.zero ? (
         <View style={[styles.badge, { backgroundColor: colors.danger, borderColor: colors.background }]}>
-          <ThemedText style={styles.badgeText} numberOfLines={ValueConstants.one} maxFontSizeMultiplier={maxFontScales.badge}>
+          <ThemedText style={[styles.badgeText, { color: colors.onDanger }]} numberOfLines={ValueConstants.one} maxFontSizeMultiplier={maxFontScales.badge}>
             {badgeText}
           </ThemedText>
         </View>
@@ -181,8 +181,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badgeText: {
-    color: BrandColors.white,
-    fontSize: fontSizes.nano,
+    fontSize: fontSizes.micro,
     lineHeight: decorSizes.notifBadgeLineHeight,
     fontWeight: fontWeights.bold,
     textAlign: 'center',

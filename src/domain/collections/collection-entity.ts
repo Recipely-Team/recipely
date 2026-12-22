@@ -22,12 +22,11 @@ export class CollectionEntity extends BaseEntity<CollectionEntityProps> {
 
   static create(props: CollectionEntityProps): Result<CollectionEntity, ValidationFailure> {
     if (isBlank(props.id)) return fail(new ValidationFailure(DiagnosticMessage.entity.collection.idRequired, 'id'));
-    if (isBlank(props.name)) return fail(new ValidationFailure(DiagnosticMessage.entity.collection.nameRequired, 'name'));
     return ok(new CollectionEntity(props));
   }
 
   get name(): string {
-    return this.props.name;
+    return this.props.name.value;
   }
 
   get recipeCount(): number {
@@ -49,6 +48,6 @@ export class CollectionEntity extends BaseEntity<CollectionEntityProps> {
 
   /** Whether this is the collection called `name`, ignoring case — "desserts" finds "Desserts". */
   isNamed(name: CollectionName): boolean {
-    return this.props.name.toLowerCase() === name.value.toLowerCase();
+    return this.props.name.value.toLowerCase() === name.value.toLowerCase();
   }
 }

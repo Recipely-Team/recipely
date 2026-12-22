@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.round,
   },
   label: {
-    fontSize: fontSizes.nano,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.bold,
     letterSpacing: letterSpacings.wider,
   },

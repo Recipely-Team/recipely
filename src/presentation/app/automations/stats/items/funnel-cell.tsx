@@ -22,7 +22,7 @@ export const FunnelCell = ({ label, value, caption, current, previous, days, wid
   const colors = useTheme().colors;
   return (
     <View style={styles.cell}>
-      <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={colors.textSubtle} style={styles.label}>
+      <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textSubtle} style={styles.label}>
         {label.toUpperCase()}
       </SizedText>
       <SizedText size={wide ? fontSizes.largeTitle : fontSizes.title} weight={fontWeights.heavy} style={styles.value}>

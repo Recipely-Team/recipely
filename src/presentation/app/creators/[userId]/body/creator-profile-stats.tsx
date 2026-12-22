@@ -38,7 +38,7 @@ export const CreatorProfileStats = ({ recipeCount, followerCount, likeCount, for
             <SizedText size={fontSizes.subtitle} weight={fontWeights.heavy} style={styles.centred}>
               {cell.value}
             </SizedText>
-            <SizedText size={fontSizes.micro} weight={fontWeights.semibold} color={colors.textSubtle} style={[styles.centred, styles.label]}>
+            <SizedText size={fontSizes.small} weight={fontWeights.semibold} color={colors.textSubtle} style={[styles.centred, styles.label]}>
               {upperCase(cell.label)}
             </SizedText>
           </View>

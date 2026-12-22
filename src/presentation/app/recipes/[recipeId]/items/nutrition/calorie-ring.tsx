@@ -32,7 +32,7 @@ export const CalorieRing = ({ calories, compact }: CalorieRingProps): React.JSX.
   const stroke = compact ? nutritionPanelSizes.ringStrokeCompact : nutritionPanelSizes.ringStroke;
   const valueSize = compact ? fontSizes.subheading : fontSizes.display;
   const valueLineHeight = useTextLineHeight(valueSize, lineHeights.solid);
-  const unitLineHeight = useTextLineHeight(fontSizes.tiny, lineHeights.snug);
+  const unitLineHeight = useTextLineHeight(fontSizes.small, lineHeights.snug);
   const center = size / ValueConstants.two;
   const radius = (size - stroke) / ValueConstants.two;
 
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   unit: {
-    fontSize: fontSizes.tiny,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.bold,
     letterSpacing: letterSpacings.wide,
     marginTop: spacing.xxs,

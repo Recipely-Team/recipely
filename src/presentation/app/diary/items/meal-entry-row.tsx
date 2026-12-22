@@ -63,7 +63,7 @@ export const MealEntryRow = ({ entry, onPress }: MealEntryRowProps): React.JSX.E
         <SizedText size={fontSizes.body} weight={fontWeights.bold}>
           {kcal}
         </SizedText>
-        <SizedText size={fontSizes.micro} muted>
+        <SizedText size={fontSizes.small} muted>
           {t.nutrition.kcal}
         </SizedText>
       </View>

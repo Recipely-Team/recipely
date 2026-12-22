@@ -65,10 +65,13 @@ const DARK_SURFACE_TARGET = '#52535A';
 const DARK_TEXT = '#F1F5F9';
 const DARK_TEXT_MUTED = '#94A3B8';
 const LIGHT_TEXT = '#0F172A';
-const LIGHT_TEXT_MUTED = '#64748B';
+const LIGHT_TEXT_MUTED = '#586984';
+/** The old muted grey, kept for hairlines so they do not get heavier with the darker text. */
+const LIGHT_OUTLINE = '#64748B';
 
 const darkSemantics: VariantSemantics = {
   danger: '#F6A39C',
+  dangerLightAlpha: '10',
   onDanger: '#1F1F1F',
   success: '#81C995',
   warning: '#FDD663',
@@ -85,15 +88,16 @@ const darkSemantics: VariantSemantics = {
 };
 
 const lightSemantics: VariantSemantics = {
-  danger: '#D93025',
+  danger: '#B3261E',
+  dangerLightAlpha: '1A',
   onDanger: '#FFFFFF',
-  success: '#34A853',
+  success: '#146C2E',
   warning: '#FBBC04',
   starFilled: '#FFB800',
   overlay: 'rgba(0,0,0,0.55)',
   shadow: '#0F172A',
   onOverlay: '#FFFFFF',
-  onSuccess: '#0F1B0F',
+  onSuccess: '#FFFFFF',
   likeActive: '#F43F5E',
   overlayLight: 'rgba(0,0,0,0.4)',
   scrim: 'rgba(15,23,42,0.55)',
@@ -122,22 +126,22 @@ const makeColors = (palette: Palette, semantics: VariantSemantics, surface: stri
   successLight: palette.primaryLight,
   warning: semantics.warning,
   warningLight: palette.primaryLight,
-  border: palette.textMuted + '40',
+  border: palette.outline + '40',
   chipBackground: palette.primaryLight,
   chipText: palette.primary,
   cardBackground: surface,
-  cardBorder: palette.textMuted + '20',
+  cardBorder: palette.outline + '20',
   inputBackground: surface,
-  inputBorder: palette.textMuted + '40',
+  inputBorder: palette.inputBorder,
   inputBorderFocused: palette.primary,
-  skeleton: palette.textMuted + '30',
-  skeletonHighlight: palette.textMuted + '10',
+  skeleton: palette.outline + '30',
+  skeletonHighlight: palette.outline + '10',
   shadow: semantics.shadow,
   overlay: semantics.overlay,
   starFilled: semantics.starFilled,
-  starEmpty: palette.textMuted,
+  starEmpty: palette.outline,
   tabBarBackground: surface,
-  tabBarBorder: palette.textMuted + '30',
+  tabBarBorder: palette.outline + '30',
   tabBarActive: palette.primary,
   tabBarInactive: palette.textMuted,
   avatarBackground: palette.primaryLight,
@@ -148,7 +152,7 @@ const makeColors = (palette: Palette, semantics: VariantSemantics, surface: stri
   likeActive: semantics.likeActive,
   overlayLight: semantics.overlayLight,
   scrim: semantics.scrim,
-  dangerLight: semantics.danger + '1A',
+  dangerLight: semantics.danger + semantics.dangerLightAlpha,
   gradientSurface: semantics.gradientSurface,
   gradientBorder: semantics.gradientBorder,
   heroButtonText: '#0F172A',
@@ -164,6 +168,8 @@ const makeDark = (a: DarkArgs): ThemeColors => {
     background: a.background,
     text: a.text ?? DARK_TEXT,
     textMuted: a.textMuted ?? DARK_TEXT_MUTED,
+    outline: a.outline ?? a.textMuted ?? DARK_TEXT_MUTED,
+    inputBorder: a.inputBorder,
     secondary: a.secondary,
     secondaryText: a.secondaryText,
   };
@@ -181,6 +187,8 @@ const makeLight = (a: LightArgs): ThemeColors => {
     background: a.background,
     text: a.text ?? LIGHT_TEXT,
     textMuted: a.textMuted ?? LIGHT_TEXT_MUTED,
+    outline: a.outline ?? LIGHT_OUTLINE,
+    inputBorder: a.inputBorder,
     secondary: a.secondary,
     secondaryText: a.secondaryText,
   };
@@ -195,11 +203,13 @@ const themes: Record<ThemeIdType, ThemeDefinition> = {
       primary: '#1D4ED8', primaryText: '#FFFFFF', primaryLight: '#DBEAFE',
       gradientStart: '#3B82F6', gradientEnd: '#60A5FA',
       background: '#E8EFFB', secondary: '#60A5FA', secondaryText: '#0F172A',
+      inputBorder: '#79889D',
     }),
     dark: makeDark({
       primary: '#60A5FA', primaryText: DARK_NEUTRAL_BG, primaryLight: '#1E3A5F',
       gradientStart: '#3B82F6', gradientEnd: '#93C5FD',
       background: '#0A1A33', secondary: '#93C5FD', secondaryText: DARK_NEUTRAL_BG,
+      inputBorder: '#748399',
     }),
   },
   'crimson-ember': {
@@ -208,13 +218,13 @@ const themes: Record<ThemeIdType, ThemeDefinition> = {
       primary: '#B91C1C', primaryText: '#FFFFFF', primaryLight: '#FEE2E2',
       gradientStart: '#DC2626', gradientEnd: '#F87171',
       background: '#FBE7E7', secondary: '#DC2626', secondaryText: '#FFFFFF',
-      text: '#1F1F1F', textMuted: '#6B7280',
+      text: '#1F1F1F', textMuted: '#776161', outline: '#6B7280', inputBorder: '#81848F',
     }),
     dark: makeDark({
       primary: '#F87171', primaryText: '#1F1F1F', primaryLight: '#450A0A',
       gradientStart: '#EF4444', gradientEnd: '#FCA5A5',
       background: '#1A0309', secondary: '#F87171', secondaryText: '#1F1F1F',
-      text: '#FEF2F2', textMuted: '#B39999',
+      text: '#FEF2F2', textMuted: '#B39999', inputBorder: '#8D7475',
     }),
   },
   'emerald-garden': {
@@ -223,13 +233,13 @@ const themes: Record<ThemeIdType, ThemeDefinition> = {
       primary: '#053A29', primaryText: '#FFFFFF', primaryLight: '#D1FAE5',
       gradientStart: '#059669', gradientEnd: '#34D399',
       background: '#D6F2E2', secondary: '#047857', secondaryText: '#FFFFFF',
-      text: '#1A2E1A', textMuted: '#6B7280',
+      text: '#1A2E1A', textMuted: '#546B60', outline: '#6B7280', inputBorder: '#7C8690',
     }),
     dark: makeDark({
       primary: '#34D399', primaryText: '#1A2E1A', primaryLight: '#022C22',
       gradientStart: '#10B981', gradientEnd: '#6EE7B7',
       background: '#04382B', secondary: '#34D399', secondaryText: '#1A2E1A',
-      text: '#ECFDF5', textMuted: '#8FBDAD',
+      text: '#ECFDF5', textMuted: '#8FBDAD', inputBorder: '#689889',
     }),
   },
   'royal-purple': {
@@ -238,13 +248,13 @@ const themes: Record<ThemeIdType, ThemeDefinition> = {
       primary: '#7E22CE', primaryText: '#FFFFFF', primaryLight: '#F3E8FF',
       gradientStart: '#9333EA', gradientEnd: '#C084FC',
       background: '#EDDDFB', secondary: '#9333EA', secondaryText: '#FFFFFF',
-      text: '#3B0764', textMuted: '#6B7280',
+      text: '#3B0764', textMuted: '#6C5A78', outline: '#6B7280', inputBorder: '#797E8E',
     }),
     dark: makeDark({
       primary: '#C084FC', primaryText: '#3B0764', primaryLight: '#3B0764',
       gradientStart: '#A855F7', gradientEnd: '#E9D5FF',
       background: '#2A075F', secondary: '#C084FC', secondaryText: '#3B0764',
-      text: '#FAF5FF', textMuted: '#B497C4',
+      text: '#FAF5FF', textMuted: '#B497C4', inputBorder: '#9476AD',
     }),
   },
 };
@@ -260,6 +270,9 @@ interface DarkArgs {
   secondaryText: string;
   text?: string;
   textMuted?: string;
+  /** Hairline base; defaults to the old muted grey (light) or `textMuted` (dark). */
+  outline?: string;
+  inputBorder: string;
 }
 
 interface LightArgs {
@@ -273,6 +286,9 @@ interface LightArgs {
   secondaryText: string;
   text?: string;
   textMuted?: string;
+  /** Hairline base; defaults to the old muted grey (light) or `textMuted` (dark). */
+  outline?: string;
+  inputBorder: string;
 }
 
 export const ALL_THEMES: ThemeIdType[] = [

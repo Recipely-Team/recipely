@@ -16,6 +16,20 @@ interface ContrastPair {
 
 const CONTRAST_PAIRS: ContrastPair[] = [
   { label: "text vs background", fg: "text", bg: "background", minRatio: 4.5 },
+  // Contrast and type floor (design-spec.md, 2026-12-23): light textMuted read 4.07–4.47 as text,
+  // input boundaries 1.36, light danger 3.71 and success-as-text 2.7 before it.
+  { label: "textMuted vs background", fg: "textMuted", bg: "background", minRatio: 4.5 },
+  { label: "textMuted vs surface", fg: "textMuted", bg: "surface", minRatio: 4.5 },
+  { label: "tabBarInactive vs surface", fg: "tabBarInactive", bg: "surface", minRatio: 4.5 },
+  { label: "inputBorder vs background", fg: "inputBorder", bg: "background", minRatio: 3 },
+  { label: "inputBorder vs surface", fg: "inputBorder", bg: "surface", minRatio: 3 },
+  { label: "danger vs background", fg: "danger", bg: "background", minRatio: 4.5 },
+  { label: "danger vs surface", fg: "danger", bg: "surface", minRatio: 4.5 },
+  { label: "onDanger vs danger", fg: "onDanger", bg: "danger", minRatio: 4.5 },
+  { label: "success vs background", fg: "success", bg: "background", minRatio: 4.5 },
+  { label: "success vs surface", fg: "success", bg: "surface", minRatio: 4.5 },
+  { label: "onSuccess vs success", fg: "onSuccess", bg: "success", minRatio: 4.5 },
+  { label: "starEmpty vs surface", fg: "starEmpty", bg: "surface", minRatio: 3 },
   {
     label: "primaryText vs primary",
     fg: "primaryText",
@@ -349,5 +363,28 @@ describe("contrast — contrastRatio", () => {
     for (const [a, b] of samples) {
       expect(contrastRatio(a, b)).toBeCloseTo(contrastRatio(b, a), 10);
     }
+  });
+});
+
+/** `#RRGGBBAA` laid over an opaque `#RRGGBB`, as the screen draws it. */
+const composite = (top: string, under: string): string => {
+  const alpha = parseInt(top.slice(7, 9), 16) / 255;
+  const channel = (at: number): string =>
+    Math.round(parseInt(top.slice(at, at + 2), 16) * alpha + parseInt(under.slice(at, at + 2), 16) * (1 - alpha))
+      .toString(16)
+      .padStart(2, "0");
+  return `#${channel(1)}${channel(3)}${channel(5)}`;
+};
+
+// Contrast and type floor: danger text sits on its own tint (dark emerald read 4.36 at alpha 1A).
+describe.each(themeVariantCases)("themes — text on its tint — $id $variant", ({ id, variant }) => {
+  const colors = getThemeColors(id, variant);
+
+  it("danger reads at AA on dangerLight over the surface", () => {
+    expect(contrastRatio(colors.danger, composite(colors.dangerLight, colors.surface))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("success reads at AA on successLight", () => {
+    expect(contrastRatio(colors.success, colors.successLight)).toBeGreaterThanOrEqual(4.5);
   });
 });

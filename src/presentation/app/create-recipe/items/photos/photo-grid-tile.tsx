@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.round,
   },
   setCoverText: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.bold,
   },
   // Pinned: a circle, not a text box.

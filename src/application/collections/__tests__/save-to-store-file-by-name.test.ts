@@ -1,4 +1,4 @@
-import { NetworkFailure, ValidationFailure } from '@core/failure';
+import { CancelledFailure, NetworkFailure, ValidationFailure } from '@core/failure';
 import { fail } from '@core/result/result-helpers';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
@@ -86,5 +86,53 @@ describe('save to store — filing by name', () => {
     expect(result.ok && result.value).toMatchObject({ collection: { id: 'c-3' }, wasCreated: false });
     expect(repo.create).not.toHaveBeenCalled();
     expect(repo.addRecipe).toHaveBeenCalledWith('c-3', 'r-1');
+  });
+
+  // Review finding: only the first page (20) was searched, so "save it to Tacos" with Tacos as the
+  // 23rd collection made a second Tacos and the server answered "taken".
+  describe('a name past the first page', () => {
+    const many = (): CollectionEntity[] =>
+      Array.from({ length: 25 }, (_, i) => collectionOf({ id: `c-${String(i + 1)}`, name: i === 22 ? 'Tacos' : `Folder ${String(i + 1)}` }));
+
+    it('reads on to the page that has it, instead of creating it twice', async () => {
+      const { repo, store } = setup(many(), []);
+      const result = await store.getState().fileByName('r-1', 'tacos');
+      expect(result.ok && result.value).toMatchObject({ collection: { id: 'c-23' }, wasCreated: false });
+      expect(repo.listChoices).toHaveBeenCalledWith('r-1', 2, expect.any(Number));
+      expect(repo.create).not.toHaveBeenCalled();
+    });
+
+    it('creates nothing when a later page cannot be read, and says why', async () => {
+      const { repo, store } = setup(many(), []);
+      const offline = new NetworkFailure('offline');
+      const firstPage = repo.listChoices.getMockImplementation()!;
+      repo.listChoices.mockImplementationOnce(firstPage).mockResolvedValueOnce(fail(offline));
+      expect(await store.getState().fileByName('r-1', 'Tacos')).toEqual(fail(offline));
+      expect(repo.create).not.toHaveBeenCalled();
+    });
+
+    // Review finding: with the open sheet's own scroll loading page two, the search saw no new page and created.
+    it('finds it while the open sheet is loading its next page', async () => {
+      const { repo, store } = setup(many(), []);
+      await store.getState().open('r-1');
+      const scrolling = store.getState().loadMore();
+      const result = await store.getState().fileByName('r-1', 'Tacos');
+      await scrolling;
+      expect(result.ok && result.value).toMatchObject({ collection: { id: 'c-23' }, wasCreated: false });
+      expect(repo.create).not.toHaveBeenCalled();
+    });
+
+    it('creates nothing when the sheet moves to another recipe during the search', async () => {
+      const { repo, store } = setup(many(), []);
+      const firstPage = repo.listChoices.getMockImplementation()!;
+      repo.listChoices.mockImplementationOnce(firstPage).mockImplementationOnce(async (...args) => {
+        void store.getState().open('r-2');
+        return firstPage(...args);
+      });
+      const result = await store.getState().fileByName('r-1', 'Tacos');
+      expect(!result.ok && result.failure).toBeInstanceOf(CancelledFailure);
+      expect(repo.create).not.toHaveBeenCalled();
+      expect(repo.addRecipe).not.toHaveBeenCalled();
+    });
   });
 });

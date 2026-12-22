@@ -126,7 +126,7 @@ const RecipeOverviewComponent = ({
         <View style={styles.authorSkeleton}>
           <SkeletonLoader width={avatarSizes.md} height={avatarSizes.md} borderRadius={radii.round} />
           <View style={styles.authorSkeletonText}>
-            <SkeletonLoader width="40%" height={fontSizes.micro} />
+            <SkeletonLoader width="40%" height={fontSizes.small} />
             <SkeletonLoader width="65%" height={fontSizes.body} />
           </View>
         </View>

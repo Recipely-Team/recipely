@@ -64,7 +64,7 @@ export const PlanDayPicker = ({ week, selected, today, onSelect, onPage }: PlanD
                 isToday && !isSelected ? { borderColor: colors.primary, borderWidth: borderWidths.medium } : null,
               ]}
             >
-              <SizedText size={fontSizes.micro} weight={fontWeights.semibold} color={isSelected ? colors.primaryText : colors.textMuted}>
+              <SizedText size={fontSizes.small} weight={fontWeights.semibold} color={isSelected ? colors.primaryText : colors.textMuted}>
                 {formatPlanWeekday(date, locale)}
               </SizedText>
               <SizedText size={fontSizes.heading} weight={fontWeights.heavy} color={ink}>

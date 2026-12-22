@@ -38,7 +38,7 @@ export const DayCell = ({ date, status, calories, hasEntries, isSelected, isFutu
         { backgroundColor: isSelected ? colors.primary : colors.surface, opacity: isFuture ? opacities.inactive : opacities.full },
       ]}
     >
-      <SizedText size={fontSizes.micro} weight={fontWeights.semibold} color={isSelected ? colors.primaryText : colors.textMuted}>
+      <SizedText size={fontSizes.small} weight={fontWeights.semibold} color={isSelected ? colors.primaryText : colors.textMuted}>
         {formatWeekdayShort(date, locale)}
       </SizedText>
       <SizedText size={fontSizes.heading} weight={fontWeights.heavy} color={ink}>

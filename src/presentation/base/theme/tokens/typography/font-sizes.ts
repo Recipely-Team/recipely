@@ -8,10 +8,13 @@ import { scaleFont } from '@presentation/base/theme/tokens/scale';
  * Device-scaled at half strength (see `scale.ts`); the OS accessibility font
  * setting multiplies on top of these at render time, so never pair one with a
  * hard-coded `lineHeight` — derive the line box from `lineHeights` instead.
+ * Nothing reads below 12 (`small`); 9 and 10 are gone on purpose.
  */
 export const fontSizes = {
-  nano: scaleFont(9),
-  tiny: scaleFont(10),
+  /**
+   * Exceptions only, never body copy: digits in an 18 px badge disc and chart axis ticks
+   * (design-spec.md, "Contrast and type floor"). Everything else starts at `small`.
+   */
   micro: scaleFont(11),
   small: scaleFont(12),
   caption: scaleFont(13),

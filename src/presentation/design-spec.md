@@ -1295,7 +1295,7 @@ profile lookup keyed by `ownerId`. The `UserProfile` entity already exposes exac
 - Avatar: `AvatarImage` at `sizes.avatarSm` (40) — prototype used 44; round down to the existing token
   (44 is not a token and 40 is the established small-avatar size). `flexShrink: 0`.
 - Text column: `flex: 1`, `minWidth: 0`, three stacked lines:
-  1. **Eyebrow** ("Recipe by" / "Your recipe"): `fontSizes.micro` (11), weight 700, `textMuted`,
+  1. **Eyebrow** ("Recipe by" / "Your recipe"): `fontSizes.small` (12, the type floor since 2026-12-23), weight 700, `textMuted`,
      uppercase, `letterSpacing: 0.5`.
   2. **Name**: `fontSizes.body` (15), weight 700, `text`, single line, `numberOfLines={1}` ellipsis.
   3. **Caption** ("N recipes" / "N tarif"): `fontSizes.caption` (13), `textMuted`, `numberOfLines={1}`.
@@ -1310,7 +1310,7 @@ profile lookup keyed by `ownerId`. The `UserProfile` entity already exposes exac
 | Card bg | `colors.surface` | |
 | Card border | `colors.cardBorder` | 1px hairline |
 | Avatar | `AvatarImage` `size={sizes.avatarSm}` | reuse existing widget |
-| Eyebrow label | `colors.textMuted`, `fontSizes.micro`, weight 700, uppercase | |
+| Eyebrow label | `colors.textMuted`, `fontSizes.small`, weight 700, uppercase | |
 | Author name | `colors.text`, `fontSizes.body`, weight 700 | |
 | Caption (recipe count) | `colors.textMuted`, `fontSizes.caption` | |
 | "You" pill bg / text | `colors.chipBackground` / `colors.chipText` | proven AA pair (= `primaryLight`/`primary`, already used by all chips/badges across 20 themes) |
@@ -1428,7 +1428,7 @@ map 1:1 to our `spacing`, `radii`, `shadows`).
 | Stats card bg / border | `colors.surface` / `colors.cardBorder` | `radii.xl` |
 | Stat cell divider | `colors.border` | 1px, between cells only |
 | Stat value | `colors.text`, `fontSizes.subtitle` (18), weight 800 | |
-| Stat label | `colors.textMuted`, `fontSizes.nano` (10) eqv → use `fontSizes` token, weight 600, uppercase, `letterSpacing: 0.5` | prototype used 10; nearest token is `nano` (9) — use `nano` or keep current screen's 10 if it's already a literal exception; prefer `fontSizes.nano` |
+| Stat label | `colors.textMuted`, `fontSizes.small` (12), weight 600, uppercase, `letterSpacing: 0.5` | prototype used 10; raised to the 12 floor ("Contrast and type floor", 2026-12-23) |
 | Edit button bg / label | `colors.primary` / `colors.primaryText` | |
 | Group card bg / border | `colors.cardBackground` / `colors.cardBorder` | `radii.lg` |
 | Settings row icon (accent) | `colors.primary` | |
@@ -2372,7 +2372,7 @@ plate. Reusing the loud gradient on a passive marker would contradict the badge'
 |---|---|---|
 | Pill background | `colors.chipBackground` | |
 | Icon (`sparkles`) | `colors.chipText`, `iconSizes.xs` (12) | |
-| Label | `colors.chipText`, `fontSizes.micro`, `fontWeights.bold` | Text: `t().recipes.originAiDetailLabel` ("AI-written recipe" / "Yapay zekâ ile yazılmış tarif") |
+| Label | `colors.chipText`, `fontSizes.small`, `fontWeights.bold` | Text: `t().recipes.originAiDetailLabel` ("AI-written recipe" / "Yapay zekâ ile yazılmış tarif") |
 | Pill shape | `radii.round`, `paddingHorizontal: spacing.sm`, `paddingVertical: spacing.xxs` | |
 
 **IMPORT — plain sentence row, no pill (variable-length handle doesn't fit a pill predictably):**
@@ -3441,3 +3441,131 @@ Source: the prototype's `Board · Report and Block.html` and `project/specs/repo
 - **Creator page, blocked:** "You blocked {name}." 14 `textMuted`, Unblock where Follow was, no "…", no recipes.
 - **Blocked people:** avatar 40, name 15 / 600, Unblock pill 44 high; capped at 720 on a wide window; pages on scroll. Unblocking asks nothing first.
 - **Guests** get the sign-in prompt. The blocked person is never told.
+
+
+## Contrast and type floor (2026-12-23)
+Makes every light-theme text pair WCAG AA, every input boundary 3:1, and 12 the smallest text size,
+without making non-text hairlines heavier. Supersedes the A.1 value tables for the tokens below.
+
+Source: the prototype's `src/theme.js` and the font sizes of its boards (version `1797974123-4c9b`,
+reviewed in TWEAKS: Mobile/Web × Light/Dark × English/Türkçe × the four palettes) and
+`project/specs/contrast-and-type-2026-12-rn-spec.md`. Findings: `project/specs/design-review-2026-12.md`.
+
+### References
+- Material 3 color roles — error `#B3261E` on light surfaces, 3:1 outline for text fields; borrowed the error hex and the outline-vs-outlineVariant split (`inputBorder` vs `border`).
+- WCAG 2.2 SC 1.4.3 / 1.4.11 — 4.5:1 text, 3:1 for a field's boundary and graphics; dividers are exempt.
+- Material 3 badge — large-badge label 11sp; the only reason `micro` survives.
+
+### Tokens used
+| Element | Token | Notes |
+|---|---|---|
+| Secondary text everywhere | `colors.textMuted` | light now AA itself (≥ 4.82 on bg and surface), tinted per theme |
+| Same, older call sites | `colors.textSubtle` | still derived; now resolves to `textMuted` in every theme |
+| Dividers, card hairlines, skeletons, tab-bar top line, empty star | `colors.border` / `cardBorder` / `skeleton` / `skeletonHighlight` / `tabBarBorder` / `starEmpty` | derive from the NEW palette field `outline` (= the old muted grey): look unchanged |
+| Tab bar idle icon + label | `colors.tabBarInactive` | = `textMuted` (labels are text) |
+| Text field boundary | `colors.inputBorder` | own solid hex per theme × mode, ≥ 3:1 on bg and surface |
+| Focused field | `colors.inputBorderFocused` | `primary`, unchanged (≥ 4.57 on surface) |
+| Error text, destructive labels | `colors.danger` | light `#B3261E`; dark `#F6A39C` unchanged |
+| Destructive tint | `colors.dangerLight` | `danger` + `1A` light, + `10` dark (dark emerald failed at `1A`: 4.36) |
+| Text/icon on a danger fill (badges) | `colors.onDanger` | never white: white on dark danger is 2.39 |
+| Success text, icons and fills | `colors.success` | light `#146C2E`; dark `#81C995` unchanged |
+| Ink on a success fill | `colors.onSuccess` | light `#FFFFFF` (was `#0F1B0F`); dark `#0F1B0F` |
+
+### New hex values per theme and mode, with measured ratios
+`contrastRatio()` from `colors/contrast/contrast.ts`; alpha tokens composited on `surface`.
+
+| Theme | Mode | bg / surface | textMuted | muted/bg | muted/surf | textSubtle | tabBarInactive/surf | inputBorder | iB/bg | iB/surf | focused(primary)/surf | danger | danger/bg | danger/surf | onDanger/danger | danger/dangerLight | success | success/bg | success/surf | onSuccess/success | success/successLight |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pearl-white | light | `#E8EFFB` / `#F5F8FD` | `#586984` | 4.82 | 5.23 | `#586984` | 5.23 | `#79889D` | 3.12 | 3.39 | 6.30 | `#B3261E` | 5.66 | 6.14 | 6.54 | 5.22 | `#146C2E` | 5.65 | 6.14 | 6.53 | 5.36 |
+| pearl-white | dark | `#0A1A33` / `#2E3747` | `#94A3B8` | 6.78 | 4.67 | `#94A3B8` | 4.67 | `#748399` | 4.51 | 3.11 | 4.71 | `#F6A39C` | 8.80 | 6.07 | 8.35 | 5.37 | `#81C995` | 8.87 | 6.11 | 9.06 | 5.87 |
+| crimson-ember | light | `#FBE7E7` / `#FDF4F4` | `#776161` | 4.82 | 5.30 | `#776161` | 5.30 | `#81848F` | 3.14 | 3.45 | 5.98 | `#B3261E` | 5.51 | 6.05 | 6.54 | 5.13 | `#146C2E` | 5.50 | 6.04 | 6.53 | 5.35 |
+| crimson-ember | dark | `#1A0309` / `#362B32` | `#B39999` | 7.48 | 5.12 | `#B39999` | 5.12 | `#8D7475` | 4.61 | 3.16 | 4.90 | `#F6A39C` | 10.03 | 6.87 | 8.35 | 6.03 | `#81C995` | 10.11 | 6.92 | 9.06 | 8.24 |
+| emerald-garden | light | `#D6F2E2` / `#EDF9F2` | `#546B60` | 4.84 | 5.33 | `#546B60` | 5.33 | `#7C8690` | 3.11 | 3.43 | 11.82 | `#B3261E` | 5.50 | 6.05 | 6.54 | 5.11 | `#146C2E` | 5.49 | 6.05 | 6.53 | 5.76 |
+| emerald-garden | dark | `#04382B` / `#2B4643` | `#8FBDAD` | 6.26 | 4.88 | `#8FBDAD` | 4.88 | `#689889` | 4.01 | 3.13 | 5.30 | `#F6A39C` | 6.62 | 5.16 | 8.35 | 4.63 | `#81C995` | 6.68 | 5.21 | 9.06 | 7.74 |
+| royal-purple | light | `#EDDDFB` / `#F7F0FD` | `#6C5A78` | 4.85 | 5.59 | `#6C5A78` | 5.59 | `#797E8E` | 3.15 | 3.63 | 6.26 | `#B3261E` | 5.08 | 5.86 | 6.54 | 4.97 | `#146C2E` | 5.08 | 5.86 | 6.53 | 5.54 |
+| royal-purple | dark | `#2A075F` / `#3E2D5D` | `#B497C4` | 6.31 | 4.70 | `#B497C4` | 4.70 | `#9476AD` | 4.21 | 3.14 | 4.57 | `#F6A39C` | 8.22 | 6.12 | 8.35 | 5.44 | `#81C995` | 8.29 | 6.17 | 9.06 | 7.66 |
+
+`outline` (non-text base) and its pairs — unchanged look:
+
+| Theme | Mode | outline | border (on surf) | starEmpty/surf | starEmpty/bg | text/bg | text/muted luminance step |
+|---|---|---|---|---|---|---|---|
+| pearl-white | light | `#64748B` | 1.36 | 4.47 | 4.12 | 15.45 | 3.20x |
+| pearl-white | dark | `#94A3B8` | 1.52 | 4.67 | 6.78 | 15.86 | 2.34x |
+| crimson-ember | light | `#6B7280` | 1.37 | 4.47 | 4.07 | 13.88 | 2.88x |
+| crimson-ember | dark | `#B39999` | 1.54 | 5.12 | 7.48 | 18.10 | 2.42x |
+| emerald-garden | light | `#6B7280` | 1.36 | 4.47 | 4.07 | 12.18 | 2.52x |
+| emerald-garden | dark | `#8FBDAD` | 1.57 | 4.88 | 6.26 | 12.42 | 1.98x |
+| royal-purple | light | `#6B7280` | 1.36 | 4.34 | 3.76 | 11.67 | 2.41x |
+| royal-purple | dark | `#B497C4` | 1.52 | 4.70 | 6.31 | 15.12 | 2.40x |
+
+Light `outline`: pearl-white `#64748B`, crimson / emerald / purple `#6B7280`. Dark `outline` = dark `textMuted`.
+Below 4.5 are graphics only: `starEmpty` ≥ 3.76 and `inputBorder` ≥ 3.11 (3:1 required).
+
+### Minimum text size
+- **Rule:** nothing below `fontSizes.small` (12). Retire `nano` (9) and `tiny` (10); keep `micro` (11) only
+  for the exceptions, with a doc comment naming them.
+- **Exceptions (5 call sites, floor 11 = `micro`):**
+
+| File | Now | New | Reason |
+|---|---|---|---|
+| `base/widgets/text/count-badge.tsx:97` | nano | micro | digits in an 18 px disc (`decorSizes.notifBadge`, `maxFontScales.badge`) |
+| `app/recipes/items/filters/filter-sort-fab.tsx:185` | nano | micro | same disc |
+| `base/widgets/web-header/web-header-actions.tsx:233` | tiny | micro | same disc |
+| `app/automations/stats/body/daily-chart.tsx:69`, `:85` | tiny | micro | chart axis ticks; the chart has a full `accessibilityLabel` |
+
+- **Mapping — everything else → `fontSizes.small`** (line heights and stand-ins move with it):
+
+| Group | Call sites (current step) |
+|---|---|
+| Import | `app/import-recipe/items/import-status-pill.tsx:61` (nano), `items/file-page-thumb.tsx:75`, `:87` |
+| Edit profile | `app/edit-profile/body/creator/instagram-connected-row.tsx:60`, `creator-link-form.tsx:57` |
+| Chef | `app/chef/items/wardrobe-tile.tsx:57`, `:62` |
+| Create recipe | `app/create-recipe/body/create-recipe-header.tsx:132` (+ its sparkles icon `:67` follows the label), `sheets/taxonomy-picker-sheet.tsx:150`, `body/stepper.tsx:94`, `items/select-tile.tsx:77` (nano), `items/check-chip.tsx:41` (tiny), `items/prompt/resume-draft-card.tsx:66`, `items/photos/photo-grid-tile.tsx:118` |
+| Profile | `app/profile/body/profile-stats.tsx:18` `STAT_LABEL_SIZE` (tiny) |
+| Recipes list / web | `app/recipes/sheets/web-filter-modal.tsx:146`, `body/cuisine-strip.tsx:148`, `body/web-recipe-grid.tsx:239` (24 px disc; replace the absolute `lineHeight: fontSizes.micro` at `:240` with `lineHeightFor(fontSizes.small, lineHeights.solid)`) |
+| Recipe detail | `app/recipes/[recipeId]/body/recipe-overview.tsx:129` (skeleton bar height), `items/photo-strip/photo-thumb.tsx:105` (tiny), `items/meta/recipe-author-card.tsx:110`, `items/meta/stat-tile-text.tsx:27`, `:48`, `items/nutrition/calorie-ring.tsx:35`, `:65` (tiny), `items/nutrition/macro-tile.tsx:26`, `:98`, `items/nutrition/nutrition-source-note.tsx:43` (tiny) |
+| Creators | `app/creators/[userId]/body/creator-profile-stats.tsx:41` |
+| Automations | `app/automations/activity/items/send-row.tsx:54`, `:58`, `edit/body/dm-preview.tsx:37`, `:66`, `edit/items/post-tile.tsx:63` (tiny), `stats/body/posts-section.tsx:38`, `:41`, `:45`, `stats/items/funnel-cell.tsx:25`, `stats/items/delta-chip.tsx:48`, `stats/items/post-row.tsx:70` (tiny) |
+| Diary / plan | `app/diary/sheets/plan/plan-my-week-sheet.tsx:76`, `:117` (tiny), `sheets/plan/plan-shopping-sheet.tsx:85`, `body/plan/plan-week-grid.tsx:64`, `:69`, `shared/items/month-card.tsx:59`, `shared/items/status-legend.tsx:21`, `items/day-cell.tsx:41`, `items/meal-entry-row.tsx:66`, `items/plan/planned-meal-row.tsx:58`, `items/plan/plan-shopping-row.tsx:55`, `items/plan/strip-day-button.tsx:56`, `items/plan/plan-proposal-row.tsx:38`, `:53` (tiny) |
+| Fridge | `app/fridge/items/ingredients/ingredient-chip.tsx:53` (tiny) |
+| My recipes | `app/my-recipes/body/my-recipes-tabs.tsx:139`, `body/web-my-recipes-tabs.tsx:90`, `items/draft-card.tsx:115` (nano) |
+| Notifications | `app/notifications/index.tsx:184` |
+| Onboarding art | `app/onboarding/items/hero-fridge.tsx:70`, `hero-plan.tsx:45`, `hero-cook.tsx:62`, `:72`, `art-chip.tsx:21` (all tiny) |
+| Shared widgets | `base/widgets/settings/theme-grid.tsx:35`, `:145`; `tooltip/hover-tooltip.tsx:77`; `timers/timer-chip.tsx:125`, `:127`; `navigation/tab-bar.tsx:115`; `diary/add-food/product/add-food-product-step.tsx:90`; `diary/add-food/detail/nutrient-total-box.tsx:48`; `diary/add-food/pick/rows/draft-tag.tsx:16` (tiny), `pick-list-heading.tsx:12`, `food-pick-row.tsx:49`; `badges/photo-count-chip.tsx:41`; `meal-plan/plan-day-picker.tsx:67` |
+
+Unmarked call sites are `micro` today. 84 call sites in all: 79 → `small`, 5 → `micro`. No literal `fontSize`
+below 12 exists in `src/presentation` today.
+
+### Interaction & state
+- No new states. Focus keeps `inputBorderFocused`; error fields keep `danger` borders (≥ 5.08 on bg).
+- Prototype check at 12: tab-bar labels (EN "My Recipes", TR "Tariflerim"), theme swatches (TR "Kraliyet"),
+  stat tiles and settings rows fit on mobile and web. Re-check `stat-tile-text` and `calorie-ring` in TR at the
+  largest system text size when built.
+
+### Accessibility
+- Contrast pairs verified (tables above): `textMuted`/bg, `textMuted`/surface, `tabBarInactive`/surface,
+  `danger`/bg, `danger`/surface, `danger`/`dangerLight`, `onDanger`/`danger`, `success`/bg, `success`/surface,
+  `success`/`successLight`, `onSuccess`/`success`, `inputBorder`/bg, `inputBorder`/surface,
+  `inputBorderFocused`/surface, `starEmpty`/bg, `starEmpty`/surface — every theme × mode.
+- Alert badges: `count-badge.tsx:61` ink, `filter-sort-fab.tsx:187` and `web-header-actions.tsx:232`
+  `badgeText` colour → `colors.onDanger` (fill is `colors.danger`).
+
+### Implementation notes for the lead
+- `src/presentation/base/theme/colors/palette/themes.ts`: `Palette`, `LightArgs`, `DarkArgs` gain `outline`
+  (optional, defaults: light `#64748B`, dark = `textMuted`) and `inputBorder`; set the per-theme hex values from
+  the table (`LIGHT_TEXT_MUTED` → `#586984`; crimson `#776161`, emerald `#546B60`, purple `#6C5A78`).
+  `makeColors`: `border`/`cardBorder`/`skeleton`/`skeletonHighlight`/`tabBarBorder`/`starEmpty` from `outline`,
+  `inputBorder` from `palette.inputBorder`, `tabBarInactive` from `textMuted`. `VariantSemantics`: light
+  `danger: '#B3261E'`, `success: '#146C2E'`, `onSuccess: '#FFFFFF'`, and a `dangerLightAlpha` (`'1A'` light,
+  `'10'` dark) used by `dangerLight`.
+- `tokens/typography/font-sizes.ts`: remove `nano` and `tiny` once unused; doc-comment `micro` as exceptions-only.
+- New tokens: none in `ThemeColors` (values only); `Palette` gets `outline` and `inputBorder`; `VariantSemantics`
+  gets `dangerLightAlpha`.
+- Tests (`colors/palette/__tests__/themes.test.ts`), every theme × variant: `textMuted` ≥ 4.5 on bg and surface;
+  `inputBorder` ≥ 3 on bg and surface; `danger` ≥ 4.5 on bg, surface and composited `dangerLight`; `success` ≥ 4.5
+  on bg and surface; `onDanger`/`danger` and `onSuccess`/`success` ≥ 4.5; `starEmpty` ≥ 3. **Re-run the contrast
+  tests after changing `themes.ts`.**
+- Gate: `check:structure` rule BH rejects literal `fontSize` < 12; `fontSizes.micro` only in the
+  exception files.
+- Open, not in this pass: dark pearl-white `textMuted` on `chipBackground` is 4.49 (use `chipText` there); light
+  `warning` `#FBBC04` as an icon colour is ~1.7:1.

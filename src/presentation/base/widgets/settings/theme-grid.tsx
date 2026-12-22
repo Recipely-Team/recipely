@@ -32,7 +32,7 @@ const SWATCH_SIZE = 56;
  * (English) and long (Turkish, or any other locale) theme name never shifts the
  * section below the grid. The same count drives `numberOfLines` on the label. */
 const LABEL_LINE_COUNT = ValueConstants.two;
-const LABEL_LINE_HEIGHT = lineHeightFor(fontSizes.micro, lineHeights.snug);
+const LABEL_LINE_HEIGHT = lineHeightFor(fontSizes.small, lineHeights.snug);
 const LABEL_MIN_HEIGHT = LABEL_LINE_HEIGHT * LABEL_LINE_COUNT;
 
 /** Horizontal scrollable grid of colour-swatch chips for selecting the active theme. */
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   },
   label: {
     marginTop: spacing.sm,
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     textAlign: 'center',
     lineHeight: LABEL_LINE_HEIGHT,
     minHeight: LABEL_MIN_HEIGHT,

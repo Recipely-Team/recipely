@@ -35,7 +35,7 @@ export const PlanProposalRow = ({ row, onSwap }: PlanProposalRowProps): React.JS
   if (row.shown === null) {
     return (
       <View style={[styles.empty, { borderColor: colors.border }]}>
-        <SizedText size={fontSizes.tiny} weight={fontWeights.bold} color={colors.textMuted}>{slot}</SizedText>
+        <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted}>{slot}</SizedText>
         <SizedText size={fontSizes.caption} color={colors.textMuted}>{strings.none}</SizedText>
       </View>
     );
@@ -50,7 +50,7 @@ export const PlanProposalRow = ({ row, onSwap }: PlanProposalRowProps): React.JS
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.cardBorder }]}>
       <FoodThumb imageUrl={recipe.imageUrl} icon={recipe.imageUrl === null ? FoodThumbIcon.Food : null} size={mealPlanSizes.pickThumb} />
       <View style={styles.text}>
-        <SizedText size={fontSizes.tiny} weight={fontWeights.bold} color={colors.textMuted}>{slot}</SizedText>
+        <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted}>{slot}</SizedText>
         <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} numberOfLines={ValueConstants.one}>{recipe.name}</SizedText>
         <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={ValueConstants.one}>{meta}</SizedText>
       </View>
