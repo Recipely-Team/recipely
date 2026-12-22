@@ -2,7 +2,7 @@ import {
   ScrollViewStyleReset,
   useServerDocumentContext,
 } from "expo-router/html";
-import { PROD_WEB_APP_BASE_URL } from "@infrastructure/constants/api/api-hosts";
+import { API_ORIGIN, PROD_WEB_APP_BASE_URL } from "@infrastructure/constants/api/api-hosts";
 import type { PropsWithChildren } from "react";
 import { SiteMetadata } from "@presentation/base/constants/site-metadata";
 import { BrandColors } from "@presentation/base/theme/colors/palette/brand-colors";
@@ -87,6 +87,10 @@ export const RootHtml = ({
           crossOrigin="use-credentials"
         />
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        {/* Every first screen asks the API for its data once the app has run;
+          opening the connection now takes the DNS, TCP and TLS round trips off
+          that wait (Lighthouse mobile: ~0.45 s). */}
+        <link rel="preconnect" href={API_ORIGIN} crossOrigin="anonymous" />
         {/* Colours the OS/browser chrome around the app. Two, because the app
           follows the system scheme and a single value leaves the bar fighting
           the page it sits on in one of them. */}

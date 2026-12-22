@@ -125,6 +125,9 @@
         "setupFilesAfterEnv": [
           "<rootDir>/jest.setup.js"
         ],
+        "transform": {
+          "\\.woff2$": "jest-expo/src/preset/assetFileTransformer.js"
+        },
         "moduleNameMapper": {
           "^@assets/(.*)$": "<rootDir>/assets/$1",
           "^@/(.*)$": "<rootDir>/$1",
@@ -163,6 +166,9 @@
         "setupFilesAfterEnv": [
           "<rootDir>/jest.setup.js"
         ],
+        "transform": {
+          "\\.woff2$": "jest-expo/src/preset/assetFileTransformer.js"
+        },
         "moduleNameMapper": {
           "^@assets/(.*)$": "<rootDir>/assets/$1",
           "^@/(.*)$": "<rootDir>/$1",

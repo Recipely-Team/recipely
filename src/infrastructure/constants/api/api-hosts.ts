@@ -26,6 +26,9 @@ const SERVER_URL: string =
   DEFAULT_SERVER_URL;
 
 
+/** The API's origin, which the web shell preconnects to (`+html.tsx`) so the first request skips the TLS handshake. */
+export const API_ORIGIN: string = SERVER_URL;
+
 /** `AxiosHttpClient.baseURL`: every relative `url:` in a repository resolves under here. */
 export const API_BASE_URL: string = `${SERVER_URL}/api/v1`;
 
