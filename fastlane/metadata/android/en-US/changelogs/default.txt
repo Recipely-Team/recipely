@@ -1,4 +1,4 @@
+• Discarding an unfinished recipe now works on the first press.
+• Nutrition values come back even when one AI service is busy.
 • Cooked a recipe? Add a photo of your dish and see how it turned out for others.
 • Report a comment that crosses the line, or block a person. Profile > Blocked people takes it back.
-• Not sure how much to eat in a day? Daily goals can now work out your calories from your height, weight and activity.
-• The app's home screen shortcuts, widget and quick settings tile do their job again.
