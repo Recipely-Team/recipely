@@ -24,4 +24,5 @@ export const CONFIRMED_ACTIONS: readonly AssistantActionType[] = [
   AssistantAction.PublishDraft,
   AssistantAction.Unsave,
   AssistantAction.SignOut,
+  AssistantAction.DeleteCollection,
 ];

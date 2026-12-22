@@ -156,6 +156,20 @@ export const AssistantAction = {
   Subscribe: 'subscribe',
   /** On the premium screen: restores premium from purchases the store already holds. */
   RestorePurchases: 'restorePurchases',
+  // Collections of saved recipes. A collection is named by what the user calls it, ignoring case.
+  /**
+   * On a recipe: files it in the collection named by arg, making that collection
+   * when the user has none by that name. Filing also saves the recipe.
+   */
+  SaveToCollection: 'saveToCollection',
+  /** Makes an empty collection (arg its name). */
+  CreateCollection: 'createCollection',
+  /** Opens a collection's page (arg its name). */
+  OpenCollection: 'openCollection',
+  /** Renames a collection (arg `old name=new name`). */
+  RenameCollection: 'renameCollection',
+  /** Deletes a collection (arg its name) after a spoken yes; its recipes stay saved. */
+  DeleteCollection: 'deleteCollection',
 } as const;
 
 export type AssistantActionType = (typeof AssistantAction)[keyof typeof AssistantAction];

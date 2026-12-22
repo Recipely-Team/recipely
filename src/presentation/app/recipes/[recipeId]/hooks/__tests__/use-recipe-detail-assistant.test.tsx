@@ -70,6 +70,7 @@ function harness(over: Partial<UseRecipeDetailResult> = {}, extraStores: Partial
     likesStore: selectorOf({ setLiked: jest.fn(), byRecipe: {} }),
     favoritesStore: selectorOf({ addFavorite: jest.fn(), removeFavorite: jest.fn() }),
     savedRecipesStore: selectorOf({ savedIds: new Set(['r1']), saved: { status: StoreStatus.Loaded } }),
+    saveToStore: selectorOf({ fileByName: jest.fn() }),
   } as unknown as Partial<ApplicationStores>;
   renderComponent(<Probe />, { ...stores, ...extraStores });
   const run = async (action: (typeof AssistantAction)[keyof typeof AssistantAction]): Promise<void> =>

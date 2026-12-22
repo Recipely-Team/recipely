@@ -7,6 +7,7 @@ import { cookTimerId } from '@presentation/app/recipes/[recipeId]/model/cook-tim
 import type { UseRecipeDetailResult } from '@presentation/app/recipes/[recipeId]/model/use-recipe-detail-result';
 import { useAssistantConfirmation } from '@presentation/base/hooks/assistant/actions/use-assistant-confirmation';
 import { useAssistantRecipeActions } from '@presentation/base/hooks/assistant/actions/use-assistant-recipe-actions';
+import { useAssistantSaveToCollection } from '@presentation/base/hooks/assistant/actions/collections/use-assistant-save-to-collection';
 import { useAssistantScroll } from '@presentation/base/hooks/assistant/actions/use-assistant-scroll';
 import type { AssistantScrollDirectionType } from '@presentation/base/hooks/assistant/args/scrolling/assistant-scroll-direction';
 import { moveScrollTo } from '@presentation/base/hooks/assistant/args/scrolling/move-scroll-to';
@@ -27,6 +28,7 @@ interface RecipeDetailAssistant {
  *
  * @remarks
  * - **Unsave asks first**, so the pending unsave lives here and the screen's sheet reads it.
+ * - **"Save it to Desserts" files this recipe** in a collection by name (`useAssistantSaveToCollection`).
  * - **It reads the lines the screen shows**: scaled to the chosen servings and
  *   units (`usePortionScaling`), headings read as their labels.
  * - **The cook timer is driven, never watched**: the controls go straight to `timer-controls`.
@@ -88,6 +90,7 @@ export const useRecipeDetailAssistant = (
     onToggleIngredient: vm.onToggleIngredient,
     onToggleStep: vm.onToggleStep,
   });
+  useAssistantSaveToCollection(vm.recipeId);
 
   const confirmUnsave = (): void => {
     setUnsavePending(false);

@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2789 source files.
+[architecture.md](architecture.md). 2839 source files.
 
 ## Layers
 
@@ -16,7 +16,7 @@ Never upward. Exceptions: `infrastructure/constants/*` is importable anywhere;
 
 ## Routes — `src/presentation/app/<segment>/index.tsx`
 
-`ai-generate` · `automations` · `blocked` · `chef` · `create-recipe` · `creators` · `diary` · `edit-profile` · `forgot-password` · `fridge` · `games` · `import-recipe` · `instagram-connected` · `login` · `my-recipes` · `notifications` · `onboarding` · `premium` · `profile` · `recipes` · `register` · `reset-password` · `settings` · `shopping-list` · `verify-code`
+`ai-generate` · `automations` · `blocked` · `chef` · `collections` · `create-recipe` · `creators` · `diary` · `edit-profile` · `forgot-password` · `fridge` · `games` · `import-recipe` · `instagram-connected` · `login` · `my-recipes` · `notifications` · `onboarding` · `premium` · `profile` · `recipes` · `register` · `reset-password` · `settings` · `shopping-list` · `verify-code`
 
 Nested detail pages: `creators/[…]`, `recipes/[…]`.
 Each page folder holds `body/ items/ sheets/ hooks/ model/` (+ `shared/` when
@@ -34,6 +34,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `blocks/` _(3)_
 - `campaigns/` _(5)_
 - `chef/` _(7)_
+- `collections/` _(6)_
 - `comments/` _(6)_
 - `common/` _(6)_
 - `cooked-photos/` _(5)_
@@ -70,12 +71,13 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `blocks/` _(4)_
 - `campaigns/` — states _(9)_
 - `chef/` _(4)_
+- `collections/` — edit, filing, list, page _(15)_
 - `comments/` — add, delete, like, list, report _(13)_
 - `config/` _(6)_
 - `cooked-photos/` _(6)_
 - `creators/` — claim, list, profile _(14)_
 - `device/` _(2)_
-- `di/` — features _(21)_
+- `di/` — features _(22)_
 - `diary/` — day, entries, foods, goals, meal, month, states _(36)_
 - `drafts/` — list, read, write _(8)_
 - `favorites/` _(5)_
@@ -106,6 +108,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `blocks/` — dtos _(2)_
 - `campaigns/` _(6)_
 - `chef/` — dtos _(3)_
+- `collections/` — dtos _(6)_
 - `comments/` — dtos _(4)_
 - `constants/` — analytics, api _(22)_
 - `cooked-photos/` — dtos _(3)_
@@ -157,20 +160,20 @@ locale list `application/i18n/locale-constants.ts`.
 - `errors/` — Failure → user-facing copy/severity lookups _(9)_
 - `feedback/` — toast store, host and helpers _(10)_
 - `forms/` — shared field limits _(1)_
-- `hooks/` (accessibility, ads, assistant, auth, chef, community, diary, games, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(134)_
+- `hooks/` (accessibility, ads, assistant, auth, chef, community, diary, games, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(137)_
 - `responsive/` (fold) — breakpoints, LayoutProvider, viewport metrics _(13)_
 - `taxonomy/` — cuisine/category/difficulty display vocabulary _(6)_
 - `test-support/` — render harness for component tests _(10)_
-- `theme/` (colors, context, tokens) — design tokens, palettes, active-theme context _(55)_
+- `theme/` (colors, context, tokens) — design tokens, palettes, active-theme context _(56)_
 - `timers/` — timer control helpers _(9)_
 - `utils/` (diary, instagram, meal-plan, subscriptions) — small pure helpers _(38)_
 - `web-shell/` — web-only shared UI state (header search query) _(3)_
-- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, creators, dialogs, diary, feedback, head, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, settings, sheets, text, timers, tooltip, web-header) — shared components, grouped by category _(295)_
+- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, collections, creators, dialogs, diary, feedback, head, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, settings, sheets, text, timers, tooltip, web-header) — shared components, grouped by category _(301)_
 
 ### Design tokens — `base/theme/tokens/`
 
   - `effects/` — color-alphas, durations, focus-ring, opacities, shadows, z-indices
-  - `sizing/` — aspect-ratios, avatar-sizes, border-widths, brand-mark-sizes, control-sizes, decor-sizes, diary-sizes, fridge-sizes, icon-sizes, layout-sizes, meal-plan-sizes, media-sizes, radii, spacing, target-sizes
+  - `sizing/` — aspect-ratios, avatar-sizes, border-widths, brand-mark-sizes, control-sizes, decor-sizes, icon-sizes, layout-sizes, media-sizes, radii, spacing, target-sizes
   - `typography/` — font-sizes, font-weights, letter-spacings, line-height-for, line-heights, max-font-scales, use-text-line-height
 
 Consumed through the `@presentation/base/theme` barrel. `colors/` holds
@@ -198,4 +201,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: 7287c01ac56ad2c5 -->
+<!-- fingerprint: 5d114e304f652acb -->

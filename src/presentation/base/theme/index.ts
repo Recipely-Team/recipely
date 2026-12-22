@@ -40,9 +40,10 @@ export { durations } from '@presentation/base/theme/tokens/effects/durations';
 export { colorAlphas } from '@presentation/base/theme/tokens/effects/color-alphas';
 export { zIndices } from '@presentation/base/theme/tokens/effects/z-indices';
 export { maxFontScales } from '@presentation/base/theme/tokens/typography/max-font-scales';
-export { diarySizes } from '@presentation/base/theme/tokens/sizing/diary-sizes';
-export { mealPlanSizes } from '@presentation/base/theme/tokens/sizing/meal-plan-sizes';
-export { fridgeSizes } from '@presentation/base/theme/tokens/sizing/fridge-sizes';
+export { diarySizes } from '@presentation/base/theme/tokens/sizing/features/diary-sizes';
+export { mealPlanSizes } from '@presentation/base/theme/tokens/sizing/features/meal-plan-sizes';
+export { collectionSizes } from '@presentation/base/theme/tokens/sizing/features/collection-sizes';
+export { fridgeSizes } from '@presentation/base/theme/tokens/sizing/features/fridge-sizes';
 export { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 export { scale } from '@presentation/base/theme/tokens/scale';
 

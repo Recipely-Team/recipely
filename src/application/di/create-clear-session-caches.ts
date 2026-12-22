@@ -16,6 +16,9 @@ export const createClearSessionCaches = (stores: Omit<ApplicationStores, 'authSt
   stores.commentsStore.getState().clear();
   stores.cookedPhotosStore.getState().clear();
   stores.blocksStore.getState().clear();
+  stores.collectionsStore.getState().clear();
+  stores.saveToStore.getState().clear();
+  stores.collectionPageStore.getState().clear();
   stores.likesStore.getState().clear();
   stores.shoppingListStore.getState().clear();
   stores.mealPlanStore.getState().clear();

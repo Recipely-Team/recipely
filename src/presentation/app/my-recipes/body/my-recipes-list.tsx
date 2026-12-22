@@ -72,6 +72,8 @@ export interface MyRecipesListProps {
    * user is actually looking at rather than the one that happens to be first.
    */
   scrollable: AssistantScrollableProps;
+  /** Above the grid and the empty state: the Collections strip on Saved. */
+  header?: React.JSX.Element | null;
 }
 
 /**
@@ -113,6 +115,7 @@ export const MyRecipesList = ({
   onCreate,
   onRefresh,
   scrollable,
+  header = null,
 }: MyRecipesListProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
@@ -204,6 +207,7 @@ export const MyRecipesList = ({
         contentContainerStyle={styles.emptyContent}
         refreshControl={refreshControl}
       >
+        {header === null ? null : <View style={styles.emptyHeader}>{header}</View>}
         <EmptyTab tab={tab} onBrowse={onBrowse} onCreate={onCreate} />
       </ScrollView>
     );
@@ -220,6 +224,7 @@ export const MyRecipesList = ({
       renderItem={renderRecipe}
       onEndReached={onItemsEndReached}
       onEndReachedThreshold={ListConstants.endReachedThreshold}
+      ListHeaderComponent={header}
       ListFooterComponent={<FeedFooter isLoadingMore={isLoadingMoreItems} failure={itemsMoreFailure} onRetry={onItemsEndReached} />}
       ItemSeparatorComponent={gridColumns === ValueConstants.one ? Separator : undefined}
       contentContainerStyle={[styles.listContent, gridColumns > ValueConstants.one ? styles.gridContent : null]}
@@ -247,5 +252,8 @@ const styles = StyleSheet.create({
   // flexGrow keeps the empty state pullable.
   emptyContent: {
     flexGrow: ValueConstants.one,
+  },
+  emptyHeader: {
+    paddingHorizontal: spacing.lg,
   },
 });
