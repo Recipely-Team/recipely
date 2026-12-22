@@ -9,7 +9,7 @@ export interface PickListHeadingProps {
 
 /** A group title inside the Add food sheet's lists — "SAVED", "MY RECIPES" — in the label style. */
 export const PickListHeading = ({ title }: PickListHeadingProps): React.JSX.Element => (
-  <SizedText accessibilityRole="header" size={fontSizes.micro} weight={fontWeights.bold} muted style={styles.heading}>
+  <SizedText accessibilityRole="header" size={fontSizes.small} weight={fontWeights.bold} muted style={styles.heading}>
     {upperCase(title)}
   </SizedText>
 );

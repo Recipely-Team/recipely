@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.heavy,
   },
   suffix: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.semibold,
   },
 });

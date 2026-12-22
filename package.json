@@ -125,6 +125,9 @@
         "setupFilesAfterEnv": [
           "<rootDir>/jest.setup.js"
         ],
+        "transform": {
+          "\\.woff2$": "jest-expo/src/preset/assetFileTransformer.js"
+        },
         "moduleNameMapper": {
           "^@assets/(.*)$": "<rootDir>/assets/$1",
           "^@/(.*)$": "<rootDir>/$1",
@@ -154,7 +157,8 @@
           "<rootDir>/src/presentation/base/widgets/ads/__tests__/web-banner-ad.web.test.tsx",
           "<rootDir>/src/presentation/base/widgets/head/__tests__/page-title.test.tsx",
           "<rootDir>/public/about/__tests__/landing-language.test.ts",
-          "<rootDir>/src/presentation/base/hooks/lifecycle/__tests__/use-today.hydration.test.tsx"
+          "<rootDir>/src/presentation/base/hooks/lifecycle/__tests__/use-today.hydration.test.tsx",
+          "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx"
         ]
       },
       {
@@ -163,6 +167,9 @@
         "setupFilesAfterEnv": [
           "<rootDir>/jest.setup.js"
         ],
+        "transform": {
+          "\\.woff2$": "jest-expo/src/preset/assetFileTransformer.js"
+        },
         "moduleNameMapper": {
           "^@assets/(.*)$": "<rootDir>/assets/$1",
           "^@/(.*)$": "<rootDir>/$1",
@@ -186,7 +193,8 @@
           "<rootDir>/src/presentation/base/widgets/ads/__tests__/web-banner-ad.web.test.tsx",
           "<rootDir>/src/presentation/base/widgets/head/__tests__/page-title.test.tsx",
           "<rootDir>/public/about/__tests__/landing-language.test.ts",
-          "<rootDir>/src/presentation/base/hooks/lifecycle/__tests__/use-today.hydration.test.tsx"
+          "<rootDir>/src/presentation/base/hooks/lifecycle/__tests__/use-today.hydration.test.tsx",
+          "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx"
         ]
       }
     ],
@@ -202,26 +210,26 @@
     "coverageThreshold": {
       "global": {
         "lines": 72,
-        "statements": 70.5,
-        "branches": 61,
+        "statements": 71,
+        "branches": 61.5,
         "functions": 67.5
       },
       "./src/domain/": {
         "lines": 96,
-        "statements": 95.5,
+        "statements": 96,
         "branches": 92,
         "functions": 95
       },
       "./src/application/": {
         "lines": 92,
         "statements": 90,
-        "branches": 81.5,
+        "branches": 82,
         "functions": 90
       },
       "./src/core/": {
         "lines": 92.5,
-        "statements": 93,
-        "branches": 90.5,
+        "statements": 93.5,
+        "branches": 91,
         "functions": 89
       },
       "./src/infrastructure/": {
@@ -231,10 +239,10 @@
         "functions": 74.5
       },
       "./src/presentation/": {
-        "lines": 65,
+        "lines": 65.5,
         "statements": 64,
         "branches": 55,
-        "functions": 53
+        "functions": 55
       }
     }
   },

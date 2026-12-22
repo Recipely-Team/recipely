@@ -2,7 +2,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { CountBadgeTone } from '@presentation/base/widgets/text/count-badge-tone';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
-import { spacing, radii, fontSizes, fontWeights, decorSizes, borderWidths, maxFontScales, BrandColors } from '@presentation/base/theme';
+import { spacing, radii, fontSizes, fontWeights, decorSizes, borderWidths, maxFontScales } from '@presentation/base/theme';
 import { ValueConstants } from '@core/constants';
 import { countBadgeLabel } from '@presentation/base/widgets/text/count-badge-label';
 
@@ -57,7 +57,7 @@ export const CountBadge = ({
   const isAlert = tone === CountBadgeTone.Alert;
   const isToDo = tone === CountBadgeTone.ToDo;
   const fill = isAlert ? colors.danger : isToDo ? colors.primary : colors.chipBackground;
-  const ink = isAlert ? BrandColors.white : isToDo ? colors.primaryText : colors.chipText;
+  const ink = isAlert ? colors.onDanger : isToDo ? colors.primaryText : colors.chipText;
 
   return (
     <View
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badgeText: {
-    fontSize: fontSizes.nano,
+    fontSize: fontSizes.micro,
     fontWeight: fontWeights.bold,
     // A fixed disc: pinned line box, capped font scale.
     lineHeight: decorSizes.notifBadgeLineHeight,

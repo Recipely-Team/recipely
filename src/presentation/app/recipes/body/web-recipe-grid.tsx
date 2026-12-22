@@ -12,7 +12,7 @@ import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
 import { type SortKey } from '@presentation/app/recipes/model/sorting/sort-key';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
-import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, borderWidths, zIndices } from '@presentation/base/theme';
+import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, borderWidths, zIndices, lineHeightFor, lineHeights } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { DIFFICULTY_VALUES, type Difficulty } from '@domain/recipes/difficulty';
@@ -236,8 +236,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   filterBadgeText: {
-    fontSize: fontSizes.micro,
-    lineHeight: fontSizes.micro,
+    fontSize: fontSizes.small,
+    lineHeight: lineHeightFor(fontSizes.small, lineHeights.solid),
     fontWeight: fontWeights.bold,
     textAlign: 'center',
     includeFontPadding: false,

@@ -16,6 +16,7 @@ import { WebMyRecipesTabs } from '@presentation/app/my-recipes/body/web-my-recip
 import { MyRecipesHeader } from '@presentation/app/my-recipes/body/my-recipes-header';
 import { MyRecipesTabs } from '@presentation/app/my-recipes/body/my-recipes-tabs';
 import { MyRecipesList } from '@presentation/app/my-recipes/body/my-recipes-list';
+import { CollectionStrip } from '@presentation/app/my-recipes/body/collection-strip';
 import { useMyRecipesTab } from '@presentation/app/my-recipes/hooks/use-my-recipes-tab';
 import { useMyRecipesAssistant } from '@presentation/app/my-recipes/hooks/use-my-recipes-assistant';
 import { useMyRecipesRefresh } from '@presentation/app/my-recipes/hooks/use-my-recipes-refresh';
@@ -160,6 +161,7 @@ export const MyRecipesScreen = (): React.JSX.Element => {
             onCreate={openCreate}
             onRefresh={onRefresh}
             scrollable={assistant.scrollable}
+            header={tab === TabType.Saved ? <CollectionStrip isExpanded={isExpanded} /> : null}
           />
         </ResponsiveContainer>
       </ScreenContainer>

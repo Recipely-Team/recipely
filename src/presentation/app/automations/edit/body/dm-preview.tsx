@@ -34,7 +34,7 @@ export const DmPreview = ({ handle, dmText, recipeName, recipeImage, publicReply
   return (
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.cardBorder }]}>
       <View style={styles.header}>
-        <SizedText size={fontSizes.micro} weight={fontWeights.bold} muted>
+        <SizedText size={fontSizes.small} weight={fontWeights.bold} muted>
           {upperCase(copy.preview)}
         </SizedText>
         <CreatorPlatformMark platform={CreatorPlatform.Instagram} size={AutomationMetrics.previewAvatar} />
@@ -63,7 +63,7 @@ export const DmPreview = ({ handle, dmText, recipeName, recipeImage, publicReply
             <SizedText size={fontSizes.caption} weight={fontWeights.bold} numberOfLines={ValueConstants.two}>
               {recipeName}
             </SizedText>
-            <SizedText size={fontSizes.micro} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+            <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
               {copy.previewLink}
             </SizedText>
           </View>

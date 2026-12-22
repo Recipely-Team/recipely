@@ -132,6 +132,7 @@ const makeSavedRecipesStore = () =>
   create<SavedRecipesStore>(() => ({
     saved: { status: 'idle' },
     savedIds: new Set<string>(),
+    unsaves: 0,
     has: () => false,
     toggle: jest.fn(),
     addLocal: jest.fn(),

@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   },
   resumeKicker: {
     fontWeight: fontWeights.bold,
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     letterSpacing: letterSpacings.wide,
   },
   resumeName: {

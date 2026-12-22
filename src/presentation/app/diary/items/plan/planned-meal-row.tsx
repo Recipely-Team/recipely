@@ -55,7 +55,7 @@ export const PlannedMealRow = ({ entry, onOpen, onStep, onOptions, first }: Plan
           <View style={styles.eatenLine}>
             <View style={[styles.tag, { backgroundColor: tones.on.bg }]}>
               <Ionicons name="checkmark" size={iconSizes.xs} color={tones.on.fg} />
-              <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={tones.on.fg}>
+              <SizedText size={fontSizes.small} weight={fontWeights.bold} color={tones.on.fg}>
                 {strings.eaten}
               </SizedText>
             </View>

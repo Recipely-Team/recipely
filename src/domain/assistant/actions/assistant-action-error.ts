@@ -17,6 +17,8 @@ export const AssistantActionError = {
   ExpectedKindEqualsValue: 'expected_kind_equals_value',
   Failed: 'failed',
   LeavesTheApp: 'leaves_the_app',
+  /** Another collection already has that name (names are unique ignoring case). */
+  NameTaken: 'name_taken',
   NoCookTime: 'no_cook_time',
   NoIngredients: 'no_ingredients',
   NoLink: 'no_link',

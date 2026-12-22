@@ -54,12 +54,12 @@ export const WardrobeTile = ({ look, name, isFree, isUnlocked, isWorn, chefSize,
       <View style={styles.badges}>
         <View style={[styles.badge, { backgroundColor: isFree ? colors.chipBackground : colors.primary }]}>
           {isFree ? null : <Ionicons name={isLocked ? 'lock-closed' : 'sparkles'} size={iconSizes.xs} color={colors.primaryText} />}
-          <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={isFree ? colors.chipText : colors.primaryText}>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={isFree ? colors.chipText : colors.primaryText}>
             {badge}
           </SizedText>
         </View>
         {isWorn ? (
-          <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={colors.primary} style={styles.equipped}>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.primary} style={styles.equipped}>
             {t.chef.equipped}
           </SizedText>
         ) : null}

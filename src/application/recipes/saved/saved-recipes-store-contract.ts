@@ -12,6 +12,11 @@ export interface SavedRecipesStore {
   saved: PagedList<RecipeSummaryEntity>;
   /** Which recipes are saved: drives the bookmark on every card in the app. */
   savedIds: ReadonlySet<string>;
+  /**
+   * How many unsaves this store has seen — only `toggle`/`removeLocal` count, never a reload
+   * or `clear`. Followers (the collections strip) refresh when it changes.
+   */
+  unsaves: number;
   has: (id: string) => boolean;
   toggle: (id: string) => void;
   addLocal: (id: string) => void;

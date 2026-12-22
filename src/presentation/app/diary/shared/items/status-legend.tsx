@@ -18,7 +18,7 @@ export const StatusLegend = (): React.JSX.Element => {
   const tones = useDiaryTones();
   return (
     <View style={styles.stack}>
-      <SizedText accessibilityRole="header" size={fontSizes.micro} weight={fontWeights.bold} muted style={styles.title}>
+      <SizedText accessibilityRole="header" size={fontSizes.small} weight={fontWeights.bold} muted style={styles.title}>
         {upperCase(t.diary.legendTitle)}
       </SizedText>
       <View style={styles.grid}>

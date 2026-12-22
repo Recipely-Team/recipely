@@ -141,6 +141,24 @@ could have seen it: config is not the artifact, the same lesson rule N learned a
 `expo-router/head` is the supported route. A fix that looks obviously right can be
 disconnected from the thing it claims to fix; the export is what settles it.
 
+**Find-or-create decided "missing" from a partial paged list.**
+"Save it to Tacos" searched only the Save to sheet's loaded first page (20 collections); with Tacos
+further down it created a second Tacos and the server answered "taken". A first fix that paged the
+sheet's own list still created when the user's scroll was already loading the next page, or when the
+sheet moved to another recipe mid-search.
+*Guard:* `fileByName` reads later pages through the use case, never the sheet's list, creates only
+after the last page, and answers `CancelledFailure` when the session or recipe changed.
+`save-to-store-file-by-name.test.ts` ("a name past the first page"). **Any "find it, else make it"
+over a paged list must read to the end — or ask the server by name — before creating.**
+
+**A derived store did not follow a removal in its source store.**
+Unsaving a recipe from its own page left the Collections strip's counts and covers stale until My
+Recipes was focused again, although the server takes an unsaved recipe out of every collection.
+Watching `savedIds` for missing ids was wrong too: a focus reload rebuilds them from page one.
+*Guard:* `savedRecipesStore.unsaves` counts only real unsaves; `registerCollections` refreshes the strip
+and an open collection page when it changes. `register-collections.test.ts`. **Follow an explicit
+event from the source store, not a diff of a set that reloads.**
+
 ## Native / platform
 
 **The phones ran the web microphone.** On Android (and iOS) the assistant said "Recipely
@@ -3178,3 +3196,4 @@ when the component also renders on the web.**
 | 1.16.0 never reached Google Play: the upload failed with "App metadata xml is missing or has empty description or display description" (2026-12-17) | `recipely_app_metadata.xml`, which describes Gemini's functions, had `instructions` but no `displayDescription`. The library defaults it to empty, so the build, the emulator and every gate passed; only Play's upload check reads it. | The line exists in all 14 languages (`osAppFunctions.displayDescription`, written by `generate-android-shortcuts.mjs`). Guards: `generated-os-artifacts.test.js` reads the source, and `assert-app-functions-bundle.cjs` (tests: `play-refuses-undescribed-functions.test.js`) reads the built bundle in CI before the upload. **Rule: a release is out only when the store upload step is green, not when the tag exists.** |
 | "When I create a draft and close it I have to press twice to delete it" (owner, 2026-12-22); production logged `errors.not_found.draft` for the same flow | The exit sheet's Discard and "save draft" answers navigate out with `goBackOrHome`, which removes the editor and trips the same leave guard the system back uses. Only a save had disarmed it (`markSaved`), so the sheet came straight back: the second press deleted the draft again (the 404) and only then left. | Any answer in the sheet marks the leave as intended (`leave()` sets `isLeavingOnPurpose`), so the guard replays the navigation. The backend also answers a repeat delete with success. Test: `use-create-exit.no-second-prompt.test.tsx` (Discard and "save draft" each leave on the first press, Discard deletes once — fail without the fix). **Rule: every on-purpose exit from a guarded editor disarms the guard, not only the one that was reported; grep for the others.** |
 | /diary on the website threw React error #418 on every browser (recipely-tests guest journey on dev, 2026-12-22) | The static export renders each page on the day the site is built. `useToday` passed its clock reader as the server snapshot too, and React reads the server snapshot again in the browser to hydrate — where it is the day the page is visited. On any day after a deploy the date text differed, and React threw the server's page away. | Both sides render a fixed `PRERENDER_DAY`; React re-renders with the real day straight after. Test: `use-today.hydration.test.tsx` (built yesterday, hydrated today: no mismatch, then today — fails without the fix). Guard: `web-export-needs-server-snapshot.test.ts` fails when a file that reads the clock passes the client reader as the server snapshot. **Rule: nothing that depends on the moment (clock, viewport, colour scheme, locale) goes into a server snapshot; the server and the hydration pass must agree.** |
+| /diary still threw React error #418 on every browser after the `useToday` fix — production too (recipely-tests, 2026-12-23) | The diary store chooses its selected day (`CalendarDate.today()`) when it is created, and the meal-plan store its week the same way, so the static export still carried the build day ("Tuesday, December 22") in the date strip. Fixing the one hook left every other clock read outside React untouched. | `/diary` and `/diary/calendar` render their date-bound body only after hydration (`useIsHydrated`); both pages are private (robots `Disallow`), so the pre-render keeps only the chrome. Test: `diary-hydration.test.tsx` (the server render holds no month name — fails without the fix; the browser render still shows the day). **Rule: a page whose body comes from a store seeded by the clock is gated on `useIsHydrated`, not only its hooks.** |

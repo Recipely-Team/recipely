@@ -60,11 +60,22 @@ Every agent spawn starts cold and re-derives context; that is the expensive path
 
 | Agent | Owns |
 |-------|------|
-| **ts-developer** | `domain` / `application` / `infrastructure` / `core` — entities, value objects, use cases, repositories, DTOs, mappers, DI, types. |
-| **rn-developer** | `src/presentation/` UI — screens, widgets, expo-router routes, themed components, hooks. |
-| **test-developer** | Jest + jest-expo tests for every new use case, repository, mapper, store, value object. |
-| **ui-designer** | Design in **Claude Design** first (see rule 28), then the written spec in `src/presentation/design-spec.md` (no production code). |
-| **code-reviewer** | Read-only DDD / Clean Architecture / TS-strictness audit before merge. Blocks on any violation. |
+| **ts-developer** | `domain` / `application` / `infrastructure` / `core` — entities, value objects, use cases, repositories, DTOs, mappers, DI, types. Large briefs only. |
+| **rn-developer** | `src/presentation/` UI — screens, widgets, expo-router routes, themed components, hooks. Large briefs only. |
+| **test-developer** | A new Jest + jest-expo harness or a large suite; routine specs are written inline. |
+| **ui-designer** | Design in **Claude Design** first (see rule 28, through the claude-artifacts tools), then the written spec in `src/presentation/design-spec.md` (no production code); also the design review of a built screen against the prototype. |
+| **code-reviewer** | Read-only DDD / Clean Architecture / TS-strictness audit before merge, once per non-trivial PR. Blocks on any violation. |
+| **researcher** | Read-only research on outside APIs, SDKs, libraries and services; full findings to a file, a short verdict back. |
+
+Implementers and the researcher run on `sonnet`, the reviewer and designer on `opus` (frontmatter in
+`.claude/agents/`; override per spawn only with a reason). Git, GitHub, gates, live E2E and releases stay
+with the lead, inline.
+
+**Checkpoints, never full-context restarts.** Every agent overwrites
+`.claude/checkpoints/<agent>-<task-slug>.md` (gitignored) after each finished step — ≤ 20 lines: Done /
+Next / Open problems / files touched. When an agent stops (the 5-hour limit, an error), the lead never
+resumes it with its whole context: a fresh agent is spawned with a brief naming the checkpoint, reads
+only that, and continues from Next (owner, 2026-12-22).
 
 ### Pipelines
 
@@ -193,7 +204,8 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
 6b. **Responsive sizing** — `minHeight`, never `height`, on boxes with text; never an absolute `lineHeight`
    (`useTextLineHeight` / `lineHeightFor`); `aspectRatio` over pinned image heights, capping **width** not
    height; divide by flex proportion; reading and browsing caps differ; multi-line fields use
-   `AutoGrowTextInput`; `maxFontSizeMultiplier` only where a shape cannot grow. `check:structure` rule H.
+   `AutoGrowTextInput`; `maxFontSizeMultiplier` only where a shape cannot grow; no text below 12 (`fontSizes.small`) —
+   11 (`micro`) only in badge discs and chart axes. `check:structure` rules H and BH.
 6b2. **Name the capability, not the platform** — `isExpanded` (content width: grids, columns, caps, centred
    dialogs) vs `hasTopNavigation` (the top header carries navigation, search and sort; no TabBar; screens drop
    their own app bars). Both are width only, on every platform — a wide iPad or the Mac app gets the top header

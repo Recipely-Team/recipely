@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     minWidth: ValueConstants.zero,
   },
   eyebrow: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.bold,
     letterSpacing: letterSpacings.wide,
   },

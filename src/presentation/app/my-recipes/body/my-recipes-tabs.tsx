@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
   // In flow inside its slot, so "99+" gets the slot's width instead of the glyph's.
   badge: { position: 'relative' },
   label: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     letterSpacing: letterSpacings.tight,
     textAlign: 'center',
   },

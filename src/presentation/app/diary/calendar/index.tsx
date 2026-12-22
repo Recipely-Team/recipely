@@ -4,6 +4,7 @@ import { PageTitle } from '@presentation/base/widgets/head/page-title';
 import { RoutePaths } from '@presentation/base/constants';
 import { DiaryCalendarView } from '@presentation/app/diary/calendar/body/diary-calendar-view';
 import { useTranslations } from '@presentation/i18n';
+import { useIsHydrated } from '@presentation/base/responsive/use-is-hydrated';
 
 /**
  * The Diary's month page (design spec → Food Diary §5). A phone layout only:
@@ -13,11 +14,12 @@ import { useTranslations } from '@presentation/i18n';
 export const DiaryCalendarScreen = (): React.JSX.Element => {
   const t = useTranslations();
   const { isExpanded } = useLayout();
+  const isHydrated = useIsHydrated();
   if (isExpanded) return <Redirect href={RoutePaths.diary} />;
   return (
     <>
       <PageTitle subject={t.diary.calendarTitle} />
-      <DiaryCalendarView />
+      {isHydrated ? <DiaryCalendarView /> : null}
     </>
   );
 };

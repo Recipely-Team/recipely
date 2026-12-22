@@ -82,7 +82,7 @@ export const PlanShoppingSheet = ({ visible, week, onClose }: PlanShoppingSheetP
             if (group.length === ValueConstants.zero) return null;
             return (
               <View key={aisle}>
-                <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={colors.textMuted} style={styles.aisle} accessibilityRole="header">
+                <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted} style={styles.aisle} accessibilityRole="header">
                   {`${strings.aisles[aisle]} · ${group.length}`}
                 </SizedText>
                 {group.map((line) => (

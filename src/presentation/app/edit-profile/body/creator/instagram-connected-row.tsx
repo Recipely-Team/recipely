@@ -57,7 +57,7 @@ export const InstagramConnectedRow = (props: InstagramConnectedRowProps): React.
           </View>
         </View>
         <View style={[styles.pill, { backgroundColor: success.bg, borderColor: success.border }]}>
-          <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={success.text}>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={success.text}>
             {copy.approved}
           </SizedText>
         </View>

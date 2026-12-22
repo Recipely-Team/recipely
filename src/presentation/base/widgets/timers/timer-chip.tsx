@@ -122,9 +122,9 @@ const styles = StyleSheet.create({
     flex: ValueConstants.one,
   },
   chipName: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.semibold,
-    lineHeight: lineHeightFor(fontSizes.micro, lineHeights.snug),
+    lineHeight: lineHeightFor(fontSizes.small, lineHeights.snug),
   },
   chipTime: {
     fontSize: fontSizes.small,

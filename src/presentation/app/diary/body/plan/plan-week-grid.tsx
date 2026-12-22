@@ -61,12 +61,12 @@ export const PlanWeekGrid = ({ week, today, goal, onAdd, onOpen, onStep, onOptio
                 ]}
               >
                 <View style={styles.dayHeadTop}>
-                  <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={colors.textMuted} style={styles.upper}>
+                  <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted} style={styles.upper}>
                     {formatPlanWeekday(date, locale)}
                   </SizedText>
                   {isToday ? (
                     <View style={[styles.todayPill, { backgroundColor: colors.primary }]}>
-                      <SizedText size={fontSizes.micro} weight={fontWeights.bold} color={colors.primaryText}>
+                      <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.primaryText}>
                         {strings.today}
                       </SizedText>
                     </View>

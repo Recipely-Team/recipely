@@ -42,7 +42,7 @@ export const HeroPlan = ({ active = true }: HeroProps): React.JSX.Element => {
         </View>
         {rows.map(([day, meal], i) => (
           <OnboardingReveal key={day} active={active} delay={ROW_DELAY_START_MS + i * ROW_DELAY_STEP_MS} style={styles.row}>
-            <SizedText size={fontSizes.tiny} weight={fontWeights.bold} color={colors.textMuted} style={styles.day}>{upperCase(day)}</SizedText>
+            <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted} style={styles.day}>{upperCase(day)}</SizedText>
             <SizedText size={fontSizes.caption} weight={fontWeights.semibold} numberOfLines={ValueConstants.one} style={styles.grow}>{meal}</SizedText>
           </OnboardingReveal>
         ))}

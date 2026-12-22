@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.title,
   },
   optionLabel: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.semibold,
     textAlign: 'center',
   },

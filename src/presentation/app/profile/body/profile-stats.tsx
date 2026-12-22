@@ -15,7 +15,7 @@ import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-load
 
 const STAT_VALUE_SIZE = fontSizes.subtitle;
 const STAT_VALUE_LINE = lineHeightFor(STAT_VALUE_SIZE, lineHeights.tight);
-const STAT_LABEL_SIZE = fontSizes.tiny;
+const STAT_LABEL_SIZE = fontSizes.small;
 const STAT_LABEL_TRACKING = letterSpacings.wide;
 /** The shimmer standing in for a number while the stats load. */
 const STAT_VALUE_PLACEHOLDER_WIDTH = '45%';

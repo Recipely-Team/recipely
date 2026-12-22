@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
   },
   badgeText: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     fontWeight: fontWeights.heavy,
     letterSpacing: letterSpacings.wider,
   },
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.semibold,
   },
   nameSmall: {
-    fontSize: fontSizes.micro,
+    fontSize: fontSizes.small,
     flexShrink: ValueConstants.one,
   },
 });

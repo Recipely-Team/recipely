@@ -46,6 +46,18 @@ export const ApiRoutes = {
     notificationRead: (id: string): string =>
       `/me/notifications/${encodeURIComponent(id)}/read`,
   },
+  /** The viewer's folders of saved recipes (backend #486). */
+  collections: {
+    /** GET a page (`recipeId` adds `hasRecipe`); POST `{ name }`. */
+    root: '/me/collections',
+    /** GET, PATCH `{ name }`, DELETE. */
+    one: (id: string): string => `/me/collections/${encodeURIComponent(id)}`,
+    /** GET a page of the collection's recipes. */
+    recipes: (id: string): string => `/me/collections/${encodeURIComponent(id)}/recipes`,
+    /** PUT files the recipe (and saves it); DELETE takes it out. */
+    recipe: (id: string, recipeId: string): string =>
+      `/me/collections/${encodeURIComponent(id)}/recipes/${encodeURIComponent(recipeId)}`,
+  },
   shopping: {
     /** GET a page; DELETE empties the list. */
     list: '/me/shopping-list',

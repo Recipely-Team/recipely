@@ -13,7 +13,7 @@ export const DraftTag = ({ label }: DraftTagProps): React.JSX.Element => {
   const colors = useTheme().colors;
   return (
     <View style={[styles.tag, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <SizedText size={fontSizes.tiny} weight={fontWeights.bold} muted numberOfLines={ValueConstants.one}>
+      <SizedText size={fontSizes.small} weight={fontWeights.bold} muted numberOfLines={ValueConstants.one}>
         {label}
       </SizedText>
     </View>

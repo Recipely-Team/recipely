@@ -30,6 +30,8 @@ import type { ApplicationStores } from "@application/di/application-stores";
 import { StoresProvider } from "@presentation/bootstrap/stores-context";
 import { act } from "react-test-renderer";
 import { create } from "zustand";
+import type { SaveToStore } from "@application/collections/filing/save-to-store-contract";
+import { toastStore } from "@presentation/base/feedback/toast-store";
 
 // ─── module mock — keep toast side-effects out of these unit tests ────────────
 jest.mock("@presentation/base/feedback/show-toast", () => ({
@@ -43,6 +45,7 @@ const makeSavedRecipesStore = (initial: Set<string> = new Set()) =>
   create<SavedRecipesStore>((set, get) => ({
     saved: { status: 'idle' },
     savedIds: initial,
+    unsaves: 0,
     has: (id) => get().savedIds.has(id),
     toggle: (id) =>
       set((s) => {
@@ -142,10 +145,28 @@ const makeAuthStore = (userId: string | null) =>
     refreshCreatorClaim: jest.fn(),
   }));
 
+/** A Save to store whose `offer` answers whether the viewer has collections. */
+const makeSaveToStore = (hasCollections = true) =>
+  create<SaveToStore>(() => ({
+    recipeId: null,
+    isOpen: false,
+    choices: { status: 'idle' },
+    pending: new Set<string>(),
+    open: jest.fn().mockResolvedValue(undefined),
+    offer: jest.fn().mockResolvedValue(hasCollections),
+    loadMore: jest.fn(),
+    toggle: jest.fn(),
+    createAndFile: jest.fn(),
+    fileByName: jest.fn(),
+    close: jest.fn(),
+    clear: jest.fn(),
+  }));
+
 interface HarnessOptions {
   savedIds?: Set<string>;
   userId?: string | null;
   favoritesOptions?: FavoritesStoreOptions;
+  hasCollections?: boolean;
 }
 
 /**
@@ -159,6 +180,7 @@ const driveHook = (
   latest: () => UseSaveRecipeResult;
   savedRecipesStore: ReturnType<typeof makeSavedRecipesStore>;
   favoritesStore: ReturnType<typeof makeFavoritesStore>;
+  saveToStore: ReturnType<typeof makeSaveToStore>;
 } => {
   const {
     savedIds = new Set<string>(),
@@ -169,11 +191,13 @@ const driveHook = (
   const savedRecipesStore = makeSavedRecipesStore(new Set(savedIds));
   const favoritesStore = makeFavoritesStore(favoritesOptions);
   const authStore = makeAuthStore(userId);
+  const saveToStore = makeSaveToStore(opts.hasCollections ?? true);
 
   const stores = {
     savedRecipesStore,
     favoritesStore,
     authStore,
+    saveToStore,
   } as unknown as ApplicationStores;
 
   let latest: UseSaveRecipeResult = {
@@ -191,7 +215,7 @@ const driveHook = (
     </StoresProvider>,
   );
 
-  return { latest: () => latest, savedRecipesStore, favoritesStore };
+  return { latest: () => latest, savedRecipesStore, favoritesStore, saveToStore };
 };
 
 afterEach(() => {
@@ -356,6 +380,7 @@ describe("useSaveRecipe — toggleSave no-op guards", () => {
       savedRecipesStore,
       favoritesStore,
       authStore,
+      saveToStore: makeSaveToStore(),
     } as unknown as ApplicationStores;
 
     let latestResult: UseSaveRecipeResult = {
@@ -441,5 +466,45 @@ describe("useSaveRecipe — error handling", () => {
     });
 
     expect(showErrorToast).not.toHaveBeenCalled();
+  });
+});
+
+describe("useSaveRecipe — collections after a save", () => {
+  it("offers the Save to sheet for the recipe just saved", async () => {
+    const { latest, saveToStore } = driveHook({ savedIds: new Set<string>() });
+    await act(async () => {
+      await latest().toggleSave("recipe-ok");
+    });
+    expect(saveToStore.getState().offer).toHaveBeenCalledWith("recipe-ok");
+  });
+
+  it("a viewer with no collection gets a Saved toast that opens the sheet, not a sheet with nothing in it", async () => {
+    const show = jest.spyOn(toastStore.getState(), "show");
+    const { latest, saveToStore } = driveHook({ savedIds: new Set<string>(), hasCollections: false });
+    await act(async () => {
+      await latest().toggleSave("recipe-ok");
+    });
+    const toast = show.mock.calls[0]?.[0];
+    expect(toast?.actionLabel).toBeTruthy();
+    toast?.onAction?.();
+    expect(saveToStore.getState().open).toHaveBeenCalledWith("recipe-ok");
+    show.mockRestore();
+  });
+});
+
+describe("useSaveRecipe — Undo after an unsave", () => {
+  // Review finding: unsaving takes a recipe out of every collection, and Undo only saved it again.
+  it("saves the recipe again and offers the Save to sheet, so it can go back into its collections", async () => {
+    const show = jest.spyOn(toastStore.getState(), "show");
+    const { latest, saveToStore } = driveHook({ savedIds: new Set<string>(["recipe-1"]) });
+    await act(async () => {
+      await latest().toggleSave("recipe-1");
+    });
+    await act(async () => {
+      show.mock.calls[0]?.[0]?.onAction?.();
+      await Promise.resolve();
+    });
+    expect(saveToStore.getState().offer).toHaveBeenCalledWith("recipe-1");
+    show.mockRestore();
   });
 });

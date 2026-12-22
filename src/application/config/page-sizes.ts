@@ -40,4 +40,6 @@ export const PageSizes = {
   shoppingList: 20,
   /** The meal plan's add sheet recipe list (Saved / My recipes / Search), per page. */
   planRecipes: 20,
+  collections: 20,
+  collectionRecipes: 20,
 } as const;

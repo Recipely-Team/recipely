@@ -17,7 +17,9 @@ import { useLayout } from '@presentation/base/responsive/use-layout';
 import { WebShellStateProvider } from '@presentation/base/web-shell/web-shell-state';
 import { ActiveTimersBar } from '@presentation/base/widgets/timers/active-timers-bar';
 import { AssistantPill } from '@presentation/base/widgets/assistant/assistant-pill';
+import { AssistantCollectionsHost } from '@presentation/base/widgets/assistant/assistant-collections-host';
 import { ToastHost } from '@presentation/base/feedback/toast-host';
+import { SaveToSheet } from '@presentation/base/widgets/collections/save-to-sheet';
 import { SplashOverlay } from '@presentation/base/widgets/loading/splash-overlay';
 import { AppUpdateHost } from '@presentation/base/widgets/app-update/app-update-host';
 import { LaunchCampaignHost } from '@presentation/base/widgets/launch-campaign/launch-campaign-host';
@@ -197,10 +199,13 @@ const RootStack = (): React.JSX.Element => {
         <Stack.Screen name="instagram-connected/index" options={{ headerShown: false }} />
         <Stack.Screen name="shopping-list/index" options={{ headerShown: false }} />
         <Stack.Screen name="blocked/index" options={{ headerShown: false }} />
+        <Stack.Screen name="collections/index" options={{ headerShown: false }} />
       </Stack>
       <RootTabBar />
       <ActiveTimersBar />
       <AssistantPill />
+      <AssistantCollectionsHost />
+      <SaveToSheet />
       <ToastHost />
       <AlarmOverlay />
       <AiLimitDialog />

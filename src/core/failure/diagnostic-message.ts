@@ -130,6 +130,12 @@ export const DiagnosticMessage = {
       bodyRequired: 'Comment body must be non-empty',
     },
     blockedPerson: { idRequired: 'Blocked person id must be non-empty' },
+    collection: {
+      idRequired: 'Collection id must be non-empty',
+      nameRequired: 'Collection name must be non-empty',
+      nameTooLong: 'Collection name must be at most 40 characters',
+      deleted: 'Collection was deleted',
+    },
     cookedPhoto: {
       idRequired: 'Cooked photo id must be non-empty',
       urlRequired: 'Cooked photo url must be non-empty',

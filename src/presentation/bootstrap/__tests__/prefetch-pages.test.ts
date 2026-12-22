@@ -21,6 +21,9 @@ describe('prefetchPages (web)', () => {
     prefetchPages();
   };
 
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
   afterAll(() => {
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: originals.navigator });
     Object.defineProperty(globalThis, 'window', { configurable: true, value: originals.window });
@@ -29,18 +32,24 @@ describe('prefetchPages (web)', () => {
 
   it('waits until the page the reader opened has loaded', () => {
     openPage('interactive', false);
+    jest.runAllTimers();
     expect(link.rel).toBe('recipely-page');
     finishLoading();
+    jest.runAllTimers();
     expect(link.rel).toBe('prefetch');
   });
 
-  it('starts at once on a page that has loaded', () => {
+  it('leaves the line to the opened page for a while after it loaded', () => {
     openPage('complete', false);
+    jest.advanceTimersByTime(4000);
+    expect(link.rel).toBe('recipely-page');
+    jest.advanceTimersByTime(1000);
     expect(link.rel).toBe('prefetch');
   });
 
   it('fetches nothing ahead for a reader who saves data', () => {
     openPage('complete', true);
+    jest.runAllTimers();
     expect(link.rel).toBe('recipely-page');
   });
 });

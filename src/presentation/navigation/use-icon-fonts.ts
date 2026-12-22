@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 import { useFonts } from 'expo-font';
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { WEB_ICON_FONT_ASSETS } from '@infrastructure/constants/assets';
 
-const ICON_FONTS = { ...Ionicons.font, ...MaterialCommunityIcons.font };
+const ICON_FONTS = Platform.OS === 'web' ? WEB_ICON_FONT_ASSETS : { ...Ionicons.font, ...MaterialCommunityIcons.font };
 
 /**
  * **Registers the icon fonts before the first icon renders.**
@@ -23,6 +25,10 @@ const ICON_FONTS = { ...Ionicons.font, ...MaterialCommunityIcons.font };
  * - Every icon family imported under `src/` must be in `ICON_FONTS` — the
  *   `use-icon-fonts` test fails on a family that is not, and
  *   `scripts/assert-icon-fonts.mjs` checks the exported HTML.
+ * - **The web registers subsets** under the same family names: the full files
+ *   were 1.6 MB (0.75 MB gzip) of every first visit for ~400 glyphs in use.
+ *   `scripts/__tests__/icon-font-subset.test.js` fails on a glyph name the
+ *   subset lacks; `node scripts/subset-icon-fonts.mjs` cuts them again.
  */
 export const useIconFonts = (): void => {
   const [, error] = useFonts(ICON_FONTS);

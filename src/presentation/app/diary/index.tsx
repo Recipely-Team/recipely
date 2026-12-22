@@ -17,6 +17,7 @@ import { DiaryDayBody } from '@presentation/app/diary/body/diary-day-body';
 import { DiaryRail } from '@presentation/app/diary/body/diary-rail';
 import { GoalsSheet } from '@presentation/app/diary/sheets/goals-sheet';
 import { useDiaryDay } from '@presentation/app/diary/hooks/use-diary-day';
+import { useIsHydrated } from '@presentation/base/responsive/use-is-hydrated';
 import { useWeekLooks } from '@presentation/app/diary/hooks/use-week-looks';
 import { useDiarySheets } from '@presentation/app/diary/hooks/use-diary-sheets';
 import { useFirstDay } from '@presentation/app/diary/hooks/use-first-day';
@@ -40,6 +41,10 @@ import { ValueConstants } from '@core/constants';
  * - **Plan | Log** (design spec → Meal planner): with the `mealPlanner` flag
  *   on, a switch at the top swaps the day's log for the week's plan, which
  *   scrolls on its own so its shopping bar can stay fixed on a phone.
+ * - **The days render after hydration.** The diary and plan stores read the clock when they
+ *   are made, so the static export carried its build day ("Tuesday, December 22") and every
+ *   later visit threw React error #418. The page is private (robots `Disallow`), so its
+ *   pre-render needs only the chrome.
  */
 export const DiaryScreen = (): React.JSX.Element => {
   const t = useTranslations();
@@ -59,6 +64,7 @@ export const DiaryScreen = (): React.JSX.Element => {
   const plan = useMealPlanWeek();
   const modeSwitch = diaryMode.canPlan ? <DiaryModeSwitch mode={diaryMode.mode} onChange={diaryMode.setMode} wide={isExpanded} /> : null;
   const contentStyle = isExpanded ? styles.webContent : styles.content;
+  const isHydrated = useIsHydrated();
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background, paddingTop: hasTopNavigation ? ValueConstants.zero : insets.top }]}>
@@ -66,7 +72,7 @@ export const DiaryScreen = (): React.JSX.Element => {
       {hasTopNavigation ? null : (
         <DiaryAppBar showCalendar={!isExpanded} onOpenCalendar={() => router.push(RoutePaths.diaryCalendar)} onOpenGoals={sheets.openGoals} />
       )}
-      {diaryMode.mode === DiaryMode.Plan ? (
+      {!isHydrated ? null : diaryMode.mode === DiaryMode.Plan ? (
         <PlanView
           view={plan.view}
           weekStart={plan.weekStart}
