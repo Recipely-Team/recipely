@@ -111,7 +111,7 @@ export const AssistantMiniBar = ({
         accessibilityLabel={t.assistant.end}
         style={[styles.round, { backgroundColor: colors.danger, borderColor: colors.danger }]}
       >
-        <Ionicons name="close" size={iconSizes.md} color={colors.onOverlay} />
+        <Ionicons name="close" size={iconSizes.md} color={colors.onDanger} />
       </Pressable>
     </View>
   );

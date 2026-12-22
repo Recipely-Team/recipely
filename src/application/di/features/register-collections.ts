@@ -1,6 +1,4 @@
 import type { Container } from '@core/di/container';
-import { ValueConstants } from '@core/constants';
-import { StoreStatus } from '@application/store/store-status';
 import { TOKENS } from '@application/di/tokens';
 import type { ApplicationStores } from '@application/di/application-stores';
 import type { CollectionRepositoryInterface } from '@domain/collections/collection-repository-interface';
@@ -56,10 +54,8 @@ export const registerCollections = (
       if (collectionPageStore.getState().collectionId === collectionId) void collectionPageStore.getState().open(collectionId);
     },
   });
-  // A sign-out's clear() empties the set with the list reset — that is not an unsave.
   recipes.savedRecipesStore.subscribe((now, before) => {
-    const isCleared = now.savedIds.size === ValueConstants.zero && now.saved.status === StoreStatus.Idle;
-    if (isCleared || ![...before.savedIds].some((id) => !now.savedIds.has(id))) return;
+    if (now.unsaves === before.unsaves) return;
     collectionsStore.getState().refreshIfLoaded();
     const openId = collectionPageStore.getState().collectionId;
     if (openId !== null) void collectionPageStore.getState().open(openId);

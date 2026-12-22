@@ -12,6 +12,17 @@ const storeOver = (execute: jest.Mock) =>
 const ids = (store: ReturnType<typeof storeOver>): string[] => loadedItems(store.getState().saved).map((r) => r.id);
 
 describe('savedRecipesStore', () => {
+  it('counts an unsave, and neither a reload nor a sign-out clear', async () => {
+    const store = storeOver(jest.fn().mockResolvedValue(ok(recipePageOf([recipeSummaryOf('a')], { total: 1 }))));
+    await store.getState().loadSaved();
+    store.getState().removeLocal('a');
+    store.getState().removeLocal('missing');
+    expect(store.getState().unsaves).toBe(1);
+    await store.getState().loadSaved();
+    store.getState().clear();
+    expect(store.getState().unsaves).toBe(1);
+  });
+
   it('loads the first page into one ListLoaded state: rows, total and next-page state together', async () => {
     const store = storeOver(jest.fn().mockResolvedValue(ok(recipePageOf([recipeSummaryOf('a'), recipeSummaryOf('b')], { total: 5, pageSize: 2 }))));
 

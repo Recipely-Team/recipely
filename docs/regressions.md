@@ -141,6 +141,24 @@ could have seen it: config is not the artifact, the same lesson rule N learned a
 `expo-router/head` is the supported route. A fix that looks obviously right can be
 disconnected from the thing it claims to fix; the export is what settles it.
 
+**Find-or-create decided "missing" from a partial paged list.**
+"Save it to Tacos" searched only the Save to sheet's loaded first page (20 collections); with Tacos
+further down it created a second Tacos and the server answered "taken". A first fix that paged the
+sheet's own list still created when the user's scroll was already loading the next page, or when the
+sheet moved to another recipe mid-search.
+*Guard:* `fileByName` reads later pages through the use case, never the sheet's list, creates only
+after the last page, and answers `CancelledFailure` when the session or recipe changed.
+`save-to-store-file-by-name.test.ts` ("a name past the first page"). **Any "find it, else make it"
+over a paged list must read to the end — or ask the server by name — before creating.**
+
+**A derived store did not follow a removal in its source store.**
+Unsaving a recipe from its own page left the Collections strip's counts and covers stale until My
+Recipes was focused again, although the server takes an unsaved recipe out of every collection.
+Watching `savedIds` for missing ids was wrong too: a focus reload rebuilds them from page one.
+*Guard:* `savedRecipesStore.unsaves` counts only real unsaves; `registerCollections` refreshes the strip
+and an open collection page when it changes. `register-collections.test.ts`. **Follow an explicit
+event from the source store, not a diff of a set that reloads.**
+
 ## Native / platform
 
 **The phones ran the web microphone.** On Android (and iOS) the assistant said "Recipely

@@ -12,7 +12,7 @@ const loadedSaved = { status: StoreStatus.Loaded, items: [], page: 1, total: 2, 
 const setup = async () => {
   const repo = fakeCollectionRepository([collectionOf({ id: 'c-1', name: 'Desserts' })], []);
   const container = { resolve: () => repo } as unknown as Container;
-  const savedRecipesStore = createStore(() => ({ saved: loadedSaved, savedIds: new Set(['r-1', 'r-2']) })) as unknown as StoreApi<SavedRecipesStore>;
+  const savedRecipesStore = createStore(() => ({ saved: loadedSaved, savedIds: new Set(['r-1', 'r-2']), unsaves: 0 })) as unknown as StoreApi<SavedRecipesStore>;
   const stores = registerCollections(container, { savedRecipesStore });
   await stores.collectionsStore.getState().load();
   repo.list.mockClear();
@@ -25,7 +25,7 @@ describe('registerCollections — an unsave elsewhere', () => {
   // until My Recipes was focused again, although the server had taken it out of every collection.
   it('refreshes the strip when a saved recipe is unsaved', async () => {
     const { repo, savedRecipesStore } = await setup();
-    savedRecipesStore.setState({ savedIds: new Set(['r-2']) });
+    savedRecipesStore.setState({ savedIds: new Set(['r-2']), unsaves: 1 });
     await Promise.resolve();
     expect(repo.list).toHaveBeenCalledTimes(1);
   });
@@ -34,7 +34,7 @@ describe('registerCollections — an unsave elsewhere', () => {
     const { repo, savedRecipesStore, stores } = await setup();
     await stores.collectionPageStore.getState().open('c-1');
     repo.get.mockClear();
-    savedRecipesStore.setState({ savedIds: new Set(['r-2']) });
+    savedRecipesStore.setState({ savedIds: new Set(['r-2']), unsaves: 1 });
     await Promise.resolve();
     expect(repo.get).toHaveBeenCalledWith('c-1');
   });
@@ -49,6 +49,14 @@ describe('registerCollections — an unsave elsewhere', () => {
   it('does not read anything on sign-out, when the saved list is cleared', async () => {
     const { repo, savedRecipesStore } = await setup();
     savedRecipesStore.setState({ saved: { status: StoreStatus.Idle }, savedIds: new Set<string>() });
+    await Promise.resolve();
+    expect(repo.list).not.toHaveBeenCalled();
+  });
+
+  // Review finding: a focus reload rebuilds the saved ids from page one, which looked like an unsave.
+  it('does not refetch when a reload of the saved list drops ids it had not reached', async () => {
+    const { repo, savedRecipesStore } = await setup();
+    savedRecipesStore.setState({ savedIds: new Set(['r-1']) });
     await Promise.resolve();
     expect(repo.list).not.toHaveBeenCalled();
   });

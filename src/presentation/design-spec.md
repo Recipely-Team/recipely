@@ -1295,7 +1295,7 @@ profile lookup keyed by `ownerId`. The `UserProfile` entity already exposes exac
 - Avatar: `AvatarImage` at `sizes.avatarSm` (40) — prototype used 44; round down to the existing token
   (44 is not a token and 40 is the established small-avatar size). `flexShrink: 0`.
 - Text column: `flex: 1`, `minWidth: 0`, three stacked lines:
-  1. **Eyebrow** ("Recipe by" / "Your recipe"): `fontSizes.small` (11), weight 700, `textMuted`,
+  1. **Eyebrow** ("Recipe by" / "Your recipe"): `fontSizes.small` (12, the type floor since 2026-12-23), weight 700, `textMuted`,
      uppercase, `letterSpacing: 0.5`.
   2. **Name**: `fontSizes.body` (15), weight 700, `text`, single line, `numberOfLines={1}` ellipsis.
   3. **Caption** ("N recipes" / "N tarif"): `fontSizes.caption` (13), `textMuted`, `numberOfLines={1}`.
@@ -1428,7 +1428,7 @@ map 1:1 to our `spacing`, `radii`, `shadows`).
 | Stats card bg / border | `colors.surface` / `colors.cardBorder` | `radii.xl` |
 | Stat cell divider | `colors.border` | 1px, between cells only |
 | Stat value | `colors.text`, `fontSizes.subtitle` (18), weight 800 | |
-| Stat label | `colors.textMuted`, `fontSizes.small` (10) eqv → use `fontSizes` token, weight 600, uppercase, `letterSpacing: 0.5` | prototype used 10; nearest token is `nano` (9) — use `nano` or keep current screen's 10 if it's already a literal exception; prefer `fontSizes.small` |
+| Stat label | `colors.textMuted`, `fontSizes.small` (12), weight 600, uppercase, `letterSpacing: 0.5` | prototype used 10; raised to the 12 floor ("Contrast and type floor", 2026-12-23) |
 | Edit button bg / label | `colors.primary` / `colors.primaryText` | |
 | Group card bg / border | `colors.cardBackground` / `colors.cardBorder` | `radii.lg` |
 | Settings row icon (accent) | `colors.primary` | |
@@ -3522,7 +3522,7 @@ Below 4.5 are graphics only: `starEmpty` ≥ 3.76 and `inputBorder` ≥ 3.11 (3:
 | Chef | `app/chef/items/wardrobe-tile.tsx:57`, `:62` |
 | Create recipe | `app/create-recipe/body/create-recipe-header.tsx:132` (+ its sparkles icon `:67` follows the label), `sheets/taxonomy-picker-sheet.tsx:150`, `body/stepper.tsx:94`, `items/select-tile.tsx:77` (nano), `items/check-chip.tsx:41` (tiny), `items/prompt/resume-draft-card.tsx:66`, `items/photos/photo-grid-tile.tsx:118` |
 | Profile | `app/profile/body/profile-stats.tsx:18` `STAT_LABEL_SIZE` (tiny) |
-| Recipes list / web | `app/recipes/sheets/web-filter-modal.tsx:146`, `body/cuisine-strip.tsx:148`, `body/web-recipe-grid.tsx:239` (24 px disc; replace the absolute `lineHeight: fontSizes.small` at `:240` with `lineHeightFor(fontSizes.small, lineHeights.solid)`) |
+| Recipes list / web | `app/recipes/sheets/web-filter-modal.tsx:146`, `body/cuisine-strip.tsx:148`, `body/web-recipe-grid.tsx:239` (24 px disc; replace the absolute `lineHeight: fontSizes.micro` at `:240` with `lineHeightFor(fontSizes.small, lineHeights.solid)`) |
 | Recipe detail | `app/recipes/[recipeId]/body/recipe-overview.tsx:129` (skeleton bar height), `items/photo-strip/photo-thumb.tsx:105` (tiny), `items/meta/recipe-author-card.tsx:110`, `items/meta/stat-tile-text.tsx:27`, `:48`, `items/nutrition/calorie-ring.tsx:35`, `:65` (tiny), `items/nutrition/macro-tile.tsx:26`, `:98`, `items/nutrition/nutrition-source-note.tsx:43` (tiny) |
 | Creators | `app/creators/[userId]/body/creator-profile-stats.tsx:41` |
 | Automations | `app/automations/activity/items/send-row.tsx:54`, `:58`, `edit/body/dm-preview.tsx:37`, `:66`, `edit/items/post-tile.tsx:63` (tiny), `stats/body/posts-section.tsx:38`, `:41`, `:45`, `stats/items/funnel-cell.tsx:25`, `stats/items/delta-chip.tsx:48`, `stats/items/post-row.tsx:70` (tiny) |
@@ -3565,7 +3565,7 @@ below 12 exists in `src/presentation` today.
   `inputBorder` ≥ 3 on bg and surface; `danger` ≥ 4.5 on bg, surface and composited `dangerLight`; `success` ≥ 4.5
   on bg and surface; `onDanger`/`danger` and `onSuccess`/`success` ≥ 4.5; `starEmpty` ≥ 3. **Re-run the contrast
   tests after changing `themes.ts`.**
-- Gate: `check:structure` rejects `fontSizes.small|tiny` and literal `fontSize` < 12; `fontSizes.small` only in the
+- Gate: `check:structure` rule BH rejects literal `fontSize` < 12; `fontSizes.micro` only in the
   exception files.
 - Open, not in this pass: dark pearl-white `textMuted` on `chipBackground` is 4.49 (use `chipText` there); light
   `warning` `#FBBC04` as an icon colour is ~1.7:1.

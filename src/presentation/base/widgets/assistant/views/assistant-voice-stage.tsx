@@ -119,7 +119,7 @@ export const AssistantVoiceStage = ({
               accessibilityLabel={t.assistant.end}
               style={[styles.pill, { backgroundColor: colors.danger, borderColor: colors.danger }]}
             >
-              <ThemedText variant="caption" style={[styles.pillLabel, { color: colors.onOverlay }]}>
+              <ThemedText variant="caption" style={[styles.pillLabel, { color: colors.onDanger }]}>
                 {t.assistant.end}
               </ThemedText>
             </Pressable>

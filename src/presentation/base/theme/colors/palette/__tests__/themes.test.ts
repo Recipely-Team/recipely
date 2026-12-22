@@ -365,3 +365,26 @@ describe("contrast — contrastRatio", () => {
     }
   });
 });
+
+/** `#RRGGBBAA` laid over an opaque `#RRGGBB`, as the screen draws it. */
+const composite = (top: string, under: string): string => {
+  const alpha = parseInt(top.slice(7, 9), 16) / 255;
+  const channel = (at: number): string =>
+    Math.round(parseInt(top.slice(at, at + 2), 16) * alpha + parseInt(under.slice(at, at + 2), 16) * (1 - alpha))
+      .toString(16)
+      .padStart(2, "0");
+  return `#${channel(1)}${channel(3)}${channel(5)}`;
+};
+
+// Contrast and type floor: danger text sits on its own tint (dark emerald read 4.36 at alpha 1A).
+describe.each(themeVariantCases)("themes — text on its tint — $id $variant", ({ id, variant }) => {
+  const colors = getThemeColors(id, variant);
+
+  it("danger reads at AA on dangerLight over the surface", () => {
+    expect(contrastRatio(colors.danger, composite(colors.dangerLight, colors.surface))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("success reads at AA on successLight", () => {
+    expect(contrastRatio(colors.success, colors.successLight)).toBeGreaterThanOrEqual(4.5);
+  });
+});

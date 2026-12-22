@@ -1,6 +1,7 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
 import { ValueConstants } from '@core/constants';
+import { CancelledFailure } from '@core/failure';
 import type { Failure } from '@core/failure';
 import type { Result } from '@core/result/result';
 import { fail, ok } from '@core/result/result-helpers';
@@ -13,6 +14,7 @@ import { RequestEpoch } from '@application/store/request-epoch';
 import { PagedListLoader } from '@application/store/paging/paged-list-loader';
 import { ListPosition } from '@application/store/paging/list-position';
 import type { SaveToStore } from '@application/collections/filing/save-to-store-contract';
+import type { FiledByName } from '@application/collections/filing/filed-by-name';
 import type { ListCollectionChoicesUseCase } from '@application/collections/filing/list-collection-choices-use-case';
 import type { SetRecipeFiledUseCase } from '@application/collections/filing/set-recipe-filed-use-case';
 
@@ -55,6 +57,23 @@ export const configureSaveToStore = (deps: SaveToStoreDeps): StoreApi<SaveToStor
       if (isOn) pending.add(collectionId);
       else pending.delete(collectionId);
       set({ pending });
+    };
+
+    const findOnLaterPages = async (recipeId: string, lastPage: number, name: CollectionName): Promise<Result<CollectionChoice | undefined, Failure>> => {
+      for (let page = lastPage + ValueConstants.one; ; page += ValueConstants.one) {
+        const read = await deps.choices.execute(recipeId, page);
+        if (!read.ok) return read;
+        const found = read.value.items.find((item) => item.collection.isNamed(name));
+        if (found !== undefined || !read.value.hasMore || read.value.items.length === ValueConstants.zero) return ok(found);
+      }
+    };
+    const fileFoundLater = async (recipeId: string, choice: CollectionChoice): Promise<Result<FiledByName, Failure>> => {
+      if (!choice.holdsRecipe) {
+        const filed = await deps.setFiled.execute(choice.collection.id, recipeId, true);
+        if (!filed.ok) return filed;
+        deps.onFiled(recipeId, choice.collection.id, true);
+      }
+      return ok({ collection: choice.collection, wasCreated: false });
     };
 
     return {
@@ -116,15 +135,16 @@ export const configureSaveToStore = (deps: SaveToStoreDeps): StoreApi<SaveToStor
         if (!isSheetCurrent) await start(recipeId, current === recipeId && isOpen);
         const choices = get().choices;
         if (choices.status === StoreStatus.Error) return fail(choices.failure);
-        const find = (): CollectionChoice | undefined => loadedItems(get().choices).find((item) => item.collection.isNamed(name.value));
-        let choice = find();
-        // The name may sit past the loaded pages: read on before deciding it does not exist.
-        for (let list = get().choices; choice === undefined && list.status === StoreStatus.Loaded && list.hasMore; list = get().choices) {
-          await loader.loadMore();
-          const after = get().choices;
-          if (after.status === StoreStatus.Loaded && after.moreFailure !== null) return fail(after.moreFailure);
-          if (after.status !== StoreStatus.Loaded || after.page === list.page) break;
-          choice = find();
+        // Reset under us (another recipe's sheet, a sign-out): nothing proves the name is missing.
+        if (choices.status !== StoreStatus.Loaded || get().recipeId !== recipeId) return fail(new CancelledFailure());
+        const choice = loadedItems(choices).find((item) => item.collection.isNamed(name.value));
+        if (choice === undefined && choices.hasMore) {
+          // Past the loaded pages: read on without touching the sheet's list, so a scroll in flight is not disturbed.
+          const isCurrent = isSessionCurrent;
+          const later = await findOnLaterPages(recipeId, choices.page, name.value);
+          if (!later.ok) return later;
+          if (!isCurrent() || get().recipeId !== recipeId) return fail(new CancelledFailure());
+          if (later.value !== undefined) return fileFoundLater(recipeId, later.value);
         }
         if (choice === undefined) {
           const created = await get().createAndFile(name.value.value);

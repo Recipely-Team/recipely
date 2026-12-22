@@ -1226,6 +1226,15 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
     for (const m of src.matchAll(/\bfontSize[=:]\s*\{?\s*(\d+(?:\.\d+)?)/g)) {
       if (Number(m[1]) < MIN_FONT) errors.push(`${file}: literal fontSize ${m[1]} below 12 — use fontSizes.small or larger (rule BH)`);
     }
+    for (const m of src.matchAll(/<SizedText\b[^>]*?\bsize=\{\s*(\d+(?:\.\d+)?)\s*\}/g)) {
+      if (Number(m[1]) < MIN_FONT) errors.push(`${file}: SizedText size ${m[1]} below 12 (rule BH)`);
+    }
+    const isFontScale = file === 'presentation/base/theme/tokens/typography/font-sizes.ts';
+    for (const m of src.matchAll(/\bscaleFont\(\s*(\d+(?:\.\d+)?)\s*\)/g)) {
+      if (Number(m[1]) < MIN_FONT && !(isFontScale && Number(m[1]) === MIN_FONT - 1)) {
+        errors.push(`${file}: scaleFont(${m[1]}) below 12 — a type size starts at 12 (rule BH)`);
+      }
+    }
   }
 }
 
