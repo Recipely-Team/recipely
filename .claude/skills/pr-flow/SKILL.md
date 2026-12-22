@@ -78,21 +78,20 @@ The PR title becomes the squash-merge subject, and CI scans that subject for the
 mobile-build markers (see the `release` skill). Put a marker in the title **only** when the
 user asked for a dev Android/iOS build.
 
-## 6. Merge only on green — without polling
+## 6. Merge only on green
 
-The owner's GitHub account was suspended twice (Nov 2026) for too much automated activity; a
-`--watch` loop alone is ~360 API calls an hour. **Never watch or loop on CI.**
-(`~/.claude/docs/third-party-limits.md`; the `github-guard` hook refuses `--watch`.)
+GitHub calls stay just under GitHub's published limits (owner, 2026-12-22; enforced by the
+`github-guard` hook, numbers in `~/.claude/docs/third-party-limits.md`). A `--watch` is ~360 calls an
+hour of the 5,000 allowed, so watching CI is fine; an endless loop is not.
 
 ```bash
 gh pr merge <n> --auto --squash --delete-branch   # GitHub merges it itself when the required checks pass
 ```
 
-- If auto-merge is not enabled on the repo, check **once** about 10 minutes after pushing
-  (`gh pr checks <n>`, no `--watch`), then merge with `gh pr merge <n> --squash --delete-branch`
-  only if every check is green. At most three checks per PR, minutes apart.
+- If auto-merge is not enabled on the repo, wait with `gh pr checks <n> --watch --fail-fast`, then
+  merge with `gh pr merge <n> --squash --delete-branch` only if every check is green.
 - A red check: fix, push once, check again later. Do not merge red.
-- Batch related changes into one PR; a day's PRs stay in single digits.
+- Batch related changes into one PR; at most 40 new PRs a day (the guard enforces it).
 - Merged branches are deleted on GitHub by `branch-cleanup.yml`, after a merged PR and after a push to
   `dev` that carries local `--no-ff` merges. `main` and `dev` are held by the repository ruleset
   (`.github/rulesets/protect-main-and-dev.json`, imported by hand in the repo settings).
