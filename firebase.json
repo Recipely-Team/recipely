@@ -16,6 +16,13 @@
         "firebase.json",
         "**/.git/**"
       ],
+      "redirects": [
+        {
+          "source": "/",
+          "destination": "/recipes",
+          "type": 301
+        }
+      ],
       "rewrites": [
         {
           "source": "/privacy",
@@ -152,6 +159,13 @@
       "ignore": [
         "firebase.json",
         "**/.git/**"
+      ],
+      "redirects": [
+        {
+          "source": "/",
+          "destination": "/recipes",
+          "type": 301
+        }
       ],
       "rewrites": [
         {

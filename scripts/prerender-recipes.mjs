@@ -451,6 +451,32 @@ const extendSitemap = (file, recipes) => {
   return true;
 };
 
+/** The pages that serve the feed at `/recipes`; hosting redirects `/` here (firebase.json). */
+const FEED_PAGES = ['recipes.html', path.join('recipes', 'index.html')];
+
+/**
+ * Names `/recipes` as its own address.
+ *
+ * @remarks
+ * - **Why:** `+html.tsx` gives every page the site's root as its canonical, and
+ *   hosting answers `/` with a 301 to `/recipes`. Left alone, the feed would
+ *   point search engines at `/`, which points them back here — a loop that
+ *   tells them neither address is the real one.
+ * - **Runs before every skip:** a local or dev export needs the same head as
+ *   the deploy, and nothing here reads the API.
+ */
+const nameFeedPages = () => {
+  const canonical = `${SITE_URL}/recipes`;
+  for (const page of FEED_PAGES) {
+    const file = path.join(dist, page);
+    if (!fs.existsSync(file)) continue;
+    let html = fs.readFileSync(file, 'utf8');
+    html = substitute(html, /(<link rel="canonical" href=")[^"]*(")/, canonical);
+    html = setMeta(html, 'property', 'og:url', canonical);
+    fs.writeFileSync(file, html);
+  }
+};
+
 // --------------------------------------------------------------------- main
 
 const main = async () => {
@@ -458,6 +484,7 @@ const main = async () => {
     console.error(`prerender-recipes: '${dist}' does not exist`);
     process.exit(1);
   }
+  nameFeedPages();
   if (process.env.APP_VARIANT === 'development') {
     skip('development variant — the dev origin is noindex and talks to another backend');
   }
