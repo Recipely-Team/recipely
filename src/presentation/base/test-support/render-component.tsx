@@ -151,3 +151,13 @@ export const isLabelDisabled = (root: ReactTestInstance, label: string): boolean
   );
   return (node.props['accessibilityState'] as { disabled?: boolean }).disabled === true;
 };
+
+/**
+ * Resolves every function-valued `style` under `root` for the given press state
+ * and returns the results, so a test can assert what a pressed or hovered
+ * control looks like (and so those style branches are exercised).
+ */
+export const resolvePressStyles = (root: ReactTestInstance, state: { pressed?: boolean; hovered?: boolean }): unknown[] =>
+  root
+    .findAll((node: ReactTestInstance) => typeof node.props['style'] === 'function')
+    .map((node: ReactTestInstance) => (node.props['style'] as (s: typeof state) => unknown)(state));
