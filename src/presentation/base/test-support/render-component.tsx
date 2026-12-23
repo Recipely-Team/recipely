@@ -123,24 +123,24 @@ export const byRole = (root: ReactTestInstance, role: string): ReactTestInstance
 export const allByTestId = (root: ReactTestInstance, testID: string): ReactTestInstance[] =>
   root.findAll((node: ReactTestInstance) => node.props['testID'] === testID);
 
-/** Presses the first enabled control labelled `label` (accessibility label or `label` prop). */
-export const pressByLabel = (root: ReactTestInstance, label: string): void => {
-  const node = root.find(
-    (candidate: ReactTestInstance) =>
-      (candidate.props['accessibilityLabel'] === label || candidate.props['label'] === label) &&
-      typeof candidate.props['onPress'] === 'function',
-  );
+/** Whether `node` is the outermost element carrying `label` — wrappers pass the label down, so one control matches several nodes. */
+const isOutermostLabelled = (node: ReactTestInstance, label: string, handler: string): boolean => {
+  const carries = (candidate: ReactTestInstance | null): boolean =>
+    candidate !== null && (candidate.props['accessibilityLabel'] === label || candidate.props['label'] === label || candidate.props['placeholder'] === label) && typeof candidate.props[handler] === 'function';
+  return carries(node) && !carries(node.parent);
+};
+
+/** Presses the `nth` control labelled `label` (accessibility label or `label` prop); throws when absent. */
+export const pressByLabel = (root: ReactTestInstance, label: string, nth: number = ValueConstants.zero): void => {
+  const node = root.findAll((candidate: ReactTestInstance) => isOutermostLabelled(candidate, label, 'onPress'))[nth];
+  if (node === undefined) throw new Error(`no pressable labelled ${label} (#${nth})`);
   act(() => (node.props['onPress'] as () => void)());
 };
 
-/** Types `text` into the input whose accessibility label or placeholder is `label`. */
-export const typeIntoLabel = (root: ReactTestInstance, label: string, text: string): void => {
-  const node = root.findAll(
-    (candidate: ReactTestInstance) =>
-      (candidate.props['accessibilityLabel'] === label || candidate.props['placeholder'] === label) &&
-      typeof candidate.props['onChangeText'] === 'function',
-  )[ValueConstants.zero];
-  if (node === undefined) throw new Error(`no input labelled ${label}`);
+/** Types `text` into the `nth` input whose accessibility label or placeholder is `label`. */
+export const typeIntoLabel = (root: ReactTestInstance, label: string, text: string, nth: number = ValueConstants.zero): void => {
+  const node = root.findAll((candidate: ReactTestInstance) => isOutermostLabelled(candidate, label, 'onChangeText'))[nth];
+  if (node === undefined) throw new Error(`no input labelled ${label} (#${nth})`);
   act(() => (node.props['onChangeText'] as (value: string) => void)(text));
 };
 
@@ -161,3 +161,16 @@ export const resolvePressStyles = (root: ReactTestInstance, state: { pressed?: b
   root
     .findAll((node: ReactTestInstance) => typeof node.props['style'] === 'function')
     .map((node: ReactTestInstance) => (node.props['style'] as (s: typeof state) => unknown)(state));
+
+/** Presses the control whose visible text is `text`: the nearest pressable ancestor of that `<Text>`. */
+export const pressByText = (root: ReactTestInstance, text: string, nth: number = ValueConstants.zero): void => {
+  const label = root
+    .findAllByType('Text')
+    .filter((node: ReactTestInstance) => node.children.some((child) => child === text))[nth];
+  if (label === undefined) throw new Error(`no text "${text}" (#${nth})`);
+  let current: ReactTestInstance | null = label;
+  while (current !== null && typeof current.props['onPress'] !== 'function') current = current.parent;
+  if (current === null) throw new Error(`"${text}" is not inside a pressable`);
+  const target = current;
+  act(() => (target.props['onPress'] as () => void)());
+};
