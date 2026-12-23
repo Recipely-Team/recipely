@@ -151,3 +151,73 @@ describe('RecipeEntity.isOwnedBy', () => {
     expect(result.value.isOwnedBy(null)).toBe(false);
   });
 });
+
+describe('RecipeEntity invariants and accessors', () => {
+  it('rejects negative calories per serving', () => {
+    const r = RecipeEntity.create({ ...validProps, caloriesPerServing: -1 });
+
+    expect(!r.ok && r.failure.field).toBe('caloriesPerServing');
+  });
+
+  it('accepts zero calories (water, tea)', () => {
+    expect(RecipeEntity.create({ ...validProps, caloriesPerServing: 0 }).ok).toBe(true);
+  });
+
+  it('rejects fewer servings than the minimum', () => {
+    const r = RecipeEntity.create({ ...validProps, servings: 0 });
+
+    expect(!r.ok && r.failure.field).toBe('servings');
+  });
+
+  it('exposes what it was built from', () => {
+    const r = RecipeEntity.create({
+      ...validProps, sourceUrl: 'https://site.test/r', sourceHandle: '@chef', origin: RecipeOrigin.Curated, aiWritten: true,
+    });
+    if (!r.ok) throw new Error('recipe');
+
+    expect(r.value).toMatchObject({
+      instructions: ['Make dough', 'Add toppings', 'Bake'], servings: 4, tags: ['Pizza', 'Italian'], mealType: ['Dinner'],
+      ownerId: 'o1', sourceUrl: 'https://site.test/r', sourceHandle: '@chef', isCurated: true, aiWritten: true,
+    });
+    expect(r.value.provenanceMarks().length).toBeGreaterThan(0);
+  });
+
+  it('derives its nutrition facts from calories and servings', () => {
+    const r = RecipeEntity.create(validProps);
+    if (!r.ok) throw new Error('recipe');
+
+    expect(r.value.nutritionFacts()).toBeDefined();
+  });
+
+  it('is shareable only once published', () => {
+    const published = RecipeEntity.create({ ...validProps, isPublished: true, moderationStatus: 'approved' });
+    const draft = RecipeEntity.create({ ...validProps, isPublished: false });
+    if (!published.ok || !draft.ok) throw new Error('recipe');
+
+    expect(published.value.isShareable).toBe(true);
+    expect(draft.value.isShareable).toBe(false);
+  });
+
+  it('keeps the new cover focus when the next photo carries one', () => {
+    const cover = { id: 'm1', type: 'image' as const, url: 'https://x.test/cover.jpg' };
+    const focus = FocalPoint.create(0.2, 0.8);
+    if (!focus.ok) throw new Error('focus');
+    const next = { id: 'm2', type: 'image' as const, url: 'https://x.test/next.jpg', focus: focus.value };
+    const recipe = RecipeEntity.create({ ...validProps, image: cover.url, media: [cover, next] });
+    if (!recipe.ok) throw new Error('recipe');
+
+    const after = recipe.value.withCoverRemoved({ image: next.url, removedMediaIds: ['m1'] });
+
+    expect(after.imageFocus).toBe(focus.value);
+  });
+
+  it('puts the new cover into an emptied gallery', () => {
+    const cover = { type: 'image' as const, url: 'https://x.test/cover.jpg' };
+    const recipe = RecipeEntity.create({ ...validProps, image: cover.url, media: [cover] });
+    if (!recipe.ok) throw new Error('recipe');
+
+    const after = recipe.value.withCoverRemoved({ image: 'https://x.test/other.jpg', removedMediaIds: [] });
+
+    expect(after.media).toEqual([{ type: 'image', url: 'https://x.test/other.jpg' }]);
+  });
+});

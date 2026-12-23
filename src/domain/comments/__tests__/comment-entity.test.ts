@@ -66,3 +66,22 @@ describe('CommentEntity.isAuthoredBy', () => {
     expect(comment.isAuthoredBy(null)).toBe(false);
   });
 });
+
+describe('CommentEntity.create guards', () => {
+  const props = (over: Record<string, unknown> = {}) =>
+    ({ id: 'c1', body: 'Çok güzel', authorId: 'u1', recipeId: 'r1', createdAt: new Date('2026-01-01'), authorDisplayName: 'Ayşe', authorPhotoUrl: null, likeCount: 0, ...over }) as Parameters<typeof CommentEntity.create>[0];
+
+  it.each([['id'], ['body'], ['authorId'], ['recipeId']])('returns ValidationFailure when %s is blank', (field) => {
+    const result = CommentEntity.create(props({ [field]: '  ' }));
+
+    expect(!result.ok && result.failure.field).toBe(field);
+  });
+
+  it('exposes who wrote it and when', () => {
+    const result = CommentEntity.create(props({ authorPhotoUrl: 'https://img/a.png' }));
+    if (!result.ok) throw new Error('comment');
+
+    expect(result.value).toMatchObject({ authorDisplayName: 'Ayşe', authorPhotoUrl: 'https://img/a.png', likeCount: 0 });
+    expect(result.value.createdAt).toEqual(new Date('2026-01-01'));
+  });
+});

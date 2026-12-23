@@ -46,3 +46,38 @@ describe('MealPlanWeek', () => {
     expect(week.without('b').mealCount).toBe(1);
   });
 });
+
+describe('MealPlanWeek shape', () => {
+  it('lists its seven days from Monday', () => {
+    const week = MealPlanWeek.of(day('2026-10-15'), []);
+
+    expect(week.days().map((d) => d.value)).toEqual([
+      '2026-10-12', '2026-10-13', '2026-10-14', '2026-10-15', '2026-10-16', '2026-10-17', '2026-10-18',
+    ]);
+  });
+
+  it('is empty with no meals and has an average of zero calories', () => {
+    const empty = MealPlanWeek.of(day('2026-10-15'), []);
+
+    expect(empty.isEmpty).toBe(true);
+    expect(empty.averageDailyCalories).toBe(0);
+  });
+
+  it('counts a meal with no known calories as zero in a day total', () => {
+    const unknown = mealPlanEntryOf({ id: 'u', date: '2026-10-13', caloriesPerServing: null });
+    const known = mealPlanEntryOf({ id: 'k', date: '2026-10-13', servings: 1, caloriesPerServing: 200 });
+    const week = MealPlanWeek.of(day('2026-10-13'), [unknown, known]);
+
+    expect(week.isEmpty).toBe(false);
+    expect(week.dayCalories(day('2026-10-13'))).toBe(200);
+  });
+
+  it('contains its first and last day but neither neighbour', () => {
+    const week = MealPlanWeek.of(day('2026-10-15'), []);
+
+    expect(week.contains(day('2026-10-12'))).toBe(true);
+    expect(week.contains(day('2026-10-18'))).toBe(true);
+    expect(week.contains(day('2026-10-11'))).toBe(false);
+    expect(week.contains(day('2026-10-19'))).toBe(false);
+  });
+});
