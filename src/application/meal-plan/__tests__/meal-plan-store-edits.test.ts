@@ -19,6 +19,7 @@ import { ClearMealPlanWeekUseCase } from '@application/meal-plan/write/clear-mea
 import { CopyPreviousWeekUseCase } from '@application/meal-plan/write/copy-previous-week-use-case';
 import { RestoreMealPlanEntriesUseCase } from '@application/meal-plan/write/restore-meal-plan-entries-use-case';
 import { SearchRecipeGroupUseCase } from '@application/diary/foods/search/search-recipe-group-use-case';
+import { fakeFoodCatalogRepository, hitOf, pageOf } from '@application/diary/foods/__fixtures__/food-fixtures';
 import { SuggestMealPlanWeekUseCase } from '@application/meal-plan/read/suggest-meal-plan-week-use-case';
 
 const WEEK = '2026-10-12';
@@ -48,7 +49,11 @@ const repoWith = (over: Partial<MealPlanRepositoryInterface> = {}): MealPlanRepo
   ...over,
 });
 
-const storeOn = (repo: MealPlanRepositoryInterface, isEnabled: () => Promise<boolean> = async () => true) =>
+const storeOn = (
+  repo: MealPlanRepositoryInterface,
+  isEnabled: () => Promise<boolean> = async () => true,
+  catalog: FoodCatalogRepositoryInterface = {} as FoodCatalogRepositoryInterface,
+) =>
   configureMealPlanStore({
     isEnabled,
     loadWeek: new LoadMealPlanWeekUseCase(repo),
@@ -60,7 +65,7 @@ const storeOn = (repo: MealPlanRepositoryInterface, isEnabled: () => Promise<boo
     copyPreviousWeek: new CopyPreviousWeekUseCase(repo),
     restore: new RestoreMealPlanEntriesUseCase(repo),
     shoppingList: new BuildPlanShoppingListUseCase(repo),
-    searchRecipes: new SearchRecipeGroupUseCase({} as FoodCatalogRepositoryInterface),
+    searchRecipes: new SearchRecipeGroupUseCase(catalog),
     suggestWeek: new SuggestMealPlanWeekUseCase(repo),
   });
 
@@ -335,5 +340,92 @@ describe('mealPlanStore.shoppingList and suggestWeek', () => {
     const result = await store.getState().suggestWeek(day(WEEK), [MealSlot.Dinner], 1);
     expect(result.ok).toBe(false);
     expect(idsOf(store)).toEqual(['a']);
+  });
+});
+
+describe('mealPlanStore: eaten ticks, clearing and recipe search', () => {
+  const deferred = <T>() => {
+    let settle: (value: T) => void = () => undefined;
+    const promise = new Promise<T>((resolve) => { settle = resolve; });
+    return { promise, settle };
+  };
+
+  it('puts the meal back as it was when the server refuses the tick', async () => {
+    const repo = repoWith({ setEaten: jest.fn(async () => offline()) });
+    const store = await loaded(repo);
+    const entry = mealPlanEntryOf({ id: 'a' });
+
+    const result = await store.getState().setEaten(entry, true, day(WEEK));
+
+    expect(result.ok).toBe(false);
+    expect(isEatenIn(store, 'a')).toBe(false);
+  });
+
+  it('leaves a newer tick on screen when an older one answers late', async () => {
+    const slow = deferred<Result<ReturnType<typeof mealPlanEntryOf>, Failure>>();
+    const repo = repoWith();
+    (repo.setEaten as jest.Mock).mockReturnValueOnce(slow.promise).mockResolvedValueOnce(ok(mealPlanEntryOf({ id: 'a', eaten: false })));
+    const store = await loaded(repo);
+    const entry = mealPlanEntryOf({ id: 'a' });
+
+    const older = store.getState().setEaten(entry, true, day(WEEK));
+    await store.getState().setEaten(entry, false, day(WEEK));
+    slow.settle(ok(mealPlanEntryOf({ id: 'a', eaten: true })));
+    await older;
+
+    expect(isEatenIn(store, 'a')).toBe(false);
+  });
+
+  it('does not write a tick answered after sign-out', async () => {
+    const slow = deferred<Result<ReturnType<typeof mealPlanEntryOf>, Failure>>();
+    const repo = repoWith({ setEaten: jest.fn(() => slow.promise) });
+    const store = await loaded(repo);
+
+    const pending = store.getState().setEaten(mealPlanEntryOf({ id: 'a' }), true, day(WEEK));
+    store.getState().clear();
+    slow.settle(ok(mealPlanEntryOf({ id: 'a', eaten: true })));
+    await pending;
+
+    expect(store.getState().weeks[WEEK]).toBeUndefined();
+  });
+
+  it('answers the failure of clearing a week that was never loaded without inventing a week', async () => {
+    const store = storeOn(repoWith({ clear: jest.fn(async () => offline()) }));
+
+    const result = await store.getState().clearWeek(day(WEEK));
+
+    expect(result.ok).toBe(false);
+  });
+
+  it('answers the cleared entries as empty for a week that was never loaded', async () => {
+    const store = storeOn(repoWith());
+
+    const result = await store.getState().clearWeek(day(WEEK));
+
+    expect(result.ok && result.value).toEqual([]);
+  });
+
+  it('does not restore a week that was refused after sign-out', async () => {
+    const slow = deferred<Result<void, Failure>>();
+    const store = await loaded(repoWith({ clear: jest.fn(() => slow.promise) }));
+
+    const pending = store.getState().clearWeek(day(WEEK));
+    store.getState().clear();
+    slow.settle(offline());
+    await pending;
+
+    expect(store.getState().weeks[WEEK]).toBeUndefined();
+  });
+
+  it('searches the viewer\'s recipes for the picker and pages them on scroll', async () => {
+    const catalog = fakeFoodCatalogRepository();
+    catalog.searchRecipes.mockResolvedValue(ok(pageOf([hitOf('x')], 1, 30, 6)));
+    const store = storeOn(repoWith(), async () => true, catalog);
+
+    await store.getState().searchRecipes('menemen', 'mine');
+    await store.getState().loadMoreRecipes();
+
+    expect(catalog.searchRecipes).toHaveBeenCalledTimes(2);
+    expect(catalog.searchRecipes.mock.calls[0]?.slice(0, 2)).toEqual(['menemen', 'mine']);
   });
 });
