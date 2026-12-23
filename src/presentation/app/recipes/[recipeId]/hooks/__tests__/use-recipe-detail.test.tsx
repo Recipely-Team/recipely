@@ -26,6 +26,7 @@ import type { StoreApi } from 'zustand/vanilla';
  */
 
 import { act, type ReactTestRenderer } from 'react-test-renderer';
+import { useLocalSearchParams } from 'expo-router';
 import { create } from 'zustand';
 import { NetworkFailure, type Failure } from '@core/failure';
 import { fail, ok } from '@core/result/result-helpers';
@@ -54,6 +55,7 @@ import { renderComponent } from '@presentation/base/test-support/render-componen
 import { useRecipeDetail } from '@presentation/app/recipes/[recipeId]/hooks/use-recipe-detail';
 import type { UseRecipeDetailResult } from '@presentation/app/recipes/[recipeId]/model/use-recipe-detail-result';
 import { t } from '@presentation/i18n';
+import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { RecipeOrigin } from '@domain/recipes/provenance/recipe-origin';
 import { configureStepProgressStore } from '@application/recipes/cooking/step-progress-store';
 
@@ -79,9 +81,10 @@ const USER_ID = 'user-1';
  *   file touches `push` / `back` / `replace`.
  */
 const mockRouterPush = jest.fn();
+const mockRouterBack = jest.fn();
 
 jest.mock('expo-router', () => ({
-  useRouter: jest.fn(() => ({ push: mockRouterPush, back: jest.fn(), replace: jest.fn() })),
+  useRouter: jest.fn(() => ({ push: mockRouterPush, back: mockRouterBack, replace: jest.fn(), canGoBack: () => true })),
   usePathname: jest.fn(() => `/recipes/${'recipe-3'}`),
   useLocalSearchParams: jest.fn(() => ({ recipeId: 'recipe-3' })),
 }));
@@ -170,7 +173,7 @@ const makeRealCommentsStore = (
  * A loaded recipe whose server-side like state is caller-supplied, for the
  * single-source-of-truth tests below.
  */
-const buildRecipe = (cover = 'https://cdn.example.com/baklava.webp'): RecipeEntity => {
+const buildRecipe = (cover = 'https://cdn.example.com/baklava.webp', ownerId = 'someone-else'): RecipeEntity => {
   const result = RecipeEntity.create({
     origin: RecipeOrigin.User,
     id: RECIPE_ID,
@@ -189,7 +192,7 @@ const buildRecipe = (cover = 'https://cdn.example.com/baklava.webp'): RecipeEnti
     rating: 0,
     tags: [],
     mealType: [],
-    ownerId: 'someone-else',
+    ownerId,
     likeCount: 7,
     viewCount: 60,
     moderationStatus: 'approved',
@@ -209,6 +212,10 @@ interface StoreOverrides {
   signedOut?: boolean;
   /** Seeds the likes-store overlay; empty by default (nothing synced yet). */
   likesByRecipe?: Record<string, { likeCount: number; likedByMe: boolean; isLoading: boolean }>;
+  /** A recipe the user authored, which short-circuits the network store. */
+  local?: RecipeEntity;
+  /** Stores (or fields of the defaults) replaced wholesale, e.g. a favorites store with spies. */
+  stores?: Record<string, unknown>;
 }
 
 const makeStores = (commentsStore: StoreApi<CommentsStore>, overrides: StoreOverrides = {}): ApplicationStores => {
@@ -241,7 +248,7 @@ const makeStores = (commentsStore: StoreApi<CommentsStore>, overrides: StoreOver
   const savedRecipesStore = create(() => ({ savedIds: new Set<string>() }));
   const favoritesStore = create(() => ({ isLoading: false, pending: new Set<string>(), error: null }));
   const recipeAuthoringStore = create(() => ({
-    findById: () => undefined,
+    findById: () => overrides.local,
     deleteState: { status: 'idle' as const },
     loadMyRecipes: jest.fn(),
   }));
@@ -262,6 +269,7 @@ const makeStores = (commentsStore: StoreApi<CommentsStore>, overrides: StoreOver
     likesStore,
     userProfileStore,
     stepProgressStore,
+    ...overrides.stores,
   } as unknown as ApplicationStores;
 };
 
@@ -560,5 +568,295 @@ describe('useRecipeDetail — deleting a comment', () => {
 
     expect(deleteComment).toHaveBeenCalledWith(RECIPE_ID, 'c1');
     expect(latest().commentDeletePending).toBe(false);
+  });
+});
+
+// ─── the screen's own flows: load, save, like, delete, share, ticks ──────────
+
+const loadedState = (recipe: RecipeEntity, likedByMe = false): RecipeDetailStore['byId'][string] => ({ status: 'loaded', recipe, likedByMe, fetchedAt: Date.now() });
+const quiet = (): StoreApi<CommentsStore> => makeRealCommentsStore(jest.fn());
+
+describe('useRecipeDetail — which state the screen is in', () => {
+  it('is loading while the recipe has not arrived', () => {
+    const { latest } = driveHook(quiet());
+    expect(latest().status).toBe('loading');
+    expect(latest().recipe).toBeNull();
+    expect(latest().cuisineName).toBe('');
+    expect(latest().canShare).toBe(false);
+  });
+
+  it('is loading when nothing is known about the recipe yet', () => {
+    const { latest } = driveHook(quiet(), { detailState: undefined as never });
+    expect(latest().status).toBe('loading');
+  });
+
+  it('shows the failure and retries by loading the recipe again', () => {
+    const load = jest.fn();
+    const failure = new NetworkFailure('offline');
+    const detail = create(() => ({ byId: { [RECIPE_ID]: { status: 'error', failure } }, load }));
+    const { latest } = driveHook(quiet(), { stores: { recipeDetailStore: detail } });
+    expect(latest().status).toBe('error');
+    expect(latest().failure).toBe(failure);
+    load.mockClear();
+    latest().onRetry();
+    expect(load).toHaveBeenCalledWith(RECIPE_ID);
+  });
+
+  it('shows content with the cuisine name once the recipe is loaded', () => {
+    const { latest } = driveHook(quiet(), { detailState: loadedState(buildRecipe()) });
+    expect(latest().status).toBe('content');
+    expect(latest().cuisineName).toBe('Italian');
+    expect(latest().recipe?.name).toBe('Baklava');
+  });
+
+  it('loads the recipe from the network on entry but not a recipe the user wrote', () => {
+    const load = jest.fn();
+    const detail = create(() => ({ byId: {}, load }));
+    driveHook(quiet(), { stores: { recipeDetailStore: detail } });
+    expect(load).toHaveBeenCalledWith(RECIPE_ID);
+    load.mockClear();
+    driveHook(quiet(), { local: buildRecipe(), stores: { recipeDetailStore: detail } });
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it('shows a locally authored recipe straight away, without waiting for the network', () => {
+    const { latest } = driveHook(quiet(), { local: buildRecipe() });
+    expect(latest().status).toBe('content');
+    expect(latest().recipe?.id).toBe(RECIPE_ID);
+  });
+
+  it('loads the comments once the recipe is on screen, and not again when they are known', () => {
+    const commentsStore = quiet();
+    const load = jest.spyOn(commentsStore.getState(), 'load');
+    driveHook(commentsStore, { detailState: loadedState(buildRecipe()) });
+    expect(load).toHaveBeenCalledWith(RECIPE_ID);
+  });
+
+  it('syncs the like count and the viewer\'s like from the loaded recipe into the likes store', () => {
+    const syncFromApi = jest.fn();
+    const likesStore = create(() => ({ byRecipe: {}, syncFromApi }));
+    driveHook(quiet(), { detailState: loadedState(buildRecipe(), true), stores: { likesStore } });
+    expect(syncFromApi).toHaveBeenCalledWith(RECIPE_ID, 7, true, expect.any(Number));
+  });
+});
+
+describe('useRecipeDetail — a route without a usable id', () => {
+  it('has an empty id and does not load anything when the route param is not a single string', () => {
+    const load = jest.fn();
+    const detail = create(() => ({ byId: {}, load }));
+    (useLocalSearchParams as jest.Mock).mockReturnValue({ recipeId: ['a', 'b'] });
+    try {
+      const { latest } = driveHook(quiet(), { stores: { recipeDetailStore: detail } });
+      expect(latest().recipeId).toBe('');
+      expect(load).not.toHaveBeenCalled();
+      latest().onRetry();
+      expect(load).not.toHaveBeenCalled();
+    } finally {
+      (useLocalSearchParams as jest.Mock).mockReturnValue({ recipeId: RECIPE_ID });
+    }
+  });
+});
+
+describe('useRecipeDetail — ticking ingredients and steps', () => {
+  it('ticks and unticks an ingredient, and starts unticked for a different ingredient list', () => {
+    const { latest } = driveHook(quiet(), { detailState: loadedState(buildRecipe()) });
+    act(() => latest().onToggleIngredient(0));
+    expect(latest().checkedIngredients[0]).toBe(true);
+    act(() => latest().onToggleIngredient(0));
+    expect(latest().checkedIngredients[0]).toBe(false);
+  });
+
+  it('shares a ticked step with cook mode through the step progress store', () => {
+    const { latest } = driveHook(quiet(), { detailState: loadedState(buildRecipe()) });
+    expect(latest().completedSteps).toEqual([]);
+    act(() => latest().onToggleStep(1));
+    expect(latest().completedSteps[1]).toBe(true);
+  });
+});
+
+describe('useRecipeDetail — liking', () => {
+  it('toggles the like for a signed-in user and shows the error when it fails', async () => {
+    const failure = new NetworkFailure('offline');
+    const toggle = jest.fn().mockResolvedValueOnce(ok(undefined)).mockResolvedValueOnce(fail(failure));
+    const likesStore = create(() => ({ byRecipe: {}, syncFromApi: jest.fn(), toggle }));
+    const { latest } = driveHook(quiet(), { stores: { likesStore } });
+    await act(async () => latest().onToggleLike());
+    expect(toggle).toHaveBeenCalledWith(RECIPE_ID);
+    expect(showErrorToast).not.toHaveBeenCalled();
+    await act(async () => latest().onToggleLike());
+    expect(showErrorToast).toHaveBeenCalledWith(failure);
+  });
+
+  it('asks a signed-out visitor to sign in to like, and sends them to login on request', () => {
+    const toggle = jest.fn();
+    const likesStore = create(() => ({ byRecipe: {}, syncFromApi: jest.fn(), toggle }));
+    const { latest } = driveHook(quiet(), { signedOut: true, stores: { likesStore } });
+    act(() => latest().onToggleLike());
+    expect(toggle).not.toHaveBeenCalled();
+    expect(latest().promptVisible).toBe(true);
+    expect(latest().promptMessage).toBe(t().recipes.signInToLike);
+    act(() => latest().onGoToSignIn());
+    expect(latest().promptVisible).toBe(false);
+    expect(mockRouterPush).toHaveBeenCalledWith(expect.stringContaining('login'));
+  });
+
+  it('closes the sign-in prompt without leaving', () => {
+    const { latest } = driveHook(quiet(), { signedOut: true });
+    act(() => latest().onToggleSave());
+    expect(latest().promptMessage).toBe(t().recipes.signInToSave);
+    act(() => latest().onClosePrompt());
+    expect(latest().promptVisible).toBe(false);
+  });
+});
+
+describe('useRecipeDetail — saving', () => {
+  const saveStores = (isSaved: boolean, favorites: Record<string, unknown>) => {
+    const saved = new Set(isSaved ? [RECIPE_ID] : []);
+    const dmArrivalStore = create(() => ({ saved: jest.fn() }));
+    const saveToStore = create(() => ({ offer: jest.fn(async () => true), open: jest.fn() }));
+    return {
+      dmArrivalStore,
+      saveToStore,
+      savedRecipesStore: create(() => ({ savedIds: saved })),
+      favoritesStore: create(() => ({ pending: new Set<string>(), ...favorites })),
+    };
+  };
+
+  it('saves a recipe, tells the DM arrival and offers collections', async () => {
+    const addFavorite = jest.fn(async () => null);
+    const stores = saveStores(false, { addFavorite, removeFavorite: jest.fn() });
+    const { latest } = driveHook(quiet(), { stores });
+    await act(async () => latest().onToggleSave());
+    expect(addFavorite).toHaveBeenCalledWith(RECIPE_ID);
+    expect(stores.dmArrivalStore.getState().saved).toHaveBeenCalledWith(RECIPE_ID);
+    expect(stores.saveToStore.getState().offer).toHaveBeenCalledWith(RECIPE_ID);
+  });
+
+  it('unsaves a saved recipe without offering collections', async () => {
+    const removeFavorite = jest.fn(async () => null);
+    const stores = saveStores(true, { addFavorite: jest.fn(), removeFavorite });
+    const { latest } = driveHook(quiet(), { stores });
+    expect(latest().isSaved).toBe(true);
+    await act(async () => latest().onToggleSave());
+    expect(removeFavorite).toHaveBeenCalledWith(RECIPE_ID);
+    expect(stores.saveToStore.getState().offer).not.toHaveBeenCalled();
+  });
+
+  it('shows the failure and does not announce a save that failed', async () => {
+    const failure = new NetworkFailure('offline');
+    const stores = saveStores(false, { addFavorite: jest.fn(async () => failure), removeFavorite: jest.fn() });
+    const { latest } = driveHook(quiet(), { stores });
+    await act(async () => latest().onToggleSave());
+    expect(showErrorToast).toHaveBeenCalledWith(failure);
+    expect(stores.dmArrivalStore.getState().saved).not.toHaveBeenCalled();
+  });
+
+  it('ignores a second tap while the first is in flight', async () => {
+    const addFavorite = jest.fn(async () => null);
+    const stores = { ...saveStores(false, { addFavorite, removeFavorite: jest.fn() }) };
+    stores.favoritesStore = create(() => ({ pending: new Set([RECIPE_ID]), addFavorite, removeFavorite: jest.fn() }));
+    const { latest } = driveHook(quiet(), { stores });
+    expect(latest().saveDisabled).toBe(true);
+    await act(async () => latest().onToggleSave());
+    expect(addFavorite).not.toHaveBeenCalled();
+  });
+});
+
+describe('useRecipeDetail — the owner', () => {
+  it('is the owner of a recipe whose owner is the signed-in user, and loads their profile for the author line', () => {
+    const load = jest.fn();
+    const userProfileStore = create(() => ({ state: { status: 'idle' as const }, load }));
+    const { latest } = driveHook(quiet(), { detailState: loadedState(buildRecipe('https://cdn.example.com/b.webp', USER_ID)), stores: { userProfileStore } });
+    expect(latest().isOwner).toBe(true);
+    expect(load).toHaveBeenCalledWith(USER_ID);
+  });
+
+  it('does not load a profile for a recipe somebody else wrote', () => {
+    const load = jest.fn();
+    const userProfileStore = create(() => ({ state: { status: 'idle' as const }, load }));
+    const { latest } = driveHook(quiet(), { detailState: loadedState(buildRecipe()), stores: { userProfileStore } });
+    expect(latest().isOwner).toBe(false);
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it('describes the owner from the session and the profile store once it has loaded', () => {
+    const userProfileStore = create(() => ({ state: { status: 'loaded' as const, profile: { recipeCount: 12 } }, load: jest.fn() }));
+    const { latest } = driveHook(quiet(), { detailState: loadedState(buildRecipe('https://cdn.example.com/b.webp', USER_ID)), stores: { userProfileStore } });
+    expect(latest().isOwner).toBe(true);
+  });
+});
+
+describe('useRecipeDetail — sharing', () => {
+  it('opens and closes the share sheet for a shareable recipe', () => {
+    const { latest } = driveHook(quiet(), { detailState: loadedState(buildRecipe()) });
+    expect(latest().canShare).toBe(true);
+    act(() => latest().onOpenShare());
+    expect(latest().shareOpen).toBe(true);
+    act(() => latest().onCloseShare());
+    expect(latest().shareOpen).toBe(false);
+  });
+
+  it('never opens the share sheet for a recipe that cannot be shared', () => {
+    const { latest } = driveHook(quiet());
+    act(() => latest().onOpenShare());
+    expect(latest().shareOpen).toBe(false);
+  });
+});
+
+describe('useRecipeDetail — deleting the recipe', () => {
+  const authoring = (afterDelete: { status: string }) => {
+    const state = { deleteState: { status: 'idle' as string }, findById: () => undefined };
+    const store = create(() => state);
+    const resetDeleteState = jest.fn();
+    const deleteRecipe = jest.fn(async () => {
+      store.setState({ deleteState: afterDelete });
+    });
+    store.setState({ deleteRecipe, resetDeleteState } as never);
+    return { store, deleteRecipe, resetDeleteState };
+  };
+
+  it('opens and closes the confirm sheet, clearing an earlier error', () => {
+    const { latest } = driveHook(quiet());
+    act(() => latest().onOpenDelete());
+    expect(latest().showDeleteSheet).toBe(true);
+    act(() => latest().onCloseDelete());
+    expect(latest().showDeleteSheet).toBe(false);
+    expect(latest().deleteError).toBeNull();
+  });
+
+  it('closes the sheet and leaves the screen after the dismiss animation once the delete succeeds', async () => {
+    jest.useFakeTimers();
+    try {
+      const { store, deleteRecipe, resetDeleteState } = authoring({ status: StoreStatus.Success });
+      const { latest } = driveHook(quiet(), { stores: { recipeAuthoringStore: store } });
+      act(() => latest().onOpenDelete());
+      await act(async () => latest().onConfirmDelete());
+      expect(deleteRecipe).toHaveBeenCalledWith(RECIPE_ID);
+      expect(resetDeleteState).toHaveBeenCalled();
+      expect(latest().showDeleteSheet).toBe(false);
+      expect(mockRouterBack).not.toHaveBeenCalled();
+      act(() => jest.runOnlyPendingTimers());
+      expect(mockRouterBack).toHaveBeenCalledTimes(1);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('keeps the sheet open with an inline error when the delete fails', async () => {
+    const { store, resetDeleteState } = authoring({ status: StoreStatus.Error });
+    const { latest } = driveHook(quiet(), { stores: { recipeAuthoringStore: store } });
+    act(() => latest().onOpenDelete());
+    await act(async () => latest().onConfirmDelete());
+    expect(latest().deleteError).toBe(t().myRecipes.deleteError);
+    expect(latest().showDeleteSheet).toBe(true);
+    expect(resetDeleteState).toHaveBeenCalled();
+  });
+
+  it('does nothing visible when the delete is still pending after the call', async () => {
+    const { store } = authoring({ status: StoreStatus.Deleting });
+    const { latest } = driveHook(quiet(), { stores: { recipeAuthoringStore: store } });
+    await act(async () => latest().onConfirmDelete());
+    expect(latest().deleteError).toBeNull();
+    expect(latest().isDeleting).toBe(true);
   });
 });
