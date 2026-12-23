@@ -33,6 +33,23 @@ describe('what the assistant sees on screen', () => {
     expect(registry.screenReading).toContain('Buttons (pressOnScreen): Continue | Close');
   });
 
+  // The assistant read "1 hour, Bake at 200°" for "Bake at 200° for 1 hour": React runs
+  // effects child-first, so a nested text registered before the text around it.
+  it('reads a sentence with a nested text in the order it is written', () => {
+    const registry = new AssistantActionRegistry();
+    renderComponent(
+      <View>
+        <ThemedText>
+          Bake at 200° <ThemedText>for 1 hour</ThemedText>
+        </ThemedText>
+        <ThemedText>Serve warm</ThemedText>
+      </View>,
+      { assistantActionRegistry: registry },
+    );
+
+    expect(registry.screenElements.snapshot().texts).toEqual(['Bake at 200°', 'for 1 hour', 'Serve warm']);
+  });
+
   it('presses a button by its label with the same handler as a tap', () => {
     const registry = new AssistantActionRegistry();
     const onPress = jest.fn();
