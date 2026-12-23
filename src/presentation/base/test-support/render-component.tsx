@@ -122,3 +122,32 @@ export const byRole = (root: ReactTestInstance, role: string): ReactTestInstance
 /** Every instance whose `testID` matches — for asserting presence/absence of a node. */
 export const allByTestId = (root: ReactTestInstance, testID: string): ReactTestInstance[] =>
   root.findAll((node: ReactTestInstance) => node.props['testID'] === testID);
+
+/** Presses the first enabled control labelled `label` (accessibility label or `label` prop). */
+export const pressByLabel = (root: ReactTestInstance, label: string): void => {
+  const node = root.find(
+    (candidate: ReactTestInstance) =>
+      (candidate.props['accessibilityLabel'] === label || candidate.props['label'] === label) &&
+      typeof candidate.props['onPress'] === 'function',
+  );
+  act(() => (node.props['onPress'] as () => void)());
+};
+
+/** Types `text` into the input whose accessibility label or placeholder is `label`. */
+export const typeIntoLabel = (root: ReactTestInstance, label: string, text: string): void => {
+  const node = root.findAll(
+    (candidate: ReactTestInstance) =>
+      (candidate.props['accessibilityLabel'] === label || candidate.props['placeholder'] === label) &&
+      typeof candidate.props['onChangeText'] === 'function',
+  )[ValueConstants.zero];
+  if (node === undefined) throw new Error(`no input labelled ${label}`);
+  act(() => (node.props['onChangeText'] as (value: string) => void)(text));
+};
+
+/** The disabled flag of the control labelled `label`, read from its accessibility state. */
+export const isLabelDisabled = (root: ReactTestInstance, label: string): boolean => {
+  const node = root.find(
+    (candidate: ReactTestInstance) => candidate.props['accessibilityLabel'] === label && candidate.props['accessibilityState'] !== undefined,
+  );
+  return (node.props['accessibilityState'] as { disabled?: boolean }).disabled === true;
+};
