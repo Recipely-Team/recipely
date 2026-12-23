@@ -123,7 +123,7 @@
         "preset": "jest-expo",
         "resolver": "react-native-reanimated/jest/resolver",
         "setupFilesAfterEnv": [
-          "<rootDir>/jest.setup.js"
+          "<rootDir>/config/jest.setup.js"
         ],
         "transform": {
           "\\.woff2$": "jest-expo/src/preset/assetFileTransformer.js"
@@ -165,7 +165,7 @@
         "displayName": "web",
         "preset": "jest-expo/web",
         "setupFilesAfterEnv": [
-          "<rootDir>/jest.setup.js"
+          "<rootDir>/config/jest.setup.js"
         ],
         "transform": {
           "\\.woff2$": "jest-expo/src/preset/assetFileTransformer.js"
@@ -245,6 +245,27 @@
         "functions": 55
       }
     }
+  },
+  "knip": {
+    "entry": [
+      "src/presentation/app/**/{index,_layout,+html,+not-found,+native-intent,_sitemap}.tsx",
+      "src/**/*.{web,native,ios,android}.{ts,tsx}",
+      "src/presentation/navigation/route-context.js",
+      "src/presentation/navigation/route-context-lazy.js"
+    ],
+    "project": [
+      "src/**/*.{ts,tsx,js}"
+    ],
+    "expo": false,
+    "eslint": false,
+    "include": [
+      "files",
+      "exports",
+      "types",
+      "nsExports",
+      "nsTypes",
+      "enumMembers"
+    ]
   },
   "lint-staged": {
     "*.{ts,tsx}": [

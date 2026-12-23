@@ -7,7 +7,7 @@
  *
  * Lives in `application/`, not `core/`: which languages this product ships is a
  * decision about THIS app, not a reusable building block — the same reason the
- * DI token list sits in `application/di/` (see `architecture.md` §core).
+ * DI token list sits in `application/di/` (see `docs/architecture.md` §core).
  *
  * A code lands here in the SAME commit as its catalogue in `@presentation/i18n`,
  * never before: a locale listed without a catalogue is offered in the picker and

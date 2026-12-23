@@ -1476,7 +1476,7 @@ harder to break instead of merely getting patched. Three steps, in order:
    dialog's missing `statusBarTranslucent` is exactly this), a coding standard here, a
    type that makes the state unrepresentable. Not everything qualifies; a race
    condition does not become a lint rule.
-3. **Record the CLASS, not the incident**, in [`docs/regressions.md`](docs/regressions.md)
+3. **Record the CLASS, not the incident**, in [`docs/regressions.md`](regressions.md)
    — one line: symptom, root cause, what now prevents a recurrence. Git history already
    holds the incident; that file holds the lesson, and it stays short enough to read in
    one sitting.
@@ -1533,7 +1533,7 @@ them and they are not what this rule is about.
 
 **When editing a file that is still Turkish, convert the part you touch
 rather than matching its language.** Remaining debt: the Turkish rows in
-[`docs/regressions.md`](docs/regressions.md).
+[`docs/regressions.md`](regressions.md).
 
 ### Rule 27
 

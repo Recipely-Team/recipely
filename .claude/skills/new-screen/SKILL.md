@@ -62,7 +62,7 @@ taking `AssistantScrollableProps`, or `ScreenContainer`) unless the route is in
 ## 6. Finish
 
 ```bash
-npm run map              # PROJECT-MAP.md (rule 15b, check:structure rule J)
+npm run map              # docs/PROJECT-MAP.md (rule 15b, check:structure rule J)
 npm run check:structure
 ```
 

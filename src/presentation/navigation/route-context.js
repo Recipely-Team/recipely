@@ -1,5 +1,5 @@
 /**
- * Custom expo-router route context enabling page co-location (architecture.md
+ * Custom expo-router route context enabling page co-location (docs/architecture.md
  * §Presentation structure). metro.config.js aliases `expo-router/_ctx` to this
  * file, so ONLY the following files become routes:
  *

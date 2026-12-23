@@ -3,7 +3,7 @@
  *
  * - `tokens/`  — design MEASUREMENTS: how big, how far apart, how opaque, how
  *   deep. One module per purpose, plus `scale.ts`, which adapts them to the
- *   device. Naming and ordering rules: `architecture.md` §5a.
+ *   device. Naming and ordering rules: `docs/architecture.md` §5a.
  * - `colors/`  — the palettes and the semantic surfaces built on top of them.
  * - `context/` — which theme is active at runtime, and how a component reads it.
  *

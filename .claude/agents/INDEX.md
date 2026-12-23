@@ -2,7 +2,7 @@
 
 Subagents for this project. Each `*.md` file (except this one) is a Claude Code subagent with YAML
 frontmatter — auto-discovered. Each preloads the project skills it needs through the `skills:`
-frontmatter field, so it does not have to read `CLAUDE.md` or `architecture.md` for procedures.
+frontmatter field, so it does not have to read `CLAUDE.md` or `docs/architecture.md` for procedures.
 
 **The lead works inline by default.** Use these only for large, genuinely parallel work, and ask the
 user before any multi-agent effort (`CLAUDE.md` token budget B1–B6).
@@ -48,8 +48,8 @@ Run agents in parallel when their files don't overlap.
 - DDD / Clean Architecture inward deps: `presentation` / `infrastructure` → `application` → `domain` → `core`
 - Business logic returns `Result<T, Failure>` — never throws in domain / application code
 - The mandatory coding standards in root `CLAUDE.md` (rules 1–30) are blocking; their full text is under
-  `### Rule N` in `architecture.md`, located through the `architecture-rules` skill
-- **DDD guardrails** (CLAUDE.md §17-20 + `architecture.md` §DDD Guardrails) are blocking: ports + DI, no
+  `### Rule N` in `docs/architecture.md`, located through the `architecture-rules` skill
+- **DDD guardrails** (CLAUDE.md §17-20 + `docs/architecture.md` §DDD Guardrails) are blocking: ports + DI, no
   new `KNOWN_DEBT`; no `.tsx` over 300 lines and routed `index.tsx` composition-only; rich entities with
   private ctor + `create(): Result`; new entities in the Aggregates table, cross-aggregate refs by id
 - Quality gate before merge: `npm run lint`, `npx tsc --noEmit`, `npx jest --ci --coverage`, `npm run check:structure` all green

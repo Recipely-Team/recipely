@@ -3,7 +3,7 @@ const path = require('path');
 
 const config = getDefaultConfig(__dirname);
 
-// Page co-location under src/presentation/app/ (see architecture.md): expo-router
+// Page co-location under src/presentation/app/ (see docs/architecture.md): expo-router
 // scans the app dir with a catch-all require.context, which would turn every
 // co-located body/items/hooks/model/test file into a broken route. We swap the
 // router's context module for our own, whose regex only admits real route

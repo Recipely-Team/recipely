@@ -25,7 +25,7 @@ Pipeline: `ts-developer` or `rn-developer` (reproduce → minimal fix → regres
    - a `check:structure` rule in `scripts/check-structure.mjs` (mechanical, catches it in every
      future file; add a letter to the header list and cite the `CLAUDE.md` rule it backs);
    - a coding standard in `CLAUDE.md` (short) with its rationale under the matching
-     `### Rule N` heading in `architecture.md`;
+     `### Rule N` heading in `docs/architecture.md`;
    - a type that makes the state unrepresentable.
    Not everything qualifies — a race condition does not become a lint rule.
 5. **Record the CLASS, not the incident**, in `docs/regressions.md`: under the fitting `## Area`

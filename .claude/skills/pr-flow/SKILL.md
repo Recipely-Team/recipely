@@ -44,7 +44,7 @@ Husky runs on every `git commit`: `npx lint-staged` (`eslint --fix` on staged `.
 npm run lint
 npx tsc --noEmit
 npx jest 2>&1 | grep -E '^(Test Suites|Tests):'   # must show no "failed"
-npm run map                                        # regenerates PROJECT-MAP.md after adding/moving/deleting files
+npm run map                                        # regenerates docs/PROJECT-MAP.md after adding/moving/deleting files
 npm run check:structure
 ```
 
