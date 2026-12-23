@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing } from 'react-native';
 import { ValueConstants } from '@core/constants';
 import { avatarSizes, durations, layoutSizes, spacing } from '@presentation/base/theme';
@@ -15,7 +15,7 @@ interface BannerMotion {
   /** Opacity and slide for the card; spread into the card's animated style. */
   style: { opacity: Animated.Value; transform: Animated.WithAnimatedValue<{ translateX: number } | { translateY: number }>[] };
   onMeasured: (height: number) => void;
-  /** Slides (or fades) out, then calls `done`. */
+  /** Slides (or fades) out, then calls `done`; asking again while leaving does nothing. */
   exit: (done: () => void) => void;
 }
 
@@ -30,6 +30,7 @@ export const useBannerMotion = (placement: BannerPlacement, shouldReduceMotion: 
   const [slide] = useState(() => new Animated.Value(ValueConstants.zero));
   const [fade] = useState(() => new Animated.Value(ValueConstants.zero));
   const [height, setHeight] = useState(MIN_CARD_HEIGHT);
+  const hasLeft = useRef(false);
 
   useEffect(() => {
     const fadeIn = Animated.timing(fade, {
@@ -66,6 +67,9 @@ export const useBannerMotion = (placement: BannerPlacement, shouldReduceMotion: 
     },
     onMeasured: setHeight,
     exit: (done) => {
+      // A tap or close while the timer is pending would otherwise start a second exit and call `done` twice.
+      if (hasLeft.current) return;
+      hasLeft.current = true;
       const duration = shouldReduceMotion ? durations.imageFade : durations.bannerExit;
       const outs = [Animated.timing(fade, { toValue: ValueConstants.zero, duration, useNativeDriver: true })];
       if (!shouldReduceMotion) {

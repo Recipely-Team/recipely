@@ -68,6 +68,8 @@ export const registerMisc = (
   const notificationBannerStore = configureNotificationBannerStore();
   const notificationsStore = configureNotificationsStore({
     onFirstPage: (items) => notificationBannerStore.getState().offer(items),
+    onRead: (id) => notificationBannerStore.getState().dismiss(id),
+    onAllRead: () => notificationBannerStore.getState().dismissAll(),
     listNotifications: new ListNotificationsUseCase(notificationRepo),
     countUnread: new CountUnreadNotificationsUseCase(notificationRepo),
     markAllRead: new MarkAllReadUseCase(notificationRepo),

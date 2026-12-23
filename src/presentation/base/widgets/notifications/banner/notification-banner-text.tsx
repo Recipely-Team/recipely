@@ -2,7 +2,7 @@ import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { fontSizes, fontWeights, lineHeights, spacing } from '@presentation/base/theme';
 import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/use-text-line-height';
-import { ValueConstants } from '@core/constants';
+import { CharConstants, ValueConstants } from '@core/constants';
 
 export interface NotificationBannerTextProps {
   title: string;
@@ -13,8 +13,6 @@ export interface NotificationBannerTextProps {
 
 /** From this font scale up, the body gets a third line (spec: the card grows, nothing is clipped). */
 const LARGE_TEXT_SCALE = 1.5;
-const OPEN_QUOTE = '\u201C';
-const CLOSE_QUOTE = '\u201D';
 
 /**
  * The banner's words: the title with its time (the time drops under the title when they do not fit),
@@ -46,7 +44,7 @@ export const NotificationBannerText = ({ title, time, body, commentText }: Notif
       ) : null}
       {commentText !== undefined ? (
         <ThemedText muted numberOfLines={bodyLines} style={{ fontSize: fontSizes.caption, lineHeight: caption }}>
-          {`${OPEN_QUOTE}${commentText}${CLOSE_QUOTE}`}
+          {`${CharConstants.openCurlyQuote}${commentText}${CharConstants.closeCurlyQuote}`}
         </ThemedText>
       ) : null}
     </View>

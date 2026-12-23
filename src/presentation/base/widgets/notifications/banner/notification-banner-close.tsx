@@ -10,7 +10,7 @@ import { AnimationConstants } from '@presentation/base/constants';
 import { ValueConstants } from '@core/constants';
 
 export interface NotificationBannerCloseProps {
-  /** Hovered or keyboard-focused: the button fades in. */
+  /** The card or the stack is hovered or focused: the button fades in (its own focus counts too). */
   isVisible: boolean;
   onPress: () => void;
 }
@@ -23,19 +23,23 @@ export const NotificationBannerClose = ({ isVisible, onPress }: NotificationBann
   const t = useTranslations();
   const colors = useTheme().colors;
   const [opacity] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [isSelfFocused, setSelfFocused] = useState(false);
+  const isShown = isVisible || isSelfFocused;
 
   useEffect(() => {
     Animated.timing(opacity, {
-      toValue: isVisible ? AnimationConstants.progressMax : AnimationConstants.progressMin,
+      toValue: isShown ? AnimationConstants.progressMax : AnimationConstants.progressMin,
       duration: durations.hover,
       useNativeDriver: true,
     }).start();
-  }, [isVisible, opacity]);
+  }, [isShown, opacity]);
 
   return (
     <Animated.View style={[styles.wrap, { opacity }]}>
       <Pressable
         onPress={onPress}
+        onFocus={() => setSelfFocused(true)}
+        onBlur={() => setSelfFocused(false)}
         accessibilityRole="button"
         accessibilityLabel={t.notifications.bannerDismiss}
         style={[styles.button, shadows.sm, { backgroundColor: colors.surface, borderColor: colors.border }]}

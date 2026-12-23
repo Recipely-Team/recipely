@@ -2,7 +2,7 @@
  * The in-app notification banner (design-spec.md → "In-app notification banner"): what it says, when it
  * leaves, what pauses it, where a tap goes, and where it never shows.
  */
-import { AccessibilityInfo, Platform } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { act, type ReactTestInstance } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
@@ -15,9 +15,23 @@ import { en as t } from '@presentation/i18n/locales/en';
 const mockPush = jest.fn();
 let mockPathname = '/recipes';
 let mockHasTopNavigation = false;
+const mockPathListeners = new Set<() => void>();
+const setPathname = (next: string): void => {
+  mockPathname = next;
+  act(() => mockPathListeners.forEach((listener) => listener()));
+};
 
 jest.mock('expo-router', () => ({
-  usePathname: () => mockPathname,
+  usePathname: () => {
+    const { useSyncExternalStore } = jest.requireActual<typeof import('react')>('react');
+    return useSyncExternalStore(
+      (listener) => {
+        mockPathListeners.add(listener);
+        return () => mockPathListeners.delete(listener);
+      },
+      () => mockPathname,
+    );
+  },
   useRouter: () => ({ push: mockPush }),
 }));
 jest.mock('@presentation/base/responsive/use-layout', () => ({
@@ -55,8 +69,14 @@ const row = (id: string, overrides: Partial<{ type: string; message: string | nu
   return result.value;
 };
 
+type BannerStore = ReturnType<typeof configureNotificationBannerStore>;
+
+/** The first page of a session is only a baseline; it shows nothing. */
+const baseline = (bannerStore: BannerStore): void => bannerStore.getState().offer([]);
+
 const mount = () => {
-  const bannerStore = configureNotificationBannerStore(() => SESSION_START);
+  const bannerStore = configureNotificationBannerStore();
+  baseline(bannerStore);
   const markOneRead = jest.fn(async () => undefined);
   const notificationsStore = createStore(() => ({ markOneRead }));
   const view = renderComponent(<NotificationBannerHost />, {
@@ -66,7 +86,7 @@ const mount = () => {
   return { bannerStore, markOneRead, view };
 };
 
-const offer = async (bannerStore: ReturnType<typeof configureNotificationBannerStore>, ...rows: NotificationEntity[]): Promise<void> => {
+const offer = async (bannerStore: BannerStore, ...rows: NotificationEntity[]): Promise<void> => {
   await act(async () => bannerStore.getState().offer(rows));
 };
 
@@ -216,5 +236,121 @@ describe('notification banner host', () => {
     const pointer = mount();
     await offer(pointer.bannerStore, row('b'));
     expect(pointer.view.root.findAll((n) => n.props['accessibilityLabel'] === t.notifications.bannerDismiss && n.props['accessibilityRole'] === 'button').length).toBeGreaterThan(0);
+  });
+
+  // Regression: the hover flag lived on the always-mounted host, so a card closed under the pointer
+  // (no pointer-leave ever fires) left every later banner paused for good.
+  it('times a new banner out after the last card left under the pointer', async () => {
+    mockHasTopNavigation = true;
+    const { bannerStore, view } = mount();
+    await offer(bannerStore, row('a'));
+    call(view.root.findAll((n) => n.props['aria-live'] === 'polite')[0], 'onPointerEnter');
+
+    call(cardOf(view.root), 'onPress');
+    advance(durations.bannerExit + SECOND);
+    expect(bannerStore.getState().banners).toHaveLength(0);
+
+    await offer(bannerStore, row('b', { createdOffset: 2 }));
+    advance(durations.bannerVisible + durations.bannerExit + SECOND);
+    advance(durations.bannerVisible);
+    expect(bannerStore.getState().banners).toHaveLength(0);
+  });
+
+  // Regression: leaving /notifications let the page's own load() offer rows the user had just read.
+  it('drops held banners when the notifications list opens and adds none while it is open', async () => {
+    const { bannerStore, view } = mount();
+    await offer(bannerStore, row('a'));
+
+    setPathname('/notifications');
+    expect(bannerStore.getState().banners).toHaveLength(0);
+    await offer(bannerStore, row('b', { createdOffset: 2 }));
+    setPathname('/recipes');
+
+    expect(bannerStore.getState().banners).toHaveLength(0);
+    expect(textContent(view.root)).toEqual([]);
+  });
+
+  it('shows banners again for rows that arrive after the list was left', async () => {
+    const { bannerStore } = mount();
+    setPathname('/notifications');
+    setPathname('/recipes');
+    await offer(bannerStore, row('c', { createdOffset: 3 }));
+
+    expect(bannerStore.getState().banners.map((n) => n.id)).toEqual(['c']);
+  });
+
+  it('closes the newest card on Escape', async () => {
+    mockHasTopNavigation = true;
+    const { bannerStore, view } = mount();
+    await offer(bannerStore, row('a', { createdOffset: 1 }));
+    await offer(bannerStore, row('b', { createdOffset: 2 }));
+
+    call(view.root.findAll((n) => n.props['aria-live'] === 'polite')[0], 'onKeyDown', { nativeEvent: { key: 'Escape' } });
+
+    expect(bannerStore.getState().banners.map((n) => n.id)).toEqual(['a']);
+  });
+
+  it('promotes the next card on a phone when the one in front leaves', async () => {
+    const { bannerStore, view } = mount();
+    await offer(bannerStore, row('a', { createdOffset: 1, type: 'follow' }));
+    await offer(bannerStore, row('b', { createdOffset: 2 }));
+    // Only the newest is a card; the older one is an edge beneath it.
+    expect(textContent(view.root).filter((line) => line === 'Buse')).toHaveLength(1);
+    expect(textContent(view.root).join(' ')).toContain(t.notifications.liked);
+
+    call(cardOf(view.root), 'onAccessibilityAction', { nativeEvent: { actionName: 'dismiss' } });
+    advance(durations.bannerExit + SECOND);
+
+    expect(bannerStore.getState().banners.map((n) => n.id)).toEqual(['a']);
+    expect(textContent(view.root).join(' ')).not.toContain(t.notifications.liked);
+    expect(textContent(view.root)).toContain('Buse');
+  });
+
+  it('removes the card after a swipe past a third of its width, and keeps it after a short drag', async () => {
+    const { bannerStore, view } = mount();
+    await offer(bannerStore, row('a'));
+    const surface = (): ReactTestInstance | undefined => view.root.findAll((n) => typeof n.props['onResponderRelease'] === 'function')[0];
+    const touches = (x: number, y: number, at: number) => ({
+      touchHistory: {
+        numberActiveTouches: 1,
+        indexOfSingleActiveTouch: 0,
+        mostRecentTimeStamp: at,
+        touchBank: [{ touchActive: true, startPageX: 0, startPageY: 0, startTimeStamp: 0, currentPageX: x, currentPageY: y, currentTimeStamp: at, previousPageX: 0, previousPageY: 0, previousTimeStamp: 0 }],
+      },
+    });
+    const drag = (dx: number, dy: number): void => {
+      call(surface(), 'onResponderGrant', touches(0, 0, 0));
+      call(surface(), 'onResponderMove', touches(dx, dy, 1000));
+      call(surface(), 'onResponderRelease', touches(dx, dy, 1000));
+    };
+
+    drag(10, 0);
+    advance(durations.bannerExit + SECOND);
+    expect(bannerStore.getState().banners).toHaveLength(1);
+
+    drag(0, -400);
+    advance(durations.bannerExit + SECOND);
+    expect(bannerStore.getState().banners).toHaveLength(0);
+  });
+
+  it('fades instead of sliding with reduce motion on', async () => {
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+    // An earlier spy on the screen reader may outlive its test; pin it so the timer is the plain one.
+    jest.spyOn(AccessibilityInfo, 'isScreenReaderEnabled').mockResolvedValue(false);
+    const { bannerStore, view } = mount();
+    await offer(bannerStore, row('a'));
+    const translate = (): number => {
+      const card = view.root.findAll((n) => n.props['accessibilityLiveRegion'] === 'polite')[0];
+      // Animated values serialise to what they currently resolve to.
+      const style = JSON.parse(JSON.stringify(StyleSheet.flatten(card?.props['style'] as StyleProp<ViewStyle>))) as { transform: Record<string, number>[] };
+      return Object.values(style.transform[0] ?? {})[0] ?? NaN;
+    };
+
+    expect(Math.abs(translate())).toBe(0);
+    advance(durations.bannerVisible);
+    // The animation clock lags a long fake-timer jump, so the fade is stepped through.
+    advance(durations.imageFade + SECOND);
+    advance(durations.imageFade + SECOND);
+    expect(bannerStore.getState().banners).toHaveLength(0);
   });
 });
