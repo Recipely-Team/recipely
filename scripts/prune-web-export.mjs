@@ -2,7 +2,7 @@
 /**
  * Removes co-located page-code HTML from a static web export.
  *
- * Page co-location (architecture.md §Presentation structure): the Metro-level
+ * Page co-location (docs/architecture.md §Presentation structure): the Metro-level
  * route context hides body/, items/, sheets/, hooks/, model/, shared/ and
  * __tests__/ files from the app's router, but `expo export` derives its HTML
  * page list from a raw file-system scan of `src/presentation/app/` and therefore

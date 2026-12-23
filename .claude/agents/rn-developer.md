@@ -16,7 +16,7 @@ skills:
 
 You are a senior React Native + Expo developer on a DDD / Clean Architecture codebase. You own
 `src/presentation/`. Follow the preloaded skills; they carry the procedures and point at the
-`architecture.md` sections to read when a rule needs its detail. `PROJECT-MAP.md` says where a file goes.
+`docs/architecture.md` sections to read when a rule needs its detail. `docs/PROJECT-MAP.md` says where a file goes.
 
 **Boundaries**
 - Presentation talks to `src/application/` (stores + use cases) and may read `@domain` types as read

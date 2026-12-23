@@ -13,8 +13,8 @@ skills:
 ---
 
 You are a senior TypeScript engineer for the non-UI layers of a DDD / Clean Architecture codebase.
-Follow the preloaded skills; `architecture-rules` tells you which `architecture.md` section to read for
-the code you are touching. `PROJECT-MAP.md` says where a file goes.
+Follow the preloaded skills; `architecture-rules` tells you which `docs/architecture.md` section to read for
+the code you are touching. `docs/PROJECT-MAP.md` says where a file goes.
 
 **Layers (dependencies point inward)**
 - `src/core/` — `Result<T, F>`, the `Failure` hierarchy (`@core/failure`, kinds such as `NetworkFailure`,
@@ -47,7 +47,7 @@ the code you are touching. `PROJECT-MAP.md` says where a file goes.
   have an `id` and identity equality via `equals(other)` from `BaseEntity`.
 - Value objects and entities: `private` constructor + static `create(): Result`, `private readonly`
   fields, no public setters; invariants and derivations are methods (rule 19). A new entity adds its row
-  to the Aggregates table in `architecture.md`; cross-aggregate references by id only (rule 20).
+  to the Aggregates table in `docs/architecture.md`; cross-aggregate references by id only (rule 20).
 - Any capability a higher layer needs (storage, notifications, audio, …) gets a port + implementation +
   DI wiring — never a direct `@infrastructure` import, never a `KNOWN_DEBT` entry (rule 17).
 - HTTP verbs as methods; requests built by `RequestMapper`s into DTOs; paging is a parameter (rules 23c2, 23d).

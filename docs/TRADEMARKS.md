@@ -1,6 +1,6 @@
 # Trademarks and brand
 
-The AGPL-3.0 licence in [`LICENSE`](LICENSE) covers the **source code** of this
+The AGPL-3.0 licence in [`LICENSE`](../LICENSE) covers the **source code** of this
 repository. It does not grant any right to the project's name, brand or visual
 identity — copyright licences never do, and this file states the reservation
 explicitly so nobody has to guess.

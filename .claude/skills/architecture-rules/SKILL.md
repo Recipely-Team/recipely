@@ -5,15 +5,15 @@ description: Where the full Recipely architecture rules and their rationale live
 
 # Architecture rules — read only the section the change needs
 
-`CLAUDE.md` states rules 1–28 in short. `architecture.md` holds the depth: its own numbered
+`CLAUDE.md` states rules 1–28 in short. `docs/architecture.md` holds the depth: its own numbered
 **Coding Standards** sections, and **CLAUDE.md rule rationale** (`## CLAUDE.md rule rationale`,
 one `### Rule N` heading per `CLAUDE.md` rule, full text with the incidents behind it). Open the
-section with `grep -n '<heading>' architecture.md` and read that section, not the whole file.
-`PROJECT-MAP.md` says where a new file goes.
+section with `grep -n '<heading>' docs/architecture.md` and read that section, not the whole file.
+`docs/PROJECT-MAP.md` says where a new file goes.
 
 ## By kind of change
 
-| You are touching | Read in `architecture.md` |
+| You are touching | Read in `docs/architecture.md` |
 |---|---|
 | Any import across layers | `## Layer Overview`, `### Dependency Rule`; `### Rule 15`, `### Rule 17` |
 | A new infrastructure capability (storage, notifications, audio, …) | `### Ports, not direct infrastructure`; `### Rule 17` |

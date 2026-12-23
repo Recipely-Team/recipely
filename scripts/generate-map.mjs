@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regenerates PROJECT-MAP.md — the "where does X live?" index.
+ * Regenerates docs/PROJECT-MAP.md — the "where does X live?" index.
  *
  * WHY: a cold session's largest cost is not reading the rules, it is finding
  * things. Answering "where do recipe use cases live" with find/grep burns far
@@ -19,7 +19,7 @@ import crypto from 'node:crypto';
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, 'src');
-const OUT = path.join(ROOT, 'PROJECT-MAP.md');
+const OUT = path.join(ROOT, 'docs/PROJECT-MAP.md');
 
 const isCode = (n) => /\.tsx?$/.test(n);
 const skip = (n) => n === '__tests__' || n === '__fixtures__' || n === '__mocks__';
@@ -211,5 +211,5 @@ export const render = () => `${body}\n<!-- fingerprint: ${fingerprint()} -->\n`;
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   fs.writeFileSync(OUT, render());
   const lines = render().split('\n').length;
-  console.log(`PROJECT-MAP.md — ${String(lines)} lines, ~${String(Math.round(render().length / 4))} tokens`);
+  console.log(`docs/PROJECT-MAP.md — ${String(lines)} lines, ~${String(Math.round(render().length / 4))} tokens`);
 }
