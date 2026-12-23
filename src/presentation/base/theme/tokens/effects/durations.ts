@@ -26,6 +26,14 @@ export const durations = {
    * the time the eye arrives, long enough not to read as a jump.
    */
   hover: 160,
+  /** How long an in-app notification banner stays (doubled under a screen reader). */
+  bannerVisible: 5000,
+  /** The banner sliding in; a long ease-out so it settles softly. */
+  bannerEnter: 460,
+  /** The banner's opacity rising while it slides in. */
+  bannerEnterFade: 280,
+  /** The banner leaving, and the stack closing the gap. */
+  bannerExit: 200,
   /** A small floating control fading in (the filter FAB). */
   controlReveal: 150,
   /** Cross-fade when a cached or freshly decoded image appears. */

@@ -14,8 +14,8 @@
 
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { NotifRow } from '@presentation/app/notifications/items/notif-row';
-import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
-import { NotifKind } from '@presentation/app/notifications/model/notif-kind';
+import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
+import { NotifKind } from '@presentation/base/widgets/notifications/model/notif-kind';
 import { t } from '@presentation/i18n';
 
 jest.mock('@expo/vector-icons/Ionicons', () => {

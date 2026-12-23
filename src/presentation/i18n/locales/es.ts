@@ -1618,6 +1618,10 @@ export const es = {
     creatorApproved: 'verificó tu cuenta de {platform}',
     creatorRejected: 'no pudo verificar tu cuenta de {platform}',
     markOneHint: 'Marca esta notificación como leída',
+    bannerAnnounce: 'Nueva notificación. {title}: {body}',
+    bannerDismiss: 'Descartar notificación',
+    bannerOpenHint: 'La abre',
+    bannerRegion: 'Notificaciones',
   },
   profile: {
     editProfile: 'Editar perfil',

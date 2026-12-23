@@ -34,6 +34,7 @@ interface StubConfig {
   listResults?: Result<ListNotificationsResult, Failure>[];
   markResult?: Result<void, Failure>;
   markOneResult?: Result<void, Failure>;
+  onFirstPage?: (items: readonly NotificationEntity[]) => void;
 }
 
 const makeStore = (config: StubConfig) => {
@@ -84,6 +85,7 @@ const makeStore = (config: StubConfig) => {
     countUnread,
     markAllRead,
     markOneRead,
+    ...(config.onFirstPage !== undefined ? { onFirstPage: config.onFirstPage } : {}),
   });
   return { store, listInputs, countCallCount: () => countCalls, markCallCount: () => markCalls, markOneIds };
 };
@@ -109,7 +111,7 @@ describe("notifications store — load", () => {
 
 describe("notifications store — refreshUnread", () => {
   it("updates only the unreadCount and leaves the feed untouched", async () => {
-    const { store, listInputs, countCallCount } = makeStore({ listResults: [loaded([], 7)] });
+    const { store, listInputs, countCallCount } = makeStore({ listResults: [loaded([], 7), loaded([], 7)] });
 
     await store.getState().refreshUnread();
 
@@ -117,6 +119,28 @@ describe("notifications store — refreshUnread", () => {
     // Feed was never loaded, so it must remain idle.
     expect(store.getState().state.status).toBe("idle");
     expect(countCallCount()).toBe(1);
+    // A rising count reads the first page for the banner, but never stores it as the feed.
+    expect(listInputs).toEqual([{ page: 1 }]);
+  });
+
+  it("hands the first page to the banner source when the count rises with no feed loaded", async () => {
+    const seen: string[] = [];
+    const { store } = makeStore({
+      listResults: [loaded([], 1), loaded([makeNotification("fresh", false)], 1)],
+      onFirstPage: (items) => seen.push(...items.map((n) => n.id)),
+    });
+
+    await store.getState().refreshUnread();
+
+    expect(seen).toEqual(["fresh"]);
+    expect(store.getState().state.status).toBe("idle");
+  });
+
+  it("does not read a page when the count is unchanged or falls", async () => {
+    const { store, listInputs } = makeStore({ listResults: [loaded([], 0)] });
+
+    await store.getState().refreshUnread();
+
     expect(listInputs).toEqual([]);
   });
 

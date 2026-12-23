@@ -1614,6 +1614,10 @@ export const ko: TranslationsType = {
     creatorApproved: '님이 {platform} 계정을 인증했어요',
     creatorRejected: '님이 {platform} 계정을 인증하지 못했어요',
     markOneHint: '이 알림을 읽음으로 표시',
+    bannerAnnounce: '새 알림. {title}: {body}',
+    bannerDismiss: '알림 닫기',
+    bannerOpenHint: '알림을 엽니다',
+    bannerRegion: '알림',
   },
   profile: {
     editProfile: '프로필 편집',

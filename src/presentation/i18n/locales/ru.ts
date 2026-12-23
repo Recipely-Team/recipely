@@ -1618,6 +1618,10 @@ export const ru = {
     creatorApproved: 'подтвердил ваш аккаунт {platform}',
     creatorRejected: 'не смог подтвердить ваш аккаунт {platform}',
     markOneHint: 'Отмечает это уведомление как прочитанное',
+    bannerAnnounce: 'Новое уведомление. {title}: {body}',
+    bannerDismiss: 'Закрыть уведомление',
+    bannerOpenHint: 'Открывает его',
+    bannerRegion: 'Уведомления',
   },
   profile: {
     editProfile: 'Редактировать профиль',

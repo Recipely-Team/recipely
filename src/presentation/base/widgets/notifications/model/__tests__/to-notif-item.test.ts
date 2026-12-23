@@ -1,7 +1,7 @@
 import { NotificationEntity } from '@domain/notifications/notification-entity';
 import type { NotificationEntityProps } from '@domain/notifications/notification-entity-props';
-import { toNotifItem } from '@presentation/app/notifications/model/to-notif-item';
-import { NotifKind } from '@presentation/app/notifications/model/notif-kind';
+import { toNotifItem } from '@presentation/base/widgets/notifications/model/to-notif-item';
+import { NotifKind } from '@presentation/base/widgets/notifications/model/notif-kind';
 
 /**
  * A failed import read "Your imported recipe is ready" in the inbox. The

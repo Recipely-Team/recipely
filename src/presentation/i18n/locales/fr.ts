@@ -1618,6 +1618,10 @@ export const fr = {
     creatorApproved: 'a vérifié ton compte {platform}',
     creatorRejected: 'n’a pas pu vérifier ton compte {platform}',
     markOneHint: 'Marque cette notification comme lue',
+    bannerAnnounce: 'Nouvelle notification. {title} : {body}',
+    bannerDismiss: 'Ignorer la notification',
+    bannerOpenHint: 'L\'ouvre',
+    bannerRegion: 'Notifications',
   },
   profile: {
     editProfile: 'Modifier le profil',

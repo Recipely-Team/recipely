@@ -1,6 +1,6 @@
 import { useTheme } from '@presentation/base/theme/context/use-theme';
-import { NotifKind } from '@presentation/app/notifications/model/notif-kind';
-import type { KindMeta } from '@presentation/app/notifications/model/kind-meta';
+import { NotifKind } from '@presentation/base/widgets/notifications/model/notif-kind';
+import type { KindMeta } from '@presentation/base/widgets/notifications/model/kind-meta';
 
 export const useKindMeta = (kind: NotifKind): KindMeta => {
   const colors = useTheme().colors;

@@ -1,8 +1,8 @@
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
-import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
-import { NotifKind } from '@presentation/app/notifications/model/notif-kind';
-import { daysSince } from '@presentation/app/notifications/model/days-since';
-import type { ImportSource } from '@presentation/app/notifications/model/import-source';
+import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
+import { NotifKind } from '@presentation/base/widgets/notifications/model/notif-kind';
+import { daysSince } from '@presentation/base/widgets/notifications/model/days-since';
+import type { ImportSource } from '@presentation/base/widgets/notifications/model/import-source';
 import { SiteMetadata } from '@presentation/base/constants/site-metadata';
 
 /** The kinds this build knows how to draw; anything newer falls back to `generic`. */

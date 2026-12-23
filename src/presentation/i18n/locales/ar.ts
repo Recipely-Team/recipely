@@ -1617,7 +1617,11 @@ export const ar = {
     newRecipeFrom: 'وصفة جديدة من {creator}',
     creatorApproved: 'وثّق حسابك على {platform}',
     creatorRejected: 'تعذّر عليه توثيق حسابك على {platform}',
-    markOneHint: "يعلّم هذا الإشعار كمقروء"
+    markOneHint: "يعلّم هذا الإشعار كمقروء",
+    bannerAnnounce: 'إشعار جديد. {title}: {body}',
+    bannerDismiss: 'تجاهل الإشعار',
+    bannerOpenHint: 'يفتحه',
+    bannerRegion: 'الإشعارات',
   },
   profile: {
     editProfile: "تعديل الملف الشخصي",

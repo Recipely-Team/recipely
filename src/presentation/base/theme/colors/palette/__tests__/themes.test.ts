@@ -29,6 +29,9 @@ const CONTRAST_PAIRS: ContrastPair[] = [
   { label: "success vs background", fg: "success", bg: "background", minRatio: 4.5 },
   { label: "success vs surface", fg: "success", bg: "surface", minRatio: 4.5 },
   { label: "onSuccess vs success", fg: "onSuccess", bg: "success", minRatio: 4.5 },
+  // The moderation-pending icon and its wash disc (graphical object, 3:1); it read ~1.7:1 in light themes.
+  { label: "warning vs surface", fg: "warning", bg: "surface", minRatio: 3 },
+  { label: "warning vs background", fg: "warning", bg: "background", minRatio: 3 },
   { label: "starEmpty vs surface", fg: "starEmpty", bg: "surface", minRatio: 3 },
   {
     label: "primaryText vs primary",

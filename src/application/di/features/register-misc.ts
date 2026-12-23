@@ -10,6 +10,7 @@ import { ListNotificationsUseCase } from '@application/notifications/list/list-n
 import { CountUnreadNotificationsUseCase } from '@application/notifications/list/count-unread-notifications-use-case';
 import { MarkAllReadUseCase } from '@application/notifications/read/mark-all-read-use-case';
 import { MarkOneReadUseCase } from '@application/notifications/read/mark-one-read-use-case';
+import { configureNotificationBannerStore } from '@application/notifications/banner/notification-banner-store';
 import { configureNotificationsStore } from '@application/notifications/notifications-store';
 import { RegisterDeviceTokenUseCase } from '@application/notifications/register-device-token-use-case';
 import { getNotificationService } from '@application/notifications/get-notification-service';
@@ -44,6 +45,7 @@ export const registerMisc = (
 ): Pick<
   ApplicationStores,
   | 'notificationsStore'
+  | 'notificationBannerStore'
   | 'registerDeviceToken'
   | 'refreshReminders'
   | 'setRemindersChoice'
@@ -63,7 +65,9 @@ export const registerMisc = (
   const appVersionRepo = container.resolve<AppVersionRepositoryInterface>(TOKENS.AppVersionRepository);
   const campaignRepo = container.resolve<LaunchCampaignRepositoryInterface>(TOKENS.LaunchCampaignRepository);
 
+  const notificationBannerStore = configureNotificationBannerStore();
   const notificationsStore = configureNotificationsStore({
+    onFirstPage: (items) => notificationBannerStore.getState().offer(items),
     listNotifications: new ListNotificationsUseCase(notificationRepo),
     countUnread: new CountUnreadNotificationsUseCase(notificationRepo),
     markAllRead: new MarkAllReadUseCase(notificationRepo),
@@ -82,6 +86,7 @@ export const registerMisc = (
   );
   return {
     notificationsStore,
+    notificationBannerStore,
     refreshReminders,
     setRemindersChoice: new SetRemindersChoiceUseCase(notificationService, preferences, refreshReminders),
     getRemindersEnabled: new GetRemindersEnabledUseCase(notificationService, preferences),

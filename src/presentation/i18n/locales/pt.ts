@@ -1618,6 +1618,10 @@ export const pt = {
     creatorApproved: 'verificou sua conta do {platform}',
     creatorRejected: 'não conseguiu verificar sua conta do {platform}',
     markOneHint: 'Marca esta notificação como lida',
+    bannerAnnounce: 'Nova notificação. {title}: {body}',
+    bannerDismiss: 'Dispensar notificação',
+    bannerOpenHint: 'Abre a notificação',
+    bannerRegion: 'Notificações',
   },
   profile: {
     editProfile: 'Editar perfil',

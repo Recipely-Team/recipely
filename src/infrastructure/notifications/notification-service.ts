@@ -9,10 +9,12 @@ import {
   DISMISS_ALARM_ACTION,
 } from '@domain/notifications/timer-notification-keys';
 import { TimeConstants, ValueConstants } from '@core/constants';
+import { isString } from '@core/guards/type-guards';
 import { TIMER_WARNING } from '@domain/timers/timer-warning-keys';
 import { ENGAGEMENT_REMINDER } from '@domain/notifications/reminders/reminder-notification-keys';
 import { replaceScheduledReminders } from '@infrastructure/notifications/replace-scheduled-reminders';
 import { listenReminderOpened } from '@infrastructure/notifications/listen-reminder-opened';
+import { InAppNotificationTypes } from '@domain/notifications/in-app-notification-types';
 import type { ReminderOpened } from '@domain/notifications/reminders/reminder-opened';
 import type { TimerWarningAlert } from '@domain/timers/timer-warning-alert';
 import type { ReminderNotification } from '@domain/notifications/reminders/reminder-notification';
@@ -68,6 +70,8 @@ const ALARM_EMOJI = '⏰';
  *   `LogBox.ignoreLogs` registers before `require` initialises the module.
  * - **Channels:** alarm, quiet heads-up and reminder each have their own
  *   (`notification-channels.ts`); the alarm's is v4 because v3 shipped silent.
+ * - **In-app types stay out of the OS banner** in the foreground (`InAppNotificationTypes`); the app's own
+ *   banner shows them, and `onPushReceived` tells it to look now.
  * - **Quiet in the foreground:** a heads-up or reminder that arrives while the
  *   app is open plays no sound, and a reminder shows nothing at all; the user is
  *   already here.
@@ -82,8 +86,10 @@ export class NotificationService implements NotificationServiceInterface {
         handleNotification: async (n: NotificationsType.Notification) => {
           const type = (n.request.content.data)?.['type'];
           const isReminder = type === ENGAGEMENT_REMINDER;
+          // The app draws its own banner for these while it is open; the OS one would double it.
+          const isInApp = isString(type) && InAppNotificationTypes.has(type);
           return {
-            shouldShowBanner: !isReminder,
+            shouldShowBanner: !isReminder && !isInApp,
             shouldShowList: !isReminder,
             shouldPlaySound: type !== TIMER_WARNING && !isReminder,
             shouldSetBadge: false,
@@ -187,6 +193,15 @@ export class NotificationService implements NotificationServiceInterface {
   onReminderOpened(listener: (opened: ReminderOpened) => void): () => void {
     if (isWeb()) return () => undefined;
     return listenReminderOpened(Notifications, listener);
+  }
+
+  onPushReceived(listener: () => void): () => void {
+    if (isWeb()) return () => undefined;
+    const subscription = Notifications.addNotificationReceivedListener((n) => {
+      const type = n.request.content.data?.['type'];
+      if (isString(type) && InAppNotificationTypes.has(type)) listener();
+    });
+    return () => subscription.remove();
   }
 
   async cancel(notifIds: string[]): Promise<void> {

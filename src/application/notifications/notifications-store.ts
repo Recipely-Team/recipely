@@ -16,11 +16,16 @@ import type { MarkOneReadUseCase } from '@application/notifications/read/mark-on
 import type { CountUnreadNotificationsUseCase } from '@application/notifications/list/count-unread-notifications-use-case';
 import { NotificationInbox } from '@domain/notifications/notification-inbox';
 
+/** The page the banner source reads. */
+const FIRST_PAGE = ValueConstants.one;
+
 interface NotificationsStoreDeps {
   listNotifications: ListNotificationsUseCase;
   countUnread: CountUnreadNotificationsUseCase;
   markAllRead: MarkAllReadUseCase;
   markOneRead: MarkOneReadUseCase;
+  /** Told about every first page the store reads — the in-app banner's source. */
+  onFirstPage?: (items: readonly NotificationEntity[]) => void;
 }
 
 /**
@@ -33,6 +38,8 @@ interface NotificationsStoreDeps {
  * - **`refreshUnread`** keeps the badge current (the app-wide poller); when the
  *   count moved and the feed is loaded, the feed is re-read too — an open list
  *   showed a higher number over its old rows otherwise.
+ * - **A rising count while no feed is loaded** still reads the first page — without touching the feed's
+ *   state — so the in-app banner has the new row; every first page read is handed to `onFirstPage`.
  * - **Marks are optimistic** through a `NotificationInbox`; on failure a loaded feed is re-read so the source of truth wins.
  * - **Session guard**: `clear()` resets the loader and the badge epoch, so an
  *   answer in flight at sign-out never writes the old account back.
@@ -49,6 +56,7 @@ export const configureNotificationsStore = (
       const result = await deps.listNotifications.execute({ page });
       if (!result.ok) return result;
       if (isCurrent()) set({ unreadCount: result.value.unreadCount });
+      if (page === FIRST_PAGE) deps.onFirstPage?.(result.value.page.items);
       return ok(result.value.page);
     };
 
@@ -78,9 +86,11 @@ export const configureNotificationsStore = (
         const isCurrent = badge.start();
         const result = await deps.countUnread.execute();
         if (!result.ok || !isCurrent()) return;
-        const hasChanged = result.value !== get().unreadCount;
+        const previous = get().unreadCount;
         set({ unreadCount: result.value });
-        if (hasChanged) await reread();
+        if (result.value === previous) return;
+        if (get().state.status === StoreStatus.Loaded) await reread();
+        else if (result.value > previous) await fetchPage(FIRST_PAGE);
       },
       markAllRead: async () => {
         badge.invalidate();

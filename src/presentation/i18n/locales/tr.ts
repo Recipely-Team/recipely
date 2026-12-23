@@ -1622,6 +1622,10 @@ export const tr: TranslationsType = {
     creatorApproved: '{platform} hesabını doğruladı',
     creatorRejected: '{platform} hesabını doğrulayamadı',
     markOneHint: 'Bu bildirimi okundu olarak işaretler',
+    bannerAnnounce: 'Yeni bildirim. {title}: {body}',
+    bannerDismiss: 'Bildirimi kapat',
+    bannerOpenHint: 'Bildirimi açar',
+    bannerRegion: 'Bildirimler',
   },
   profile: {
     editProfile: 'Profili düzenle',

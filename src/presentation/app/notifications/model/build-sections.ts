@@ -1,6 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
 import { NotificationFilter, type NotificationFilterType } from '@presentation/app/notifications/model/notification-filter';
-import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
+import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import type { SectionData } from '@presentation/app/notifications/model/section-data';
 import { ValueConstants } from '@core/constants';
 

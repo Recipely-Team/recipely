@@ -1,5 +1,5 @@
-import type { NotifKind } from '@presentation/app/notifications/model/notif-kind';
-import type { ImportSource } from '@presentation/app/notifications/model/import-source';
+import type { NotifKind } from '@presentation/base/widgets/notifications/model/notif-kind';
+import type { ImportSource } from '@presentation/base/widgets/notifications/model/import-source';
 import type { NotificationTargetType } from '@domain/notifications/notification-target';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';
 

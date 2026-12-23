@@ -1618,6 +1618,10 @@ export const ja = {
     creatorApproved: 'があなたの {platform} アカウントを認証しました',
     creatorRejected: 'はあなたの {platform} アカウントを認証できませんでした',
     markOneHint: 'この通知を既読にします',
+    bannerAnnounce: '新しい通知。{title}：{body}',
+    bannerDismiss: '通知を閉じる',
+    bannerOpenHint: '通知を開きます',
+    bannerRegion: '通知',
   },
   profile: {
     editProfile: 'プロフィールを編集',

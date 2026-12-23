@@ -19,6 +19,7 @@ import { ActiveTimersBar } from '@presentation/base/widgets/timers/active-timers
 import { AssistantPill } from '@presentation/base/widgets/assistant/assistant-pill';
 import { AssistantCollectionsHost } from '@presentation/base/widgets/assistant/assistant-collections-host';
 import { ToastHost } from '@presentation/base/feedback/toast-host';
+import { NotificationBannerHost } from '@presentation/base/widgets/notifications/banner/notification-banner-host';
 import { SaveToSheet } from '@presentation/base/widgets/collections/save-to-sheet';
 import { SplashOverlay } from '@presentation/base/widgets/loading/splash-overlay';
 import { AppUpdateHost } from '@presentation/base/widgets/app-update/app-update-host';
@@ -207,6 +208,7 @@ const RootStack = (): React.JSX.Element => {
       <AssistantCollectionsHost />
       <SaveToSheet />
       <ToastHost />
+      <NotificationBannerHost />
       <AlarmOverlay />
       <AiLimitDialog />
       <LaunchCampaignHost />
