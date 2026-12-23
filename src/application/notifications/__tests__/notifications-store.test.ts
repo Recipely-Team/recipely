@@ -132,6 +132,37 @@ describe("notifications store — refreshUnread", () => {
   });
 });
 
+/*
+ * Reported 2026-12-23: a notification arrived while the Notifications screen was
+ * open — the bell's number went up, but the new row never appeared. The poll
+ * re-read only the count, so a loaded list kept its old rows until a pull-to-refresh.
+ */
+describe("notifications store — a new notification while the list is open", () => {
+  it("shows the new row, not just a higher number", async () => {
+    const old = makeNotification("old", true);
+    const fresh = makeNotification("fresh", false);
+    const { store } = makeStore({
+      listResults: [loaded([old], 0), loaded([fresh, old], 1), loaded([fresh, old], 1)],
+    });
+    await store.getState().load();
+
+    await store.getState().refreshUnread();
+
+    const state = store.getState().state;
+    expect(store.getState().unreadCount).toBe(1);
+    expect(state.status === "loaded" && state.items.map((n) => n.id)).toEqual(["fresh", "old"]);
+  });
+
+  it("does not re-read the list when nothing changed", async () => {
+    const { store, listInputs } = makeStore({ listResults: [loaded([makeNotification("n1", false)], 1)] });
+    await store.getState().load();
+
+    await store.getState().refreshUnread();
+
+    expect(listInputs).toHaveLength(1);
+  });
+});
+
 describe("notifications store — markAllRead", () => {
   it("clears the badge and flips loaded items to read", async () => {
     const { store, markCallCount } = makeStore({

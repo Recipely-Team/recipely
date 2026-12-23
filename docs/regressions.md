@@ -1010,6 +1010,18 @@ build product as its input will deadlock any target that embeds an extension.
 
 ---
 
+## A badge that moved while its list stood still
+
+**Symptom:** a notification arrived while the Notifications screen was open; the bell's
+number went up, the new row never appeared until a pull-to-refresh.
+
+**Root cause:** the app-wide poller re-read only the unread count. The count and the
+rows live in one store, but nothing tied the second to a change in the first.
+
+*Guard:* `notifications-store.test.ts` → "a new notification while the list is open":
+a changed count re-reads a loaded feed's first page, an unchanged one asks nothing.
+**Two values that describe one thing refresh together, or the screen contradicts itself.**
+
 ## The notification that outlived what it pointed at, again
 
 **Symptom:** an Instagram import finishes and notifies. Publish the draft it

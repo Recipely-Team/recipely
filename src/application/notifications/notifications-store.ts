@@ -30,7 +30,9 @@ interface NotificationsStoreDeps {
  * @remarks
  * - **The feed is paged**: `load` reads the first page, `loadMore` the next on
  *   scroll (`PagedListLoader`); every page also refreshes the badge.
- * - **`refreshUnread`** keeps the badge current without the feed (the app-wide poller).
+ * - **`refreshUnread`** keeps the badge current (the app-wide poller); when the
+ *   count moved and the feed is loaded, the feed is re-read too — an open list
+ *   showed a higher number over its old rows otherwise.
  * - **Marks are optimistic** through a `NotificationInbox`; on failure a loaded feed is re-read so the source of truth wins.
  * - **Session guard**: `clear()` resets the loader and the badge epoch, so an
  *   answer in flight at sign-out never writes the old account back.
@@ -75,7 +77,10 @@ export const configureNotificationsStore = (
       refreshUnread: async () => {
         const isCurrent = badge.start();
         const result = await deps.countUnread.execute();
-        if (result.ok && isCurrent()) set({ unreadCount: result.value });
+        if (!result.ok || !isCurrent()) return;
+        const hasChanged = result.value !== get().unreadCount;
+        set({ unreadCount: result.value });
+        if (hasChanged) await reread();
       },
       markAllRead: async () => {
         badge.invalidate();
