@@ -31,3 +31,35 @@ describe('AssistantTokenRepository', () => {
     expect(await repo.reportUsage(1)).toEqual(fail(failure));
   });
 });
+
+describe('AssistantTokenRepository.mintIntentToken', () => {
+  it('answers the token and when it expires', async () => {
+    const { repo, post } = repoAnswering(ok({ token: 'intent-1', expiresAt: '2027-01-01T00:00:00.000Z' }));
+
+    const result = await repo.mintIntentToken();
+
+    expect(post).toHaveBeenCalledWith(ApiRoutes.assistant.intentToken, {});
+    expect(result).toEqual({ ok: true, value: { token: 'intent-1', expiresAt: Date.parse('2027-01-01T00:00:00.000Z') } });
+  });
+
+  it('refuses a token the server did not date, instead of publishing one nobody can replace', async () => {
+    const { repo } = repoAnswering(ok({ token: 'intent-1' }));
+
+    expect((await repo.mintIntentToken()).ok).toBe(false);
+  });
+
+  it('hands the failure to the caller', async () => {
+    const { repo } = repoAnswering(fail(new NetworkFailure('offline')));
+
+    const result = await repo.mintIntentToken();
+
+    expect(!result.ok && result.failure).toBeInstanceOf(NetworkFailure);
+  });
+
+  it('hands the failure of a session request to the caller', async () => {
+    const { repo } = repoAnswering(fail(new NetworkFailure('offline')));
+
+    expect((await repo.mintSession('tr')).ok).toBe(false);
+    expect((await repo.reportUsage(5)).ok).toBe(false);
+  });
+});
