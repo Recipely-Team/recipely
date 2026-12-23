@@ -92,7 +92,7 @@ const lightSemantics: VariantSemantics = {
   dangerLightAlpha: '1A',
   onDanger: '#FFFFFF',
   success: '#146C2E',
-  warning: '#FBBC04',
+  warning: '#B45309',
   starFilled: '#FFB800',
   overlay: 'rgba(0,0,0,0.55)',
   shadow: '#0F172A',

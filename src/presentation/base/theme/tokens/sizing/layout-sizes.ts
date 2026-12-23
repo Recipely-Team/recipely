@@ -94,4 +94,6 @@ export const layoutSizes = {
    * web, where the pointer that summons it implies a window, not a handset.
    */
   tooltipMaxWidth: 220,
+  /** The web shell's sticky header; the notification banner sits under it. */
+  webHeaderHeight: 68,
 } as const;

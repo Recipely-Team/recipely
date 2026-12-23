@@ -16,11 +16,23 @@ import type { MarkOneReadUseCase } from '@application/notifications/read/mark-on
 import type { CountUnreadNotificationsUseCase } from '@application/notifications/list/count-unread-notifications-use-case';
 import { NotificationInbox } from '@domain/notifications/notification-inbox';
 
+/** The page the banner source reads. */
+const FIRST_PAGE = ValueConstants.one;
+
 interface NotificationsStoreDeps {
   listNotifications: ListNotificationsUseCase;
   countUnread: CountUnreadNotificationsUseCase;
   markAllRead: MarkAllReadUseCase;
   markOneRead: MarkOneReadUseCase;
+  /**
+   * Told about every first page the store reads — the in-app banner's source. A poll that finds nothing unread
+   * reports an empty page, so the banner's baseline exists before the first notification arrives.
+   */
+  onFirstPage?: (items: readonly NotificationEntity[]) => void;
+  /** One notification was marked read (the banner showing it should leave). */
+  onRead?: (id: string) => void;
+  /** Every notification was marked read. */
+  onAllRead?: () => void;
 }
 
 /**
@@ -33,9 +45,11 @@ interface NotificationsStoreDeps {
  * - **`refreshUnread`** keeps the badge current (the app-wide poller); when the
  *   count moved and the feed is loaded, the feed is re-read too — an open list
  *   showed a higher number over its old rows otherwise.
+ * - **A rising count while no feed is loaded** still reads the first page — without touching the feed's
+ *   state — so the in-app banner has the new row; every first page read is handed to `onFirstPage`.
  * - **Marks are optimistic** through a `NotificationInbox`; on failure a loaded feed is re-read so the source of truth wins.
- * - **Session guard**: `clear()` resets the loader and the badge epoch, so an
- *   answer in flight at sign-out never writes the old account back.
+ * - **Session guard**: `clear()` resets the loader, the badge epoch and the session epoch, so an
+ *   answer in flight at sign-out never writes the old account back or reaches `onFirstPage`.
  */
 export const configureNotificationsStore = (
   deps: NotificationsStoreDeps,
@@ -43,12 +57,16 @@ export const configureNotificationsStore = (
   createStore<NotificationsStore>((set, get) => {
     const feed = new PagedListLoader<NotificationEntity>(() => get().state, (state) => set({ state }), (n) => n.id);
     const badge = new RequestEpoch();
+    // Only `clear()` moves it: a mark invalidates the badge but the page it raced is still this account's.
+    const session = new RequestEpoch();
 
     const fetchPage = async (page: number): Promise<Result<Page<NotificationEntity>, Failure>> => {
       const isCurrent = badge.start();
+      const isSameSession = session.current();
       const result = await deps.listNotifications.execute({ page });
       if (!result.ok) return result;
       if (isCurrent()) set({ unreadCount: result.value.unreadCount });
+      if (page === FIRST_PAGE && isSameSession()) deps.onFirstPage?.(result.value.page.items);
       return ok(result.value.page);
     };
 
@@ -78,12 +96,16 @@ export const configureNotificationsStore = (
         const isCurrent = badge.start();
         const result = await deps.countUnread.execute();
         if (!result.ok || !isCurrent()) return;
-        const hasChanged = result.value !== get().unreadCount;
+        const previous = get().unreadCount;
         set({ unreadCount: result.value });
-        if (hasChanged) await reread();
+        if (result.value === ValueConstants.zero) deps.onFirstPage?.([]);
+        if (result.value === previous) return;
+        if (get().state.status === StoreStatus.Loaded) await reread();
+        else if (result.value > previous) await fetchPage(FIRST_PAGE);
       },
       markAllRead: async () => {
         badge.invalidate();
+        deps.onAllRead?.();
         const wasLoaded = get().state.status === StoreStatus.Loaded;
         show(inbox().markAllRead());
         const result = await deps.markAllRead.execute();
@@ -98,6 +120,7 @@ export const configureNotificationsStore = (
         if (next === before) return;
         // A poll already in flight carries the count from before this mark.
         badge.invalidate();
+        deps.onRead?.(id);
         show(next);
         const result = await deps.markOneRead.execute(id);
         if (!result.ok) await reread();
@@ -105,6 +128,7 @@ export const configureNotificationsStore = (
       clear: () => {
         feed.reset();
         badge.invalidate();
+        session.invalidate();
         set({ unreadCount: ValueConstants.zero });
       },
     };

@@ -8,6 +8,9 @@ import { UserEntity } from '@domain/auth/user-entity';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import { useUnreadNotificationsSync } from '@presentation/base/hooks/sync/use-unread-notifications-sync';
 import { ok } from '@core/result/result-helpers';
+import { container } from '@core/di/container';
+import { TOKENS } from '@application/di/tokens';
+import { FakeNotificationService } from '@application/__fixtures__/fake-notification-service';
 
 /**
  * **The unread-badge poll kept firing in the background.** Its 30 s interval ignored the app
@@ -82,5 +85,20 @@ describe('useUnreadNotificationsSync — the background poll', () => {
 
     expect(refreshUnread).toHaveBeenCalledTimes(2);
     act(() => renderer.unmount());
+  });
+
+  it('refreshes at once when a social push arrives in the foreground, and stops listening on unmount', () => {
+    container.reset();
+    const service = new FakeNotificationService();
+    container.register(TOKENS.NotificationService, () => service);
+    const { refreshUnread, renderer } = mount();
+    refreshUnread.mockClear();
+
+    service.pushListeners.forEach((listener) => listener());
+    expect(refreshUnread).toHaveBeenCalledTimes(1);
+
+    act(() => renderer.unmount());
+    expect(service.pushListeners).toHaveLength(0);
+    container.reset();
   });
 });

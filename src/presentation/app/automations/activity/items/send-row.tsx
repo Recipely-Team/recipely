@@ -17,8 +17,6 @@ export interface SendRowProps {
 }
 
 const AT = CharConstants.at;
-const OPEN_QUOTE = '“';
-const CLOSE_QUOTE = '”';
 
 /** One matched comment (spec §4): initials, @handle and when, the comment quoted, and how its reply went. */
 const SendRowComponent = ({ send }: SendRowProps): React.JSX.Element => {
@@ -46,7 +44,7 @@ const SendRowComponent = ({ send }: SendRowProps): React.JSX.Element => {
         </View>
         {send.commentText === null ? null : (
           <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
-            {`${OPEN_QUOTE}${send.commentText}${CLOSE_QUOTE}`}
+            {`${CharConstants.openCurlyQuote}${send.commentText}${CharConstants.closeCurlyQuote}`}
           </SizedText>
         )}
         <View style={[styles.pill, { backgroundColor: surface.bg, borderColor: surface.border }]}>

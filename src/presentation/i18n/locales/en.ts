@@ -1630,6 +1630,10 @@ export const en = {
     creatorApproved: 'verified your {platform} account',
     creatorRejected: 'couldn\'t verify your {platform} account',
     markOneHint: 'Marks this notification as read',
+    bannerAnnounce: 'New notification. {title}: {body}',
+    bannerDismiss: 'Dismiss notification',
+    bannerOpenHint: 'Opens it',
+    bannerRegion: 'Notifications',
   },
   profile: {
     editProfile: 'Edit profile',

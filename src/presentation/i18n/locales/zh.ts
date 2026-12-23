@@ -1622,6 +1622,10 @@ export const zh = {
     creatorApproved: '已验证你的 {platform} 账号',
     creatorRejected: '无法验证你的 {platform} 账号',
     markOneHint: '将这条通知标为已读',
+    bannerAnnounce: '新通知。{title}：{body}',
+    bannerDismiss: '关闭通知',
+    bannerOpenHint: '打开该通知',
+    bannerRegion: '通知',
   },
   profile: {
     editProfile: '编辑个人资料',

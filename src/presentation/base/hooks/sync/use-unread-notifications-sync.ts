@@ -4,6 +4,7 @@ import { StoreStatus } from '@application/store/store-status';
 import { useEffect } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import type { AuthStore } from '@application/auth/auth-store-contract';
+import { getNotificationService } from '@application/notifications/get-notification-service';
 import type { NotificationsStore } from '@application/notifications/notifications-store-contract';
 
 // How often to re-poll the unread count while the app is in the foreground.
@@ -24,6 +25,7 @@ const POLL_INTERVAL_MS = 30_000;
  * asking for a badge nobody could see. A tick now checks
  * `AppState.currentState` — which react-native-web derives from
  * `document.visibilityState` — and the return to `active` catches up at once.
+ * - **A foreground push refreshes at once** (`onPushReceived`), so the in-app banner does not wait for a poll.
  */
 export const useUnreadNotificationsSync = (
   notificationsStore: StoreApi<NotificationsStore>,
@@ -44,9 +46,13 @@ export const useUnreadNotificationsSync = (
       if (next === AppStateStatusValue.active) tick();
     });
 
+    // A push received while open refreshes at once, so its in-app banner does not wait for the next poll.
+    const stopListening = getNotificationService().onPushReceived(tick);
+
     return () => {
       clearInterval(interval);
       subscription.remove();
+      stopListening();
     };
   }, [notificationsStore, authStore]);
 };

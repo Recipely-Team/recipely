@@ -27,6 +27,8 @@ export const zIndices = {
   assistant: 120,
   /** Transient toasts — above every page chrome, below modal takeovers. */
   toast: 150,
+  /** The in-app notification banner — over toasts, under the alarm. */
+  notificationBanner: 160,
   /** Full-screen alarm takeover. */
   alarmOverlay: 200,
   /** A launch campaign — under the brand splash, so the splash fades to reveal it. */

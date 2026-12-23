@@ -305,7 +305,7 @@ export interface ThemeColors {
 | secondaryText          | `#FFFFFF`   |
 | success                | `#34A853`   |
 | successLight           | `#E6F4EA`   |
-| warning                | `#FBBC04`   |
+| warning                | `#B45309`   |
 | warningLight           | `#FEF7E0`   |
 | cardBackground         | `#FFFFFF`   |
 | cardBorder             | `#F0F0F3`   |
@@ -3569,3 +3569,68 @@ below 12 exists in `src/presentation` today.
   exception files.
 - Open, not in this pass: dark pearl-white `textMuted` on `chipBackground` is 4.49 (use `chipText` there); light
   `warning` `#FBBC04` as an icon colour is ~1.7:1.
+
+## In-app notification banner (2026-12-23)
+A notification that arrives while the app is open slides in like a macOS notification. On a wide
+window (`hasTopNavigation`) it sits top right, under the web header. On a phone it sits at the top,
+under the status bar. Tapping it opens what a tapped push opens, and it leaves by itself after 5 s.
+
+Source: the prototype's `Board · Notification Banner.html` (version `1798049136-5e96`; light/dark ×
+English/Türkçe × the four palettes × 200% text, plus a live demo with real timers) and
+`project/specs/notification-banner-rn-spec.md`. That spec is the build input. This section records
+the decisions and measurements.
+
+### References
+- macOS Notification Center banners: top-right placement, close button on hover over the top-left corner, newest on top.
+- iOS notification banners and communication notifications: sender avatar with a small app or kind badge, swipe up to dismiss, a collapsed deck when several arrive.
+- Material 3 snackbar guidance: polite announcement, a longer timeout with a screen reader on (already our `SCREEN_READER_DURATION_FACTOR`).
+
+### Layout
+- One `NotificationBannerHost` at the root beside `ToastHost`, `pointerEvents="box-none"`.
+- Phone: top `insets.top + spacing.sm`, sides `spacing.sm`, max width `layoutSizes.maxContentLg`. Several arrivals form a deck: the newest in front, two older ones as 8px edges under it.
+- Wide: top = `layoutSizes.webHeaderHeight` (NEW, 68) + `spacing.md`, right `spacing.lg`, width `layoutSizes.maxContentMd`. Several arrivals form a column with gap `spacing.sm`, at most 3, newest on top.
+- Card: padding `spacing.md`, gap `spacing.md`, minHeight 64.
+
+### Tokens used
+| Element | Token | Notes |
+|---|---|---|
+| Card bg | `colors.surface` | solid; no blur |
+| Card edge | `colors.border` 1px + `shadows.lg` | the border carries the edge in dark mode |
+| Radius | `radii.xl` | |
+| Leading (person kinds) | `AvatarImage` `avatarSizes.md` | `actorPhotoUrl`, initials fallback |
+| Kind badge | `decorSizes.notifBadge`, `colors.primary` / `colors.primaryText`; like `colors.danger` / `colors.onDanger`; ring `colors.surface` | |
+| Leading (import / system kinds) | `ProvenanceSeal` / `NotifRow` icon disc (`useKindMeta`, `colorAlphas.wash`) | reused, not redrawn |
+| Title | `colors.text`, `fontSizes.medium`, bold, 2 lines | |
+| Time | `colors.textMuted`, `fontSizes.small`, `relativeTime.*` | wraps under the title when needed |
+| Body | `colors.text`, `fontSizes.caption`, 2 lines (3 at `fontScale` ≥ 1.5); a comment's words in `colors.textMuted` | |
+| Close (pointer only) | 24 circle (`targetSizes.min`), `colors.surface` + `colors.border` + `shadows.sm`, glyph `colors.text` | shows on hover / focus |
+| Layer | `zIndices.notificationBanner` (NEW, 160) | above toasts, below the alarm overlay |
+| Motion | `durations.bannerVisible` 5000, `bannerEnter` 460 (bezier 0.16, 1, 0.3, 1), `bannerEnterFade` 280, `bannerExit` 200 (all NEW); reduce motion → `durations.imageFade` fade only | |
+
+### Contrast pairs (`contrastRatio()`, weakest of the 8 palette × mode combinations)
+| Pair | Weakest | Where |
+|---|---|---|
+| `text` / `surface` (title, body, close glyph) | 9.68 | emerald dark |
+| `textMuted` / `surface` (time, comment words) | 4.67 | pearl dark |
+| `primaryText` / `primary` (badge glyph) | 5.68 | royal dark |
+| `onDanger` / `danger` (like badge glyph) | 6.54 | every light theme |
+| kind icon / its `wash` disc over `surface` | 3.73 | royal dark (graphic, 3:1 needed) |
+| `primary` / `avatarBackground` (initials) | 4.52 | pearl dark |
+| `surface` / `background` | 1.09–1.46 | not relied on: the edge is the border + shadow |
+
+### Interaction & state
+- Source: the notifications store's new unread rows, never the cold-start backlog. Native: `shouldShowBanner: false` for social and import types in the foreground, so the OS banner never doubles the in-app one. A received push refreshes the store at once.
+- Never shown on `/notifications`, where the list updates itself (#741).
+- Tap: `useOpenNotificationTarget(item.target)`, mark read, exit. Pressed: the app `Pressable`'s `opacities.pressed`.
+- Paused while hovered, pressed, dragged or focused. Dismiss: swipe (phone), close or `Esc` (wide), the a11y `dismiss` action, `onAccessibilityEscape`.
+
+### Accessibility
+- Polite announcement "New notification. {title}: {body}" (`useAnnounce` + `accessibilityLiveRegion="polite"`; web `aria-live="polite"` region). Focus does not move.
+- The card is a button labelled with title, body and time. Close and dismiss are labelled `notifications.bannerDismiss`.
+- The card grows with text size (`minHeight`, `lineHeightFor`); no `maxFontSizeMultiplier`.
+
+### Implementation notes for rn-developer
+- Spec: prototype `project/specs/notification-banner-rn-spec.md`.
+- New tokens (ts-developer): `durations.bannerVisible`, `bannerEnter`, `bannerEnterFade`, `bannerExit`; `zIndices.notificationBanner`; `layoutSizes.webHeaderHeight`.
+- New copy (14 locales): `notifications.bannerAnnounce`, `bannerDismiss`, `bannerOpenHint`, `bannerRegion`.
+- Reuse: `AvatarImage`, `ProvenanceSeal`, `useKindMeta`, `useOpenNotificationTarget`, `useAnnounce`, `useScreenReaderEnabled`, `SCREEN_READER_DURATION_FACTOR`.

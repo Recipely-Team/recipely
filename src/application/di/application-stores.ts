@@ -39,6 +39,7 @@ import type { LaunchCampaignStore } from '@application/campaigns/launch-campaign
 import type { LikesStore } from '@application/likes/likes-store-contract';
 import type { StepProgressStore } from '@application/recipes/cooking/step-progress-store-contract';
 import type { PortionChoiceStore } from '@application/recipes/cooking/portion-choice-store-contract';
+import type { NotificationBannerStore } from '@application/notifications/banner/notification-banner-store-contract';
 import type { NotificationsStore } from '@application/notifications/notifications-store-contract';
 import type { RecipeDetailStore } from '@application/recipes/detail/recipe-detail-store-contract';
 import type { RecipePublishingStore } from '@application/recipes/publishing/recipe-publishing-store-contract';
@@ -97,6 +98,8 @@ export interface ApplicationStores {
   stepProgressStore: StoreApi<StepProgressStore>;
   portionChoiceStore: StoreApi<PortionChoiceStore>;
   notificationsStore: StoreApi<NotificationsStore>;
+  /** Which new notifications show as in-app banners. User-scoped. */
+  notificationBannerStore: StoreApi<NotificationBannerStore>;
   userProfileStore: StoreApi<UserProfileStore>;
   taxonomyStore: StoreApi<TaxonomyStore>;
   feedbackStore: StoreApi<FeedbackStore>;

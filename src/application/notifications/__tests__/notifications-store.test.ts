@@ -34,6 +34,11 @@ interface StubConfig {
   listResults?: Result<ListNotificationsResult, Failure>[];
   markResult?: Result<void, Failure>;
   markOneResult?: Result<void, Failure>;
+  onFirstPage?: (items: readonly NotificationEntity[]) => void;
+  onRead?: (id: string) => void;
+  onAllRead?: () => void;
+  /** When set, `list` answers wait for it, so a test can end the session mid-request. */
+  gate?: Promise<void>;
 }
 
 const makeStore = (config: StubConfig) => {
@@ -53,7 +58,8 @@ const makeStore = (config: StubConfig) => {
   const listNotifications = {
     execute: (input: { page?: number } = {}) => {
       listInputs.push(input);
-      return Promise.resolve(nextList());
+      const answer = nextList();
+      return config.gate === undefined ? Promise.resolve(answer) : config.gate.then(() => answer);
     },
   } as unknown as ListNotificationsUseCase;
 
@@ -84,6 +90,9 @@ const makeStore = (config: StubConfig) => {
     countUnread,
     markAllRead,
     markOneRead,
+    ...(config.onFirstPage !== undefined ? { onFirstPage: config.onFirstPage } : {}),
+    ...(config.onRead !== undefined ? { onRead: config.onRead } : {}),
+    ...(config.onAllRead !== undefined ? { onAllRead: config.onAllRead } : {}),
   });
   return { store, listInputs, countCallCount: () => countCalls, markCallCount: () => markCalls, markOneIds };
 };
@@ -109,7 +118,7 @@ describe("notifications store — load", () => {
 
 describe("notifications store — refreshUnread", () => {
   it("updates only the unreadCount and leaves the feed untouched", async () => {
-    const { store, listInputs, countCallCount } = makeStore({ listResults: [loaded([], 7)] });
+    const { store, listInputs, countCallCount } = makeStore({ listResults: [loaded([], 7), loaded([], 7)] });
 
     await store.getState().refreshUnread();
 
@@ -117,6 +126,67 @@ describe("notifications store — refreshUnread", () => {
     // Feed was never loaded, so it must remain idle.
     expect(store.getState().state.status).toBe("idle");
     expect(countCallCount()).toBe(1);
+    // A rising count reads the first page for the banner, but never stores it as the feed.
+    expect(listInputs).toEqual([{ page: 1 }]);
+  });
+
+  it("hands the first page to the banner source when the count rises with no feed loaded", async () => {
+    const seen: string[] = [];
+    const { store } = makeStore({
+      listResults: [loaded([], 1), loaded([makeNotification("fresh", false)], 1)],
+      onFirstPage: (items) => seen.push(...items.map((n) => n.id)),
+    });
+
+    await store.getState().refreshUnread();
+
+    expect(seen).toEqual(["fresh"]);
+    expect(store.getState().state.status).toBe("idle");
+  });
+
+  it("reports an empty first page when nothing is unread, so the banner has its baseline", async () => {
+    const onFirstPage = jest.fn();
+    const { store } = makeStore({ listResults: [loaded([], 0)], onFirstPage });
+
+    await store.getState().refreshUnread();
+
+    expect(onFirstPage).toHaveBeenCalledWith([]);
+  });
+
+  // Regression: a first page in flight at sign-out reached the banner after clear(), as the next account's baseline.
+  it("drops a first page that answers after the session was cleared", async () => {
+    let release = (): void => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const onFirstPage = jest.fn();
+    const { store } = makeStore({ listResults: [loaded([makeNotification("old", false)], 1)], onFirstPage, gate });
+
+    const pending = store.getState().load();
+    store.getState().clear();
+    release();
+    await pending;
+
+    expect(onFirstPage).not.toHaveBeenCalled();
+  });
+
+  it("tells the banner source when one or all notifications are marked read", async () => {
+    const onRead = jest.fn();
+    const onAllRead = jest.fn();
+    const { store } = makeStore({ listResults: [loaded([makeNotification("n1", false)], 1)], onRead, onAllRead });
+    await store.getState().load();
+
+    await store.getState().markOneRead("n1");
+    await store.getState().markAllRead();
+
+    expect(onRead).toHaveBeenCalledWith("n1");
+    expect(onAllRead).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not read a page when the count is unchanged or falls", async () => {
+    const { store, listInputs } = makeStore({ listResults: [loaded([], 0)] });
+
+    await store.getState().refreshUnread();
+
     expect(listInputs).toEqual([]);
   });
 

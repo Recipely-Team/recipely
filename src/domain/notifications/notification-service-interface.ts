@@ -28,6 +28,8 @@ export interface NotificationServiceInterface {
   replaceReminders(reminders: readonly ReminderNotification[]): Promise<void>;
   /** Calls `listener` once for each tapped come-back reminder; returns the unsubscribe. */
   onReminderOpened(listener: (opened: ReminderOpened) => void): () => void;
+  /** Calls `listener` for each backend push (a social or import notification) received while the app is open; returns the unsubscribe. */
+  onPushReceived(listener: () => void): () => void;
   /** Cancels displayed and scheduled notifications by id. */
   cancel(notifIds: string[]): Promise<void>;
 }

@@ -1614,6 +1614,10 @@ export const hi: TranslationsType = {
     creatorApproved: 'ने आपका {platform} खाता सत्यापित किया',
     creatorRejected: 'आपका {platform} खाता सत्यापित नहीं कर सका',
     markOneHint: 'इस सूचना को पढ़ा हुआ चिह्नित करें',
+    bannerAnnounce: 'नई सूचना। {title}: {body}',
+    bannerDismiss: 'सूचना हटाएँ',
+    bannerOpenHint: 'इसे खोलता है',
+    bannerRegion: 'सूचनाएँ',
   },
   profile: {
     editProfile: 'प्रोफ़ाइल संपादित करें',

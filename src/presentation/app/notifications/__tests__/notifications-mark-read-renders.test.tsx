@@ -27,7 +27,7 @@ jest.mock('@presentation/app/notifications/hooks/use-inbox-actions', () => ({
 }));
 // Stable, as the real hook's useCallback is: a fresh function per call would defeat the row memo.
 const mockOpenTarget = (): void => undefined;
-jest.mock('@presentation/app/notifications/hooks/use-open-notification-target', () => ({
+jest.mock('@presentation/base/widgets/notifications/hooks/use-open-notification-target', () => ({
   useOpenNotificationTarget: () => mockOpenTarget,
 }));
 jest.mock('@presentation/app/notifications/hooks/use-assistant-notification-actions', () => ({

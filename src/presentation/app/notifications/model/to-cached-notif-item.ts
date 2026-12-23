@@ -1,7 +1,7 @@
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
-import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
-import { daysSince } from '@presentation/app/notifications/model/days-since';
-import { toNotifItem } from '@presentation/app/notifications/model/to-notif-item';
+import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
+import { daysSince } from '@presentation/base/widgets/notifications/model/days-since';
+import { toNotifItem } from '@presentation/base/widgets/notifications/model/to-notif-item';
 
 const items = new WeakMap<NotificationEntity, NotifItem>();
 

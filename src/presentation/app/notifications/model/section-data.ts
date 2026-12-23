@@ -1,4 +1,4 @@
-import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
+import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 
 export interface SectionData {
   title: string;

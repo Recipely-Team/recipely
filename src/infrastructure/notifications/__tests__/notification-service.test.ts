@@ -17,6 +17,7 @@ jest.mock('expo-notifications', () => ({
   dismissNotificationAsync: jest.fn((): Promise<void> => Promise.resolve()),
   cancelScheduledNotificationAsync: jest.fn((): Promise<void> => Promise.resolve()),
   getAllScheduledNotificationsAsync: jest.fn((): Promise<unknown[]> => Promise.resolve([])),
+  addNotificationReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
   addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
   getLastNotificationResponseAsync: jest.fn((): Promise<unknown> => Promise.resolve(null)),
   AndroidImportance: { MAX: 5, HIGH: 4, DEFAULT: 3 },
@@ -107,6 +108,35 @@ describe('NotificationService', () => {
 
       expect(ids).toEqual(['scheduled-id']);
       expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
+    });
+
+    describe('foreground handler', () => {
+      const showFor = async (type: string): Promise<{ shouldShowBanner: boolean }> => {
+        await service.init({ dismissAction: 'Dismiss', channelName: 'c', timerDoneBody: 'b', warningChannelName: 'w', reminderChannelName: 'r' });
+        const handler = notifications.setNotificationHandler.mock.calls[0]![0]!;
+        return (await handler.handleNotification({ request: { content: { data: { type } } } } as never)) as { shouldShowBanner: boolean };
+      };
+
+      it.each(['like', 'comment', 'follow', 'import_done', 'creator_recipe'])(
+        'shows no OS banner for %s, the app draws its own',
+        async (type) => {
+          expect((await showFor(type)).shouldShowBanner).toBe(false);
+        },
+      );
+
+      it('still shows a timer alarm in the foreground', async () => {
+        expect((await showFor('timer-complete')).shouldShowBanner).toBe(true);
+      });
+    });
+
+    it('tells the listener about a received social push, and only that', () => {
+      const listener = jest.fn();
+      service.onPushReceived(listener);
+      const received = notifications.addNotificationReceivedListener.mock.calls[0]![0]!;
+      received({ request: { content: { data: { type: 'timer-complete' } } } } as never);
+      expect(listener).not.toHaveBeenCalled();
+      received({ request: { content: { data: { type: 'like' } } } } as never);
+      expect(listener).toHaveBeenCalledTimes(1);
     });
 
     it('dismisses and cancels every id on cancel', async () => {

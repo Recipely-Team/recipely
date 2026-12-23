@@ -1618,6 +1618,10 @@ export const id = {
     creatorApproved: 'memverifikasi akun {platform}-mu',
     creatorRejected: 'tidak dapat memverifikasi akun {platform}-mu',
     markOneHint: 'Menandai notifikasi ini sebagai sudah dibaca',
+    bannerAnnounce: 'Notifikasi baru. {title}: {body}',
+    bannerDismiss: 'Tutup notifikasi',
+    bannerOpenHint: 'Membukanya',
+    bannerRegion: 'Notifikasi',
   },
   profile: {
     editProfile: 'Edit profil',

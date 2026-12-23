@@ -51,6 +51,15 @@ export class FakeNotificationService implements NotificationServiceInterface {
     };
   }
 
+  pushListeners: (() => void)[] = [];
+
+  onPushReceived(listener: () => void): () => void {
+    this.pushListeners.push(listener);
+    return () => {
+      this.pushListeners = this.pushListeners.filter((l) => l !== listener);
+    };
+  }
+
   replaceReminders(reminders: readonly ReminderNotification[]): Promise<void> {
     this.reminderCalls.push(reminders);
     return Promise.resolve();

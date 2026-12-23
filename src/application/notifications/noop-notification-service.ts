@@ -14,5 +14,6 @@ export const noopNotificationService: NotificationServiceInterface = {
   scheduleTimerWarnings: async () => [],
   replaceReminders: async () => {},
   onReminderOpened: () => () => {},
+  onPushReceived: () => () => {},
   cancel: async () => {},
 };
