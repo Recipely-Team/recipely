@@ -2,7 +2,6 @@ import { useCallback, useState } from 'react';
 import { useStore } from 'zustand';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import { NutritionGoals } from '@domain/diary/nutrition/nutrition-goals';
-import { ValueConstants } from '@core/constants';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { showErrorToast, showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { parseDecimalInput } from '@presentation/base/utils/diary/parse-decimal-input';
@@ -17,6 +16,8 @@ const toFields = (goals: NutritionGoals): Record<GoalFieldType, string> => ({
   fat: String(goals.fat),
   fiber: String(goals.fiber),
 });
+
+const isComplete = (numbers: Record<GoalFieldType, number | null>): numbers is Record<GoalFieldType, number> => Object.values(numbers).every((value) => value !== null);
 
 /**
  * The Daily goals sheet's form (design spec → Food Diary §7).
@@ -41,17 +42,7 @@ export const useGoalsForm = (isVisible: boolean, onSaved: () => void): GoalsForm
   }
 
   const numbers = Object.fromEntries(Object.entries(values).map(([key, text]) => [key, parseDecimalInput(text)])) as Record<GoalFieldType, number | null>;
-  const isComplete = Object.values(numbers).every((value) => value !== null);
-  const built = isComplete
-    ? NutritionGoals.create({
-        calories: numbers.calories ?? ValueConstants.zero,
-        protein: numbers.protein ?? ValueConstants.zero,
-        carbs: numbers.carbs ?? ValueConstants.zero,
-        fat: numbers.fat ?? ValueConstants.zero,
-        fiber: numbers.fiber ?? ValueConstants.zero,
-        waterGlasses: goals.waterGlasses,
-      })
-    : null;
+  const built = isComplete(numbers) ? NutritionGoals.create({ ...numbers, waterGlasses: goals.waterGlasses }) : null;
   const candidate = built?.ok === true ? built.value : null;
 
   const setField = useCallback((field: GoalFieldType, value: string) => setValues((v) => ({ ...v, [field]: value })), []);
