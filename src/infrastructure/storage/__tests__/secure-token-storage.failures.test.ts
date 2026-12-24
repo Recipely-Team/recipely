@@ -1,6 +1,7 @@
 import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';
+import { setDevFlag } from '@infrastructure/diagnostics/__fixtures__/set-dev-flag';
 import { FailureCode } from '@core/failure';
 import { SESSION_STORAGE_KEY, SIGNED_IN_MARKER_STORAGE_KEY } from '@infrastructure/constants/storage';
 
@@ -54,7 +55,10 @@ describe('SecureTokenStorage failures', () => {
     Object.assign(mockBehaviour, { getThrows: false, setThrows: false, removeThrows: false, setFails: false, getFails: false });
     consoleError = jest.spyOn(console, 'error').mockImplementation(() => undefined);
   });
-  afterEach(() => consoleError.mockRestore());
+  afterEach(() => {
+    consoleError.mockRestore();
+    setDevFlag(true);
+  });
 
   it('reports a failure, and still serves the session from memory, when the device cannot write it', async () => {
     mockBehaviour.setThrows = true;
@@ -65,6 +69,18 @@ describe('SecureTokenStorage failures', () => {
 
     expect(!saved.ok && saved.failure.code).toBe(FailureCode.Unknown);
     expect(loaded.ok && loaded.value?.id).toBe('u1');
+  });
+
+  it('reports a failed write and a failed read without logging to the console in a release build', async () => {
+    setDevFlag(false);
+    mockBehaviour.setThrows = true;
+    mockBehaviour.getThrows = true;
+
+    const saved = await new SecureTokenStorage(true).saveSession(sessionOf());
+    const loaded = await new SecureTokenStorage(true).loadSession();
+
+    expect([saved.ok, loaded.ok]).toEqual([false, false]);
+    expect(consoleError).not.toHaveBeenCalled();
   });
 
   it('reports a failure when the stored session cannot be read', async () => {

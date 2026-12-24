@@ -55,6 +55,33 @@ describe('toFridgeIdea / toFridgeIdeas', () => {
   });
 });
 
+describe('toFridgeIdea tolerates an incomplete server answer', () => {
+  it('reads a missing summary as empty and missing lists as no items', () => {
+    const { summary: _s, uses: _u, missing: _m, ...bare } = IDEA_SAMPLE;
+    const r = toFridgeIdea(bare as unknown as FridgeIdeaDto);
+    expect(r.ok && [r.value.summary, r.value.uses, r.value.missing]).toEqual(['', [], []]);
+  });
+
+  it.each([
+    ['not a number', Number.NaN, 0],
+    ['negative', -10, 0],
+    ['fractional', 14.6, 15],
+  ])('a total time that is %s becomes %d minutes', (_name, minutes, expected) => {
+    const r = toFridgeIdea({ ...IDEA_SAMPLE, totalMinutes: minutes });
+    expect(r.ok && r.value.totalMinutes).toBe(expected);
+  });
+
+  it('drops blank and non-text ingredient names, and trims the rest', () => {
+    const r = toFridgeIdea({ ...IDEA_SAMPLE, uses: [' yumurta ', '', '   ', 7 as unknown as string, 'ıspanak'] });
+    expect(r.ok && r.value.uses).toEqual(['yumurta', 'ıspanak']);
+  });
+
+  it('fails an idea with a blank or missing title', () => {
+    expect(toFridgeIdea({ ...IDEA_SAMPLE, title: '   ' }).ok).toBe(false);
+    expect(toFridgeIdea({ ...IDEA_SAMPLE, title: undefined as unknown as string }).ok).toBe(false);
+  });
+});
+
 describe('toFridgeIdeasRequest', () => {
   it('sends every filter that is set', () => {
     expect(

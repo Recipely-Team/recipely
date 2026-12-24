@@ -1,6 +1,7 @@
 import { AI_REQUEST_TIMEOUT_MS } from '@infrastructure/constants/api/api-timeouts';
 import { ApiLimits } from '@infrastructure/constants/api/api-limits';
 import { AssistantMessenger } from '@infrastructure/assistant/message/assistant-messenger';
+import { NetworkFailure } from '@core/failure';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 
 /**
@@ -61,5 +62,42 @@ describe('AssistantMessenger', () => {
     await new AssistantMessenger(http).ask('bunu oku', 'tr', line);
 
     expect((calls[0]?.data as { screenContext?: string }).screenContext).toBe(line);
+  });
+
+  describe('the reply', () => {
+    const answering = (value: unknown) =>
+      new AssistantMessenger({ post: async () => ({ ok: true as const, value }) } as unknown as AxiosHttpClient);
+
+    it('hands the failure to the caller so the screen can offer a retry', async () => {
+      const offline = new AssistantMessenger({ post: async () => ({ ok: false as const, failure: new NetworkFailure('offline') }) } as unknown as AxiosHttpClient);
+
+      const result = await offline.ask('merhaba', 'tr');
+
+      expect(!result.ok && result.failure).toBeInstanceOf(NetworkFailure);
+    });
+
+    it('reads a missing reply as empty text', async () => {
+      const result = await answering({}).ask('merhaba', 'tr');
+
+      expect(result.ok && result.value).toEqual({ reply: '' });
+    });
+
+    it('carries an action with its argument', async () => {
+      const result = await answering({ reply: 'açıyorum', action: { name: 'search', arg: 'mercimek çorbası' } }).ask('ara', 'tr');
+
+      expect(result.ok && result.value).toEqual({ reply: 'açıyorum', action: { name: 'search', arg: 'mercimek çorbası' } });
+    });
+
+    it.each([[undefined], [''], [null]])('carries an action without an argument when the server sent %p', async (arg) => {
+      const result = await answering({ reply: 'tamam', action: { name: 'go_back', arg } }).ask('geri', 'tr');
+
+      expect(result.ok && result.value.action).toEqual({ name: 'go_back' });
+    });
+
+    it('ignores an action with no name', async () => {
+      const result = await answering({ reply: 'tamam', action: { name: '' } }).ask('x', 'tr');
+
+      expect(result.ok && result.value).toEqual({ reply: 'tamam' });
+    });
   });
 });

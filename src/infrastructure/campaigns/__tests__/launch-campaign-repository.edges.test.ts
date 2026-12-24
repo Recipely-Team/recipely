@@ -44,6 +44,12 @@ describe('LaunchCampaignRepository edges', () => {
     expect(await repoOf(kv).repo.cached()).toEqual({ ok: true, value: [] });
   });
 
+  it('reads a cached object that carries no campaign list as no campaigns', async () => {
+    const kv = kvOf({ [LAUNCH_CAMPAIGNS_STORAGE_KEY]: '{"unexpected":true}' });
+
+    expect(await repoOf(kv).repo.cached()).toEqual({ ok: true, value: [] });
+  });
+
   it('keeps nothing and prefetches nothing when the answer cannot be read', async () => {
     const kv = kvOf();
     const { repo, prefetch } = repoOf(kv, ok('not an object'));
