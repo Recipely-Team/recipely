@@ -18,6 +18,18 @@ import { RoutePaths } from '@presentation/base/constants';
 import { AddFoodRequestKind } from '@presentation/base/widgets/diary/add-food/request/add-food-request-kind';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { useAddToDiary } from '@presentation/app/recipes/[recipeId]/hooks/use-add-to-diary';
+import { pinClock } from '@core/__fixtures__/pin-clock';
+
+const NOW = new Date(2026, 5, 15, 12);
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
+
 
 const FOOD = { name: 'Mercimek Çorbası' };
 const RECIPE = recipeEntityOf({ id: 'soup' });
@@ -40,7 +52,7 @@ describe('useAddToDiary', () => {
 
     act(() => hook.current.open());
 
-    expect(hook.current.request).toEqual({ kind: AddFoodRequestKind.Food, date: CalendarDate.today(), meal: null, food: FOOD });
+    expect(hook.current.request).toEqual({ kind: AddFoodRequestKind.Food, date: CalendarDate.of(2026, 6, 15), meal: null, food: FOOD });
   });
 
   it('closes the sheet again', () => {
@@ -76,7 +88,7 @@ describe('useAddToDiary', () => {
     mount();
 
     expect(mockLogFood).toHaveBeenCalledWith(expect.objectContaining({ openRecipeFood: FOOD, signedIn: false }));
-    expect((mockLogFood.mock.calls[0]?.[0] as { defaultDate: () => CalendarDate }).defaultDate()).toEqual(CalendarDate.today());
+    expect((mockLogFood.mock.calls[0]?.[0] as { defaultDate: () => CalendarDate }).defaultDate()).toEqual(CalendarDate.of(2026, 6, 15));
   });
 
   it('has nothing to do once the assistant has logged the recipe, since the diary sheet is not open', () => {

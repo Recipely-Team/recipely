@@ -12,6 +12,7 @@
  * focused on the identity block this screen renders directly.
  */
 
+import type { ReactElement } from 'react';
 import { act } from 'react-test-renderer';
 import { create } from 'zustand';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
@@ -29,6 +30,11 @@ import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';
 import { t } from '@presentation/i18n';
+import { inLayout } from '@presentation/base/test-support/in-layout';
+import { ProfileWebCard } from '@presentation/app/profile/body/profile-web-card';
+import { ProfileAppBar } from '@presentation/app/profile/body/profile-app-bar';
+import { FeedbackDialog } from '@presentation/base/widgets/dialogs/feedback-dialog';
+import { useAvatarUpload } from '@presentation/base/hooks/profile/use-avatar-upload';
 import { instagramStoreOf } from '@presentation/base/test-support/instagram-store-of';
 
 // The screen is rendered bare here, without a StoresProvider — these cover
@@ -49,6 +55,12 @@ jest.mock('expo-router', () => ({
 
 jest.mock('@presentation/base/hooks/profile/use-avatar-upload', () => ({
   useAvatarUpload: jest.fn(() => ({ pickAndUpload: jest.fn(), isUploading: false, uploadError: null, onDismissUploadError: jest.fn() })),
+}));
+
+let mockWindowWidth = 390;
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  __esModule: true,
+  default: (): { width: number; height: number } => ({ width: mockWindowWidth, height: 800 }),
 }));
 
 jest.mock('@presentation/app/profile/body/profile-shopping-list-row', () => ({
@@ -91,7 +103,7 @@ const buildSession = (bio: string | undefined): AuthSessionEntity => {
     AuthSessionEntity.create({
       id: 'session-1',
       accessToken: 'access-token',
-      expiresAt: new Date(Date.now() + 3_600_000),
+      expiresAt: new Date('2030-01-01T00:00:00Z'),
       user,
     }),
   );
@@ -146,6 +158,7 @@ const makeSavedRecipesStore = () =>
 const renderProfile = (
   bio: string | undefined,
   authStore: ReturnType<typeof makeAuthStore> = makeAuthStore(bio),
+  wrap: (screen: ReactElement) => ReactElement = (screen) => screen,
 ): ReturnType<typeof renderComponent> => {
   const stores = {
     authStore,
@@ -163,9 +176,7 @@ const renderProfile = (
   } as unknown as ApplicationStores;
 
   return renderComponent(
-    <StoresProvider value={stores}>
-      <ProfileScreen />
-    </StoresProvider>,
+    <StoresProvider value={stores}>{wrap(<ProfileScreen />)}</StoresProvider>,
   );
 };
 
@@ -202,5 +213,51 @@ describe('ProfileScreen — creator claim', () => {
     renderProfile(undefined, authStore);
 
     expect(authStore.getState().refreshCreatorClaim).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('ProfileScreen — layout and avatar errors', () => {
+  afterEach(() => {
+    mockWindowWidth = 390;
+  });
+
+  it('shows the app bar and one column on a phone', () => {
+    const { root } = renderProfile(undefined);
+
+    expect(root.findAllByType(ProfileAppBar)).toHaveLength(1);
+    expect(root.findAllByType(ProfileWebCard)).toHaveLength(0);
+  });
+
+  it('puts the identity in a side card and drops the app bar on a wide window', () => {
+    mockWindowWidth = 1280;
+
+    const { root } = renderProfile(undefined, undefined, (screen) => inLayout(screen));
+
+    expect(root.findAllByType(ProfileWebCard)).toHaveLength(1);
+    expect(root.findAllByType(ProfileAppBar)).toHaveLength(0);
+  });
+
+  it('keeps one column, still without an app bar, on a window wide enough for top navigation but too narrow for two columns', () => {
+    mockWindowWidth = 860;
+
+    const { root } = renderProfile(undefined, undefined, (screen) => inLayout(screen));
+
+    expect(root.findAllByType(ProfileWebCard)).toHaveLength(0);
+    expect(root.findAllByType(ProfileAppBar)).toHaveLength(0);
+  });
+
+  it('says why an avatar upload failed, and hides the dialog when nothing failed', () => {
+    const onDismissUploadError = jest.fn();
+    const quiet = renderProfile(undefined);
+    expect(quiet.root.findByType(FeedbackDialog).props['visible']).toBe(false);
+
+    jest.mocked(useAvatarUpload).mockReturnValueOnce({ pickAndUpload: jest.fn(), isUploading: false, uploadError: 'Photo too large', onDismissUploadError });
+    const failed = renderProfile(undefined);
+
+    const dialog = failed.root.findByType(FeedbackDialog);
+    expect(dialog.props['visible']).toBe(true);
+    expect(dialog.props['message']).toBe('Photo too large');
+    act(() => (dialog.props['onPrimary'] as () => void)());
+    expect(onDismissUploadError).toHaveBeenCalledTimes(1);
   });
 });

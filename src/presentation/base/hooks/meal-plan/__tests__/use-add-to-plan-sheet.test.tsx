@@ -13,6 +13,9 @@ import { showErrorToast, showSuccessToast } from '@presentation/base/feedback/sh
 import type { AddToPlanRequest } from '@presentation/base/widgets/meal-plan/model/add-to-plan-request';
 import type { PlanRecipeChoice } from '@presentation/base/widgets/meal-plan/model/plan-recipe-choice';
 import { useAddToPlanSheet } from '@presentation/base/hooks/meal-plan/use-add-to-plan-sheet';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const today = CalendarDate.today();
 const choice = (over: Partial<PlanRecipeChoice> = {}): PlanRecipeChoice => ({ id: 'r1', name: 'Menemen', imageUrl: null, caloriesPerServing: 300, meal: MealSlot.Breakfast, ...over });

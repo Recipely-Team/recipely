@@ -86,4 +86,52 @@ describe('useInstagramConnect', () => {
     await connect();
     expect(showWarningToast).toHaveBeenCalledWith(t().instagram.tagTakenToast.replace('{h}', '@mertmutfakta'));
   });
+
+  it('shows the failure and never opens Instagram when the server cannot start the login', async () => {
+    const { instagram, hook, connect } = setup();
+    const failure = new NotFoundFailure('no login', ErrorMessageKey.instagramLinkInvalid);
+    instagram.repo.startLogin.mockResolvedValueOnce(fail(failure));
+
+    await connect();
+
+    expect(showErrorToast).toHaveBeenCalledWith(failure);
+    expect(openLogin).not.toHaveBeenCalled();
+    expect(hook.current?.phase).toBe(InstagramConnectPhase.Idle);
+  });
+
+  it('opens one login however many times Connect is pressed while it is open', async () => {
+    let close: (url: string | null) => void = () => undefined;
+    openLogin.mockImplementationOnce(() => new Promise((resolve) => { close = resolve; }));
+    const { hook } = setup();
+
+    await act(async () => {
+      hook.current?.connect();
+      hook.current?.connect();
+    });
+    expect(hook.current?.phase).toBe(InstagramConnectPhase.Waiting);
+    await act(async () => close(null));
+
+    expect(openLogin).toHaveBeenCalledTimes(1);
+  });
+
+  it('says "reconnected" when the link that was expired is linked again', async () => {
+    openLogin.mockResolvedValue('recipely://instagram-connected?status=authorized&code=c');
+    const { instagram, connect } = setup();
+    instagram.repo.getConnection.mockResolvedValue(ok(connectionOf({ status: 'expired' })));
+    await act(async () => instagram.store.getState().load());
+
+    await connect();
+
+    expect(showSuccessToast).toHaveBeenCalledWith(t().instagram.reconnectedToast);
+  });
+
+  it('warns that the handle cannot be tagged when the server calls it invalid', async () => {
+    openLogin.mockResolvedValue('recipely://instagram-connected?status=authorized&code=c');
+    const { instagram, connect } = setup();
+    instagram.repo.finalize.mockResolvedValue(ok({ connection: connectionOf(), creatorTag: CreatorTagOutcome.Invalid }));
+
+    await connect();
+
+    expect(showWarningToast).toHaveBeenCalledWith(t().instagram.tagInvalidToast);
+  });
 });

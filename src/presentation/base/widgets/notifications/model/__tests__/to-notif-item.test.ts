@@ -24,7 +24,7 @@ const importRow = (overrides: Partial<NotificationEntityProps>): NotificationEnt
     sourcePlatform: null,
     sourceHandle: null,
     read: false,
-    createdAt: new Date(),
+    createdAt: new Date('2026-06-15T12:00:00.000Z'),
     ...overrides,
   });
   if (!created.ok) throw new Error('fixture notification invalid');

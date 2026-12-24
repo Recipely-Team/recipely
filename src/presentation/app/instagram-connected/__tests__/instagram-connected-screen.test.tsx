@@ -1,5 +1,6 @@
 /* eslint-disable import/first -- jest.mock() must be hoisted above imports */
-const mockRouter = { back: jest.fn(), replace: jest.fn(), canGoBack: () => true };
+let mockCanGoBack = true;
+const mockRouter = { back: jest.fn(), replace: jest.fn(), canGoBack: () => mockCanGoBack };
 let mockParams: Record<string, string> = {};
 let mockWeb = false;
 jest.mock('expo-router', () => ({ useRouter: () => mockRouter, useLocalSearchParams: () => mockParams }));
@@ -32,6 +33,7 @@ describe('InstagramConnectedScreen', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockParams = { status: 'authorized', code: 'one-time' };
+    mockCanGoBack = true;
   });
 
   // Android routes the return link to the app as well; a cold start has no login behind it.
@@ -66,5 +68,46 @@ describe('InstagramConnectedScreen', () => {
     expect(instagram.repo.finalize).toHaveBeenCalledTimes(1);
     expect(instagram.repo.finalize).toHaveBeenCalledWith('one-time');
     expect(mockRouter.replace).toHaveBeenCalledWith('/edit-profile?section=creator');
+  });
+
+  it('on a phone with nothing to go back to, lands on the creator section of Edit profile', async () => {
+    mockWeb = false;
+    mockCanGoBack = false;
+    setup(StoreStatus.Authenticated);
+    await act(async () => undefined);
+
+    expect(mockRouter.back).not.toHaveBeenCalled();
+    expect(mockRouter.replace).toHaveBeenCalledWith('/edit-profile?section=creator');
+  });
+
+  it('on the web, a login finished while signed out says it did not finish and goes to Edit profile', async () => {
+    mockWeb = true;
+    const { instagram } = setup(StoreStatus.Unauthenticated);
+    await act(async () => undefined);
+
+    expect(instagram.repo.finalize).not.toHaveBeenCalled();
+    expect(showWarningToast).toHaveBeenCalledWith(t().instagram.loginNotFinished);
+    expect(mockRouter.replace).toHaveBeenCalledWith('/edit-profile?section=creator');
+  });
+
+  it('on the web, a refused permission says it was cancelled and never finishes a code', async () => {
+    mockWeb = true;
+    mockParams = { status: 'error', reason: 'denied' };
+    const { instagram } = setup(StoreStatus.Authenticated);
+    await act(async () => undefined);
+
+    expect(instagram.repo.finalize).not.toHaveBeenCalled();
+    expect(showWarningToast).toHaveBeenCalledWith(t().instagram.cancelled);
+    expect(mockRouter.replace).toHaveBeenCalledWith('/edit-profile?section=creator');
+  });
+
+  it('on the web, a return link without a usable code is a failed login, never a silent success', async () => {
+    mockWeb = true;
+    mockParams = { status: 'authorized' };
+    const { instagram } = setup(StoreStatus.Authenticated);
+    await act(async () => undefined);
+
+    expect(instagram.repo.finalize).not.toHaveBeenCalled();
+    expect(showWarningToast).toHaveBeenCalledWith(t().instagram.loginFailed);
   });
 });

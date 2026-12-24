@@ -6,13 +6,24 @@
 
 import { conflictingTimerIds } from '@application/timers/conflicting-timer-ids';
 import type { TimerEntry } from '@application/timers/timer-entry';
+import { pinClock } from '@core/__fixtures__/pin-clock';
+
+const NOW = new Date('2026-06-15T12:00:00.000Z');
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
 
 const makeEntry = (id: string, recipeId: string, isPaused = false): TimerEntry => ({
   id,
   recipeId,
   recipeName: 'Pasta',
   durationSeconds: 300,
-  endTimeMs: Date.now() + 300_000,
+  endTimeMs: NOW.getTime() + 300_000,
   isPaused,
   remainingMsOnPause: 0,
   completionNotifIds: [],

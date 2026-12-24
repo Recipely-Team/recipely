@@ -47,6 +47,9 @@ import type { MarkOneReadUseCase } from '@application/notifications/read/mark-on
 import type { ApplicationStores } from '@application/di/application-stores';
 import { ok } from '@core/result/result-helpers';
 import { NotificationEntity } from '@domain/notifications/notification-entity';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const COUNT = 15;
 

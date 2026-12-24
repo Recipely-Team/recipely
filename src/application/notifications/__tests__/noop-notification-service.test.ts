@@ -18,4 +18,9 @@ describe('noopNotificationService', () => {
 
     expect(() => { offOpened(); offPush(); }).not.toThrow();
   });
+
+  it('starts up and replaces reminders without doing anything', async () => {
+    await expect(noopNotificationService.init({ dismissAction: 'Close', channelName: 'Timers', timerDoneBody: 'Done', warningChannelName: 'Heads-ups', reminderChannelName: 'Reminders' })).resolves.toBeUndefined();
+    await expect(noopNotificationService.replaceReminders([])).resolves.toBeUndefined();
+  });
 });

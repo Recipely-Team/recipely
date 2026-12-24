@@ -211,22 +211,22 @@
     ],
     "coverageThreshold": {
       "global": {
-        "lines": 98,
-        "statements": 97.5,
-        "branches": 95.5,
-        "functions": 94.5
+        "lines": 99,
+        "statements": 98.5,
+        "branches": 97,
+        "functions": 96.5
       },
       "./src/domain/": {
         "lines": 100,
         "statements": 99.5,
-        "branches": 98,
+        "branches": 98.5,
         "functions": 100
       },
       "./src/application/": {
-        "lines": 99,
-        "statements": 99,
-        "branches": 97.5,
-        "functions": 98.5
+        "lines": 99.5,
+        "statements": 99.5,
+        "branches": 98.5,
+        "functions": 99
       },
       "./src/core/": {
         "lines": 100,
@@ -235,16 +235,16 @@
         "functions": 100
       },
       "./src/infrastructure/": {
-        "lines": 96.5,
-        "statements": 95,
-        "branches": 98,
-        "functions": 92.5
+        "lines": 99.5,
+        "statements": 99.5,
+        "branches": 98.5,
+        "functions": 99
       },
       "./src/presentation/": {
-        "lines": 97.5,
-        "statements": 97,
-        "branches": 94.5,
-        "functions": 92
+        "lines": 98.5,
+        "statements": 98,
+        "branches": 96.5,
+        "functions": 94.5
       }
     }
   },

@@ -84,3 +84,10 @@ describe('Nutrients.macroCalories with unknown macros', () => {
     expect(n(100, 10).macroCalories).toBe(40);
   });
 });
+
+describe('Nutrients.macroCalories when only one macro is known', () => {
+  it('weighs each known macro by its own factor, whichever one it is', () => {
+    expect(n(100, null, 10, null).macroCalories).toBe(40);
+    expect(n(100, null, null, 10).macroCalories).toBe(90);
+  });
+});

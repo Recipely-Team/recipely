@@ -44,6 +44,7 @@ const SHRUNK = 'file://shrunk.jpg';
 
 beforeEach(() => {
   jest.clearAllMocks();
+  toastStore.getState().clear();
   mockCameraPermission.mockResolvedValue({ granted: true });
   mockLibraryPermission.mockResolvedValue({ granted: true });
   mockLaunchCamera.mockResolvedValue({ canceled: false, assets: [CAPTURE] });
@@ -146,5 +147,54 @@ describe('useMediaPick', () => {
 
     show.mockRestore();
     openSettings.mockRestore();
+  });
+
+  it('adds nothing and says nothing when the camera is closed without taking a photo', async () => {
+    mockAsk.mockResolvedValue(PickSource.Camera);
+    mockLaunchCamera.mockResolvedValue({ canceled: true, assets: [] });
+    const onAdd = jest.fn();
+    const onSkip = jest.fn();
+
+    await pick(onAdd, onSkip);
+
+    expect(onAdd).not.toHaveBeenCalled();
+    expect(onSkip).not.toHaveBeenCalled();
+    expect(toastStore.getState().toasts).toHaveLength(0);
+  });
+
+  it('adds nothing, but still reports the skipped files, when every picked file is over the cap', async () => {
+    mockAsk.mockResolvedValue(PickSource.Library);
+    const huge = { uri: 'file://huge.jpg', width: 8000, height: 6000, fileSize: 40 * 1024 * 1024 };
+    mockLaunchLibrary.mockResolvedValue({ canceled: false, assets: [huge, huge] });
+    const onAdd = jest.fn();
+    const onSkip = jest.fn();
+
+    await pick(onAdd, onSkip);
+
+    expect(onAdd).not.toHaveBeenCalled();
+    expect(onSkip).toHaveBeenCalledWith(2);
+  });
+
+  it('ignores a second tap while the first pick is still in flight', async () => {
+    let finishAsking: (source: string) => void = () => undefined;
+    mockAsk.mockImplementationOnce(() => new Promise((resolve) => { finishAsking = resolve; }));
+    let add!: () => Promise<void>;
+    const Probe = (): null => {
+      add = useMediaPick(jest.fn());
+      return null;
+    };
+    renderComponent(<Probe />);
+
+    let first!: Promise<void>;
+    await act(async () => {
+      first = add();
+      await add();
+    });
+    finishAsking(PickSource.Camera);
+    await act(async () => {
+      await first;
+    });
+
+    expect(mockAsk).toHaveBeenCalledTimes(1);
   });
 });

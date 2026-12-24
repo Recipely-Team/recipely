@@ -3,7 +3,7 @@ import { blockedPersonOf } from '@domain/blocks/__fixtures__/blocked-person-of';
 
 describe('BlockedPersonEntity', () => {
   it('returns ValidationFailure when the id is blank', () => {
-    const result = BlockedPersonEntity.create({ id: ' ', displayName: 'Marco', photoUrl: null, blockedAt: new Date() });
+    const result = BlockedPersonEntity.create({ id: ' ', displayName: 'Marco', photoUrl: null, blockedAt: new Date('2026-06-15T12:00:00.000Z') });
 
     expect(!result.ok && result.failure.field).toBe('id');
   });

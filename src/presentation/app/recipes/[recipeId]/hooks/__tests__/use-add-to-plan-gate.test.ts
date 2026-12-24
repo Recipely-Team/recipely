@@ -13,6 +13,18 @@ import type { ApplicationStores } from '@application/di/application-stores';
 import { RoutePaths } from '@presentation/base/constants';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { useAddToPlan } from '@presentation/app/recipes/[recipeId]/hooks/use-add-to-plan';
+import { pinClock } from '@core/__fixtures__/pin-clock';
+
+const NOW = new Date(2026, 5, 15, 12);
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
+
 
 const mount = (recipe = recipeEntityOf({ id: 'soup', name: 'Mercimek Çorbası', category: 'SOUP' }), enabled: boolean | null = true) => {
   const checkEnabled = jest.fn(async () => undefined);
@@ -44,7 +56,7 @@ describe('useAddToPlan', () => {
 
     expect(hook.current.request).toMatchObject({
       recipe: { id: 'soup', name: 'Mercimek Çorbası', imageUrl: 'https://img/soup.jpg', caloriesPerServing: 180 },
-      date: CalendarDate.today(),
+      date: CalendarDate.of(2026, 6, 15),
       meal: null,
     });
   });
