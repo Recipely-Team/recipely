@@ -39,6 +39,9 @@ import { PlanEmptyWeek } from '@presentation/app/diary/body/plan/plan-empty-week
 import { PlanWeekBar } from '@presentation/app/diary/body/plan/plan-week-bar';
 import { PlanMyWeekButton } from '@presentation/app/diary/body/plan/plan-my-week-button';
 import { AddToPlanSheet } from '@presentation/base/widgets/meal-plan/add-to-plan-sheet';
+import { PlanDaySection } from '@presentation/app/diary/body/plan/plan-day-section';
+import { MealActionsSheet } from '@presentation/app/diary/sheets/plan/meal-actions-sheet';
+import { MoveMealSheet } from '@presentation/app/diary/sheets/plan/move-meal-sheet';
 import { WeekMenuSheet } from '@presentation/app/diary/sheets/plan/week-menu-sheet';
 import { PlanShoppingSheet } from '@presentation/app/diary/sheets/plan/plan-shopping-sheet';
 import { ConfirmSheet } from '@presentation/base/widgets/sheets/confirm-sheet';
@@ -287,6 +290,24 @@ describe('PlanView', () => {
       expect(root.findByType(PlanShoppingSheet).props['visible']).toBe(false);
       call(root.findByType(PlanShopBar).props['onPress']);
       expect(root.findByType(PlanShoppingSheet).props['visible']).toBe(true);
+    });
+
+    it('opens the meal actions for the meal whose options were tapped, moves it from there, and closes', () => {
+      const entry = mealPlanEntryOf({ id: 'e-7', date: '2026-10-12' });
+      const { root } = renderComponent(<PlanView {...props({ kind: PlanViewKind.Week, week: MealPlanWeek.of(monday, [entry]) })} />, stores());
+      expect(root.findByType(MealActionsSheet).props['entry']).toBeNull();
+      expect(root.findByType(MoveMealSheet).props['entry']).toBeNull();
+
+      call(root.findByType(PlanDaySection).props['onOptions'], entry);
+      expect((root.findByType(MealActionsSheet).props['entry'] as { id: string }).id).toBe('e-7');
+      expect(root.findByType(MoveMealSheet).props['entry']).toBeNull();
+
+      call(root.findByType(MealActionsSheet).props['onMove'], entry);
+      expect(root.findByType(MealActionsSheet).props['entry']).toBeNull();
+      expect((root.findByType(MoveMealSheet).props['entry'] as { id: string }).id).toBe('e-7');
+
+      call(root.findByType(MoveMealSheet).props['onClose']);
+      expect(root.findByType(MoveMealSheet).props['entry']).toBeNull();
     });
   });
 });
