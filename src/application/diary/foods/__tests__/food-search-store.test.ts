@@ -125,3 +125,18 @@ describe('foodSearchStore', () => {
     expect(saved.status === StoreStatus.Loaded && saved.moreFailure).not.toBeNull();
   });
 });
+
+describe('foodSearchStore: more products', () => {
+  it('asks for the next page of products for the same query and appends it once', async () => {
+    const { repo, store } = setup();
+    repo.search.mockResolvedValue(ok({ ...results('ayran'), products: pageOf([productOf({ foodVariantId: 'v1' })], 1, 16, 8) }));
+    await store.getState().search('ayran');
+    repo.searchProducts.mockResolvedValue(ok(pageOf([productOf({ foodVariantId: 'v1' }), productOf({ foodVariantId: 'v2' })], 2, 16, 8)));
+
+    await store.getState().loadMore(FoodSearchGroup.Products);
+
+    expect(repo.searchProducts).toHaveBeenCalledWith('ayran', 2, 8);
+    const products = store.getState().products;
+    expect(products.status === StoreStatus.Loaded && products.items).toHaveLength(2);
+  });
+});

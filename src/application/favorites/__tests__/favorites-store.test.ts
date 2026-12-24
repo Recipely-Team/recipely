@@ -72,3 +72,18 @@ describe('favoritesStore — one guard per recipe', () => {
     expect(s.store.getState().isLoading).toBe(false);
   });
 });
+
+describe('favoritesStore when the request throws', () => {
+  it.each([
+    ['an Error', new Error('socket hang up'), 'socket hang up'],
+    ['a bare string', 'boom', 'boom'],
+  ])('answers an unknown failure for %s and leaves the saved set alone', async (_name, thrown, message) => {
+    const s = setup(ok(undefined));
+    (s.add.execute as jest.Mock).mockRejectedValue(thrown);
+
+    const failure = await s.store.getState().addFavorite('r1');
+
+    expect(failure).toMatchObject({ code: 'unknown', message });
+    expect(s.addLocal).not.toHaveBeenCalled();
+  });
+});
