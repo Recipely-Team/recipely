@@ -129,4 +129,54 @@ describe('AppAttestAttestor', () => {
 
     expect(store.values.get(APP_ATTEST_KEY_STORAGE_KEY)).toBe('newer-key');
   });
+
+  it('sends no proof, and registers nothing, when the secure store cannot be read', async () => {
+    const store = memoryStore();
+    store.getItem = () => Promise.resolve(fail(new NetworkFailure('keychain locked')));
+    const repo = repository();
+
+    expect(await new AppAttestAttestor(store, repo).headersFor('b')).toBeNull();
+    expect(repo.fetchChallenge).not.toHaveBeenCalled();
+  });
+
+  it('sends no proof when the backend cannot issue a challenge', async () => {
+    const repo = repository();
+    repo.fetchChallenge.mockResolvedValue(fail(new NetworkFailure('offline')));
+
+    expect(await new AppAttestAttestor(memoryStore(), repo).headersFor('b')).toBeNull();
+    expect(generateKey).not.toHaveBeenCalled();
+  });
+
+  it('sends no proof when Apple refuses to attest the key (the native call throws)', async () => {
+    attestKey.mockRejectedValue(new Error('attestation refused'));
+    const store = memoryStore();
+
+    expect(await new AppAttestAttestor(store, repository()).headersFor('b')).toBeNull();
+    expect(store.values.has(APP_ATTEST_KEY_STORAGE_KEY)).toBe(false);
+  });
+
+  it('does not use a key it could not save, so it never signs with an id it would forget on relaunch', async () => {
+    const store = memoryStore();
+    store.setItem = () => Promise.resolve(fail(new NetworkFailure('disk full')));
+
+    expect(await new AppAttestAttestor(store, repository()).headersFor('b')).toBeNull();
+  });
+
+  it('keeps the stored key and answers null on an assertion failure that is not a lost key', async () => {
+    const store = memoryStore({ [APP_ATTEST_KEY_STORAGE_KEY]: 'stored-key' });
+    assert.mockRejectedValueOnce(new Error('transient'));
+
+    expect(await new AppAttestAttestor(store, repository()).headersFor('b')).toBeNull();
+    expect(store.values.get(APP_ATTEST_KEY_STORAGE_KEY)).toBe('stored-key');
+  });
+
+  it('does not forget a key that was replaced while its failure was in flight', async () => {
+    const store = memoryStore({ [APP_ATTEST_KEY_STORAGE_KEY]: 'current-key' });
+    const attestor = new AppAttestAttestor(store, repository());
+    await attestor.headersFor('b');
+
+    await (attestor as unknown as { forgetKey(lost: string): Promise<void> }).forgetKey('some-older-key');
+
+    expect(store.values.get(APP_ATTEST_KEY_STORAGE_KEY)).toBe('current-key');
+  });
 });

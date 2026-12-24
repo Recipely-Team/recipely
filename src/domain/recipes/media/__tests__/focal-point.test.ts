@@ -26,3 +26,11 @@ describe('FocalPoint', () => {
     expect(a.value.equals(c.value)).toBe(false);
   });
 });
+
+describe('FocalPoint text form', () => {
+  it('reads as "x,y"', () => {
+    const p = FocalPoint.create(0.3, 0.4);
+
+    expect(p.ok && p.value.toString()).toBe('0.3,0.4');
+  });
+});

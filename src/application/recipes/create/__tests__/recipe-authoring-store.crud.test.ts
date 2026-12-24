@@ -1,3 +1,4 @@
+import { StoreStatus } from '@application/store/store-status';
 import { RecipeOrigin } from '@domain/recipes/provenance/recipe-origin';
 import type { CreateRecipeUseCase } from "@application/recipes/create/create-recipe-use-case";
 import type { DeleteRecipeUseCase } from "@application/recipes/delete/delete-recipe-use-case";
@@ -176,5 +177,16 @@ describe("recipeAuthoringStore CRUD", () => {
     expect(store.getState().localRecipes.map((r) => r.id)).toEqual(["r-stays"]);
     expect(mineRemoved).not.toHaveBeenCalled();
     expect(recipeListStoreRemove).not.toHaveBeenCalled();
+  });
+});
+
+describe("recipeAuthoringStore resets", () => {
+  it("returns the delete state to idle after a failed delete, so the next try starts clean", async () => {
+    const { store } = makeStore({ deleteRecipeUseCase: { execute: () => Promise.resolve(fail(new UnknownFailure("nope"))) } as unknown as DeleteRecipeUseCase });
+    await store.getState().deleteRecipe("r1");
+
+    store.getState().resetDeleteState();
+
+    expect(store.getState().deleteState.status).toBe(StoreStatus.Idle);
   });
 });

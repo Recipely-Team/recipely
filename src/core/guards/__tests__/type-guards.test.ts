@@ -1,4 +1,4 @@
-import { isObject, isString, isNonEmptyString, isBlank, hasKey, optional } from '@core/guards/type-guards';
+import { isFormData, isList, isObject, isString, isNonEmptyString, isBlank, hasKey, optional } from '@core/guards/type-guards';
 
 /**
  * These narrow values the app did not create — response bodies, decoded JWT
@@ -80,5 +80,28 @@ describe('optional', () => {
 
   it('includes the key when there is a value', () => {
     expect(optional('bio', 'cook')).toEqual({ bio: 'cook' });
+  });
+});
+
+describe('isFormData and isList', () => {
+  it('recognises a multipart body and nothing that merely looks like one', () => {
+    expect([isFormData(new FormData()), isFormData({}), isFormData(null)]).toEqual([true, false, false]);
+  });
+
+  describe('where the runtime has no FormData global', () => {
+    const original = globalThis.FormData;
+    afterEach(() => {
+      globalThis.FormData = original;
+    });
+
+    it('answers false rather than throwing', () => {
+      Reflect.deleteProperty(globalThis, 'FormData');
+
+      expect(isFormData({})).toBe(false);
+    });
+  });
+
+  it('is true only for arrays', () => {
+    expect([isList([1]), isList(null), isList(undefined)]).toEqual([true, false, false]);
   });
 });

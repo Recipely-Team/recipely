@@ -58,3 +58,17 @@ describe('configureFeedbackStore', () => {
     expect(await store.getState().submit(INPUT)).toBeNull();
   });
 });
+
+describe('configureFeedbackStore when the use case throws', () => {
+  it.each([
+    ['an Error', new Error('socket hang up'), 'socket hang up'],
+    ['a bare string', 'boom', 'boom'],
+  ])('answers an unknown failure carrying the message when it throws %s, and stops submitting', async (_name, thrown, message) => {
+    const store = makeStore(jest.fn().mockRejectedValue(thrown));
+
+    const failure = await store.getState().submit(INPUT);
+
+    expect(failure).toMatchObject({ code: 'unknown', message });
+    expect(store.getState().isSubmitting).toBe(false);
+  });
+});

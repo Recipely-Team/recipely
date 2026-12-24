@@ -37,3 +37,11 @@ describe('ImageCredit', () => {
     expect(a.value.equals(c.value)).toBe(false);
   });
 });
+
+describe('ImageCredit text form', () => {
+  it('reads as "author licence", the line printed under a photo', () => {
+    const credit = ImageCredit.create('Jane Doe', 'CC-BY-4.0', URL);
+
+    expect(credit.ok && credit.value.toString()).toBe('Jane Doe CC-BY-4.0');
+  });
+});

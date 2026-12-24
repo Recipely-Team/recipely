@@ -2,6 +2,7 @@
  * The persistent web header: the right tab is active for the route, guests are
  * sent to the sign-in sheet instead of account pages, and badges follow the stores.
  */
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { createStore } from 'zustand/vanilla';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { RoutePaths } from '@presentation/base/constants';
@@ -163,15 +164,22 @@ describe('WebHeader', () => {
     expect(empty.root.findAll((n) => n.props['accessibilityLabel'] === t().common.clear)).toHaveLength(0);
   });
 
-  it('dims pressed controls and styles hovered tabs', () => {
+  it('dims every pressed action control and only hovered tabs react to hover', () => {
     const { root } = renderComponent(<WebHeader />, storesOf(null));
+    const opacityOf = (style: unknown): unknown => StyleSheet.flatten(style as StyleProp<ViewStyle>)?.opacity;
 
-    const pressed = resolvePressStyles(root, { pressed: true });
-    const hovered = resolvePressStyles(root, { hovered: true });
+    const idle = resolvePressStyles(root, {}).map(opacityOf);
+    const pressed = resolvePressStyles(root, { pressed: true }).map(opacityOf);
+    const hovered = resolvePressStyles(root, { hovered: true }).map(opacityOf);
 
-    expect(pressed.length).toBeGreaterThan(5);
-    expect(JSON.stringify(pressed)).toContain(String(opacities.pressedSubtle));
-    expect(JSON.stringify(hovered)).not.toBe(JSON.stringify(resolvePressStyles(root, {})));
+    const changedBy = (state: unknown[]): unknown[] => state.filter((opacity, index) => opacity !== idle[index]);
+    const dimmed = [opacities.pressedSubtle, opacities.pressedStrong];
+
+    expect(idle).not.toContain(opacities.pressedSubtle);
+    expect(changedBy(pressed)).not.toHaveLength(0);
+    expect(changedBy(pressed).every((opacity) => dimmed.includes(opacity as number))).toBe(true);
+    expect(changedBy(hovered)).not.toHaveLength(0);
+    expect(changedBy(hovered).every((opacity) => opacity === opacities.pressedSubtle)).toBe(true);
   });
 
   it('draws the cart as selected while the shopping list is open', () => {

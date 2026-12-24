@@ -43,6 +43,7 @@ jest.mock('@infrastructure/firebase/analytics-service', () => ({
   analyticsService: { logEvent: jest.fn(async () => undefined) },
 }));
 
+import { setDevFlag } from '@infrastructure/diagnostics/__fixtures__/set-dev-flag';
 import { readDeviceProfile } from '@infrastructure/device/device-profile';
 import { reportDeviceProfile } from '@infrastructure/device/report-device-profile';
 import { setCrashAttributes } from '@infrastructure/firebase/crashlytics-service';
@@ -52,6 +53,10 @@ import { AnalyticsEvent } from '@infrastructure/constants/analytics/analytics-ev
 describe('the device profile', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  afterEach(() => {
+    setDevFlag(true);
   });
 
   it('reads the build that a binary cannot change, not just the version', () => {
@@ -104,5 +109,23 @@ describe('the device profile', () => {
       AnalyticsEvent.deviceProfile,
       expect.objectContaining({ locale: 'tr-TR' }),
     );
+  });
+
+  it('prints the profile in development only', () => {
+    const log = jest.spyOn(console, 'log').mockImplementation(() => undefined);
+    reportDeviceProfile();
+    expect(log).toHaveBeenCalledTimes(1);
+    setDevFlag(false);
+    reportDeviceProfile();
+    expect(log).toHaveBeenCalledTimes(1);
+    log.mockRestore();
+  });
+
+  it('never lets a failing crash reporter take the launch down', () => {
+    jest.mocked(setCrashAttributes).mockImplementationOnce(() => {
+      throw new Error('crashlytics unavailable');
+    });
+
+    expect(() => reportDeviceProfile()).not.toThrow();
   });
 });

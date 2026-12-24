@@ -1,3 +1,5 @@
+import { fail, ok } from '@core/result/result-helpers';
+import { UnknownFailure } from '@core/failure';
 /**
  * Timer store unit tests.
  */
@@ -181,5 +183,20 @@ describe('timerStore', () => {
       await timerStore.getState().hydrate();
       expect(Object.keys(timerStore.getState().timers)).toHaveLength(5);
     });
+  });
+});
+
+describe('timerStore when the saved timers cannot be read', () => {
+  beforeEach(resetAll);
+
+  it('starts with no timers and is ready, instead of waiting forever', async () => {
+    container.register(TOKENS.PreferenceStore, () => ({
+      get: async () => fail(new UnknownFailure('storage down')),
+      set: async () => ok(undefined),
+    }));
+
+    await timerStore.getState().hydrate();
+
+    expect(timerStore.getState()).toMatchObject({ timers: {}, hydrated: true });
   });
 });

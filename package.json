@@ -158,7 +158,8 @@
           "<rootDir>/src/presentation/base/widgets/head/__tests__/page-title.test.tsx",
           "<rootDir>/public/about/__tests__/landing-language.test.ts",
           "<rootDir>/src/presentation/base/hooks/lifecycle/__tests__/use-today.hydration.test.tsx",
-          "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx"
+          "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx",
+          "<rootDir>/src/presentation/base/widgets/inputs/__tests__/auto-grow-text-input.web.test.tsx"
         ]
       },
       {
@@ -194,7 +195,8 @@
           "<rootDir>/src/presentation/base/widgets/head/__tests__/page-title.test.tsx",
           "<rootDir>/public/about/__tests__/landing-language.test.ts",
           "<rootDir>/src/presentation/base/hooks/lifecycle/__tests__/use-today.hydration.test.tsx",
-          "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx"
+          "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx",
+          "<rootDir>/src/presentation/base/widgets/inputs/__tests__/auto-grow-text-input.web.test.tsx"
         ]
       }
     ],
@@ -209,40 +211,40 @@
     ],
     "coverageThreshold": {
       "global": {
-        "lines": 89.5,
-        "statements": 88,
-        "branches": 79,
-        "functions": 83.5
+        "lines": 98,
+        "statements": 97.5,
+        "branches": 95.5,
+        "functions": 94.5
       },
       "./src/domain/": {
-        "lines": 99,
-        "statements": 98.5,
-        "branches": 96,
-        "functions": 98
+        "lines": 100,
+        "statements": 99.5,
+        "branches": 98,
+        "functions": 100
       },
       "./src/application/": {
         "lines": 99,
-        "statements": 98.5,
-        "branches": 95.5,
-        "functions": 97.5
+        "statements": 99,
+        "branches": 97.5,
+        "functions": 98.5
       },
       "./src/core/": {
-        "lines": 96.5,
-        "statements": 96.5,
+        "lines": 100,
+        "statements": 100,
         "branches": 100,
-        "functions": 94
+        "functions": 100
       },
       "./src/infrastructure/": {
-        "lines": 90,
-        "statements": 86,
-        "branches": 83,
-        "functions": 84
+        "lines": 96.5,
+        "statements": 95,
+        "branches": 98,
+        "functions": 92.5
       },
       "./src/presentation/": {
-        "lines": 86.5,
-        "statements": 85,
-        "branches": 74,
-        "functions": 75.5
+        "lines": 97.5,
+        "statements": 97,
+        "branches": 94.5,
+        "functions": 92
       }
     }
   },

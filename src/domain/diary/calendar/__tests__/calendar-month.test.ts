@@ -36,3 +36,9 @@ describe('CalendarMonth', () => {
     expect(month('2026-10').isAfter(month('2026-09'))).toBe(true);
   });
 });
+
+describe('CalendarMonth ordering', () => {
+  it('says which month comes first', () => {
+    expect([month('2026-08').isBefore(month('2026-09')), month('2026-09').isBefore(month('2026-08')), month('2026-09').isBefore(month('2026-09'))]).toEqual([true, false, false]);
+  });
+});

@@ -7,6 +7,8 @@ import type { RecipeListItemDto } from '@infrastructure/recipes/dtos/recipe-list
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';
 import { Difficulty } from '@domain/recipes/difficulty';
+import { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';
+import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 
 const recipe = (id: string, name: string): RecipeListItemDto => ({
   id, name, image: '', cuisine: CuisineKey.Italian, category: RecipeCategory.Dinner, difficulty: Difficulty.Easy,
@@ -51,5 +53,41 @@ describe('FavoritesRepository', () => {
     expect(await repo.addFavorite('r1')).toEqual(fail(failure));
     expect(await repo.removeFavorite('r1')).toEqual(fail(failure));
     expect(await repo.listFavorites()).toEqual(fail(failure));
+  });
+
+  describe('with a first-page cache', () => {
+    const memoryKv = (): KeyValueStoreInterface => {
+      const data = new Map<string, string>();
+      return {
+        getItem: async (key) => ok(data.get(key) ?? null),
+        setItem: async (key, value) => { data.set(key, value); return ok(undefined); },
+        removeItem: async (key) => { data.delete(key); return ok(undefined); },
+      };
+    };
+    const page = (items: RecipeListItemDto[], number = 1) => ({ items, total: items.length, page: number, pageSize: 50, hasMore: false });
+    const withCache = (get: jest.Mock) =>
+      new FavoritesRepository({ get } as unknown as AxiosHttpClient, new FirstPageCache<RecipeListItemDto>(memoryKv(), 'favorites'));
+
+    it('opens Saved offline on the first page it showed last time', async () => {
+      const get = jest.fn().mockResolvedValueOnce(ok(page([recipe('a', 'Soup')]))).mockResolvedValueOnce(fail(new NetworkFailure('offline')));
+      const repo = withCache(get);
+
+      await repo.listFavorites();
+      await new Promise((resolve) => setImmediate(resolve));
+      const offline = await repo.listFavorites();
+
+      expect(offline.ok && offline.value.items.map((r) => r.id)).toEqual(['a']);
+    });
+
+    it('never answers a later page from the first-page cache', async () => {
+      const get = jest.fn().mockResolvedValueOnce(ok(page([recipe('a', 'Soup')]))).mockResolvedValueOnce(fail(new NetworkFailure('offline')));
+      const repo = withCache(get);
+
+      await repo.listFavorites(1);
+      await new Promise((resolve) => setImmediate(resolve));
+      const second = await repo.listFavorites(2);
+
+      expect(second.ok).toBe(false);
+    });
   });
 });

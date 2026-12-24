@@ -1,3 +1,5 @@
+import { fail, ok } from '@core/result/result-helpers';
+import { UnknownFailure } from '@core/failure';
 /**
  * Onboarding store unit tests — the device-scoped "don't show again" gate.
  */
@@ -64,5 +66,20 @@ describe('onboardingStore', () => {
       await onboardingStore.getState().dismiss();
       expect(onboardingStore.getState().dismissed).toBe(true);
     });
+  });
+});
+
+describe('onboardingStore when the marker cannot be read', () => {
+  beforeEach(resetAll);
+
+  it('shows onboarding rather than assuming it was seen', async () => {
+    container.register(TOKENS.PreferenceStore, () => ({
+      get: async () => fail(new UnknownFailure('storage down')),
+      set: async () => ok(undefined),
+    }));
+
+    await onboardingStore.getState().hydrate();
+
+    expect(onboardingStore.getState()).toMatchObject({ hydrated: true, dismissed: false });
   });
 });

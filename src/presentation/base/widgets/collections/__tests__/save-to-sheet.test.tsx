@@ -159,3 +159,51 @@ describe('SaveToSheet', () => {
     expect(saveToStore.getState().close).toHaveBeenCalled();
   });
 });
+
+describe('SaveToSheet — the list while it loads, fails or pages', () => {
+  const renderWith = async (overrides: Partial<SaveToStore>) => {
+    const saveToStore = create<SaveToStore>((_set, _get) => ({ ...storeOf(true).getState(), ...overrides }));
+    const { root } = renderComponent(<SaveToSheet />, { saveToStore } as unknown as Partial<ApplicationStores>);
+    await act(async () => undefined);
+    return { root, saveToStore };
+  };
+  const loaded = { status: StoreStatus.Loaded, items: choices, page: 1, total: 5, hasMore: true, isLoadingMore: false, moreFailure: null } as const;
+
+  it('shows only the locked Saved row while the collections are loading', async () => {
+    const { root } = await renderWith({ choices: { status: StoreStatus.Loading } as SaveToStore['choices'] });
+
+    expect(checkboxNames(root)).toHaveLength(1);
+  });
+
+  it('offers a retry when the collections failed to load, and reopens for this recipe', async () => {
+    const { root, saveToStore } = await renderWith({ choices: { status: StoreStatus.Error, failure: new UnknownFailure('x') } as SaveToStore['choices'] });
+
+    await press(pressableWithText(root, tr.errors.retry));
+
+    expect(saveToStore.getState().open).toHaveBeenCalledWith('r-1');
+  });
+
+  it('asks for the next page at the end of the list and retries a failed page', async () => {
+    const { root, saveToStore } = await renderWith({ choices: { ...loaded, moreFailure: new UnknownFailure('x') } as SaveToStore['choices'] });
+
+    const list = root.find((n) => typeof n.props['onEndReached'] === 'function');
+    await act(async () => (list.props['onEndReached'] as () => void)());
+    await press(pressableWithText(root, tr.errors.retry));
+
+    expect(saveToStore.getState().loadMore).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the name form open with the failure when the collection could not be made', async () => {
+    const { root, saveToStore } = await renderWith({ createAndFile: jest.fn(async () => ({ ok: false, failure: new UnknownFailure('x') })) as unknown as SaveToStore['createAndFile'] });
+
+    await press(actionRow(root, tr.collections.newCollection));
+    const field = root.find((n) => n.props['accessibilityLabel'] === tr.collections.nameLabel && typeof n.props['onChangeText'] === 'function');
+    act(() => (field.props['onChangeText'] as (text: string) => void)('Desserts'));
+    await press(pressableWithText(root, tr.collections.create));
+
+    expect(saveToStore.getState().createAndFile).toHaveBeenCalledWith('Desserts');
+    expect(textContent(root)).toContain(tr.collections.newCollection);
+    expect(checkboxNames(root)).toHaveLength(0);
+  });
+});
+

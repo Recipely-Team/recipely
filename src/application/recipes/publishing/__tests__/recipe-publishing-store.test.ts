@@ -90,3 +90,35 @@ describe('recipe publishing store', () => {
     expect(entry?.status === StoreStatus.Loaded ? entry.recipe.name : null).toBe('Menemen, my way');
   });
 });
+
+describe('recipe publishing store: what is not cached or refused', () => {
+  it('publishes a recipe the detail screen never loaded without inventing a cache entry', async () => {
+    const { store, recipeDetailStore } = harness({ publishRecipeResult: ok({ isPublished: true, moderationStatus: 'approved' }) });
+
+    const failure = await store.getState().publish(RECIPE_ID);
+
+    expect(failure).toBeNull();
+    expect(recipeDetailStore.getState().byId[RECIPE_ID]).toBeUndefined();
+  });
+
+  it('hands back an edit the server refused, leaves the cached recipe as it was and stops being busy', async () => {
+    const refusal = new ConflictFailure('conflict');
+    const { store, recipeDetailStore } = harness({ updateRecipeResult: fail(refusal) });
+    await recipeDetailStore.getState().load(RECIPE_ID);
+
+    const failure = await store.getState().edit(RECIPE_ID, { name: { tr: 'x' } });
+
+    expect(failure).toBe(refusal);
+    expect(store.getState().isBusy).toBe(false);
+  });
+
+  it('does not reload for a refusal that is not about copyright', async () => {
+    const { store, recipeDetailStore, repo } = harness({ publishRecipeResult: fail(new ConflictFailure('other')) });
+    await recipeDetailStore.getState().load(RECIPE_ID);
+    const load = jest.spyOn(repo, 'getRecipe');
+
+    await store.getState().publish(RECIPE_ID);
+
+    expect(load).not.toHaveBeenCalled();
+  });
+});

@@ -181,6 +181,14 @@ describe("AdsService", () => {
     expect(mockInitialize).toHaveBeenCalledTimes(1);
   });
 
+  it("stays retryable when the flow fails and the stored consent cannot be read either", async () => {
+    mockGatherConsent.mockRejectedValue(new Error("offline"));
+    mockGetConsentInfo.mockRejectedValue(new Error("sdk unavailable"));
+
+    await expect(new AdsService().prepare()).resolves.toBe(false);
+    expect(mockInitialize).not.toHaveBeenCalled();
+  });
+
   // The other half of the same distinction: a refusal the flow actually
   // RETURNED is an answer, so it is cached — re-running a form the user just
   // dismissed on every slot mount would be the worse bug.

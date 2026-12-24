@@ -27,6 +27,7 @@ import type { UiFilters } from '@presentation/app/recipes/model/filtering/ui-fil
 import { emptyFilters } from '@presentation/app/recipes/model/filtering/ui-filter-defaults';
 import type { TaxonomyStore } from '@application/recipes/taxonomy/taxonomy-store-contract';
 import { CUISINE_KEY_VALUES } from '@domain/recipes/taxonomy/cuisine-key';
+import { RECIPE_CATEGORY_VALUES } from '@domain/recipes/taxonomy/recipe-category';
 import { DIFFICULTY_VALUES } from '@domain/recipes/difficulty';
 import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
 import { t } from '@presentation/i18n';
@@ -203,5 +204,36 @@ describe('WebFilterModal', () => {
     for (const value of DIFFICULTY_VALUES) {
       expect(texts).toContain(difficultyLabel(t(), value));
     }
+  });
+
+  it('toggles a category when its chip is tapped', () => {
+    const firstCategory = RECIPE_CATEGORY_VALUES[0];
+    const { root, handlers } = renderModal({ visible: true });
+
+    pressByLabel(root, (t().categoryNames as Record<string, string>)[firstCategory!] ?? firstCategory!);
+
+    expect(handlers.onToggleCategory).toHaveBeenCalledWith(firstCategory);
+  });
+
+  it('toggles a difficulty when its chip is tapped', () => {
+    const { root, handlers } = renderModal({ visible: true });
+
+    pressByLabel(root, difficultyLabel(t(), DIFFICULTY_VALUES[1]!));
+
+    expect(handlers.onToggleDifficulty).toHaveBeenCalledWith(DIFFICULTY_VALUES[1]);
+  });
+
+  it('sets the maximum time from a time chip, and Any means no limit', () => {
+    const { root, handlers } = renderModal({ visible: true });
+
+    pressByLabel(root, t().recipes.any);
+
+    expect(handlers.onSetMaxTime).toHaveBeenCalledWith(0);
+  });
+
+  it('offers no Clear button while no filter is active', () => {
+    const { root } = renderModal({ visible: true, hasActiveFilters: false });
+
+    expect(buttonsByLabel(root, t().recipes.clearFilters)).toHaveLength(0);
   });
 });

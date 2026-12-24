@@ -118,3 +118,19 @@ describe('AssistantHeartbeat', () => {
     expect(events.onUsage).not.toHaveBeenCalled();
   });
 });
+
+describe('AssistantHeartbeat with an unreadable report', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('still shows the report but neither warns nor ends the session on a budget it cannot read', async () => {
+    const events = listener();
+    const heartbeat = new AssistantHeartbeat(tokensReporting([{ remainingSeconds: Number.NaN, isUnlimited: false }]), events);
+
+    heartbeat.start();
+    await tick();
+
+    expect([events.onUsage.mock.calls.length, events.onExhausted.mock.calls.length, events.onNearlyOut.mock.calls.length]).toEqual([1, 0, 0]);
+    heartbeat.stop();
+  });
+});

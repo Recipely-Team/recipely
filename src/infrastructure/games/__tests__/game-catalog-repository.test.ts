@@ -29,4 +29,20 @@ describe('GameCatalogRepository', () => {
     const failure = new NetworkFailure('offline');
     expect(await repoAnswering(Promise.resolve(fail(failure))).repo.list()).toEqual(fail(failure));
   });
+
+  it('reads a missing blurb or kind as empty text instead of dropping the game', async () => {
+    const { repo } = repoAnswering(Promise.resolve(ok({ games: [{ ...row, blurb: undefined, kind: 42 }] })));
+
+    expect(await repo.list()).toEqual(ok([{ ...row, blurb: '', kind: '' }]));
+  });
+
+  it.each([
+    ['a cover that is not https', { coverUrl: 'http://cdn.example/cover.jpg' }],
+    ['an empty name', { name: '' }],
+    ['a missing url', { url: undefined }],
+  ])('drops a game with %s', async (_name, overrides) => {
+    const { repo } = repoAnswering(Promise.resolve(ok({ games: [{ ...row, ...overrides }] })));
+
+    expect(await repo.list()).toEqual(ok([]));
+  });
 });

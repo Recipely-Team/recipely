@@ -1,3 +1,7 @@
+import { RecentFoodKind } from '@domain/diary/foods/search/recent-food-kind';
+import type { RecentFoodType } from '@domain/diary/foods/search/recent-food';
+import { nutrientsOf } from '@domain/diary/__fixtures__/nutrients-of';
+import { LoggableFood } from '@domain/diary/entry/loggable-food';
 import { NetworkFailure, type Failure } from '@core/failure';
 import { fail, ok } from '@core/result/result-helpers';
 import type { Result } from '@core/result/result';
@@ -82,5 +86,26 @@ describe('food catalog store: paging and failures', () => {
     expect(store.getState().category).toBeNull();
     expect(store.getState().products.status).toBe(StoreStatus.Idle);
     expect(store.getState().recent.status).toBe(StoreStatus.Idle);
+  });
+});
+
+describe('food catalog store: recent foods across pages', () => {
+  const recentFood = (key: string): RecentFoodType => ({
+    kind: RecentFoodKind.Food,
+    key,
+    food: LoggableFood.of({ name: key, perServing: nutrientsOf({ calories: 200 }), recipeId: null, imageUrl: null }),
+  });
+
+  it('keeps what was loaded and appends the next page once, in order', async () => {
+    const { repo, store } = setup();
+    repo.listRecent
+      .mockResolvedValueOnce(ok(pageOf([recentFood('a'), recentFood('b')], 1, 4, 2)))
+      .mockResolvedValueOnce(ok(pageOf([recentFood('b'), recentFood('c')], 2, 4, 2)));
+    await store.getState().loadRecent();
+
+    await store.getState().loadMoreRecent();
+
+    const recent = store.getState().recent;
+    expect(recent.status === StoreStatus.Loaded && recent.items.map((r) => r.key)).toEqual(['a', 'b', 'c']);
   });
 });

@@ -11,6 +11,7 @@
  * does not exercise, same spirit as the stubs in `recipe-list-body.test.tsx`.
  */
 import type { ReactTestInstance } from 'react-test-renderer';
+import { act } from 'react-test-renderer';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 import { WebRecipeFeed } from '@presentation/app/recipes/body/web-recipe-feed';
 import { emptyFilters } from '@presentation/app/recipes/model/filtering/ui-filter-defaults';
@@ -28,9 +29,10 @@ jest.mock('@presentation/base/widgets/ads/web-banner-ad', () => ({
 }));
 
 jest.mock('@presentation/app/recipes/body/web-hero-section', () => ({ WebHeroSection: () => null }));
-jest.mock('@presentation/app/recipes/body/web-cuisine-rail', () => ({ WebCuisineRail: () => null }));
-jest.mock('@presentation/app/recipes/body/web-recipe-grid', () => ({ WebRecipeGrid: () => null }));
-jest.mock('@presentation/app/recipes/sheets/all-cuisines-sheet', () => ({ AllCuisinesSheet: () => null }));
+const mockSeen: { rail: Record<string, unknown>; grid: Record<string, unknown>; sheet: Record<string, unknown> } = { rail: {}, grid: {}, sheet: {} };
+jest.mock('@presentation/app/recipes/body/web-cuisine-rail', () => ({ WebCuisineRail: (props: Record<string, unknown>) => { mockSeen.rail = props; return null; } }));
+jest.mock('@presentation/app/recipes/body/web-recipe-grid', () => ({ WebRecipeGrid: (props: Record<string, unknown>) => { mockSeen.grid = props; return null; } }));
+jest.mock('@presentation/app/recipes/sheets/all-cuisines-sheet', () => ({ AllCuisinesSheet: (props: Record<string, unknown>) => { mockSeen.sheet = props; return null; } }));
 
 const makeRecipe = (): RecipeSummaryEntity => {
   const result = RecipeSummaryEntity.create({
@@ -115,5 +117,24 @@ describe('WebRecipeFeed', () => {
     render({ isSearching: true });
 
     expect(mockBanner).not.toHaveBeenCalled();
+  });
+
+  it('opens and closes the all-cuisines sheet from the rail', () => {
+    render({});
+    expect(mockSeen.sheet['visible']).toBe(false);
+
+    act(() => (mockSeen.rail['onOpenAll'] as () => void)());
+    expect(mockSeen.sheet['visible']).toBe(true);
+
+    act(() => (mockSeen.sheet['onClose'] as () => void)());
+    expect(mockSeen.sheet['visible']).toBe(false);
+  });
+
+  it('shows the refresh spinner for a background refetch but not while the results reload', () => {
+    render({ isRefetching: true, isReloadingResults: false });
+    expect(mockSeen.grid['isRefreshing']).toBe(true);
+
+    render({ isRefetching: true, isReloadingResults: true });
+    expect(mockSeen.grid['isRefreshing']).toBe(false);
   });
 });
