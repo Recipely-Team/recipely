@@ -28,4 +28,29 @@ describe('AvatarImage', () => {
     expect(tree.root.findAllByType(Ionicons)).toHaveLength(0);
     expect(tree.root.findByType(Text).props['children']).toBe('RT');
   });
+
+  it.each([
+    ['Refika', 'R'],
+    ['  recep   ekşi  ', 'RE'],
+    ['Ayşe Fatma Yılmaz', 'AY'],
+  ])('writes the first and last initials of "%s" as %s', (name, initials) => {
+    const tree = renderComponent(<AvatarImage name={name} size={AVATAR_SIZE} />);
+
+    expect(tree.root.findByType(Text).props['children']).toBe(initials);
+  });
+
+  it('draws the photo, hidden from screen readers, when there is one', () => {
+    const tree = renderComponent(<AvatarImage uri="https://cdn.example.com/a.webp" name="Refika" size={AVATAR_SIZE} />);
+    const photo = tree.root.find((n) => n.props['contentFit'] === 'cover');
+
+    expect(photo.props['source']).toEqual({ uri: 'https://cdn.example.com/a.webp' });
+    expect(photo.props['accessible']).toBe(false);
+    expect(tree.root.findAllByType(Text)).toHaveLength(0);
+  });
+
+  it('falls back to the initials when the photo address is empty', () => {
+    const tree = renderComponent(<AvatarImage uri="" name="Refika" size={AVATAR_SIZE} />);
+
+    expect(tree.root.findByType(Text).props['children']).toBe('R');
+  });
 });
