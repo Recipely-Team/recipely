@@ -47,4 +47,16 @@ describe('askPickSource', () => {
     await expect(askPickSource('title')).resolves.toBeNull();
     alert.mockRestore();
   });
+
+  it.each([
+    ['library', () => t().profile.chooseFromLibrary, PickSource.Library],
+    ['cancel', () => t().common.cancel, null],
+  ])('resolves for the %s button', async (_name, label, expected) => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation((_t, _m, buttons) => {
+      buttons?.find((b) => b.text === label())?.onPress?.();
+    });
+
+    await expect(askPickSource('title')).resolves.toBe(expected);
+    alert.mockRestore();
+  });
 });

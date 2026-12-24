@@ -120,3 +120,21 @@ describe('collections store', () => {
     expect(ids(store)).toEqual(['c-0', 'c-1']);
   });
 });
+
+describe('collections store: a delete answered after sign-out', () => {
+  it('does not remove anything from the next session, nor announce a change', async () => {
+    const { repo, store, onChanged } = setup(2);
+    await store.getState().load();
+    let answer: (value: ReturnType<typeof ok<void>>) => void = () => undefined;
+    repo.delete.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    const removing = store.getState().remove('c-0');
+    store.getState().clear();
+    await store.getState().load();
+
+    answer(ok(undefined));
+
+    expect(await removing).toBeNull();
+    expect(ids(store)).toEqual(['c-0', 'c-1']);
+    expect(onChanged).not.toHaveBeenCalled();
+  });
+});

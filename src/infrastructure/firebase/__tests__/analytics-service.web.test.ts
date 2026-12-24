@@ -106,6 +106,34 @@ describe('analyticsService (web)', () => {
     expect(logEvent).not.toHaveBeenCalled();
   });
 
+  it('switching collection off before it was ever on instantiates nothing', async () => {
+    const service = await loadService();
+
+    await service.setEnabled(false);
+
+    expect(getAnalytics).not.toHaveBeenCalled();
+    expect(setAnalyticsCollectionEnabled).not.toHaveBeenCalled();
+  });
+
+  it('drops a custom event logged before collection was enabled', async () => {
+    const service = await loadService();
+
+    await service.logEvent('recipe_view', { recipeId: 'r1' });
+
+    expect(getAnalytics).not.toHaveBeenCalled();
+    expect(logEvent).not.toHaveBeenCalled();
+  });
+
+  it('swallows a failing event send', async () => {
+    const service = await loadService();
+    await service.setEnabled(true);
+    jest.mocked(logEvent).mockImplementationOnce(() => {
+      throw new Error('blocked');
+    });
+
+    await expect(service.logEvent('recipe_view')).resolves.toBeUndefined();
+  });
+
   it('stays silent when the build was never given a Firebase config', async () => {
     mockApp = null;
     const service = await loadService();

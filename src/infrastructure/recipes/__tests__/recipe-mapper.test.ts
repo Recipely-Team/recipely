@@ -226,4 +226,14 @@ describe('toRecipe — tags', () => {
 
     expect(result.ok && result.value.tags).toEqual(['Tatlı']);
   });
+
+  describe('an older server that leaves counters out', () => {
+    it('reads a missing serving count as one portion and missing calories and counters as zero', () => {
+      const { servings: _s, caloriesPerServing: _c, likeCount: _l, viewCount: _v, commentCount: _cc, ...older } = fullDto;
+
+      const r = toRecipe(older as unknown as RecipeDto);
+
+      expect(r.ok && [r.value.servings, r.value.caloriesPerServing, r.value.likeCount, r.value.viewCount, r.value.commentCount]).toEqual([1, 0, 0, 0, 0]);
+    });
+  });
 });

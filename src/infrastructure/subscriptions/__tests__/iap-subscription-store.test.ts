@@ -144,4 +144,39 @@ describe('IapSubscriptionStore', () => {
 
     expect(fake.iap.finish).toHaveBeenCalledWith({ id: 't1', productId: 'premium_yearly', purchaseToken: null });
   });
+
+  describe('a store module that throws something that is not an Error', () => {
+    const rejecting = (): never => {
+      throw 'store offline';
+    };
+
+    it('still answers an UnknownFailure carrying the text, never a crash', async () => {
+      const store = new IapSubscriptionStore(fakeIap({ fetchSubscriptions: async () => rejecting() }).iap);
+
+      const result = await store.loadProducts(['premium_yearly']);
+
+      expect(!result.ok && result.failure).toBeInstanceOf(UnknownFailure);
+      expect(!result.ok && result.failure.message).toBe('store offline');
+    });
+
+    it('fails a purchase when the store connection cannot open', async () => {
+      const store = new IapSubscriptionStore(fakeIap({ connect: async () => rejecting() }).iap);
+
+      expect((await store.purchase('premium_yearly')).ok).toBe(false);
+    });
+
+    it('fails a restore when the store cannot list purchases', async () => {
+      const store = new IapSubscriptionStore(fakeIap({ availablePurchases: async () => rejecting() }).iap);
+
+      expect((await store.restore(['premium_yearly'])).ok).toBe(false);
+    });
+
+    it('fails finishing a purchase the store refuses to close', async () => {
+      const store = new IapSubscriptionStore(fakeIap({ finish: async () => rejecting() }).iap);
+
+      const result = await store.finish({ productId: 'premium_yearly', transactionId: 't1', purchaseToken: null });
+
+      expect(!result.ok && result.failure.message).toBe('store offline');
+    });
+  });
 });

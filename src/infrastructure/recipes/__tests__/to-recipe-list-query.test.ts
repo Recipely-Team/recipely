@@ -1,6 +1,7 @@
 import { toRecipeListQuery } from '@infrastructure/recipes/to-recipe-list-query';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { Difficulty } from '@domain/recipes/difficulty';
+import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';
 
 /**
  * The bug this mapper exists to prevent: `GET /recipes` was called with
@@ -49,5 +50,13 @@ describe('toRecipeListQuery', () => {
       sort: 'popular',
       sortOrder: 'desc',
     });
+  });
+
+  it('sends categories comma-joined and a positive time limit, and drops a negative one', () => {
+    const q = toRecipeListQuery({ categories: [RecipeCategory.Dinner, RecipeCategory.Breakfast], maxTime: 30 });
+
+    expect(q.categories).toBe(`${RecipeCategory.Dinner},${RecipeCategory.Breakfast}`);
+    expect(q.maxTime).toBe(30);
+    expect(toRecipeListQuery({ maxTime: -5 }).maxTime).toBeUndefined();
   });
 });

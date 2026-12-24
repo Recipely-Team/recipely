@@ -78,3 +78,9 @@ describe('Nutrients entry caps', () => {
     expect(make({ calories: 1 }).plus(make({ calories: 1, protein: 3 })).protein).toBe(3);
   });
 });
+
+describe('Nutrients.macroCalories with unknown macros', () => {
+  it('counts a macro nobody reported as zero rather than as missing', () => {
+    expect(n(100, 10).macroCalories).toBe(40);
+  });
+});

@@ -174,3 +174,29 @@ describe('automationsStore', () => {
     expect(rules.status === StoreStatus.Loaded && rules.items.map((r) => r.id)).toEqual(['r2']);
   });
 });
+
+describe('automationsStore: more posts and more activity', () => {
+  it('appends the next page of posts without repeating one the server sent twice', async () => {
+    const { repo, store } = automations();
+    const post = (id: string): InstagramMedia => ({ id, mediaType: 'image', thumbnailUrl: null, caption: id, permalink: null, timestamp: null }) as unknown as InstagramMedia;
+    repo.listMedia.mockResolvedValueOnce(ok(pageOf([post('p1'), post('p2')], 1, 4, 2))).mockResolvedValueOnce(ok(pageOf([post('p2'), post('p3')], 2, 4, 2)));
+    await store.getState().loadMedia();
+
+    await store.getState().loadMoreMedia();
+
+    const media = store.getState().media;
+    expect(media.status === StoreStatus.Loaded && media.items.map((m) => m.id)).toEqual(['p1', 'p2', 'p3']);
+  });
+
+  it('appends the next page of a rule’s activity without repeating a send', async () => {
+    const { repo, store } = automations();
+    const send = (id: string) => ({ id, commenterUsername: 'ayse', commentText: 'tarif', status: 'sent', reason: null, publicReplied: false, createdAt: new Date(2026, 9, 1) }) as const;
+    repo.listSends.mockResolvedValueOnce(ok(pageOf([send('s1'), send('s2')], 1, 4, 2))).mockResolvedValueOnce(ok(pageOf([send('s2'), send('s3')], 2, 4, 2)));
+    await store.getState().loadSends('r1');
+
+    await store.getState().loadMoreSends();
+
+    const sends = store.getState().sends;
+    expect(sends.status === StoreStatus.Loaded && sends.items.map((s) => s.id)).toEqual(['s1', 's2', 's3']);
+  });
+});

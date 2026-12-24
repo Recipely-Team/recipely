@@ -28,3 +28,22 @@ describe('assignStableKeys', () => {
     expect(assignStableKeys(['', '', 'x'], ['k1', 'k2', 'k3'], ['', 'x'], keyFrom())).toEqual(['k1', 'k3']);
   });
 });
+
+describe('assignStableKeys when several lines changed at once', () => {
+  const fresh = (): (() => string) => {
+    let n = 0;
+    return () => `new-${++n}`;
+  };
+
+  it('lets a rewritten line keep its row key when nothing else claims it', () => {
+    const keys = assignStableKeys(['a', 'b'], ['k0', 'k1'], ['x', 'y'], fresh());
+
+    expect(keys).toEqual(['k0', 'k1']);
+  });
+
+  it('gives a new key to a line past the old rows, and when the old key list is shorter than the values', () => {
+    const newKey = fresh();
+
+    expect(assignStableKeys(['a', 'b'], ['k0'], ['b', 'c', 'd'], newKey)).toEqual(['new-1', 'new-2', 'new-3']);
+  });
+});

@@ -1,5 +1,6 @@
 import { toUserProfile } from '@infrastructure/user-profile/user-profile-mapper';
 import type { UserProfileDto } from '@infrastructure/user-profile/user-profile-dto';
+import { toViewedUserProfile } from '@infrastructure/user-profile/to-viewed-user-profile';
 import { UserProfileEntity } from '@domain/user-profile/user-profile-entity';
 
 const fullDto: UserProfileDto = {
@@ -104,5 +105,23 @@ describe('toUserProfile — creator tags', () => {
     });
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.value.creatorTags.map((tag) => tag.platform)).toEqual(['instagram']);
+  });
+});
+
+describe('toViewedUserProfile', () => {
+  it('reads the follow and block state the server sent', () => {
+    const r = toViewedUserProfile({ ...fullDto, followerCount: 42, isFollowedByMe: true, isBlockedByMe: true });
+
+    expect(r.ok && [r.value.followerCount, r.value.isFollowedByMe, r.value.isBlockedByMe]).toEqual([42, true, true]);
+  });
+
+  it('reads an older server that sends none of it as zero followers, not followed, not blocked', () => {
+    const r = toViewedUserProfile(fullDto);
+
+    expect(r.ok && [r.value.followerCount, r.value.isFollowedByMe, r.value.isBlockedByMe]).toEqual([0, false, false]);
+  });
+
+  it('fails when the profile itself is unreadable', () => {
+    expect(toViewedUserProfile({ ...fullDto, displayName: '' }).ok).toBe(false);
   });
 });

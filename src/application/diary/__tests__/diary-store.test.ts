@@ -273,3 +273,31 @@ describe('diary store', () => {
     expect(store.getState().loads.goals.status).not.toBe('error');
   });
 });
+
+describe('diary store: editing an entry', () => {
+  it('refreshes only the day it sits on when the edit did not move it', async () => {
+    const repo = makeRepo();
+    const store = makeStore(repo);
+    await store.getState().loadDay();
+    repo.getDay.mockClear();
+
+    const result = await store.getState().updateEntry(entry, { servings: 2 });
+    await flush();
+
+    expect(result.ok).toBe(true);
+    expect(repo.getDay.mock.calls.map(([date]) => date.value)).toEqual([today.value]);
+  });
+
+  it('refreshes both days when the edit moved it to another meal day', async () => {
+    const tomorrow = CalendarDate.of(2026, 10, 1);
+    const repo = makeRepo({ updateEntry: jest.fn().mockResolvedValue(ok(foodLogEntryOf({ id: 'e1', date: tomorrow }))) });
+    const store = makeStore(repo);
+    await store.getState().loadDay();
+    repo.getDay.mockClear();
+
+    await store.getState().updateEntry(entry, { servings: 2 });
+    await flush();
+
+    expect(repo.getDay.mock.calls.map(([date]) => date.value).sort()).toEqual([today.value, tomorrow.value]);
+  });
+});
