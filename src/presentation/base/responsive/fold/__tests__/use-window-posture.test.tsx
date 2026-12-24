@@ -59,4 +59,33 @@ describe('useWindowPosture', () => {
 
     expect(hook.current?.state).toBe(FoldState.HalfOpened);
   });
+
+  it('is no posture when the source reports none yet', () => {
+    const { source } = sourceOf(null);
+
+    expect(renderHookIn(() => useWindowPosture(source)).current).toBeNull();
+  });
+
+  it('drops the posture when the source is taken away', () => {
+    const { source } = sourceOf(posture(FoldState.HalfOpened));
+    let chosen: WindowPostureInterface | undefined = source;
+    const hook = renderHookIn(() => useWindowPosture(chosen));
+
+    chosen = undefined;
+    hook.rerender();
+
+    expect(hook.current).toBeNull();
+  });
+
+  it('reads a replacement source that has no posture yet as none', () => {
+    const first = sourceOf(posture(FoldState.Flat));
+    const second = sourceOf(null);
+    let chosen = first.source;
+    const hook = renderHookIn(() => useWindowPosture(chosen));
+
+    chosen = second.source;
+    hook.rerender();
+
+    expect(hook.current).toBeNull();
+  });
 });
