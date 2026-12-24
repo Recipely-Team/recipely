@@ -27,6 +27,17 @@ jest.mock('expo-notifications', () => ({
 import { Platform } from 'react-native';
 import * as ExpoNotifications from 'expo-notifications';
 import { NotificationService } from '@infrastructure/notifications/notification-service';
+import { pinClock } from '@core/__fixtures__/pin-clock';
+
+const NOW = new Date('2026-06-15T12:00:00.000Z');
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
 
 const notifications = jest.mocked(ExpoNotifications);
 const platform = Platform as { OS: string };
@@ -66,14 +77,14 @@ describe('NotificationService', () => {
 
     it('schedules nothing and returns no ids', async () => {
       await expect(
-        service.scheduleTimerComplete('t1', 'Pasta', Date.now() + 60_000, 'Timer is done!'),
+        service.scheduleTimerComplete('t1', 'Pasta', NOW.getTime() + 60_000, 'Timer is done!'),
       ).resolves.toEqual([]);
       expect(notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
     });
 
     it('has no permission, no warnings, no reminders and no listeners', async () => {
       await expect(service.hasPermission()).resolves.toBe(false);
-      await expect(service.scheduleTimerWarnings('t1', 'Pasta', [{ fireAtMs: Date.now() + 1000, body: 'b' }])).resolves.toEqual([]);
+      await expect(service.scheduleTimerWarnings('t1', 'Pasta', [{ fireAtMs: NOW.getTime() + 1000, body: 'b' }])).resolves.toEqual([]);
       await expect(service.replaceReminders([])).resolves.toBeUndefined();
       const opened = jest.fn();
       const received = jest.fn();
@@ -115,7 +126,7 @@ describe('NotificationService', () => {
       const ids = await service.scheduleTimerComplete(
         't1',
         'Pasta',
-        Date.now() + 60_000,
+        NOW.getTime() + 60_000,
         'Timer is done!',
       );
 
@@ -167,8 +178,8 @@ describe('NotificationService', () => {
 
     it('schedules a silent heads-up per alert, tagged as a timer warning', async () => {
       const ids = await service.scheduleTimerWarnings('t1', 'Pasta', [
-        { fireAtMs: Date.now() + 300_000, body: '5 minutes left' },
-        { fireAtMs: Date.now() + 540_000, body: '1 minute left' },
+        { fireAtMs: NOW.getTime() + 300_000, body: '5 minutes left' },
+        { fireAtMs: NOW.getTime() + 540_000, body: '1 minute left' },
       ]);
       expect(ids).toEqual(['scheduled-id', 'scheduled-id']);
       const [first] = notifications.scheduleNotificationAsync.mock.calls[0]!;
@@ -181,7 +192,7 @@ describe('NotificationService', () => {
         { identifier: 'old-reminder', content: { data: { type: 'engagement-reminder' } } },
         { identifier: 'timer-alarm', content: { data: { type: 'timer-complete' } } },
       ] as never);
-      await service.replaceReminders([{ fireAtMs: Date.now() + 86_400_000, title: 'T', body: 'B', day: 2, variant: 0 }]);
+      await service.replaceReminders([{ fireAtMs: NOW.getTime() + 86_400_000, title: 'T', body: 'B', day: 2, variant: 0 }]);
       expect(notifications.cancelScheduledNotificationAsync).toHaveBeenCalledTimes(1);
       expect(notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('old-reminder');
       const [request] = notifications.scheduleNotificationAsync.mock.calls[0]!;
@@ -213,14 +224,14 @@ describe('NotificationService', () => {
     });
 
     it('sets the iOS alarm sound on the content, and no Android channel on the trigger', async () => {
-      await service.scheduleTimerComplete('t1', 'Pasta', Date.now() + 60_000, 'Done');
+      await service.scheduleTimerComplete('t1', 'Pasta', NOW.getTime() + 60_000, 'Done');
       const [request] = notifications.scheduleNotificationAsync.mock.calls[0]!;
       expect(request.content.sound).toBe('default');
       expect(request.trigger).not.toHaveProperty('channelId');
     });
 
     it('never schedules in the past: a timer that already elapsed fires one second from now', async () => {
-      await service.scheduleTimerComplete('t1', 'Pasta', Date.now() - 600_000, 'Done');
+      await service.scheduleTimerComplete('t1', 'Pasta', NOW.getTime() - 600_000, 'Done');
       const [request] = notifications.scheduleNotificationAsync.mock.calls[0]!;
       expect(request.trigger).toMatchObject({ seconds: 1 });
     });
@@ -228,8 +239,8 @@ describe('NotificationService', () => {
     it('returns only the ids the OS accepted when it refuses one of the warnings', async () => {
       notifications.scheduleNotificationAsync.mockRejectedValueOnce(new Error('rejected')).mockResolvedValueOnce('ok-id');
       const ids = await service.scheduleTimerWarnings('t1', 'Pasta', [
-        { fireAtMs: Date.now() + 300_000, body: 'a' },
-        { fireAtMs: Date.now() + 540_000, body: 'b' },
+        { fireAtMs: NOW.getTime() + 300_000, body: 'a' },
+        { fireAtMs: NOW.getTime() + 540_000, body: 'b' },
       ]);
       expect(ids).toEqual(['ok-id']);
     });
@@ -279,7 +290,7 @@ describe('NotificationService', () => {
     });
 
     it('takes the alarm sound from the channel, schedules on that channel, and puts none on the content', async () => {
-      await service.scheduleTimerComplete('t1', 'Pasta', Date.now() + 60_000, 'Done');
+      await service.scheduleTimerComplete('t1', 'Pasta', NOW.getTime() + 60_000, 'Done');
       const [request] = notifications.scheduleNotificationAsync.mock.calls[0]!;
       expect(request.content.sound).toBeUndefined();
       expect(request.trigger).toHaveProperty('channelId');

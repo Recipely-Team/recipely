@@ -10,7 +10,7 @@ import { TOKENS } from '@application/di/tokens';
 import { FakeKeyValueStore } from '@application/__fixtures__/fake-key-value-store';
 import { FakeNotificationService } from '@application/__fixtures__/fake-notification-service';
 import { FakePreferenceStore } from '@application/__fixtures__/fake-preference-store';
-import { pinClock } from '@application/__fixtures__/pin-clock';
+import { pinClock } from '@core/__fixtures__/pin-clock';
 import type { TimerEntry } from '@application/timers/timer-entry';
 import { timerStore } from '@application/timers/timer-store';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';

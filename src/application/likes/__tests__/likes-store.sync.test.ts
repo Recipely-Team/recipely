@@ -13,6 +13,17 @@ import { ok } from '@core/result/result-helpers';
 import type { LikesStore } from '@application/likes/likes-store-contract';
 import { configureLikedRecipesStore } from '@application/recipes/liked/liked-recipes-store';
 import type { LoadLikedRecipesUseCase } from '@application/likes/load-liked-recipes-use-case';
+import { pinClock } from '@core/__fixtures__/pin-clock';
+
+const NOW = new Date('2026-06-15T12:00:00.000Z');
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
 
 const RECIPE_ID = 'r-1';
 
@@ -28,7 +39,7 @@ describe('likesStore.syncFromApi — freshness', () => {
   it('ignores a payload older than the like the user just made', async () => {
     const store = makeStore();
     store.getState().seed(RECIPE_ID, 3, false);
-    const staleFetchedAt = Date.now() - 10_000;
+    const staleFetchedAt = NOW.getTime() - 10_000;
 
     await store.getState().toggle(RECIPE_ID);
     // The detail screen re-mounts and republishes its cached (pre-like) copy.
@@ -44,7 +55,7 @@ describe('likesStore.syncFromApi — freshness', () => {
 
     await store.getState().toggle(RECIPE_ID);
     // A refetch that happened after the toggle: someone else liked it too.
-    store.getState().syncFromApi(RECIPE_ID, 9, true, Date.now() + 1_000);
+    store.getState().syncFromApi(RECIPE_ID, 9, true, NOW.getTime() + 1_000);
 
     expect(store.getState().byRecipe[RECIPE_ID]?.likeCount).toBe(9);
     expect(store.getState().byRecipe[RECIPE_ID]?.likedByMe).toBe(true);
@@ -54,7 +65,7 @@ describe('likesStore.syncFromApi — freshness', () => {
     const store = makeStore();
     store.getState().seed(RECIPE_ID, 3, true);
 
-    store.getState().syncFromApi(RECIPE_ID, 2, false, Date.now() + 1_000);
+    store.getState().syncFromApi(RECIPE_ID, 2, false, NOW.getTime() + 1_000);
 
     expect(store.getState().byRecipe[RECIPE_ID]?.likedByMe).toBe(false);
   });
@@ -62,7 +73,7 @@ describe('likesStore.syncFromApi — freshness', () => {
   it('still fills an empty overlay whatever the payload date', () => {
     const store = makeStore();
 
-    store.getState().syncFromApi(RECIPE_ID, 3, true, Date.now() - 60_000);
+    store.getState().syncFromApi(RECIPE_ID, 3, true, NOW.getTime() - 60_000);
 
     expect(store.getState().byRecipe[RECIPE_ID]?.likedByMe).toBe(true);
   });
@@ -72,7 +83,7 @@ describe('likesStore.syncFromApi — freshness', () => {
     store.getState().seed(RECIPE_ID, 3, false);
 
     const toggling = store.getState().toggle(RECIPE_ID);
-    store.getState().syncFromApi(RECIPE_ID, 3, false, Date.now() + 1_000);
+    store.getState().syncFromApi(RECIPE_ID, 3, false, NOW.getTime() + 1_000);
     expect(store.getState().byRecipe[RECIPE_ID]?.likedByMe).toBe(true);
 
     await toggling;

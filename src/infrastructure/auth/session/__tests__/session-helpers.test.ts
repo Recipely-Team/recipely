@@ -7,6 +7,17 @@ import { expiresAtFromToken } from '@infrastructure/auth/session/expires-at-from
 import { replaceSessionUser } from '@infrastructure/auth/session/replace-session-user';
 import { signedInUser } from '@infrastructure/auth/session/signed-in-user';
 import type { SecureTokenStorage } from '@infrastructure/storage/secure-token-storage';
+import { pinClock } from '@core/__fixtures__/pin-clock';
+
+const NOW = new Date('2026-06-15T12:00:00.000Z');
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
 
 const sessionOf = (userId = 'u1'): AuthSessionEntity => {
   const email = Email.create('u@example.com');
@@ -37,12 +48,12 @@ describe('expiresAtFromToken', () => {
     ['a token with no exp claim', tokenWith({ sub: 'u1' })],
     ['a token whose exp is text', tokenWith({ exp: 'soon' })],
   ])('falls back to about an hour from now for %s', (_label, token) => {
-    const before = Date.now();
+    const before = NOW.getTime();
 
     const at = expiresAtFromToken(token).getTime();
 
     expect(at).toBeGreaterThanOrEqual(before + 3_600_000 - 5);
-    expect(at).toBeLessThanOrEqual(Date.now() + 3_600_000 + 5);
+    expect(at).toBeLessThanOrEqual(NOW.getTime() + 3_600_000 + 5);
   });
 });
 

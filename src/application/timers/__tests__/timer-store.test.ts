@@ -9,6 +9,17 @@ import { FakePreferenceStore } from '@application/__fixtures__/fake-preference-s
 import { PreferenceSlot } from '@domain/storage/preference-slot';
 import { timerStore } from '@application/timers/timer-store';
 import type { TimerEntry } from '@application/timers/timer-entry';
+import { pinClock } from '@core/__fixtures__/pin-clock';
+
+const NOW = new Date('2026-06-15T12:00:00.000Z');
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
 
 // Register the in-memory preference store under the DI token so the
 // store's `getPreferenceStore()` accessor resolves it instead of the platform
@@ -20,7 +31,7 @@ const makeEntry = (overrides: Partial<TimerEntry> = {}): TimerEntry => ({
   recipeId: 'recipe1',
   recipeName: 'Pasta',
   durationSeconds: 300,
-  endTimeMs: Date.now() + 300_000,
+  endTimeMs: NOW.getTime() + 300_000,
   isPaused: false,
   remainingMsOnPause: 0,
   completionNotifIds: ['notif-1', 'notif-2'],
@@ -76,7 +87,7 @@ describe('timerStore', () => {
 
   describe('pause', () => {
     it('sets isPaused and records remainingMsOnPause', async () => {
-      const now = Date.now();
+      const now = NOW.getTime();
       const entry = makeEntry({ endTimeMs: now + 120_000 });
       await timerStore.getState().add(entry);
       await timerStore.getState().pause(entry.id);
@@ -87,7 +98,7 @@ describe('timerStore', () => {
     });
 
     it('persists paused state', async () => {
-      const entry = makeEntry({ endTimeMs: Date.now() + 60_000 });
+      const entry = makeEntry({ endTimeMs: NOW.getTime() + 60_000 });
       await timerStore.getState().add(entry);
       await timerStore.getState().pause(entry.id);
       const persisted = JSON.parse(fakePrefs.peek(PreferenceSlot.Timers) ?? '{}') as Record<string, TimerEntry>;
@@ -110,7 +121,7 @@ describe('timerStore', () => {
     it('clears isPaused and sets new endTimeMs', async () => {
       const entry = makeEntry({ isPaused: true, remainingMsOnPause: 90_000 });
       await timerStore.getState().add(entry);
-      const newEnd = Date.now() + 90_000;
+      const newEnd = NOW.getTime() + 90_000;
       await timerStore.getState().resume(entry.id, newEnd);
       const updated = timerStore.getState().timers[entry.id];
       expect(updated?.isPaused).toBe(false);
@@ -120,7 +131,7 @@ describe('timerStore', () => {
     it('persists resumed state', async () => {
       const entry = makeEntry({ isPaused: true, remainingMsOnPause: 30_000 });
       await timerStore.getState().add(entry);
-      const newEnd = Date.now() + 30_000;
+      const newEnd = NOW.getTime() + 30_000;
       await timerStore.getState().resume(entry.id, newEnd);
       const persisted = JSON.parse(fakePrefs.peek(PreferenceSlot.Timers) ?? '{}') as Record<string, TimerEntry>;
       expect(persisted[entry.id]?.isPaused).toBe(false);
@@ -128,14 +139,14 @@ describe('timerStore', () => {
     });
 
     it('is a no-op when entry does not exist', async () => {
-      await expect(timerStore.getState().resume('ghost', Date.now() + 1000)).resolves.not.toThrow();
+      await expect(timerStore.getState().resume('ghost', NOW.getTime() + 1000)).resolves.not.toThrow();
     });
 
     it('is a no-op when entry is not paused', async () => {
-      const originalEnd = Date.now() + 60_000;
+      const originalEnd = NOW.getTime() + 60_000;
       const entry = makeEntry({ isPaused: false, endTimeMs: originalEnd });
       await timerStore.getState().add(entry);
-      await timerStore.getState().resume(entry.id, Date.now() + 999_000);
+      await timerStore.getState().resume(entry.id, NOW.getTime() + 999_000);
       expect(timerStore.getState().timers[entry.id]?.endTimeMs).toBe(originalEnd);
     });
   });
@@ -147,21 +158,21 @@ describe('timerStore', () => {
     });
 
     it('restores active timers', async () => {
-      const entry = makeEntry({ endTimeMs: Date.now() + 300_000 });
+      const entry = makeEntry({ endTimeMs: NOW.getTime() + 300_000 });
       fakePrefs.seed(PreferenceSlot.Timers, JSON.stringify({ [entry.id]: entry }));
       await timerStore.getState().hydrate();
       expect(timerStore.getState().timers[entry.id]).toBeDefined();
     });
 
     it('keeps expired timers so the alarm can be triggered', async () => {
-      const entry = makeEntry({ endTimeMs: Date.now() - 1000, isPaused: false });
+      const entry = makeEntry({ endTimeMs: NOW.getTime() - 1000, isPaused: false });
       fakePrefs.seed(PreferenceSlot.Timers, JSON.stringify({ [entry.id]: entry }));
       await timerStore.getState().hydrate();
       expect(timerStore.getState().timers[entry.id]).toBeDefined();
     });
 
     it('keeps paused timers regardless of endTimeMs', async () => {
-      const entry = makeEntry({ endTimeMs: Date.now() - 5000, isPaused: true, remainingMsOnPause: 60_000 });
+      const entry = makeEntry({ endTimeMs: NOW.getTime() - 5000, isPaused: true, remainingMsOnPause: 60_000 });
       fakePrefs.seed(PreferenceSlot.Timers, JSON.stringify({ [entry.id]: entry }));
       await timerStore.getState().hydrate();
       expect(timerStore.getState().timers[entry.id]?.isPaused).toBe(true);

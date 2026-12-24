@@ -12,7 +12,7 @@ import { container } from '@core/di/container';
 import { TOKENS } from '@application/di/tokens';
 import { FakeKeyValueStore } from '@application/__fixtures__/fake-key-value-store';
 import { FakeNotificationService } from '@application/__fixtures__/fake-notification-service';
-import { pinClock } from '@application/__fixtures__/pin-clock';
+import { pinClock } from '@core/__fixtures__/pin-clock';
 import { timerStore } from '@application/timers/timer-store';
 import {
   startTimer,

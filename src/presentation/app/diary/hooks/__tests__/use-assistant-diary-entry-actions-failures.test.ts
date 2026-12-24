@@ -13,8 +13,20 @@ import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/dia
 import { failureReason } from '@presentation/base/hooks/assistant/args/diary/failure-reason';
 import { renderAssistantHook } from '@presentation/base/test-support/render-assistant-hook';
 import { useAssistantDiaryEntryActions } from '@presentation/app/diary/hooks/use-assistant-diary-entry-actions';
+import { pinClock } from '@core/__fixtures__/pin-clock';
 
-const today = CalendarDate.today();
+const NOW = new Date(2026, 5, 15, 12);
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
+
+
+const today = CalendarDate.of(2026, 6, 15);
 const MENEMEN = foodLogEntryOf({ id: 'e1', name: 'Menemen', date: today, meal: MealSlot.Breakfast, servings: 1 });
 const SADE = foodLogEntryOf({ id: 'e4', name: 'Menemen sade', date: today, meal: MealSlot.Breakfast, servings: 1 });
 const OMLET = foodLogEntryOf({ id: 'e2', name: 'Menemen omleti', date: today, meal: MealSlot.Lunch, servings: 1 });

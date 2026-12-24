@@ -14,8 +14,20 @@ import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/dia
 import { failureReason } from '@presentation/base/hooks/assistant/args/diary/failure-reason';
 import { renderAssistantHook } from '@presentation/base/test-support/render-assistant-hook';
 import { useAssistantLogFood } from '@presentation/base/hooks/diary/use-assistant-log-food';
+import { pinClock } from '@core/__fixtures__/pin-clock';
 
-const today = CalendarDate.today();
+const NOW = new Date(2026, 5, 15, 12);
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
+
+
+const today = CalendarDate.of(2026, 6, 15);
 const menemen = RecipeFoodHit.of({ id: 'r1', name: 'Menemen', imageUrl: null, perServing: nutrientsOf({ calories: 300 }), isDraft: false });
 const results = (mine: RecipeFoodHit[] = []): FoodSearchResults => ({ query: 'x', saved: pageOf([]), mine: pageOf(mine), products: pageOf([]), recipes: pageOf([]) });
 const OPEN_RECIPE = LoggableFood.of({ name: 'Mercimek Çorbası', perServing: nutrientsOf({ calories: 180 }), recipeId: 'r-open', imageUrl: null });

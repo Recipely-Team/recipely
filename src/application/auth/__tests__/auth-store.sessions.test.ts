@@ -29,6 +29,10 @@ import { RemoveCreatorTagUseCase } from '@application/creators/claim/remove-crea
 import { RefreshCreatorClaimUseCase } from '@application/creators/claim/refresh-creator-claim-use-case';
 import { recipePageOf } from '@application/__fixtures__/recipe-page-of';
 
+/** Fixed dates far from any real clock reading, so "valid" and "expired" never depend on when the test runs. */
+const FUTURE = new Date('2099-01-01T00:00:00.000Z');
+const PAST = new Date('2000-01-01T00:00:00.000Z');
+
 const buildSession = (overrides: { expiresAt?: Date } = {}): AuthSessionEntity => {
   const email = Email.create('u@example.com');
   if (!email.ok) throw new Error();
@@ -37,7 +41,7 @@ const buildSession = (overrides: { expiresAt?: Date } = {}): AuthSessionEntity =
   const session = AuthSessionEntity.create({
     id: 's1',
     accessToken: 'tok',
-    expiresAt: overrides.expiresAt ?? new Date(Date.now() + 60_000),
+    expiresAt: overrides.expiresAt ?? FUTURE,
     user: user.value,
   });
   if (!session.ok) throw new Error();
@@ -132,8 +136,8 @@ describe('auth store: cold start', () => {
   });
 
   it('swaps in the renewed session when the server accepts an expired token', async () => {
-    const expired = sessionOf('u1', new Date(Date.now() - 1000));
-    const fresh = sessionOf('u1', new Date(Date.now() + 60_000));
+    const expired = sessionOf('u1', PAST);
+    const fresh = sessionOf('u1', FUTURE);
     let calls = 0;
     const repo = new (class extends FakeAuthRepository {
       override getStoredSession() { return Promise.resolve(ok(expired)); }
@@ -150,7 +154,7 @@ describe('auth store: cold start', () => {
   });
 
   it('stays signed in on the saved session when the renewal fails for a network reason', async () => {
-    const expired = sessionOf('u1', new Date(Date.now() - 1000));
+    const expired = sessionOf('u1', PAST);
     const repo = new (class extends FakeAuthRepository {
       override getStoredSession() { return Promise.resolve(ok(expired)); }
       override getCurrentSession() { return Promise.resolve(fail(new NetworkFailure('offline'))); }
@@ -164,7 +168,7 @@ describe('auth store: cold start', () => {
   });
 
   it('stays signed in when the server says no session but the device still holds one', async () => {
-    const expired = sessionOf('u1', new Date(Date.now() - 1000));
+    const expired = sessionOf('u1', PAST);
     const repo = new (class extends FakeAuthRepository {
       override getStoredSession() { return Promise.resolve(ok(expired)); }
       override getCurrentSession() { return Promise.resolve(ok(null)); }
