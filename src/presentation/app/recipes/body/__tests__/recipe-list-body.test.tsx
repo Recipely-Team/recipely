@@ -27,7 +27,8 @@ import type { ReactTestInstance } from 'react-test-renderer';
 import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { FlashList } from '@shopify/flash-list';
 import { create } from 'zustand';
-import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
+import { NetworkFailure } from '@core/failure/kinds/network-failure';
+import { pressByText, renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { RecipeListBody } from '@presentation/app/recipes/body/recipe-list-body';
@@ -68,6 +69,16 @@ jest.mock('@expo/vector-icons/MaterialCommunityIcons', () => {
 jest.mock('@presentation/app/recipes/items/cards/recipe-list-item', () => {
   const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
   return { RecipeListItem: (): React.JSX.Element => <Text>recipe-list-item</Text> };
+});
+
+jest.mock('@presentation/app/recipes/body/web-recipe-feed', () => {
+  const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { WebRecipeFeed: (): React.JSX.Element => <Text>web-recipe-feed</Text> };
+});
+jest.mock('@presentation/app/recipes/body/recipes-app-header', () => ({ RecipesAppHeader: (): null => null }));
+jest.mock('@presentation/app/recipes/sheets/recipe-search-overlay', () => {
+  const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { RecipeSearchOverlay: (): React.JSX.Element => <Text>search-overlay</Text> };
 });
 
 const makeRecipe = (id: string): RecipeSummaryEntity => {
@@ -529,5 +540,42 @@ describe('RecipeListBody — the feed does not clip its own children', () => {
 
     expect(list.props['keyExtractor']).toEqual(expect.any(Function));
     expect(list.props['getItemType']).toEqual(expect.any(Function));
+  });
+});
+
+
+describe('RecipeListBody — which body the state picks', () => {
+  afterEach(async () => {
+    await act(async () => {
+      await Promise.resolve();
+    });
+  });
+
+  it('shows the failure with a retry that refreshes the list', () => {
+    const onRefresh = jest.fn();
+    const root = render({ state: { status: 'error', failure: new NetworkFailure() } as UseRecipeListResult['state'], onRefresh });
+
+    expect(renderedText(root)).toContain(t().errors.retry);
+    pressByText(root, t().errors.retry);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves a wide window to the web feed, not the mobile list', () => {
+    const root = render({ isExpanded: true });
+
+    expect(renderedText(root)).toContain('web-recipe-feed');
+    expect(root.findAllByType(RefreshControl)).toHaveLength(0);
+  });
+
+  it('shows the search overlay instead of the feed while a search is open', () => {
+    const root = render({ isSearching: true });
+
+    expect(renderedText(root)).toContain('search-overlay');
+  });
+
+  it('separates two recipe rows in the mobile feed', () => {
+    const root = render({ recipes: [makeRecipe('r1'), makeRecipe('r2')], state: { status: 'loaded', query: '', recipes: [makeRecipe('r1'), makeRecipe('r2')], page: 1, hasMore: false } });
+
+    expect(renderedText(root).filter((text) => text === 'recipe-list-item').length).toBeGreaterThan(1);
   });
 });
