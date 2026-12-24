@@ -20,6 +20,9 @@ import { NotificationsScreen } from '@presentation/app/notifications';
 import { inLayout } from '@presentation/base/test-support/in-layout';
 import { pressByLabel, pressByText, renderComponent, resolvePressStyles, textContent } from '@presentation/base/test-support/render-component';
 import { t } from '@presentation/i18n';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const mockOpenTarget = jest.fn();
 const mockGoBack = jest.fn();

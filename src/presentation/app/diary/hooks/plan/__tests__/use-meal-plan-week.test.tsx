@@ -9,6 +9,9 @@ import { PlanViewKind } from '@presentation/app/diary/model/plan/plan-view-kind'
 import { useMealPlanWeek } from '@presentation/app/diary/hooks/plan/use-meal-plan-week';
 import { Email } from '@domain/common/email';
 import { UserEntity } from '@domain/auth/user-entity';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const email = Email.create('a@b.co');
 const user = email.ok ? UserEntity.create({ id: 'u1', email: email.value, displayName: 'Ada' }) : null;

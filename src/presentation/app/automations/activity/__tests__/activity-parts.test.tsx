@@ -15,6 +15,9 @@ import { SendRow } from '@presentation/app/automations/activity/items/send-row';
 import { SendFilter } from '@presentation/app/automations/activity/model/send-filter';
 import { pressByText, renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { t } from '@presentation/i18n';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const sendOf = (over: Partial<DmSend> = {}): DmSend => ({
   id: 's1',

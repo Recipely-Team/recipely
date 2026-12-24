@@ -10,6 +10,9 @@ import { isLabelDisabled, pressByLabel, pressByText, renderComponent, textConten
 import { mealLabel } from '@presentation/base/utils/diary/meal-label';
 import { CharConstants } from '@core/constants';
 import { t } from '@presentation/i18n';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const menemen = LoggableFood.of({ name: 'Menemen', perServing: nutrientsOf({ calories: 300, protein: 20, carbs: 10, fat: 15, fiber: 3 }), recipeId: 'r1', imageUrl: null });
 

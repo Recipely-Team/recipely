@@ -23,6 +23,9 @@ import { TIMER_COMPLETE, DISMISS_ALARM_ACTION } from '@domain/notifications/time
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { triggeredAlarms } from '@presentation/base/timers/triggered-alarms';
 import { useTimerNotificationSync } from '@presentation/base/hooks/timers/use-timer-notification-sync';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const entry = (over: Partial<TimerEntry> = {}): TimerEntry => ({
   id: 'r1:cook',

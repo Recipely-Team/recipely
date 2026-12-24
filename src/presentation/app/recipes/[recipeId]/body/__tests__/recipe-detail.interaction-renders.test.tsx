@@ -86,6 +86,9 @@ import { renderComponent } from '@presentation/base/test-support/render-componen
 import { useRecipeDetail } from '@presentation/app/recipes/[recipeId]/hooks/use-recipe-detail';
 import { RecipeDetailContent } from '@presentation/app/recipes/[recipeId]/body/recipe-detail-content';
 import type { UseCommentHighlightResult } from '@presentation/app/recipes/[recipeId]/model/comments/use-comment-highlight-result';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const scrollViewRef = { current: null };
 

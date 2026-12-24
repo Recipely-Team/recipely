@@ -16,6 +16,9 @@ import { ActiveTimersBar } from '@presentation/base/widgets/timers/active-timers
 import { timerStore } from '@application/timers/timer-store';
 import { timersBarStore } from '@presentation/base/timers/timers-bar-store';
 import type { TimerEntry } from '@application/timers/timer-entry';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 let mockPathname = '/recipes/pecan-pie';
 

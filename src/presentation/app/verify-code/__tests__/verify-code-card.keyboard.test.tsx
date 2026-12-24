@@ -11,6 +11,9 @@ import { callProp } from '@presentation/base/test-support/node-props';
 import { renderComponent, textContent, typeIntoLabel } from '@presentation/base/test-support/render-component';
 import { VerifyCodeCard } from '@presentation/app/verify-code/body/verify-code-card';
 import { t } from '@presentation/i18n';
+import { pinDate, pinnedNow, restorePinnedDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 jest.mock('@presentation/base/hooks/navigation/use-go-back-or-home', () => ({ useGoBackOrHome: () => jest.fn() }));
 
@@ -20,8 +23,8 @@ const field = (root: ReturnType<typeof renderComponent>['root']) =>
   root.find((n) => n.props['accessibilityLabel'] === t().verify.codePlaceholder && n.props['returnKeyType'] === 'done');
 
 describe('VerifyCodeCard from the keyboard', () => {
-  beforeEach(() => jest.useFakeTimers());
-  afterEach(() => jest.useRealTimers());
+  beforeEach(() => jest.useFakeTimers({ now: pinnedNow() }));
+  afterEach(() => restorePinnedDate());
 
   it('explains that six digits are needed, and sends nothing, when Done is pressed on a short code', async () => {
     const verifyRegistration = jest.fn(async () => null);

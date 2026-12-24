@@ -58,6 +58,9 @@ import { t } from '@presentation/i18n';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { RecipeOrigin } from '@domain/recipes/provenance/recipe-origin';
 import { configureStepProgressStore } from '@application/recipes/cooking/step-progress-store';
+import { pinDate, pinnedNow, restorePinnedDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const scrollViewRef = { current: null };
 
@@ -825,7 +828,7 @@ describe('useRecipeDetail — deleting the recipe', () => {
   });
 
   it('closes the sheet and leaves the screen after the dismiss animation once the delete succeeds', async () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ now: pinnedNow() });
     try {
       const { store, deleteRecipe, resetDeleteState } = authoring({ status: StoreStatus.Success });
       const { latest } = driveHook(quiet(), { stores: { recipeAuthoringStore: store } });
@@ -838,7 +841,7 @@ describe('useRecipeDetail — deleting the recipe', () => {
       act(() => jest.runOnlyPendingTimers());
       expect(mockRouterBack).toHaveBeenCalledTimes(1);
     } finally {
-      jest.useRealTimers();
+      restorePinnedDate();
     }
   });
 
