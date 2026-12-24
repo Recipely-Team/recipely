@@ -599,6 +599,7 @@ export const zh = {
     rating: '评分',
     ingredients: '食材',
     instructions: '步骤',
+    tips: '小贴士',
     nutrition: '营养信息',
     minutes: '分钟',
     searchPlaceholder: '搜索食谱...',
@@ -901,6 +902,7 @@ export const zh = {
     proposalReject: '放弃',
     proposalWaiting: '有一处更改正在等待你确认',
     changeEmptyValue: '未设置',
+    tipsNote: '由 AI 撰写。优化食谱时会重新生成。',
     changeFields: {
       name: '名称',
       cuisine: '菜系',
@@ -911,6 +913,7 @@ export const zh = {
       cookTimeMinutes: '烹饪时间',
       ingredients: '食材',
       instructions: '步骤',
+      tips: '小贴士',
     },
     prep: '准备',
     cook: '烹饪',

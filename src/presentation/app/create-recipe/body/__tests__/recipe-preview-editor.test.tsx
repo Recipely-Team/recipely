@@ -202,3 +202,22 @@ describe('RecipePreviewEditor', () => {
     expect(textContent(root).length).toBeGreaterThan(mount(grouped()).root.findAllByType('Text').length - 1);
   });
 });
+
+describe('RecipePreviewEditor — the AI tips', () => {
+  it('shows the Tips heading, its count, the note and every tip', () => {
+    const { root } = mount({ ...grouped(), tips: ['Rinse the lentils.', '  ', 'Skim the foam.'] });
+
+    const texts = textContent(root);
+    expect(texts).toContain(t().recipes.tips);
+    expect(texts).toContain(t().createRecipe.tipsNote);
+    expect(texts).toContain('Rinse the lentils.');
+    expect(texts).toContain('Skim the foam.');
+  });
+
+  it('shows nothing about tips when there are none', () => {
+    const texts = textContent(mount({ ...grouped(), tips: [] }).root);
+
+    expect(texts).not.toContain(t().recipes.tips);
+    expect(texts).not.toContain(t().createRecipe.tipsNote);
+  });
+});

@@ -97,4 +97,16 @@ describe('diffEditableRecipes', () => {
 
     expect(changes.map((c) => c.field)).toEqual(['name', 'difficulty', 'instructions']);
   });
+
+  it('reports rewritten tips as a list change, after the steps', () => {
+    const changes = diffEditableRecipes(
+      withChanges({ tips: ['Rinse the lentils.'] }),
+      withChanges({ instructions: ['Soğanı kavur'], tips: ['Rinse the lentils.', 'Skim the foam.'] }),
+    );
+
+    expect(changes).toEqual([
+      { field: 'instructions', kind: RecipeChangeKind.List, added: [], removed: ['Mercimeği ekle'] },
+      { field: 'tips', kind: RecipeChangeKind.List, added: ['Skim the foam.'], removed: [] },
+    ]);
+  });
 });

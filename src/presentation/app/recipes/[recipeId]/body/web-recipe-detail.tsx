@@ -2,6 +2,8 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
+import { RecipeTipsCard } from '@presentation/base/widgets/tips/recipe-tips-card';
+import { visibleRecipeTips } from '@presentation/base/widgets/tips/visible-recipe-tips';
 import { InstructionCard } from '@presentation/app/recipes/[recipeId]/items/steps/instruction-card';
 import { WebRecipeDetailHeader } from '@presentation/app/recipes/[recipeId]/body/web-recipe-detail-header';
 import { WebRecipeDetailSidebar } from '@presentation/app/recipes/[recipeId]/body/web-recipe-detail-sidebar';
@@ -92,6 +94,7 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
   const backLabel = useBackLabel();
   const { width } = useLayout();
   const { recipe, media } = props;
+  const tips = visibleRecipeTips(recipe.tips);
   const isTwoColumn = width >= layoutSizes.webDetailTwoColMin;
 
   return (
@@ -150,6 +153,15 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
               ))}
             </View>
           </View>
+
+          {tips.length > ValueConstants.zero ? (
+            <View style={styles.section}>
+              <ThemedText style={[styles.heading, { color: colors.text }]}>
+                {`${t.recipes.tips} · ${String(tips.length)}`}
+              </ThemedText>
+              <RecipeTipsCard tips={tips} />
+            </View>
+          ) : null}
 
           <CookedPhotosSection recipe={recipe} isRecipeOwner={props.isOwner} isGrid />
 

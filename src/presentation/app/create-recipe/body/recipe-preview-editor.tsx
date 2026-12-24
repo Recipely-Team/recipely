@@ -17,6 +17,7 @@ import { EditableItemsSection } from '@presentation/app/create-recipe/body/edita
 import { IngredientGroupCard } from '@presentation/app/create-recipe/items/ingredient-group-card';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
+import { RecipeTipsSection } from '@presentation/app/create-recipe/body/recipe-tips-section';
 import { StepRow } from '@presentation/app/create-recipe/items/step-row';
 import { SelectTile } from '@presentation/app/create-recipe/items/select-tile';
 import { TaxonomyPickerSheet } from '@presentation/app/create-recipe/sheets/taxonomy-picker-sheet';
@@ -229,6 +230,8 @@ export const RecipePreviewEditor = ({
             />
           ))}
         </EditableItemsSection>
+
+        <RecipeTipsSection tips={recipe.tips} />
       </View>
       </GuessedLinesContext.Provider>
 

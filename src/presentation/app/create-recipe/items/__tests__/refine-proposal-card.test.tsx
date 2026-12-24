@@ -62,4 +62,10 @@ describe('RefineProposalCard', () => {
     pressByLabel(root, t().createRecipe.proposalAccept);
     expect(fns.onAccept).toHaveBeenCalledTimes(1);
   });
+
+  it('labels a tips change with the Tips field name', () => {
+    const { root } = mount([{ field: 'tips', kind: RecipeChangeKind.List, removed: [], added: ['Salt the water.'] }]);
+
+    expect(textContent(root)).toContain(t().createRecipe.changeFields.tips);
+  });
 });

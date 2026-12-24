@@ -598,6 +598,7 @@ export const hi: TranslationsType = {
     rating: 'रेटिंग',
     ingredients: 'सामग्री',
     instructions: 'विधि',
+    tips: 'सुझाव',
     nutrition: 'पोषण जानकारी',
     minutes: 'मिनट',
     searchPlaceholder: 'रेसिपी खोजें...',
@@ -893,6 +894,7 @@ export const hi: TranslationsType = {
     proposalReject: 'रद्द करें',
     proposalWaiting: 'एक बदलाव आपकी मंज़ूरी का इंतज़ार कर रहा है',
     changeEmptyValue: 'तय नहीं',
+    tipsNote: 'इन्हें एआई ने लिखा है। रेसिपी को बेहतर करने पर ये दोबारा लिखे जाते हैं।',
     changeFields: {
       name: 'नाम',
       cuisine: 'पाक शैली',
@@ -903,6 +905,7 @@ export const hi: TranslationsType = {
       cookTimeMinutes: 'पकाने का समय',
       ingredients: 'सामग्री',
       instructions: 'चरण',
+      tips: 'सुझाव',
     },
     prep: 'तैयारी',
     cook: 'पकाना',

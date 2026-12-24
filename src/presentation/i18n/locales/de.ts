@@ -596,6 +596,7 @@ export const de = {
     rating: 'Bewertung',
     ingredients: 'Zutaten',
     instructions: 'Zubereitung',
+    tips: 'Tipps',
     nutrition: 'Nährwerte',
     minutes: 'Min.',
     searchPlaceholder: 'Rezepte suchen...',
@@ -897,6 +898,7 @@ export const de = {
     proposalReject: 'Verwerfen',
     proposalWaiting: 'Eine Änderung wartet auf deine Bestätigung',
     changeEmptyValue: 'nicht angegeben',
+    tipsNote: 'Von der KI geschrieben. Wenn du das Rezept verfeinerst, werden sie neu geschrieben.',
     changeFields: {
       name: 'Name',
       cuisine: 'Küche',
@@ -907,6 +909,7 @@ export const de = {
       cookTimeMinutes: 'Kochzeit',
       ingredients: 'Zutaten',
       instructions: 'Schritte',
+      tips: 'Tipps',
     },
     prep: 'Vorbereitung',
     cook: 'Kochen',

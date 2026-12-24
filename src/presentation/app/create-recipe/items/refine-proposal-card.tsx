@@ -20,7 +20,7 @@ import { RecipeChangeKind } from '@presentation/app/create-recipe/model/refine/r
 import { ValueConstants } from '@core/constants';
 
 import type { RecipeChangeType } from '@presentation/app/create-recipe/model/refine/recipe-change';
-import type { CreateRecipeFieldKeyType } from '@presentation/app/create-recipe/model/validation/create-recipe-field-key';
+import type { RecipeChangeFieldKeyType } from '@presentation/app/create-recipe/model/refine/recipe-change-field-key';
 
 export interface RefineProposalCardProps {
   changes: readonly RecipeChangeType[];
@@ -50,9 +50,9 @@ export const RefineProposalCard = ({
   const colors = useTheme().colors;
   const { cuisineLabel, categoryLabel } = useTaxonomyLabel();
 
-  const fieldLabel = (field: CreateRecipeFieldKeyType): string => t.createRecipe.changeFields[field];
+  const fieldLabel = (field: RecipeChangeFieldKeyType): string => t.createRecipe.changeFields[field];
 
-  const valueLabel = (field: CreateRecipeFieldKeyType, value: string): string => {
+  const valueLabel = (field: RecipeChangeFieldKeyType, value: string): string => {
     if (value.length === ValueConstants.zero) return t.createRecipe.changeEmptyValue;
     if (field === 'cuisine') return cuisineLabel(value).name;
     if (field === 'category') return categoryLabel(value).name;

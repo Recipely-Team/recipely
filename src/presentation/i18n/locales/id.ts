@@ -596,6 +596,7 @@ export const id = {
     rating: 'Rating',
     ingredients: 'Bahan',
     instructions: 'Cara membuat',
+    tips: 'Tips',
     nutrition: 'Nutrisi',
     minutes: 'mnt',
     searchPlaceholder: 'Cari resep...',
@@ -897,6 +898,7 @@ export const id = {
     proposalReject: 'Buang',
     proposalWaiting: 'Ada perubahan yang menunggu persetujuanmu',
     changeEmptyValue: 'belum diisi',
+    tipsNote: 'Ditulis oleh AI. Menyempurnakan resep akan menulis ulang tips ini.',
     changeFields: {
       name: 'Nama',
       cuisine: 'Masakan',
@@ -907,6 +909,7 @@ export const id = {
       cookTimeMinutes: 'Waktu memasak',
       ingredients: 'Bahan',
       instructions: 'Langkah',
+      tips: 'Tips',
     },
     prep: 'Persiapan',
     cook: 'Masak',
