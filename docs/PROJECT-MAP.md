@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2865 source files.
+[architecture.md](architecture.md). 2867 source files.
 
 ## Layers
 
@@ -163,7 +163,7 @@ locale list `application/i18n/locale-constants.ts`.
 - `hooks/` (accessibility, ads, assistant, auth, chef, community, diary, games, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(137)_
 - `responsive/` (fold) — breakpoints, LayoutProvider, viewport metrics _(13)_
 - `taxonomy/` — cuisine/category/difficulty display vocabulary _(6)_
-- `test-support/` — render harness for component tests _(11)_
+- `test-support/` — render harness for component tests _(13)_
 - `theme/` (colors, context, tokens) — design tokens, palettes, active-theme context _(57)_
 - `timers/` — timer control helpers _(9)_
 - `utils/` (diary, instagram, meal-plan, subscriptions) — small pure helpers _(38)_
@@ -201,4 +201,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: a6451a40a2f9a000 -->
+<!-- fingerprint: bf1625746fe007e1 -->
