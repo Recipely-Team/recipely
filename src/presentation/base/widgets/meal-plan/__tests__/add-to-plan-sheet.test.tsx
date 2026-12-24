@@ -23,6 +23,9 @@ import type { AddToPlanRequest } from '@presentation/base/widgets/meal-plan/mode
 import type { PlanRecipeChoice } from '@presentation/base/widgets/meal-plan/model/plan-recipe-choice';
 import { pressByText, renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { t } from '@presentation/i18n';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const today = CalendarDate.today();
 const choice = (over: Partial<PlanRecipeChoice> = {}): PlanRecipeChoice => ({ id: 'r1', name: 'Menemen', imageUrl: null, caloriesPerServing: 300, meal: MealSlot.Breakfast, ...over });

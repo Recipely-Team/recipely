@@ -7,6 +7,9 @@ import { CalendarMonth } from '@domain/diary/calendar/calendar-month';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/diary-arg-error';
 import { useAssistantCalendarActions } from '@presentation/app/diary/calendar/hooks/use-assistant-calendar-actions';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const today = CalendarDate.today();
 const month = CalendarMonth.of(today);

@@ -76,3 +76,14 @@ describe('BodyUnits', () => {
     expect(BodyUnits.toFeetAndInches(182.8)).toEqual({ feet: 6, inches: 0 });
   });
 });
+
+describe('BodyProfile.suggestGoals with an impossible water target', () => {
+  it('hands the goal refusal back instead of suggesting goals nobody can save', () => {
+    const body = BodyProfile.create(ADA);
+    if (!body.ok) throw new Error(body.failure.message);
+
+    const made = body.value.suggestGoals(ActivityLevel.Light, GoalAim.Keep, 999);
+
+    expect(made.ok).toBe(false);
+  });
+});

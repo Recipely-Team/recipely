@@ -11,6 +11,9 @@ import type { VariantOption } from '@presentation/base/widgets/diary/add-food/st
 import { inLayout } from '@presentation/base/test-support/in-layout';
 import { isLabelDisabled, pressByLabel, pressByText, renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { t } from '@presentation/i18n';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const variant = (key: string, name: string, calories: number): VariantOption => ({ key, name, per100: nutrientsOf({ calories }), unitKeys: ['ml'] });
 const radios = (root: ReturnType<typeof renderComponent>['root']): { checked: unknown }[] =>

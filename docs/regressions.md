@@ -283,6 +283,13 @@ chose …" (`use-recipe-detail-assistant.test.tsx`), both red without it. **What
 cook sees, hears and buys is one set of lines** — a second surface derives from the
 same state, never from the entity again.
 
+**A spoken "log it" with a blank name logged a food called nothing.** `parseLogFoodArg`
+trimmed the model's `name` only after checking it was non-empty, so `"  "` passed the
+check and came out as `""` — the caller's "no name, use the open recipe" fallback tests
+for `null`. *Guard:* a blank name is `null` (`nameOf`), pinned by "ignores a blank or
+non-text name and a non-text date" (`parse-log-food-arg.test.ts`). **Normalise, then
+test for emptiness** — never the other way round.
+
 ## Integration
 
 **A URL the server gave us is not a file we can upload.**

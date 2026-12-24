@@ -20,10 +20,15 @@ import type { WindowPostureInterface } from '@domain/display/window-posture-inte
 let mockWidth = 390;
 let mockHeight = 844;
 let mockIsWeb = false;
+let mockIsHydrated = true;
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
   __esModule: true,
   default: (): { width: number; height: number } => ({ width: mockWidth, height: mockHeight }),
+}));
+
+jest.mock('@presentation/base/responsive/use-is-hydrated', () => ({
+  useIsHydrated: (): boolean => mockIsHydrated,
 }));
 
 jest.mock('@infrastructure/constants/platform', () => ({
@@ -90,6 +95,41 @@ describe('LayoutProvider — width and chrome are separate questions', () => {
 
     expect(layout.isExpanded).toBe(false);
     expect(layout.isCompact).toBe(true);
+  });
+});
+
+describe('LayoutProvider — breakpoints, hydration and degenerate sizes', () => {
+  afterEach(() => {
+    mockIsHydrated = true;
+  });
+
+  it('calls a 1280pt window wide, not just desktop', () => {
+    expect(readLayout(1280, 800, true).breakpoint).toBe('wide');
+  });
+
+  it('calls a 1000pt window desktop and a 800pt one tablet', () => {
+    expect(readLayout(1000, 700, true).breakpoint).toBe('desktop');
+    expect(readLayout(800, 1000, false).breakpoint).toBe('tablet');
+  });
+
+  it('reports a square aspect ratio instead of dividing by zero when the window has no height', () => {
+    expect(readLayout(390, 0, false).aspectRatio).toBe(1);
+  });
+
+  it('serves the phone layout to the static web export until the page has hydrated', () => {
+    mockIsHydrated = false;
+
+    const layout = readLayout(1440, 900, true);
+
+    expect(layout.width).toBe(0);
+    expect(layout.isExpanded).toBe(false);
+    expect(layout.isCompact).toBe(true);
+  });
+
+  it('adopts the real window on native even when the hydration flag is false', () => {
+    mockIsHydrated = false;
+
+    expect(readLayout(1440, 900, false).isExpanded).toBe(true);
   });
 });
 

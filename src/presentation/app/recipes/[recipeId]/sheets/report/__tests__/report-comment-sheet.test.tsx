@@ -16,6 +16,9 @@ import { useCommentReport } from '@presentation/app/recipes/[recipeId]/hooks/com
 import { CommentCard } from '@presentation/app/recipes/[recipeId]/items/comment-card';
 import { ReportCommentSheet } from '@presentation/app/recipes/[recipeId]/sheets/report/report-comment-sheet';
 import { t } from '@presentation/i18n';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const NAME = 'Marco R.';
 const copy = t().blocks;

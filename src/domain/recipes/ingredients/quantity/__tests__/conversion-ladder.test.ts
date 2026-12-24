@@ -44,3 +44,15 @@ describe('conversionTarget at the edges', () => {
     expect(conversionTarget(UnitSystem.Original, MeasureDimension.Mass, 500)).toBeNull();
   });
 });
+
+describe('conversionTarget below the smallest rung', () => {
+  it('stays on the smallest unit rather than inventing a smaller one', () => {
+    expect(conversionTarget(UnitSystem.Metric, MeasureDimension.Mass, 0.4)).toBe(MeasureUnit.Gram);
+    expect(conversionTarget(UnitSystem.Imperial, MeasureDimension.Volume, 0.1)).toBe(MeasureUnit.Teaspoon);
+  });
+
+  it('has no target for the original system or for a counted dimension', () => {
+    expect(conversionTarget(UnitSystem.Original, MeasureDimension.Mass, 500)).toBeNull();
+    expect(conversionTarget(UnitSystem.Metric, MeasureDimension.Count, 3)).toBeNull();
+  });
+});

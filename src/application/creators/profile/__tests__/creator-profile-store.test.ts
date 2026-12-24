@@ -277,6 +277,24 @@ describe('creator profile store', () => {
     expect(store.getState().isFollowPending).toBe(false);
   });
 
+  it('a refused follow does not bring a page back that the profile read has since turned into an error', async () => {
+    const repo = loadedRepo({ followerCount: 10, isFollowedByMe: false });
+    const answer = deferred<void>();
+    repo.followAnswer = answer.promise;
+    const store = storeOver(repo);
+    await store.getState().open('u-1');
+    const toggling = store.getState().toggleFollow();
+    const erroredPage = { status: StoreStatus.Error, failure: new NetworkFailure('offline') } as const;
+    store.setState({ profileState: erroredPage });
+
+    answer.resolve(fail(new ConflictFailure('nope')));
+    const failure = await toggling;
+
+    expect(failure).toBeInstanceOf(ConflictFailure);
+    expect(store.getState().profileState).toBe(erroredPage);
+    expect(store.getState().isFollowPending).toBe(false);
+  });
+
   it('clear forgets the page', async () => {
     const store = storeOver(loadedRepo());
     await store.getState().open('u-1');

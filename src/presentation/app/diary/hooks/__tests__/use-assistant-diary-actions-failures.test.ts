@@ -19,8 +19,20 @@ import { failureReason } from '@presentation/base/hooks/assistant/args/diary/fai
 import { renderAssistantHook } from '@presentation/base/test-support/render-assistant-hook';
 import { useAssistantDiaryActions } from '@presentation/app/diary/hooks/use-assistant-diary-actions';
 import type { UseDiarySheetsResult } from '@presentation/app/diary/model/use-diary-sheets-result';
+import { pinClock } from '@core/__fixtures__/pin-clock';
 
-const today = CalendarDate.today();
+const NOW = new Date(2026, 5, 15, 12);
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
+
+
+const today = CalendarDate.of(2026, 6, 15);
 
 interface Options {
   hasDay?: boolean;

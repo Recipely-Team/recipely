@@ -74,9 +74,9 @@ describe('useGoalsWorkOut', () => {
   it('measures in feet, inches and pounds after switching units', () => {
     const { hook, onWorkedOut } = mount();
     act(() => hook.current.setImperial(true));
-    act(() => hook.current.type('feet' as never, '5'));
-    act(() => hook.current.type('inches' as never, '9'));
-    act(() => hook.current.type('pounds' as never, '154'));
+    act(() => hook.current.type('feet', '5'));
+    act(() => hook.current.type('inches', '9'));
+    act(() => hook.current.type('pounds', '154'));
     act(() => hook.current.type('age', '30'));
 
     act(() => hook.current.finish());

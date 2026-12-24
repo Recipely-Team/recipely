@@ -47,3 +47,46 @@ describe('useGuestRouteGate — games for guests', () => {
     expect(on.current().prompt.extra).toBeUndefined();
   });
 });
+
+describe('useGuestRouteGate — the sign-in prompt', () => {
+  const gate = (): { current: () => Gate } => {
+    let latest: Gate | null = null;
+    const Harness = (): null => {
+      latest = useGuestRouteGate();
+      return null;
+    };
+    renderComponent(<Harness />, { gamesStore: gamesStoreOf(GamesAvailability.Off) });
+    return { current: () => latest! };
+  };
+
+  beforeEach(() => mockPush.mockClear());
+
+  it('lets a guest dismiss the prompt without signing in', () => {
+    const guest = gate();
+    act(() => guest.current().open(RoutePaths.myRecipes, jest.fn()));
+    expect(guest.current().prompt.visible).toBe(true);
+
+    act(() => guest.current().prompt.onClose());
+
+    expect(guest.current().prompt.visible).toBe(false);
+    expect(mockPush).not.toHaveBeenCalled();
+  });
+
+  it('sends the guest to sign-in and back to the page they asked for', () => {
+    const guest = gate();
+    act(() => guest.current().open(RoutePaths.myRecipes, jest.fn()));
+
+    act(() => guest.current().prompt.onSignIn());
+
+    expect(mockPush).toHaveBeenCalledWith(RoutePaths.loginWithRedirect(RoutePaths.myRecipes));
+    expect(guest.current().prompt.visible).toBe(false);
+  });
+
+  it('does nothing when sign-in is pressed with no page waiting', () => {
+    const guest = gate();
+
+    act(() => guest.current().prompt.onSignIn());
+
+    expect(mockPush).not.toHaveBeenCalled();
+  });
+});
