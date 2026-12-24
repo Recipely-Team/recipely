@@ -71,6 +71,19 @@ describe('NotificationService', () => {
       expect(notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
     });
 
+    it('has no permission, no warnings, no reminders and no listeners', async () => {
+      await expect(service.hasPermission()).resolves.toBe(false);
+      await expect(service.scheduleTimerWarnings('t1', 'Pasta', [{ fireAtMs: Date.now() + 1000, body: 'b' }])).resolves.toEqual([]);
+      await expect(service.replaceReminders([])).resolves.toBeUndefined();
+      const opened = jest.fn();
+      const received = jest.fn();
+      expect(() => service.onReminderOpened(opened)()).not.toThrow();
+      expect(() => service.onPushReceived(received)()).not.toThrow();
+      expect(notifications.addNotificationReceivedListener).not.toHaveBeenCalled();
+      expect(notifications.addNotificationResponseReceivedListener).not.toHaveBeenCalled();
+      expect(notifications.getAllScheduledNotificationsAsync).not.toHaveBeenCalled();
+    });
+
     it('init and cancel resolve without touching the platform API', async () => {
       await expect(service.init({ dismissAction: 'Dismiss', channelName: 'Cooking timer', timerDoneBody: 'Timer is done!', warningChannelName: 'Heads-up', reminderChannelName: 'Ideas' })).resolves.toBeUndefined();
       await expect(service.cancel(['id'])).resolves.toBeUndefined();
@@ -197,6 +210,79 @@ describe('NotificationService', () => {
       await Promise.resolve();
       expect(opened).toHaveBeenCalledTimes(1);
       expect(opened).toHaveBeenCalledWith({ day: 4, variant: 2 });
+    });
+
+    it('sets the iOS alarm sound on the content, and no Android channel on the trigger', async () => {
+      await service.scheduleTimerComplete('t1', 'Pasta', Date.now() + 60_000, 'Done');
+      const [request] = notifications.scheduleNotificationAsync.mock.calls[0]!;
+      expect(request.content.sound).toBe('default');
+      expect(request.trigger).not.toHaveProperty('channelId');
+    });
+
+    it('never schedules in the past: a timer that already elapsed fires one second from now', async () => {
+      await service.scheduleTimerComplete('t1', 'Pasta', Date.now() - 600_000, 'Done');
+      const [request] = notifications.scheduleNotificationAsync.mock.calls[0]!;
+      expect(request.trigger).toMatchObject({ seconds: 1 });
+    });
+
+    it('returns only the ids the OS accepted when it refuses one of the warnings', async () => {
+      notifications.scheduleNotificationAsync.mockRejectedValueOnce(new Error('rejected')).mockResolvedValueOnce('ok-id');
+      const ids = await service.scheduleTimerWarnings('t1', 'Pasta', [
+        { fireAtMs: Date.now() + 300_000, body: 'a' },
+        { fireAtMs: Date.now() + 540_000, body: 'b' },
+      ]);
+      expect(ids).toEqual(['ok-id']);
+    });
+
+    it('treats a platform failure while checking permission as "not granted", never a crash', async () => {
+      notifications.getPermissionsAsync.mockRejectedValueOnce(new Error('unavailable'));
+      await expect(service.hasPermission()).resolves.toBe(false);
+      notifications.getPermissionsAsync.mockRejectedValueOnce(new Error('unavailable'));
+      await expect(service.requestPermissions()).resolves.toBe(false);
+    });
+
+    it('reports permission granted by a fresh prompt', async () => {
+      notifications.getPermissionsAsync.mockResolvedValueOnce({ status: 'undetermined' } as never);
+      notifications.requestPermissionsAsync.mockResolvedValueOnce({ status: 'granted' } as never);
+      await expect(service.requestPermissions()).resolves.toBe(true);
+    });
+
+    it('init survives a platform that cannot register the category (Expo Go)', async () => {
+      notifications.setNotificationCategoryAsync.mockRejectedValueOnce(new Error('unsupported'));
+      await expect(service.init({ dismissAction: 'Dismiss', channelName: 'Cooking timer', timerDoneBody: 'Timer is done!', warningChannelName: 'Heads-up', reminderChannelName: 'Ideas' })).resolves.toBeUndefined();
+    });
+
+    it('stops listening to received pushes when the returned unsubscribe runs', () => {
+      const remove = jest.fn();
+      notifications.addNotificationReceivedListener.mockReturnValueOnce({ remove });
+      service.onPushReceived(jest.fn())();
+      expect(remove).toHaveBeenCalledTimes(1);
+    });
+
+    it('ignores a received notification with no data at all', () => {
+      const listener = jest.fn();
+      service.onPushReceived(listener);
+      const received = notifications.addNotificationReceivedListener.mock.calls[0]![0]!;
+      received({ request: { content: {} } } as never);
+      expect(listener).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('on Android', () => {
+    beforeEach(() => {
+      platform.OS = 'android';
+    });
+
+    it('registers the notification channels at init, so alarms keep their sound', async () => {
+      await service.init({ dismissAction: 'Dismiss', channelName: 'Cooking timer', timerDoneBody: 'Timer is done!', warningChannelName: 'Heads-up', reminderChannelName: 'Ideas' });
+      expect(notifications.setNotificationChannelAsync).toHaveBeenCalled();
+    });
+
+    it('takes the alarm sound from the channel, schedules on that channel, and puts none on the content', async () => {
+      await service.scheduleTimerComplete('t1', 'Pasta', Date.now() + 60_000, 'Done');
+      const [request] = notifications.scheduleNotificationAsync.mock.calls[0]!;
+      expect(request.content.sound).toBeUndefined();
+      expect(request.trigger).toHaveProperty('channelId');
     });
   });
 });
