@@ -1,3 +1,4 @@
+import { isString } from '@core/guards/type-guards';
 import type { ReactTestInstance } from 'react-test-renderer';
 
 /**
@@ -5,10 +6,10 @@ import type { ReactTestInstance } from 'react-test-renderer';
  * node has no such handler (so a typo cannot turn a test into a silent no-op).
  */
 export const callProp = (node: ReactTestInstance, name: string, ...args: unknown[]): unknown => {
-  const handler = node.props[name];
+  const handler: unknown = node.props[name];
   if (typeof handler !== 'function') throw new Error(`node has no "${name}" handler`);
   return (handler as (...a: unknown[]) => unknown)(...args);
 };
 
 /** Whether `node` is a host element (`View`, `Text`…) rather than a composite component. */
-export const isHostNode = (node: ReactTestInstance): boolean => typeof (node as unknown as { type: unknown }).type === 'string';
+export const isHostNode = (node: ReactTestInstance): boolean => isString(node.type);

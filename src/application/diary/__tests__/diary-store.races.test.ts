@@ -22,6 +22,18 @@ import { DeleteFoodLogEntryUseCase } from '@application/diary/entries/delete-foo
 import { LoadRecentFoodsUseCase } from '@application/diary/entries/load-recent-foods-use-case';
 import { LoadNutritionGoalsUseCase } from '@application/diary/goals/load-nutrition-goals-use-case';
 import { SaveNutritionGoalsUseCase } from '@application/diary/goals/save-nutrition-goals-use-case';
+import { pinClock } from '@core/__fixtures__/pin-clock';
+
+const NOW = new Date(2026, 5, 15, 12);
+
+beforeEach(() => {
+  pinClock(NOW);
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
+
 
 const today = CalendarDate.of(2026, 9, 30);
 const goals = NutritionGoals.defaults();
@@ -322,7 +334,7 @@ describe('diary store: water and defaults', () => {
       setWater: new SetDayWaterUseCase(repo), loadGoals: new LoadNutritionGoalsUseCase(repo), saveGoals: new SaveNutritionGoalsUseCase(repo),
     });
 
-    expect(store.getState().selectedDate.value).toBe(CalendarDate.today().value);
+    expect(store.getState().selectedDate.value).toBe(CalendarDate.of(2026, 6, 15).value);
   });
 
   it('answers a refused water tap that lands after clear() as the refusal', async () => {

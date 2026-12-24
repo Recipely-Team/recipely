@@ -36,6 +36,15 @@ describe('runOsRequest — "save a recipe" from Siri opened the app and saved no
     expect(saved).toHaveBeenCalledWith(undefined);
   });
 
+  it('answers the reason the recipe could not be opened instead of waiting for a screen that will never come', async () => {
+    const registry = withFeed();
+    registry.register(AssistantAction.OpenRecipe, async () => ({ ok: false, error: AssistantActionError.NotFound }));
+
+    const result = await runOsRequest(registry, { id: OsIntentId.SaveRecipe, action: AssistantAction.Save, arg: RECIPE_ID });
+
+    expect(result).toMatchObject({ ok: false, error: AssistantActionError.NotFound });
+  });
+
   it('is not satisfied by another recipe already on screen', async () => {
     const registry = withFeed();
     const wrongRecipe = jest.fn(async () => ({ ok: true as const }));
