@@ -88,13 +88,12 @@ export const usePlanMyWeek = (weekStart: CalendarDate, today: CalendarDate): Use
     return [...byDay.entries()].map(([key, day]) => ({ key, label: formatPlanDay(day.date, locale), rows: day.rows }));
   }, [rows, locale]);
 
-  const toAdd = rows.filter((row) => row.shown !== null);
+  const toAdd = rows.flatMap((row) => (row.shown === null ? [] : [{ ...row, shown: row.shown }]));
 
   const add = useCallback(async () => {
     setAdding(true);
     const added: MealPlanEntryEntity[] = [];
     for (const row of toAdd) {
-      if (row.shown === null) continue;
       const result = await mealPlanStore.getState().add({ date: row.date, meal: row.meal, recipeId: row.shown.id, servings: Servings.one() }, today);
       if (!result.ok) {
         showErrorToast(result.failure);

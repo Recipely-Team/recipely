@@ -147,7 +147,6 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
 
   const onToggleLike = (): void =>
     requestGate(() => {
-      if (userId === null) return;
       void likesStore.getState().toggle(recipeId).then((result) => {
         if (!result.ok) showErrorToast(result.failure);
       });
