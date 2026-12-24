@@ -8,7 +8,7 @@ import { visibleRecipeTips } from '@presentation/base/widgets/tips/visible-recip
 import { ValueConstants } from '@core/constants';
 
 export interface RecipeTipsCardProps {
-  tips: readonly string[] | undefined;
+  tips: readonly string[];
 }
 
 /**

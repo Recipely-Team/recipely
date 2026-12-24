@@ -11,5 +11,5 @@ const MAX_VISIBLE_TIPS = 5;
  *   the raw list would say "Tips · 3" over a card with two rows.
  * - **An empty result means no section at all** — no heading, no card.
  */
-export const visibleRecipeTips = (tips: readonly string[] | undefined): readonly string[] =>
-  (tips ?? []).filter((tip) => tip.trim().length > ValueConstants.zero).slice(ValueConstants.zero, MAX_VISIBLE_TIPS);
+export const visibleRecipeTips = (tips: readonly string[]): readonly string[] =>
+  tips.filter((tip) => tip.trim().length > ValueConstants.zero).slice(ValueConstants.zero, MAX_VISIBLE_TIPS);

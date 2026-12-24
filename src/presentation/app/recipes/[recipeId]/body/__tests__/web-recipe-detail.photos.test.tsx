@@ -84,6 +84,7 @@ const built = RecipeEntity.create({
   rating: 0,
   tags: [],
   mealType: [],
+  tips: [],
   media: [],
   ownerId: 'u1',
   isPublished: true,

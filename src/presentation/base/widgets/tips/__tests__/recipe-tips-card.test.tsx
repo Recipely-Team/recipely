@@ -11,10 +11,10 @@ jest.mock('@expo/vector-icons/Ionicons', () => {
 });
 
 /** Views only: `findAll` also returns the composite wrapping each one. */
-const hostsWhere = (tips: readonly string[] | undefined, match: (props: Record<string, unknown>) => boolean) =>
+const hostsWhere = (tips: readonly string[], match: (props: Record<string, unknown>) => boolean) =>
   renderComponent(<RecipeTipsCard tips={tips} />).root.findAllByType(View).filter((n) => match(n.props));
 
-const rowsOf = (tips: readonly string[] | undefined) => hostsWhere(tips, (p) => p['accessibilityRole'] === 'listitem');
+const rowsOf = (tips: readonly string[]) => hostsWhere(tips, (p) => p['accessibilityRole'] === 'listitem');
 
 describe('visibleRecipeTips', () => {
   it('drops blank lines before capping', () => {
@@ -24,14 +24,10 @@ describe('visibleRecipeTips', () => {
   it('keeps the first five', () => {
     expect(visibleRecipeTips(['1', '2', '3', '4', '5', '6', '7'])).toEqual(['1', '2', '3', '4', '5']);
   });
-
-  it('treats a missing list as empty', () => {
-    expect(visibleRecipeTips(undefined)).toEqual([]);
-  });
 });
 
 describe('RecipeTipsCard', () => {
-  it.each([[[]], [['  ', '']], [undefined]])('renders nothing for %j', (tips) => {
+  it.each([[[]], [['  ', '']]])('renders nothing for %j', (tips) => {
     expect(hostsWhere(tips, (p) => p['accessibilityRole'] === 'list')).toHaveLength(0);
   });
 
