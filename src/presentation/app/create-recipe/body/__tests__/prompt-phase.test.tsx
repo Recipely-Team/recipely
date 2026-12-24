@@ -13,6 +13,9 @@ import { PromptPhase, type PromptPhaseProps } from '@presentation/app/create-rec
 import { pressByLabel, renderComponent, textContent, typeIntoLabel } from '@presentation/base/test-support/render-component';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { t } from '@presentation/i18n';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const INSETS = { top: 20, bottom: 10, left: 0, right: 0 };
 

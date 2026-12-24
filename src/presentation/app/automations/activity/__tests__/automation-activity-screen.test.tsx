@@ -19,6 +19,9 @@ import AutomationActivityScreen from '@presentation/app/automations/activity';
 import { SendFilter } from '@presentation/app/automations/activity/model/send-filter';
 import { pressByText, renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { t } from '@presentation/i18n';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const send = { id: 's1', commenterUsername: 'ayse_k', commentText: 'tarif', status: DmSendStatus.Sent, reason: null, publicReplied: false, createdAt: new Date() };
 const loadedSends = (isLoadingMore = false, moreFailure: NetworkFailure | null = null) => ({

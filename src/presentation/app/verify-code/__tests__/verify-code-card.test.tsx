@@ -9,6 +9,9 @@ import { isLabelDisabled, pressByLabel, renderComponent, textContent, typeIntoLa
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import { VerifyCodeCard } from '@presentation/app/verify-code/body/verify-code-card';
 import { t } from '@presentation/i18n';
+import { pinDate, pinnedNow, restorePinnedDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const mockGoBack = jest.fn();
 jest.mock('@presentation/base/hooks/navigation/use-go-back-or-home', () => ({ useGoBackOrHome: () => mockGoBack }));
@@ -18,10 +21,10 @@ const PAST = (): string => new Date(Date.now() - 5_000).toISOString();
 
 describe('VerifyCodeCard', () => {
   beforeEach(() => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ now: pinnedNow() });
     mockGoBack.mockClear();
   });
-  afterEach(() => jest.useRealTimers());
+  afterEach(() => restorePinnedDate());
 
   it('keeps only digits and at most six of them when the user types or pastes', () => {
     const { root } = renderComponent(<VerifyCodeCard email="a@b.co" initialExpiresAt={FUTURE()} />);
