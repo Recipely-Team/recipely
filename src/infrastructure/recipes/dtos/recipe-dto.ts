@@ -31,6 +31,8 @@ export interface RecipeDto {
   rating: number;
   tags: string[];
   mealType: string[];
+  /** Short cooking tips in the viewer's language; absent when the recipe has none. */
+  tips?: string[];
   ownerId: string;
   /** Older servers omit it. */
   likeCount?: number;

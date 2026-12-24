@@ -72,7 +72,7 @@ export const editableToSnapshot = (
     ...(cover !== undefined ? { image: cover } : {}),
     ...(carried?.tags !== undefined ? { tags: carried.tags } : {}),
     ...(carried?.mealType !== undefined ? { mealType: carried.mealType } : {}),
-    ...(carried?.tips !== undefined ? { tips: carried.tips } : {}),
+    ...(recipe.tips.length > ValueConstants.zero ? { tips: [...recipe.tips] } : {}),
     ...(carried?.nutrition !== undefined ? { nutrition: carried.nutrition } : {}),
     // The guessed lines still unedited, so a resumed draft keeps the right chips.
     ...(guessed !== null ? { guessedLines: [...ingredients, ...instructions].filter((line) => guessed.has(line)) } : {}),

@@ -88,6 +88,7 @@ export const toRecipe: Mapper<RecipeDto, RecipeEntity, ValidationFailure> = (dto
     rating: dto.rating,
     tags: withoutDifficultyTags(dto.tags),
     mealType: dto.mealType,
+    tips: dto.tips ?? [],
     ownerId: dto.ownerId,
     likeCount: dto.likeCount ?? ValueConstants.zero,
     viewCount: dto.viewCount ?? ValueConstants.zero,

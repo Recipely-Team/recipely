@@ -24,6 +24,7 @@ const emptyRecipe = (): EditableRecipe => ({
   ingredients: ['2 yumurta'],
   instructions: ['Fırını ısıt'],
   media: [],
+  tips: [],
 });
 
 /** The one draft the prompt phase offers to continue. */

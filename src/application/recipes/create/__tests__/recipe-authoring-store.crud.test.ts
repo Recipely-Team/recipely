@@ -39,6 +39,7 @@ const makeRecipe = (
     rating: 4.5,
     tags: [],
     mealType: [],
+    tips: [],
     ownerId: "owner-1",
     likeCount: 0,
     viewCount: 0,
