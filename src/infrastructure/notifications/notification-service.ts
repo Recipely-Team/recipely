@@ -8,7 +8,7 @@ import {
   TIMER_COMPLETE,
   DISMISS_ALARM_ACTION,
 } from '@domain/notifications/timer-notification-keys';
-import { TimeConstants, ValueConstants } from '@core/constants';
+import { TimeConstants } from '@core/constants';
 import { isString } from '@core/guards/type-guards';
 import { TIMER_WARNING } from '@domain/timers/timer-warning-keys';
 import { ENGAGEMENT_REMINDER } from '@domain/notifications/reminders/reminder-notification-keys';
@@ -37,16 +37,6 @@ const Notifications = require('expo-notifications') as typeof NotificationsType;
 // Notification category identifier — the "Kapat" dismiss action lives under it.
 const TIMER_ALERT_CATEGORY = 'TIMER_ALERT';
 
-// WHY: only one notification — the in-app expo-audio loop is the continuous
-// alarm. Reminder notifications caused repeated dings every 2 min which
-// felt like spam rather than an alarm. User dismisses via the alarm screen
-// or the "Kapat" action on the single notification.
-/** Gap between the alarm and each follow-up nudge. */
-const REMINDER_INTERVAL_MINUTES = 2;
-const REMINDER_INTERVAL_MS =
-  REMINDER_INTERVAL_MINUTES * TimeConstants.secondsPerMinute * TimeConstants.millisecondsPerSecond;
-
-const REMINDER_COUNT = ValueConstants.zero;
 
 /**
  * The soonest a notification may be scheduled. A timer that has already elapsed
@@ -148,23 +138,16 @@ export class NotificationService implements NotificationServiceInterface {
     body: string,
   ): Promise<string[]> {
     if (isWeb()) return [];
-    const all = [endTimeMs];
-    for (let i = ValueConstants.one; i <= REMINDER_COUNT; i++) {
-      all.push(endTimeMs + i * REMINDER_INTERVAL_MS);
-    }
-    const results = await Promise.all(
-      all.map((t) =>
-        this.scheduleIn(t, ALERT_CHANNEL, {
-          title: `${ALARM_EMOJI} ${recipeName}`,
-          body,
-          // iOS reads sound from content; Android from the channel.
-          ...(isIos() ? { sound: 'default' } : {}),
-          categoryIdentifier: TIMER_ALERT_CATEGORY,
-          data: { type: TIMER_COMPLETE, timerId, recipeName },
-        }),
-      ),
-    );
-    return results.filter((id): id is string => id !== null);
+    // One notification only: the in-app audio loop is the continuous alarm, and repeat dings every 2 min read as spam.
+    const id = await this.scheduleIn(endTimeMs, ALERT_CHANNEL, {
+      title: `${ALARM_EMOJI} ${recipeName}`,
+      body,
+      // iOS reads sound from content; Android from the channel.
+      ...(isIos() ? { sound: 'default' } : {}),
+      categoryIdentifier: TIMER_ALERT_CATEGORY,
+      data: { type: TIMER_COMPLETE, timerId, recipeName },
+    });
+    return id === null ? [] : [id];
   }
 
   async scheduleTimerWarnings(
