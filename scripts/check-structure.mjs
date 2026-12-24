@@ -97,6 +97,9 @@
  *      opens for nobody else, so it is never handed out.
  *   BH. No text below 12: `fontSizes.micro` (11) only in the badge discs and chart
  *      axes design-spec.md names, and no literal `fontSize` under 12 (CLAUDE.md §6b).
+ *   BI. No `toLocaleLowerCase()` / `toLocaleUpperCase()` without a locale: the
+ *      device default turns Turkish `İ` into `i` + a combining dot and `i` into
+ *      `İ`, so the same word reads differently per phone (docs/regressions.md).
  *   T. Ads only on screens carrying publisher content, and the ad loader only
  *      in the widget that mounts a unit — never in a page and never in the web
  *      shell, which wraps every route. AdSense flagged both (CLAUDE.md §23e).
@@ -1235,6 +1238,23 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
         errors.push(`${file}: scaleFont(${m[1]}) below 12 — a type size starts at 12 (rule BH)`);
       }
     }
+  }
+}
+
+// --- BI: case changes name their locale --------------------------------------
+// Instagram trigger words were lower-cased with the device default: on an English
+// phone "İNDİR" became a seven-character "i̇ndi̇r" that duplicated "indir" and
+// missed in the match preview. Name the locale, or fold `İ` first (DmKeywords).
+{
+  const BARE_CASE = /\.toLocale(?:Lower|Upper)Case\(\s*\)/g;
+  const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '');
+  for (const file of files) {
+    if (isTest(file) || !/\.tsx?$/.test(file)) continue;
+    const src = stripComments(fs.readFileSync(path.join(SRC, file), 'utf8'));
+    if (BARE_CASE.test(src)) {
+      errors.push(`${file}: toLocaleLowerCase()/toLocaleUpperCase() without a locale — the device language decides what İ and i become; pass the locale (rule BI)`);
+    }
+    BARE_CASE.lastIndex = 0;
   }
 }
 

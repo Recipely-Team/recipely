@@ -1944,6 +1944,14 @@ or a key; `toLocale*` stays only where the text is something a person wrote.
 machine constant has no locale; folding it with one turns a comparison into a
 coin toss decided by the device's language.
 
+## The same Turkish word, a different trigger on every phone
+
+**Symptom:** an Instagram trigger word typed as "İNDİR" on a phone set to English was stored as "i̇ndi̇r", seven characters with a combining dot after each `i`. It sat beside "indir" as a second word, the match preview missed a capitalised Turkish comment, and each `İ` cost one more character of the 40 allowed (found in the coverage pass, 2026-12-24).
+
+**Root cause:** `DmKeywords` lower-cased with `toLocaleLowerCase()` and no locale. With the device default, `İ` becomes `i` + U+0307. Only a Turkish phone gives a plain `i`, and the backend's `foldText` already folds `İ` first, so the app was the one place that differed.
+
+*Guard:* `dm-keywords-turkish.test.ts` (runs as an English device; fails without the fix). `check:structure` rule BI fails any `toLocaleLowerCase()` / `toLocaleUpperCase()` in `src/` with no locale. **Rule: a case change names its locale, or folds `İ` first; the device default is a different answer per phone.** This is the other half of "case-fold by what the value IS" above: person-written text still needs a fixed rule for `İ`.
+
 ## A freshness check that could not see a wrong generator
 
 Two gate rules guarded the generated Siri phrases and Android shortcuts. Each
