@@ -5,6 +5,7 @@ import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { StoreStatus } from '@application/store/store-status';
 import type { SavedRecipesStore } from '@application/recipes/saved/saved-recipes-store-contract';
 import { registerCollections } from '@application/di/features/register-collections';
+import { recipeSummaryOf } from '@application/__fixtures__/recipe-summary-of';
 import { fakeCollectionRepository } from '@application/__fixtures__/fake-collection-repository';
 
 const loadedSaved = { status: StoreStatus.Loaded, items: [], page: 1, total: 2, hasMore: false, isLoadingMore: false, moreFailure: null };
@@ -59,5 +60,70 @@ describe('registerCollections — an unsave elsewhere', () => {
     savedRecipesStore.setState({ savedIds: new Set(['r-1']) });
     await Promise.resolve();
     expect(repo.list).not.toHaveBeenCalled();
+  });
+});
+
+describe('registerCollections — what the collection stores tell the saved-recipes store', () => {
+  const wired = async () => {
+    const addLocal = jest.fn();
+    const repo = fakeCollectionRepository([collectionOf({ id: 'c-1', name: 'Desserts' })], [], [recipeSummaryOf('r-9')]);
+    const container = { resolve: () => repo } as unknown as Container;
+    const savedRecipesStore = createStore(() => ({ saved: loadedSaved, savedIds: new Set<string>(), unsaves: 0, addLocal })) as unknown as StoreApi<SavedRecipesStore>;
+    const stores = registerCollections(container, { savedRecipesStore });
+    await stores.collectionsStore.getState().load();
+    repo.list.mockClear();
+    return { addLocal, repo, stores };
+  };
+
+  it('counts every recipe on an opened collection page as saved', async () => {
+    const { addLocal, stores } = await wired();
+
+    await stores.collectionPageStore.getState().open('c-1');
+
+    expect(addLocal).toHaveBeenCalledWith('r-9');
+  });
+
+  it('counts a recipe filed into a collection as saved, and refreshes the strip', async () => {
+    const { addLocal, repo, stores } = await wired();
+    await stores.saveToStore.getState().open('r-3');
+    repo.list.mockClear();
+
+    const failure = await stores.saveToStore.getState().toggle('c-1');
+
+    expect(failure).toBeNull();
+    expect(addLocal).toHaveBeenCalledWith('r-3');
+    expect(repo.list).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not count a recipe as saved when it is taken out of a collection', async () => {
+    const repo = fakeCollectionRepository([collectionOf({ id: 'c-1', name: 'Desserts' })], ['c-1']);
+    const addLocal = jest.fn();
+    const savedRecipesStore = createStore(() => ({ saved: loadedSaved, savedIds: new Set<string>(), unsaves: 0, addLocal })) as unknown as StoreApi<SavedRecipesStore>;
+    const stores = registerCollections({ resolve: () => repo } as unknown as Container, { savedRecipesStore });
+    await stores.saveToStore.getState().open('r-3');
+
+    await stores.saveToStore.getState().toggle('c-1');
+
+    expect(addLocal).not.toHaveBeenCalled();
+  });
+
+  it('refreshes the collections strip when the save sheet creates a collection', async () => {
+    const { repo, stores } = await wired();
+    await stores.saveToStore.getState().open('r-3');
+    repo.list.mockClear();
+
+    const created = await stores.saveToStore.getState().createAndFile('Brunch');
+
+    expect(created.ok && created.value.name).toBe('Brunch');
+    expect(repo.list).toHaveBeenCalled();
+  });
+
+  it('shows a renamed collection on its open page', async () => {
+    const { stores } = await wired();
+    await stores.collectionPageStore.getState().open('c-1');
+
+    await stores.collectionsStore.getState().rename('c-1', 'Sweet things');
+
+    expect(stores.collectionPageStore.getState().collection?.name).toBe('Sweet things');
   });
 });

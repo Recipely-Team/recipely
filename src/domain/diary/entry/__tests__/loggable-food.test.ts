@@ -70,3 +70,11 @@ describe('LoggableFood.fromRecipe', () => {
     expect(LoggableFood.fromRecipe({ ...recipe, caloriesPerServing: 0 }).ok).toBe(false);
   });
 });
+
+describe('LoggableFood.fromRecipe with a figure that cannot be a nutrient', () => {
+  it('refuses a recipe whose calories are not a finite number instead of logging nonsense', () => {
+    const result = LoggableFood.fromRecipe({ id: 'r1', name: 'Çorba', image: '', caloriesPerServing: Number.POSITIVE_INFINITY, nutrition: undefined });
+
+    expect(result.ok).toBe(false);
+  });
+});

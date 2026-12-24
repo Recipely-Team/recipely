@@ -5,8 +5,8 @@ import { StoreStatus } from '@application/store/store-status';
 import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import type { UserEntity } from '@domain/auth/user-entity';
 
-/** An hour ahead: a session that is valid for the whole test. */
-const SESSION_TTL_MS = 3_600_000;
+/** A fixed far-future expiry: the session is valid for the whole test whatever the clock says. */
+const SESSION_EXPIRES_AT = new Date('2099-01-01T00:00:00.000Z');
 
 /**
  * An auth store for a component test: signed in as `user`, or a guest for
@@ -17,7 +17,7 @@ export const authStoreOf = (user: UserEntity | null, overrides: Partial<AuthStor
   const session =
     user === null
       ? null
-      : AuthSessionEntity.create({ id: 'session-1', accessToken: 'token', expiresAt: new Date(Date.now() + SESSION_TTL_MS), user });
+      : AuthSessionEntity.create({ id: 'session-1', accessToken: 'token', expiresAt: SESSION_EXPIRES_AT, user });
   if (session !== null && !session.ok) throw new Error('fixture session invalid');
   const noFailure = jest.fn(async () => null);
   return create<AuthStore>(() => ({
