@@ -37,12 +37,12 @@ if (typeof afterEach === 'function') {
   });
 }
 
-/** Fixed safe-area metrics so layout-dependent components render deterministically. */
 /** Viewport the harness pretends to render into — a 320×640 phone, the
  * narrowest layout the app supports, so a test that passes here passes wider. */
 const TEST_FRAME_WIDTH = 320;
 const TEST_FRAME_HEIGHT = 640;
 
+/** Fixed safe-area metrics so layout-dependent components render deterministically. */
 const SAFE_AREA_METRICS = {
   frame: {
     x: ValueConstants.zero,
