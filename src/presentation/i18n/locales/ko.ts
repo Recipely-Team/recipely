@@ -598,6 +598,7 @@ export const ko: TranslationsType = {
     rating: '평점',
     ingredients: '재료',
     instructions: '조리 순서',
+    tips: '팁',
     nutrition: '영양 정보',
     minutes: '분',
     searchPlaceholder: '레시피 검색...',
@@ -893,6 +894,7 @@ export const ko: TranslationsType = {
     proposalReject: '취소',
     proposalWaiting: '승인을 기다리는 변경 사항이 있어요',
     changeEmptyValue: '설정 안 됨',
+    tipsNote: 'AI가 작성했습니다. 레시피를 다듬으면 다시 작성됩니다.',
     changeFields: {
       name: '이름',
       cuisine: '요리 종류',
@@ -903,6 +905,7 @@ export const ko: TranslationsType = {
       cookTimeMinutes: '조리 시간',
       ingredients: '재료',
       instructions: '조리 단계',
+      tips: '팁',
     },
     prep: '준비',
     cook: '조리',

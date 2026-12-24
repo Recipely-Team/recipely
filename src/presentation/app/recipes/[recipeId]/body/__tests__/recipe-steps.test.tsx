@@ -8,9 +8,9 @@ import { t } from '@presentation/i18n';
 jest.mock('@presentation/app/recipes/[recipeId]/items/shopping/add-to-shopping-button', () => ({ AddToShoppingButton: (): null => null }));
 jest.mock('@presentation/app/recipes/[recipeId]/items/steps/unit-system-toggle', () => ({ UnitSystemToggle: (): null => null }));
 
-const mount = (overrides: Partial<RecipeStepsProps> = {}) => {
+const mount = (overrides: Partial<RecipeStepsProps> = {}, tips: string[] = []) => {
   const fns = { onToggleIngredient: jest.fn(), onToggleStep: jest.fn(), onDelete: jest.fn() };
-  const recipe = recipeEntityOf({ instructions: ['Chop the onion', 'Fry it'] });
+  const recipe = recipeEntityOf({ instructions: ['Chop the onion', 'Fry it'], tips });
   const view = renderComponent(
     <RecipeSteps
       recipe={recipe}
@@ -64,5 +64,21 @@ describe('RecipeSteps', () => {
 
     expect(fns.onDelete).toHaveBeenCalledTimes(1);
     expect(JSON.stringify(resolvePressStyles(root, { pressed: true }))).not.toBe(JSON.stringify(resolvePressStyles(root, { pressed: false })));
+  });
+
+  it('shows the Tips heading with its count and the tips after the steps', () => {
+    const { root } = mount({}, ['Salt early.', '   ', 'Rest it.']);
+
+    const texts = textContent(root);
+    // SectionHeader upper-cases its label.
+    const heading = texts.indexOf(t().recipes.tips.toUpperCase());
+    expect(heading).toBeGreaterThan(texts.indexOf('Fry it'));
+    expect(texts[heading + 1]).toBe('2');
+    expect(texts.indexOf('Salt early.')).toBeGreaterThan(texts.indexOf('Fry it'));
+  });
+
+  it('shows no Tips section for a recipe without tips', () => {
+    expect(textContent(mount().root)).not.toContain(t().recipes.tips.toUpperCase());
+    expect(textContent(mount({}, ['  ']).root)).not.toContain(t().recipes.tips.toUpperCase());
   });
 });

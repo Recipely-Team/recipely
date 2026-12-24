@@ -596,6 +596,7 @@ export const pt = {
     rating: 'Avaliação',
     ingredients: 'Ingredientes',
     instructions: 'Modo de preparo',
+    tips: 'Dicas',
     nutrition: 'Nutrição',
     minutes: 'min',
     searchPlaceholder: 'Buscar receitas...',
@@ -897,6 +898,7 @@ export const pt = {
     proposalReject: 'Descartar',
     proposalWaiting: 'Há uma alteração aguardando sua aprovação',
     changeEmptyValue: 'não definido',
+    tipsNote: 'Escritas pela IA. Refinar a receita as reescreve.',
     changeFields: {
       name: 'Nome',
       cuisine: 'Cozinha',
@@ -907,6 +909,7 @@ export const pt = {
       cookTimeMinutes: 'Tempo de cozimento',
       ingredients: 'Ingredientes',
       instructions: 'Passos',
+      tips: 'Dicas',
     },
     prep: 'Preparo',
     cook: 'Cozimento',

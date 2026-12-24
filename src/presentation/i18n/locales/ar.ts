@@ -596,6 +596,7 @@ export const ar = {
     rating: "التقييم",
     ingredients: "المكوّنات",
     instructions: "التعليمات",
+    tips: 'نصائح',
     nutrition: "القيم الغذائية",
     minutes: "د",
     searchPlaceholder: "ابحث في الوصفات...",
@@ -897,6 +898,7 @@ export const ar = {
     proposalReject: 'تجاهل',
     proposalWaiting: 'هناك تغيير ينتظر موافقتك',
     changeEmptyValue: 'غير محدد',
+    tipsNote: 'كتبها الذكاء الاصطناعي. تحسين الوصفة يعيد كتابتها.',
     changeFields: {
       name: 'الاسم',
       cuisine: 'المطبخ',
@@ -907,6 +909,7 @@ export const ar = {
       cookTimeMinutes: 'وقت الطهي',
       ingredients: 'المكونات',
       instructions: 'الخطوات',
+      tips: 'نصائح',
     },
     prep: "التحضير",
     cook: "الطهي",

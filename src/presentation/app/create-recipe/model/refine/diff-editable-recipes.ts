@@ -15,8 +15,8 @@ const VALUE_FIELDS = [
   'cookTimeMinutes',
 ] as const;
 
-/** The line-wise fields, listed after the scalars because they are the long ones. */
-const LIST_FIELDS = ['ingredients', 'instructions'] as const;
+/** The line-wise fields, listed after the scalars because they are the long ones; `tips` last, as it is the quietest. */
+const LIST_FIELDS = ['ingredients', 'instructions', 'tips'] as const;
 
 /**
  * Describes what a refinement would alter, so the cook can decide before

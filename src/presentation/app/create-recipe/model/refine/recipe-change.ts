@@ -1,5 +1,5 @@
 import type { RecipeChangeKind } from '@presentation/app/create-recipe/model/refine/recipe-change-kind';
-import type { CreateRecipeFieldKeyType } from '@presentation/app/create-recipe/model/validation/create-recipe-field-key';
+import type { RecipeChangeFieldKeyType } from '@presentation/app/create-recipe/model/refine/recipe-change-field-key';
 
 /**
  * One field the assistant proposes to change, as the proposal card shows it.
@@ -15,13 +15,13 @@ import type { CreateRecipeFieldKeyType } from '@presentation/app/create-recipe/m
  */
 export type RecipeChangeType =
   | {
-      readonly field: CreateRecipeFieldKeyType;
+      readonly field: RecipeChangeFieldKeyType;
       readonly kind: typeof RecipeChangeKind.Value;
       readonly before: string;
       readonly after: string;
     }
   | {
-      readonly field: CreateRecipeFieldKeyType;
+      readonly field: RecipeChangeFieldKeyType;
       readonly kind: typeof RecipeChangeKind.List;
       readonly added: readonly string[];
       readonly removed: readonly string[];

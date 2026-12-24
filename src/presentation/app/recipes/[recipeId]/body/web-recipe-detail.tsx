@@ -2,6 +2,8 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
+import { RecipeTipsCard } from '@presentation/base/widgets/tips/recipe-tips-card';
+import { visibleRecipeTips } from '@presentation/base/widgets/tips/visible-recipe-tips';
 import { InstructionCard } from '@presentation/app/recipes/[recipeId]/items/steps/instruction-card';
 import { WebRecipeDetailHeader } from '@presentation/app/recipes/[recipeId]/body/web-recipe-detail-header';
 import { WebRecipeDetailSidebar } from '@presentation/app/recipes/[recipeId]/body/web-recipe-detail-sidebar';
@@ -19,7 +21,7 @@ import { useTranslations } from '@presentation/i18n';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { RecipeCommentsState } from '@application/comments/list/recipe-comments-state';
-import { ValueConstants } from '@core/constants';
+import { CharConstants, ValueConstants } from '@core/constants';
 import type { GalleryOwnerControls } from '@presentation/app/recipes/[recipeId]/model/gallery-owner-controls';
 import { PhotoCreditLine } from '@presentation/app/recipes/[recipeId]/items/media/photo-credit-line';
 import { RecipePhotoViewer } from '@presentation/app/recipes/[recipeId]/items/media/recipe-photo-viewer';
@@ -92,6 +94,7 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
   const backLabel = useBackLabel();
   const { width } = useLayout();
   const { recipe, media } = props;
+  const tips = visibleRecipeTips(recipe.tips);
   const isTwoColumn = width >= layoutSizes.webDetailTwoColMin;
 
   return (
@@ -136,7 +139,7 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
 
           <View style={styles.section}>
             <ThemedText style={[styles.heading, { color: colors.text }]}>
-              {`${t.recipes.instructions} · ${String(recipe.instructions.length)}`}
+              {`${t.recipes.instructions}${CharConstants.middotSpaced}${String(recipe.instructions.length)}`}
             </ThemedText>
             <View style={styles.stepList}>
               {recipe.instructions.map((step, i) => (
@@ -150,6 +153,15 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
               ))}
             </View>
           </View>
+
+          {tips.length > ValueConstants.zero ? (
+            <View style={styles.section}>
+              <ThemedText style={[styles.heading, { color: colors.text }]}>
+                {`${t.recipes.tips}${CharConstants.middotSpaced}${String(tips.length)}`}
+              </ThemedText>
+              <RecipeTipsCard tips={tips} />
+            </View>
+          ) : null}
 
           <CookedPhotosSection recipe={recipe} isRecipeOwner={props.isOwner} isGrid />
 

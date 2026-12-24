@@ -599,6 +599,7 @@ export const tr: TranslationsType = {
     rating: 'Puan',
     ingredients: 'Malzemeler',
     instructions: 'Yapılış',
+    tips: 'Püf noktaları',
     nutrition: 'Besin değerleri',
     minutes: 'dk',
     searchPlaceholder: 'Tarif ara...',
@@ -901,6 +902,7 @@ export const tr: TranslationsType = {
     proposalReject: 'Vazgeç',
     proposalWaiting: 'Onayını bekleyen bir değişiklik var',
     changeEmptyValue: 'belirtilmemiş',
+    tipsNote: 'Yapay zekâ yazdı. Tarifi değiştirdiğinde bunlar da yenilenir.',
     changeFields: {
       name: 'Ad',
       cuisine: 'Mutfak',
@@ -911,6 +913,7 @@ export const tr: TranslationsType = {
       cookTimeMinutes: 'Pişirme süresi',
       ingredients: 'Malzemeler',
       instructions: 'Adımlar',
+      tips: 'Püf noktaları',
     },
     prep: 'Hazırlık',
     cook: 'Pişirme',

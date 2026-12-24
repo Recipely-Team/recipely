@@ -596,6 +596,7 @@ export const ja = {
     rating: '評価',
     ingredients: '材料',
     instructions: '作り方',
+    tips: 'コツ',
     nutrition: '栄養情報',
     minutes: '分',
     searchPlaceholder: 'レシピを検索...',
@@ -897,6 +898,7 @@ export const ja = {
     proposalReject: '破棄',
     proposalWaiting: '承認待ちの変更があります',
     changeEmptyValue: '未設定',
+    tipsNote: 'AIが書いたものです。レシピを調整すると書き直されます。',
     changeFields: {
       name: '名前',
       cuisine: '料理のジャンル',
@@ -907,6 +909,7 @@ export const ja = {
       cookTimeMinutes: '調理時間',
       ingredients: '材料',
       instructions: '手順',
+      tips: 'コツ',
     },
     prep: '準備',
     cook: '調理',

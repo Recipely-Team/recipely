@@ -606,6 +606,7 @@ export const en = {
     rating: 'Rating',
     ingredients: 'Ingredients',
     instructions: 'Instructions',
+    tips: 'Tips',
     nutrition: 'Nutrition',
     minutes: 'min',
     searchPlaceholder: 'Search recipes...',
@@ -909,6 +910,7 @@ export const en = {
     proposalReject: 'Discard',
     proposalWaiting: 'A change is waiting for your approval',
     changeEmptyValue: 'not set',
+    tipsNote: 'Written by the AI. Refining the recipe rewrites them.',
     changeFields: {
       name: 'Name',
       cuisine: 'Cuisine',
@@ -919,6 +921,7 @@ export const en = {
       cookTimeMinutes: 'Cook time',
       ingredients: 'Ingredients',
       instructions: 'Steps',
+      tips: 'Tips',
     },
     prep: 'Prep',
     cook: 'Cook',

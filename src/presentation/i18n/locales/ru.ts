@@ -596,6 +596,7 @@ export const ru = {
     rating: 'Оценка',
     ingredients: 'Ингредиенты',
     instructions: 'Приготовление',
+    tips: 'Советы',
     nutrition: 'Пищевая ценность',
     minutes: 'мин',
     searchPlaceholder: 'Искать рецепты...',
@@ -897,6 +898,7 @@ export const ru = {
     proposalReject: 'Отклонить',
     proposalWaiting: 'Изменение ждёт вашего подтверждения',
     changeEmptyValue: 'не указано',
+    tipsNote: 'Написаны ИИ. При доработке рецепта они переписываются.',
     changeFields: {
       name: 'Название',
       cuisine: 'Кухня',
@@ -907,6 +909,7 @@ export const ru = {
       cookTimeMinutes: 'Время приготовления',
       ingredients: 'Ингредиенты',
       instructions: 'Шаги',
+      tips: 'Советы',
     },
     prep: 'Подготовка',
     cook: 'Готовка',

@@ -4,6 +4,8 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { SectionHeader } from '@presentation/base/widgets/text/section-header';
+import { RecipeTipsCard } from '@presentation/base/widgets/tips/recipe-tips-card';
+import { visibleRecipeTips } from '@presentation/base/widgets/tips/visible-recipe-tips';
 import { IngredientCard } from '@presentation/app/recipes/[recipeId]/items/steps/ingredient-card';
 import { IngredientGroupHeading } from '@presentation/app/recipes/[recipeId]/items/steps/ingredient-group-heading';
 import { InstructionCard } from '@presentation/app/recipes/[recipeId]/items/steps/instruction-card';
@@ -49,6 +51,7 @@ const RecipeStepsComponent = ({
   const t = useTranslations();
   const colors = useTheme().colors;
   const ingredients = IngredientList.of(portions.ingredients);
+  const tips = visibleRecipeTips(recipe.tips);
 
   return (
     <>
@@ -86,6 +89,13 @@ const RecipeStepsComponent = ({
           />
         ))}
       </View>
+
+      {tips.length > ValueConstants.zero ? (
+        <>
+          <SectionHeader title={t.recipes.tips} count={tips.length} />
+          <RecipeTipsCard tips={tips} />
+        </>
+      ) : null}
 
       {isOwner ? (
         isExpanded ? (
