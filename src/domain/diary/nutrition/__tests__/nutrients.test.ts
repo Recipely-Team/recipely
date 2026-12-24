@@ -39,3 +39,42 @@ describe('Nutrients', () => {
     expect(n(0, 10, 20, 5).macroCalories).toBe(165);
   });
 });
+
+describe('Nutrients entry caps', () => {
+  const make = (v: { calories: number; protein?: number | null; carbs?: number | null; fat?: number | null; fiber?: number | null }) => {
+    const r = Nutrients.create({ protein: null, carbs: null, fat: null, fiber: null, ...v });
+    if (!r.ok) throw new Error('nutrients');
+    return r.value;
+  };
+
+  it('accepts a normal entry', () => {
+    const food = make({ calories: 500, protein: 30 });
+
+    expect(food.isWithinEntryCaps).toBe(true);
+    expect(food.requireWithinEntryCaps()).toEqual({ ok: true, value: food });
+  });
+
+  it('accepts the cap itself', () => {
+    expect(make({ calories: 20000, fat: 2000 }).isWithinEntryCaps).toBe(true);
+  });
+
+  it('returns ValidationFailure for a typo in calories (extra zero)', () => {
+    const result = make({ calories: 200000 }).requireWithinEntryCaps();
+
+    expect(!result.ok && result.failure.field).toBe('calories');
+  });
+
+  it.each([['protein'], ['carbs'], ['fat'], ['fiber']] as const)('is out of caps when %s is above the macro cap', (macro) => {
+    expect(make({ calories: 100, [macro]: 2001 }).isWithinEntryCaps).toBe(false);
+  });
+
+  it('sums unknown macros as unknown only when both are unknown', () => {
+    const total = make({ calories: 100, protein: 5 }).plus(make({ calories: 50 }));
+
+    expect(total.calories).toBe(150);
+    expect(total.protein).toBe(5);
+    expect(total.carbs).toBeNull();
+    expect(make({ calories: 1, protein: 2 }).plus(make({ calories: 1, protein: 3 })).protein).toBe(5);
+    expect(make({ calories: 1 }).plus(make({ calories: 1, protein: 3 })).protein).toBe(3);
+  });
+});

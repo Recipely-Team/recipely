@@ -44,3 +44,28 @@ describe('FirstPageCache', () => {
     expect((await cache.readThrough('other', true, fail(new NetworkFailure('x')))).ok).toBe(false);
   });
 });
+
+describe('FirstPageCache with a damaged slot', () => {
+  it('answers the failure when the saved page is not valid JSON', async () => {
+    const store = memoryStore();
+    await store.setItem('slot', '{not json');
+    const cache = new FirstPageCache<{ name: string }>(store, 'slot');
+
+    const result = await cache.readThrough('q', true, fail(new NetworkFailure('no signal')));
+
+    expect(result.ok).toBe(false);
+  });
+
+  it('answers the failure when the slot cannot be read', async () => {
+    const store: KeyValueStoreInterface = { ...memoryStore(), getItem: () => Promise.resolve(fail(new NetworkFailure('disk'))) };
+    const cache = new FirstPageCache<{ name: string }>(store, 'slot');
+
+    expect((await cache.readThrough('q', true, fail(new NetworkFailure('no signal')))).ok).toBe(false);
+  });
+
+  it('answers the failure when nothing was ever saved', async () => {
+    const cache = new FirstPageCache<{ name: string }>(memoryStore(), 'slot');
+
+    expect((await cache.readThrough('q', true, fail(new NetworkFailure('no signal')))).ok).toBe(false);
+  });
+});

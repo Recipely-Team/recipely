@@ -166,3 +166,51 @@ describe('CommentRepository.listByRecipe — like mapping', () => {
     expect(calls[0]).toMatchObject({ method: 'POST', url: '/recipes/r%2F1/comments/c%2F1/report', data: { reason: 'harassment' } });
   });
 });
+
+describe('CommentRepository failures and writes', () => {
+  const offline = fail(new NetworkFailure('offline'));
+
+  it('adds a comment and answers it as an entity', async () => {
+    const { http, calls } = makeHttp(ok(validDto));
+
+    const r = await new CommentRepository(http).add('recipe-3', 'Çok güzel');
+
+    expect(calls[0]).toMatchObject({ method: 'POST', data: { body: 'Çok güzel' } });
+    expect(r.ok && r.value.id).toBe('c1');
+  });
+
+  it('removes a comment', async () => {
+    const { http, calls } = makeHttp(ok(undefined));
+
+    expect((await new CommentRepository(http).remove('recipe-3', 'c1')).ok).toBe(true);
+    expect(calls[0]?.method).toBe('DELETE');
+  });
+
+  it('reports a comment with the reason', async () => {
+    const { http, calls } = makeHttp(ok(undefined));
+
+    expect((await new CommentRepository(http).report('recipe-3', 'c1', 'spam' as never)).ok).toBe(true);
+    expect(calls[0]?.data).toEqual({ reason: 'spam' });
+  });
+
+  it.each([
+    ['listByRecipe', (r: CommentRepository) => r.listByRecipe('recipe-3', 1, 20)],
+    ['add', (r: CommentRepository) => r.add('recipe-3', 'x')],
+    ['remove', (r: CommentRepository) => r.remove('recipe-3', 'c1')],
+    ['report', (r: CommentRepository) => r.report('recipe-3', 'c1', 'spam' as never)],
+    ['like', (r: CommentRepository) => r.like('recipe-3', 'c1')],
+    ['unlike', (r: CommentRepository) => r.unlike('recipe-3', 'c1')],
+  ])('%s passes the network failure through', async (_name, call) => {
+    const { http } = makeHttp(offline);
+
+    const result = await call(new CommentRepository(http));
+
+    expect(!result.ok && result.failure).toBeInstanceOf(NetworkFailure);
+  });
+
+  it('refuses to add a comment the server answers with no author', async () => {
+    const { http } = makeHttp(ok({ ...validDto, authorId: '' }));
+
+    expect((await new CommentRepository(http).add('recipe-3', 'x')).ok).toBe(false);
+  });
+});

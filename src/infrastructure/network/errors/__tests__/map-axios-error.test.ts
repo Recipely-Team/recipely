@@ -1,4 +1,5 @@
-import { AxiosError } from 'axios';
+import { AxiosError, type AxiosResponse } from 'axios';
+import { EnvelopeDecryptError } from '@infrastructure/crypto/envelope-decrypt-error';
 import { mapAxiosError } from '@infrastructure/network/errors/map-axios-error';
 import { FailureCode } from '@core/failure';
 
@@ -15,5 +16,38 @@ describe('mapAxiosError — a request that got no response', () => {
 
     expect(failure.code).toBe(FailureCode.Network);
     expect(failure.message).toBe('ERR_NETWORK: Network Error');
+  });
+});
+
+describe('mapAxiosError — every other way a request ends', () => {
+  it('reports a bad envelope as a validation failure', () => {
+    const failure = mapAxiosError(new EnvelopeDecryptError('wrong key'));
+
+    expect(failure.code).toBe(FailureCode.Validation);
+    expect(failure.message).toContain('wrong key');
+  });
+
+  it('reports a thing that is not an axios error as unknown', () => {
+    expect(mapAxiosError('boom').code).toBe(FailureCode.Unknown);
+    expect(mapAxiosError(undefined).code).toBe(FailureCode.Unknown);
+  });
+
+  it.each(['ECONNABORTED', 'ETIMEDOUT'])('reports %s as a timeout', (code) => {
+    expect(mapAxiosError(new AxiosError('slow', code)).code).toBe(FailureCode.Timeout);
+  });
+
+  it('maps a response status through the server error body', () => {
+    const response = { status: 404, data: { error: { code: 'not_found', message: 'gone' } } } as AxiosResponse;
+
+    expect(mapAxiosError(new AxiosError('x', 'ERR_BAD_REQUEST', undefined, {}, response)).code).toBe(FailureCode.NotFound);
+  });
+
+  it('reports a request that failed before it was sent as unknown, keeping the cause', () => {
+    const error = new AxiosError('bad config', 'ERR_BAD_OPTION');
+
+    const failure = mapAxiosError(error);
+
+    expect(failure.code).toBe(FailureCode.Unknown);
+    expect(failure.message).toBe('bad config');
   });
 });
