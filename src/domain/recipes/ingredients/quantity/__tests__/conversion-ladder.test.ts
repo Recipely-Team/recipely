@@ -34,3 +34,13 @@ describe('conversionTarget', () => {
     expect(conversionTarget(UnitSystem.Original, MeasureDimension.Mass, 1000)).toBeNull();
   });
 });
+
+describe('conversionTarget at the edges', () => {
+  it('falls back to the smallest unit for an amount below every rung', () => {
+    expect(conversionTarget(UnitSystem.Metric, MeasureDimension.Mass, 0.1)).toBe(MeasureUnit.Gram);
+  });
+
+  it('names no target when the reader keeps the original units', () => {
+    expect(conversionTarget(UnitSystem.Original, MeasureDimension.Mass, 500)).toBeNull();
+  });
+});

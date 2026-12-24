@@ -36,3 +36,12 @@ describe("Container", () => {
     );
   });
 });
+
+describe('Container.has', () => {
+  it('knows a registered token and not an unregistered one', () => {
+    const c = new Container();
+    c.register(TOKEN, () => 1);
+
+    expect([c.has(TOKEN), c.has(Symbol.for('test.other'))]).toEqual([true, false]);
+  });
+});

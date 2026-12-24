@@ -23,3 +23,11 @@ describe('Servings', () => {
     expect(Servings.nearest(0.1).value).toBe(0.5);
   });
 });
+
+describe('Servings at the top', () => {
+  it('stays put when asked to go past the maximum', () => {
+    const top = Servings.nearest(25);
+
+    expect(top.increment()).toBe(top);
+  });
+});
