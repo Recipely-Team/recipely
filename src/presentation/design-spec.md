@@ -3634,3 +3634,74 @@ the decisions and measurements.
 - New tokens (ts-developer): `durations.bannerVisible`, `bannerEnter`, `bannerEnterFade`, `bannerExit`; `zIndices.notificationBanner`; `layoutSizes.webHeaderHeight`.
 - New copy (14 locales): `notifications.bannerAnnounce`, `bannerDismiss`, `bannerOpenHint`, `bannerRegion`.
 - Reuse: `AvatarImage`, `ProvenanceSeal`, `useKindMeta`, `useOpenNotificationTarget`, `useAnnounce`, `useScreenReaderEnabled`, `SCREEN_READER_DURATION_FACTOR`.
+
+## Recipe tips (2026-12-24)
+The AI's 2–5 short practical tips (common mistakes, technique pointers, substitutions) shown as one
+quiet card after the steps, on the recipe page and in the create preview. A recipe without tips shows
+nothing: no heading, no card, no empty state.
+
+Source: the prototype's `Board · Recipe Tips.html` (version `1798101550-8541`; light/dark ×
+English/Türkçe × the four palettes, web column, Android ×2.0 and iOS AX5 ×3.1 text, the create preview
+and the refine proposal) and `project/specs/recipe-tips-rn-spec.md`, which is the build input. The
+shared prototype component is `src/recipe-tips.jsx`. This section records the decisions and
+measurements.
+
+### References
+- Apple HIG, Typography and Dynamic Type: body text grows without a cap; glyphs beside a wrapping line align to its first line.
+- Material 3, Lists: one container, hairline dividers between rows, a leading icon as the bullet.
+- The prototype's earlier tips card (a 140 px background bulb, a filled primary disc, numbered mono badges and a subtitle) was replaced: it competed with the numbered steps above it and repeated the section heading inside the card.
+
+### Decisions
+- One card for the whole list, not a card per tip: the steps are separate numbered cards, so a single unnumbered card reads as secondary to them.
+- `cardBackground` + `cardBorder`, the same surface as the other detail cards, not `chipBackground`: `chipBackground` is only 1.03–1.51 against `background`, so a tinted panel without a border did not read as a box on the light themes.
+- The bulb is the bullet, in `primary`; no numbers (a tip is not an ordered step).
+- Heading "Tips" / "Püf noktaları". Not "Chef's tips": the AI writes them, also for imports.
+- The create preview says where the tips come from in one line (`createRecipe.tipsNote`), because they cannot be edited there and a refine rewrites them.
+
+### Layout
+- Phone recipe page: after the Instructions list, before the owner's Delete button and Made by cooks. `SectionHeader` (`title`, `count`) then the card.
+- Web recipe page: main column after Instructions, before Made by cooks, in the column's `styles.section` with its `styles.heading` ("Tips · 3"). Not in the sidebar.
+- Create preview: after Steps and its Add step button, separated by the editor body's `spacing.lg` gap. Header row like the editor's Ingredients / Steps sections (bulb, subtitle, count), the note, then the card. No add button, no inputs.
+- Refine proposal: `tips` is a list field after `instructions`; dropped lines `danger` struck through, added lines `success`.
+
+### Tokens used
+| Element | Token | Notes |
+|---|---|---|
+| Card bg / border | `colors.cardBackground` / `colors.cardBorder`, `borderWidths.hairline` | `radii.lg`, `paddingHorizontal: spacing.md` |
+| Row | `gap: spacing.md`, `paddingVertical: spacing.md` | `alignItems: 'flex-start'` |
+| Row divider | `colors.border`, `borderWidths.hairline` | rows after the first |
+| Bulb | Ionicons `bulb-outline`, `iconSizes.lg`, `colors.primary` | slot `width: iconSizes.lg`, `minHeight: useTextLineHeight(fontSizes.body, lineHeights.relaxed)`, centred |
+| Tip text | `ThemedText` body, `colors.text` | `lineHeight: useTextLineHeight(fontSizes.body, lineHeights.relaxed)`, as the step text |
+| Phone heading | `SectionHeader` | `textMuted` label and count |
+| Web heading | the detail column's `styles.heading` | `colors.text`, count in the same string |
+| Create title / count | `ThemedText` subtitle / caption muted | bulb `iconSizes.lg` `primary` |
+| Create note | `ThemedText` caption, `colors.textSubtle` | `marginBottom: spacing.sm` |
+
+No new tokens.
+
+### Contrast pairs (`contrastRatio()` on `themes.ts`, weakest of the 8 palette × mode combinations)
+| Pair | Weakest | Needed |
+|---|---|---|
+| `text` / `cardBackground` (tip) | 9.68 | 4.5 |
+| `primary` / `cardBackground` (bulb, graphic) | 4.57 | 3.0 |
+| `textMuted` / `background` (phone heading, count) | 4.82 | 4.5 |
+| `text` / `background` (web heading, create title) | 11.67 | 4.5 |
+| `textSubtle` / `background`, `textSubtle` / `surface` (create note) | 4.82, 4.67 | 4.5 |
+| `success` / `chipBackground`, `danger` / `chipBackground` (proposal lines) | 5.35 | 4.5 |
+
+### Interaction & state
+- Read-only everywhere: nothing pressable, no hover or pressed state.
+- Tips arrive with the recipe; no loading or error state of their own (the detail skeleton covers the page).
+- Empty, missing or all-blank `tips`: the section is not rendered. Blank strings are dropped before counting; at most 5 are shown.
+
+### Accessibility
+- The card is a list (`role="list"`), each row a `listitem`; the bulb is hidden from screen readers.
+- Text renders through `ThemedText` (rule 30), so the assistant reads the tips with the page.
+- Every box grows with text (`minHeight`, `useTextLineHeight`); no `maxFontSizeMultiplier`. Checked at ×2.0 and ×3.1 on the board.
+
+### Implementation notes for rn-developer
+- Spec: prototype `project/specs/recipe-tips-rn-spec.md`.
+- One widget used by the recipe page and the create preview, so it lives in `base/widgets/` (rule 14), e.g. `base/widgets/cards/recipe-tips-card.tsx`.
+- Phone: render it inside `RecipeSteps` after the instructions list, before the owner actions. Web: in `web-recipe-detail.tsx` after the Instructions section. Create: after the steps `EditableItemsSection` in `recipe-preview-editor.tsx`. Proposal: `tips` as a `RecipeChangeKind.List` field in `diff-editable-recipes.ts`.
+- New copy (14 locales): `recipes.tips` (EN "Tips", TR "Püf noktaları"), `createRecipe.tipsNote` (EN "Written by the AI. Refining the recipe rewrites them.", TR "Yapay zekâ yazdı. Tarifi değiştirdiğinde bunlar da yenilenir."), `createRecipe.changeFields.tips` (EN "Tips", TR "Püf noktaları").
+- Data: `tips: readonly string[]` on the recipe read model and on `EditableRecipe` (ts-developer).
