@@ -95,6 +95,17 @@ describe('registerCollections — what the collection stores tell the saved-reci
     expect(repo.list).toHaveBeenCalledTimes(1);
   });
 
+  it('re-reads the open collection page when a recipe is filed into that very collection', async () => {
+    const { repo, stores } = await wired();
+    await stores.collectionPageStore.getState().open('c-1');
+    await stores.saveToStore.getState().open('r-3');
+    repo.get.mockClear();
+
+    await stores.saveToStore.getState().toggle('c-1');
+
+    expect(repo.get).toHaveBeenCalledWith('c-1');
+  });
+
   it('does not count a recipe as saved when it is taken out of a collection', async () => {
     const repo = fakeCollectionRepository([collectionOf({ id: 'c-1', name: 'Desserts' })], ['c-1']);
     const addLocal = jest.fn();

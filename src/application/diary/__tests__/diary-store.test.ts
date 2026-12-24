@@ -157,6 +157,17 @@ describe('diary store', () => {
     expect(store.getState().days['2026-09-30']).toBeUndefined();
   });
 
+  it('puts a failed water tap back to what was shown when the day was held without a server read', async () => {
+    const repo = makeRepo();
+    repo.setWater.mockResolvedValueOnce(fail(failure));
+    const store = makeStore(repo);
+    store.setState({ days: { '2026-09-30': dayOf([], 6) } });
+
+    await store.getState().setWater(today, 9);
+
+    expect(store.getState().days['2026-09-30']?.waterGlasses).toBe(6);
+  });
+
   it('refuses an entry past the caps without a request', async () => {
     const repo = makeRepo();
     const huge = entry.food().entryFor(today, MealSlot.Lunch, Servings.nearest(20));

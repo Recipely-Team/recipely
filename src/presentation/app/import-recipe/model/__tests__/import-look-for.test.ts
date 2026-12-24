@@ -25,3 +25,13 @@ describe('importLookFor · Pinterest', () => {
     expect(contrastRatio(BrandColors.pinterestInk, BrandColors.white)).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('importLookFor · TikTok', () => {
+  it.each(['light', 'dark'] as const)('draws a black pill with white text on the TikTok gradient in %s mode', (mode) => {
+    const look = importLookFor(SourcePlatform.TikTok, getThemeColors('pearl-white', mode));
+
+    expect(look.accent).toBe(BrandColors.tiktokRed);
+    expect(look.pill).toEqual([BrandColors.tiktokNote, BrandColors.tiktokNote]);
+    expect(look.pillText).toBe(BrandColors.white);
+  });
+});
