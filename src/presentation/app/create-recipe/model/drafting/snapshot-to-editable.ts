@@ -81,5 +81,6 @@ export const snapshotToEditable = (snapshot: DraftRecipeSnapshot): EditableRecip
         ? [...snapshot.instructions]
         : base.instructions,
     media,
+    tips: [...(snapshot.tips ?? [])],
   };
 };

@@ -142,6 +142,10 @@ export class RecipeEntity extends BaseEntity<RecipeEntityProps> {
   get mealType(): string[] {
     return this.props.mealType;
   }
+
+  get tips(): string[] {
+    return this.props.tips;
+  }
   get ownerId(): string {
     return this.props.ownerId;
   }

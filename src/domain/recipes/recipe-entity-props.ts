@@ -33,6 +33,8 @@ export interface RecipeEntityProps {
   rating: number;
   tags: string[];
   mealType: string[];
+  /** Short cooking tips; empty when the recipe has none. */
+  tips: string[];
   ownerId: string;
   likeCount: number;
   viewCount: number;

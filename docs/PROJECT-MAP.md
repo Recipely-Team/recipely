@@ -201,4 +201,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: 89fdb49a499f2211 -->
+<!-- fingerprint: 12f202d6f091ac59 -->

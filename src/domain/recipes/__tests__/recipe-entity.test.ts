@@ -25,6 +25,7 @@ const validProps = {
   rating: 4.6,
   tags: ['Pizza', 'Italian'],
   mealType: ['Dinner'],
+  tips: [],
   ownerId: 'o1',
   likeCount: 0,
   likedByMe: false,

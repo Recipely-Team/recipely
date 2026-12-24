@@ -192,6 +192,7 @@ const buildRecipe = (cover = 'https://cdn.example.com/baklava.webp', ownerId = '
     rating: 0,
     tags: [],
     mealType: [],
+    tips: [],
     ownerId,
     likeCount: 7,
     viewCount: 60,

@@ -29,6 +29,8 @@ export interface CreateRecipeInput {
   rating?: number;
   tags?: Record<string, string[]>;
   mealType?: Record<string, string[]>;
+  /** Short cooking tips per locale (the AI writes 2–5); omitted when there are none. */
+  tips?: Record<string, string[]>;
   /** The app always creates `private`; publishing is its own request. */
   visibility?: RecipeVisibilityType;
   locale?: string;

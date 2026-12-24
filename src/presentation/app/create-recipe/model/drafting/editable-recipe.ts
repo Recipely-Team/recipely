@@ -19,4 +19,6 @@ export interface EditableRecipe {
   ingredients: string[];
   instructions: string[];
   media: MediaItem[];
+  /** The AI's tips for this recipe, shown read-only and published with it; none for a hand-written one. */
+  tips: string[];
 }

@@ -116,6 +116,7 @@ const recipe = unwrap(
     rating: 0,
     tags: [],
     mealType: [],
+    tips: [],
     ownerId: 'someone-else',
     likeCount: 7,
     viewCount: 60,
