@@ -5,7 +5,7 @@ import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 
 /**
- * Mounts `hook` in the app's test providers through a probe component and
+ * Mounts the given hook in the app's test providers through a probe component and
  * returns a handle whose `current` is its latest value (read it after every
  * `act`) and whose `rerender` renders it again — for a hook that reads a
  * variable the test changed — and `unmount` tears it down, to see its cleanups run.
