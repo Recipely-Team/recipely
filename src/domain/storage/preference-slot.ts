@@ -15,6 +15,8 @@ export const PreferenceSlot = {
   UpdateSnoozedUntil: 'updateSnoozedUntil',
   /** This device's guest id in the games (random UUID), so a guest's progress follows the device. */
   GameGuestId: 'gameGuestId',
+  /** How each person using this device eats and what they avoid (JSON by user id). */
+  Diets: 'diets',
 } as const;
 
 export type PreferenceSlotType = (typeof PreferenceSlot)[keyof typeof PreferenceSlot];

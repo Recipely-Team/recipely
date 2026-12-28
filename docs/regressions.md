@@ -3241,3 +3241,11 @@ when the component also renders on the web.**
 **Root cause:** the caches moved from SecureStore to MMKV (`kvStore`), and `SecureTokenStorage.clear()` went on removing their keys from SecureStore. The test for it mocked one map behind both stores, so it stayed green. The sign-out test for in-memory stores had gone blind the same way: it looked for bound zustand hooks (functions) after the stores became plain objects, and found none.
 
 *Guard:* `session-token-storage.test.ts` ("wipes every offline copy from the store the caches are written to", one map per store), `register-application.test.ts` (fails when it finds fewer than 20 resettable stores). **Rule: a test that walks a list asserts the list is not empty; when data moves store, its delete moves with it.**
+
+### 2026-12-28 — a reloaded recipe page showed the reader as a guest
+
+**Symptom:** none reported; found while checking private notes. After reloading a recipe page on the web, a recipe the reader had liked showed an empty heart, and their note was missing, until they left the page and came back.
+
+**Root cause:** on the web the access token lives in memory, so the page asked for the recipe before the session was restored. The server answered as for a guest, and the load effect depended on the recipe id only.
+
+*Guard:* `use-recipe-detail.test.tsx` and `use-cook-recipe.test.ts` ("once the session is restored"). **Rule: a load whose answer depends on the reader depends on the reader's id as well.**

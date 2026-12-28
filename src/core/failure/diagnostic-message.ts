@@ -136,6 +136,10 @@ export const DiagnosticMessage = {
       nameTooLong: 'Collection name must be at most 40 characters',
       deleted: 'Collection was deleted',
     },
+    recipeNote: {
+      required: 'Recipe note must be non-empty',
+      tooLong: 'Recipe note must be at most 1000 characters',
+    },
     cookedPhoto: {
       idRequired: 'Cooked photo id must be non-empty',
       urlRequired: 'Cooked photo url must be non-empty',

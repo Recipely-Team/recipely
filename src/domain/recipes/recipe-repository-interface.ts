@@ -16,6 +16,7 @@ import type { FileImportReceipt } from '@domain/recipes/import-file/file-import-
 import type { EditRecipeInput } from '@domain/recipes/edit/edit-recipe-input';
 import type { PublishOutcome } from '@domain/recipes/publishing/publish-outcome';
 import type { CoverRemoval } from '@domain/recipes/publishing/cover-removal';
+import type { RecipeNoteText } from '@domain/recipes/notes/recipe-note-text';
 import type { Page } from '@domain/common/page';
 
 export interface RecipeRepositoryInterface {
@@ -97,6 +98,12 @@ export interface RecipeRepositoryInterface {
 
   /** Takes a published or in-review recipe back to private. */
   unpublishRecipe(id: string): Promise<Result<PublishOutcome, Failure>>;
+
+  /** Writes the caller's private note on a recipe, over the one before. */
+  saveRecipeNote(recipeId: string, note: RecipeNoteText): Promise<Result<void, Failure>>;
+
+  /** Removes the caller's private note on a recipe. */
+  deleteRecipeNote(recipeId: string): Promise<Result<void, Failure>>;
 
   deleteRecipe(id: string): Promise<Result<void, Failure>>;
 }

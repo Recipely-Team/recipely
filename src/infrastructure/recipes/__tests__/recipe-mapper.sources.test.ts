@@ -79,3 +79,20 @@ describe('toRecipeSummary — Recipely Kitchen', () => {
     expect(card.nutritionSource).toBeNull();
   });
 });
+
+describe('what the ingredient lines hold', () => {
+  it('keeps "could not read" apart from "read, and found nothing"', () => {
+    expect(detail().contents).toBeNull();
+    expect(detail({ contents: [] }).contents).toEqual([]);
+  });
+
+  it('drops a kind this app version cannot name, and a food left with none', () => {
+    const { contents } = detail({
+      contents: [
+        { line: 0, food: 'butter', kinds: ['milk', 'lupin'] },
+        { line: 1, food: 'lupin', kinds: ['lupin'] },
+      ],
+    });
+    expect(contents).toEqual([{ line: 0, food: 'butter', kinds: ['milk'] }]);
+  });
+});

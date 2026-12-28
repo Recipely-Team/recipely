@@ -1,3 +1,4 @@
+import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { FocalPoint } from '@domain/recipes/media/focal-point';
 import type { ImageCredit } from '@domain/recipes/media/image-credit';
@@ -37,6 +38,8 @@ export interface RecipeEntityProps {
   tips: string[];
   /** One list per instruction: the positions in `ingredients` it adds. Absent when no model said. */
   stepIngredients?: readonly (readonly number[])[];
+  /** What the lines hold that somebody might avoid. Absent when the server could not read them. */
+  contents?: readonly IngredientContent[];
   ownerId: string;
   likeCount: number;
   viewCount: number;

@@ -13,6 +13,7 @@ import { useTranslations } from '@presentation/i18n';
 import { ResumeDraftCard } from '@presentation/app/create-recipe/items/prompt/resume-draft-card';
 import { ImportEntryCard } from '@presentation/app/create-recipe/items/prompt/import-entry-card';
 import { FileImportEntryCard } from '@presentation/app/create-recipe/items/prompt/file-import-entry-card';
+import { DietLine } from '@presentation/app/create-recipe/items/prompt/diet-line';
 import { StartBlankButton } from '@presentation/app/create-recipe/items/prompt/start-blank-button';
 import { PromptModeCards } from '@presentation/app/create-recipe/items/prompt/prompt-mode-cards';
 import { FieldErrorText } from '@presentation/app/create-recipe/items/field-error-text';
@@ -27,6 +28,9 @@ export interface PromptPhaseProps {
   generateError: string | null;
   onChangePrompt: (value: string) => void;
   onAppendChip: (chip: string) => void;
+  /** The person took their diet out of this request. */
+  isDietLeftOut: boolean;
+  onToggleDiet: () => void;
   onGenerate: () => void;
   onStartBlank: () => void;
   /** Opens the paste-a-link import screen. */
@@ -45,6 +49,8 @@ export const PromptPhase = ({
   generateError,
   onChangePrompt,
   onAppendChip,
+  isDietLeftOut,
+  onToggleDiet,
   onGenerate,
   onStartBlank,
   onImportFromInstagram,
@@ -145,6 +151,8 @@ export const PromptPhase = ({
             ))}
           </View>
         </View>
+
+        <DietLine isLeftOut={isDietLeftOut} onToggle={onToggleDiet} />
 
         <Pressable
           onPress={onGenerate}

@@ -34,6 +34,8 @@ export const LANGUAGE_STORAGE_KEY = 'recipely.language.v1';
 export const GAME_GUEST_ID_STORAGE_KEY = 'recipely.games.guest.v1';
 export const ONBOARDING_SEEN_STORAGE_KEY = 'recipely.onboarding.seen.v1';
 export const REMINDERS_CHOICE_STORAGE_KEY = 'recipely.reminders.choice.v1';
+/** Diets and allergies by user id. Health data: never sent as such, and kept through sign-out under the account's own id. */
+export const DIETS_STORAGE_KEY = 'recipely.diets.v1';
 export const FIRST_OPEN_AT_STORAGE_KEY = 'recipely.first-open-at.v1';
 export const UPDATE_SNOOZED_UNTIL_STORAGE_KEY = 'recipely.update.snoozed-until.v1';
 /** The last `GET /app/campaigns` answer, as received — the next launch picks from it without a request. */

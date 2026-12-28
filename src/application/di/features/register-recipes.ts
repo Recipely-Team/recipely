@@ -6,6 +6,9 @@ import type { ApplicationStores } from '@application/di/application-stores';
 import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repository-interface';
 import { ListRecipesUseCase } from '@application/recipes/list/list-recipes-use-case';
 import { ListTrendingRecipesUseCase } from '@application/recipes/trending/list-trending-recipes-use-case';
+import { SaveRecipeNoteUseCase } from '@application/recipes/notes/save-recipe-note-use-case';
+import { DeleteRecipeNoteUseCase } from '@application/recipes/notes/delete-recipe-note-use-case';
+import { configureRecipeNoteStore } from '@application/recipes/notes/recipe-note-store';
 import { GetRecipeUseCase } from '@application/recipes/detail/get-recipe-use-case';
 import { CreateRecipeUseCase } from '@application/recipes/create/create-recipe-use-case';
 import { ListMyRecipesUseCase } from '@application/recipes/my-recipes/list-my-recipes-use-case';
@@ -55,6 +58,7 @@ export const registerRecipes = (
   | 'recipeListStore'
   | 'trendingRecipesStore'
   | 'recipeDetailStore'
+  | 'recipeNoteStore'
   | 'recipePublishingStore'
   | 'savedRecipesStore'
   | 'recipeAuthoringStore'
@@ -82,6 +86,10 @@ export const registerRecipes = (
       new RemoveRecipePhotoUseCase(recipeRepo),
       new RemoveRecipeCoverUseCase(recipeRepo),
     ),
+  });
+  const recipeNoteStore = configureRecipeNoteStore({
+    saveNote: new SaveRecipeNoteUseCase(recipeRepo),
+    deleteNote: new DeleteRecipeNoteUseCase(recipeRepo),
   });
   const recipePublishingStore = configureRecipePublishingStore({
     publishRecipe: new PublishRecipeUseCase(recipeRepo),
@@ -123,6 +131,7 @@ export const registerRecipes = (
     recipeListStore,
     trendingRecipesStore,
     recipeDetailStore,
+    recipeNoteStore,
     recipePublishingStore,
     savedRecipesStore,
     recipeAuthoringStore,

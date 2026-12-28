@@ -166,9 +166,10 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
       ? ({ status: StoreStatus.Loaded, recipe: localRecipe, likedByMe: false, fetchedAt: ValueConstants.zero })
       : networkState;
 
+  // The like and the private note belong to the reader, so a session restored after a page reload reads it again.
   useEffect(() => {
     if (!isLocal && recipeId.length > ValueConstants.zero) void load(recipeId);
-  }, [isLocal, recipeId, load]);
+  }, [isLocal, recipeId, load, userId]);
 
   useEffect(() => {
     if (recipeState?.status === StoreStatus.Loaded && commentState === undefined) {

@@ -1,3 +1,4 @@
+import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
 import { BaseEntity } from '@core/entity/base-entity';
 import type { RecipeEntityProps } from '@domain/recipes/recipe-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
@@ -154,6 +155,10 @@ export class RecipeEntity extends BaseEntity<RecipeEntityProps> {
   /** For each step, the positions in `ingredients` of what it adds: the model's map, else what the text plainly names. */
   ingredientsByStep(): readonly (readonly number[])[] {
     return this.props.stepIngredients ?? guessStepIngredients(this.props.ingredients, this.props.instructions);
+  }
+  /** What the ingredient lines hold; `null` when nobody could read them, which is not the same as nothing. */
+  get contents(): readonly IngredientContent[] | null {
+    return this.props.contents ?? null;
   }
   get ownerId(): string {
     return this.props.ownerId;

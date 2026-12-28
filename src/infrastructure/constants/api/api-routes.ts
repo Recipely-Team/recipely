@@ -114,6 +114,8 @@ export const ApiRoutes = {
       `/recipes/${encodeURIComponent(id)}/media/${encodeURIComponent(mediaId)}`,
     /** The cover photo, removed everywhere it appears. */
     cover: (id: string): string => `/recipes/${encodeURIComponent(id)}/cover`,
+    /** The caller's private note. */
+    note: (id: string): string => `/recipes/${encodeURIComponent(id)}/note`,
     /** Owner: offer a private recipe for publishing. */
     publish: (id: string): string => `/recipes/${encodeURIComponent(id)}/publish`,
     /** Owner: take a recipe back to private. */

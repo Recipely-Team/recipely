@@ -39,6 +39,17 @@ export class RecipeCopyStore {
     return this.change((copies) => [...copies.filter((copy) => copy.id !== dto.id), dto].slice(-MAX_COPIES));
   }
 
+  /** Keeps a held copy's note in step with the one just saved, so offline shows it too. */
+  annotate(id: string, note: string | null): Promise<void> {
+    return this.change((copies) =>
+      copies.map((copy) => {
+        if (copy.id !== id) return copy;
+        const { myNote: _before, ...rest } = copy;
+        return note === null ? rest : { ...rest, myNote: note };
+      }),
+    );
+  }
+
   drop(id: string): Promise<void> {
     return this.change((copies) => copies.filter((copy) => copy.id !== id));
   }

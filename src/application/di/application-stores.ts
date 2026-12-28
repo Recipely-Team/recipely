@@ -42,6 +42,7 @@ import type { StepProgressStore } from '@application/recipes/cooking/step-progre
 import type { PortionChoiceStore } from '@application/recipes/cooking/portion-choice-store-contract';
 import type { NotificationBannerStore } from '@application/notifications/banner/notification-banner-store-contract';
 import type { NotificationsStore } from '@application/notifications/notifications-store-contract';
+import type { RecipeNoteStore } from '@application/recipes/notes/recipe-note-store-contract';
 import type { RecipeDetailStore } from '@application/recipes/detail/recipe-detail-store-contract';
 import type { RecipePublishingStore } from '@application/recipes/publishing/recipe-publishing-store-contract';
 import type { RecipeListStore } from '@application/recipes/list/recipe-list-store-contract';
@@ -74,6 +75,8 @@ export interface ApplicationStores {
   recipeListStore: StoreApi<RecipeListStore>;
   trendingRecipesStore: StoreApi<TrendingRecipesStore>;
   recipeDetailStore: StoreApi<RecipeDetailStore>;
+  /** The viewer's private notes changed in this session. User-scoped. */
+  recipeNoteStore: StoreApi<RecipeNoteStore>;
   /** Publish, take back and edit a recipe the user owns. */
   recipePublishingStore: StoreApi<RecipePublishingStore>;
   savedRecipesStore: StoreApi<SavedRecipesStore>;

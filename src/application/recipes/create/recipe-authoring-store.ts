@@ -88,11 +88,11 @@ export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): S
       );
     },
     // A generated recipe is a preview (not persisted): it lives in generateState, never in the list.
-    generateRecipe: async (prompt) => {
+    generateRecipe: async (prompt, diet) => {
       await runOperation(
         (generateState: GenerateRecipeState) => set({ generateState }),
         { status: StoreStatus.Generating },
-        deps.generateRecipeUseCase.execute({ prompt }),
+        deps.generateRecipeUseCase.execute({ prompt, ...(diet !== undefined ? { diet } : {}) }),
         (recipe) => ({ status: StoreStatus.Success, recipe }),
       );
     },

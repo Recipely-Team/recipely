@@ -30,7 +30,7 @@ const mount = (over: Partial<PromptPhaseProps> = {}) => {
     onClose: jest.fn(),
     onResumeDraft: jest.fn(),
   };
-  const props: PromptPhaseProps = { insets: INSETS, prompt: '', generateError: null, latestDraft: null, ...fns, ...over };
+  const props: PromptPhaseProps = { insets: INSETS, prompt: '', generateError: null, latestDraft: null, isDietLeftOut: false, onToggleDiet: jest.fn(), ...fns, ...over };
   const fridgeStore = createStore(() => ({ availability: 'off', checkAvailability: jest.fn() })) as unknown as ApplicationStores['fridgeStore'];
   return { fns, ...renderComponent(<PromptPhase {...props} />, { fridgeStore }) };
 };

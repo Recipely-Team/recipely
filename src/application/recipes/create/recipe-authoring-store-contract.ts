@@ -7,6 +7,7 @@ import type { CreateRecipeState } from '@application/recipes/create/create-recip
 import type { GenerateRecipeState } from '@application/recipes/generate/generate-recipe-state';
 import type { DeleteRecipeState } from '@application/recipes/delete/delete-recipe-state';
 import type { RefineRecipeState } from '@application/recipes/refine/refine-recipe-state';
+import type { DietProfile } from '@domain/diet/diet-profile';
 import type { ChatMessage } from '@domain/drafts/chat-message';
 
 export interface RecipeAuthoringStore {
@@ -20,7 +21,8 @@ export interface RecipeAuthoringStore {
   remove: (id: string) => void;
   findById: (id: string) => RecipeEntity | undefined;
   createRecipe: (input: CreateRecipeInput, onProgress?: CreateRecipeProgressCallback) => Promise<void>;
-  generateRecipe: (prompt: string) => Promise<void>;
+  /** `diet` rides along with the prompt; the person can leave it out. */
+  generateRecipe: (prompt: string, diet?: DietProfile) => Promise<void>;
   refineRecipe: (
     currentRecipe: DraftRecipeSnapshot,
     instruction: string,

@@ -24,6 +24,7 @@ export const createClearSessionCaches = (stores: Omit<ApplicationStores, 'authSt
   stores.shoppingListStore.getState().clear();
   stores.mealPlanStore.getState().clear();
   stores.recipeDetailStore.getState().clear();
+  stores.recipeNoteStore.getState().clear();
   stores.stepProgressStore.getState().clear();
   stores.portionChoiceStore.getState().clear();
   stores.notificationsStore.getState().clear();

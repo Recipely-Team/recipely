@@ -3,6 +3,7 @@ import { useTranslations } from '@presentation/i18n';
 import { type ReactNode, useEffect } from 'react';
 import { timerStore } from '@application/timers/timer-store';
 import { timersBarStore } from '@presentation/base/timers/timers-bar-store';
+import { dietStore } from '@application/diet/diet-store';
 import { onboardingStore } from '@application/onboarding/onboarding-store';
 import { getNotificationService } from '@application/notifications/get-notification-service';
 import { initFirebase } from '@infrastructure/firebase/firebase-init';
@@ -91,6 +92,7 @@ export const AppBootstrap = ({ children }: AppBootstrapProps): React.JSX.Element
     });
     void timersBarStore.getState().hydrate().catch(() => undefined);
     void onboardingStore.getState().hydrate();
+    void dietStore.getState().hydrate();
   }, [t]);
 
   usePushRegistration(stores);

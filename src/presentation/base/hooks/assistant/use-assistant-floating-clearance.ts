@@ -1,5 +1,6 @@
 import { usePathname } from 'expo-router';
 import { RoutePaths } from '@presentation/base/constants';
+import { useLayout } from '@presentation/base/responsive/use-layout';
 import { controlSizes, spacing } from '@presentation/base/theme';
 import { ValueConstants } from '@core/constants';
 
@@ -31,6 +32,9 @@ const OCCUPIED_CORNERS: readonly string[] = [RoutePaths.recipes, RoutePaths.auto
  */
 export const useAssistantFloatingClearance = (): number => {
   const pathname = usePathname();
+  const { isExpanded } = useLayout();
+  // Cook mode's Previous / Next bar spans a phone's whole bottom edge; on a wider screen it is a centred column.
+  if (!isExpanded && RoutePaths.recipeCookPattern.test(pathname)) return controlSizes.fab + spacing.md;
   // Exact match: /recipes/42 has no filter button.
   const isOccupied = OCCUPIED_CORNERS.includes(pathname);
   return isOccupied ? controlSizes.fabExtended + spacing.lg : ValueConstants.zero;

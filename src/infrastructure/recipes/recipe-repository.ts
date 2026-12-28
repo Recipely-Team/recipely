@@ -47,6 +47,8 @@ import type { CoverRemoval } from '@domain/recipes/publishing/cover-removal';
 import type { PublishOutcomeDto } from '@infrastructure/recipes/publishing/publish-outcome-dto';
 import type { CoverRemovalDto } from '@infrastructure/recipes/publishing/cover-removal-dto';
 import { toEditRecipeRequest } from '@infrastructure/recipes/edit/to-edit-recipe-request';
+import type { RecipeNoteText } from '@domain/recipes/notes/recipe-note-text';
+import type { RecipeNoteRequestDto } from '@infrastructure/recipes/notes/recipe-note-request-dto';
 import type { Page } from '@domain/common/page';
 import type { PageDto } from '@infrastructure/network/paging/page-dto';
 import type { RecipeListItemDto } from '@infrastructure/recipes/dtos/recipe-list-item-dto';
@@ -105,7 +107,8 @@ export class RecipeRepository implements RecipeRepositoryInterface {
     }
     const recipe = this.mapRecipe(result.value);
     if (!recipe.ok) return recipe;
-    return ok({ recipe: recipe.value, likedByMe: result.value.likedByMe ?? false });
+    const { likedByMe, myNote } = result.value;
+    return ok({ recipe: recipe.value, likedByMe: likedByMe ?? false, ...(myNote !== undefined ? { myNote } : {}) });
   }
 
   async keepOffline(ids: readonly string[]): Promise<void> {
@@ -212,6 +215,20 @@ export class RecipeRepository implements RecipeRepositoryInterface {
 
   unpublishRecipe(id: string): Promise<Result<PublishOutcome, Failure>> {
     return this.postOutcome(ApiRoutes.recipes.unpublish(id));
+  }
+
+  async saveRecipeNote(recipeId: string, note: RecipeNoteText): Promise<Result<void, Failure>> {
+    const result = await this.http.put<unknown>(ApiRoutes.recipes.note(recipeId), { text: note.value } satisfies RecipeNoteRequestDto);
+    if (!result.ok) return result;
+    void this.copies?.annotate(recipeId, note.value);
+    return ok(undefined);
+  }
+
+  async deleteRecipeNote(recipeId: string): Promise<Result<void, Failure>> {
+    const result = await this.http.delete<unknown>(ApiRoutes.recipes.note(recipeId));
+    if (!result.ok) return result;
+    void this.copies?.annotate(recipeId, null);
+    return ok(undefined);
   }
 
   async deleteRecipe(id: string): Promise<Result<void, Failure>> {

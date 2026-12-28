@@ -158,6 +158,14 @@ export const AssistantAction = {
   Subscribe: 'subscribe',
   /** On the premium screen: restores premium from purchases the store already holds. */
   RestorePurchases: 'restorePurchases',
+  /** On a recipe: writes the user's private note, the whole of it (none clears it). */
+  SetRecipeNote: 'setRecipeNote',
+  /** How the user eats (arg `none` | `vegetarian` | `vegan` | `pescatarian`). */
+  SetDiet: 'setDiet',
+  /** Adds one thing the user avoids, e.g. `milk` or `tree nuts`. */
+  AvoidFood: 'avoidFood',
+  /** Takes one thing off what the user avoids. */
+  AllowFood: 'allowFood',
   // Collections of saved recipes. A collection is named by what the user calls it, ignoring case.
   /**
    * On a recipe: files it in the collection named by arg, making that collection

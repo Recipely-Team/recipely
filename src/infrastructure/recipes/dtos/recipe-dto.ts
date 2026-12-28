@@ -2,6 +2,7 @@ import type { Difficulty } from '@domain/recipes/difficulty';
 import type { MediaDto } from '@infrastructure/recipes/media/media-dto';
 import type { FocusDto } from '@infrastructure/recipes/media/focus-dto';
 import type { ImageCreditDto } from '@infrastructure/recipes/media/image-credit-dto';
+import type { IngredientContentDto } from '@infrastructure/recipes/contents/ingredient-content-dto';
 import type { NutritionDto } from '@infrastructure/recipes/dtos/nutrition-dto';
 
 // Wire shape returned by the Recipely backend for a single recipe.
@@ -35,11 +36,15 @@ export interface RecipeDto {
   tips?: string[];
   /** One list per instruction: 0-based positions in `ingredients`. Absent when unknown. */
   stepIngredients?: number[][];
+  /** What the lines hold; absent when the server could not read them. */
+  contents?: IngredientContentDto[];
   ownerId: string;
   /** Older servers omit it. */
   likeCount?: number;
   /** Absent for a guest: the detail route answers without a session. */
   likedByMe?: boolean;
+  /** The caller's private note; only on the detail route, and only when they wrote one. */
+  myNote?: string;
   /** Older servers omit it. */
   commentCount?: number;
   media?: MediaDto[] | undefined;

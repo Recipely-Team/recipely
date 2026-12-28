@@ -55,6 +55,9 @@ export const ASSISTANT_NAVIGATION_TARGETS = {
   shopping: RoutePaths.shoppingList,
   // "Who have I blocked", "unblock someone".
   blockedPeople: RoutePaths.blocked,
+  // "My allergies", "what I don't eat".
+  diet: RoutePaths.diet,
+  allergies: RoutePaths.diet,
   // The Chefs tab — other cooks' profiles (not `chef`, which is the user's own chef).
   chefs: RoutePaths.creators,
   creators: RoutePaths.creators,

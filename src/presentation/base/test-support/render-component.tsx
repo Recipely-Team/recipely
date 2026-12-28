@@ -10,6 +10,7 @@ import { freePremiumStore } from '@presentation/base/test-support/free-premium-s
 import { defaultChefStore } from '@presentation/base/test-support/default-chef-store';
 import { cookedPhotosStoreOf } from '@application/__fixtures__/cooked-photos-store-of';
 import { blocksStoreOf } from '@application/__fixtures__/blocks-store-of';
+import { recipeNoteStoreOf } from '@application/__fixtures__/recipe-note-store-of';
 import { gamesStoreOf } from '@presentation/base/test-support/games-store-of';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import { createStore as createVanillaStore } from 'zustand/vanilla';
@@ -85,6 +86,9 @@ export const renderComponent = (element: ReactElement, stores?: Partial<Applicat
     cookedPhotosStore: cookedPhotosStoreOf(),
     blocksStore: blocksStoreOf(),
     authStore: authStoreOf(null),
+    // Every recipe surface reads the viewer's private note from these two; none is loaded or written here.
+    recipeDetailStore: createVanillaStore(() => ({ byId: {} })),
+    recipeNoteStore: recipeNoteStoreOf(),
     // Recipe cards name their cuisine through it; empty lists fall back to the raw value.
     taxonomyStore: createVanillaStore(() => ({ cuisines: [], categories: [] })),
     // A silent assistant: a speaking chef reads its voice level for lip-sync.

@@ -7,6 +7,7 @@ import { RoutePaths } from '@presentation/base/constants';
 import { isString } from '@core/guards/type-guards';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { usePortionScaling } from '@presentation/app/recipes/[recipeId]/hooks/use-portion-scaling';
+import { useRecipeNote } from '@presentation/app/recipes/[recipeId]/hooks/notes/use-recipe-note';
 import { useCookRecipe } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-cook-recipe';
 import { useCookedPhotoOffer } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-cooked-photo-offer';
 import { useStepNavigation } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-step-navigation';
@@ -82,6 +83,7 @@ export const useCookMode = (): UseCookModeResult => {
     navigation,
     completedSteps,
     currentStep,
+    note: useRecipeNote(recipeId),
     usesByStep,
     stepMinutes: currentStep.length > ValueConstants.zero ? stepDurationMinutes(currentStep) : null,
     onToggleStep: useCallback((index: number) => toggleStep(recipeId, index), [toggleStep, recipeId]),

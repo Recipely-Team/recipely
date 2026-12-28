@@ -1,6 +1,7 @@
 import { NetworkFailure, NotFoundFailure, UnknownFailure, type Failure } from '@core/failure';
 import { fail, ok } from '@core/result/result-helpers';
 import type { Result } from '@core/result/result';
+import { RecipeNoteText } from '@domain/recipes/notes/recipe-note-text';
 import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 import { RECIPE_COPIES_STORAGE_KEY } from '@infrastructure/constants/storage';
 import type { RecipeDto } from '@infrastructure/recipes/dtos/recipe-dto';
@@ -35,6 +36,12 @@ const memoryStore = (): KeyValueStoreInterface => {
 type Answer = Result<unknown, Failure>;
 const offline: Answer = fail(new NetworkFailure('offline'));
 const flush = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
+
+const noteOf = (text: string): RecipeNoteText => {
+  const note = RecipeNoteText.create(text);
+  if (!note.ok) throw new Error('fixture note');
+  return note.value;
+};
 
 const setup = (answer: (id: string) => Answer) => {
   const server = { answer };
@@ -119,5 +126,33 @@ describe('RecipeCopyStore', () => {
     expect(await copies.find('a')).toBeNull();
     await copies.save(dtoOf('a'));
     expect(await copies.find('a')).not.toBeNull();
+  });
+
+  // A note changed at home was the old one again in a kitchen with no signal.
+  it('shows the note as it was last saved or deleted, on that recipe only', async () => {
+    const { server, repo, request } = setup((id) => ok(dtoOf(id, { myNote: 'old' })));
+    await repo.getRecipe('a');
+    await repo.getRecipe('b');
+    const noteNow = async (id: string): Promise<string | undefined> => {
+      const read = await repo.getRecipe(id);
+      return read.ok ? read.value.myNote : 'unreadable';
+    };
+
+    await repo.saveRecipeNote('a', noteOf('less salt'));
+    expect(request).toHaveBeenLastCalledWith(expect.objectContaining({ method: 'PUT', url: '/recipes/a/note', data: { text: 'less salt' } }));
+    await flush();
+    server.answer = () => offline;
+    expect(await noteNow('a')).toBe('less salt');
+    expect((await repo.saveRecipeNote('a', noteOf('lost'))).ok).toBe(false);
+    expect((await repo.deleteRecipeNote('a')).ok).toBe(false);
+    expect(await noteNow('a')).toBe('less salt');
+
+    server.answer = () => ok(undefined);
+    await repo.deleteRecipeNote('a');
+    expect(request).toHaveBeenLastCalledWith(expect.objectContaining({ method: 'DELETE', url: '/recipes/a/note' }));
+    await flush();
+    server.answer = () => offline;
+    expect(await noteNow('a')).toBeUndefined();
+    expect(await noteNow('b')).toBe('old');
   });
 });

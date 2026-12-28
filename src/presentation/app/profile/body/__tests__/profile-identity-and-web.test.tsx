@@ -107,6 +107,7 @@ describe('ProfileWebSettings', () => {
     themeId: 'pearl-white',
     onSetThemeId: jest.fn(),
     onSendFeedback: jest.fn(),
+    onOpenDiet: jest.fn(),
     onOpenBlocked: jest.fn(),
     onDeleteAccount: jest.fn(),
   });

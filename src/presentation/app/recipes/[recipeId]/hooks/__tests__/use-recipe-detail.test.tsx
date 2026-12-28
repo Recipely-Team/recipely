@@ -49,6 +49,8 @@ import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';
 import { StoreStatus } from '@application/store/store-status';
+import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
+import { userOf } from '@presentation/base/test-support/user-of';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent } from '@presentation/base/test-support/render-component';
@@ -621,6 +623,19 @@ describe('useRecipeDetail — which state the screen is in', () => {
     load.mockClear();
     driveHook(quiet(), { local: buildRecipe(), stores: { recipeDetailStore: detail } });
     expect(load).not.toHaveBeenCalled();
+  });
+
+  // A page reload asked before the session was back: the reader's like and private note were missing.
+  it('reads the recipe again once the session is restored', () => {
+    const load = jest.fn();
+    const detail = create(() => ({ byId: {}, load }));
+    const authStore = authStoreOf(null);
+    driveHook(quiet(), { stores: { recipeDetailStore: detail, authStore } });
+    expect(load).toHaveBeenCalledTimes(1);
+
+    act(() => authStore.setState(authStoreOf(userOf()).getState()));
+
+    expect(load).toHaveBeenCalledTimes(2);
   });
 
   it('shows a locally authored recipe straight away, without waiting for the network', () => {

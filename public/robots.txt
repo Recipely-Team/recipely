@@ -32,6 +32,7 @@ Disallow: /automations/activity
 Disallow: /automations/stats
 Disallow: /shopping-list
 Disallow: /blocked
+Disallow: /diet
 Disallow: /collections
 Disallow: /instagram-connected
 

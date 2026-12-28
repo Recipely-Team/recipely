@@ -11,6 +11,7 @@ import { rowAt } from '@presentation/base/hooks/assistant/args/resolving/row-at'
 import { startTimer } from '@presentation/base/timers/timer-controls';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { stepTimerId } from '@presentation/base/timers/step-timer-id';
+import { useAssistantRecipeNote } from '@presentation/app/recipes/[recipeId]/hooks/notes/use-assistant-recipe-note';
 import { resolveStepTarget } from '@presentation/app/recipes/[recipeId]/cook/model/resolve-step-target';
 import { spokenIngredientLines } from '@presentation/app/recipes/[recipeId]/model/portions/spoken-ingredient-lines';
 import type { UseCookModeResult } from '@presentation/app/recipes/[recipeId]/cook/model/use-cook-mode-result';
@@ -41,6 +42,8 @@ export const useCookModeAssistant = (vm: UseCookModeResult): void => {
   const usesNow = usesByStep[navigation.index] ?? [];
   const isReady = steps.length > ValueConstants.zero;
 
+  useAssistantRecipeNote(recipeId);
+
   useAssistantScreenContent(() =>
     [
       `cooking=${recipeName}`,
@@ -54,6 +57,7 @@ export const useCookModeAssistant = (vm: UseCookModeResult): void => {
   useAssistantScreenReading(() =>
     recipeReading(recipeName, ingredients, steps, [
       `on screen: step ${String(navigation.index + ValueConstants.one)}: ${vm.currentStep}`,
+      ...(vm.note === null ? [] : [`my note: ${vm.note}`]),
       ...(usesNow.length > ValueConstants.zero ? [`this step adds: ${usesNow.join(CharConstants.commaSpace)}`] : []),
     ]),
   );

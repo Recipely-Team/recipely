@@ -13,6 +13,8 @@
 export const AssistantModelNote = {
   searchFoundNothing: (query: string): string =>
     `No recipe matched "${query}". Tell the user, and offer to create it for them with generateRecipe — do not start it until they say yes.`,
+  dietStillLeavesOut: (food: string, diet: string): string =>
+    `The user is set as ${diet}, and that still leaves out ${food}. Tell them; setDiet changes it.`,
   collectionMadeForRecipe: (name: string): string =>
     `The user had no collection called "${name}", so it was made and the recipe filed in it. Tell them it is a new collection.`,
 } as const;

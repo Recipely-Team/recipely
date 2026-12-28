@@ -10,5 +10,7 @@ export interface RecipeDetailLoaded {
   status: typeof StoreStatus.Loaded;
   recipe: RecipeEntity;
   likedByMe: boolean;
+  /** The viewer's private note as the server last had it; `recipeNoteStore` knows of anything newer. */
+  myNote?: string;
   fetchedAt: number;
 }

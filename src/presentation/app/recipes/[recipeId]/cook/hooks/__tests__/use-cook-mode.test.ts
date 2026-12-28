@@ -29,7 +29,7 @@ const SOUP = recipeEntityOf({
 const mount = () => {
   const stepProgressStore = configureStepProgressStore();
   const load = jest.fn(async () => undefined);
-  const recipeDetailStore = createStore(() => ({ load }));
+  const recipeDetailStore = createStore(() => ({ byId: {}, load }));
   const portionChoiceStore = configurePortionChoiceStore();
   const hook = renderHookIn(useCookMode, { stepProgressStore, recipeDetailStore, portionChoiceStore } as unknown as Partial<ApplicationStores>);
   return { hook, stepProgressStore, load };

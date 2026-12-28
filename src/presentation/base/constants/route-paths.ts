@@ -48,6 +48,8 @@ export const RoutePaths = {
   settings: '/settings',
   /** The people the viewer blocked (an account page, not crawlable content). */
   blocked: '/blocked',
+  /** Allergies and diet, kept on the device (a settings page, not crawlable content). */
+  diet: '/diet',
   premium: '/premium',
   chef: '/chef',
   /** Instagram automations: the creator's comment-to-DM rules. */

@@ -23,6 +23,7 @@ import type { FileImportReceipt } from "@domain/recipes/import-file/file-import-
 import type { EditRecipeInput } from "@domain/recipes/edit/edit-recipe-input";
 import type { PublishOutcome } from "@domain/recipes/publishing/publish-outcome";
 import type { CoverRemoval } from "@domain/recipes/publishing/cover-removal";
+import type { RecipeNoteText } from '@domain/recipes/notes/recipe-note-text';
 import type { Page } from '@domain/common/page';
 
 /**
@@ -134,6 +135,19 @@ export class FakeRecipeRepository implements RecipeRepositoryInterface {
       this.config.refineRecipeResult ??
         ok(undefined as unknown as RefinedRecipe),
     );
+  }
+
+  /** What was written to notes, newest last; `null` is a deletion. */
+  readonly noteCalls: { recipeId: string; text: string | null }[] = [];
+
+  saveRecipeNote(recipeId: string, note: RecipeNoteText): Promise<Result<void, Failure>> {
+    this.noteCalls.push({ recipeId, text: note.value });
+    return Promise.resolve(this.config.recipeNoteResult ?? ok(undefined));
+  }
+
+  deleteRecipeNote(recipeId: string): Promise<Result<void, Failure>> {
+    this.noteCalls.push({ recipeId, text: null });
+    return Promise.resolve(this.config.recipeNoteResult ?? ok(undefined));
   }
 
   deleteRecipe(_id: string): Promise<Result<void, Failure>> {

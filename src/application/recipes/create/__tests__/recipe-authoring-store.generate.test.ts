@@ -11,6 +11,7 @@ import type { DeleteRecipeUseCase } from '@application/recipes/delete/delete-rec
 import { UnknownFailure, type Failure } from '@core/failure';
 import { fail, ok } from '@core/result/result-helpers';
 import type { Result } from '@core/result/result';
+import { DietProfile } from '@domain/diet/diet-profile';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';
@@ -182,6 +183,24 @@ describe('recipeAuthoringStore.generateRecipe', () => {
 
     const s = store.getState();
     expect(s.localRecipes.map((r) => r.id)).toEqual(['existing']);
+  });
+
+  it("hands the cook's diet on with the prompt", async () => {
+    const execute = jest.fn(async () => ok(makeRecipe()));
+    const store = configureRecipeAuthoringStore({
+      createRecipeUseCase: fakeCreateUseCase,
+      myRecipesStore: fakeMine,
+      generateRecipeUseCase: { execute } as unknown as GenerateRecipeUseCase,
+      refineRecipeUseCase: fakeRefineUseCase,
+      deleteRecipeUseCase: fakeDeleteUseCase,
+      recipeListStore: fakeRecipeListStore,
+      recipeDetailStore: fakeRecipeDetailStore,
+    });
+    const diet = DietProfile.empty.withAvoided('milk', true);
+
+    await store.getState().generateRecipe('pasta', diet);
+
+    expect(execute).toHaveBeenCalledWith({ prompt: 'pasta', diet });
   });
 
   it('on failure, sets generateState.error and leaves recipes untouched', async () => {

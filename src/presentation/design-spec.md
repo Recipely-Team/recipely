@@ -3727,3 +3727,27 @@ build input. The shared prototype component is `src/find-and-cook.jsx`.
 - Field: the feed's `SearchBar`, now in `base/widgets/inputs/`; `layoutSizes.maxContentLg` wide on an expanded width.
 - Every pair is one the recipe page already uses; measured on the board at 4.5:1 or more in all palettes.
 
+
+---
+
+## Notes and diet (2026-12-28)
+A private note on any recipe, and what a recipe holds that the reader avoids, with a swap. One new route
+(`/diet`, "Allergies and diet"); the rest is on the recipe page, cook mode and Create with AI.
+
+Source: the prototype's `Board · Notes and Diet.html` (version `1798468905-fdc3`) and
+`project/specs/notes-and-diet-rn-spec.md`, which is the build input. The shared prototype component is
+`src/notes-and-diet.jsx`.
+
+### Decisions
+- **There is no "safe" state.** The app reads ingredient names and can miss one, so it says what it found, "we found nothing you avoid, but we can miss things", or that it could not check. The last two never share a sentence.
+- **The caution is in the warning itself**, not behind a link.
+- **A swap never holds something else the reader avoids.** With no such swap the line is shown without one.
+- **The choices stay on the device.** They leave it only inside an AI recipe request, and the line above Generate says so and takes them out again. The board's sentence said only "stay on this device"; the app's names the exception.
+- **A note is plain text, one per recipe and reader**, and shows its lock line everywhere it is drawn. In cook mode it is under step 1, to read only.
+- **The countdown starts near the limit**, as "Characters left: {n}": a counter on an empty note is noise.
+- **On a phone the assistant's button rests above the step buttons in cook mode.** It covered "Next step".
+
+### Layout and tokens
+- Note card: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding; `spacing.lg` above it on a phone. Empty state: a dashed outline button.
+- Warning: the same card with a `warning` border and icon; the text keeps the normal text colour, so colour is never the only sign.
+- Chips on `/diet`: at least a touch target high, a check mark beside the fill when chosen, radio role for the diet and checkbox role for foods.

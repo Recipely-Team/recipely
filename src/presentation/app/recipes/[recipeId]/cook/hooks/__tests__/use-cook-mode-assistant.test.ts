@@ -25,6 +25,7 @@ const mount = (over: Partial<UseCookModeResult> = {}) => {
     usesByStep: [[], ['1 soğan'], ['nane']],
     onToggleStep: jest.fn(),
     onNext: jest.fn(),
+    note: null,
     ...over,
   } as unknown as UseCookModeResult;
   const { registry } = renderAssistantHook(() => useCookModeAssistant(vm));
@@ -56,6 +57,10 @@ describe('useCookModeAssistant', () => {
       expect(registry.screenReading).toContain('1 su bardağı mercimek');
       expect(registry.screenReading).toContain('Servis et.');
     });
+  });
+
+  it("reads the cook's own note", () => {
+    expect(mount({ note: 'less salt' }).registry.screenReading).toContain('my note: less salt');
   });
 
   describe('what a step adds', () => {
