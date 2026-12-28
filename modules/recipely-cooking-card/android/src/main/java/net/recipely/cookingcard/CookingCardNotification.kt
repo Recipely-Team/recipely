@@ -12,6 +12,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.graphics.toColorInt
 import java.util.Locale
+import kotlin.math.max
 
 /**
  * Draws the card as an ongoing notification.
@@ -20,6 +21,9 @@ import java.util.Locale
  * - No sound, normal importance: Android leaves a low or "silent" notification off the lock screen.
  *   The timer's alarm and heads-ups are separate notifications with their own sound.
  * - Taken down by itself after [TIMEOUT_MS] without a change, in case the app was ended for good.
+ * - With a timer running it is taken down when the timer ends, and [CookingTimerReceiver] puts it back as
+ *   "Time's up": the system's countdown would run on below zero once the app is gone. An alarm of our
+ *   own may be half an hour late without a permission; the notification timeout is exact.
  */
 internal object CookingCardNotification {
   private const val CHANNEL = "cooking-steps"
@@ -54,7 +58,8 @@ internal object CookingCardNotification {
       .setOnlyAlertOnce(true)
       .setCategory(NotificationCompat.CATEGORY_PROGRESS)
       .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-      .setTimeoutAfter(TIMEOUT_MS)
+      .setTimeoutAfter(card.timerEndsAt?.let { max(1L, it - System.currentTimeMillis()) } ?: TIMEOUT_MS)
+      .setDeleteIntent(ended(context))
       .setRequestPromotedOngoing(true)
       .setContentIntent(open(context, card))
       .apply {
@@ -95,6 +100,14 @@ internal object CookingCardNotification {
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(card.link)).setPackage(context.packageName)
     return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
   }
+
+  private fun ended(context: Context): PendingIntent =
+    PendingIntent.getBroadcast(
+      context,
+      0,
+      Intent(context, CookingTimerReceiver::class.java),
+      PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
 
   private fun step(context: Context, by: Int): PendingIntent {
     val intent = Intent(context, CookingStepReceiver::class.java).putExtra(CookingStepReceiver.EXTRA_BY, by)

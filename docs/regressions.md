@@ -3298,10 +3298,18 @@ when the component also renders on the web.**
 
 *Guard:* `recipe-detail-store-liked.test.ts` ("dates an answer by when it was asked for"). **Rule: an answer is as old as its question.**
 
+### 2026-12-29 — reloading the editor of a private recipe closed it
+
+**Symptom:** none reported; found by the end-to-end test. On the web, a reload of the edit page of one's own private recipe ended on the feed with "not found".
+
+**Root cause:** the editor asked for the recipe before the session was restored, so as a stranger. The recipe page and cook mode ask again once the session is back; the editor did not.
+
+*Guard:* `use-editable-seed.test.ts` ("only once the session is back") and `live-diet-preview.spec.ts` in recipely-tests, which opens the editor by its address. **Rule: a screen that needs the account asks after the session is known, not on mount.**
+
 ### 2026-12-29 — the cooking card counted below zero
 
 **Symptom:** none reported; found in review. With the app ended by Android, the lock-screen timer ran on to -00:01 and further.
 
 **Root cause:** the system draws the countdown and does not stop at zero; only the app replaced it with "Time's up".
 
-*Guard:* `CookingTimerAlarm` wakes the card at the timer's end without the app. No automated test: the module has no Android harness; checked on the emulator. **Rule: whatever must happen at a set time while the app may be gone is given to the system.**
+*Guard:* the card's notification times out when the timer ends, which Android does exactly and without a permission, and `CookingTimerReceiver` puts it back as "Time's up". An alarm of our own was tried first: Android gave it a 33-minute window. No automated test: the module has no Android harness; checked on the emulator. **Rule: whatever must happen at a set time while the app may be gone is given to the system.**

@@ -18,14 +18,12 @@ internal object CookingCardStore {
   fun show(context: Context, card: CookingCard) {
     prefs(context).edit { putString(KEY, card.toString()) }
     CookingCardNotification.post(context, card)
-    CookingTimerAlarm.follow(context, card)
   }
 
   @Synchronized
   fun hide(context: Context) {
     prefs(context).edit { remove(KEY) }
     CookingCardNotification.cancel(context)
-    CookingTimerAlarm.cancel(context)
   }
 
   @Synchronized
@@ -35,7 +33,7 @@ internal object CookingCardStore {
     onStep?.invoke(card.recipeId, card.stepIndex)
   }
 
-  /** Nothing when the timer was changed or stopped before its alarm arrived. */
+  /** Nothing when the card went for another reason, such as a swipe while the timer still runs. */
   @Synchronized
   fun endTimer(context: Context) {
     show(context, held(context)?.timeUp(System.currentTimeMillis()) ?: return)

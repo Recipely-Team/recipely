@@ -10,6 +10,8 @@ import { StoreStatus } from '@application/store/store-status';
 import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
+import { userOf } from '@presentation/base/test-support/user-of';
+import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { useEditableSeed } from '@presentation/app/create-recipe/hooks/session/use-editable-seed';
 
@@ -17,16 +19,17 @@ const SOUP = recipeEntityOf({ id: 'soup', name: 'Mercimek Çorbası' });
 
 type Detail = { status: string; recipe?: unknown; failure?: unknown };
 
-const mount = (args: { editRecipeId?: string; fromRecipeId?: string; draftId?: string; claim?: boolean } = {}, byId: Record<string, Detail> = {}) => {
+const mount = (args: { editRecipeId?: string; fromRecipeId?: string; draftId?: string; claim?: boolean; isSignedIn?: boolean } = {}, byId: Record<string, Detail> = {}) => {
   const load = jest.fn(async () => undefined);
   const recipeDetailStore = createStore(() => ({ byId, load }));
+  const authStore = authStoreOf(args.isSignedIn === false ? null : userOf());
   const onSeed = jest.fn();
   const claimStart = jest.fn(() => args.claim ?? true);
   renderHookIn(
     () => useEditableSeed({ editRecipeId: args.editRecipeId, fromRecipeId: args.fromRecipeId, draftId: args.draftId, claimStart, onSeed }),
-    { recipeDetailStore } as unknown as Partial<ApplicationStores>,
+    { authStore, recipeDetailStore } as unknown as Partial<ApplicationStores>,
   );
-  return { load, onSeed, claimStart, recipeDetailStore };
+  return { load, onSeed, claimStart, recipeDetailStore, authStore };
 };
 
 describe('useEditableSeed', () => {
@@ -47,6 +50,16 @@ describe('useEditableSeed', () => {
       expect(load).toHaveBeenCalledWith('soup');
       expect(onSeed).toHaveBeenCalledTimes(1);
       expect(onSeed).toHaveBeenCalledWith(expect.objectContaining({ name: 'Mercimek Çorbası' }), expect.stringContaining('Mercimek Çorbası'));
+    });
+
+    it('asks for a private recipe only once the session is back, not as a stranger on a reload', () => {
+      const { load, authStore } = mount({ editRecipeId: 'soup', isSignedIn: false });
+      expect(load).not.toHaveBeenCalled();
+
+      act(() => authStore.setState(authStoreOf(userOf()).getState()));
+
+      expect(load).toHaveBeenCalledTimes(1);
+      expect(load).toHaveBeenCalledWith('soup');
     });
 
     it('waits while the recipe is still loading', () => {
@@ -81,6 +94,15 @@ describe('useEditableSeed', () => {
       expect(claimStart).toHaveBeenCalled();
       expect(load).toHaveBeenCalledWith('soup');
       expect(onSeed).toHaveBeenCalledWith(expect.objectContaining({ name: 'Mercimek Çorbası' }), null);
+    });
+
+    it('waits for the session before it claims the start', () => {
+      const { claimStart, load, authStore } = mount({ fromRecipeId: 'soup', isSignedIn: false });
+      expect(claimStart).not.toHaveBeenCalled();
+
+      act(() => authStore.setState(authStoreOf(userOf()).getState()));
+
+      expect(load).toHaveBeenCalledWith('soup');
     });
 
     it('leaves the start to whoever claimed it first', () => {
