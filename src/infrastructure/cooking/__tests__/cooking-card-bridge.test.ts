@@ -20,6 +20,7 @@ const CARD: CookingCard = {
   steps: ['Wash', 'Cook', 'Rest'],
   stepIndex: 0,
   timer: null,
+  timerEnds: [],
   link: 'recipely:///cooking/pilaf',
   words: { step: 'Step {n} of {total}', next: 'Next', previous: 'Previous', paused: 'Paused', timeUp: 'Up', channel: 'Steps' },
   accent: { light: '#000000', onLight: '#FFFFFF', dark: '#FFFFFF', onDark: '#000000' },

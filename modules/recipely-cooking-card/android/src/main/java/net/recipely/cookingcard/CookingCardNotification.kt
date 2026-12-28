@@ -34,7 +34,7 @@ internal object CookingCardNotification {
   private const val SECONDS_PER_MINUTE = 60L
 
   @SuppressLint("MissingPermission") // areNotificationsEnabled is the check, below API 33 too.
-  fun post(context: Context, card: CookingCard) {
+  fun post(context: Context, card: CookingCard, wakeAt: Long?) {
     val manager = NotificationManagerCompat.from(context)
     if (!manager.areNotificationsEnabled()) return
     manager.createNotificationChannel(
@@ -44,12 +44,12 @@ internal object CookingCardNotification {
         .setVibrationEnabled(false)
         .build(),
     )
-    manager.notify(ID, build(context, card))
+    manager.notify(ID, build(context, card, wakeAt))
   }
 
   fun cancel(context: Context) = NotificationManagerCompat.from(context).cancel(ID)
 
-  private fun build(context: Context, card: CookingCard) =
+  private fun build(context: Context, card: CookingCard, wakeAt: Long?) =
     NotificationCompat.Builder(context, CHANNEL)
       .setSmallIcon(icon(context))
       .setColor(card.accent(isDark(context)).toColorInt())
@@ -58,7 +58,7 @@ internal object CookingCardNotification {
       .setOnlyAlertOnce(true)
       .setCategory(NotificationCompat.CATEGORY_PROGRESS)
       .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-      .setTimeoutAfter(timeout(context, card))
+      .setTimeoutAfter(wakeAt?.let { max(1L, it - System.currentTimeMillis()) } ?: TIMEOUT_MS)
       .setDeleteIntent(wake(context))
       .setRequestPromotedOngoing(true)
       .setContentIntent(open(context, card))
@@ -99,12 +99,6 @@ internal object CookingCardNotification {
   private fun open(context: Context, card: CookingCard): PendingIntent {
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(card.link)).setPackage(context.packageName)
     return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-  }
-
-  private fun timeout(context: Context, card: CookingCard): Long {
-    val now = System.currentTimeMillis()
-    val next = listOfNotNull(card.timerEndsAt, TimerAlerts.next(context, now)).minOrNull() ?: return TIMEOUT_MS
-    return max(1L, next - now)
   }
 
   private fun wake(context: Context): PendingIntent =

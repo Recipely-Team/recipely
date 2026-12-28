@@ -49,6 +49,7 @@ describe('useCookingCardSync', () => {
       expect.objectContaining({
         ...PILAF,
         timer: null,
+        timerEnds: [],
         link: 'recipely:///cooking/pilaf',
         words: expect.objectContaining({ step: 'Step {n} of {total}', next: 'Next step' }),
         accent: { light: expect.stringMatching(/^#/), onLight: expect.stringMatching(/^#/), dark: expect.stringMatching(/^#/), onDark: expect.stringMatching(/^#/) },

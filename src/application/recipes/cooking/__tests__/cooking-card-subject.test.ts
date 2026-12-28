@@ -24,7 +24,16 @@ describe('cookingCardSubject', () => {
   });
 
   it('is the step in cooking mode, with no timer of another recipe', () => {
-    expect(cookingCardSubject(PILAF, byId(timer('a', 'soup')), NONE)).toEqual({ ...PILAF, timer: null });
+    expect(cookingCardSubject(PILAF, byId(timer('a', 'soup')), NONE)).toEqual({ ...PILAF, timer: null, timerEnds: [10_000] });
+  });
+
+  it("changes with another recipe's timer, whose alert the card must wake for", () => {
+    const running = byId(timer('b', 'soup', { endTimeMs: 20_000 }), timer('a', 'rice', { endTimeMs: 5_000 }));
+    const paused = byId(timer('b', 'soup', { endTimeMs: 20_000 }), timer('a', 'rice', { isPaused: true }));
+
+    expect(cookingCardSubject(PILAF, running, NONE)?.timerEnds).toEqual([5_000, 20_000]);
+    expect(cookingCardSubject(PILAF, paused, NONE)?.timerEnds).toEqual([20_000]);
+    expect(cookingCardSubject(PILAF, {}, NONE)?.timerEnds).toEqual([]);
   });
 
   it('carries the timer of the recipe being cooked', () => {
@@ -46,6 +55,7 @@ describe('cookingCardSubject', () => {
       steps: [],
       stepIndex: 0,
       timer: { status: CookingCardTimerStatus.Running, ms: 20_000 },
+      timerEnds: [20_000, 30_000],
     });
   });
 

@@ -1,6 +1,8 @@
 package net.recipely.cookingcard
 
+import android.app.AlarmManager
 import android.content.Context
+import android.os.Build
 import expo.modules.notifications.notifications.interfaces.SchedulableNotificationTrigger
 import expo.modules.notifications.notifications.model.Notification
 import expo.modules.notifications.notifications.model.NotificationRequest
@@ -22,23 +24,31 @@ internal object TimerAlerts {
   /** Expo schedules in whole seconds, so an alert can be set up to one second after its moment. */
   private const val ROUNDING_MS = 1000L
 
-  /** Epoch ms of the next one after [now]. */
-  fun next(context: Context, now: Long): Long? = scheduled(context).mapNotNull(::dueAt).filter { it > now }.minOrNull()
+  /** Epoch ms of the next one after [now]; [delivered] ones may still be on Expo's schedule. */
+  fun next(context: Context, now: Long, delivered: Set<String>): Long? =
+    scheduled(context).filter { it.identifier !in delivered }.mapNotNull(::dueAt).filter { it > now }.minOrNull()
 
-  /** Shows every one that is due and takes it off the schedule; false when none was. */
-  fun deliverDue(context: Context, now: Long): Boolean {
+  /** Shows every one that is due, takes it off the schedule, and returns their identifiers. */
+  fun deliverDue(context: Context, now: Long): Set<String> {
     val due = scheduled(context).filter { request -> dueAt(request).let { it == null || it <= now + ROUNDING_MS } }
     due.forEach {
       NotificationsService.removeScheduledNotification(context, it.identifier)
       NotificationsService.receive(context, Notification(it))
     }
-    return due.isNotEmpty()
+    return due.map { it.identifier }.toSet()
   }
 
-  private fun scheduled(context: Context): List<NotificationRequest> =
-    SharedPreferencesNotificationsStore(context).allNotificationRequests.filter {
+  /** None where Expo's own alarms are exact: both would ring. */
+  private fun scheduled(context: Context): List<NotificationRequest> {
+    if (areAlarmsExact(context)) return emptyList()
+    return SharedPreferencesNotificationsStore(context).allNotificationRequests.filter {
       it.content.body?.optString("type") in TYPES
     }
+  }
+
+  private fun areAlarmsExact(context: Context): Boolean =
+    Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+      context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
 
   /** Null once its moment has passed. */
   private fun dueAt(request: NotificationRequest): Long? =
