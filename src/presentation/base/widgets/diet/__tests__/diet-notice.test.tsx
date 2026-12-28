@@ -1,21 +1,18 @@
-import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';
 import { GUEST_DIET_KEY } from '@application/diet/diet-profile-of';
 import { dietStore } from '@application/diet/diet-store';
 import { DietProfile } from '@domain/diet/diet-profile';
 import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
-import { DietNotice } from '@presentation/app/recipes/[recipeId]/items/diet/diet-notice';
-import { personalFacts } from '@presentation/app/recipes/[recipeId]/model/personal-facts';
+import { DietNotice } from '@presentation/base/widgets/diet/diet-notice';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { t } from '@presentation/i18n';
 
 const noEggs = DietProfile.empty.withAvoided('eggs', true);
 const EGGS: IngredientContent = { line: 0, food: 'egg', kinds: ['eggs'] };
 
-const words = (profile: DietProfile, contents?: readonly IngredientContent[]): string[] => {
+const words = (profile: DietProfile, contents?: readonly IngredientContent[], hasUnread = false): string[] => {
   dietStore.setState({ byPerson: { [GUEST_DIET_KEY]: profile } });
-  const recipe = recipeEntityOf(contents === undefined ? {} : { contents });
   // An icon draws a private-use character once its font is in; it is not words.
-  return textContent(renderComponent(<DietNotice recipe={recipe} lines={['4 eggs', '2 tomatoes']} />).root).filter((text) => /\w/.test(text));
+  return textContent(renderComponent(<DietNotice contents={contents ?? null} lines={['4 eggs', '2 tomatoes']} hasUnread={hasUnread} />).root).filter((text) => /\w/.test(text));
 };
 
 describe('DietNotice', () => {
@@ -44,9 +41,8 @@ describe('DietNotice', () => {
     expect(words(noEggs)).toEqual([t().diet.unread]);
   });
 
-  it('tells the assistant the note and what was found, and nothing when there is neither', () => {
-    expect(personalFacts('less salt', noEggs.check([EGGS]))).toEqual(['myNote="less salt"', 'dietCheck=found', 'avoidedHere=eggs']);
-    expect(personalFacts(null, noEggs.check(null))).toEqual(['dietCheck=unread']);
-    expect(personalFacts(null, DietProfile.empty.check(null))).toEqual([]);
+  it('says the lines the cook changed were not checked, beside what was found and instead of "nothing found"', () => {
+    expect(words(noEggs, [], true)).toEqual([t().diet.edited]);
+    expect(words(noEggs, [EGGS], true).slice(-2)).toEqual([t().diet.edited, t().diet.caution]);
   });
 });

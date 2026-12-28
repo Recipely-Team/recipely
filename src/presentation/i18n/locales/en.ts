@@ -1516,6 +1516,7 @@ export const en = {
     swap: "Try",
     nothing: "We found nothing you avoid, but we can miss things. Check the packet.",
     unread: "We couldn’t check this recipe. Read the ingredients yourself.",
+    edited: "We haven’t checked the ingredients you changed. Read them yourself.",
     withRequest: "Your diet goes with the request",
     leaveOut: "Leave out",
     useMine: "Use my diet",

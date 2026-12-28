@@ -182,10 +182,10 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
   container.register(TOKENS.DeviceRepository, () => new DeviceRepository(http));
   // Not on the web: the page itself needs a connection, and a shared browser should keep no recipes.
   const recipeCopies = devicePlatform === DevicePlatform.Web ? undefined : new RecipeCopyStore(kvStore, RECIPE_COPIES_STORAGE_KEY, storage);
-  container.register(TOKENS.RecipeRepository, () => new RecipeRepository(http, new FirstPageCache(kvStore, FEED_FIRST_PAGE_STORAGE_KEY), recipeCopies));
+  container.register(TOKENS.RecipeRepository, () => new RecipeRepository(http, new FirstPageCache(kvStore, FEED_FIRST_PAGE_STORAGE_KEY, storage), recipeCopies));
   container.register(TOKENS.TaxonomyRepository, () => new TaxonomyRepository(http));
   container.register(TOKENS.RecipeDraftRepository, () => new RecipeDraftRepository(http));
-  container.register(TOKENS.FavoritesRepository, () => new FavoritesRepository(http, new FirstPageCache(kvStore, SAVED_FIRST_PAGE_STORAGE_KEY)));
+  container.register(TOKENS.FavoritesRepository, () => new FavoritesRepository(http, new FirstPageCache(kvStore, SAVED_FIRST_PAGE_STORAGE_KEY, storage)));
   container.register(TOKENS.FoodDiaryRepository, () => new FoodDiaryRepository(http));
   container.register(TOKENS.FoodCatalogRepository, () => new FoodCatalogRepository(http));
   container.register(TOKENS.InstagramRepository, () => new InstagramRepository(http));
@@ -196,7 +196,7 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
   container.register(TOKENS.CollectionRepository, () => new CollectionRepository(http));
   container.register(TOKENS.LikeRepository, () => new LikeRepository(http));
   container.register(TOKENS.NotificationRepository, () => new NotificationRepository(http));
-  container.register(TOKENS.ShoppingListRepository, () => new ShoppingListRepository(http, new FirstPageCache(kvStore, SHOPPING_FIRST_PAGE_STORAGE_KEY)));
+  container.register(TOKENS.ShoppingListRepository, () => new ShoppingListRepository(http, new FirstPageCache(kvStore, SHOPPING_FIRST_PAGE_STORAGE_KEY, storage)));
   container.register(TOKENS.ShoppingOutboxRepository, () => new ShoppingOutboxRepository(kvStore));
   container.register(TOKENS.MealPlanRepository, () => new MealPlanRepository(http));
   container.register(TOKENS.FridgeRepository, () => new FridgeRepository(http));

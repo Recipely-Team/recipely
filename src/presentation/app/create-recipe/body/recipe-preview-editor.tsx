@@ -1,14 +1,9 @@
-import { isBlank } from '@core/guards/type-guards';
 import { useState } from 'react';
 import { TaxonomyPickerKind } from '@presentation/app/create-recipe/model/taxonomy-picker-kind';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
-import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { ThemedText } from '@presentation/base/widgets/text/themed-text';
-import { RecipeImage } from '@presentation/base/widgets/media/recipe-image';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
-import { spacing, radii, fontSizes, fontWeights, letterSpacings, iconSizes, controlSizes, mediaSizes, borderWidths } from '@presentation/base/theme';
+import { spacing, radii, fontSizes, fontWeights, letterSpacings, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { Difficulty } from '@domain/recipes/difficulty';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
@@ -18,6 +13,8 @@ import { IngredientGroupCard } from '@presentation/app/create-recipe/items/ingre
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { RecipeTipsSection } from '@presentation/app/create-recipe/body/recipe-tips-section';
+import { PreviewCover } from '@presentation/app/create-recipe/items/preview-cover';
+import { PreviewDietNotice } from '@presentation/app/create-recipe/items/preview-diet-notice';
 import { StepRow } from '@presentation/app/create-recipe/items/step-row';
 import { SelectTile } from '@presentation/app/create-recipe/items/select-tile';
 import { TaxonomyPickerSheet } from '@presentation/app/create-recipe/sheets/taxonomy-picker-sheet';
@@ -28,7 +25,6 @@ import { NO_CREATE_RECIPE_FIELD_ERRORS } from '@presentation/app/create-recipe/m
 import type { CreateRecipeFieldErrors } from '@presentation/app/create-recipe/model/validation/create-recipe-field-errors';
 import { ValueConstants } from '@core/constants';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
-import { MediaType } from '@domain/recipes/media/media-type';
 import { useStableKeys } from '@presentation/app/create-recipe/hooks/use-stable-keys';
 import { ImportReviewBlock } from '@presentation/app/create-recipe/body/import-review-block';
 import { GuessedLinesContext } from '@presentation/app/create-recipe/model/review/guessed-lines-context';
@@ -94,7 +90,6 @@ export const RecipePreviewEditor = ({
   const stepKeys = useStableKeys(recipe.instructions);
   const cuisine = recipe.cuisine !== null ? cuisineLabel(recipe.cuisine) : null;
   const category = categoryLabel(recipe.category);
-  const cover = recipe.media.find((m) => m.type === MediaType.Image);
   // Group headings are structure, not items.
   const ingredientList = IngredientList.of(recipe.ingredients);
   const ingredientGroups = ingredientList.groups();
@@ -107,22 +102,7 @@ export const RecipePreviewEditor = ({
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={styles.scroll}
     >
-      <View style={[styles.cover, { backgroundColor: colors.skeleton }]}>
-        <RecipeImage accessibilityLabel={isBlank(recipe.name) ? null : recipe.name} uri={cover?.url} focus={cover?.focus} style={styles.coverImage} placeholderLabel={t.recipes.noPhoto} />
-        {onOpenPhotos !== null ? (
-          <Pressable
-            onPress={onOpenPhotos}
-            style={[styles.photoBtn, { backgroundColor: colors.overlay }]}
-            accessibilityRole="button"
-            accessibilityLabel={cover !== undefined ? t.createRecipe.changePhoto : t.createRecipe.addPhoto}
-          >
-            <Ionicons name="camera" size={iconSizes.md} color={colors.onOverlay} />
-            <ThemedText variant="caption" style={[styles.photoLabel, { color: colors.onOverlay }]}>
-              {cover !== undefined ? t.createRecipe.changePhoto : t.createRecipe.addPhoto}
-            </ThemedText>
-          </Pressable>
-        ) : null}
-      </View>
+      <PreviewCover recipe={recipe} onOpenPhotos={onOpenPhotos} />
 
       <GuessedLinesContext.Provider value={importReview?.guessed ?? NO_GUESSES}>
       <View style={styles.body}>
@@ -170,6 +150,8 @@ export const RecipePreviewEditor = ({
           onChangePrep={onChangePrep}
           onChangeCook={onChangeCook}
         />
+
+        <PreviewDietNotice recipe={recipe} />
 
         <EditableItemsSection
           icon="restaurant-outline"
@@ -256,29 +238,6 @@ export const RecipePreviewEditor = ({
 const styles = StyleSheet.create({
   scroll: {
     paddingBottom: spacing.lg,
-  },
-  cover: {
-    height: mediaSizes.heroImageHeight,
-    maxHeight: mediaSizes.coverMaxHeight,
-  },
-  coverImage: {
-    width: '100%',
-    height: '100%',
-    resizeMode: 'cover',
-  },
-  photoBtn: {
-    position: 'absolute',
-    right: spacing.md,
-    bottom: spacing.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs2,
-    height: controlSizes.iconBtn,
-    paddingHorizontal: spacing.md,
-    borderRadius: radii.round,
-  },
-  photoLabel: {
-    fontWeight: fontWeights.semibold,
   },
   body: {
     paddingHorizontal: spacing.lg,

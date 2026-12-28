@@ -1508,6 +1508,7 @@ export const tr: TranslationsType = {
     swap: "Dene",
     nothing: "Uzak durduğun bir şey bulamadık ama kaçırmış olabiliriz. Ambalajı kontrol et.",
     unread: "Bu tarifi kontrol edemedik. Malzemeleri kendin oku.",
+    edited: "Değiştirdiğin malzemeleri kontrol etmedik. Onları kendin oku.",
     withRequest: "Beslenme seçimlerin isteğe eklenir",
     leaveOut: "Çıkar",
     useMine: "Seçimlerimi ekle",

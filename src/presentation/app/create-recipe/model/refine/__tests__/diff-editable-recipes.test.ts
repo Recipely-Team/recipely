@@ -15,7 +15,7 @@ const base: EditableRecipe = {
   ingredients: ['1 su bardağı mercimek', '1 soğan'],
   instructions: ['Soğanı kavur', 'Mercimeği ekle'],
   media: [],
-  tips: [], stepMap: null,
+  tips: [], stepMap: null, reading: null,
 };
 
 const withChanges = (patch: Partial<EditableRecipe>): EditableRecipe => ({ ...base, ...patch });

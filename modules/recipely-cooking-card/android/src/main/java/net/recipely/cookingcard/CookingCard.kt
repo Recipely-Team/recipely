@@ -41,6 +41,12 @@ internal class CookingCard private constructor(private val json: JSONObject) {
     return CookingCard(JSONObject(json.toString()).put("stepIndex", target))
   }
 
+  /** The same card with its timer at zero, or null when no timer has run out by [now]. */
+  fun timeUp(now: Long): CookingCard? {
+    if (timerEndsAt == null || timerEndsAt > now) return null
+    return CookingCard(JSONObject(json.toString()).put("timer", JSONObject().put("status", "up")))
+  }
+
   override fun toString(): String = json.toString()
 
   companion object {

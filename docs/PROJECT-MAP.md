@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 3011 source files.
+[architecture.md](architecture.md). 3016 source files.
 
 ## Layers
 
@@ -57,7 +57,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `likes/` _(1)_
 - `meal-plan/` — shopping, suggest, week _(20)_
 - `notifications/` — reminders _(23)_
-- `recipes/` — contents, create, edit, import, import-file, ingredients, list, media, notes, nutrition, provenance, publishing, refine, steps, taxonomy _(85)_
+- `recipes/` — contents, create, edit, import, import-file, ingredients, list, media, notes, nutrition, provenance, publishing, refine, steps, taxonomy _(87)_
 - `shopping/` — items, outbox, recipe _(18)_
 - `storage/` _(4)_
 - `subscriptions/` _(9)_
@@ -142,7 +142,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `notifications/` — dtos _(13)_
 - `recipes/` — contents, create, dtos, edit, import, import-file, media, notes, offline, publishing, refine, taxonomy _(37)_
 - `shopping/` — dtos _(13)_
-- `storage/` _(9)_
+- `storage/` _(10)_
 - `subscriptions/` — dtos _(9)_
 - `user-profile/` _(4)_
 
@@ -176,7 +176,7 @@ locale list `application/i18n/locale-constants.ts`.
 - `timers/` — timer control helpers _(9)_
 - `utils/` (diary, household, instagram, meal-plan, subscriptions) — small pure helpers _(40)_
 - `web-shell/` — web-only shared UI state (header search query) _(3)_
-- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, collections, creators, dialogs, diary, diet, feedback, head, household, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, notifications, settings, sheets, text, timers, tips, tooltip, web-header) — shared components, grouped by category _(336)_
+- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, collections, creators, dialogs, diary, diet, feedback, head, household, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, notifications, settings, sheets, text, timers, tips, tooltip, web-header) — shared components, grouped by category _(337)_
 
 ### Design tokens — `base/theme/tokens/`
 
@@ -209,4 +209,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: bc336bc778641418 -->
+<!-- fingerprint: d43a22528b4cdd88 -->

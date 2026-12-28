@@ -3281,3 +3281,27 @@ when the component also renders on the web.**
 **Root cause:** the household was read on focus only until it had two people, and it was read as gone before the list had been read again, which stopped the beat that would have retried.
 
 *Guard:* `household-screen.test.tsx` and `household-store.test.ts`. **Rule: remember a change as seen only after everything it touches was read.**
+
+### 2026-12-29 — a list asked for before sign-out was written back after it
+
+**Symptom:** none reported; found in review. The next person on the phone, without a connection, could open on the last one's shopping list or saved recipes.
+
+**Root cause:** the same as the offline recipe copies the day before: sign-out empties the slot, and a first page still on its way was then written into it. The rule was applied to one of the two stores.
+
+*Guard:* `first-page-cache.test.ts` ("across a sign-out"). `FirstPageCache` runs the request itself, so a caller cannot forget to ask before it. **Rule: when a class of bug is fixed in one store, look for every other store of the same shape.**
+
+### 2026-12-29 — a note just saved could go back to its old text
+
+**Symptom:** none reported; found in review. A recipe asked for before a note was saved, and answered after, showed the note from before.
+
+**Root cause:** the answer was dated by its arrival, so it counted as newer than the save.
+
+*Guard:* `recipe-detail-store-liked.test.ts` ("dates an answer by when it was asked for"). **Rule: an answer is as old as its question.**
+
+### 2026-12-29 — the cooking card counted below zero
+
+**Symptom:** none reported; found in review. With the app ended by Android, the lock-screen timer ran on to -00:01 and further.
+
+**Root cause:** the system draws the countdown and does not stop at zero; only the app replaced it with "Time's up".
+
+*Guard:* `CookingTimerAlarm` wakes the card at the timer's end without the app. No automated test: the module has no Android harness; checked on the emulator. **Rule: whatever must happen at a set time while the app may be gone is given to the system.**

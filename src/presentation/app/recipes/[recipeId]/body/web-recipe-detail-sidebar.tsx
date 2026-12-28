@@ -4,7 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { PortionStepper } from '@presentation/app/recipes/[recipeId]/items/meta/portion-stepper';
 import { UnitSystemToggle } from '@presentation/app/recipes/[recipeId]/items/steps/unit-system-toggle';
-import { DietNotice } from '@presentation/app/recipes/[recipeId]/items/diet/diet-notice';
+import { DietNotice } from '@presentation/base/widgets/diet/diet-notice';
 import { MyNote } from '@presentation/app/recipes/[recipeId]/items/notes/my-note';
 import type { PortionScaling } from '@presentation/app/recipes/[recipeId]/model/portions/portion-scaling';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -60,7 +60,7 @@ export const WebRecipeDetailSidebar = ({
   return (
     <View style={styles.stack}>
       <MyNote recipeId={recipe.id} />
-      <DietNotice recipe={recipe} lines={portions.ingredients} />
+      <DietNotice contents={recipe.contents} lines={portions.ingredients} />
       <View style={[styles.card, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }]}>
         <View style={styles.cardHeader}>
           <ThemedText variant="subtitle">{strings.recipes.ingredients}</ThemedText>

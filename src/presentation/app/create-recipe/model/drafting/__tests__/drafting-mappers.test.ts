@@ -196,6 +196,11 @@ describe('snapshotToEditable', () => {
     expect(editable.difficulty).toBe(Difficulty.Easy);
   });
 
+  it('drops blank tips, so a draft never gives an empty tip back', () => {
+    expect(editableToSnapshot(makeEditable({ tips: [' Rest the dough ', '  '] })).tips).toEqual(['Rest the dough']);
+    expect(editableToSnapshot(makeEditable({ tips: [' '] })).tips).toBeUndefined();
+  });
+
   it('keeps only image media items', () => {
     const snapshot: DraftRecipeSnapshot = {
       media: [

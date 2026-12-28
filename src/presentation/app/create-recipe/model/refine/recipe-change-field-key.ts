@@ -7,4 +7,4 @@ import type { EditableRecipe } from '@presentation/app/create-recipe/model/draft
  * `media` and `stepMap` stay out — the photos are carried forward untouched, and
  * the map follows the lines rather than being something to approve.
  */
-export type RecipeChangeFieldKeyType = Exclude<keyof EditableRecipe, 'media' | 'stepMap'>;
+export type RecipeChangeFieldKeyType = Exclude<keyof EditableRecipe, 'media' | 'stepMap' | 'reading'>;

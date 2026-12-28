@@ -1500,6 +1500,7 @@ export const ko: TranslationsType = {
     swap: "대체 재료",
     nothing: "피하는 재료를 찾지 못했지만 놓쳤을 수 있어요. 포장지를 확인하세요.",
     unread: "이 레시피는 확인하지 못했어요. 재료를 직접 읽어 보세요.",
+    edited: "바꾼 재료는 확인하지 않았어요. 직접 읽어 보세요.",
     withRequest: "내 식단이 요청에 포함돼요",
     leaveOut: "빼기",
     useMine: "내 식단 포함",

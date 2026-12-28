@@ -1,6 +1,9 @@
-Koleksiyonlar ve okuması daha kolay bir uygulama.
+Birlikte yaşadıklarınla birlikte pişir, uzak durduğun malzemeleri gör.
 
-• Koleksiyonlar: kaydettiğin tarifleri "Hafta içi" ya da "Tatlılar" gibi klasörlere ayır. Yer imine dokunup birini seç ya da asistana "Tatlılar'a kaydet" de.
-• Okuması daha kolay: daha belirgin yazı ve buton renkleri, 12 puntodan küçük yazı yok.
-• Sesli asistan daha yeni bir modelde çalışıyor ve yemek yaparken bağlantıda daha uzun kalıyor.
-• Web sitesi telefonda yaklaşık iki kat hızlı açılıyor.
+• Birlikte: alışveriş listesini ve öğün planını altı kişiye kadar paylaş.
+• Alerjiler ve beslenme: uzak durduğun malzemeleri gösterir, yerine ne koyabileceğini önerir.
+• Her adım, gereken miktarları gösterir.
+• Malzemeyle ara, kendi listelerinde de ara.
+• Kaydettiğin tarifler internetsiz açılır.
+• Tariflere özel not ekle.
+• Alışveriş listesi reyonlara göre sıralı.

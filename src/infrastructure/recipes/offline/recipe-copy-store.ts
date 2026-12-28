@@ -1,7 +1,7 @@
 import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 import { ValueConstants } from '@core/constants';
 import { isObject } from '@core/guards/type-guards';
-import type { SecureTokenStorage } from '@infrastructure/storage/secure-token-storage';
+import type { SessionEndCounterInterface } from '@infrastructure/storage/session-end-counter-interface';
 import type { RecipeDto } from '@infrastructure/recipes/dtos/recipe-dto';
 
 const isCopy = (copy: unknown): copy is RecipeDto => isObject(copy) && typeof copy['id'] === 'string';
@@ -28,7 +28,7 @@ export class RecipeCopyStore {
   constructor(
     private readonly store: KeyValueStoreInterface,
     private readonly storageKey: string,
-    private readonly sessions: Pick<SecureTokenStorage, 'endedSessions'> = { endedSessions: () => ValueConstants.zero },
+    private readonly sessions: SessionEndCounterInterface = { endedSessions: () => ValueConstants.zero },
   ) {}
 
   /** Take it before asking for a recipe; it answers false once that session has ended. */
