@@ -97,11 +97,11 @@ export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): S
       );
     },
     // Refine returns a preview: refineState only.
-    refineRecipe: (currentRecipe, instruction, history) =>
+    refineRecipe: (currentRecipe, instruction, history, diet) =>
       runOperation(
         (refineState: RefineRecipeState) => set({ refineState }),
         { status: StoreStatus.Refining },
-        deps.refineRecipeUseCase.execute({ currentRecipe, instruction, history }),
+        deps.refineRecipeUseCase.execute({ currentRecipe, instruction, history, ...(diet !== undefined ? { diet } : {}) }),
         (refined) => ({ status: StoreStatus.Success, recipe: refined.recipe }),
       ),
     deleteRecipe: async (id) => {

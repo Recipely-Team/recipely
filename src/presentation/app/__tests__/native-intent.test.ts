@@ -54,4 +54,8 @@ describe('redirectSystemPath', () => {
 
     expect(redirectSystemPath({ path: '/profile', initial: false })).toBe('/profile');
   });
+
+  it('opens the app on a broken lock-screen card link instead of stopping it', () => {
+    expect(redirectSystemPath({ path: 'recipely://cooking/%', initial: false })).toBe('recipely://cooking/%');
+  });
 });

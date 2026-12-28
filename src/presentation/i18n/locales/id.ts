@@ -1557,6 +1557,7 @@ export const id = {
       tofu: "tahu",
       mushrooms: "jamur",
       courgette: "zukini",
+      vegetableStock: "kaldu sayuran",
       celeryFreeStock: "kaldu tanpa seledri",
       chicken: "ayam",
       agar: "agar-agar",

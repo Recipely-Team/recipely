@@ -100,9 +100,17 @@ export class DietProfile extends BaseValueObject<DietChoices> {
 
   /** The request with this diet behind it, for the AI only: the person never sees this sentence. */
   addTo(prompt: string): string {
-    const avoided = [...this.leftOut()];
-    if (avoided.length === ValueConstants.zero) return prompt;
+    if (this.isEmpty()) return prompt;
     const diet = this._value.diet === Diet.None ? CharConstants.empty : `The recipe must be ${this._value.diet}. `;
-    return `${prompt}\n\n${diet}Do not use any ingredient that contains: ${avoided.join(CharConstants.commaSpace)}.`;
+    return `${prompt}\n\n${diet}Do not use any ingredient that contains: ${this.named()}.`;
+  }
+
+  /** The same for a change to a recipe on screen: nothing new may break the diet, and what the cook left in stays. */
+  addToChange(instruction: string): string {
+    return this.isEmpty() ? instruction : `${instruction}\n\nDo not add any ingredient that contains: ${this.named()}.`;
+  }
+
+  private named(): string {
+    return [...this.leftOut()].join(CharConstants.commaSpace);
   }
 }

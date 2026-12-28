@@ -12,6 +12,7 @@ import { diffEditableRecipes } from '@presentation/app/create-recipe/model/refin
 import { ValueConstants } from '@core/constants';
 
 import type { Dispatch, SetStateAction } from 'react';
+import type { DietProfile } from '@domain/diet/diet-profile';
 import type { ChatMessage } from '@domain/drafts/chat-message';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import type { RefineProposal } from '@presentation/app/create-recipe/model/refine/refine-proposal';
@@ -26,6 +27,8 @@ interface UseRefineProposalArgs {
   setChatHistory: Dispatch<SetStateAction<ChatMessage[]>>;
   chatExpanded: boolean;
   refining: boolean;
+  /** The diet that goes with the instruction; `undefined` when there is none or it was left out. */
+  readDiet: () => Promise<DietProfile | undefined>;
 }
 
 /**
@@ -57,6 +60,7 @@ export const useRefineProposal = ({
   setChatHistory,
   chatExpanded,
   refining,
+  readDiet,
 }: UseRefineProposalArgs) => {
   const t = useTranslations();
   const { recipeAuthoringStore } = useStores();
@@ -92,7 +96,7 @@ export const useRefineProposal = ({
 
       const refined = await recipeAuthoringStore
         .getState()
-        .refineRecipe(editableToSnapshot(recipe), trimmed, priorTurns);
+        .refineRecipe(editableToSnapshot(recipe), trimmed, priorTurns, await readDiet());
 
       if (refined !== null) {
         const proposed = recipeToEditable(refined.recipe, recipe.media);
@@ -118,7 +122,7 @@ export const useRefineProposal = ({
       ]);
       recipeAuthoringStore.getState().resetRefineState();
     },
-    [recipeAuthoringStore, recipe, refining, chatExpanded, chatHistory, proposal, markLastAssistantRejected, setChatHistory, t],
+    [recipeAuthoringStore, recipe, refining, chatExpanded, chatHistory, proposal, markLastAssistantRejected, setChatHistory, t, readDiet],
   );
 
   const onAccept = useCallback((): void => {

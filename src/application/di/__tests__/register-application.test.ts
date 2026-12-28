@@ -1,4 +1,5 @@
 import type { Container } from '@core/di/container';
+import { cookingSessionStore } from '@application/recipes/cooking/cooking-session-store';
 import { registerApplication } from '@application/di/register';
 import { createClearSessionCaches } from '@application/di/create-clear-session-caches';
 
@@ -65,7 +66,12 @@ describe('registerApplication', () => {
       recording[key] = { getState: () => ({ clear: record, reset: record }) };
     }
 
+    cookingSessionStore.getState().show({ recipeId: 'private', recipeName: 'Pilaf', steps: ['Wash'], stepIndex: 0 });
+
     createClearSessionCaches(recording as unknown as typeof stores)();
+
+    // It stayed on the lock screen after sign-out.
+    expect(cookingSessionStore.getState().session).toBeNull();
 
     const userScoped = resettable.filter((key) => !PUBLIC_STORES.includes(key)).sort();
     expect(resettable.length).toBeGreaterThan(20);

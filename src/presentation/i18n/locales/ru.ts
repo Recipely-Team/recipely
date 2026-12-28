@@ -1557,6 +1557,7 @@ export const ru = {
       tofu: "тофу",
       mushrooms: "грибы",
       courgette: "кабачок",
+      vegetableStock: "овощной бульон",
       celeryFreeStock: "бульон без сельдерея",
       chicken: "курица",
       agar: "агар-агар",

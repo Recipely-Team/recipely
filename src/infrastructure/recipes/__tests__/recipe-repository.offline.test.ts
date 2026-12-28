@@ -110,6 +110,32 @@ describe('opening a recipe without a connection', () => {
   });
 });
 
+/** The next person on this phone could open the last one's private note without a connection. */
+describe('signing out while recipes are being kept', () => {
+  const signOutDuring = async (work: (repo: RecipeRepository) => Promise<unknown>) => {
+    let ended = 0;
+    const copies = new RecipeCopyStore(memoryStore(), RECIPE_COPIES_STORAGE_KEY, { endedSessions: () => ended });
+    const request = jest.fn(async (config: { url: string }) => {
+      ended = 1;
+      return ok(dtoOf(config.url.split('/').at(-1) ?? '', { myNote: 'mine' }));
+    });
+    await work(new RecipeRepository(withHttpVerbs(request as never), undefined, copies));
+    await flush();
+    return { copies, request };
+  };
+
+  it('drops the one on its way and asks for no more', async () => {
+    const { copies, request } = await signOutDuring((repo) => repo.keepOffline(['a', 'b']));
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(await copies.missing(['a', 'b'])).toEqual(['a', 'b']);
+  });
+
+  it('drops an opened recipe whose answer comes after it', async () => {
+    const { copies } = await signOutDuring((repo) => repo.getRecipe('a'));
+    expect(await copies.find('a')).toBeNull();
+  });
+});
+
 describe('RecipeCopyStore', () => {
   it('keeps the newest hundred', async () => {
     const { copies } = setup(() => offline);

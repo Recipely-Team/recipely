@@ -26,6 +26,7 @@ export const SwapKey = {
   Tofu: 'tofu',
   Mushrooms: 'mushrooms',
   Courgette: 'courgette',
+  VegetableStock: 'vegetableStock',
   CeleryFreeStock: 'celeryFreeStock',
   Chicken: 'chicken',
   Agar: 'agar',

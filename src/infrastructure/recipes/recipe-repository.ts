@@ -112,10 +112,12 @@ export class RecipeRepository implements RecipeRepositoryInterface {
   }
 
   async keepOffline(ids: readonly string[]): Promise<void> {
+    const isSession = this.copies?.sameSession();
     this.keeping = this.keeping.then(async () => {
       for (const id of (await this.copies?.missing(ids)) ?? []) {
+        if (isSession?.() !== true) return;
         const result = await this.http.get<RecipeDto>(ApiRoutes.recipes.byId(id), { params: AHEAD_QUERY });
-        if (result.ok) await this.copies?.save(result.value);
+        if (result.ok) await this.copies?.save(result.value, isSession);
         // One recipe gone is not a reason to skip the rest; anything else is a reason to stop asking.
         else if (!(result.failure instanceof NotFoundFailure)) return;
       }
@@ -291,9 +293,10 @@ export class RecipeRepository implements RecipeRepositoryInterface {
 
   /** The recipe from the API, or this device's copy when the API cannot be reached. */
   private async fetchRecipe(id: string): Promise<Result<RecipeDto, Failure>> {
+    const isSession = this.copies?.sameSession();
     const result = await this.http.get<RecipeDto>(ApiRoutes.recipes.byId(id));
     if (result.ok) {
-      void this.copies?.save(result.value);
+      void this.copies?.save(result.value, isSession);
       return result;
     }
     // Deleted or made private since: the copy must not bring it back.

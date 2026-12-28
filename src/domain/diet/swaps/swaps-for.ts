@@ -8,6 +8,9 @@ const SWAP_HOLDS: Readonly<Partial<Record<SwapKeyType, readonly ContentKindType[
   [SwapKey.Tamari]: [ContentKind.Soy],
   [SwapKey.Tofu]: [ContentKind.Soy],
   [SwapKey.Chicken]: [ContentKind.Meat],
+  [SwapKey.VegetableStock]: [ContentKind.Celery],
+  // Only the celery is promised gone: it may well be a meat stock.
+  [SwapKey.CeleryFreeStock]: [ContentKind.Meat],
 };
 
 /** Swaps for each food the server names, best first. A food it adds later simply has none here. */
@@ -42,7 +45,7 @@ const SWAPS_BY_FOOD: ReadonlyMap<string, readonly SwapKeyType[]> = new Map<strin
   ['mustard', [SwapKey.BalsamicVinegar]],
   ['celery', [SwapKey.Courgette]],
   ['stock', [SwapKey.CeleryFreeStock]],
-  ['meatStock', [SwapKey.CeleryFreeStock]],
+  ['meatStock', [SwapKey.VegetableStock, SwapKey.CeleryFreeStock]],
   ['meat', [SwapKey.Mushrooms, SwapKey.Chickpeas]],
   ['pork', [SwapKey.Chicken, SwapKey.Mushrooms]],
   ['gelatin', [SwapKey.Agar]],

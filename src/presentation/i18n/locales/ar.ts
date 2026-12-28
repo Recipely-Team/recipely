@@ -1557,6 +1557,7 @@ export const ar = {
       tofu: "التوفو",
       mushrooms: "الفطر",
       courgette: "الكوسا",
+      vegetableStock: "مرق خضار",
       celeryFreeStock: "مرق بلا كرفس",
       chicken: "الدجاج",
       agar: "الأجار",

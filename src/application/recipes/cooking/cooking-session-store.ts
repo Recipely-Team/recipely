@@ -21,4 +21,6 @@ export const cookingSessionStore = createStore<CookingSessionStore>((set, get) =
   close: (recipeId) => {
     if (get().session?.recipeId === recipeId) set({ session: null });
   },
+
+  clear: () => set({ session: null }),
 }));

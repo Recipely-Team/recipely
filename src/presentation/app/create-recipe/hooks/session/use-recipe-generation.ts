@@ -158,6 +158,7 @@ export const useRecipeGeneration = ({
     upsertDraft,
   });
 
+  const { read: readDiet, isLeftOut: isDietLeftOut, toggle: onToggleDiet } = useRequestDiet();
   const { proposal, onSubmitRefine, onAcceptProposal, onRejectProposal } = useRefineProposal({
     recipe,
     setRecipe,
@@ -165,9 +166,9 @@ export const useRecipeGeneration = ({
     setChatHistory,
     chatExpanded: isChatExpanded,
     refining: isRefining,
+    readDiet,
   });
 
-  const { read: readDiet, isLeftOut: isDietLeftOut, toggle: onToggleDiet } = useRequestDiet();
   const generation = useRef<number>(ValueConstants.zero);
   const onCancelGenerate = useCallback((): void => {
     generation.current += ValueConstants.one;

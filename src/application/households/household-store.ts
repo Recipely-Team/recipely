@@ -74,7 +74,9 @@ export const configureHouseholdStore = (deps: HouseholdStoreDeps): StoreApi<Hous
       if (!pulse.ok || !isSession() || pulse.value[thing] === seen.get(thing)) return;
       const wasRead = await deps.reread[thing]();
       if (!isSession()) return;
-      if (wasRead) seen.set(thing, pulse.value[thing]);
+      // Not before the rows: once the household reads as gone no beat follows, and its lines would stay on screen.
+      if (!wasRead) return;
+      seen.set(thing, pulse.value[thing]);
       // Somebody may have joined or left, and a line may carry a name not known yet.
       await load();
     };

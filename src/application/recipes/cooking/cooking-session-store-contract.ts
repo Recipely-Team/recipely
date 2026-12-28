@@ -9,4 +9,6 @@ export interface CookingSessionStore {
   readonly moveTo: (recipeId: string, stepIndex: number) => void;
   /** Cooking mode for this recipe closed. Another recipe's session stays. */
   readonly close: (recipeId: string) => void;
+  /** The person signed out: the recipe may be private, so its steps leave the lock screen too. */
+  readonly clear: () => void;
 }

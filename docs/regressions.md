@@ -3257,3 +3257,27 @@ when the component also renders on the web.**
 **Root cause:** `expo-notifications` was given the app icon. Android uses only the transparency of a notification icon, and that picture is opaque from edge to edge.
 
 *Guard:* `plugins/__tests__/notificationIcon.test.js` reads the configured file and fails when its corner is not clear. **Rule: a notification icon is a single-colour shape on a transparent background.**
+
+### 2026-12-28 — a vegan was told to swap chicken stock for a stock that may be meat
+
+**Symptom (review, 2026-12-28):** the allergy and diet card offered "stock made without celery" to somebody who eats no meat.
+
+**Root cause:** the swap was missing from `SWAP_HOLDS`, and a swap missing there counts as holding nothing.
+
+*Guard:* `diet-profile.test.ts` pins the swaps of both stocks for vegan and celery-free readers. **Rule: a swap that does not promise what it is made of lists what it may hold.**
+
+### 2026-12-28 — recipes kept for offline were written back after sign-out
+
+**Symptom (review, 2026-12-28):** the next person on the phone could open the last one's private note without a connection.
+
+**Root cause:** sign-out empties the slot, but up to fifty downloads were still on their way and each wrote its answer into the emptied slot.
+
+*Guard:* `recipe-repository.offline.test.ts` signs out while a recipe is on its way. **Rule: a write that follows a request checks that the session it began in has not ended.** The lock-screen card left the same way: `clearSessionCaches` now clears the cooking session (`register-application.test.ts`).
+
+### 2026-12-28 — a household looked unchanged to the person waiting in it
+
+**Symptom (review, 2026-12-28):** the page kept showing one person after the invite was used; somebody taken out while ticking a line kept the others' lines.
+
+**Root cause:** the household was read on focus only until it had two people, and it was read as gone before the list had been read again, which stopped the beat that would have retried.
+
+*Guard:* `household-screen.test.tsx` and `household-store.test.ts`. **Rule: remember a change as seen only after everything it touches was read.**

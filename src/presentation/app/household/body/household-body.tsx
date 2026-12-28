@@ -17,6 +17,7 @@ import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-load
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTranslations } from '@presentation/i18n';
 import { CharConstants } from '@core/constants';
+import { HouseholdQuestionKind } from '@presentation/app/household/model/household-question-kind';
 
 export interface HouseholdBodyProps {
   vm: ReturnType<typeof useHouseholdPage>;
@@ -55,8 +56,8 @@ export const HouseholdBody = ({ vm }: HouseholdBodyProps): React.JSX.Element => 
           isPending={isPending}
           onShare={share}
           onRenew={vm.renew}
-          onRemove={(person) => vm.ask({ kind: 'remove', person })}
-          onLeave={() => vm.ask({ kind: 'leave' })}
+          onRemove={(person) => vm.ask({ kind: HouseholdQuestionKind.Remove, person })}
+          onLeave={() => vm.ask({ kind: HouseholdQuestionKind.Leave })}
         />
       </>
     );

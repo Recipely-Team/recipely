@@ -6,9 +6,11 @@ import { getPreferenceStore } from '@application/storage/get-preference-store';
 import type { DietStore } from '@application/diet/diet-store-contract';
 import { GUEST_DIET_KEY } from '@application/diet/diet-profile-of';
 
-const readProfiles = async (): Promise<Record<string, DietProfile>> => {
+/** Everybody's choices, or null when the storage could not be read. */
+const readProfiles = async (): Promise<Record<string, DietProfile> | null> => {
   const read = await getPreferenceStore().get(PreferenceSlot.Diets);
-  if (!read.ok || read.value === null) return {};
+  if (!read.ok) return null;
+  if (read.value === null) return {};
   try {
     const stored: unknown = JSON.parse(read.value);
     return isObject(stored) ? Object.fromEntries(Object.entries(stored).map(([person, profile]) => [person, DietProfile.restore(profile)])) : {};
@@ -35,7 +37,11 @@ const writeProfiles = async (byPerson: Readonly<Record<string, DietProfile>>): P
 export const dietStore = createStore<DietStore>((set, get) => {
   let reading: Promise<void> | null = null;
   const hydrate = (): Promise<void> => {
-    reading ??= readProfiles().then((byPerson) => set({ byPerson }));
+    reading ??= readProfiles().then((byPerson) => {
+      if (byPerson !== null) return set({ byPerson });
+      // Not "no diet": the storage did not answer, so the next reader asks again.
+      reading = null;
+    });
     return reading;
   };
   return {

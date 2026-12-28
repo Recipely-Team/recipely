@@ -35,6 +35,17 @@ describe('dietStore', () => {
     expect(dietIn(later, null)).toBe(Diet.None);
   });
 
+  it('asks the device again when it could not be read, instead of taking that for "no diet"', async () => {
+    const prefs = new FakePreferenceStore();
+    await start(prefs).getState().save('u1', vegan);
+    const later = start(prefs);
+    jest.spyOn(prefs, 'get').mockResolvedValueOnce(fail(new UnknownFailure('locked')));
+    await later.getState().hydrate();
+    expect(dietIn(later, 'u1')).toBe(Diet.None);
+    await later.getState().hydrate();
+    expect(dietIn(later, 'u1')).toBe(Diet.Vegan);
+  });
+
   it('starts somebody who signs in from what they chose as a guest', async () => {
     const store = start(new FakePreferenceStore());
     await store.getState().save(null, vegan);

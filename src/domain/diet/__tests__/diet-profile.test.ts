@@ -35,6 +35,20 @@ describe('DietProfile', () => {
     expect(DietProfile.restore(null).isEmpty()).toBe(true);
   });
 
+  // A vegan with chicken stock in the recipe was told to try "stock made without celery", which may be meat.
+  it('offers a vegan vegetable stock for a meat stock, and no stock at all when celery is out too', () => {
+    const vegan = DietProfile.empty.withDiet(Diet.Vegan);
+    expect(swapsFor('meatStock', vegan.leftOut())).toEqual(['vegetableStock']);
+    expect(swapsFor('meatStock', vegan.withAvoided('celery', true).leftOut())).toEqual([]);
+    expect(swapsFor('stock', vegan.withAvoided('celery', true).leftOut())).toEqual([]);
+    expect(swapsFor('meatStock', avoiding('celery').leftOut())).toEqual(['celeryFreeStock']);
+  });
+
+  it('asks a change to add nothing that breaks the diet, and leaves the instruction alone without one', () => {
+    expect(avoiding('peanuts').addToChange('a crunchy topping')).toBe('a crunchy topping\n\nDo not add any ingredient that contains: peanuts.');
+    expect(DietProfile.empty.addToChange('spicier')).toBe('spicier');
+  });
+
   describe('check', () => {
     it('says nothing to somebody who avoids nothing, even when the recipe was not read', () => {
       expect(DietProfile.empty.check(null)).toEqual({ status: DietCheckStatus.NotAsked });

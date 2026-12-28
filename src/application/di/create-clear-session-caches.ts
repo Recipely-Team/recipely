@@ -1,3 +1,4 @@
+import { cookingSessionStore } from '@application/recipes/cooking/cooking-session-store';
 import type { ApplicationStores } from '@application/di/application-stores';
 
 /**
@@ -46,4 +47,5 @@ export const createClearSessionCaches = (stores: Omit<ApplicationStores, 'authSt
   stores.assistantSessionStore.getState().reset();
   stores.premiumStore.getState().clear();
   stores.chefStore.getState().clear();
+  cookingSessionStore.getState().clear();
 };

@@ -1557,6 +1557,7 @@ export const ja = {
       tofu: "豆腐",
       mushrooms: "きのこ",
       courgette: "ズッキーニ",
+      vegetableStock: "野菜だし",
       celeryFreeStock: "セロリ不使用のだし",
       chicken: "鶏肉",
       agar: "寒天",

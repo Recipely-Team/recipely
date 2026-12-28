@@ -1553,6 +1553,7 @@ export const hi: TranslationsType = {
       tofu: "टोफ़ू",
       mushrooms: "मशरूम",
       courgette: "ज़ुकीनी",
+      vegetableStock: "सब्ज़ियों का शोरबा",
       celeryFreeStock: "बिना सेलरी का शोरबा",
       chicken: "चिकन",
       agar: "अगर-अगर",

@@ -1561,6 +1561,7 @@ export const zh = {
       tofu: "豆腐",
       mushrooms: "蘑菇",
       courgette: "西葫芦",
+      vegetableStock: "蔬菜高汤",
       celeryFreeStock: "不含芹菜的高汤",
       chicken: "鸡肉",
       agar: "琼脂",

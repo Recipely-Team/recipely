@@ -27,6 +27,7 @@ export interface RecipeAuthoringStore {
     currentRecipe: DraftRecipeSnapshot,
     instruction: string,
     history: readonly ChatMessage[],
+    diet?: DietProfile,
   ) => Promise<RefinedRecipe | null>;
   deleteRecipe: (id: string) => Promise<void>;
   resetCreateState: () => void;

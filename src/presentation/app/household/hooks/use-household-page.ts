@@ -6,7 +6,9 @@ import { StoreStatus } from '@application/store/store-status';
 import { householdOf } from '@application/households/household-of';
 import { useHouseholdInvite } from '@presentation/app/household/hooks/use-household-invite';
 import type { HouseholdQuestion } from '@presentation/app/household/model/household-question';
+import { HouseholdQuestionKind } from '@presentation/app/household/model/household-question-kind';
 import { ListState } from '@presentation/base/hooks/assistant/args/describing/list-state';
+import { startBeat } from '@presentation/base/hooks/household/start-beat';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { useStores } from '@presentation/bootstrap/use-stores';
 
@@ -26,7 +28,11 @@ export const useHouseholdPage = () => {
   useFocusEffect(
     useCallback(() => {
       void load();
-    }, [load]),
+      // Whoever takes the invite shows up while this page is open.
+      return startBeat(() => {
+        if (householdOf(householdStore.getState().state) !== null) void load();
+      });
+    }, [householdStore, load]),
   );
 
   const run = async (change: Promise<Failure | null>, onRefused: (failure: Failure) => boolean = () => false): Promise<boolean> => {
@@ -58,7 +64,7 @@ export const useHouseholdPage = () => {
     answerQuestion: async (): Promise<void> => {
       if (question === null) return;
       const store = householdStore.getState();
-      await run(question.kind === 'leave' ? store.leave() : store.removeMember(question.person.userId));
+      await run(question.kind === HouseholdQuestionKind.Leave ? store.leave() : store.removeMember(question.person.userId));
       setQuestion(null);
     },
   };

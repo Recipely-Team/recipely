@@ -1557,6 +1557,7 @@ export const fr = {
       tofu: "tofu",
       mushrooms: "champignons",
       courgette: "courgette",
+      vegetableStock: "bouillon de légumes",
       celeryFreeStock: "bouillon sans céleri",
       chicken: "poulet",
       agar: "agar-agar",

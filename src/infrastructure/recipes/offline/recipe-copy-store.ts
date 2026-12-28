@@ -1,5 +1,7 @@
 import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
+import { ValueConstants } from '@core/constants';
 import { isObject } from '@core/guards/type-guards';
+import type { SecureTokenStorage } from '@infrastructure/storage/secure-token-storage';
 import type { RecipeDto } from '@infrastructure/recipes/dtos/recipe-dto';
 
 const isCopy = (copy: unknown): copy is RecipeDto => isObject(copy) && typeof copy['id'] === 'string';
@@ -16,6 +18,8 @@ const MAX_COPIES = 100;
  *   (`USER_SCOPED_STORAGE_KEYS`) — private recipes are among them.
  * - **Newest last**; past the limit the oldest go.
  * - **Writes queue**, because each one reads the slot, changes it and writes it back.
+ * - **A recipe asked for before sign-out is not written after it** (`sameSession`): it may carry
+ *   the last person's note, and the next one would find it here.
  * - **Best effort**: a storage failure costs the copy, never the recipe on screen.
  */
 export class RecipeCopyStore {
@@ -24,7 +28,14 @@ export class RecipeCopyStore {
   constructor(
     private readonly store: KeyValueStoreInterface,
     private readonly storageKey: string,
+    private readonly sessions: Pick<SecureTokenStorage, 'endedSessions'> = { endedSessions: () => ValueConstants.zero },
   ) {}
+
+  /** Take it before asking for a recipe; it answers false once that session has ended. */
+  sameSession(): () => boolean {
+    const started = this.sessions.endedSessions();
+    return () => this.sessions.endedSessions() === started;
+  }
 
   async find(id: string): Promise<RecipeDto | null> {
     return (await this.read()).find((copy) => copy.id === id) ?? null;
@@ -35,8 +46,8 @@ export class RecipeCopyStore {
     return ids.filter((id) => !held.has(id));
   }
 
-  save(dto: RecipeDto): Promise<void> {
-    return this.change((copies) => [...copies.filter((copy) => copy.id !== dto.id), dto].slice(-MAX_COPIES));
+  save(dto: RecipeDto, isSession: () => boolean = this.sameSession()): Promise<void> {
+    return this.change((copies) => [...copies.filter((copy) => copy.id !== dto.id), dto].slice(-MAX_COPIES), isSession);
   }
 
   /** Keeps a held copy's note in step with the one just saved, so offline shows it too. */
@@ -54,9 +65,10 @@ export class RecipeCopyStore {
     return this.change((copies) => copies.filter((copy) => copy.id !== id));
   }
 
-  private change(next: (copies: readonly RecipeDto[]) => readonly RecipeDto[]): Promise<void> {
+  private change(next: (copies: readonly RecipeDto[]) => readonly RecipeDto[], isSession: () => boolean = this.sameSession()): Promise<void> {
     this.queue = this.queue.then(async () => {
-      await this.store.setItem(this.storageKey, JSON.stringify(next(await this.read())));
+      const changed = next(await this.read());
+      if (isSession()) await this.store.setItem(this.storageKey, JSON.stringify(changed));
     });
     return this.queue;
   }

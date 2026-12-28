@@ -13,7 +13,7 @@ const mockErrorToast = jest.fn();
 jest.mock('@presentation/base/feedback/show-toast', () => ({ showSuccessToast: jest.fn(), showErrorToast: (failure: unknown) => mockErrorToast(failure) }));
 jest.mock('@expo/vector-icons/Ionicons', () => () => null);
 
-import { Share } from 'react-native';
+import { AppState, Share } from 'react-native';
 import { act } from 'react-test-renderer';
 import { fakeHouseholdRepository } from '@application/__fixtures__/fake-household-repository';
 import { householdStoreOf } from '@application/__fixtures__/household-store-of';
@@ -67,6 +67,21 @@ describe('HouseholdScreen', () => {
     await press(t().household.start);
     expect(text()).toContain('K7MP-4QXR');
     expect(text()).toContain('January 4');
+  });
+
+  // Waiting beside each other for the partner to join, the screen kept showing one person.
+  it('shows somebody who takes the invite while the page is open', async () => {
+    jest.useFakeTimers();
+    Object.assign(AppState, { currentState: 'active' });
+    const { repo, renderer, text } = await mount(sharedWith());
+    repo.get.mockResolvedValue(ok(sharedWith('Ada')));
+    await act(async () => jest.advanceTimersByTime(5_000));
+    expect(text()).toContain('Ada');
+    const calls = repo.get.mock.calls.length;
+    act(() => renderer.unmount());
+    jest.advanceTimersByTime(20_000);
+    expect(repo.get).toHaveBeenCalledTimes(calls);
+    jest.useRealTimers();
   });
 
   it('puts a typed code in the address, and nothing for an empty field', async () => {

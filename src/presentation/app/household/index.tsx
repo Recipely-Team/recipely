@@ -21,6 +21,7 @@ import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsiv
 import { TitleBar } from '@presentation/base/widgets/navigation/title-bar';
 import { ConfirmSheet } from '@presentation/base/widgets/sheets/confirm-sheet';
 import { useTranslations } from '@presentation/i18n';
+import { HouseholdQuestionKind } from '@presentation/app/household/model/household-question-kind';
 
 /**
  * /household: the people who share the viewer's shopping list and meal plan, and the invite
@@ -49,7 +50,7 @@ export const HouseholdScreen = (): React.JSX.Element => {
   );
   useAssistantAction(AssistantAction.LeaveHousehold, (): Promise<AssistantActionResultType> => {
     if (household === null) return Promise.resolve({ ok: false, error: AssistantActionError.NotFound });
-    vm.ask({ kind: 'leave' });
+    vm.ask({ kind: HouseholdQuestionKind.Leave });
     return Promise.resolve({ ok: true, awaiting: true });
   });
   // Never both: an invite is asked of somebody in no household, the sheet of somebody in one.
@@ -59,7 +60,7 @@ export const HouseholdScreen = (): React.JSX.Element => {
     question === null ? invite.close : vm.closeQuestion,
   );
 
-  const isRemoving = question?.kind === 'remove';
+  const isRemoving = question?.kind === HouseholdQuestionKind.Remove;
   const sheet = isRemoving
     ? { title: t.household.removeQ.replace(HouseholdCopyToken.name, () => question.person.displayName), message: t.household.removeBody, confirmLabel: t.household.removeDo }
     : { title: t.household.leaveQ, message: t.household.leaveBody, confirmLabel: t.household.leaveDo };

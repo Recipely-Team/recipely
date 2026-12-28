@@ -1,4 +1,5 @@
 import { fail, ok } from '@core/result/result-helpers';
+import { ValueConstants } from '@core/constants';
 import { LogTag } from '@infrastructure/constants/log-tag';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { Result } from '@core/result/result';
@@ -53,6 +54,8 @@ const toStoredClaims = (claims: CreatorClaims): CreatorClaimDto[] | undefined =>
 export class SecureTokenStorage {
   /** `undefined` until the first read or write; `null` once known to be signed out. */
   private cached: AuthSessionEntity | null | undefined = undefined;
+
+  private sessionsEnded: number = ValueConstants.zero;
 
   constructor(private readonly persistTokens: boolean = true) {}
 
@@ -155,7 +158,13 @@ export class SecureTokenStorage {
     return ok(sessionResult.value);
   }
 
+  /** How many sessions ended since the app started; a write begun under another number belongs to somebody gone. */
+  endedSessions(): number {
+    return this.sessionsEnded;
+  }
+
   async clear(): Promise<Result<void, Failure>> {
+    this.sessionsEnded += ValueConstants.one;
     this.cached = null;
     try {
       await secureKvStore.removeItem(SESSION_STORAGE_KEY);

@@ -1557,6 +1557,7 @@ export const es = {
       tofu: "tofu",
       mushrooms: "champiñones",
       courgette: "calabacín",
+      vegetableStock: "caldo de verduras",
       celeryFreeStock: "caldo sin apio",
       chicken: "pollo",
       agar: "agar-agar",

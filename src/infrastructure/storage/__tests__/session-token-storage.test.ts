@@ -112,8 +112,12 @@ describe('SecureTokenStorage', () => {
     await storage.saveSession(session());
     for (const key of USER_SCOPED_STORAGE_KEYS) mockCaches.set(key, '{}');
 
+    expect(storage.endedSessions()).toBe(0);
+
     await storage.clear();
 
     expect([...mockCaches.keys()]).toEqual([]);
+    // What a download still on its way compares, so it writes nothing back.
+    expect(storage.endedSessions()).toBe(1);
   });
 });

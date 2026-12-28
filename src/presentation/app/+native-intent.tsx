@@ -44,10 +44,9 @@ export function redirectSystemPath({ path, initial }: NativeIntent): string {
     return RoutePaths.recipes;
   }
 
-  const cardRoute = cookingCardRoute(path);
-  if (cardRoute !== null) return cardRoute;
-
   try {
+    const cardRoute = cookingCardRoute(path);
+    if (cardRoute !== null) return cardRoute;
     if (path.includes(`dataUrl=${getShareExtensionKey()}`)) {
       return RoutePaths.importRecipe;
     }

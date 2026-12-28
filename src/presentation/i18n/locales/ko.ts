@@ -1553,6 +1553,7 @@ export const ko: TranslationsType = {
       tofu: "두부",
       mushrooms: "버섯",
       courgette: "애호박",
+      vegetableStock: "채수",
       celeryFreeStock: "셀러리를 넣지 않은 육수",
       chicken: "닭고기",
       agar: "한천",

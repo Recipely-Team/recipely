@@ -1561,6 +1561,7 @@ export const tr: TranslationsType = {
       tofu: "tofu",
       mushrooms: "mantar",
       courgette: "kabak",
+      vegetableStock: "sebze suyu",
       celeryFreeStock: "kerevizsiz et veya sebze suyu",
       chicken: "tavuk",
       agar: "agar agar",

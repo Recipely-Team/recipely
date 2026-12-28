@@ -81,6 +81,19 @@ describe('householdStore', () => {
     expect(reread.shopping).toHaveBeenCalledTimes(2);
   });
 
+  // Taken out of a household while ticking a line: the others' lines stayed on screen until the list was left.
+  it('keeps trying after being taken out, until the old lines are gone', async () => {
+    const { repo, reread, store } = setup();
+    await store.getState().load();
+    repo.get.mockResolvedValue(ok(null));
+    reread.shopping.mockResolvedValueOnce(false);
+    await store.getState().follow('shopping');
+    expect(householdOf(store.getState().state)).not.toBeNull();
+    await store.getState().follow('shopping');
+    expect(reread.shopping).toHaveBeenCalledTimes(2);
+    expect(householdOf(store.getState().state)).toBeNull();
+  });
+
   it('sends no second beat while one is on its way, and survives a failed one', async () => {
     const { repo, reread, store } = setup();
     await store.getState().load();
