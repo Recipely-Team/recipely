@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { DietCheckStatus } from '@domain/diet/diet-check-status';
-import type { RecipeEntity } from '@domain/recipes/recipe-entity';
+import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
 import { kindList } from '@presentation/base/diet/kind-list';
 import { useDietProfile } from '@presentation/base/hooks/diet/use-diet-profile';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -12,9 +12,12 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTranslations } from '@presentation/i18n';
 
 export interface DietNoticeProps {
-  recipe: RecipeEntity;
-  /** The ingredient lines as shown, at the servings and units chosen; same order as the recipe's. */
+  /** What the server read in the ingredients; `null` when it could not. */
+  contents: readonly IngredientContent[] | null;
+  /** The ingredient lines as shown, in the order `contents` counts them. */
   lines: readonly string[];
+  /** Some of `lines` changed since the server read them. */
+  hasUnread?: boolean;
 }
 
 /** Where the list goes in `t.diet.found`. */
@@ -25,14 +28,16 @@ const KINDS_TOKEN = '{x}';
  *
  * @remarks
  * - **Never "safe", never a green tick**: the reading can miss things, and every state says so.
+ * - **"Nothing found" is not said while a line is unread**; what was found stays on screen.
  */
-export const DietNotice = ({ recipe, lines }: DietNoticeProps): React.JSX.Element | null => {
+export const DietNotice = ({ contents, lines, hasUnread = false }: DietNoticeProps): React.JSX.Element | null => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const check = useDietProfile().check(recipe.contents);
+  const check = useDietProfile().check(contents);
 
   if (check.status === DietCheckStatus.NotAsked) return null;
-  if (check.status !== DietCheckStatus.Found) return <InfoLine text={check.status === DietCheckStatus.Unread ? t.diet.unread : t.diet.nothing} />;
+  if (check.status === DietCheckStatus.Unread) return <InfoLine text={t.diet.unread} />;
+  if (check.status !== DietCheckStatus.Found) return <InfoLine text={hasUnread ? t.diet.edited : t.diet.nothing} />;
 
   return (
     <View style={[styles.card, { backgroundColor: colors.cardBackground, borderColor: colors.warning }]}>
@@ -45,7 +50,7 @@ export const DietNotice = ({ recipe, lines }: DietNoticeProps): React.JSX.Elemen
       {check.findings.map(({ line, kinds, swaps }) => (
         <View key={line}>
           <ThemedText variant="body" style={styles.line}>
-            {`${lines[line] ?? recipe.ingredients[line] ?? CharConstants.empty} (${kindList(t, kinds)})`}
+            {`${lines[line] ?? CharConstants.empty} (${kindList(t, kinds)})`}
           </ThemedText>
           {swaps.length > ValueConstants.zero ? (
             <ThemedText variant="body">
@@ -54,6 +59,7 @@ export const DietNotice = ({ recipe, lines }: DietNoticeProps): React.JSX.Elemen
           ) : null}
         </View>
       ))}
+      {hasUnread ? <InfoLine text={t.diet.edited} /> : null}
       <InfoLine text={t.diet.caution} />
     </View>
   );

@@ -1504,6 +1504,7 @@ export const id = {
     swap: "Coba",
     nothing: "Kami tidak menemukan yang kamu hindari, tetapi mungkin ada yang terlewat. Periksa kemasannya.",
     unread: "Kami tidak bisa memeriksa resep ini. Baca sendiri bahannya.",
+    edited: "Bahan yang kamu ubah belum kami periksa. Baca sendiri bahannya.",
     withRequest: "Pola makanmu ikut dalam permintaan",
     leaveOut: "Keluarkan",
     useMine: "Pakai pola makan saya",

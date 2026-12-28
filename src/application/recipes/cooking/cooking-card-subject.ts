@@ -6,7 +6,7 @@ import { CookingCardTimerStatus } from '@domain/cooking/cooking-card-timer-statu
 import { ValueConstants } from '@core/constants';
 
 /** What the card is about; the words, the colours and the link are the presentation's. */
-type CookingCardSubject = Pick<CookingCard, 'recipeId' | 'recipeName' | 'steps' | 'stepIndex' | 'timer'>;
+type CookingCardSubject = Pick<CookingCard, 'recipeId' | 'recipeName' | 'steps' | 'stepIndex' | 'timer' | 'timerEnds'>;
 
 const timerOf = (entry: TimerEntry, ringing: ReadonlySet<string>): CookingCardTimer => {
   if (ringing.has(entry.id)) return { status: CookingCardTimerStatus.Up, ms: ValueConstants.zero };
@@ -25,6 +25,7 @@ const firstOf = (timers: readonly TimerEntry[]): TimerEntry | undefined =>
  * @remarks
  * - **Cooking mode wins**, with that recipe's own timer: the step in hand matters more than a timer elsewhere.
  * - **Otherwise the timer that ends first**, without steps.
+ * - **`timerEnds` lists every running timer**, so a card is sent again when a timer it does not show changes.
  */
 export const cookingCardSubject = (
   session: CookingSession | null,
@@ -32,9 +33,10 @@ export const cookingCardSubject = (
   ringing: ReadonlySet<string>,
 ): CookingCardSubject | null => {
   const all = Object.values(timers);
+  const timerEnds = all.filter((entry) => !entry.isPaused).map((entry) => entry.endTimeMs).sort((a, b) => a - b);
   if (session !== null) {
     const own = firstOf(all.filter((entry) => entry.recipeId === session.recipeId));
-    return { ...session, timer: own === undefined ? null : timerOf(own, ringing) };
+    return { ...session, timer: own === undefined ? null : timerOf(own, ringing), timerEnds };
   }
   const first = firstOf(all);
   if (first === undefined) return null;
@@ -44,5 +46,6 @@ export const cookingCardSubject = (
     steps: [],
     stepIndex: ValueConstants.zero,
     timer: timerOf(first, ringing),
+    timerEnds,
   };
 };

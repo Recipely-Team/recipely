@@ -14,7 +14,12 @@ android {
   }
 }
 
+def notifications = new groovy.json.JsonSlurper().parse(
+  new File(["node", "--print", "require.resolve('expo-notifications/package.json')"].execute(null, rootDir).text.trim()))
+
 dependencies {
+  // The timer's alerts are scheduled there; the card brings them on time. Expo ships it prebuilt.
+  implementation findProject(':expo-notifications') ?: "host.exp.exponent:expo.modules.notifications:$notifications.version"
   // setRequestPromotedOngoing and setShortCriticalText: Live Updates on Android 16.
   implementation "androidx.core:core-ktx:1.17.0"
 }

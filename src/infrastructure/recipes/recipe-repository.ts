@@ -77,10 +77,10 @@ export class RecipeRepository implements RecipeRepositoryInterface {
 
   async listActiveRecipes(filters?: RecipeFilters): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
     const params = toRecipeListQuery(filters);
-    const fetched = await this.http.get<PageDto<RecipeListItemDto>>(ApiRoutes.recipes.root, { params });
+    const fetch = () => this.http.get<PageDto<RecipeListItemDto>>(ApiRoutes.recipes.root, { params });
     const isFirstPage = (filters?.page ?? ValueConstants.one) === ValueConstants.one;
     // Unreachable, not refusing: open on the recipes shown last time rather than an error.
-    const result = (await this.feedCache?.readThrough(JSON.stringify(params), isFirstPage, fetched)) ?? fetched;
+    const result = await (this.feedCache?.readThrough(JSON.stringify(params), isFirstPage, fetch) ?? fetch());
     return result.ok ? toRecipePage(result.value) : result;
   }
 

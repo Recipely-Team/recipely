@@ -60,6 +60,7 @@ import type { GetDraftUseCase } from '@application/drafts/read/get-draft-use-cas
 import type { UpsertDraftUseCase } from '@application/drafts/write/upsert-draft-use-case';
 import type { DeleteDraftUseCase } from '@application/drafts/write/delete-draft-use-case';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
+import { userOf } from '@presentation/base/test-support/user-of';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent } from '@presentation/base/test-support/render-component';
@@ -270,7 +271,7 @@ const makeStores = (
   // with an empty cache rather than a stub that would have to be kept in step.
   const recipeDetailStore = (mockStoreReading(() => ({ byId: {}, load: async () => undefined }))) as unknown as ApplicationStores['recipeDetailStore'];
 
-  return { authStore: authStoreOf(null), recipeAuthoringStore, draftsStore, recipeDetailStore } as unknown as ApplicationStores;
+  return { authStore: authStoreOf(userOf()), recipeAuthoringStore, draftsStore, recipeDetailStore } as unknown as ApplicationStores;
 };
 
 type Generation = ReturnType<typeof useRecipeGeneration>;

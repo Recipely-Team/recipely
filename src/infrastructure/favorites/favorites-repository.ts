@@ -48,12 +48,11 @@ export class FavoritesRepository implements FavoritesRepositoryInterface {
   }
 
   async listFavorites(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
-    const fetched = await this.http.get<PageDto<RecipeListItemDto>>(ApiRoutes.me.favorites, {
-      params: toPageQuery({ page, pageSize: FAVORITES_PAGE_SIZE, search }),
-    });
+    const fetch = () =>
+      this.http.get<PageDto<RecipeListItemDto>>(ApiRoutes.me.favorites, { params: toPageQuery({ page, pageSize: FAVORITES_PAGE_SIZE, search }) });
     // The stored first page is the whole list's; a search neither reads nor replaces it.
-    if (search !== undefined) return fetched.ok ? toRecipePage(fetched.value) : fetched;
-    const result = (await this.firstPageCache?.readThrough(String(FAVORITES_PAGE_SIZE), (page ?? FIRST_PAGE) === FIRST_PAGE, fetched)) ?? fetched;
+    const cache = search === undefined ? this.firstPageCache : undefined;
+    const result = await (cache?.readThrough(String(FAVORITES_PAGE_SIZE), (page ?? FIRST_PAGE) === FIRST_PAGE, fetch) ?? fetch());
 
     if (!result.ok) return fail(result.failure);
 

@@ -40,6 +40,28 @@ describe('recipeDetailStore — the viewer\'s like', () => {
     expect(state?.status === StoreStatus.Loaded && state.likedByMe).toBe(true);
   });
 
+  // A slow reload that began before a note was saved arrived after it and showed the old note.
+  it('dates an answer by when it was asked for, so a note saved meanwhile stays the newer one', async () => {
+    let now = 1_000;
+    const clock = jest.spyOn(Date, 'now').mockImplementation(() => now);
+    const store = configureRecipeDetailStore({
+      getRecipe: {
+        execute: async (id: string) => {
+          now = 9_000;
+          return ok({ recipe: recipeEntityOf({ id }), likedByMe: false });
+        },
+      } as unknown as GetRecipeUseCase,
+      addRecipePhoto: {} as AddRecipePhotoUseCase,
+      removeRecipeMedia: {} as RemoveRecipeMediaUseCase,
+    });
+
+    await store.getState().load(RECIPE_ID);
+    clock.mockRestore();
+
+    const state = store.getState().byId[RECIPE_ID];
+    expect(state?.status === StoreStatus.Loaded && state.fetchedAt).toBe(1_000);
+  });
+
   // An edit re-puts the recipe; a fresh stamp on the old flag made the likes overlay
   // take "not liked" as newer than the tap that liked it, and the heart emptied.
   it('keeps the like\'s own age when a newer copy is put, so the flag cannot outrank a later like', async () => {

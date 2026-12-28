@@ -17,7 +17,7 @@ import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { UnitSystemToggle } from '@presentation/app/recipes/[recipeId]/items/steps/unit-system-toggle';
 import { AddToShoppingButton } from '@presentation/app/recipes/[recipeId]/items/shopping/add-to-shopping-button';
-import { DietNotice } from '@presentation/app/recipes/[recipeId]/items/diet/diet-notice';
+import { DietNotice } from '@presentation/base/widgets/diet/diet-notice';
 import { MyNote } from '@presentation/app/recipes/[recipeId]/items/notes/my-note';
 import type { PortionScaling } from '@presentation/app/recipes/[recipeId]/model/portions/portion-scaling';
 
@@ -59,7 +59,7 @@ const RecipeStepsComponent = ({
     <>
       <View style={styles.personal}>
         <MyNote recipeId={recipeId} />
-        <DietNotice recipe={recipe} lines={portions.ingredients} />
+        <DietNotice contents={recipe.contents} lines={portions.ingredients} />
       </View>
 
       <SectionHeader title={t.recipes.ingredients} count={ingredients.filledCount} />

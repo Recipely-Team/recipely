@@ -3,5 +3,6 @@
   <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
   <application>
     <receiver android:name=".CookingStepReceiver" android:exported="false" />
+    <receiver android:name=".CookingTimerReceiver" android:exported="false" />
   </application>
 </manifest>

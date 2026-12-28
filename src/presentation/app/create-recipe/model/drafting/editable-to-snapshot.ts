@@ -2,6 +2,7 @@ import type { DraftRecipeSnapshot } from '@domain/drafts/draft-recipe-snapshot';
 import { realignStepIngredients } from '@domain/recipes/steps/realign-step-ingredients';
 import { MediaType } from '@domain/recipes/media/media-type';
 import { isHostedMedia } from '@presentation/app/create-recipe/model/saving/is-hosted-media';
+import { cleanLines } from '@presentation/app/create-recipe/model/saving/clean-lines';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { guessedLinesOf } from '@domain/drafts/guessed-lines-of';
@@ -57,6 +58,7 @@ export const editableToSnapshot = (
   const cover = media[ValueConstants.zero]?.url ?? carried?.image;
   const ingredients = recipe.ingredients.map((s) => s.trim()).filter((s) => s.length > ValueConstants.zero);
   const instructions = recipe.instructions.map((s) => s.trim()).filter((s) => s.length > ValueConstants.zero);
+  const tips = cleanLines(recipe.tips);
   const stepIngredients = recipe.stepMap === null ? null : realignStepIngredients(recipe.stepMap, ingredients, instructions);
   const guessed = carried?.importReading !== undefined || carried?.guessedLines !== undefined ? guessedLinesOf(carried) : null;
 
@@ -74,7 +76,7 @@ export const editableToSnapshot = (
     ...(cover !== undefined ? { image: cover } : {}),
     ...(carried?.tags !== undefined ? { tags: carried.tags } : {}),
     ...(carried?.mealType !== undefined ? { mealType: carried.mealType } : {}),
-    ...(recipe.tips.length > ValueConstants.zero ? { tips: [...recipe.tips] } : {}),
+    ...(tips.length > ValueConstants.zero ? { tips } : {}),
     ...(stepIngredients !== null ? { stepIngredients } : {}),
     ...(carried?.nutrition !== undefined ? { nutrition: carried.nutrition } : {}),
     // The guessed lines still unedited, so a resumed draft keeps the right chips.

@@ -1508,6 +1508,7 @@ export const zh = {
     swap: "可以换成",
     nothing: "没有发现你不吃的食材，但可能有遗漏。请查看包装。",
     unread: "我们无法检查这份食谱。请自行阅读食材。",
+    edited: "你修改过的食材我们尚未检查，请自行查看。",
     withRequest: "你的饮食要求会随请求发送",
     leaveOut: "去掉",
     useMine: "使用我的饮食要求",

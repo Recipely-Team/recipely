@@ -3281,3 +3281,35 @@ when the component also renders on the web.**
 **Root cause:** the household was read on focus only until it had two people, and it was read as gone before the list had been read again, which stopped the beat that would have retried.
 
 *Guard:* `household-screen.test.tsx` and `household-store.test.ts`. **Rule: remember a change as seen only after everything it touches was read.**
+
+### 2026-12-29 — a list asked for before sign-out was written back after it
+
+**Symptom:** none reported; found in review. The next person on the phone, without a connection, could open on the last one's shopping list or saved recipes.
+
+**Root cause:** the same as the offline recipe copies the day before: sign-out empties the slot, and a first page still on its way was then written into it. The rule was applied to one of the two stores.
+
+*Guard:* `first-page-cache.test.ts` ("across a sign-out"). `FirstPageCache` runs the request itself, so a caller cannot forget to ask before it. **Rule: when a class of bug is fixed in one store, look for every other store of the same shape.**
+
+### 2026-12-29 — a note just saved could go back to its old text
+
+**Symptom:** none reported; found in review. A recipe asked for before a note was saved, and answered after, showed the note from before.
+
+**Root cause:** the answer was dated by its arrival, so it counted as newer than the save.
+
+*Guard:* `recipe-detail-store-liked.test.ts` ("dates an answer by when it was asked for"). **Rule: an answer is as old as its question.**
+
+### 2026-12-29 — reloading the editor of a private recipe closed it
+
+**Symptom:** none reported; found by the end-to-end test. On the web, a reload of the edit page of one's own private recipe ended on the feed with "not found".
+
+**Root cause:** the editor asked for the recipe before the session was restored, so as a stranger. The recipe page and cook mode ask again once the session is back; the editor did not.
+
+*Guard:* `use-editable-seed.test.ts` ("only once the session is back") and `live-diet-preview.spec.ts` in recipely-tests, which opens the editor by its address. **Rule: a screen that needs the account asks after the session is known, not on mount.**
+
+### 2026-12-29 — a kitchen timer rang minutes late on Android
+
+**Symptom:** none reported; found on the emulator. With the app ended, a 5-minute timer rang 3 min 45 s late, "1 minute left" arrived after the end, and the lock-screen countdown ran on below zero.
+
+**Root cause:** without the exact-alarm permission, which Android leaves off, a scheduled notification may come late by up to three quarters of its wait: 33 minutes on a 45-minute timer. The countdown is drawn by the system, which does not stop at zero.
+
+*Guard:* a notification's own timeout is exact and needs no permission. The cooking card times out at the timer's next moment; `CookingTimerReceiver` then brings the alert that is due (`TimerAlerts`) and puts the card back. No automated test: the module has no Android harness. Check by hand after touching it: start a timer, go home, `adb shell am kill com.recipely.app`, wait; again after a pause and resume, and in cooking mode with the timer on another recipe. Without a card on screen (notifications off, or the card swiped away) the alerts are still late. **Rule: test anything timed with the app ended, not only in the background.**

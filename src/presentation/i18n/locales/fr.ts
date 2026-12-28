@@ -1504,6 +1504,7 @@ export const fr = {
     swap: "Essayez",
     nothing: "Nous n’avons rien trouvé que vous évitez, mais nous pouvons en manquer. Vérifiez l’emballage.",
     unread: "Nous n’avons pas pu vérifier cette recette. Lisez vous-même les ingrédients.",
+    edited: "Nous n’avons pas vérifié les ingrédients que vous avez modifiés. Lisez-les vous-même.",
     withRequest: "Votre régime accompagne la demande",
     leaveOut: "Retirer",
     useMine: "Utiliser mon régime",

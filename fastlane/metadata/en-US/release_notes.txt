@@ -1,6 +1,9 @@
-Collections, and an app that is easier to read.
+Cook with the people you live with, and see what to avoid.
 
-• Collections: sort your saved recipes into folders like "Weeknight" or "Desserts". Tap the bookmark and pick one, or tell the assistant "save it to Desserts".
-• Easier to read: stronger text and button colours, and no text smaller than 12 points.
-• The voice assistant runs on a newer model and stays connected longer while you cook.
-• The website opens about twice as fast on phones.
+• Cook together: share one shopping list and meal plan with up to six people.
+• Allergies and diet: Recipely points out ingredients you avoid and suggests a swap.
+• Every step shows the amounts it needs.
+• Search by ingredient, and inside your own lists.
+• Saved recipes open without a connection.
+• Private notes on any recipe.
+• The shopping list is sorted by aisle.

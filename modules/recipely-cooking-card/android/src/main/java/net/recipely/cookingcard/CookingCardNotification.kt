@@ -12,6 +12,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.graphics.toColorInt
 import java.util.Locale
+import kotlin.math.max
 
 /**
  * Draws the card as an ongoing notification.
@@ -20,6 +21,9 @@ import java.util.Locale
  * - No sound, normal importance: Android leaves a low or "silent" notification off the lock screen.
  *   The timer's alarm and heads-ups are separate notifications with their own sound.
  * - Taken down by itself after [TIMEOUT_MS] without a change, in case the app was ended for good.
+ * - With a timer running it is taken down at the timer's next moment, and [CookingTimerReceiver] puts it
+ *   back: with "Time's up" at the end, where the system's countdown would run on below zero, and with
+ *   the alert that is due ([TimerAlerts]). This timeout is exact; an alarm needs a permission to be.
  */
 internal object CookingCardNotification {
   private const val CHANNEL = "cooking-steps"
@@ -30,7 +34,7 @@ internal object CookingCardNotification {
   private const val SECONDS_PER_MINUTE = 60L
 
   @SuppressLint("MissingPermission") // areNotificationsEnabled is the check, below API 33 too.
-  fun post(context: Context, card: CookingCard) {
+  fun post(context: Context, card: CookingCard, wakeAt: Long?) {
     val manager = NotificationManagerCompat.from(context)
     if (!manager.areNotificationsEnabled()) return
     manager.createNotificationChannel(
@@ -40,12 +44,12 @@ internal object CookingCardNotification {
         .setVibrationEnabled(false)
         .build(),
     )
-    manager.notify(ID, build(context, card))
+    manager.notify(ID, build(context, card, wakeAt))
   }
 
   fun cancel(context: Context) = NotificationManagerCompat.from(context).cancel(ID)
 
-  private fun build(context: Context, card: CookingCard) =
+  private fun build(context: Context, card: CookingCard, wakeAt: Long?) =
     NotificationCompat.Builder(context, CHANNEL)
       .setSmallIcon(icon(context))
       .setColor(card.accent(isDark(context)).toColorInt())
@@ -54,7 +58,8 @@ internal object CookingCardNotification {
       .setOnlyAlertOnce(true)
       .setCategory(NotificationCompat.CATEGORY_PROGRESS)
       .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-      .setTimeoutAfter(TIMEOUT_MS)
+      .setTimeoutAfter(wakeAt?.let { max(1L, it - System.currentTimeMillis()) } ?: TIMEOUT_MS)
+      .setDeleteIntent(wake(context))
       .setRequestPromotedOngoing(true)
       .setContentIntent(open(context, card))
       .apply {
@@ -95,6 +100,15 @@ internal object CookingCardNotification {
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(card.link)).setPackage(context.packageName)
     return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
   }
+
+  private fun wake(context: Context): PendingIntent =
+    PendingIntent.getBroadcast(
+      context,
+      0,
+      Intent(context, CookingTimerReceiver::class.java),
+      // Never one left from an earlier install: Android keeps it, and refuses to deliver it to this one.
+      PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
 
   private fun step(context: Context, by: Int): PendingIntent {
     val intent = Intent(context, CookingStepReceiver::class.java).putExtra(CookingStepReceiver.EXTRA_BY, by)

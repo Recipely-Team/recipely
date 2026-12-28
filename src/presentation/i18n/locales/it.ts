@@ -1504,6 +1504,7 @@ export const it = {
     swap: "Prova",
     nothing: "Non abbiamo trovato nulla che eviti, ma può sfuggirci qualcosa. Controlla la confezione.",
     unread: "Non siamo riusciti a controllare questa ricetta. Leggi tu gli ingredienti.",
+    edited: "Non abbiamo controllato gli ingredienti che hai modificato. Leggili tu.",
     withRequest: "La tua dieta accompagna la richiesta",
     leaveOut: "Togli",
     useMine: "Usa la mia dieta",

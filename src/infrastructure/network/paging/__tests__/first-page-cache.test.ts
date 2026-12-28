@@ -19,10 +19,10 @@ const page = (names: string[]): PageDto<{ name: string }> =>
 describe('FirstPageCache', () => {
   it('opens a list offline on the first page it showed last time', async () => {
     const cache = new FirstPageCache<{ name: string }>(memoryStore(), 'slot');
-    await cache.readThrough('q', true, ok(page(['milk', 'eggs'])));
+    await cache.readThrough('q', true, async () => ok(page(['milk', 'eggs'])));
     await new Promise((resolve) => setImmediate(resolve));
 
-    const offline = await cache.readThrough('q', true, fail(new NetworkFailure('no signal')));
+    const offline = await cache.readThrough('q', true, async () => fail(new NetworkFailure('no signal')));
 
     expect(offline.ok && offline.value.items.map((i) => i.name)).toEqual(['milk', 'eggs']);
   });
@@ -31,7 +31,7 @@ describe('FirstPageCache', () => {
     const cache = new FirstPageCache<{ name: string }>(memoryStore(), 'slot');
     await cache.save('q', page(['milk']));
 
-    const refused = await cache.readThrough('q', true, fail(new UnauthorizedFailure('expired')));
+    const refused = await cache.readThrough('q', true, async () => fail(new UnauthorizedFailure('expired')));
 
     expect(refused.ok).toBe(false);
   });
@@ -40,8 +40,24 @@ describe('FirstPageCache', () => {
     const cache = new FirstPageCache<{ name: string }>(memoryStore(), 'slot');
     await cache.save('q', page(['milk']));
 
-    expect((await cache.readThrough('q', false, fail(new NetworkFailure('x')))).ok).toBe(false);
-    expect((await cache.readThrough('other', true, fail(new NetworkFailure('x')))).ok).toBe(false);
+    expect((await cache.readThrough('q', false, async () => fail(new NetworkFailure('x')))).ok).toBe(false);
+    expect((await cache.readThrough('other', true, async () => fail(new NetworkFailure('x')))).ok).toBe(false);
+  });
+});
+
+describe('FirstPageCache across a sign-out', () => {
+  // The next person on the phone, offline, opened on the last one's list.
+  it('does not write a page back that was asked for before the sign-out', async () => {
+    let ended = 0;
+    const store = memoryStore();
+    const cache = new FirstPageCache<{ name: string }>(store, 'slot', { endedSessions: () => ended });
+    await cache.readThrough('q', true, async () => {
+      ended += 1;
+      return ok(page(['milk']));
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+
+    expect(await cache.load('q')).toBeNull();
   });
 });
 
@@ -51,7 +67,7 @@ describe('FirstPageCache with a damaged slot', () => {
     await store.setItem('slot', '{not json');
     const cache = new FirstPageCache<{ name: string }>(store, 'slot');
 
-    const result = await cache.readThrough('q', true, fail(new NetworkFailure('no signal')));
+    const result = await cache.readThrough('q', true, async () => fail(new NetworkFailure('no signal')));
 
     expect(result.ok).toBe(false);
   });
@@ -60,12 +76,12 @@ describe('FirstPageCache with a damaged slot', () => {
     const store: KeyValueStoreInterface = { ...memoryStore(), getItem: () => Promise.resolve(fail(new NetworkFailure('disk'))) };
     const cache = new FirstPageCache<{ name: string }>(store, 'slot');
 
-    expect((await cache.readThrough('q', true, fail(new NetworkFailure('no signal')))).ok).toBe(false);
+    expect((await cache.readThrough('q', true, async () => fail(new NetworkFailure('no signal')))).ok).toBe(false);
   });
 
   it('answers the failure when nothing was ever saved', async () => {
     const cache = new FirstPageCache<{ name: string }>(memoryStore(), 'slot');
 
-    expect((await cache.readThrough('q', true, fail(new NetworkFailure('no signal')))).ok).toBe(false);
+    expect((await cache.readThrough('q', true, async () => fail(new NetworkFailure('no signal')))).ok).toBe(false);
   });
 });

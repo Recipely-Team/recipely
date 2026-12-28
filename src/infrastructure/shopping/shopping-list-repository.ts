@@ -38,9 +38,9 @@ export class ShoppingListRepository implements ShoppingListRepositoryInterface {
   ) {}
 
   async list(page: number, pageSize: number): Promise<Result<Page<ShoppingItemEntity>, Failure>> {
-    const fetched = await this.http.get<PageDto<ShoppingItemDto>>(ApiRoutes.shopping.list, { params: toPageQuery({ page, pageSize }) });
+    const fetch = () => this.http.get<PageDto<ShoppingItemDto>>(ApiRoutes.shopping.list, { params: toPageQuery({ page, pageSize }) });
     // Offline in a shop: open on the list as it was last seen.
-    const result = (await this.firstPageCache?.readThrough(String(pageSize), page === FIRST_PAGE, fetched)) ?? fetched;
+    const result = await (this.firstPageCache?.readThrough(String(pageSize), page === FIRST_PAGE, fetch) ?? fetch());
     return result.ok ? ok(toPage(result.value, toShoppingItem)) : result;
   }
 

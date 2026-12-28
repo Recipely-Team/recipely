@@ -3734,13 +3734,14 @@ build input. The shared prototype component is `src/find-and-cook.jsx`.
 A private note on any recipe, and what a recipe holds that the reader avoids, with a swap. One new route
 (`/diet`, "Allergies and diet"); the rest is on the recipe page, cook mode and Create with AI.
 
-Source: the prototype's `Board · Notes and Diet.html` (version `1798468905-fdc3`) and
+Source: the prototype's `Board · Notes and Diet.html` (version `1798494515-48e6`) and
 `project/specs/notes-and-diet-rn-spec.md`, which is the build input. The shared prototype component is
 `src/notes-and-diet.jsx`.
 
 ### Decisions
 - **There is no "safe" state.** The app reads ingredient names and can miss one, so it says what it found, "we found nothing you avoid, but we can miss things", or that it could not check. The last two never share a sentence.
 - **The caution is in the warning itself**, not behind a link.
+- **The AI preview shows the same notice (2026-12-29)**, above Ingredients, before anything is saved. A line the cook changed was not read, so the notice says so beside what was found, and in place of "we found nothing".
 - **A swap never holds something else the reader avoids.** With no such swap the line is shown without one.
 - **The choices stay on the device.** They leave it only inside an AI recipe request, and the line above Generate says so and takes them out again. The board's sentence said only "stay on this device"; the app's names the exception.
 - **A note is plain text, one per recipe and reader**, and shows its lock line everywhere it is drawn. In cook mode it is under step 1, to read only.

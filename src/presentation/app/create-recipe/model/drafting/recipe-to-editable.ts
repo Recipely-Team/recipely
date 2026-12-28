@@ -35,4 +35,5 @@ export const recipeToEditable = (
     recipe.stepIngredients === null
       ? null
       : { ingredients: recipe.ingredients, instructions: recipe.instructions, byStep: recipe.stepIngredients },
+  reading: recipe.contents === null ? null : { ingredients: recipe.ingredients, contents: recipe.contents },
 });
