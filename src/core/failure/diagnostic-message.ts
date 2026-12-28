@@ -23,6 +23,10 @@ export const DiagnosticMessage = {
     decryptFailed: (reason: string): string => `Failed to decrypt: ${reason}`,
     unknownReason: 'unknown',
   },
+  household: {
+    idRequired: 'Household id is required',
+    membersRequired: 'A household has at least one person',
+  },
   socialAuth: {
     firebaseNotConfiguredOnWeb: 'Firebase is not configured for web',
     googleCancelled: 'Google sign-in was cancelled',

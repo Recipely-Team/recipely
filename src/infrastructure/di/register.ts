@@ -22,6 +22,7 @@ import { FoodDiaryRepository } from '@infrastructure/diary/food-diary-repository
 import { FoodCatalogRepository } from '@infrastructure/diary/foods/food-catalog-repository';
 import { InstagramRepository } from '@infrastructure/instagram/instagram-repository';
 import { CommentRepository } from '@infrastructure/comments/comment-repository';
+import { HouseholdRepository } from '@infrastructure/households/household-repository';
 import { BlockRepository } from '@infrastructure/blocks/block-repository';
 import { CollectionRepository } from '@infrastructure/collections/collection-repository';
 import { CookedPhotoRepository } from '@infrastructure/cooked-photos/cooked-photo-repository';
@@ -187,6 +188,7 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
   container.register(TOKENS.InstagramRepository, () => new InstagramRepository(http));
   container.register(TOKENS.CommentRepository, () => new CommentRepository(http));
   container.register(TOKENS.CookedPhotoRepository, () => new CookedPhotoRepository(http));
+  container.register(TOKENS.HouseholdRepository, () => new HouseholdRepository(http));
   container.register(TOKENS.BlockRepository, () => new BlockRepository(http));
   container.register(TOKENS.CollectionRepository, () => new CollectionRepository(http));
   container.register(TOKENS.LikeRepository, () => new LikeRepository(http));

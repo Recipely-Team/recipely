@@ -6,6 +6,7 @@ import { registerDrafts } from '@application/di/features/register-drafts';
 import { registerDiary } from '@application/di/features/register-diary';
 import { registerInstagram } from '@application/di/features/register-instagram';
 import { registerComments } from '@application/di/features/community/register-comments';
+import { registerHousehold } from '@application/di/features/community/register-household';
 import { registerBlocks } from '@application/di/features/community/register-blocks';
 import { registerCollections } from '@application/di/features/register-collections';
 import { registerCookedPhotos } from '@application/di/features/community/register-cooked-photos';
@@ -64,6 +65,7 @@ export const registerApplication = (container: Container): ApplicationStores => 
   const premium = registerPremium(container);
   const chef = registerChef(container);
   const creators = registerCreators(container);
+  const household = registerHousehold(container, { ...shopping, ...mealPlan });
   const blocks = registerBlocks(container, { ...comments, ...cookedPhotos, ...creators });
   const collections = registerCollections(container, recipes);
   const listSearch = registerListSearch(container, recipes);
@@ -76,6 +78,7 @@ export const registerApplication = (container: Container): ApplicationStores => 
     ...comments,
     ...cookedPhotos,
     ...blocks,
+    ...household,
     ...collections,
     ...listSearch,
     ...misc,

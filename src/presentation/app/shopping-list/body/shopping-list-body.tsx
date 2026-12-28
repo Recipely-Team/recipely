@@ -7,6 +7,10 @@ import { StoreStatus } from '@application/store/store-status';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import type { AssistantScrollableProps } from '@presentation/base/hooks/assistant/actions/assistant-scrollable-props';
+import { SharedThing } from '@application/households/shared-thing';
+import { useSignedInUserId } from '@presentation/base/hooks/auth/use-signed-in-user-id';
+import { useHousehold } from '@presentation/base/hooks/household/use-household';
+import { HouseholdStrip } from '@presentation/base/widgets/household/household-strip';
 import { ListConstants } from '@presentation/base/constants/list-constants';
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
@@ -38,6 +42,8 @@ export const ShoppingListBody = ({ vm, scrollable, onEdit }: ShoppingListBodyPro
   const list = vm.list;
   const copy = t.shopping;
   const { onToggle, onRemove } = vm;
+  const viewerId = useSignedInUserId();
+  const household = useHousehold();
   const renderRow = useCallback(
     ({ item: row }: { item: ShoppingRow }): React.JSX.Element =>
       row.kind === 'heading' ? (
@@ -45,9 +51,9 @@ export const ShoppingListBody = ({ vm, scrollable, onEdit }: ShoppingListBodyPro
           {`${row.title} (${String(row.count)})`}
         </ThemedText>
       ) : (
-        <ShoppingItemRow item={row.item} onToggle={onToggle} onEdit={onEdit} onRemove={onRemove} />
+        <ShoppingItemRow item={row.item} onToggle={onToggle} onEdit={onEdit} onRemove={onRemove} addedBy={household?.addedBy(row.item.addedBy, viewerId) ?? null} />
       ),
-    [onToggle, onEdit, onRemove],
+    [household, onToggle, onEdit, onRemove, viewerId],
   );
   return (
     <FlashList
@@ -59,6 +65,7 @@ export const ShoppingListBody = ({ vm, scrollable, onEdit }: ShoppingListBodyPro
       ItemSeparatorComponent={Separator}
       ListHeaderComponent={
         <View style={styles.header}>
+          <HouseholdStrip of={SharedThing.Shopping} />
           <ShoppingAddField />
           <ShoppingListActions checkedCount={vm.checkedCount} itemCount={vm.items.length} onAsk={vm.onAskConfirm} />
         </View>

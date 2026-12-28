@@ -20,4 +20,6 @@ export const letterSpacings = {
   wide: 0.5,
   /** The smallest uppercase type, where the letters would otherwise collide. */
   wider: 0.8,
+  /** A code read aloud and typed one character at a time. */
+  code: 2,
 } as const;

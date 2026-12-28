@@ -61,6 +61,10 @@ export class ShoppingItemEntity extends BaseEntity<ShoppingItemEntityProps> {
     return this.props.position;
   }
 
+  get addedBy(): string | null {
+    return this.props.addedBy ?? null;
+  }
+
   withChecked(isChecked: boolean): ShoppingItemEntity {
     return new ShoppingItemEntity({ ...this.props, checked: isChecked });
   }

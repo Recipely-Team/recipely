@@ -6,6 +6,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import type { LoadFavoritesUseCase } from '@application/favorites/load-favorites-use-case';
 import type { AuthStore } from '@application/auth/auth-store-contract';
 import type { CommentsStore } from '@application/comments/comments-store-contract';
+import type { HouseholdStore } from '@application/households/household-store-contract';
 import type { BlocksStore } from '@application/blocks/blocks-store-contract';
 import type { CollectionsStore } from '@application/collections/list/collections-store-contract';
 import type { SaveToStore } from '@application/collections/filing/save-to-store-contract';
@@ -94,6 +95,8 @@ export interface ApplicationStores {
   cookedPhotosStore: StoreApi<CookedPhotosStore>;
   /** The people the viewer blocked. User-scoped. */
   blocksStore: StoreApi<BlocksStore>;
+  /** Who shares the viewer's shopping list and meal plan. User-scoped. */
+  householdStore: StoreApi<HouseholdStore>;
   collectionsStore: StoreApi<CollectionsStore>;
   saveToStore: StoreApi<SaveToStore>;
   collectionPageStore: StoreApi<CollectionPageStore>;

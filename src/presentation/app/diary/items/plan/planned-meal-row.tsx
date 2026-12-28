@@ -10,6 +10,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { formatPlanServings } from '@presentation/base/utils/meal-plan/format-plan-servings';
 import { PlanServingsStepper } from '@presentation/app/diary/items/plan/plan-servings-stepper';
+import { MealAddedBy } from '@presentation/app/diary/items/plan/meal-added-by';
 import { EatenBadge } from '@presentation/app/diary/items/plan/eaten-badge';
 import { borderWidths, fontSizes, fontWeights, iconSizes, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
@@ -51,6 +52,7 @@ export const PlannedMealRow = ({ entry, onOpen, onStep, onOptions, first }: Plan
         <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} numberOfLines={ValueConstants.two} onPress={onOpen}>
           {recipe.name}
         </SizedText>
+        <MealAddedBy entry={entry} />
         {entry.eaten ? (
           <View style={styles.eatenLine}>
             <View style={[styles.tag, { backgroundColor: tones.on.bg }]}>

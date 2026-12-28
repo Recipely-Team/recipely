@@ -26,6 +26,8 @@ export const AssistantActionError = {
   NoTimer: 'no_timer',
   NotANumber: 'not_a_number',
   NotApplied: 'not_applied',
+  /** The household has as many people as fit, so it takes no invite. */
+  HouseholdFull: 'household_full',
   NotFound: 'not_found',
   /**
    * The screen answers this action but has not finished loading what it needs.

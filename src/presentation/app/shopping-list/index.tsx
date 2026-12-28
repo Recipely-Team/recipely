@@ -1,10 +1,11 @@
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { CharConstants, ValueConstants } from '@core/constants';
 import { StoreStatus } from '@application/store/store-status';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { ListState } from '@presentation/base/hooks/assistant/args/describing/list-state';
 import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsive-container';
+import { useHousehold } from '@presentation/base/hooks/household/use-household';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import { PageTitle } from '@presentation/base/widgets/head/page-title';
@@ -34,6 +35,8 @@ export const ShoppingListScreen = (): React.JSX.Element => {
   const list = vm.list;
   const scrollable = useAssistantScrollable(list.status !== StoreStatus.Error);
   const copy = t.shopping;
+  const isShared = useHousehold()?.isShared() ?? false;
+  const clearQuestion = vm.confirm === ShoppingConfirm.ClearAll ? copy.clearAllQ : copy.clearCompletedQ;
   const share = useShareShoppingList(vm.items);
   const { isExpanded } = useLayout();
   const bar = <ShoppingListBar onBack={vm.onBack} onShare={vm.items.length > ValueConstants.zero ? share : null} />;
@@ -68,7 +71,7 @@ export const ShoppingListScreen = (): React.JSX.Element => {
       <ConfirmSheet
         visible={vm.confirm !== null}
         title={vm.confirm === ShoppingConfirm.ClearAll ? copy.clearAll : copy.clearCompleted}
-        message={vm.confirm === ShoppingConfirm.ClearAll ? copy.clearAllQ : copy.clearCompletedQ}
+        message={isShared ? [clearQuestion, t.household.clearBody].join(CharConstants.space) : clearQuestion}
         confirmLabel={vm.confirm === ShoppingConfirm.ClearAll ? copy.clearAll : copy.clearCompleted}
         destructive
         loading={vm.isConfirming}

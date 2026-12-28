@@ -20,6 +20,12 @@ describe('toShoppingItem', () => {
     expect(result.ok && result.value.label).toBe('Süt');
   });
 
+  it('keeps who added it, and reads a server that does not say', () => {
+    const named = toShoppingItem(line({ addedBy: 'u2' }));
+    const unnamed = toShoppingItem(line());
+    expect([named.ok && named.value.addedBy, unnamed.ok && unnamed.value.addedBy]).toEqual(['u2', null]);
+  });
+
   it('refuses a blank label', () => {
     expect(toShoppingItem(line({ label: '' })).ok).toBe(false);
   });

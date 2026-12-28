@@ -166,6 +166,12 @@ export const AssistantAction = {
   AvoidFood: 'avoidFood',
   /** Takes one thing off what the user avoids. */
   AllowFood: 'allowFood',
+  /** Shares an invite to the household, starting one when there is none. */
+  InviteToHousehold: 'inviteToHousehold',
+  /** Opens an invite by its code (arg the code); joining waits for a yes. */
+  JoinHousehold: 'joinHousehold',
+  /** On the household page: asks whether to leave it. */
+  LeaveHousehold: 'leaveHousehold',
   // Collections of saved recipes. A collection is named by what the user calls it, ignoring case.
   /**
    * On a recipe: files it in the collection named by arg, making that collection

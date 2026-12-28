@@ -7,6 +7,7 @@ export interface ShoppingItemDto {
   recipeId: string | null;
   recipeName: string | null;
   checked: boolean;
+  addedBy?: string;
   position: number;
   createdAt: string;
   updatedAt: string;

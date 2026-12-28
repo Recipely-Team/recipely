@@ -3751,3 +3751,24 @@ Source: the prototype's `Board · Notes and Diet.html` (version `1798468905-fdc3
 - Note card: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding; `spacing.lg` above it on a phone. Empty state: a dashed outline button.
 - Warning: the same card with a `warning` border and icon; the text keeps the normal text colour, so colour is never the only sign.
 - Chips on `/diet`: at least a touch target high, a check mark beside the fill when chosen, radio role for the diet and checkbox role for foods.
+
+## Household (2026-12-28)
+Up to six people share one shopping list and one meal plan. One new route (`/household`); a strip on the shopping list
+and the plan; "Added by {name}" on lines and meals; "People eating" in "Add week to shopping list".
+
+Source: the prototype's `Board · Household.html` (version `1798470633-ab81`) and `project/specs/household-rn-spec.md`,
+which is the build input. The shared prototype component is `src/household.jsx`.
+
+### Decisions
+- **Everything stays the property of the person who added it.** Joining adds theirs, leaving takes theirs along; nobody inherits or loses a line.
+- **Opening an invite shares nothing.** The page says whose household it is and what joining means; only "Join" does it, by tap or by a spoken yes.
+- **The invite lives in the address** (`?code=`): a reload keeps the question, sign-in on the way keeps it, "Not now" removes it. A typed code goes through the same question.
+- **Every reason an invite fails reads the same**: expired, full, replaced or never real. A stranger with a guessed code learns nothing.
+- **Other people's changes arrive in silence.** While a shared list or plan is on screen the app compares a small version text every five seconds and reads the rows only when it moved. No spinner, the reader's place is kept, and it waits while the reader's own change is on its way.
+- **Planned servings are per person**, so the shopping amounts are multiplied by the people eating, first set to the size of the household.
+- **Clearing a shared list or week says it is cleared for everyone.**
+
+### Layout and tokens
+- Cards: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding. A dead invite has a `danger` border and says so in words.
+- Code: `fontSizes.title` heavy, `letterSpacings.code`, two groups of four, so it breaks at the dash at large text.
+- Strip: `minHeight: controlSizes.touchTarget`; up to three `avatarSizes.stacked` faces overlapping by `spacing.sm`, ringed in the card colour. Alone, only the shopping list offers to share.

@@ -33,6 +33,7 @@ Disallow: /automations/stats
 Disallow: /shopping-list
 Disallow: /blocked
 Disallow: /diet
+Disallow: /household
 Disallow: /collections
 Disallow: /instagram-connected
 

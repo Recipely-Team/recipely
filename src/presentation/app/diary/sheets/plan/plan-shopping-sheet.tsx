@@ -8,6 +8,7 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { FormBanner } from '@presentation/base/widgets/feedback/form-banner';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
+import { PlanPeopleStepper } from '@presentation/app/diary/items/plan/plan-people-stepper';
 import { PlanShoppingRow } from '@presentation/app/diary/items/plan/plan-shopping-row';
 import { usePlanShopping } from '@presentation/app/diary/hooks/plan/use-plan-shopping';
 import { formatWeekRange } from '@presentation/base/utils/meal-plan/format-week-range';
@@ -27,7 +28,7 @@ const NO_LINES: readonly PlanShoppingLine[] = [];
 
 /**
  * "Add week to shopping list" (design spec → Meal planner, Shopping confirm):
- * the week's ingredients merged and grouped by aisle, staples unticked,
+ * for how many people, then the week's ingredients merged and grouped by aisle, staples unticked,
  * Select all / Clear all, and "Add N items" (disabled at 0). A centred dialog
  * (max 560) on an expanded viewport.
  */
@@ -77,7 +78,9 @@ export const PlanShoppingSheet = ({ visible, week, onClose }: PlanShoppingSheetP
             {strings.shopEmpty}
           </SizedText>
         ) : (
-          Object.values(GroceryAisle).map((aisle) => {
+          <>
+          <PlanPeopleStepper people={shop.people} onChange={shop.setPeople} />
+          {Object.values(GroceryAisle).map((aisle) => {
             const group = lines.filter((line) => line.aisle === aisle);
             if (group.length === ValueConstants.zero) return null;
             return (
@@ -90,7 +93,8 @@ export const PlanShoppingSheet = ({ visible, week, onClose }: PlanShoppingSheetP
                 ))}
               </View>
             );
-          })
+          })}
+          </>
         )}
       </View>
     </BottomSheet>

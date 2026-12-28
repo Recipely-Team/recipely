@@ -11,4 +11,7 @@ export const MealPlanLimits = {
   positionMin: 0,
   positionMax: 999,
   daysPerWeek: 7,
+  /** How many people a week can be shopped for. */
+  peopleMin: 1,
+  peopleMax: 12,
 } as const;

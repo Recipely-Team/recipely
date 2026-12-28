@@ -42,6 +42,7 @@ export const AnalyticsScreen = {
   shoppingList: 'ShoppingListScreen',
   blocked: 'BlockedPeopleScreen',
   diet: 'DietScreen',
+  household: 'HouseholdScreen',
   collection: 'CollectionScreen',
   automationEdit: 'AutomationEditScreen',
   automationActivity: 'AutomationActivityScreen',

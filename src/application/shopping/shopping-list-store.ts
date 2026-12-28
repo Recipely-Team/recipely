@@ -87,6 +87,8 @@ const hasItem = (list: PagedList<ShoppingItemEntity>, id: string): boolean =>
  *   safe to send twice are queued — Google AIP-194); `syncPending` sends it, and
  *   runs after every load, refresh and accepted change. A loaded page shows the
  *   waiting changes over it; a change the server then refuses re-reads the list.
+ * - **`follow` reads the loaded lines again** when somebody in the household changed the list; it
+ *   waits while a change of the viewer's own is on its way, or an old answer would undo it.
  * - **User-scoped**: cleared on sign-out (`clearSessionCaches`), outbox included;
  *   an answer that lands after that is dropped, so the old account's lines never come back.
  */
@@ -96,6 +98,14 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
   const session = new RequestEpoch();
   const toBuyReads = new RequestEpoch();
   let flushing: Promise<void> | null = null;
+  let writing = ValueConstants.zero;
+  /** Counts a change on its way to the server, so `follow` does not read over it. */
+  const writes = <T>(request: Promise<T>): Promise<T> => {
+    writing += ValueConstants.one;
+    return request.finally(() => {
+      writing -= ValueConstants.one;
+    });
+  };
 
   return createStore<ShoppingListStore>((set, get) => {
     const loader = new PagedListLoader<ShoppingItemEntity>(() => get().list, (list) => set({ list }), (item) => item.id);
@@ -149,6 +159,15 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
         await withPending(isSession);
         return failure;
       },
+      follow: async () => {
+        const isSession = session.current();
+        const wasRead = await loader.reread(() => writing === ValueConstants.zero && isSession());
+        if (wasRead) {
+          void loadToBuy();
+          await withPending(isSession);
+        }
+        return wasRead;
+      },
       syncPending: () => {
         flushing ??= (async () => {
           const isSession = session.current();
@@ -161,9 +180,9 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
         });
         return flushing;
       },
-      addText: async (text) => { const isSession = session.current(); return added(await deps.addText.execute(text), isSession); },
-      addFromRecipe: async (lines, recipe) => { const isSession = session.current(); return added(await deps.addFromRecipe.execute(lines, recipe), isSession); },
-      addDrafts: async (drafts) => { const isSession = session.current(); return added(await deps.addDrafts.execute(drafts), isSession); },
+      addText: async (text) => { const isSession = session.current(); return added(await writes(deps.addText.execute(text)), isSession); },
+      addFromRecipe: async (lines, recipe) => { const isSession = session.current(); return added(await writes(deps.addFromRecipe.execute(lines, recipe)), isSession); },
+      addDrafts: async (drafts) => { const isSession = session.current(); return added(await writes(deps.addDrafts.execute(drafts)), isSession); },
 
       setChecked: async (item, isChecked) => {
         const tick = (ticks.get(item.id) ?? ValueConstants.zero) + ValueConstants.one;
@@ -171,7 +190,7 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
         const isSession = session.current();
         const wasShown = hasItem(get().list, item.id);
         if (wasShown) place([item.withChecked(isChecked)]);
-        const result = await deps.setChecked.execute(item.id, isChecked);
+        const result = await writes(deps.setChecked.execute(item.id, isChecked));
         if (ticks.get(item.id) !== tick || !isSession()) return ok(undefined);
         if (!result.ok && isOfflineFailure(result.failure)) {
           const queued = await deps.queueWrite.execute({ kind: ShoppingPendingWriteKind.Check, itemId: item.id, isChecked });
@@ -187,7 +206,7 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
 
       edit: async (id, edit) => {
         const isSession = session.current();
-        const result = await deps.edit.execute(id, edit);
+        const result = await writes(deps.edit.execute(id, edit));
         if (result.ok && isSession()) show(result.value);
         return result;
       },
@@ -196,7 +215,7 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
         const isCurrent = removals.start(item.id);
         const wasShown = hasItem(get().list, item.id);
         loader.removeItem(item.id);
-        const result = await deps.remove.execute(item.id);
+        const result = await writes(deps.remove.execute(item.id));
         if (!result.ok && isOfflineFailure(result.failure)) {
           const queued = await deps.queueWrite.execute({ kind: ShoppingPendingWriteKind.Delete, itemId: item.id });
           if (queued.ok) return ok(undefined);
@@ -208,13 +227,13 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
       },
 
       clearChecked: async () => {
-        const result = await deps.clearChecked.execute();
+        const result = await writes(deps.clearChecked.execute());
         if (result.ok) loader.rewriteItems((items) => items.filter((item) => !item.checked), -result.value);
         return synced(result);
       },
 
       clearAll: async () => {
-        const result = await deps.clearAll.execute();
+        const result = await writes(deps.clearAll.execute());
         if (result.ok) set((s) => ({ list: s.list.status === StoreStatus.Loaded ? { ...s.list, items: [], total: ValueConstants.zero, hasMore: false } : s.list }));
         return synced(result);
       },

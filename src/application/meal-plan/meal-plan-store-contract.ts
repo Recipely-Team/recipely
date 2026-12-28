@@ -8,7 +8,7 @@ import type { RecipeHitGroupType } from '@domain/diary/foods/search/recipe-hit-g
 import type { MealPlanEntryEntity } from '@domain/meal-plan/meal-plan-entry-entity';
 import type { NewMealPlanEntry } from '@domain/meal-plan/week/new-meal-plan-entry';
 import type { CopyMealPlanResult } from '@domain/meal-plan/week/copy-meal-plan-result';
-import type { PlanShoppingLine } from '@domain/meal-plan/shopping/plan-shopping-line';
+import type { PlanShopping } from '@domain/meal-plan/shopping/plan-shopping';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { MealPlanWeekState } from '@application/meal-plan/meal-plan-week-state';
 import type { WeekSuggestion } from '@domain/meal-plan/suggest/week-suggestion';
@@ -28,6 +28,8 @@ export interface MealPlanStore {
   showWeek: (day: CalendarDate) => void;
   /** Loads (or refreshes) the week holding `day`; a loaded week stays on screen and keeps its rows on a failed refresh. */
   load: (day: CalendarDate) => Promise<void>;
+  /** Reads the week on screen again in silence, for another person's change; false when it could not just now. */
+  follow: () => Promise<boolean>;
   /** Resolves once the server answers; the meal joins its week then. */
   add: (entry: NewMealPlanEntry, today: CalendarDate) => Promise<Result<MealPlanEntryEntity, Failure>>;
   /** Shows the new servings at once; the old ones come back on refusal. */
@@ -46,8 +48,8 @@ export interface MealPlanStore {
   suggestWeek: (weekStart: CalendarDate, meals: readonly MealSlotType[], seed: number) => Promise<Result<WeekSuggestion, Failure>>;
   /** Copies the week before into this one, then reloads it. */
   copyPreviousWeek: (day: CalendarDate) => Promise<Result<CopyMealPlanResult, Failure>>;
-  /** The week's merged, scaled ingredients for the shopping confirm. */
-  shoppingList: (day: CalendarDate) => Promise<Result<PlanShoppingLine[], Failure>>;
+  /** The week's ingredients for the shopping confirm. */
+  shoppingList: (day: CalendarDate) => Promise<Result<PlanShopping, Failure>>;
   /** First page of a recipe group; an empty query lists the group unfiltered. */
   searchRecipes: (query: string, group: RecipeHitGroupType) => Promise<void>;
   loadMoreRecipes: () => Promise<void>;
