@@ -1128,6 +1128,7 @@ export const id = {
     editPhotos: 'Edit foto',
   },
   timer: {
+    paused: 'Dijeda',
     notificationChannel: 'Timer memasak (alarm)',
     notificationBody: 'Timer selesai! Ketuk untuk menutup.',
     notificationDismiss: 'Tutup',
@@ -1161,6 +1162,7 @@ export const id = {
     ],
   },
   cookMode: {
+    stepsChannel: 'Langkah memasak',
     stepUses: "Untuk langkah ini",
     start: "Mulai memasak",
     exit: "Keluar dari mode memasak",

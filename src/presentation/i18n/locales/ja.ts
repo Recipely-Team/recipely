@@ -1128,6 +1128,7 @@ export const ja = {
     editPhotos: '写真を編集',
   },
   timer: {
+    paused: '一時停止中',
     notificationChannel: '料理タイマー（アラーム）',
     notificationBody: 'タイマーが終了しました！タップして閉じます。',
     notificationDismiss: '閉じる',
@@ -1161,6 +1162,7 @@ export const ja = {
     ],
   },
   cookMode: {
+    stepsChannel: '調理の手順',
     stepUses: "このステップで使うもの",
     start: "調理を始める",
     exit: "調理モードを終了",

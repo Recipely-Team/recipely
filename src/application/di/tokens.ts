@@ -62,4 +62,5 @@ export const TOKENS = {
   AssistantMessenger: Symbol.for('AssistantMessenger'),
   OsAssistant: Symbol.for('OsAssistant'),
   WindowPosture: Symbol.for('WindowPosture'),
+  CookingCard: Symbol.for('CookingCard'),
 } as const;

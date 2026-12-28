@@ -1132,6 +1132,7 @@ export const zh = {
     editPhotos: '编辑照片',
   },
   timer: {
+    paused: '已暂停',
     notificationChannel: '烹饪计时器（闹钟）',
     notificationBody: '时间到了！点击即可关闭。',
     notificationDismiss: '关闭',
@@ -1165,6 +1166,7 @@ export const zh = {
     ],
   },
   cookMode: {
+    stepsChannel: '烹饪步骤',
     stepUses: "这一步用到",
     start: "开始烹饪",
     exit: "退出烹饪模式",

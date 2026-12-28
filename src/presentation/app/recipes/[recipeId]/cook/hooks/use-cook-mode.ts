@@ -12,6 +12,8 @@ import { useCookRecipe } from '@presentation/app/recipes/[recipeId]/cook/hooks/u
 import { useCookedPhotoOffer } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-cooked-photo-offer';
 import { useStepNavigation } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-step-navigation';
 import { CookRecipeStatus } from '@presentation/app/recipes/[recipeId]/cook/model/cook-recipe-status';
+import { useCookingSession } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-cooking-session';
+import { stepFromParam } from '@presentation/app/recipes/[recipeId]/cook/model/step-from-param';
 import { stepDurationMinutes } from '@presentation/app/recipes/[recipeId]/cook/model/step-duration-minutes';
 import type { UseCookModeResult } from '@presentation/app/recipes/[recipeId]/cook/model/use-cook-mode-result';
 
@@ -29,19 +31,20 @@ const NONE: readonly never[] = [];
  * - **"Next" means "done with this one".** Moving forward ticks the step being
  *   left — the cook has finished it — and on the last step it finishes cook
  *   mode, by way of the photo offer when there is one (`useCookedPhotoOffer`). Going back ticks nothing.
+ * - **The lock-screen card walks the same steps** (`useCookingSession`): going forward there ticks the steps passed.
  * - **Exit goes back when there is somewhere to go back to**, and otherwise
  *   (a reload, a deep link) to the recipe page rather than to nothing.
  */
 export const useCookMode = (): UseCookModeResult => {
   const router = useRouter();
-  const params = useLocalSearchParams<{ recipeId: string }>();
+  const params = useLocalSearchParams<{ recipeId: string; step?: string }>();
   const recipeId = isString(params.recipeId) ? params.recipeId : CharConstants.empty;
   const { stepProgressStore, recipeDetailStore } = useStores();
   const state = useCookRecipe(recipeId);
   const recipe = state.status === CookRecipeStatus.Ready || state.status === CookRecipeStatus.Empty ? state.recipe : null;
   const steps = recipe?.instructions ?? NONE;
   const portions = usePortionScaling(recipe);
-  const navigation = useStepNavigation(steps.length);
+  const navigation = useStepNavigation(steps.length, stepFromParam(params.step));
   const completedSteps = useStore(stepProgressStore, (s) => s.byRecipe[recipeId]) ?? NONE;
   const toggleStep = useStore(stepProgressStore, (s) => s.toggleStep);
   const setStepDone = useStore(stepProgressStore, (s) => s.setStepDone);
@@ -65,6 +68,11 @@ export const useCookMode = (): UseCookModeResult => {
     if (navigation.isLast) finish();
     else navigation.next();
   }, [steps.length, setStepDone, recipeId, navigation, finish]);
+
+  useCookingSession(recipeId, recipe?.name ?? CharConstants.empty, steps, navigation.index, (moved) => {
+    for (let passed = navigation.index; passed < moved; passed += ValueConstants.one) setStepDone(recipeId, passed, true);
+    navigation.goTo(moved);
+  });
 
   const onSwipe = useCallback(
     (direction: number) => {

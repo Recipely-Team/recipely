@@ -53,6 +53,7 @@ import { ChefLookRepository } from '@infrastructure/chef/chef-look-repository';
 import { GameSessionRepository } from '@infrastructure/games/game-session-repository';
 import { GameCatalogRepository } from '@infrastructure/games/game-catalog-repository';
 import { OsAssistantBridge } from '@infrastructure/assistant/os/os-assistant-bridge';
+import { CookingCardBridge } from '@infrastructure/cooking/cooking-card-bridge';
 import { WindowPostureBridge } from '@infrastructure/display/window-posture-bridge';
 import { AssistantMessenger } from '@infrastructure/assistant/message/assistant-messenger';
 import { AssistantTokenRepository } from '@infrastructure/assistant/token/assistant-token-repository';
@@ -130,6 +131,8 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
   container.register(TOKENS.OsAssistant, () => new OsAssistantBridge());
   // Fold and hinge posture; the web half reads the Viewport Segments API.
   container.register(TOKENS.WindowPosture, () => new WindowPostureBridge());
+  // The cooking step and timer on the lock screen; nothing on the web.
+  container.register(TOKENS.CookingCard, () => new CookingCardBridge());
 
   const httpClientOptions: AxiosHttpClientOptions = {
     baseUrl: API_BASE_URL,

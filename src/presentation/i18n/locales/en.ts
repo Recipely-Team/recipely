@@ -1140,6 +1140,7 @@ export const en = {
     editPhotos: 'Edit photos',
   },
   timer: {
+    paused: 'Paused',
     notificationChannel: 'Cooking timer (alarm)',
     notificationBody: 'Timer is done! Tap to dismiss.',
     notificationDismiss: 'Dismiss',
@@ -1173,6 +1174,7 @@ export const en = {
     ],
   },
   cookMode: {
+    stepsChannel: 'Cooking steps',
     stepUses: "For this step",
     start: "Start cooking",
     exit: "Exit cooking mode",

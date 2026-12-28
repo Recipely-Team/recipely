@@ -1132,6 +1132,7 @@ export const tr: TranslationsType = {
     editPhotos: 'Fotoğrafları düzenle',
   },
   timer: {
+    paused: 'Duraklatıldı',
     notificationChannel: 'Pişirme zamanlayıcısı (alarm)',
     notificationBody: 'Süre doldu! Kapatmak için dokun.',
     notificationDismiss: 'Kapat',
@@ -1165,6 +1166,7 @@ export const tr: TranslationsType = {
     ],
   },
   cookMode: {
+    stepsChannel: 'Pişirme adımları',
     stepUses: "Bu adım için",
     start: "Pişirmeye başla",
     exit: "Pişirme modundan çık",

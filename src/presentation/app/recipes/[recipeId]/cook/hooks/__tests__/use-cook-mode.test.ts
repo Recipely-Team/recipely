@@ -1,6 +1,6 @@
 /* eslint-disable import/first -- jest.mock() must be hoisted above imports */
 const mockRouter = { back: jest.fn(), replace: jest.fn(), canGoBack: jest.fn(() => true) };
-let mockParams: { recipeId?: unknown } = { recipeId: 'soup' };
+let mockParams: { recipeId?: unknown; step?: unknown } = { recipeId: 'soup' };
 jest.mock('expo-router', () => ({ useRouter: () => mockRouter, useLocalSearchParams: () => mockParams }));
 let mockCookState: unknown = null;
 jest.mock('@presentation/app/recipes/[recipeId]/cook/hooks/use-cook-recipe', () => ({ useCookRecipe: () => mockCookState }));
@@ -10,6 +10,7 @@ jest.mock('@presentation/app/recipes/[recipeId]/cook/hooks/use-cooked-photo-offe
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
 import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';
+import { cookingSessionStore } from '@application/recipes/cooking/cooking-session-store';
 import { configurePortionChoiceStore } from '@application/recipes/cooking/portion-choice-store';
 import { configureStepProgressStore } from '@application/recipes/cooking/step-progress-store';
 import type { ApplicationStores } from '@application/di/application-stores';
@@ -36,6 +37,45 @@ const mount = () => {
 };
 
 describe('useCookMode', () => {
+  describe('the lock-screen card', () => {
+    it('follows a step taken there, ticks the steps passed, and is told every step taken here', () => {
+      const { hook, stepProgressStore } = mount();
+      expect(cookingSessionStore.getState().session).toMatchObject({ recipeId: 'soup', stepIndex: 0 });
+
+      act(() => cookingSessionStore.getState().moveTo('soup', 2));
+      expect(hook.current.navigation.index).toBe(2);
+      expect(stepProgressStore.getState().byRecipe['soup']).toEqual([true, true]);
+
+      act(() => hook.current.onPrevious());
+      expect(cookingSessionStore.getState().session?.stepIndex).toBe(1);
+    });
+
+    it('goes back without ticking anything', () => {
+      mockParams = { recipeId: 'soup', step: '3' };
+      const { hook, stepProgressStore } = mount();
+      expect(hook.current.navigation.index).toBe(2);
+
+      act(() => cookingSessionStore.getState().moveTo('soup', 1));
+
+      expect(hook.current.navigation.index).toBe(1);
+      expect(stepProgressStore.getState().byRecipe['soup']).toBeUndefined();
+    });
+
+    it('opens on the first step when the address asks for nonsense', () => {
+      mockParams = { recipeId: 'soup', step: 'x' };
+
+      expect(mount().hook.current.navigation.index).toBe(0);
+    });
+
+    it('ends the session when cooking mode closes', () => {
+      const { hook } = mount();
+
+      hook.unmount();
+
+      expect(cookingSessionStore.getState().session).toBeNull();
+    });
+  });
+
   beforeEach(() => {
     jest.clearAllMocks();
     mockParams = { recipeId: 'soup' };

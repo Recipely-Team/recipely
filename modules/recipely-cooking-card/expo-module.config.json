@@ -1,0 +1,16 @@
+{
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "apple": {
+    "modules": [
+      "RecipelyCookingCardModule"
+    ]
+  },
+  "android": {
+    "modules": [
+      "net.recipely.cookingcard.RecipelyCookingCardModule"
+    ]
+  }
+}

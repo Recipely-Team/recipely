@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'net.recipely'
+version = '0.1.0'
+
+android {
+  namespace "net.recipely.cookingcard"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}
+
+dependencies {
+  // setRequestPromotedOngoing and setShortCriticalText: Live Updates on Android 16.
+  implementation "androidx.core:core-ktx:1.17.0"
+}

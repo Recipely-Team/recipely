@@ -3249,3 +3249,11 @@ when the component also renders on the web.**
 **Root cause:** on the web the access token lives in memory, so the page asked for the recipe before the session was restored. The server answered as for a guest, and the load effect depended on the recipe id only.
 
 *Guard:* `use-recipe-detail.test.tsx` and `use-cook-recipe.test.ts` ("once the session is restored"). **Rule: a load whose answer depends on the reader depends on the reader's id as well.**
+
+### 2026-12-28 — every Android notification had a black square for an icon
+
+**Symptom:** none reported; found while checking the cooking card on Android 17. The status bar showed a plain square for each Recipely notification, and the Live Update chip had one too.
+
+**Root cause:** `expo-notifications` was given the app icon. Android uses only the transparency of a notification icon, and that picture is opaque from edge to edge.
+
+*Guard:* `plugins/__tests__/notificationIcon.test.js` reads the configured file and fails when its corner is not clear. **Rule: a notification icon is a single-colour shape on a transparent background.**

@@ -1128,6 +1128,7 @@ export const it = {
     editPhotos: 'Modifica foto',
   },
   timer: {
+    paused: 'In pausa',
     notificationChannel: 'Timer da cucina (sveglia)',
     notificationBody: 'Il timer è finito! Tocca per chiudere.',
     notificationDismiss: 'Chiudi',
@@ -1161,6 +1162,7 @@ export const it = {
     ],
   },
   cookMode: {
+    stepsChannel: 'Passaggi di cottura',
     stepUses: "Per questo passaggio",
     start: "Inizia a cucinare",
     exit: "Esci dalla modalità cucina",

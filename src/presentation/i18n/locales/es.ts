@@ -1128,6 +1128,7 @@ export const es = {
     editPhotos: 'Editar fotos',
   },
   timer: {
+    paused: 'En pausa',
     notificationChannel: 'Temporizador de cocina (alarma)',
     notificationBody: '¡El temporizador ha terminado! Toca para cerrarlo.',
     notificationDismiss: 'Cerrar',
@@ -1161,6 +1162,7 @@ export const es = {
     ],
   },
   cookMode: {
+    stepsChannel: 'Pasos de cocina',
     stepUses: "Para este paso",
     start: "Empezar a cocinar",
     exit: "Salir del modo cocina",

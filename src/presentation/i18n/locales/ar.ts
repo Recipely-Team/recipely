@@ -1128,6 +1128,7 @@ export const ar = {
     editPhotos: 'تعديل الصور',
   },
   timer: {
+    paused: 'متوقف مؤقتًا',
     notificationChannel: "مؤقت الطهي (منبه)",
     notificationBody: "انتهى المؤقت! اضغط للتجاهل.",
     notificationDismiss: "تجاهل",
@@ -1161,6 +1162,7 @@ export const ar = {
     ],
   },
   cookMode: {
+    stepsChannel: 'خطوات الطبخ',
     stepUses: "لهذه الخطوة",
     start: "ابدأ الطهي",
     exit: "الخروج من وضع الطهي",

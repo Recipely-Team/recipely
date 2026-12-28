@@ -1124,6 +1124,7 @@ export const hi: TranslationsType = {
     editPhotos: 'फ़ोटो संपादित करें',
   },
   timer: {
+    paused: 'रुका हुआ',
     notificationChannel: 'कुकिंग टाइमर (अलार्म)',
     notificationBody: 'समय पूरा हुआ! बंद करने के लिए टैप करें।',
     notificationDismiss: 'बंद करें',
@@ -1157,6 +1158,7 @@ export const hi: TranslationsType = {
     ],
   },
   cookMode: {
+    stepsChannel: 'पकाने के चरण',
     stepUses: "इस चरण के लिए",
     start: "पकाना शुरू करें",
     exit: "कुकिंग मोड से बाहर निकलें",

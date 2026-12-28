@@ -1,19 +1,20 @@
 /**
  * Fails when the phone apps would claim a recipely.net page that is not a
- * shared recipe or creator page.
+ * shared recipe, creator or invite page.
  *
  * Why: Android's app link filter claimed the WHOLE domain, and iOS's
  * apple-app-site-association claimed `*`. Someone signing in on recipely.net in
  * an Android browser was pulled into the app mid-flow — the redirect back to
  * the site opened the app — and could not finish on the web. Only the pages
- * people share belong to the app: `/recipes/<id>` and `/creators/<id>`, the two
- * URLs `recipeWebUrl` / `creatorWebUrl` build.
+ * people share belong to the app: `/recipes/<id>`, `/creators/<id>` and the
+ * household invite, the URLs `recipeWebUrl` / `creatorWebUrl` /
+ * `householdInviteWebUrl` build.
  *
  * Usage: node scripts/assert-app-links.mjs
  */
 import fs from 'node:fs';
 
-const SHARED = ['/recipes/', '/creators/'];
+const SHARED = ['/recipes/', '/creators/', '/household'];
 const HOST = 'recipely.net';
 const failures = [];
 

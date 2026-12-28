@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2990 source files.
+[architecture.md](architecture.md). 3009 source files.
 
 ## Layers
 
@@ -38,6 +38,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `comments/` _(6)_
 - `common/` _(6)_
 - `cooked-photos/` _(5)_
+- `cooking/` _(7)_
 - `creators/` _(14)_
 - `device/` _(3)_
 - `diagnostics/` _(1)_
@@ -94,7 +95,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `meal-plan/` — read, states, write _(17)_
 - `notifications/` — banner, list, read, reminders _(17)_
 - `onboarding/` _(2)_
-- `recipes/` — cooking, create, delete, detail, edit, generate, import, import-file, liked, list, list-search, my-recipes, notes, photos, publishing, refine, saved, taxonomy, trending _(105)_
+- `recipes/` — cooking, create, delete, detail, edit, generate, import, import-file, liked, list, list-search, my-recipes, notes, photos, publishing, refine, saved, taxonomy, trending _(109)_
 - `shopping/` — read, sync, write _(20)_
 - `storage/` _(4)_
 - `store/` — paging _(14)_
@@ -116,6 +117,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `comments/` — dtos _(4)_
 - `constants/` — analytics, api _(22)_
 - `cooked-photos/` — dtos _(3)_
+- `cooking/` _(2)_
 - `creators/` — dtos _(14)_
 - `crypto/` _(3)_
 - `device/` _(8)_
@@ -207,4 +209,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: 081d6cd9fc7e930e -->
+<!-- fingerprint: 0d32312cab263b95 -->

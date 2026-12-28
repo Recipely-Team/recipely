@@ -1128,6 +1128,7 @@ export const fr = {
     editPhotos: 'Modifier les photos',
   },
   timer: {
+    paused: 'En pause',
     notificationChannel: 'Minuteur de cuisine (alarme)',
     notificationBody: 'Le minuteur est terminé ! Touchez pour fermer.',
     notificationDismiss: 'Fermer',
@@ -1161,6 +1162,7 @@ export const fr = {
     ],
   },
   cookMode: {
+    stepsChannel: 'Étapes de cuisson',
     stepUses: "Pour cette étape",
     start: "Commencer à cuisiner",
     exit: "Quitter le mode cuisine",

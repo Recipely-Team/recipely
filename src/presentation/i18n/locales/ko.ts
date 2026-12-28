@@ -1124,6 +1124,7 @@ export const ko: TranslationsType = {
     editPhotos: '사진 편집',
   },
   timer: {
+    paused: '일시정지됨',
     notificationChannel: '조리 타이머(알람)',
     notificationBody: '타이머가 끝났어요! 탭해서 닫아 주세요.',
     notificationDismiss: '닫기',
@@ -1157,6 +1158,7 @@ export const ko: TranslationsType = {
     ],
   },
   cookMode: {
+    stepsChannel: '조리 단계',
     stepUses: "이 단계에 필요한 재료",
     start: "요리 시작",
     exit: "요리 모드 종료",

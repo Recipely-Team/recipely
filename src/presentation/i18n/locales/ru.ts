@@ -1128,6 +1128,7 @@ export const ru = {
     editPhotos: 'Изменить фото',
   },
   timer: {
+    paused: 'На паузе',
     notificationChannel: 'Кухонный таймер (будильник)',
     notificationBody: 'Таймер завершен! Нажмите, чтобы закрыть.',
     notificationDismiss: 'Закрыть',
@@ -1161,6 +1162,7 @@ export const ru = {
     ],
   },
   cookMode: {
+    stepsChannel: 'Шаги приготовления',
     stepUses: "Для этого шага",
     start: "Начать готовить",
     exit: "Выйти из режима готовки",

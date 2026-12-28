@@ -3772,3 +3772,27 @@ which is the build input. The shared prototype component is `src/household.jsx`.
 - Cards: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding. A dead invite has a `danger` border and says so in words.
 - Code: `fontSizes.title` heavy, `letterSpacings.code`, two groups of four, so it breaks at the dash at large text.
 - Strip: `minHeight: controlSizes.touchTarget`; up to three `avatarSizes.stacked` faces overlapping by `spacing.sm`, ringed in the card colour. Alone, only the shopping list offers to share.
+
+## Cooking on the lock screen (2026-12-28)
+The step in cooking mode and its timer on the lock screen, in the Dynamic Island and in Android's notification shade.
+No new route and no new widget: the phone draws the card (`modules/recipely-cooking-card`).
+
+Source: the prototype's `Board · Lock Screen.html` (version `1798480104-9b76`) and `project/specs/lock-screen-rn-spec.md`,
+which is the build input. The shared prototype component is `src/lock-screen.jsx`.
+
+### Decisions
+- **One card.** Cooking mode wins, with that recipe's own timer; otherwise the timer that ends first (`cookingCardSubject`).
+- **The buttons work without the app.** The native half keeps every step, so "Next step" moves the card even after the phone has ended the app. Cooking mode follows when it is running, and ticks the steps passed.
+- **The phone's light or dark, the palette's accent.** The card sits on the lock screen, not in the app. Weakest pair of the four palettes: `primary` on the light card 6.04, `primaryText` on `primary` 5.68.
+- **iOS cuts a card at 160 pt**, so the step's text (three lines) gives way, never the 44 pt buttons. The step number shares the recipe's line and there is no progress bar.
+- **Android uses the system's own template**, the only kind Android 16 promotes to a Live Update. After a timer ends its countdown runs on below zero until the alarm is answered.
+- **It makes no sound and asks for nothing.** The alarm and heads-ups stay separate; without notification permission Android shows no card. Its Android channel has normal importance with sound and vibration off: Android leaves a low-importance or "silent" notification off the lock screen.
+- **The app leaves the card alone until it has been opened.** A button can start the app in the background with no cooking mode open; touching the card then would take the steps away (`useCookingCardSync`).
+
+### Switching it on for iPhone
+The card is drawn by a widget extension, which Apple treats as an app of its own. Until it can be signed, `iosCard` is
+`false` in `app.json` and an iPhone build has no card. To turn it on, for `net.recipely.app` and `net.recipely.app.dev`:
+1. Register the App ID `<bundle id>.cooking-activity` (no capabilities needed).
+2. Make its App Store profile (production) and ad-hoc profile (dev).
+3. Save them, base64, as `IOS_APPSTORE_PROFILE_ACTIVITY_BASE64` and `IOS_ADHOC_PROFILE_DEV_ACTIVITY_BASE64`.
+4. Set `iosCard` to `true`. This changes the native fingerprint, so it goes with a store release.
