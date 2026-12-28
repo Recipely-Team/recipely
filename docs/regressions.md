@@ -3306,10 +3306,10 @@ when the component also renders on the web.**
 
 *Guard:* `use-editable-seed.test.ts` ("only once the session is back") and `live-diet-preview.spec.ts` in recipely-tests, which opens the editor by its address. **Rule: a screen that needs the account asks after the session is known, not on mount.**
 
-### 2026-12-29 — the cooking card counted below zero
+### 2026-12-29 — a kitchen timer rang minutes late on Android
 
-**Symptom:** none reported; found in review. With the app ended by Android, the lock-screen timer ran on to -00:01 and further.
+**Symptom:** none reported; found on the emulator. With the app ended, a 5-minute timer rang 3 min 45 s late, "1 minute left" arrived after the end, and the lock-screen countdown ran on below zero.
 
-**Root cause:** the system draws the countdown and does not stop at zero; only the app replaced it with "Time's up".
+**Root cause:** without the exact-alarm permission, which Android leaves off, a scheduled notification may come late by up to three quarters of its wait: 33 minutes on a 45-minute timer. The countdown is drawn by the system, which does not stop at zero.
 
-*Guard:* the card's notification times out when the timer ends, which Android does exactly and without a permission, and `CookingTimerReceiver` puts it back as "Time's up". An alarm of our own was tried first: Android gave it a 33-minute window. No automated test: the module has no Android harness; checked on the emulator. **Rule: whatever must happen at a set time while the app may be gone is given to the system.**
+*Guard:* a notification's own timeout is exact and needs no permission. The cooking card times out at the timer's next moment; `CookingTimerReceiver` then brings the alert that is due (`TimerAlerts`) and puts the card back. No automated test: the module has no Android harness. Check by hand after touching it: start a timer, go home, `adb shell am kill com.recipely.app`, wait. Without a card on screen (notifications off, or the card swiped away) the alerts are still late. **Rule: test anything timed with the app ended, not only in the background.**

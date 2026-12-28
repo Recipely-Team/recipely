@@ -33,10 +33,17 @@ internal object CookingCardStore {
     onStep?.invoke(card.recipeId, card.stepIndex)
   }
 
-  /** Nothing when the card went for another reason, such as a swipe while the timer still runs. */
+  /**
+   * The card was taken down. At a timer's moment it brings that moment's alert and comes back;
+   * after a swipe there is nothing due, and it stays away.
+   */
   @Synchronized
-  fun endTimer(context: Context) {
-    show(context, held(context)?.timeUp(System.currentTimeMillis()) ?: return)
+  fun wake(context: Context) {
+    val now = System.currentTimeMillis()
+    val hasAlerted = TimerAlerts.deliverDue(context, now)
+    val card = held(context) ?: return
+    val ended = card.timeUp(now)
+    if (ended != null || hasAlerted) show(context, ended ?: card)
   }
 
   private fun held(context: Context): CookingCard? = prefs(context).getString(KEY, null)?.let(CookingCard::parse)

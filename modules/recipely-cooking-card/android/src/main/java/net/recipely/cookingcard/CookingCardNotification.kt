@@ -21,9 +21,9 @@ import kotlin.math.max
  * - No sound, normal importance: Android leaves a low or "silent" notification off the lock screen.
  *   The timer's alarm and heads-ups are separate notifications with their own sound.
  * - Taken down by itself after [TIMEOUT_MS] without a change, in case the app was ended for good.
- * - With a timer running it is taken down when the timer ends, and [CookingTimerReceiver] puts it back as
- *   "Time's up": the system's countdown would run on below zero once the app is gone. An alarm of our
- *   own may be half an hour late without a permission; the notification timeout is exact.
+ * - With a timer running it is taken down at the timer's next moment, and [CookingTimerReceiver] puts it
+ *   back: with "Time's up" at the end, where the system's countdown would run on below zero, and with
+ *   the alert that is due ([TimerAlerts]). This timeout is exact; an alarm needs a permission to be.
  */
 internal object CookingCardNotification {
   private const val CHANNEL = "cooking-steps"
@@ -58,8 +58,8 @@ internal object CookingCardNotification {
       .setOnlyAlertOnce(true)
       .setCategory(NotificationCompat.CATEGORY_PROGRESS)
       .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-      .setTimeoutAfter(card.timerEndsAt?.let { max(1L, it - System.currentTimeMillis()) } ?: TIMEOUT_MS)
-      .setDeleteIntent(ended(context))
+      .setTimeoutAfter(timeout(context, card))
+      .setDeleteIntent(wake(context))
       .setRequestPromotedOngoing(true)
       .setContentIntent(open(context, card))
       .apply {
@@ -101,12 +101,19 @@ internal object CookingCardNotification {
     return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
   }
 
-  private fun ended(context: Context): PendingIntent =
+  private fun timeout(context: Context, card: CookingCard): Long {
+    val now = System.currentTimeMillis()
+    val next = listOfNotNull(card.timerEndsAt, TimerAlerts.next(context, now)).minOrNull() ?: return TIMEOUT_MS
+    return max(1L, next - now)
+  }
+
+  private fun wake(context: Context): PendingIntent =
     PendingIntent.getBroadcast(
       context,
       0,
       Intent(context, CookingTimerReceiver::class.java),
-      PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+      // Never one left from an earlier install: Android keeps it, and refuses to deliver it to this one.
+      PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
   private fun step(context: Context, by: Int): PendingIntent {
