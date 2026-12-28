@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 2875 source files.
+[architecture.md](architecture.md). 2893 source files.
 
 ## Layers
 
@@ -54,7 +54,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `likes/` _(1)_
 - `meal-plan/` — shopping, suggest, week _(19)_
 - `notifications/` — reminders _(23)_
-- `recipes/` — create, edit, import, import-file, ingredients, list, media, nutrition, provenance, publishing, refine, taxonomy _(79)_
+- `recipes/` — create, edit, import, import-file, ingredients, list, media, nutrition, provenance, publishing, refine, steps, taxonomy _(82)_
 - `shopping/` — items, outbox, recipe _(18)_
 - `storage/` _(4)_
 - `subscriptions/` _(9)_
@@ -77,7 +77,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `cooked-photos/` _(6)_
 - `creators/` — claim, list, profile _(14)_
 - `device/` _(2)_
-- `di/` — features _(22)_
+- `di/` — features _(23)_
 - `diary/` — day, entries, foods, goals, meal, month, states _(36)_
 - `drafts/` — list, read, write _(8)_
 - `favorites/` _(5)_
@@ -90,7 +90,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `meal-plan/` — read, states, write _(17)_
 - `notifications/` — banner, list, read, reminders _(17)_
 - `onboarding/` _(2)_
-- `recipes/` — cooking, create, delete, detail, edit, generate, import, import-file, liked, list, my-recipes, photos, publishing, refine, saved, taxonomy, trending _(96)_
+- `recipes/` — cooking, create, delete, detail, edit, generate, import, import-file, liked, list, list-search, my-recipes, photos, publishing, refine, saved, taxonomy, trending _(100)_
 - `shopping/` — read, sync, write _(20)_
 - `storage/` _(4)_
 - `store/` — paging _(14)_
@@ -133,7 +133,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `meal-plan/` — dtos, read, write _(21)_
 - `network/` — envelope, errors, http, jwt, paging, upload _(30)_
 - `notifications/` — dtos _(13)_
-- `recipes/` — create, dtos, edit, import, import-file, media, publishing, refine, taxonomy _(33)_
+- `recipes/` — create, dtos, edit, import, import-file, media, offline, publishing, refine, taxonomy _(34)_
 - `shopping/` — dtos _(13)_
 - `storage/` _(9)_
 - `subscriptions/` — dtos _(9)_
@@ -156,11 +156,11 @@ locale list `application/i18n/locale-constants.ts`.
 
 ## `src/presentation/base/` — shared UI
 
-- `constants/` — cross-cutting UI values that are not measurements (animation drivers, route paths) _(10)_
+- `constants/` — cross-cutting UI values that are not measurements (animation drivers, route paths) _(11)_
 - `errors/` — Failure → user-facing copy/severity lookups _(9)_
 - `feedback/` — toast store, host and helpers _(10)_
 - `forms/` — shared field limits _(1)_
-- `hooks/` (accessibility, ads, assistant, auth, chef, community, diary, games, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(137)_
+- `hooks/` (accessibility, ads, assistant, auth, chef, community, diary, games, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(140)_
 - `responsive/` (fold) — breakpoints, LayoutProvider, viewport metrics _(13)_
 - `taxonomy/` — cuisine/category/difficulty display vocabulary _(6)_
 - `test-support/` (clock) — render harness for component tests _(17)_
@@ -168,7 +168,7 @@ locale list `application/i18n/locale-constants.ts`.
 - `timers/` — timer control helpers _(9)_
 - `utils/` (diary, instagram, meal-plan, subscriptions) — small pure helpers _(38)_
 - `web-shell/` — web-only shared UI state (header search query) _(3)_
-- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, collections, creators, dialogs, diary, feedback, head, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, notifications, settings, sheets, text, timers, tips, tooltip, web-header) — shared components, grouped by category _(330)_
+- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, collections, creators, dialogs, diary, feedback, head, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, notifications, settings, sheets, text, timers, tips, tooltip, web-header) — shared components, grouped by category _(333)_
 
 ### Design tokens — `base/theme/tokens/`
 
@@ -201,4 +201,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: 38903390f5731927 -->
+<!-- fingerprint: 64825c7886284588 -->

@@ -1,3 +1,4 @@
+import type { StepIngredientMap } from '@domain/recipes/steps/step-ingredient-map';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { Difficulty } from '@domain/recipes/difficulty';
 
@@ -21,4 +22,6 @@ export interface EditableRecipe {
   media: MediaItem[];
   /** The AI's tips for this recipe, shown read-only and published with it; none for a hand-written one. */
   tips: string[];
+  /** Which ingredients each step adds, with the lines it was written for; `null` when nobody said. */
+  stepMap: StepIngredientMap | null;
 }

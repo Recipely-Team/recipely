@@ -14,5 +14,5 @@ export interface LikeRepositoryInterface {
    * does: the liked grid renders these directly instead of depending on another
    * screen having the same recipes in its currently-loaded page.
    */
-  listLiked(page?: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
+  listLiked(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
 }

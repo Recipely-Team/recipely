@@ -13,6 +13,8 @@ import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
 import { NetworkFailure } from '@core/failure';
 import { fail, ok } from '@core/result/result-helpers';
+import { recipeListSearchStoreOf } from '@application/__fixtures__/recipe-list-search-store-of';
+import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
 import { StoreStatus } from '@application/store/store-status';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { RoutePaths } from '@presentation/base/constants';
@@ -34,7 +36,7 @@ const mount = (page: { collectionId?: string | null; recipes?: unknown; failure?
   const collectionActions = { rename: jest.fn(async () => ok(undefined) as unknown), remove: jest.fn(async () => null as unknown) };
   const collectionsStore = createStore(() => collectionActions);
   const savedRecipesStore = createStore(() => ({ savedIds: new Set(saved) }));
-  const hook = renderHookIn(useCollectionPage, { collectionPageStore, collectionsStore, savedRecipesStore } as unknown as Partial<ApplicationStores>);
+  const hook = renderHookIn(useCollectionPage, { collectionPageStore, collectionsStore, savedRecipesStore, recipeListSearchStore: recipeListSearchStoreOf(), assistantActionRegistry: new AssistantActionRegistry() } as unknown as Partial<ApplicationStores>);
   return { hook, pageActions, collectionActions, savedRecipesStore };
 };
 
@@ -118,6 +120,28 @@ describe('useCollectionPage', () => {
 
       expect(mockRouter.replace).toHaveBeenCalledWith(RoutePaths.recipes);
       expect(mockRouter.push).toHaveBeenCalledWith(RoutePaths.recipeDetail('r7'));
+    });
+  });
+
+  describe('searching the collection', () => {
+    it('shows the matches instead of the collection, and pages and re-reads them', async () => {
+      const { hook, pageActions } = mount();
+      expect(hook.current.isSearchOffered).toBe(true);
+      pageActions.open.mockClear();
+
+      act(() => hook.current.search.onChangeText('egg'));
+      act(() => {
+        hook.current.loadMore();
+        hook.current.refresh();
+      });
+
+      expect(hook.current.recipes).toEqual([]);
+      expect(hook.current.isLoadingFirst).toBe(true);
+      expect(pageActions.loadMore).not.toHaveBeenCalled();
+    });
+
+    it('offers no search in an empty collection', () => {
+      expect(mount({ recipes: { status: StoreStatus.Loaded, items: [], total: 0 } }).hook.current.isSearchOffered).toBe(false);
     });
   });
 

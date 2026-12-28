@@ -38,7 +38,7 @@ jest.mock('@presentation/app/my-recipes/hooks/use-my-recipes-refresh', () => ({
   useMyRecipesRefresh: () => ({ isRefreshing: false, onRefresh: jest.fn() }),
 }));
 jest.mock('@presentation/base/hooks/recipes/use-save-recipe', () => ({
-  useSaveRecipe: () => ({ isSaved: () => false, toggleSave: jest.fn() }),
+  useSaveRecipe: () => ({ isSaved: () => false, toggleSave: jest.fn(async () => undefined) }),
 }));
 
 import { act } from 'react-test-renderer';
@@ -46,6 +46,7 @@ import { create } from 'zustand';
 import { NetworkFailure } from '@core/failure/kinds/network-failure';
 import { fail, ok } from '@core/result/result-helpers';
 import { recipeSummaryOf } from '@application/__fixtures__/recipe-summary-of';
+import { recipeListSearchStoreOf } from '@application/__fixtures__/recipe-list-search-store-of';
 import { StoreStatus } from '@application/store/store-status';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { MyRecipesScreen } from '@presentation/app/my-recipes/index';
@@ -73,6 +74,7 @@ const mount = (setup: Setup = {}) => {
     authStore: authStoreOf(null),
     likesStore: create(() => ({ byRecipe: {}, setLiked: jest.fn() })),
     favoritesStore: create(() => ({ addFavorite: jest.fn(), removeFavorite: jest.fn() })),
+    recipeListSearchStore: recipeListSearchStoreOf(),
     savedRecipesStore: create(() => ({ saved: setup.saved ?? empty, savedIds: new Set<string>(), loadSaved: jest.fn() })),
     likedRecipesStore: create(() => ({ liked: setup.liked ?? empty, loadLiked: jest.fn() })),
     myRecipesStore: create(() => ({ mine: setup.mine ?? empty, loadMine: jest.fn() })),
@@ -109,6 +111,28 @@ describe('MyRecipesScreen', () => {
     expect(mockList.props?.tab).toBe(tab);
     expect(mockList.props?.items).toHaveLength(count);
     expect(mockList.props?.header).toBeNull();
+  });
+
+  it('searches inside the tab: the rows become the search, the collections step aside, the counts stay', () => {
+    const { root } = mount({ saved: loaded([recipeSummaryOf('s1')]) });
+    const field = root.find((node) => node.props['placeholder'] === t().myRecipes.searchPlaceholder && typeof node.props['onChangeText'] === 'function');
+
+    act(() => (field.props['onChangeText'] as (text: string) => void)('chicken'));
+
+    expect(mockList.props).toMatchObject({ items: [], isFirstLoad: true, header: null });
+    expect(mockList.props?.noMatches).not.toBeNull();
+    expect(() => {
+      mockList.props?.onItemsEndReached();
+      mockList.props?.onToggleSave('s1');
+    }).not.toThrow();
+    expect((mockSeen['tabs']?.['tabs'] as { count: number }[])[0]?.count).toBe(1);
+  });
+
+  it.each([['drafts', { drafts: loaded([{ id: 'd1' }]) }], ['saved', {}]])('offers no search on %s when there is nothing in it to search', (tab, setup) => {
+    mockTabParam = tab;
+    const { root } = mount(setup);
+
+    expect(root.findAll((node) => node.props['placeholder'] === t().myRecipes.searchPlaceholder)).toHaveLength(0);
   });
 
   it('shows the drafts on the drafts tab', () => {

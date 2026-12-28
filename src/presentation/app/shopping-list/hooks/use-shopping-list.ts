@@ -11,9 +11,9 @@ import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-
 import { showErrorToast, showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { ShoppingConfirm, type ShoppingConfirmType } from '@presentation/app/shopping-list/model/shopping-confirm';
 import { shoppingRows } from '@presentation/app/shopping-list/model/shopping-rows';
+import { shoppingSections } from '@presentation/app/shopping-list/model/shopping-sections';
 import type { UseShoppingListResult } from '@presentation/app/shopping-list/model/use-shopping-list-result';
 import { useTranslations } from '@presentation/i18n';
-import { useLocale } from '@presentation/i18n/use-locale';
 
 /**
  * Drives the Shopping list screen: the paged list, ticks, deletes and the two
@@ -46,14 +46,16 @@ export const useShoppingList = (): UseShoppingListResult => {
     }, [shoppingListStore]),
   );
 
-  const items = loadedItems(list);
-  useLocale();
+  const loaded = loadedItems(list);
   // The section labels are copy: a language switch must rebuild them, not only a list change.
-  const { toBuy, completed } = t.shopping;
-  const { rows, checkedCount } = useMemo(
-    () => ({ rows: shoppingRows(items, toBuy, completed), checkedCount: items.filter((item) => item.checked).length }),
-    [items, toBuy, completed],
-  );
+  const { completed } = t.shopping;
+  const { aisles } = t.mealPlan;
+  const { rows, items, checkedCount } = useMemo(() => {
+    const sections = shoppingSections(loaded, { aisles, completed });
+    // The order on screen, so "the third one" said out loud is the third one read.
+    const inOrder = sections.flatMap((section) => section.lines);
+    return { rows: shoppingRows(sections), items: inOrder, checkedCount: inOrder.filter((item) => item.checked).length };
+  }, [loaded, aisles, completed]);
 
   const onToggle = useCallback(
     (item: ShoppingItemEntity): void => {

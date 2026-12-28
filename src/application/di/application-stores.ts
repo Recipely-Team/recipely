@@ -10,6 +10,7 @@ import type { BlocksStore } from '@application/blocks/blocks-store-contract';
 import type { CollectionsStore } from '@application/collections/list/collections-store-contract';
 import type { SaveToStore } from '@application/collections/filing/save-to-store-contract';
 import type { CollectionPageStore } from '@application/collections/page/collection-page-store-contract';
+import type { RecipeListSearchStore } from '@application/recipes/list-search/recipe-list-search-store-contract';
 import type { CookedPhotosStore } from '@application/cooked-photos/cooked-photos-store-contract';
 import type { MyRecipesStore } from '@application/recipes/my-recipes/my-recipes-store-contract';
 import type { RecipeAuthoringStore } from '@application/recipes/create/recipe-authoring-store-contract';
@@ -93,6 +94,8 @@ export interface ApplicationStores {
   collectionsStore: StoreApi<CollectionsStore>;
   saveToStore: StoreApi<SaveToStore>;
   collectionPageStore: StoreApi<CollectionPageStore>;
+  /** A search inside Saved, Liked, Created or a collection. User-scoped. */
+  recipeListSearchStore: StoreApi<RecipeListSearchStore>;
   likesStore: StoreApi<LikesStore>;
   /** Ticked instruction steps per recipe, shared by the recipe page and cook mode. */
   stepProgressStore: StoreApi<StepProgressStore>;

@@ -16,6 +16,8 @@ import { ListState } from '@presentation/base/hooks/assistant/args/describing/li
 import { listReading } from '@presentation/base/hooks/assistant/args/describing/list-reading';
 import { recipeRoster } from '@presentation/base/hooks/assistant/args/describing/recipe-roster';
 import { SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
+import { ListSearchBar } from '@presentation/base/widgets/lists/list-search-bar';
+import { NoListMatches } from '@presentation/base/widgets/lists/no-list-matches';
 import { CollectionHeader } from '@presentation/app/collections/body/collection-header';
 import { CollectionGrid } from '@presentation/app/collections/body/collection-grid';
 import { CollectionMenuSheet } from '@presentation/app/collections/sheets/collection-menu-sheet';
@@ -64,21 +66,25 @@ export const CollectionScreen = (): React.JSX.Element => {
             onPrimary={vm.back}
           />
         ) : (
-          <CollectionGrid
-            recipes={vm.recipes}
-            columns={isExpanded ? WIDE_COLUMNS : PHONE_COLUMNS}
-            isLoadingFirst={vm.isLoadingFirst}
-            isLoadingMore={list.status === StoreStatus.Loaded && list.isLoadingMore}
-            hasMore={list.status === StoreStatus.Loaded && list.hasMore}
-            loadFailure={headerFailure ?? (list.status === StoreStatus.Error ? list.failure : null)}
-            moreFailure={list.status === StoreStatus.Loaded ? list.moreFailure : null}
-            scrollable={scrollable}
-            onOpen={vm.openRecipe}
-            onToggleSave={vm.toggleSave}
-            onLoadMore={vm.loadMore}
-            onRefresh={vm.refresh}
-            onBrowse={vm.browse}
-          />
+          <>
+            {vm.isSearchOffered ? <ListSearchBar value={vm.search.text} onChangeText={vm.search.onChangeText} /> : null}
+            <CollectionGrid
+              recipes={vm.recipes}
+              columns={isExpanded ? WIDE_COLUMNS : PHONE_COLUMNS}
+              isLoadingFirst={vm.isLoadingFirst}
+              isLoadingMore={list.status === StoreStatus.Loaded && list.isLoadingMore}
+              hasMore={list.status === StoreStatus.Loaded && list.hasMore}
+              loadFailure={headerFailure ?? (list.status === StoreStatus.Error ? list.failure : null)}
+              moreFailure={list.status === StoreStatus.Loaded ? list.moreFailure : null}
+              scrollable={scrollable}
+              onOpen={vm.openRecipe}
+              onToggleSave={vm.toggleSave}
+              onLoadMore={vm.loadMore}
+              onRefresh={vm.refresh}
+              onBrowse={vm.browse}
+              noMatches={vm.search.isSearching ? <NoListMatches term={vm.search.term} onClear={vm.search.onClear} /> : null}
+            />
+          </>
         )}
       </ResponsiveContainer>
       <CollectionMenuSheet visible={vm.sheet === CollectionSheet.Menu} title={name} onRename={vm.askRename} onDelete={vm.askDelete} onClose={vm.closeSheet} />

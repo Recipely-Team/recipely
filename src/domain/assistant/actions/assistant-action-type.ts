@@ -33,6 +33,8 @@ export const AssistantAction = {
   SwitchTab: 'switchTab',
   Refresh: 'refresh',
   Search: 'search',
+  /** On My Recipes or a collection: searches only the list on screen (arg the words; none clears it). */
+  SearchHere: 'searchHere',
   AddFilter: 'addFilter',
   RemoveFilter: 'removeFilter',
   ClearFilters: 'clearFilters',

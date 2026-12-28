@@ -30,8 +30,8 @@ interface ResettableState {
 }
 
 const isResettableStore = (value: unknown): boolean => {
-  // A bound store is the zustand hook: a function carrying `getState`.
-  if (typeof value !== 'function' || !('getState' in value)) return false;
+  // Vanilla stores are plain objects; checking for the old bound hook (a function) found none, and this test guarded nothing.
+  if (typeof value !== 'object' || value === null || !('getState' in value)) return false;
   const { getState } = value;
   if (typeof getState !== 'function') return false;
   const state: ResettableState = getState();
@@ -68,6 +68,7 @@ describe('registerApplication', () => {
     createClearSessionCaches(recording as unknown as typeof stores)();
 
     const userScoped = resettable.filter((key) => !PUBLIC_STORES.includes(key)).sort();
+    expect(resettable.length).toBeGreaterThan(20);
     expect([...wiped].sort()).toEqual(userScoped);
     expect(resettable).toEqual(expect.arrayContaining([...PUBLIC_STORES]));
   });

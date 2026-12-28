@@ -26,7 +26,7 @@ describe('collection page store', () => {
   it('opens a collection with its header and recipes, and marks the recipes saved', async () => {
     const { repo, store, markSaved } = setup();
     await store.getState().open('c-1');
-    expect(repo.listRecipes).toHaveBeenCalledWith('c-1', 1, expect.any(Number));
+    expect(repo.listRecipes).toHaveBeenCalledWith('c-1', 1, expect.any(Number), undefined);
     expect(store.getState().collection?.name).toBe('Weeknight');
     expect(store.getState().failure).toBeNull();
     expect(recipeIds(store)).toEqual(['r-1', 'r-2']);
@@ -95,5 +95,14 @@ describe('collection page store', () => {
     expect(store.getState().collection).toBeNull();
     expect(store.getState().failure).toBeInstanceOf(NotFoundFailure);
     expect(store.getState().failure?.messageKey).toBe(ErrorMessageKey.collectionNotFound);
+  });
+
+  it('holds nothing of the last account after a sign-out', async () => {
+    const { store } = setup();
+    await store.getState().open('c-1');
+
+    store.getState().clear();
+
+    expect(store.getState()).toMatchObject({ collectionId: null, collection: null, failure: null, recipes: { status: StoreStatus.Idle } });
   });
 });

@@ -13,6 +13,9 @@ import type { RefinedRecipe } from '@domain/recipes/refine/refined-recipe';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import { toRecipeListQuery } from '@infrastructure/recipes/to-recipe-list-query';
 import { ValueConstants } from '@core/constants';
+import type { RecipeCopyStore } from '@infrastructure/recipes/offline/recipe-copy-store';
+import { isUnreachableFailure } from '@infrastructure/network/errors/is-unreachable-failure';
+import { NotFoundFailure } from '@core/failure';
 import type { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';
 import { toRecipePage } from '@infrastructure/recipes/to-recipe-page';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
@@ -54,13 +57,20 @@ import type { RecipeListItemDto } from '@infrastructure/recipes/dtos/recipe-list
  * via HTTP. Image uploads are handled as multipart form-data with
  * platform-specific blob construction for web vs. native.
  */
+/** Tells the API nobody is reading this recipe yet, so it is not counted as a view. */
+const AHEAD_QUERY = { ahead: true };
+
 /** The field name `imageUpload.single('photo')` reads on the backend. */
 const RECIPE_PHOTO_FIELD = 'photo';
 
 export class RecipeRepository implements RecipeRepositoryInterface {
+  /** One fetch-ahead at a time, so two lists landing together never ask for the same recipe twice. */
+  private keeping: Promise<void> = Promise.resolve();
+
   constructor(
     private readonly http: AxiosHttpClient,
     private readonly feedCache?: FirstPageCache<RecipeListItemDto>,
+    private readonly copies?: RecipeCopyStore,
   ) {}
 
   async listActiveRecipes(filters?: RecipeFilters): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
@@ -80,8 +90,8 @@ export class RecipeRepository implements RecipeRepositoryInterface {
     return mapRecipeSummaries(result.value.items);
   }
 
-  async listMyRecipes(page?: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
-    const result = await this.http.get<PageDto<RecipeListItemDto>>(ApiRoutes.me.recipes, { params: toPageQuery({ page, pageSize: MY_RECIPES_PAGE_SIZE }) });
+  async listMyRecipes(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
+    const result = await this.http.get<PageDto<RecipeListItemDto>>(ApiRoutes.me.recipes, { params: toPageQuery({ page, pageSize: MY_RECIPES_PAGE_SIZE, search }) });
     if (!result.ok) {
       return result;
     }
@@ -89,13 +99,25 @@ export class RecipeRepository implements RecipeRepositoryInterface {
   }
 
   async getRecipe(id: string): Promise<Result<RecipeDetail, Failure>> {
-    const result = await this.http.get<RecipeDto>(ApiRoutes.recipes.byId(id));
+    const result = await this.fetchRecipe(id);
     if (!result.ok) {
       return result;
     }
     const recipe = this.mapRecipe(result.value);
     if (!recipe.ok) return recipe;
     return ok({ recipe: recipe.value, likedByMe: result.value.likedByMe ?? false });
+  }
+
+  async keepOffline(ids: readonly string[]): Promise<void> {
+    this.keeping = this.keeping.then(async () => {
+      for (const id of (await this.copies?.missing(ids)) ?? []) {
+        const result = await this.http.get<RecipeDto>(ApiRoutes.recipes.byId(id), { params: AHEAD_QUERY });
+        if (result.ok) await this.copies?.save(result.value);
+        // One recipe gone is not a reason to skip the rest; anything else is a reason to stop asking.
+        else if (!(result.failure instanceof NotFoundFailure)) return;
+      }
+    });
+    return this.keeping;
   }
 
   async createRecipe(
@@ -197,6 +219,7 @@ export class RecipeRepository implements RecipeRepositoryInterface {
     if (!result.ok) {
       return result;
     }
+    void this.copies?.drop(id);
     return ok(undefined);
   }
 
@@ -247,6 +270,20 @@ export class RecipeRepository implements RecipeRepositoryInterface {
       summary: result.value.summary,
       suggestion: result.value.suggestion,
     });
+  }
+
+  /** The recipe from the API, or this device's copy when the API cannot be reached. */
+  private async fetchRecipe(id: string): Promise<Result<RecipeDto, Failure>> {
+    const result = await this.http.get<RecipeDto>(ApiRoutes.recipes.byId(id));
+    if (result.ok) {
+      void this.copies?.save(result.value);
+      return result;
+    }
+    // Deleted or made private since: the copy must not bring it back.
+    if (result.failure instanceof NotFoundFailure) void this.copies?.drop(id);
+    if (!isUnreachableFailure(result.failure)) return result;
+    const copy = (await this.copies?.find(id)) ?? null;
+    return copy === null ? result : ok(copy);
   }
 
   private async postOutcome(url: string): Promise<Result<PublishOutcome, Failure>> {

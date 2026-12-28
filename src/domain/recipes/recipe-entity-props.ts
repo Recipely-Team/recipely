@@ -35,6 +35,8 @@ export interface RecipeEntityProps {
   mealType: string[];
   /** Short cooking tips; empty when the recipe has none. */
   tips: string[];
+  /** One list per instruction: the positions in `ingredients` it adds. Absent when no model said. */
+  stepIngredients?: readonly (readonly number[])[];
   ownerId: string;
   likeCount: number;
   viewCount: number;

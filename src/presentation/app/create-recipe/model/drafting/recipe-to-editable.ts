@@ -31,4 +31,8 @@ export const recipeToEditable = (
     recipe.instructions.length > ValueConstants.zero ? [...recipe.instructions] : [CharConstants.empty],
   media: recipe.media.length > ValueConstants.zero ? [...recipe.media] : [...prevMedia],
   tips: [...recipe.tips],
+  stepMap:
+    recipe.stepIngredients === null
+      ? null
+      : { ingredients: recipe.ingredients, instructions: recipe.instructions, byStep: recipe.stepIngredients },
 });

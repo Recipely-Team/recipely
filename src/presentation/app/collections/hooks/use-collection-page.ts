@@ -5,6 +5,8 @@ import type { Failure } from '@core/failure';
 import { isNonEmptyString } from '@core/guards/type-guards';
 import { loadedItems } from '@application/store/paging/loaded-items';
 import { StoreStatus } from '@application/store/store-status';
+import { ValueConstants } from '@core/constants';
+import { useListSearch } from '@presentation/base/hooks/recipes/use-list-search';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants';
 import { useSaveRecipe } from '@presentation/base/hooks/recipes/use-save-recipe';
@@ -26,7 +28,9 @@ export const useCollectionPage = () => {
   const { toggleSave } = useSaveRecipe();
   const collection = useStore(collectionPageStore, (s) => (s.collectionId === collectionId ? s.collection : null));
   const failure = useStore(collectionPageStore, (s) => (s.collectionId === collectionId ? s.failure : null));
-  const recipesList = useStore(collectionPageStore, (s) => s.recipes);
+  const ownList = useStore(collectionPageStore, (s) => s.recipes);
+  const search = useListSearch(collectionId);
+  const recipesList = search.isSearching ? search.results : ownList;
   const [sheet, setSheet] = useState<CollectionSheetType>(CollectionSheet.None);
   const [isDeleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | undefined>(undefined);
@@ -46,6 +50,8 @@ export const useCollectionPage = () => {
     collectionId,
     collection,
     failure,
+    search,
+    isSearchOffered: search.isSearching || loadedItems(ownList).length > ValueConstants.zero,
     recipesList,
     recipes: loadedItems(recipesList),
     sheet,
@@ -54,13 +60,16 @@ export const useCollectionPage = () => {
     back,
     browse: () => router.replace(RoutePaths.recipes),
     openRecipe: (recipeId: string) => router.push(RoutePaths.recipeDetail(recipeId) as Href),
-    loadMore: () => void collectionPageStore.getState().loadMore(),
+    loadMore: () => (search.isSearching ? search.onLoadMore() : void collectionPageStore.getState().loadMore()),
     refresh: () => {
+      if (search.isSearching) void search.refresh();
       if (collectionId !== null) void collectionPageStore.getState().open(collectionId);
     },
     toggleSave: (recipeId: string) =>
       void toggleSave(recipeId).then(() => {
-        if (!savedRecipesStore.getState().savedIds.has(recipeId)) collectionPageStore.getState().dropRecipe(recipeId);
+        if (savedRecipesStore.getState().savedIds.has(recipeId)) return;
+        collectionPageStore.getState().dropRecipe(recipeId);
+        search.drop(recipeId);
       }),
     openMenu: () => setSheet(CollectionSheet.Menu),
     closeSheet: () => {

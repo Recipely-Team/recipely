@@ -26,6 +26,7 @@ import type { FeatureFlagResolver } from '@application/config/feature-flag-resol
 import { registerPremium } from '@application/di/features/register-premium';
 import { registerChef } from '@application/di/features/register-chef';
 import { registerCreators } from '@application/di/features/register-creators';
+import { registerListSearch } from '@application/di/features/register-list-search';
 import { registerAssistant } from '@application/di/features/register-assistant';
 import { registerAuth } from '@application/di/features/register-auth';
 import { createClearSessionCaches } from '@application/di/create-clear-session-caches';
@@ -65,6 +66,7 @@ export const registerApplication = (container: Container): ApplicationStores => 
   const creators = registerCreators(container);
   const blocks = registerBlocks(container, { ...comments, ...cookedPhotos, ...creators });
   const collections = registerCollections(container, recipes);
+  const listSearch = registerListSearch(container, recipes);
   const assistant = registerAssistant(container);
   const features = {
     ...assistant,
@@ -75,6 +77,7 @@ export const registerApplication = (container: Container): ApplicationStores => 
     ...cookedPhotos,
     ...blocks,
     ...collections,
+    ...listSearch,
     ...misc,
     ...shopping,
     ...mealPlan,

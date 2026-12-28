@@ -80,6 +80,7 @@ export const CookModeScreen = (): React.JSX.Element => {
               recipeName={vm.recipeName}
               steps={vm.steps}
               index={navigation.index}
+              uses={vm.usesByStep[navigation.index] ?? []}
               isDone={vm.completedSteps[navigation.index] === true}
               onToggleDone={() => vm.onToggleStep(navigation.index)}
               minutes={vm.stepMinutes}

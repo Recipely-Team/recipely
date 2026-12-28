@@ -22,7 +22,9 @@ export interface RecipeRepositoryInterface {
   listActiveRecipes(filters?: RecipeFilters): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
   /** Trending recipes for the discover rail, backed by `GET /recipes/trending`. */
   listTrendingRecipes(limit?: number): Promise<Result<RecipeSummaryEntity[], Failure>>;
-  listMyRecipes(page?: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
+  listMyRecipes(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
+  /** Stores a copy of each recipe this device has none of, one request at a time; stops quietly at the first that fails. */
+  keepOffline(ids: readonly string[]): Promise<void>;
   getRecipe(id: string): Promise<Result<RecipeDetail, Failure>>;
   createRecipe(
     input: CreateRecipeInput,

@@ -39,8 +39,9 @@ import { createAppAttestor } from '@infrastructure/integrity/create-app-attestor
 import { IS_DEV_BUILD } from '@infrastructure/constants/app-variant';
 import { kvStore } from '@infrastructure/storage/kv-store';
 import { secureKvStore } from '@infrastructure/storage/secure-kv-store';
+import { RecipeCopyStore } from '@infrastructure/recipes/offline/recipe-copy-store';
 import { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';
-import { FEED_FIRST_PAGE_STORAGE_KEY, SAVED_FIRST_PAGE_STORAGE_KEY, SHOPPING_FIRST_PAGE_STORAGE_KEY } from '@infrastructure/constants/storage';
+import { FEED_FIRST_PAGE_STORAGE_KEY, RECIPE_COPIES_STORAGE_KEY, SAVED_FIRST_PAGE_STORAGE_KEY, SHOPPING_FIRST_PAGE_STORAGE_KEY } from '@infrastructure/constants/storage';
 import { NotificationService } from '@infrastructure/notifications/notification-service';
 import { AlarmAudioService } from '@infrastructure/audio/alarm-audio-service';
 import { AdsService } from '@infrastructure/ads/ads-service';
@@ -175,7 +176,9 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
   container.register(TOKENS.AccountRepository, () => new AccountRepository(http, storage));
   container.register(TOKENS.CreatorClaimRepository, () => new CreatorClaimRepository(http, storage));
   container.register(TOKENS.DeviceRepository, () => new DeviceRepository(http));
-  container.register(TOKENS.RecipeRepository, () => new RecipeRepository(http, new FirstPageCache(kvStore, FEED_FIRST_PAGE_STORAGE_KEY)));
+  // Not on the web: the page itself needs a connection, and a shared browser should keep no recipes.
+  const recipeCopies = devicePlatform === DevicePlatform.Web ? undefined : new RecipeCopyStore(kvStore, RECIPE_COPIES_STORAGE_KEY);
+  container.register(TOKENS.RecipeRepository, () => new RecipeRepository(http, new FirstPageCache(kvStore, FEED_FIRST_PAGE_STORAGE_KEY), recipeCopies));
   container.register(TOKENS.TaxonomyRepository, () => new TaxonomyRepository(http));
   container.register(TOKENS.RecipeDraftRepository, () => new RecipeDraftRepository(http));
   container.register(TOKENS.FavoritesRepository, () => new FavoritesRepository(http, new FirstPageCache(kvStore, SAVED_FIRST_PAGE_STORAGE_KEY)));

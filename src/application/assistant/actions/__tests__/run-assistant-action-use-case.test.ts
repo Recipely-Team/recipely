@@ -46,4 +46,13 @@ describe('RunAssistantActionUseCase edge answers', () => {
 
     expect(!ran.ok && ran.failure.message).toBe(DiagnosticMessage.assistant.actionFailed(''));
   });
+
+  it('writes no line for an action the transcript has no name for', async () => {
+    const registry = new AssistantActionRegistry();
+    registry.run = async () => ({ ok: true });
+
+    const ran = await new RunAssistantActionUseCase(registry).execute({ name: 'notInThisVersion' });
+
+    expect(ran).toEqual({ ok: true, value: null });
+  });
 });

@@ -5,7 +5,7 @@ import { RecipelyLogo } from '@presentation/base/widgets/brand/recipely-logo';
 import { TabAppBar } from '@presentation/base/widgets/navigation/tab-app-bar';
 import { ShoppingCartButton } from '@presentation/base/widgets/navigation/shopping-cart-button';
 import { NotificationsBellButton } from '@presentation/base/widgets/navigation/notifications-bell-button';
-import { SearchBar } from '@presentation/app/recipes/items/filters/search-bar';
+import { SearchBar } from '@presentation/base/widgets/inputs/search-bar';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, iconSizes, layoutSizes, zIndices } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';

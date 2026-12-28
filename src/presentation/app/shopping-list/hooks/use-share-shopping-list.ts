@@ -5,6 +5,7 @@ import { ValueConstants } from '@core/constants';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { shoppingShareText } from '@presentation/app/shopping-list/model/shopping-share-text';
+import { shoppingSections } from '@presentation/app/shopping-list/model/shopping-sections';
 import { useTranslations } from '@presentation/i18n';
 
 /**
@@ -22,10 +23,9 @@ export const useShareShoppingList = (items: readonly ShoppingItemEntity[]): (() 
   return useCallback((): boolean => {
     if (items.length === ValueConstants.zero) return false;
     const copy = t.shopping;
-    const message = shoppingShareText(items, {
+    const sections = shoppingSections(items, { aisles: t.mealPlan.aisles, completed: copy.completed });
+    const message = shoppingShareText(sections, {
       title: copy.title,
-      toBuy: copy.toBuy,
-      completed: copy.completed,
       decimalMark: t.recipes.portions.decimalMark,
     });
     void Share.share({ message, title: copy.title }).catch(async () => {

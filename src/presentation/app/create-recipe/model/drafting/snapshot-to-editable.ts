@@ -82,5 +82,9 @@ export const snapshotToEditable = (snapshot: DraftRecipeSnapshot): EditableRecip
         : base.instructions,
     media,
     tips: [...(snapshot.tips ?? [])],
+    stepMap:
+      snapshot.stepIngredients === undefined
+        ? null
+        : { ingredients: snapshot.ingredients ?? [], instructions: snapshot.instructions ?? [], byStep: snapshot.stepIngredients },
   };
 };

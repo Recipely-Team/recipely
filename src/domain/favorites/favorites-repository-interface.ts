@@ -29,5 +29,5 @@ export interface FavoritesRepositoryInterface {
    * directly, so it no longer depends on the discover feed having the same
    * recipes in its currently-loaded (searched, filtered, sorted) page.
    */
-  listFavorites(page?: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
+  listFavorites(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
 }

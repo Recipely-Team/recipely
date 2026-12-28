@@ -1,0 +1,63 @@
+import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
+import { isObject } from '@core/guards/type-guards';
+import type { RecipeDto } from '@infrastructure/recipes/dtos/recipe-dto';
+
+const isCopy = (copy: unknown): copy is RecipeDto => isObject(copy) && typeof copy['id'] === 'string';
+
+/** About 4 KB a recipe: the whole slot stays under half a megabyte. */
+const MAX_COPIES = 100;
+
+/**
+ * The recipes this device can open without a connection, as the API sent them:
+ * the last ones opened, and the saved ones fetched ahead.
+ *
+ * @remarks
+ * - **One slot for all of them**, so sign-out removes every copy with one key
+ *   (`USER_SCOPED_STORAGE_KEYS`) — private recipes are among them.
+ * - **Newest last**; past the limit the oldest go.
+ * - **Writes queue**, because each one reads the slot, changes it and writes it back.
+ * - **Best effort**: a storage failure costs the copy, never the recipe on screen.
+ */
+export class RecipeCopyStore {
+  private queue: Promise<void> = Promise.resolve();
+
+  constructor(
+    private readonly store: KeyValueStoreInterface,
+    private readonly storageKey: string,
+  ) {}
+
+  async find(id: string): Promise<RecipeDto | null> {
+    return (await this.read()).find((copy) => copy.id === id) ?? null;
+  }
+
+  async missing(ids: readonly string[]): Promise<string[]> {
+    const held = new Set((await this.read()).map((copy) => copy.id));
+    return ids.filter((id) => !held.has(id));
+  }
+
+  save(dto: RecipeDto): Promise<void> {
+    return this.change((copies) => [...copies.filter((copy) => copy.id !== dto.id), dto].slice(-MAX_COPIES));
+  }
+
+  drop(id: string): Promise<void> {
+    return this.change((copies) => copies.filter((copy) => copy.id !== id));
+  }
+
+  private change(next: (copies: readonly RecipeDto[]) => readonly RecipeDto[]): Promise<void> {
+    this.queue = this.queue.then(async () => {
+      await this.store.setItem(this.storageKey, JSON.stringify(next(await this.read())));
+    });
+    return this.queue;
+  }
+
+  private async read(): Promise<readonly RecipeDto[]> {
+    const read = await this.store.getItem(this.storageKey);
+    if (!read.ok || read.value === null) return [];
+    try {
+      const stored: unknown = JSON.parse(read.value);
+      return Array.isArray(stored) ? stored.filter(isCopy) : [];
+    } catch {
+      return [];
+    }
+  }
+}

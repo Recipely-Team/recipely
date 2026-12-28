@@ -22,6 +22,7 @@ import { toOwnerStatus } from '@domain/recipes/publishing/to-owner-status';
 import type { PublishOutcome } from '@domain/recipes/publishing/publish-outcome';
 import type { CoverRemoval } from '@domain/recipes/publishing/cover-removal';
 import { MediaType } from '@domain/recipes/media/media-type';
+import { guessStepIngredients } from '@domain/recipes/steps/guess-step-ingredients';
 import { RecipeLimits } from '@domain/recipes/recipe-limits';
 import { isBlank } from '@core/guards/type-guards';
 
@@ -145,6 +146,14 @@ export class RecipeEntity extends BaseEntity<RecipeEntityProps> {
 
   get tips(): string[] {
     return this.props.tips;
+  }
+  /** The step map as the server sent it, or `null`; `ingredientsByStep` always has an answer. */
+  get stepIngredients(): readonly (readonly number[])[] | null {
+    return this.props.stepIngredients ?? null;
+  }
+  /** For each step, the positions in `ingredients` of what it adds: the model's map, else what the text plainly names. */
+  ingredientsByStep(): readonly (readonly number[])[] {
+    return this.props.stepIngredients ?? guessStepIngredients(this.props.ingredients, this.props.instructions);
   }
   get ownerId(): string {
     return this.props.ownerId;

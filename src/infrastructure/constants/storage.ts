@@ -69,6 +69,8 @@ export const FEED_FIRST_PAGE_STORAGE_KEY = 'recipely.feedFirstPage.v1';
 export const SHOPPING_FIRST_PAGE_STORAGE_KEY = 'recipely.shoppingFirstPage.v1';
 /** The signed-in user's last saved-recipes first page, for opening it offline. */
 export const SAVED_FIRST_PAGE_STORAGE_KEY = 'recipely.savedFirstPage.v1';
+/** Whole recipes this device can open offline: the last ones opened and the saved ones. */
+export const RECIPE_COPIES_STORAGE_KEY = 'recipely.recipeCopies.v1';
 
 /** Persisted copies of one account's data; `SecureTokenStorage.clear()` removes them at sign-out. */
-export const USER_SCOPED_STORAGE_KEYS: readonly string[] = [SHOPPING_FIRST_PAGE_STORAGE_KEY, SAVED_FIRST_PAGE_STORAGE_KEY];
+export const USER_SCOPED_STORAGE_KEYS: readonly string[] = [SHOPPING_FIRST_PAGE_STORAGE_KEY, SAVED_FIRST_PAGE_STORAGE_KEY, RECIPE_COPIES_STORAGE_KEY];

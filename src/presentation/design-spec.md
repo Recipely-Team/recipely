@@ -3705,3 +3705,25 @@ No new tokens.
 - Phone: render it inside `RecipeSteps` after the instructions list, before the owner actions. Web: in `web-recipe-detail.tsx` after the Instructions section. Create: after the steps `EditableItemsSection` in `recipe-preview-editor.tsx`. Proposal: `tips` as a `RecipeChangeKind.List` field in `diff-editable-recipes.ts`.
 - New copy (14 locales): `recipes.tips` (EN "Tips", TR "Püf noktaları"), `createRecipe.tipsNote` (EN "Written by the AI. Refining the recipe rewrites them.", TR "Yapay zekâ yazdı. Tarifi değiştirdiğinde bunlar da yenilenir."), `createRecipe.changeFields.tips` (EN "Tips", TR "Püf noktaları").
 - Data: `tips: readonly string[]` on the recipe read model and on `EditableRecipe` (ts-developer).
+
+## Find and cook (2026-12-28)
+What a cooking step uses, search inside the viewer's own lists, and the shopping list by aisle. Three
+changes on existing screens, no new route.
+
+Source: the prototype's `Board · Find and Cook.html` (version `1798467154-dcfc`; light/dark × English/Türkçe
+× the four palettes, web, ×2.0 and ×3.1 text) and `project/specs/find-and-cook-rn-spec.md`, which is the
+build input. The shared prototype component is `src/find-and-cook.jsx`.
+
+### Decisions
+- **"For this step" sits between the step's text and its timer**, read-only. Ticking off stays on the recipe page: two places to tick one list drift apart.
+- **No card when nobody knows.** The AI says which ingredients a step adds; for other recipes the text is read, and an ingredient that could be two lines is left out. No amount is better than another ingredient's.
+- **Search is under the tabs, not in the header.** The header's field searches every recipe; this one stays inside the list below it, and its placeholder says what it matches ("Search by name or ingredient").
+- **Not on Drafts and not over an empty list.** There is nothing to find.
+- **The tab counts do not change while searching.** They count the lists.
+- **Aisles replace "To buy"**, in the meal plan's order. Completed stays one section.
+
+### Layout and tokens
+- Card: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding, `spacing.sm` between rows. Amount chip as on the recipe page's ingredient card. At large text the name wraps under its amount (`flexWrap`).
+- Field: the feed's `SearchBar`, now in `base/widgets/inputs/`; `layoutSizes.maxContentLg` wide on an expanded width.
+- Every pair is one the recipe page already uses; measured on the board at 4.5:1 or more in all palettes.
+

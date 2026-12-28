@@ -47,6 +47,7 @@ export const useCookMode = (): UseCookModeResult => {
   const load = useStore(recipeDetailStore, (s) => s.load);
   const [isIngredientsOpen, setIngredientsOpen] = useState(false);
 
+  const usesByStep = (recipe?.ingredientsByStep() ?? NONE).map((uses) => uses.flatMap((at) => portions.ingredients[at] ?? []));
   const currentStep = steps[navigation.index] ?? CharConstants.empty;
 
   const onExit = useCallback(() => {
@@ -81,6 +82,7 @@ export const useCookMode = (): UseCookModeResult => {
     navigation,
     completedSteps,
     currentStep,
+    usesByStep,
     stepMinutes: currentStep.length > ValueConstants.zero ? stepDurationMinutes(currentStep) : null,
     onToggleStep: useCallback((index: number) => toggleStep(recipeId, index), [toggleStep, recipeId]),
     onNext,

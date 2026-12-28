@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import type { Failure } from '@core/failure';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { TabType } from '@presentation/app/my-recipes/model/tab-type';
@@ -18,8 +19,9 @@ interface UseMyRecipesRefreshResult {
  * Pull-to-refresh for the My-Recipes screen: re-fetches exactly what the active
  * tab renders. Each of the four tabs owns one store load, and only the active
  * tab's runs — pulling on Drafts must not re-request the saved and liked grids.
+ * While a search is on screen, the search is what runs again.
  */
-export const useMyRecipesRefresh = (tab: TabType): UseMyRecipesRefreshResult => {
+export const useMyRecipesRefresh = (tab: TabType, refreshSearch: (() => Promise<Failure | null>) | null = null): UseMyRecipesRefreshResult => {
   const { savedRecipesStore, likedRecipesStore, myRecipesStore, draftsStore } = useStores();
 
   // Only a user pull drives RefreshControl (a programmatic refreshing jumps the iOS scroll).
@@ -39,7 +41,10 @@ export const useMyRecipesRefresh = (tab: TabType): UseMyRecipesRefreshResult => 
   const onRefresh = useCallback((): void => {
     setIsRefreshing(true);
     const refreshTab = async (): Promise<void> => {
-      if (tab === TabType.Saved) {
+      if (refreshSearch !== null) {
+        const failure = await refreshSearch();
+        if (failure !== null) showErrorToast(failure);
+      } else if (tab === TabType.Saved) {
         await refreshSaved();
       } else if (tab === TabType.Liked) {
         await refreshLiked();
@@ -55,7 +60,7 @@ export const useMyRecipesRefresh = (tab: TabType): UseMyRecipesRefreshResult => 
     void refreshTab()
       .catch(() => undefined)
       .finally(() => setIsRefreshing(false));
-  }, [tab, refreshSaved, refreshLiked, myRecipesStore, draftsStore]);
+  }, [tab, refreshSearch, refreshSaved, refreshLiked, myRecipesStore, draftsStore]);
 
   return { isRefreshing, onRefresh };
 };

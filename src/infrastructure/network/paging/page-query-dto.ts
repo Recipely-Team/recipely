@@ -12,4 +12,6 @@ export interface PageQueryDto {
   /** 1-based, as the API counts. */
   page: number;
   pageSize: number;
+  /** Matched against recipe names and ingredients. */
+  search?: string;
 }

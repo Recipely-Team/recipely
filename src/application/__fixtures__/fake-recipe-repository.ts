@@ -58,6 +58,13 @@ export class FakeRecipeRepository implements RecipeRepositoryInterface {
     );
   }
 
+  readonly keptOffline: string[] = [];
+
+  keepOffline(ids: readonly string[]): Promise<void> {
+    this.keptOffline.push(...ids);
+    return Promise.resolve();
+  }
+
   listMyRecipes(_page?: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
     return Promise.resolve(
       this.config.listMyRecipesResult ??

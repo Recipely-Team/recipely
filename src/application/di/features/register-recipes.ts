@@ -35,6 +35,8 @@ import { configureRecipeDetailStore } from '@application/recipes/detail/recipe-d
 import { configureSavedRecipesStore } from '@application/recipes/saved/saved-recipes-store';
 import { configureRecipeAuthoringStore } from '@application/recipes/create/recipe-authoring-store';
 import { configureMyRecipesStore } from '@application/recipes/my-recipes/my-recipes-store';
+import { KeepSavedRecipesOfflineUseCase } from '@application/recipes/saved/keep-saved-recipes-offline-use-case';
+import { StoreStatus } from '@application/store/store-status';
 import { configureFavoritesStore } from '@application/favorites/favorites-store';
 
 /**
@@ -44,6 +46,7 @@ import { configureFavoritesStore } from '@application/favorites/favorites-store'
  * @remarks
  * - **Order:** `recipeListStore` and `recipeDetailStore` are built before the stores that
  *   refresh them (`recipePublishingStore`, `recipeAuthoringStore`).
+ * - **Saved recipes are fetched ahead** when the saved list lands, so they open offline.
  */
 export const registerRecipes = (
   container: Container,
@@ -87,6 +90,11 @@ export const registerRecipes = (
     recipeDetailStore,
   });
   const savedRecipesStore = configureSavedRecipesStore({ loadFavoritesUseCase });
+  const keepOffline = new KeepSavedRecipesOfflineUseCase(recipeRepo);
+  savedRecipesStore.subscribe(({ saved }, before) => {
+    if (saved === before.saved || saved.status !== StoreStatus.Loaded || saved.isLoadingMore) return;
+    void keepOffline.execute(saved.items.map((recipe) => recipe.id));
+  });
   const favoritesStore = configureFavoritesStore({
     addFavoriteUseCase: new AddFavoriteUseCase(favoritesRepo),
     removeFavoriteUseCase: new RemoveFavoriteUseCase(favoritesRepo),

@@ -62,8 +62,8 @@ export class CollectionRepository implements CollectionRepositoryInterface {
     return result.ok ? ok(undefined) : result;
   }
 
-  async listRecipes(collectionId: string, page: number, pageSize: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
-    const result = await this.http.get<PageDto<RecipeListItemDto>>(ApiRoutes.collections.recipes(collectionId), { params: toPageQuery({ page, pageSize }) });
+  async listRecipes(collectionId: string, page: number, pageSize: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
+    const result = await this.http.get<PageDto<RecipeListItemDto>>(ApiRoutes.collections.recipes(collectionId), { params: toPageQuery({ page, pageSize, search }) });
     return result.ok ? toRecipePage(result.value) : result;
   }
 }

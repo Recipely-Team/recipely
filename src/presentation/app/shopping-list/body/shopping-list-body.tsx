@@ -27,8 +27,8 @@ export interface ShoppingListBodyProps {
 }
 
 /**
- * The loaded list: the add field and the clears above, "To buy" then
- * "Completed", the next page on scroll and pull-to-refresh. A FlashList: rows
+ * The loaded list: the add field and the clears above, what is to buy aisle
+ * by aisle, then "Completed", the next page on scroll and pull-to-refresh. A FlashList: rows
  * are recycled, and `getItemType` keeps a heading's view out of an item's.
  * `renderRow` and `keyExtractor` keep their identity so the memoised rows hold.
  */

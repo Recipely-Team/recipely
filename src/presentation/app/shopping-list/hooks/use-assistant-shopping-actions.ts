@@ -16,7 +16,7 @@ import { rowAt } from '@presentation/base/hooks/assistant/args/resolving/row-at'
 
 /** What the shopping list screen lends the assistant. */
 interface AssistantShoppingActionsDeps {
-  /** Every loaded line, unchecked first — the order the user reads them in. */
+  /** Every loaded line, aisle by aisle, ticked last — the order the user reads them in. */
   items: readonly ShoppingItemEntity[];
   listState: ListStateType;
   onToggle: (item: ShoppingItemEntity) => void;

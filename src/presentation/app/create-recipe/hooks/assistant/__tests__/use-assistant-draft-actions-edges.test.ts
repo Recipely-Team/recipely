@@ -19,7 +19,7 @@ const recipe = (overrides: Partial<EditableRecipe> = {}): EditableRecipe => ({
   ingredients: ['2 yumurta', '1 su bardağı süt'],
   instructions: ['Fırını ısıt', 'Pişir'],
   media: [],
-  tips: [],
+  tips: [], stepMap: null,
   ...overrides,
 });
 

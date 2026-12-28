@@ -33,6 +33,8 @@ export interface RecipeDto {
   mealType: string[];
   /** Short cooking tips in the viewer's language; absent when the recipe has none. */
   tips?: string[];
+  /** One list per instruction: 0-based positions in `ingredients`. Absent when unknown. */
+  stepIngredients?: number[][];
   ownerId: string;
   /** Older servers omit it. */
   likeCount?: number;

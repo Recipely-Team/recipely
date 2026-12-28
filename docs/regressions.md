@@ -3233,3 +3233,11 @@ when the component also renders on the web.**
 **Root cause:** "new to this session" was a client clock compared with the server's `createdAt`, set once at store creation and never at sign-in; the list page's own load fed the banner queue; the hover flag lived on a component that never unmounted.
 
 *Guard:* `notification-banner-store.test.ts` ("first page after sign-in shows no banners", paused cases), `notifications-store.test.ts` (a first page answering after `clear()` is dropped), `notification-banner-host.test.tsx` (list route, hover after the last card). **Rule: "new since X" is decided by what this session has already seen, never by comparing a device clock with a server timestamp; a feed that renders rows itself is not a banner source.**
+
+### 2026-12-28 — signing out left the last account's cached lists on the device
+
+**Symptom:** none reported; found while adding a third cache. After sign-out on a phone, the first page of the shopping list and of the saved recipes stayed in storage, and the next account could open on them while offline.
+
+**Root cause:** the caches moved from SecureStore to MMKV (`kvStore`), and `SecureTokenStorage.clear()` went on removing their keys from SecureStore. The test for it mocked one map behind both stores, so it stayed green. The sign-out test for in-memory stores had gone blind the same way: it looked for bound zustand hooks (functions) after the stores became plain objects, and found none.
+
+*Guard:* `session-token-storage.test.ts` ("wipes every offline copy from the store the caches are written to", one map per store), `register-application.test.ts` (fails when it finds fewer than 20 resettable stores). **Rule: a test that walks a list asserts the list is not empty; when data moves store, its delete moves with it.**

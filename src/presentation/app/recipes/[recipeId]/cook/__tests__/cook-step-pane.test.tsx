@@ -14,9 +14,21 @@ jest.mock('@presentation/base/timers/timer-controls', () => ({
 const STEPS = ['Chop the onion', 'Simmer for 10 minutes', 'Serve hot'];
 
 const pane = (over: Partial<React.ComponentProps<typeof CookStepPane>> = {}) =>
-  <CookStepPane recipeId="r1" recipeName="Soup" steps={STEPS} index={0} isDone={false} onToggleDone={jest.fn()} minutes={null} onSwipe={jest.fn()} {...over} />;
+  <CookStepPane recipeId="r1" recipeName="Soup" steps={STEPS} index={0} uses={[]} isDone={false} onToggleDone={jest.fn()} minutes={null} onSwipe={jest.fn()} {...over} />;
 
 describe('CookStepPane', () => {
+  // The cook had to leave the step to look up how much flour it meant.
+  it('lists what the step adds, amount first, and reads it as one sentence', () => {
+    const { root } = renderComponent(pane({ uses: ['250 g flour', 'salt'] }));
+
+    expect(textContent(root)).toEqual(expect.arrayContaining([t().cookMode.stepUses, '250 g', 'flour', 'salt']));
+    expect(root.findAll((n) => n.props['accessibilityLabel'] === `${t().cookMode.stepUses}: 250 g flour, salt`)).not.toHaveLength(0);
+  });
+
+  it('draws no card for a step that adds nothing', () => {
+    expect(textContent(renderComponent(pane()).root)).not.toContain(t().cookMode.stepUses);
+  });
+
   it('shows the step and its place in the recipe', () => {
     const { root } = renderComponent(pane({ index: 1 }));
 
