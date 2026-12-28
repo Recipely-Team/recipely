@@ -13,6 +13,7 @@ interface MealPlanEntryOverrides {
   caloriesPerServing?: number | null;
   recipeId?: string;
   recipeName?: string;
+  addedBy?: string;
 }
 
 /** A planned meal for tests: Monday 2026-10-12 dinner, 2 servings of a 400 kcal recipe, unless told otherwise. */
@@ -28,6 +29,7 @@ export const mealPlanEntryOf = (overrides: MealPlanEntryOverrides = {}): MealPla
     servings: servings.value,
     eaten: overrides.eaten ?? false,
     foodLogEntryId: overrides.eaten === true ? 'log-1' : null,
+    ...(overrides.addedBy === undefined ? {} : { addedBy: overrides.addedBy }),
     recipe: {
       id: overrides.recipeId ?? 'recipe-1',
       name: overrides.recipeName ?? 'Mercimek çorbası',

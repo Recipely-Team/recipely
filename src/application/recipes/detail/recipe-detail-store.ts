@@ -87,7 +87,7 @@ export const configureRecipeDetailStore = (deps: RecipeDetailStoreDeps): StoreAp
         return {
           byId: {
             ...s.byId,
-            [recipe.id]: { status: StoreStatus.Loaded, recipe, likedByMe: isLikedByMe, fetchedAt },
+            [recipe.id]: { ...loaded, status: StoreStatus.Loaded, recipe, likedByMe: isLikedByMe, fetchedAt },
           },
         };
       }),

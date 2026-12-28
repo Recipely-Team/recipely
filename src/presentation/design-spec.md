@@ -3705,3 +3705,94 @@ No new tokens.
 - Phone: render it inside `RecipeSteps` after the instructions list, before the owner actions. Web: in `web-recipe-detail.tsx` after the Instructions section. Create: after the steps `EditableItemsSection` in `recipe-preview-editor.tsx`. Proposal: `tips` as a `RecipeChangeKind.List` field in `diff-editable-recipes.ts`.
 - New copy (14 locales): `recipes.tips` (EN "Tips", TR "Püf noktaları"), `createRecipe.tipsNote` (EN "Written by the AI. Refining the recipe rewrites them.", TR "Yapay zekâ yazdı. Tarifi değiştirdiğinde bunlar da yenilenir."), `createRecipe.changeFields.tips` (EN "Tips", TR "Püf noktaları").
 - Data: `tips: readonly string[]` on the recipe read model and on `EditableRecipe` (ts-developer).
+
+## Find and cook (2026-12-28)
+What a cooking step uses, search inside the viewer's own lists, and the shopping list by aisle. Three
+changes on existing screens, no new route.
+
+Source: the prototype's `Board · Find and Cook.html` (version `1798467154-dcfc`; light/dark × English/Türkçe
+× the four palettes, web, ×2.0 and ×3.1 text) and `project/specs/find-and-cook-rn-spec.md`, which is the
+build input. The shared prototype component is `src/find-and-cook.jsx`.
+
+### Decisions
+- **"For this step" sits between the step's text and its timer**, read-only. Ticking off stays on the recipe page: two places to tick one list drift apart.
+- **No card when nobody knows.** The AI says which ingredients a step adds; for other recipes the text is read, and an ingredient that could be two lines is left out. No amount is better than another ingredient's.
+- **Search is under the tabs, not in the header.** The header's field searches every recipe; this one stays inside the list below it, and its placeholder says what it matches ("Search by name or ingredient").
+- **Not on Drafts and not over an empty list.** There is nothing to find.
+- **The tab counts do not change while searching.** They count the lists.
+- **Aisles replace "To buy"**, in the meal plan's order. Completed stays one section.
+
+### Layout and tokens
+- Card: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding, `spacing.sm` between rows. Amount chip as on the recipe page's ingredient card. At large text the name wraps under its amount (`flexWrap`).
+- Field: the feed's `SearchBar`, now in `base/widgets/inputs/`; `layoutSizes.maxContentLg` wide on an expanded width.
+- Every pair is one the recipe page already uses; measured on the board at 4.5:1 or more in all palettes.
+
+
+---
+
+## Notes and diet (2026-12-28)
+A private note on any recipe, and what a recipe holds that the reader avoids, with a swap. One new route
+(`/diet`, "Allergies and diet"); the rest is on the recipe page, cook mode and Create with AI.
+
+Source: the prototype's `Board · Notes and Diet.html` (version `1798468905-fdc3`) and
+`project/specs/notes-and-diet-rn-spec.md`, which is the build input. The shared prototype component is
+`src/notes-and-diet.jsx`.
+
+### Decisions
+- **There is no "safe" state.** The app reads ingredient names and can miss one, so it says what it found, "we found nothing you avoid, but we can miss things", or that it could not check. The last two never share a sentence.
+- **The caution is in the warning itself**, not behind a link.
+- **A swap never holds something else the reader avoids.** With no such swap the line is shown without one.
+- **The choices stay on the device.** They leave it only inside an AI recipe request, and the line above Generate says so and takes them out again. The board's sentence said only "stay on this device"; the app's names the exception.
+- **A note is plain text, one per recipe and reader**, and shows its lock line everywhere it is drawn. In cook mode it is under step 1, to read only.
+- **The countdown starts near the limit**, as "Characters left: {n}": a counter on an empty note is noise.
+- **On a phone the assistant's button rests above the step buttons in cook mode.** It covered "Next step".
+
+### Layout and tokens
+- Note card: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding; `spacing.lg` above it on a phone. Empty state: a dashed outline button.
+- Warning: the same card with a `warning` border and icon; the text keeps the normal text colour, so colour is never the only sign.
+- Chips on `/diet`: at least a touch target high, a check mark beside the fill when chosen, radio role for the diet and checkbox role for foods.
+
+## Household (2026-12-28)
+Up to six people share one shopping list and one meal plan. One new route (`/household`); a strip on the shopping list
+and the plan; "Added by {name}" on lines and meals; "People eating" in "Add week to shopping list".
+
+Source: the prototype's `Board · Household.html` (version `1798470633-ab81`) and `project/specs/household-rn-spec.md`,
+which is the build input. The shared prototype component is `src/household.jsx`.
+
+### Decisions
+- **Everything stays the property of the person who added it.** Joining adds theirs, leaving takes theirs along; nobody inherits or loses a line.
+- **Opening an invite shares nothing.** The page says whose household it is and what joining means; only "Join" does it, by tap or by a spoken yes.
+- **The invite lives in the address** (`?code=`): a reload keeps the question, sign-in on the way keeps it, "Not now" removes it. A typed code goes through the same question.
+- **Every reason an invite fails reads the same**: expired, full, replaced or never real. A stranger with a guessed code learns nothing.
+- **Other people's changes arrive in silence.** While a shared list or plan is on screen the app compares a small version text every five seconds and reads the rows only when it moved. No spinner, the reader's place is kept, and it waits while the reader's own change is on its way.
+- **Planned servings are per person**, so the shopping amounts are multiplied by the people eating, first set to the size of the household.
+- **Clearing a shared list or week says it is cleared for everyone.**
+
+### Layout and tokens
+- Cards: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding. A dead invite has a `danger` border and says so in words.
+- Code: `fontSizes.title` heavy, `letterSpacings.code`, two groups of four, so it breaks at the dash at large text.
+- Strip: `minHeight: controlSizes.touchTarget`; up to three `avatarSizes.stacked` faces overlapping by `spacing.sm`, ringed in the card colour. Alone, only the shopping list offers to share.
+
+## Cooking on the lock screen (2026-12-28)
+The step in cooking mode and its timer on the lock screen, in the Dynamic Island and in Android's notification shade.
+No new route and no new widget: the phone draws the card (`modules/recipely-cooking-card`).
+
+Source: the prototype's `Board · Lock Screen.html` (version `1798480104-9b76`) and `project/specs/lock-screen-rn-spec.md`,
+which is the build input. The shared prototype component is `src/lock-screen.jsx`.
+
+### Decisions
+- **One card.** Cooking mode wins, with that recipe's own timer; otherwise the timer that ends first (`cookingCardSubject`).
+- **The buttons work without the app.** The native half keeps every step, so "Next step" moves the card even after the phone has ended the app. Cooking mode follows when it is running, and ticks the steps passed.
+- **The phone's light or dark, the palette's accent.** The card sits on the lock screen, not in the app. Weakest pair of the four palettes: `primary` on the light card 6.04, `primaryText` on `primary` 5.68.
+- **iOS cuts a card at 160 pt**, so the step's text (three lines) gives way, never the 44 pt buttons. The step number shares the recipe's line and there is no progress bar.
+- **Android uses the system's own template**, the only kind Android 16 promotes to a Live Update. After a timer ends its countdown runs on below zero until the alarm is answered.
+- **It makes no sound and asks for nothing.** The alarm and heads-ups stay separate; without notification permission Android shows no card. Its Android channel has normal importance with sound and vibration off: Android leaves a low-importance or "silent" notification off the lock screen.
+- **The app leaves the card alone until it has been opened.** A button can start the app in the background with no cooking mode open; touching the card then would take the steps away (`useCookingCardSync`).
+
+### Switching it on for iPhone
+The card is drawn by a widget extension, which Apple treats as an app of its own. Until it can be signed, `iosCard` is
+`false` in `app.json` and an iPhone build has no card. To turn it on, for `net.recipely.app` and `net.recipely.app.dev`:
+1. Register the App ID `<bundle id>.cooking-activity` (no capabilities needed).
+2. Make its App Store profile (production) and ad-hoc profile (dev).
+3. Save them, base64, as `IOS_APPSTORE_PROFILE_ACTIVITY_BASE64` and `IOS_ADHOC_PROFILE_DEV_ACTIVITY_BASE64`.
+4. Set `iosCard` to `true`. This changes the native fingerprint, so it goes with a store release.

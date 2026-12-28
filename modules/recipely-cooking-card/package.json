@@ -1,0 +1,7 @@
+{
+  "name": "recipely-cooking-card",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The cooking step and its timer on the lock screen: a Live Activity on iOS, an ongoing notification (Live Update) on Android.",
+  "main": "index.ts"
+}

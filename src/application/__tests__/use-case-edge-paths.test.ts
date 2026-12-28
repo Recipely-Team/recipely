@@ -91,7 +91,7 @@ describe('BuildPlanShoppingListUseCase', () => {
 
     const result = await new BuildPlanShoppingListUseCase(repo).execute(CalendarDate.of(2026, 12, 24));
 
-    expect(result.ok && result.value.length).toBe(1);
+    expect(result.ok && result.value.linesFor(1).length).toBe(1);
   });
 });
 

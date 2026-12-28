@@ -25,6 +25,8 @@ export interface ProfileWebSettingsProps {
   themeId: ThemeIdType;
   onSetThemeId: (themeId: ThemeIdType) => void;
   onSendFeedback: () => void;
+  onOpenHousehold: () => void;
+  onOpenDiet: () => void;
   onOpenBlocked: () => void;
   onDeleteAccount: () => void;
 }
@@ -49,6 +51,8 @@ export const ProfileWebSettings = ({
   themeId,
   onSetThemeId,
   onSendFeedback,
+  onOpenHousehold,
+  onOpenDiet,
   onOpenBlocked,
   onDeleteAccount,
 }: ProfileWebSettingsProps): React.JSX.Element => {
@@ -95,6 +99,8 @@ export const ProfileWebSettings = ({
 
       <ThemedText style={styles.heading}>{t.settings.account}</ThemedText>
       <View style={[card, styles.listCard]}>
+        <SettingsRow icon="people-outline" label={t.household.title} onPress={onOpenHousehold} />
+        <SettingsRow icon="nutrition-outline" label={t.diet.title} onPress={onOpenDiet} />
         <SettingsRow icon="person-remove-outline" label={t.blocks.title} onPress={onOpenBlocked} />
         <SettingsRow icon="trash-outline" label={t.settings.deleteAccount} destructive onPress={onDeleteAccount} />
       </View>

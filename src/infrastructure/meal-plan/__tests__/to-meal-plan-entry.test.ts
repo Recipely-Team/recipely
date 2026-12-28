@@ -13,6 +13,12 @@ describe('toMealPlanEntry', () => {
     expect(result.ok && [result.value.id, result.value.recipe.name, result.value.servings.value]).toEqual(['p1', 'Menemen', 2]);
   });
 
+  it('keeps who planned it, and reads a server that does not say', () => {
+    const named = toMealPlanEntry(entry({ addedBy: 'u2' }));
+    const unnamed = toMealPlanEntry(entry());
+    expect([named.ok && named.value.addedBy, unnamed.ok && unnamed.value.addedBy]).toEqual(['u2', null]);
+  });
+
   it.each([
     ['an impossible date', { date: '2026-02-30' }],
     ['an unknown meal slot', { meal: 'BRUNCH' }],

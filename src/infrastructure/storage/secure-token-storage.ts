@@ -1,4 +1,5 @@
 import { fail, ok } from '@core/result/result-helpers';
+import { ValueConstants } from '@core/constants';
 import { LogTag } from '@infrastructure/constants/log-tag';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { Result } from '@core/result/result';
@@ -7,6 +8,7 @@ import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';
 import type { SerializedSession } from '@infrastructure/storage/serialized-session';
+import { kvStore } from '@infrastructure/storage/kv-store';
 import { secureKvStore } from '@infrastructure/storage/secure-kv-store';
 import { optional } from '@core/guards/type-guards';
 import type { CreatorClaims } from '@domain/creators/creator-claims';
@@ -52,6 +54,8 @@ const toStoredClaims = (claims: CreatorClaims): CreatorClaimDto[] | undefined =>
 export class SecureTokenStorage {
   /** `undefined` until the first read or write; `null` once known to be signed out. */
   private cached: AuthSessionEntity | null | undefined = undefined;
+
+  private sessionsEnded: number = ValueConstants.zero;
 
   constructor(private readonly persistTokens: boolean = true) {}
 
@@ -154,13 +158,19 @@ export class SecureTokenStorage {
     return ok(sessionResult.value);
   }
 
+  /** How many sessions ended since the app started; a write begun under another number belongs to somebody gone. */
+  endedSessions(): number {
+    return this.sessionsEnded;
+  }
+
   async clear(): Promise<Result<void, Failure>> {
+    this.sessionsEnded += ValueConstants.one;
     this.cached = null;
     try {
       await secureKvStore.removeItem(SESSION_STORAGE_KEY);
       await secureKvStore.removeItem(LEGACY_SESSION_STORAGE_KEY);
       await secureKvStore.removeItem(SIGNED_IN_MARKER_STORAGE_KEY);
-      for (const key of USER_SCOPED_STORAGE_KEYS) await secureKvStore.removeItem(key);
+      for (const key of USER_SCOPED_STORAGE_KEYS) await kvStore.removeItem(key);
       return ok(undefined);
     } catch (error: unknown) {
       return fail(new UnknownFailure(DiagnosticMessage.storage.clearFailed, error));

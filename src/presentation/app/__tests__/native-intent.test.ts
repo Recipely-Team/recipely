@@ -27,6 +27,10 @@ describe('redirectSystemPath', () => {
     expect(PendingOsIntent.take()).toBeNull();
   });
 
+  it('sends a tap on the lock-screen card to cooking mode at its step', () => {
+    expect(redirectSystemPath({ path: 'recipely:///cooking/abc?step=3', initial: true })).toBe('/recipes/abc/cook?step=3');
+  });
+
   it('leaves an ordinary link for the router to match', () => {
     expect(redirectSystemPath({ path: '/recipes/abc', initial: true })).toBe('/recipes/abc');
   });
@@ -49,5 +53,9 @@ describe('redirectSystemPath', () => {
     });
 
     expect(redirectSystemPath({ path: '/profile', initial: false })).toBe('/profile');
+  });
+
+  it('opens the app on a broken lock-screen card link instead of stopping it', () => {
+    expect(redirectSystemPath({ path: 'recipely://cooking/%', initial: false })).toBe('recipely://cooking/%');
   });
 });

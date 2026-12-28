@@ -1,6 +1,4 @@
 import { ListState } from '@presentation/base/hooks/assistant/args/describing/list-state';
-import { useMyRecipesTabDefs } from '@presentation/app/my-recipes/hooks/use-my-recipes-tab-defs';
-import { useMyRecipesPaging } from '@presentation/app/my-recipes/hooks/use-my-recipes-paging';
 import { useCallback, useMemo } from 'react';
 import { StoreStatus } from '@application/store/store-status';
 import { StyleSheet, View } from 'react-native';
@@ -19,8 +17,9 @@ import { MyRecipesList } from '@presentation/app/my-recipes/body/my-recipes-list
 import { CollectionStrip } from '@presentation/app/my-recipes/body/collection-strip';
 import { useMyRecipesTab } from '@presentation/app/my-recipes/hooks/use-my-recipes-tab';
 import { useMyRecipesAssistant } from '@presentation/app/my-recipes/hooks/use-my-recipes-assistant';
-import { useMyRecipesRefresh } from '@presentation/app/my-recipes/hooks/use-my-recipes-refresh';
-import { useMyRecipesLists } from '@presentation/app/my-recipes/hooks/use-my-recipes-lists';
+import { useMyRecipesShownList } from '@presentation/app/my-recipes/hooks/use-my-recipes-shown-list';
+import { ListSearchBar } from '@presentation/base/widgets/lists/list-search-bar';
+import { NoListMatches } from '@presentation/base/widgets/lists/no-list-matches';
 import { gridColumnsFor } from '@presentation/app/my-recipes/model/grid-columns-for';
 import { isFirstLoad } from '@presentation/app/my-recipes/model/is-first-load';
 import { useReportFailure } from '@presentation/base/errors/use-report-failure';
@@ -37,31 +36,13 @@ export const MyRecipesScreen = (): React.JSX.Element => {
   const router = useRouter();
   const colors = useTheme().colors;
   const { hasTopNavigation, isExpanded, width } = useLayout();
-  const { draftsStore } = useStores();
+  const { draftsStore, savedRecipesStore } = useStores();
   const { toggleSave } = useSaveRecipe();
-  const {
-    savedListState, likedListState, createdListState, draftsListState,
-    savedRecipes, likedRecipes, createdRecipes, drafts, loadMoreDrafts,
-  } = useMyRecipesLists();
-
   const [tab, setTab] = useMyRecipesTab();
-  const { totals, itemsFooter, onItemsEndReached } = useMyRecipesPaging(tab);
-  const { isRefreshing, onRefresh } = useMyRecipesRefresh(tab);
+  const { search, drafts, draftsListState, items, state: activeState, isRefreshing, onRefresh, ...shown } = useMyRecipesShownList(tab);
 
   const gridColumns = useMemo(() => gridColumnsFor(isExpanded, width), [isExpanded, width]);
 
-  const items =
-    tab === TabType.Saved ? savedRecipes : tab === TabType.Liked ? likedRecipes : createdRecipes;
-
-  // Each tab owns its load, so skeleton and error read the shown tab.
-  const activeState =
-    tab === TabType.Saved
-      ? savedListState
-      : tab === TabType.Liked
-        ? likedListState
-        : tab === TabType.Created
-          ? createdListState
-          : draftsListState;
   const activeCount = tab === TabType.Drafts ? drafts.length : items.length;
   const isTabFirstLoad = isFirstLoad(activeState.status, activeCount);
   // Trustworthy rows vs. finished waiting: a failed load ends the wait but is not an answer.
@@ -76,12 +57,15 @@ export const MyRecipesScreen = (): React.JSX.Element => {
   const loadFailure = activeState.status === StoreStatus.Error ? activeState.failure : null;
   useReportFailure(loadFailure, 'MyRecipesScreen');
 
-  const draftsTotal = draftsListState.status === StoreStatus.Loaded ? draftsListState.total : drafts.length;
-  const loadedCounts = { saved: savedRecipes.length, liked: likedRecipes.length, created: createdRecipes.length };
-  const tabDefs = useMyRecipesTabDefs(loadedCounts, draftsTotal, totals);
-
   // Stable handlers, so the list's memoised rows and `renderItem` hold across renders.
   const openRecipe = useCallback((id: string): void => router.push(RoutePaths.recipeDetail(id) as Href), [router]);
+
+  const { drop } = search;
+  const onToggleSave = (recipeId: string): void =>
+    void toggleSave(recipeId).then(() => {
+      // The saved list drops an unsaved row itself; its search is a separate list.
+      if (tab === TabType.Saved && !savedRecipesStore.getState().savedIds.has(recipeId)) drop(recipeId);
+    });
 
   const openCreate = (): void => router.push(RoutePaths.createRecipe);
 
@@ -131,11 +115,13 @@ export const MyRecipesScreen = (): React.JSX.Element => {
 
           {hasTopNavigation ? (
             <View style={styles.webTabsWrap}>
-              <WebMyRecipesTabs tabs={tabDefs} active={tab} onChange={setTab} />
+              <WebMyRecipesTabs tabs={shown.tabDefs} active={tab} onChange={setTab} />
             </View>
           ) : (
-            <MyRecipesTabs tabs={tabDefs} active={tab} onChange={setTab} />
+            <MyRecipesTabs tabs={shown.tabDefs} active={tab} onChange={setTab} />
           )}
+
+          {shown.isSearchOffered ? <ListSearchBar value={search.text} onChangeText={search.onChangeText} /> : null}
 
           <MyRecipesList
             tab={tab}
@@ -143,15 +129,15 @@ export const MyRecipesScreen = (): React.JSX.Element => {
             items={items}
             gridColumns={gridColumns}
             isExpanded={isExpanded}
-            onToggleSave={(recipeId) => void toggleSave(recipeId)}
+            onToggleSave={onToggleSave}
             onOpenRecipe={openRecipe}
             onOpenDraft={openDraft}
             onDeleteDraft={assistant.requestDraftDelete}
             isFirstLoad={isTabFirstLoad}
             loadFailure={loadFailure}
-            onDraftsEndReached={() => void loadMoreDrafts()}
-            onItemsEndReached={onItemsEndReached}
-            {...itemsFooter}
+            onDraftsEndReached={() => void shown.loadMoreDrafts()}
+            onItemsEndReached={shown.onItemsEndReached}
+            {...shown.itemsFooter}
             isLoadingMoreDrafts={
               draftsListState.status === StoreStatus.Loaded && draftsListState.isLoadingMore
             }
@@ -161,7 +147,8 @@ export const MyRecipesScreen = (): React.JSX.Element => {
             onCreate={openCreate}
             onRefresh={onRefresh}
             scrollable={assistant.scrollable}
-            header={tab === TabType.Saved ? <CollectionStrip isExpanded={isExpanded} /> : null}
+            header={tab === TabType.Saved && !search.isSearching ? <CollectionStrip isExpanded={isExpanded} /> : null}
+            noMatches={search.isSearching ? <NoListMatches term={search.term} onClear={search.onClear} /> : null}
           />
         </ResponsiveContainer>
       </ScreenContainer>

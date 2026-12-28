@@ -28,6 +28,8 @@ export interface CollectionGridProps {
   onLoadMore: () => void;
   onRefresh: () => void;
   onBrowse: () => void;
+  /** Shown for an empty grid while searching, instead of "nothing here yet". */
+  noMatches: React.JSX.Element | null;
 }
 
 const idKey = (recipe: RecipeSummaryEntity): string => recipe.id;
@@ -56,7 +58,7 @@ export const CollectionGrid = (props: CollectionGridProps): React.JSX.Element =>
   if (recipes.length === ValueConstants.zero) {
     return (
       <ScrollView {...props.scrollable} style={styles.list} contentContainerStyle={styles.grow} refreshControl={refreshControl}>
-        {isLoadingFirst ? <FeedFooter isLoadingMore failure={null} onRetry={props.onRefresh} /> : <CollectionEmpty onBrowse={props.onBrowse} />}
+        {isLoadingFirst ? <FeedFooter isLoadingMore failure={null} onRetry={props.onRefresh} /> : (props.noMatches ?? <CollectionEmpty onBrowse={props.onBrowse} />)}
       </ScrollView>
     );
   }

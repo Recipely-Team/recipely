@@ -27,6 +27,7 @@ type PageFetch<T> = (page: number) => Promise<Result<Page<T>, Failure>>;
  *   query, shelf or group.
  * - **`refresh` re-reads without a spinner**: a loaded list stays on screen
  *   while it fetches and keeps its rows when the fetch fails.
+ * - **`reread` is a refresh that keeps the reader's place**, for somebody else's change.
  * - **`removeItem` / `upsertItem` / `rewriteItems` edit a loaded list in place**, keeping
  *   `total` in step (never below zero); before a list loads they do nothing.
  * - **A next page after removals re-reads from the shifted offset**: each
@@ -101,6 +102,24 @@ export class PagedListLoader<T> {
     }
     if (latest.status === StoreStatus.Loaded) this.write({ ...latest, isLoadingMore: false });
     return result.failure;
+  }
+
+  /**
+   * Every page already loaded, read again where the reader stands. Answers whether it landed: not when
+   * a page failed, `canLand` says no, or the list changed meanwhile, which would put an old row back.
+   */
+  async reread(canLand: () => boolean): Promise<boolean> {
+    const current = this.read();
+    const fetchPage = this.fetchPage;
+    if (fetchPage === null || current.status !== StoreStatus.Loaded || current.isLoadingMore || !canLand()) return false;
+    const pages = await Promise.all(Array.from({ length: current.page }, (_, index) => fetchPage(FIRST_PAGE + index)));
+    if (this.read() !== current || !canLand()) return false;
+    const landed = pages.flatMap((page) => (page.ok ? [page.value] : []));
+    const [first, ...rest] = landed;
+    if (first === undefined || landed.length < pages.length) return false;
+    this.landed(first);
+    this.write(rest.reduce((list, page) => appendedList(list, page, this.keyOf), loadedList(first)));
+    return true;
   }
 
   removeItem(key: string): void {

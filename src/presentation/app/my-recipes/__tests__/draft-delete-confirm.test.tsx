@@ -25,6 +25,7 @@ jest.mock('@presentation/base/hooks/recipes/use-save-recipe', () => ({
 
 import { act } from 'react-test-renderer';
 import { create } from 'zustand';
+import { recipeListSearchStoreOf } from '@application/__fixtures__/recipe-list-search-store-of';
 import { StoreStatus } from '@application/store/store-status';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
@@ -46,6 +47,7 @@ const renderScreen = () => {
     authStore: authStoreOf(null),
     likesStore: create(() => ({ byRecipe: {}, setLiked: jest.fn() })),
     favoritesStore: create(() => ({ addFavorite: jest.fn(), removeFavorite: jest.fn() })),
+    recipeListSearchStore: recipeListSearchStoreOf(),
     savedRecipesStore: create(() => ({ saved: idle, savedIds: new Set<string>(), loadSaved: jest.fn() })),
     likedRecipesStore: create(() => ({ liked: idle, loadLiked: jest.fn() })),
     myRecipesStore: create(() => ({ mine: idle, loadMine: jest.fn() })),

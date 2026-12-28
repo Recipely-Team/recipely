@@ -6,10 +6,12 @@ import type { StoreApi } from 'zustand/vanilla';
 import type { LoadFavoritesUseCase } from '@application/favorites/load-favorites-use-case';
 import type { AuthStore } from '@application/auth/auth-store-contract';
 import type { CommentsStore } from '@application/comments/comments-store-contract';
+import type { HouseholdStore } from '@application/households/household-store-contract';
 import type { BlocksStore } from '@application/blocks/blocks-store-contract';
 import type { CollectionsStore } from '@application/collections/list/collections-store-contract';
 import type { SaveToStore } from '@application/collections/filing/save-to-store-contract';
 import type { CollectionPageStore } from '@application/collections/page/collection-page-store-contract';
+import type { RecipeListSearchStore } from '@application/recipes/list-search/recipe-list-search-store-contract';
 import type { CookedPhotosStore } from '@application/cooked-photos/cooked-photos-store-contract';
 import type { MyRecipesStore } from '@application/recipes/my-recipes/my-recipes-store-contract';
 import type { RecipeAuthoringStore } from '@application/recipes/create/recipe-authoring-store-contract';
@@ -41,6 +43,7 @@ import type { StepProgressStore } from '@application/recipes/cooking/step-progre
 import type { PortionChoiceStore } from '@application/recipes/cooking/portion-choice-store-contract';
 import type { NotificationBannerStore } from '@application/notifications/banner/notification-banner-store-contract';
 import type { NotificationsStore } from '@application/notifications/notifications-store-contract';
+import type { RecipeNoteStore } from '@application/recipes/notes/recipe-note-store-contract';
 import type { RecipeDetailStore } from '@application/recipes/detail/recipe-detail-store-contract';
 import type { RecipePublishingStore } from '@application/recipes/publishing/recipe-publishing-store-contract';
 import type { RecipeListStore } from '@application/recipes/list/recipe-list-store-contract';
@@ -73,6 +76,8 @@ export interface ApplicationStores {
   recipeListStore: StoreApi<RecipeListStore>;
   trendingRecipesStore: StoreApi<TrendingRecipesStore>;
   recipeDetailStore: StoreApi<RecipeDetailStore>;
+  /** The viewer's private notes changed in this session. User-scoped. */
+  recipeNoteStore: StoreApi<RecipeNoteStore>;
   /** Publish, take back and edit a recipe the user owns. */
   recipePublishingStore: StoreApi<RecipePublishingStore>;
   savedRecipesStore: StoreApi<SavedRecipesStore>;
@@ -90,9 +95,13 @@ export interface ApplicationStores {
   cookedPhotosStore: StoreApi<CookedPhotosStore>;
   /** The people the viewer blocked. User-scoped. */
   blocksStore: StoreApi<BlocksStore>;
+  /** Who shares the viewer's shopping list and meal plan. User-scoped. */
+  householdStore: StoreApi<HouseholdStore>;
   collectionsStore: StoreApi<CollectionsStore>;
   saveToStore: StoreApi<SaveToStore>;
   collectionPageStore: StoreApi<CollectionPageStore>;
+  /** A search inside Saved, Liked, Created or a collection. User-scoped. */
+  recipeListSearchStore: StoreApi<RecipeListSearchStore>;
   likesStore: StoreApi<LikesStore>;
   /** Ticked instruction steps per recipe, shared by the recipe page and cook mode. */
   stepProgressStore: StoreApi<StepProgressStore>;

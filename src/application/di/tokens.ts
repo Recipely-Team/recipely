@@ -25,6 +25,7 @@ export const TOKENS = {
   InstagramRepository: Symbol.for('InstagramRepository'),
   CommentRepository: Symbol.for('CommentRepository'),
   CookedPhotoRepository: Symbol.for('CookedPhotoRepository'),
+  HouseholdRepository: Symbol.for('HouseholdRepository'),
   BlockRepository: Symbol.for('BlockRepository'),
   CollectionRepository: Symbol.for('CollectionRepository'),
   LikeRepository: Symbol.for('LikeRepository'),
@@ -61,4 +62,5 @@ export const TOKENS = {
   AssistantMessenger: Symbol.for('AssistantMessenger'),
   OsAssistant: Symbol.for('OsAssistant'),
   WindowPosture: Symbol.for('WindowPosture'),
+  CookingCard: Symbol.for('CookingCard'),
 } as const;

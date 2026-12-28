@@ -21,6 +21,7 @@ jest.mock('@presentation/app/create-recipe/hooks/session/use-create-exit', () =>
 import { useState } from 'react';
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
+import { dietStore } from '@application/diet/diet-store';
 import { NetworkFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import type { ApplicationStores } from '@application/di/application-stores';
@@ -53,6 +54,8 @@ const mount = (generateState: unknown = { status: StoreStatus.Idle }, latestDraf
 };
 
 describe('useRecipeGeneration wiring', () => {
+  // A request waits for the stored diet; read it once here so the request leaves on the press.
+  beforeAll(() => dietStore.getState().hydrate());
   beforeEach(() => jest.clearAllMocks());
 
   it('does not call the AI for an empty or blank prompt', () => {
@@ -83,7 +86,7 @@ describe('useRecipeGeneration wiring', () => {
   it('returns to the prompt without an error when the store ended in neither success nor failure', async () => {
     const { hook, settle } = mount({ status: StoreStatus.Idle });
     act(() => hook.current.onChangePrompt('mercimek'));
-    act(() => hook.current.onGenerate());
+    await act(async () => hook.current.onGenerate());
 
     await act(async () => settle.resolve());
 
@@ -96,13 +99,13 @@ describe('useRecipeGeneration wiring', () => {
     const { hook, authoring, settle } = mount();
     expect(hook.current.canRegenerate).toBe(false);
     act(() => hook.current.onChangePrompt('  mercimek  '));
-    act(() => hook.current.onGenerate());
+    await act(async () => hook.current.onGenerate());
     await act(async () => settle.resolve());
 
     expect(hook.current.canRegenerate).toBe(true);
-    act(() => hook.current.onRegenerate());
+    await act(async () => hook.current.onRegenerate());
 
-    expect(authoring.generateRecipe).toHaveBeenLastCalledWith('mercimek');
+    expect(authoring.generateRecipe).toHaveBeenLastCalledWith('mercimek', undefined);
   });
 
   describe('idea chips', () => {

@@ -17,6 +17,7 @@ import type { FocalPoint } from '@domain/recipes/media/focal-point';
 import { toFocalPoint } from '@infrastructure/recipes/media/to-focal-point';
 import { toImageCredit } from '@infrastructure/recipes/media/to-image-credit';
 import { toNutritionSource } from '@domain/recipes/nutrition/to-nutrition-source';
+import { toIngredientContents } from '@infrastructure/recipes/contents/to-ingredient-contents';
 import type { ImageCredit } from '@domain/recipes/media/image-credit';
 import type { NutritionSourceType } from '@domain/recipes/nutrition/nutrition-source';
 import { withoutDifficultyTags } from '@infrastructure/recipes/without-difficulty-tags';
@@ -89,6 +90,8 @@ export const toRecipe: Mapper<RecipeDto, RecipeEntity, ValidationFailure> = (dto
     tags: withoutDifficultyTags(dto.tags),
     mealType: dto.mealType,
     tips: dto.tips ?? [],
+    ...(dto.stepIngredients?.length === dto.instructions.length ? { stepIngredients: dto.stepIngredients } : {}),
+    ...toIngredientContents(dto.contents),
     ownerId: dto.ownerId,
     likeCount: dto.likeCount ?? ValueConstants.zero,
     viewCount: dto.viewCount ?? ValueConstants.zero,

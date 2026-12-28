@@ -20,6 +20,8 @@ export interface UseCreateRecipeResult {
   generateError: string | null;
   onChangePrompt: (value: string) => void;
   onAppendChip: (chip: string) => void;
+  isDietLeftOut: boolean;
+  onToggleDiet: () => void;
   onGenerate: () => void;
   /** Stops waiting for the model and returns to the prompt, the text kept; a late answer is dropped. */
   onCancelGenerate: () => void;

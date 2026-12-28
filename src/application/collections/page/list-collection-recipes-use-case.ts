@@ -8,7 +8,7 @@ import { PageSizes } from '@application/config/page-sizes';
 export class ListCollectionRecipesUseCase {
   constructor(private readonly repo: CollectionRepositoryInterface) {}
 
-  execute(collectionId: string, page: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
-    return this.repo.listRecipes(collectionId, page, PageSizes.collectionRecipes);
+  execute(collectionId: string, page: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
+    return this.repo.listRecipes(collectionId, page, PageSizes.collectionRecipes, search);
   }
 }

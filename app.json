@@ -56,6 +56,11 @@
               "scheme": "https",
               "host": "recipely.net",
               "pathPrefix": "/creators/"
+            },
+            {
+              "scheme": "https",
+              "host": "recipely.net",
+              "pathPrefix": "/household"
             }
           ],
           "category": [
@@ -132,8 +137,8 @@
       [
         "expo-notifications",
         {
-          "icon": "./assets/images/icon.png",
-          "color": "#ffffff",
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#1D4ED8",
           "sounds": [
             "./assets/sounds/alarm.mp3"
           ],
@@ -159,6 +164,12 @@
       "@react-native-firebase/auth",
       "expo-apple-authentication",
       "./plugins/withAssistantKit",
+      [
+        "./plugins/withCookingCard",
+        {
+          "iosCard": false
+        }
+      ],
       [
         "expo-share-intent",
         {

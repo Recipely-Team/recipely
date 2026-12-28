@@ -12,6 +12,8 @@ import { assistantIsLive } from '@application/assistant/session/assistant-is-liv
 import { AssistantView } from '@application/assistant/session/assistant-view';
 import { useAssistantFloatingClearance } from '@presentation/base/hooks/assistant/use-assistant-floating-clearance';
 import { useAssistantIsOffered } from '@presentation/base/hooks/assistant/use-assistant-is-offered';
+import { useAssistantHouseholdActions } from '@presentation/base/hooks/assistant/actions/personal/use-assistant-household-actions';
+import { useAssistantDietActions } from '@presentation/base/hooks/assistant/actions/personal/use-assistant-diet-actions';
 import { useAssistantTimerActions } from '@presentation/base/hooks/assistant/actions/use-assistant-timer-actions';
 import { useAssistantReachActions } from '@presentation/base/hooks/assistant/actions/use-assistant-reach-actions';
 import { useAssistantGlobalActions } from '@presentation/base/hooks/assistant/actions/use-assistant-global-actions';
@@ -86,6 +88,8 @@ export const AssistantPill = (): React.JSX.Element | null => {
   useAssistantReachActions();
   useAssistantReportActions();
   useAssistantTimerActions();
+  useAssistantDietActions();
+  useAssistantHouseholdActions();
   useAssistantScreenContext();
   // Last on purpose: effects run in order, so the global and reach tiers exist first.
   useOsAssistantInvocations();

@@ -10,7 +10,7 @@ import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { TabType } from '@presentation/app/my-recipes/model/tab-type';
 import { useMyRecipesRefresh } from '@presentation/app/my-recipes/hooks/use-my-recipes-refresh';
 
-const mount = (tab: TabType, answer: Failure | null) => {
+const mount = (tab: TabType, answer: Failure | null, refreshSearch: (() => Promise<Failure | null>) | null = null) => {
   const load = () => jest.fn(async () => answer);
   const loads = { loadSaved: load(), loadLiked: load(), loadMine: load(), loadDrafts: load() };
   const stores = {
@@ -19,7 +19,7 @@ const mount = (tab: TabType, answer: Failure | null) => {
     myRecipesStore: createStore(() => ({ loadMine: loads.loadMine })),
     draftsStore: createStore(() => ({ loadDrafts: loads.loadDrafts })),
   } as unknown as Partial<ApplicationStores>;
-  return { hook: renderHookIn(() => useMyRecipesRefresh(tab), stores), loads };
+  return { hook: renderHookIn(() => useMyRecipesRefresh(tab, refreshSearch), stores), loads };
 };
 
 const TABS = [
@@ -31,6 +31,18 @@ const TABS = [
 
 describe('useMyRecipesRefresh', () => {
   beforeEach(() => jest.clearAllMocks());
+
+  it.each([[null, 0], [new NetworkFailure('offline'), 1]])('while searching, a pull runs the search again instead of the tab (%p)', async (answer, toasts) => {
+    const refreshSearch = jest.fn(async () => answer);
+    const { hook, loads } = mount(TabType.Saved, null, refreshSearch);
+
+    await act(async () => hook.current.onRefresh());
+
+    expect(refreshSearch).toHaveBeenCalledTimes(1);
+    expect(loads.loadSaved).not.toHaveBeenCalled();
+    expect(showErrorToast).toHaveBeenCalledTimes(toasts);
+    expect(hook.current.isRefreshing).toBe(false);
+  });
 
   it.each(TABS)('on the %s tab a pull reloads only that tab, and the spinner stops', async (tab, loader) => {
     const { hook, loads } = mount(tab, null);

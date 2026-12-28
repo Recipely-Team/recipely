@@ -101,6 +101,7 @@ const makeStore = (
   overrides: {
     savedRecipesStore?: StoreApi<SavedRecipesStore>;
     clearSessionCaches?: () => void;
+    onAccountDeleted?: (userId: string) => void;
     onSessionRestored?: () => void;
   } = {},
 ) => {
@@ -126,6 +127,7 @@ const makeStore = (
     requestCreatorTag: new RequestCreatorTagUseCase(repo),
     removeCreatorTag: new RemoveCreatorTagUseCase(repo),
     refreshCreatorClaim: new RefreshCreatorClaimUseCase(repo),
+    ...(overrides.onAccountDeleted !== undefined ? { onAccountDeleted: overrides.onAccountDeleted } : {}),
     clearSessionCaches:
       overrides.clearSessionCaches ??
       (() => savedRecipesStore.getState().setSaved(recipePageOf([]))),
@@ -618,6 +620,27 @@ describe('auth-store', () => {
       expect(result).toBeNull();
       expect(store.getState().state.status).toBe('unauthenticated');
       expect(savedRecipesStore.getState().savedIds.size).toBe(0);
+    });
+
+    it('has no account to forget when nobody was signed in', async () => {
+      const onAccountDeleted = jest.fn();
+      const store = makeStore(new FakeAuthRepository({ deleteAccountResult: ok(undefined) }), { onAccountDeleted });
+      expect(await store.getState().deleteAccount()).toBeNull();
+      expect(onAccountDeleted).not.toHaveBeenCalled();
+    });
+
+    it('drops what the device keeps under the account, only once the account is gone', async () => {
+      const session = buildSession();
+      const onAccountDeleted = jest.fn();
+      const refused = makeStore(new FakeAuthRepository({ signInResult: ok(session), deleteAccountResult: fail(new NetworkFailure('offline')) }), { onAccountDeleted });
+      await refused.getState().signIn('emilys@example.com', 'emilyspass');
+      await refused.getState().deleteAccount();
+      expect(onAccountDeleted).not.toHaveBeenCalled();
+
+      const store = makeStore(new FakeAuthRepository({ signInResult: ok(session), deleteAccountResult: ok(undefined) }), { onAccountDeleted });
+      await store.getState().signIn('emilys@example.com', 'emilyspass');
+      await store.getState().deleteAccount();
+      expect(onAccountDeleted).toHaveBeenCalledWith(session.user.id);
     });
 
     it('returns the Failure and leaves the user authenticated on failure', async () => {

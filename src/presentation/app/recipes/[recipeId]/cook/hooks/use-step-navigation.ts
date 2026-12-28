@@ -3,7 +3,7 @@ import { ValueConstants } from '@core/constants';
 import type { StepNavigation } from '@presentation/app/recipes/[recipeId]/cook/model/step-navigation';
 
 /**
- * Which step of `count` is on screen, kept inside the steps that exist.
+ * Which step of `count` is on screen, kept inside the steps that exist; it opens on `first`.
  *
  * @remarks
  * - **Every move is clamped.** "Next" on the last step and "previous" on the
@@ -14,8 +14,8 @@ import type { StepNavigation } from '@presentation/app/recipes/[recipeId]/cook/m
  * - **A recipe whose steps shrink** (re-fetched while open) cannot leave the
  *   index past its end: the index is clamped when read, not only when set.
  */
-export const useStepNavigation = (count: number): StepNavigation => {
-  const [requested, setRequested] = useState<number>(ValueConstants.zero);
+export const useStepNavigation = (count: number, first: number = ValueConstants.zero): StepNavigation => {
+  const [requested, setRequested] = useState(first);
   const last = Math.max(count - ValueConstants.one, ValueConstants.zero);
   const index = Math.min(Math.max(requested, ValueConstants.zero), last);
 

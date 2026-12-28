@@ -20,6 +20,7 @@ export const toShoppingItem: Mapper<ShoppingItemDto, ShoppingItemEntity, Validat
     recipeId: dto.recipeId,
     recipeName: dto.recipeName,
     checked: dto.checked,
+    ...(dto.addedBy === undefined ? {} : { addedBy: dto.addedBy }),
     position: dto.position,
     createdAt: dateOf(dto.createdAt),
     updatedAt: dateOf(dto.updatedAt),

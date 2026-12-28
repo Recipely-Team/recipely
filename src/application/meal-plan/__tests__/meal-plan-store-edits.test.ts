@@ -332,7 +332,7 @@ describe('mealPlanStore.shoppingList and suggestWeek', () => {
   it('answers an empty shopping list for a week with no ingredients', async () => {
     const store = await loaded(repoWith());
     const result = await store.getState().shoppingList(day(WEEK));
-    expect(result.ok && result.value).toEqual([]);
+    expect(result.ok && result.value.linesFor(4)).toEqual([]);
   });
 
   it('passes the repository refusal of a suggestion through without touching the weeks', async () => {
@@ -427,5 +427,27 @@ describe('mealPlanStore: eaten ticks, clearing and recipe search', () => {
 
     expect(catalog.searchRecipes).toHaveBeenCalledTimes(2);
     expect(catalog.searchRecipes.mock.calls[0]?.slice(0, 2)).toEqual(['menemen', 'mine']);
+  });
+});
+
+describe('mealPlanStore.follow', () => {
+  it("reads the shown week again for another person's change, but not over a write of the viewer's own", async () => {
+    const list = jest.fn(async () => ok([mealPlanEntryOf({ id: 'a' })]));
+    let answer: (r: Result<void, Failure>) => void = () => undefined;
+    const remove = jest.fn(() => new Promise<Result<void, Failure>>((resolve) => (answer = resolve)));
+    const store = await loaded(repoWith({ list, remove }));
+    store.getState().showWeek(day(WEEK));
+    await Promise.resolve();
+    const removing = store.getState().remove(mealPlanEntryOf({ id: 'a' }));
+    expect(await store.getState().follow()).toBe(false);
+    list.mockResolvedValue(ok([mealPlanEntryOf({ id: 'b', addedBy: 'u2' })]));
+    answer(ok(undefined));
+    await removing;
+    expect(await store.getState().follow()).toBe(true);
+    expect(idsOf(store)).toEqual(['b']);
+  });
+
+  it('has nothing to follow before a week is loaded', async () => {
+    expect(await storeOn(repoWith()).getState().follow()).toBe(false);
   });
 });

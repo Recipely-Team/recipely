@@ -14,6 +14,9 @@ export interface UseCookModeResult {
   completedSteps: readonly boolean[];
   /** The step on screen; empty until the recipe is ready. */
   currentStep: string;
+  /** For each step, the ingredient lines it adds, at the chosen servings. */
+  note: string | null;
+  usesByStep: readonly (readonly string[])[];
   /** Minutes the step on screen names, or `null` — no timer is offered then. */
   stepMinutes: number | null;
   onToggleStep: (index: number) => void;

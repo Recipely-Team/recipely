@@ -18,6 +18,7 @@ export class RefineRecipeUseCase {
   async execute(input: RefineRecipeInput): Promise<Result<RefinedRecipe, Failure>> {
     const instruction = RefineInstruction.create(input.instruction);
     if (!instruction.ok) return fail(instruction.failure);
-    return this.repo.refineRecipe(input.currentRecipe, instruction.value.value, input.history);
+    const text = instruction.value.value;
+    return this.repo.refineRecipe(input.currentRecipe, input.diet?.addToChange(text) ?? text, input.history);
   }
 }

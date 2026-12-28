@@ -18,5 +18,5 @@ export interface CollectionRepositoryInterface {
   addRecipe(collectionId: string, recipeId: string): Promise<Result<void, Failure>>;
   /** Takes the recipe out; it stays saved. */
   removeRecipe(collectionId: string, recipeId: string): Promise<Result<void, Failure>>;
-  listRecipes(collectionId: string, page: number, pageSize: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
+  listRecipes(collectionId: string, page: number, pageSize: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
 }

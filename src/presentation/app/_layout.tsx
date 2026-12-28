@@ -200,6 +200,8 @@ const RootStack = (): React.JSX.Element => {
         <Stack.Screen name="instagram-connected/index" options={{ headerShown: false }} />
         <Stack.Screen name="shopping-list/index" options={{ headerShown: false }} />
         <Stack.Screen name="blocked/index" options={{ headerShown: false }} />
+        <Stack.Screen name="diet/index" options={{ headerShown: false }} />
+        <Stack.Screen name="household/index" options={{ headerShown: false }} />
         <Stack.Screen name="collections/index" options={{ headerShown: false }} />
       </Stack>
       <RootTabBar />

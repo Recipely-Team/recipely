@@ -16,13 +16,16 @@ import type { FileImportReceipt } from '@domain/recipes/import-file/file-import-
 import type { EditRecipeInput } from '@domain/recipes/edit/edit-recipe-input';
 import type { PublishOutcome } from '@domain/recipes/publishing/publish-outcome';
 import type { CoverRemoval } from '@domain/recipes/publishing/cover-removal';
+import type { RecipeNoteText } from '@domain/recipes/notes/recipe-note-text';
 import type { Page } from '@domain/common/page';
 
 export interface RecipeRepositoryInterface {
   listActiveRecipes(filters?: RecipeFilters): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
   /** Trending recipes for the discover rail, backed by `GET /recipes/trending`. */
   listTrendingRecipes(limit?: number): Promise<Result<RecipeSummaryEntity[], Failure>>;
-  listMyRecipes(page?: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
+  listMyRecipes(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
+  /** Stores a copy of each recipe this device has none of, one request at a time; stops quietly at the first that fails. */
+  keepOffline(ids: readonly string[]): Promise<void>;
   getRecipe(id: string): Promise<Result<RecipeDetail, Failure>>;
   createRecipe(
     input: CreateRecipeInput,
@@ -95,6 +98,12 @@ export interface RecipeRepositoryInterface {
 
   /** Takes a published or in-review recipe back to private. */
   unpublishRecipe(id: string): Promise<Result<PublishOutcome, Failure>>;
+
+  /** Writes the caller's private note on a recipe, over the one before. */
+  saveRecipeNote(recipeId: string, note: RecipeNoteText): Promise<Result<void, Failure>>;
+
+  /** Removes the caller's private note on a recipe. */
+  deleteRecipeNote(recipeId: string): Promise<Result<void, Failure>>;
 
   deleteRecipe(id: string): Promise<Result<void, Failure>>;
 }

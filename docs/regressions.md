@@ -3233,3 +3233,51 @@ when the component also renders on the web.**
 **Root cause:** "new to this session" was a client clock compared with the server's `createdAt`, set once at store creation and never at sign-in; the list page's own load fed the banner queue; the hover flag lived on a component that never unmounted.
 
 *Guard:* `notification-banner-store.test.ts` ("first page after sign-in shows no banners", paused cases), `notifications-store.test.ts` (a first page answering after `clear()` is dropped), `notification-banner-host.test.tsx` (list route, hover after the last card). **Rule: "new since X" is decided by what this session has already seen, never by comparing a device clock with a server timestamp; a feed that renders rows itself is not a banner source.**
+
+### 2026-12-28 — signing out left the last account's cached lists on the device
+
+**Symptom:** none reported; found while adding a third cache. After sign-out on a phone, the first page of the shopping list and of the saved recipes stayed in storage, and the next account could open on them while offline.
+
+**Root cause:** the caches moved from SecureStore to MMKV (`kvStore`), and `SecureTokenStorage.clear()` went on removing their keys from SecureStore. The test for it mocked one map behind both stores, so it stayed green. The sign-out test for in-memory stores had gone blind the same way: it looked for bound zustand hooks (functions) after the stores became plain objects, and found none.
+
+*Guard:* `session-token-storage.test.ts` ("wipes every offline copy from the store the caches are written to", one map per store), `register-application.test.ts` (fails when it finds fewer than 20 resettable stores). **Rule: a test that walks a list asserts the list is not empty; when data moves store, its delete moves with it.**
+
+### 2026-12-28 — a reloaded recipe page showed the reader as a guest
+
+**Symptom:** none reported; found while checking private notes. After reloading a recipe page on the web, a recipe the reader had liked showed an empty heart, and their note was missing, until they left the page and came back.
+
+**Root cause:** on the web the access token lives in memory, so the page asked for the recipe before the session was restored. The server answered as for a guest, and the load effect depended on the recipe id only.
+
+*Guard:* `use-recipe-detail.test.tsx` and `use-cook-recipe.test.ts` ("once the session is restored"). **Rule: a load whose answer depends on the reader depends on the reader's id as well.**
+
+### 2026-12-28 — every Android notification had a black square for an icon
+
+**Symptom:** none reported; found while checking the cooking card on Android 17. The status bar showed a plain square for each Recipely notification, and the Live Update chip had one too.
+
+**Root cause:** `expo-notifications` was given the app icon. Android uses only the transparency of a notification icon, and that picture is opaque from edge to edge.
+
+*Guard:* `plugins/__tests__/notificationIcon.test.js` reads the configured file and fails when its corner is not clear. **Rule: a notification icon is a single-colour shape on a transparent background.**
+
+### 2026-12-28 — a vegan was told to swap chicken stock for a stock that may be meat
+
+**Symptom (review, 2026-12-28):** the allergy and diet card offered "stock made without celery" to somebody who eats no meat.
+
+**Root cause:** the swap was missing from `SWAP_HOLDS`, and a swap missing there counts as holding nothing.
+
+*Guard:* `diet-profile.test.ts` pins the swaps of both stocks for vegan and celery-free readers. **Rule: a swap that does not promise what it is made of lists what it may hold.**
+
+### 2026-12-28 — recipes kept for offline were written back after sign-out
+
+**Symptom (review, 2026-12-28):** the next person on the phone could open the last one's private note without a connection.
+
+**Root cause:** sign-out empties the slot, but up to fifty downloads were still on their way and each wrote its answer into the emptied slot.
+
+*Guard:* `recipe-repository.offline.test.ts` signs out while a recipe is on its way. **Rule: a write that follows a request checks that the session it began in has not ended.** The lock-screen card left the same way: `clearSessionCaches` now clears the cooking session (`register-application.test.ts`).
+
+### 2026-12-28 — a household looked unchanged to the person waiting in it
+
+**Symptom (review, 2026-12-28):** the page kept showing one person after the invite was used; somebody taken out while ticking a line kept the others' lines.
+
+**Root cause:** the household was read on focus only until it had two people, and it was read as gone before the list had been read again, which stopped the beat that would have retried.
+
+*Guard:* `household-screen.test.tsx` and `household-store.test.ts`. **Rule: remember a change as seen only after everything it touches was read.**

@@ -1,4 +1,5 @@
 import type { Container } from '@core/di/container';
+import { cookingSessionStore } from '@application/recipes/cooking/cooking-session-store';
 import { registerApplication } from '@application/di/register';
 import { createClearSessionCaches } from '@application/di/create-clear-session-caches';
 
@@ -30,8 +31,8 @@ interface ResettableState {
 }
 
 const isResettableStore = (value: unknown): boolean => {
-  // A bound store is the zustand hook: a function carrying `getState`.
-  if (typeof value !== 'function' || !('getState' in value)) return false;
+  // Vanilla stores are plain objects; checking for the old bound hook (a function) found none, and this test guarded nothing.
+  if (typeof value !== 'object' || value === null || !('getState' in value)) return false;
   const { getState } = value;
   if (typeof getState !== 'function') return false;
   const state: ResettableState = getState();
@@ -65,9 +66,15 @@ describe('registerApplication', () => {
       recording[key] = { getState: () => ({ clear: record, reset: record }) };
     }
 
+    cookingSessionStore.getState().show({ recipeId: 'private', recipeName: 'Pilaf', steps: ['Wash'], stepIndex: 0 });
+
     createClearSessionCaches(recording as unknown as typeof stores)();
 
+    // It stayed on the lock screen after sign-out.
+    expect(cookingSessionStore.getState().session).toBeNull();
+
     const userScoped = resettable.filter((key) => !PUBLIC_STORES.includes(key)).sort();
+    expect(resettable.length).toBeGreaterThan(20);
     expect([...wiped].sort()).toEqual(userScoped);
     expect(resettable).toEqual(expect.arrayContaining([...PUBLIC_STORES]));
   });

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
 import { ChatRole } from '@domain/drafts/chat-role';
+import { DietProfile } from '@domain/diet/diet-profile';
 import type { ChatMessage } from '@domain/drafts/chat-message';
 import { NetworkFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
@@ -18,7 +19,7 @@ import { useRefineProposal } from '@presentation/app/create-recipe/hooks/session
 
 const REFINED = recipeEntityOf({ id: 'r', name: 'Daha baharatlı çorba' });
 
-const mount = (options: { refined?: unknown; refineState?: unknown; chatExpanded?: boolean; history?: ChatMessage[] } = {}) => {
+const mount = (options: { refined?: unknown; refineState?: unknown; chatExpanded?: boolean; history?: ChatMessage[]; diet?: DietProfile } = {}) => {
   const resetRefineState = jest.fn();
   const refineRecipe = jest.fn(async () => options.refined ?? null);
   const recipeAuthoringStore = createStore(() => ({ refineRecipe, resetRefineState, refineState: options.refineState ?? { status: StoreStatus.Idle } }));
@@ -26,7 +27,7 @@ const mount = (options: { refined?: unknown; refineState?: unknown; chatExpanded
     () => {
       const [recipe, setRecipe] = useState(emptyEditable);
       const [chatHistory, setChatHistory] = useState<ChatMessage[]>(options.history ?? []);
-      const refine = useRefineProposal({ recipe, setRecipe, chatHistory, setChatHistory, chatExpanded: options.chatExpanded ?? true, refining: false });
+      const refine = useRefineProposal({ recipe, setRecipe, chatHistory, setChatHistory, chatExpanded: options.chatExpanded ?? true, refining: false, readDiet: async () => options.diet });
       return { recipe, chatHistory, setChatHistory, ...refine };
     },
     { recipeAuthoringStore } as unknown as Partial<ApplicationStores>,
@@ -84,6 +85,16 @@ describe('useRefineProposal edge cases', () => {
 
     expect(showErrorToast).toHaveBeenCalledWith(failure);
     expect(hook.current.chatHistory.at(-1)).toMatchObject({ error: true });
+  });
+
+  // "Your diet goes with the request" held for the first recipe only: a change could bring peanuts in.
+  it('sends the diet with a change too', async () => {
+    const diet = DietProfile.empty.withAvoided('peanuts', true);
+    const { hook, refineRecipe } = mount({ diet });
+
+    await act(async () => hook.current.onSubmitRefine('a crunchy topping'));
+
+    expect(refineRecipe).toHaveBeenCalledWith(expect.anything(), 'a crunchy topping', [], diet);
   });
 
   it('does not ask the AI for a blank instruction', async () => {

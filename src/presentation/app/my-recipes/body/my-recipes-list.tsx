@@ -74,6 +74,8 @@ export interface MyRecipesListProps {
   scrollable: AssistantScrollableProps;
   /** Above the grid and the empty state: the Collections strip on Saved. */
   header?: React.JSX.Element | null;
+  /** Shown for an empty list while searching, instead of the tab's own empty state. */
+  noMatches?: React.JSX.Element | null;
 }
 
 /**
@@ -116,6 +118,7 @@ export const MyRecipesList = ({
   onRefresh,
   scrollable,
   header = null,
+  noMatches = null,
 }: MyRecipesListProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
@@ -208,7 +211,7 @@ export const MyRecipesList = ({
         refreshControl={refreshControl}
       >
         {header === null ? null : <View style={styles.emptyHeader}>{header}</View>}
-        <EmptyTab tab={tab} onBrowse={onBrowse} onCreate={onCreate} />
+        {noMatches ?? <EmptyTab tab={tab} onBrowse={onBrowse} onCreate={onCreate} />}
       </ScrollView>
     );
   }

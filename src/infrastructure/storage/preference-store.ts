@@ -6,6 +6,7 @@ import { PreferenceSlot, type PreferenceSlotType } from '@domain/storage/prefere
 import {
   LANGUAGE_STORAGE_KEY,
   GAME_GUEST_ID_STORAGE_KEY,
+  DIETS_STORAGE_KEY,
   ONBOARDING_SEEN_STORAGE_KEY,
   FIRST_OPEN_AT_STORAGE_KEY,
   UPDATE_SNOOZED_UNTIL_STORAGE_KEY,
@@ -18,6 +19,7 @@ const KEY_BY_SLOT: Record<PreferenceSlotType, string> = {
   [PreferenceSlot.Timers]: TIMERS_STORAGE_KEY,
   [PreferenceSlot.Language]: LANGUAGE_STORAGE_KEY,
   [PreferenceSlot.GameGuestId]: GAME_GUEST_ID_STORAGE_KEY,
+  [PreferenceSlot.Diets]: DIETS_STORAGE_KEY,
   [PreferenceSlot.OnboardingSeen]: ONBOARDING_SEEN_STORAGE_KEY,
   [PreferenceSlot.RemindersChoice]: REMINDERS_CHOICE_STORAGE_KEY,
   [PreferenceSlot.FirstOpenAt]: FIRST_OPEN_AT_STORAGE_KEY,

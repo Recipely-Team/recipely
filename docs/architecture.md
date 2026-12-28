@@ -129,6 +129,7 @@ references are **by id only**.
 | `NotificationEntity` | Own root; references related entities by id. |
 | `FoodLogEntryEntity` | Own root (the food diary); references its recipe by `recipeId`. `DiaryDay` / `DiaryMonth` are read models over a user's entries, water and `NutritionGoals`; `Nutrients`, `NutritionGoals`, `Servings`, `CalendarDate`, `CalendarMonth` are value objects; `LoggableFood` is a transient one-serving view. |
 | `DmRuleEntity` | Own root (Instagram comment-to-DM); references its post by `mediaId` and its recipe by `recipeId`. `InstagramConnection`, `InstagramMedia` and `DmSend` are read models; `DmKeywords` is a value object; `DmRuleDraft` is a validated, transient write model. |
+| `HouseholdEntity` | Own root (the people who share a shopping list and a meal plan: started, joined and left on its own). Its members and invite are read models inside it; lines and meals stay their own roots and name their writer by id (`addedBy`). |
 | `CollectionEntity` | Own root (a folder of the viewer's saved recipes: created, renamed and deleted on its own); refers to recipes by id. `CollectionName` is a value object; `CollectionChoice` (a collection plus whether it holds one recipe) is a read model of one recipe's filing state. |
 | `ShoppingItemEntity` | Own root (one line of the viewer's shopping list); references the recipe it came from by `recipeId` (its `recipeName` is a server-kept label, not a reference). `ShoppingItemDraft` / `ShoppingItemChanges` are transient write models; `ShoppingAddResult` is a read model of one add. |
 

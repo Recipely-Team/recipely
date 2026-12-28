@@ -7,6 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { PlanServingsStepper } from '@presentation/app/diary/items/plan/plan-servings-stepper';
+import { MealAddedBy } from '@presentation/app/diary/items/plan/meal-added-by';
 import { EatenBadge } from '@presentation/app/diary/items/plan/eaten-badge';
 import { fontWeights, iconSizes, mealPlanSizes, opacities, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
@@ -52,6 +53,7 @@ export const PlannedMealCard = ({ entry, onOpen, onStep, onOptions }: PlannedMea
       <SizedText size={mealPlanSizes.kcalUnit} weight={fontWeights.bold} color={colors.textMuted}>
         {`${entry.calories === null ? CharConstants.emDash : formatWholeNumber(entry.calories, locale)} ${strings.kcal}`}
       </SizedText>
+      <MealAddedBy entry={entry} />
       {entry.eaten ? null : <PlanServingsStepper servings={entry.servings.value} onStep={onStep} compact />}
     </View>
   );

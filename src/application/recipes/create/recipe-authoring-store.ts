@@ -88,20 +88,20 @@ export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): S
       );
     },
     // A generated recipe is a preview (not persisted): it lives in generateState, never in the list.
-    generateRecipe: async (prompt) => {
+    generateRecipe: async (prompt, diet) => {
       await runOperation(
         (generateState: GenerateRecipeState) => set({ generateState }),
         { status: StoreStatus.Generating },
-        deps.generateRecipeUseCase.execute({ prompt }),
+        deps.generateRecipeUseCase.execute({ prompt, ...(diet !== undefined ? { diet } : {}) }),
         (recipe) => ({ status: StoreStatus.Success, recipe }),
       );
     },
     // Refine returns a preview: refineState only.
-    refineRecipe: (currentRecipe, instruction, history) =>
+    refineRecipe: (currentRecipe, instruction, history, diet) =>
       runOperation(
         (refineState: RefineRecipeState) => set({ refineState }),
         { status: StoreStatus.Refining },
-        deps.refineRecipeUseCase.execute({ currentRecipe, instruction, history }),
+        deps.refineRecipeUseCase.execute({ currentRecipe, instruction, history, ...(diet !== undefined ? { diet } : {}) }),
         (refined) => ({ status: StoreStatus.Success, recipe: refined.recipe }),
       ),
     deleteRecipe: async (id) => {

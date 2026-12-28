@@ -139,4 +139,15 @@ describe('foodSearchStore: more products', () => {
     const products = store.getState().products;
     expect(products.status === StoreStatus.Loaded && products.items).toHaveLength(2);
   });
+
+  it('holds no words or results of the last account after a sign-out', async () => {
+    const { repo, store } = setup();
+    repo.search.mockResolvedValue(ok(results('egg')));
+    await store.getState().search('egg');
+
+    store.getState().clear();
+
+    expect(store.getState().query).toBeNull();
+    expect(store.getState().saved.status).toBe(StoreStatus.Idle);
+  });
 });

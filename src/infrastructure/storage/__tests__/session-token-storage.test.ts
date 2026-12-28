@@ -1,7 +1,7 @@
 import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';
-import { SESSION_STORAGE_KEY, SHOPPING_FIRST_PAGE_STORAGE_KEY, SIGNED_IN_MARKER_STORAGE_KEY } from '@infrastructure/constants/storage';
+import { SESSION_STORAGE_KEY, SIGNED_IN_MARKER_STORAGE_KEY, USER_SCOPED_STORAGE_KEYS } from '@infrastructure/constants/storage';
 
 const mockStore = new Map<string, string>();
 const mockReads = jest.fn();
@@ -18,6 +18,16 @@ jest.mock('@infrastructure/storage/secure-kv-store', () => ({
     },
     removeItem: (key: string) => {
       mockStore.delete(key);
+      return Promise.resolve({ ok: true, value: undefined });
+    },
+  },
+}));
+
+const mockCaches = new Map<string, string>();
+jest.mock('@infrastructure/storage/kv-store', () => ({
+  kvStore: {
+    removeItem: (key: string) => {
+      mockCaches.delete(key);
       return Promise.resolve({ ok: true, value: undefined });
     },
   },
@@ -96,13 +106,18 @@ describe('SecureTokenStorage', () => {
     expect(loaded.ok && loaded.value).toBeNull();
   });
 
-  it('signing out wipes the offline copy of the shopping list, so the next account never sees it', async () => {
+  // The caches moved to MMKV; the wipe kept clearing SecureStore, so the next account saw the last one's list.
+  it('signing out wipes every offline copy from the store the caches are written to', async () => {
     const storage = new SecureTokenStorage(true);
     await storage.saveSession(session());
-    mockStore.set(SHOPPING_FIRST_PAGE_STORAGE_KEY, '{"query":"20","page":{}}');
+    for (const key of USER_SCOPED_STORAGE_KEYS) mockCaches.set(key, '{}');
+
+    expect(storage.endedSessions()).toBe(0);
 
     await storage.clear();
 
-    expect(mockStore.has(SHOPPING_FIRST_PAGE_STORAGE_KEY)).toBe(false);
+    expect([...mockCaches.keys()]).toEqual([]);
+    // What a download still on its way compares, so it writes nothing back.
+    expect(storage.endedSessions()).toBe(1);
   });
 });

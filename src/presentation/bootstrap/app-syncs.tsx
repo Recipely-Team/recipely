@@ -6,6 +6,7 @@ import { useTaxonomySync } from '@presentation/base/hooks/sync/use-taxonomy-sync
 import { useShoppingOutboxSync } from '@presentation/base/hooks/sync/use-shopping-outbox-sync';
 import { useAdsWarmup } from '@presentation/base/hooks/ads/use-ads-warmup';
 import { useScreenTracking } from '@presentation/bootstrap/use-screen-tracking';
+import { useCookingCardSync } from '@presentation/bootstrap/use-cooking-card-sync';
 import { useEngagementReminders } from '@presentation/bootstrap/use-engagement-reminders';
 
 export interface AppSyncsProps {
@@ -26,6 +27,7 @@ export interface AppSyncsProps {
  */
 export const AppSyncs = ({ stores, children }: AppSyncsProps): React.JSX.Element => {
   useTimerNotificationSync();
+  useCookingCardSync();
   useUnreadNotificationsSync(stores.notificationsStore, stores.authStore);
   useTaxonomySync(stores.taxonomyStore, stores.authStore);
   useShoppingOutboxSync(stores.shoppingListStore, stores.authStore);

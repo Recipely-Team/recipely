@@ -1,6 +1,7 @@
 import { getShareExtensionKey } from 'expo-share-intent';
 import { parseOsIntentLink } from '@presentation/navigation/os-intent-link';
 import { PendingOsIntent } from '@presentation/navigation/pending-os-intent';
+import { cookingCardRoute } from '@presentation/navigation/cooking-card-route';
 import { RoutePaths } from '@presentation/base/constants';
 
 interface NativeIntent {
@@ -33,6 +34,8 @@ interface NativeIntent {
  * `useOsAssistantInvocations` picks it up once the registry is mounted. The
  * router is deliberately not sent somewhere clever here — the assistant's own
  * reach tier already knows which screen answers which word.
+ *
+ * A tap on the lock-screen cooking card comes through here too (`cookingCardRoute`).
  */
 export function redirectSystemPath({ path, initial }: NativeIntent): string {
   const link = parseOsIntentLink(path);
@@ -42,6 +45,8 @@ export function redirectSystemPath({ path, initial }: NativeIntent): string {
   }
 
   try {
+    const cardRoute = cookingCardRoute(path);
+    if (cardRoute !== null) return cardRoute;
     if (path.includes(`dataUrl=${getShareExtensionKey()}`)) {
       return RoutePaths.importRecipe;
     }

@@ -1,4 +1,5 @@
 import { createStore } from 'zustand/vanilla';
+import { ValueConstants } from '@core/constants';
 import { ok } from '@core/result/result-helpers';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
@@ -61,6 +62,14 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
   const edits = new KeyedRequestEpoch();
   const session = new RequestEpoch();
   let flag: Promise<boolean> | null = null;
+  let writing = ValueConstants.zero;
+  /** Counts a write the week already shows, so `follow` does not read over it. */
+  const writes = <T>(request: Promise<T>): Promise<T> => {
+    writing += ValueConstants.one;
+    return request.finally(() => {
+      writing -= ValueConstants.one;
+    });
+  };
 
   return createStore<MealPlanStore>((set, get) => {
     const put = (key: string, state: MealPlanWeekState): void => set((s) => ({ weeks: { ...s.weeks, [key]: state } }));
@@ -77,16 +86,19 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
     };
     const recipes = new PagedListLoader<RecipeFoodHit>(() => get().recipes, (list) => set({ recipes: list }), (hit) => hit.id);
 
-    const load = async (day: CalendarDate): Promise<void> => {
+    /** Whether the server's week landed. */
+    const read = async (day: CalendarDate): Promise<boolean> => {
       const key = keyOf(day);
       const isCurrent = loads.start(key);
       const wasLoaded = weekOf(day) !== null;
       if (!wasLoaded) put(key, { status: StoreStatus.Loading });
       const result = await deps.loadWeek.execute(day);
-      if (!isCurrent()) return;
+      if (!isCurrent()) return false;
       if (result.ok) put(key, { status: StoreStatus.Loaded, week: result.value });
       else if (!wasLoaded) put(key, { status: StoreStatus.Error, failure: result.failure });
+      return result.ok;
     };
+    const load = async (day: CalendarDate): Promise<void> => void (await read(day));
 
     const reloadWeeksOf = (entries: readonly MealPlanEntryEntity[]): Promise<void[]> => {
       const days = new Map(entries.map((entry) => [keyOf(entry.date), entry.date]));
@@ -110,6 +122,7 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
         void load(day);
       },
       load,
+      follow: async () => writing === ValueConstants.zero && weekOf(get().weekStart) !== null && (await read(get().weekStart)),
 
       add: async (entry, today) => {
         const isSession = session.current();
@@ -122,7 +135,7 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
         const isLatest = edits.start(entry.id);
         const isSession = session.current();
         patch(entry.date, (week) => week.withEntry(entry.withServings(servings)));
-        const result = await deps.update.execute(entry.id, { servings });
+        const result = await writes(deps.update.execute(entry.id, { servings }));
         if (isLatest() && isSession()) patch(entry.date, (week) => week.withEntry(result.ok ? result.value : entry));
         return result;
       },
@@ -139,7 +152,7 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
       remove: async (entry) => {
         const isSession = session.current();
         patch(entry.date, (week) => week.without(entry.id));
-        const result = await deps.remove.execute(entry.id);
+        const result = await writes(deps.remove.execute(entry.id));
         if (!result.ok && isSession()) patch(entry.date, (week) => week.withEntry(entry));
         return result;
       },
@@ -148,7 +161,7 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
         const isLatest = edits.start(entry.id);
         const isSession = session.current();
         patch(entry.date, (week) => week.withEntry(entry.withEaten(isEaten)));
-        const result = await deps.setEaten.execute(entry, isEaten, today);
+        const result = await writes(deps.setEaten.execute(entry, isEaten, today));
         if (isLatest() && isSession()) patch(entry.date, (week) => week.withEntry(result.ok ? result.value : entry));
         return result;
       },
@@ -157,7 +170,7 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
         const isSession = session.current();
         const held = weekOf(day);
         patch(day, (week) => MealPlanWeek.of(week.start, []));
-        const result = await deps.clearWeek.execute(day);
+        const result = await writes(deps.clearWeek.execute(day));
         if (!result.ok) {
           if (held !== null && isSession()) patch(day, () => held);
           return result;

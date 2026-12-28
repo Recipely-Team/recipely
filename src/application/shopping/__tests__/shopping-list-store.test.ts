@@ -177,4 +177,27 @@ describe('ShoppingListStore — the cart badge count', () => {
     await store.getState().addText('Limon');
     expect(repo.countToBuy).not.toHaveBeenCalled();
   });
+
+  it("shows another person's change without a spinner, and counts what is to buy again", async () => {
+    const { repo, store } = await loaded();
+    repo.list.mockResolvedValue(page([shoppingItemOf({ id: 'n', position: 0, addedBy: 'u2' })]));
+    repo.countToBuy.mockResolvedValue(ok(1));
+    expect(await store.getState().follow()).toBe(true);
+    expect(ids(store)).toEqual(['n']);
+    expect(loadedItems(store.getState().list)[0]?.addedBy).toBe('u2');
+    expect(store.getState().toBuy).toBe(1);
+  });
+
+  it('does not read over a tick that is still on its way', async () => {
+    const { repo, store } = await loaded();
+    const a = loadedItems(store.getState().list)[0];
+    let answer: (r: Result<ShoppingItemEntity, Failure>) => void = () => undefined;
+    repo.update.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    const ticking = store.getState().setChecked(a!, true);
+    expect(await store.getState().follow()).toBe(false);
+    expect(ids(store)).toEqual(['b', 'a+', 'c+']);
+    answer(ok(a!.withChecked(true)));
+    await ticking;
+    expect(await store.getState().follow()).toBe(true);
+  });
 });

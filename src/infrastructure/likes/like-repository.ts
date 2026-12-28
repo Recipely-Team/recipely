@@ -29,9 +29,9 @@ export class LikeRepository implements LikeRepositoryInterface {
     return ok(void ValueConstants.zero);
   }
 
-  async listLiked(page?: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
+  async listLiked(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
     const result = await this.http.get<PageDto<RecipeListItemDto>>(ApiRoutes.me.likes, {
-      params: toPageQuery({ page, pageSize: LIKED_RECIPES_PAGE_SIZE }),
+      params: toPageQuery({ page, pageSize: LIKED_RECIPES_PAGE_SIZE, search }),
     });
 
     if (!result.ok) return fail(result.failure);

@@ -17,4 +17,5 @@ export const emptyEditable = (): EditableRecipe => ({
   instructions: [CharConstants.empty],
   media: [],
   tips: [],
+  stepMap: null,
 });

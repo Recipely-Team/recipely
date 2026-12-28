@@ -139,7 +139,7 @@ const mountProbe = (repo: FakeRecipeRepository, seedHistory: ChatMessage[] = [])
       chatHistory,
       setChatHistory,
       chatExpanded: true,
-      refining: false,
+      refining: false, readDiet: async () => undefined,
     });
     latest = {
       recipe: () => recipe,

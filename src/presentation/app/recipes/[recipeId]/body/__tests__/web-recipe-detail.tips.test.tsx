@@ -15,7 +15,9 @@ jest.mock('expo-router', () => ({
 jest.mock('@presentation/bootstrap/use-stores', () => ({
   useStores: () => ({
     taxonomyStore: mockStoreReading(() => ({ cuisines: [], categories: [] })),
-    recipeDetailStore: mockStoreReading(() => ({ removePhoto: jest.fn(), isPhotoBusy: false })),
+    recipeDetailStore: mockStoreReading(() => ({ byId: {}, removePhoto: jest.fn(), isPhotoBusy: false })),
+    recipeNoteStore: mockStoreReading(() => ({ edits: {} })),
+    authStore: mockStoreReading(() => ({ state: { status: 'unauthenticated' } })),
     recipePublishingStore: mockStoreReading(() => ({ isBusy: false })),
   }),
 }));

@@ -55,6 +55,8 @@ interface AuthStoreDeps {
    * account deletion, and session expiry.
    */
   clearSessionCaches: () => void;
+  /** Drops what this device keeps under the account's id, once the account is gone. */
+  onAccountDeleted?: (userId: string) => void;
   /**
    * Called once `hydrate` has restored a stored session — the device heartbeat.
    * Never after an interactive sign-in: those send the device in their body.
@@ -241,6 +243,8 @@ export const configureAuthStore = (deps: AuthStoreDeps): StoreApi<AuthStore> => 
         updateSession(() => deps.updateProfile.execute(input)),
 
       deleteAccount: async () => {
+        const { state } = get();
+        const userId = state.status === StoreStatus.Authenticated ? state.session.user.id : null;
         const result = await deps.deleteAccount.execute();
         if (!result.ok) {
           // Not deleted: keep the session, return the failure.
@@ -248,6 +252,7 @@ export const configureAuthStore = (deps: AuthStoreDeps): StoreApi<AuthStore> => 
         }
         set({ state: { status: StoreStatus.Unauthenticated } });
         deps.clearSessionCaches();
+        if (userId !== null) deps.onAccountDeleted?.(userId);
         return null;
       },
 
