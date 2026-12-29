@@ -26,6 +26,7 @@ const makeRecipe = (overrides: Partial<Parameters<typeof RecipeEntity.create>[0]
     rating: 4.6,
     tags: ['Pizza', 'Italian'],
     mealType: ['Dinner'],
+    tips: [],
     ownerId: 'o1',
     likeCount: 5,
     viewCount: 42,

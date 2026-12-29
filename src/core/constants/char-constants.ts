@@ -40,6 +40,9 @@ export const CharConstants = {
   semicolonSpace: '; ' as string,
   /** One character, not three dots: the glyph a truncated label ends with. */
   ellipsis: '…' as string,
+  /** The typographic double quotes (U+201C, U+201D) that wrap a quoted line of someone's words. */
+  openCurlyQuote: '\u201C' as string,
+  closeCurlyQuote: '\u201D' as string,
   /** The pad character of fixed-width numbers (`07`, hex bytes). */
   zeroDigit: '0' as string,
 } as const;

@@ -109,3 +109,16 @@ describe('buildCommonHeaders — the app build', () => {
     expect(headers['X-App-Version']).toBeUndefined();
   });
 });
+
+describe('buildCommonHeaders — the web session', () => {
+  it('marks a cookie session so the backend reads the refresh cookie', async () => {
+    const headers = await buildCommonHeaders({
+      baseUrl: 'https://api.test',
+      tokenProvider: () => Promise.resolve(null),
+      localeProvider: () => Promise.resolve('en'),
+      cookieSession: true,
+    });
+
+    expect(Object.values(headers)).toContain('cookie');
+  });
+});

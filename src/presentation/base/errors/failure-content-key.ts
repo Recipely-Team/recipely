@@ -93,6 +93,8 @@ export type FailureContentKeyType =
   // ── key-tier: shopping list ────────────────────────────────────────────────
   | 'shoppingLabelInvalid'
   | 'shoppingAmountInvalid'
+  | 'householdTaken'
+  | 'householdInviteDead'
   | 'shoppingListFull'
   | 'shoppingListChanged'
   | 'shoppingItemGone'

@@ -194,4 +194,42 @@ describe('usePasteImportLink', () => {
     expect(vm().recognised?.platform).toBe(SourcePlatform.Web);
     expect(vm().recognised?.host).toBe('nefisyemektarifleri.com');
   });
+
+  it('forgets the recognised link when the pasted text is not a post URL', async () => {
+    getStringAsync.mockResolvedValue('just some words');
+    const vm = drive();
+    await act(async () => vm().onPaste());
+    expect(vm().value).toBe('just some words');
+    expect(vm().recognised).toBeNull();
+  });
+
+  it('recognises a pasted post link without complaining, and forgets it on the next keystroke', async () => {
+    getStringAsync.mockResolvedValue(`  ${REEL}  `);
+    const vm = drive();
+    await act(async () => vm().onPaste());
+    expect(vm().recognised).not.toBeNull();
+    expect(vm().failure).toBeNull();
+    act(() => vm().onChangeValue(`${REEL}x`));
+    expect(vm().recognised).toBeNull();
+  });
+
+  it('confirms a valid link on blur and drops it again for an invalid one', () => {
+    const vm = drive();
+    act(() => vm().onChangeValue(REEL));
+    act(() => vm().onBlur());
+    expect(vm().recognised).not.toBeNull();
+    act(() => vm().onChangeValue('nope'));
+    act(() => vm().onBlur());
+    expect(vm().recognised).toBeNull();
+    expect(vm().failure).toBeNull();
+  });
+
+  it('dismisses the failure banner for a link that has no video behind it', () => {
+    const vm = drive();
+    act(() => vm().onChangeValue('nope'));
+    act(() => void vm().submit());
+    expect(vm().failure).not.toBeNull();
+    act(() => vm().onDismissFailure());
+    expect(vm().failure).toBeNull();
+  });
 });

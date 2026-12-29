@@ -10,9 +10,12 @@ const buildUser = (): UserEntity => {
   return user.value;
 };
 
+/** The moment the tests pretend it is; `isExpired` takes it as a parameter. */
+const NOW = new Date('2026-06-15T12:00:00.000Z');
+
 describe('AuthSessionEntity.isExpired', () => {
   it('is false when expiresAt is in the future', () => {
-    const future = new Date(Date.now() + 60_000);
+    const future = new Date(NOW.getTime() + 60_000);
     const r = AuthSessionEntity.create({
       id: 's1',
       accessToken: 'tok',
@@ -21,11 +24,11 @@ describe('AuthSessionEntity.isExpired', () => {
     });
 
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.value.isExpired()).toBe(false);
+    if (r.ok) expect(r.value.isExpired(NOW)).toBe(false);
   });
 
   it('is true when expiresAt is in the past', () => {
-    const past = new Date(Date.now() - 60_000);
+    const past = new Date(NOW.getTime() - 60_000);
     const r = AuthSessionEntity.create({
       id: 's1',
       accessToken: 'tok',
@@ -33,7 +36,7 @@ describe('AuthSessionEntity.isExpired', () => {
       user: buildUser(),
     });
 
-    if (r.ok) expect(r.value.isExpired()).toBe(true);
+    if (r.ok) expect(r.value.isExpired(NOW)).toBe(true);
   });
 
   it('treats exact equality as expired (clock-skew-safe)', () => {
@@ -54,7 +57,7 @@ describe('AuthSessionEntity.create validation', () => {
     const r = AuthSessionEntity.create({
       id: 's1',
       accessToken: '',
-      expiresAt: new Date(),
+      expiresAt: NOW,
       user: buildUser(),
     });
 

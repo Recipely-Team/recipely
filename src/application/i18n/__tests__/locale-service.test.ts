@@ -1,4 +1,5 @@
-import { ok } from '@core/result/result-helpers';
+import { fail, ok } from '@core/result/result-helpers';
+import { UnknownFailure } from '@core/failure';
 import type { Result } from '@core/result/result';
 import type { Failure } from '@core/failure';
 import { LocaleService } from '@application/i18n/locale-service';
@@ -141,5 +142,19 @@ describe('LocaleService', () => {
     service.setLocale('tr');
 
     expect(set).toHaveBeenCalledWith(PreferenceSlot.Language, 'tr');
+  });
+});
+
+describe('LocaleService when the stored language cannot be read', () => {
+  it('keeps the device language rather than failing to start', async () => {
+    const unreadable: PreferenceStoreInterface = {
+      get: () => Promise.resolve(fail(new UnknownFailure('storage down'))),
+      set: () => Promise.resolve(ok(undefined)),
+    };
+    const service = new LocaleService(unreadable, deviceLocale('tr-TR'));
+
+    await service.hydrate();
+
+    expect(service.getLocale()).toBe('tr');
   });
 });

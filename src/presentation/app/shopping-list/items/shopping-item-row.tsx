@@ -4,6 +4,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { CharConstants, ValueConstants } from '@core/constants';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { shoppingAmountText } from '@domain/shopping/items/shopping-amount-text';
+import { HouseholdCopyToken } from '@presentation/base/utils/household/household-copy-token';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { TickBox } from '@presentation/base/widgets/inputs/tick-box';
@@ -14,6 +15,8 @@ import { ShoppingCopyToken } from '@presentation/app/shopping-list/model/shoppin
 
 export interface ShoppingItemRowProps {
   item: ShoppingItemEntity;
+  /** The other person who put it on the shared list; null for the viewer's own. */
+  addedBy: string | null;
   onToggle: (item: ShoppingItemEntity) => void;
   onEdit: (item: ShoppingItemEntity) => void;
   onRemove: (item: ShoppingItemEntity) => void;
@@ -21,11 +24,11 @@ export interface ShoppingItemRowProps {
 
 /**
  * One line of the list: a tick, the name with its amount, the recipe it came
- * from, and edit / remove. The whole left part is the tick's target, so a
+ * from and who else added it, and edit / remove. The whole left part is the tick's target, so a
  * shopper with one free hand does not have to aim for the box.
  * Memoised: it re-renders only when its line or a handler changes.
  */
-const ShoppingItemRowComponent = ({ item, onToggle, onEdit, onRemove }: ShoppingItemRowProps): React.JSX.Element => {
+const ShoppingItemRowComponent = ({ item, addedBy, onToggle, onEdit, onRemove }: ShoppingItemRowProps): React.JSX.Element => {
   const t = useTranslations();
   // Memoised: subscribe to the language so a switch still re-renders the row's copy.
   useLocale();
@@ -33,6 +36,10 @@ const ShoppingItemRowComponent = ({ item, onToggle, onEdit, onRemove }: Shopping
   const copy = t.shopping;
   const amount = shoppingAmountText(item.quantity, item.unit, t.recipes.portions.decimalMark);
   const muted = item.checked ? colors.textMuted : colors.text;
+  const caption = [
+    item.recipeName === null ? null : copy.fromRecipe.replace(ShoppingCopyToken.name, item.recipeName),
+    addedBy === null ? null : t.household.addedBy.replace(HouseholdCopyToken.name, () => addedBy),
+  ].filter((part) => part !== null);
   return (
     <View style={[styles.row, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }]}>
       <Pressable
@@ -47,9 +54,9 @@ const ShoppingItemRowComponent = ({ item, onToggle, onEdit, onRemove }: Shopping
           <ThemedText variant="body" style={[{ color: muted }, item.checked ? styles.done : null]}>
             {amount.length > ValueConstants.zero ? `${amount}${CharConstants.middotSpaced}${item.label}` : item.label}
           </ThemedText>
-          {item.recipeName === null ? null : (
-            <ThemedText variant="caption" muted numberOfLines={ValueConstants.one}>
-              {copy.fromRecipe.replace(ShoppingCopyToken.name, item.recipeName)}
+          {caption.length === ValueConstants.zero ? null : (
+            <ThemedText variant="caption" muted>
+              {caption.join(CharConstants.middotSpaced)}
             </ThemedText>
           )}
         </View>

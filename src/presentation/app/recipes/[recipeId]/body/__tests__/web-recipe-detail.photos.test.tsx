@@ -44,7 +44,9 @@ jest.mock('@presentation/bootstrap/use-stores', () => ({
   useStores: () => ({
     taxonomyStore: mockStoreReading(() => ({ cuisines: [], categories: [] })),
     // The owner also gets the status panel, which reads these two.
-    recipeDetailStore: mockStoreReading(() => ({ removePhoto: jest.fn(), isPhotoBusy: false })),
+    recipeDetailStore: mockStoreReading(() => ({ byId: {}, removePhoto: jest.fn(), isPhotoBusy: false })),
+    recipeNoteStore: mockStoreReading(() => ({ edits: {} })),
+    authStore: mockStoreReading(() => ({ state: { status: 'unauthenticated' } })),
     recipePublishingStore: mockStoreReading(() => ({ isBusy: false })),
   }),
 }));
@@ -84,6 +86,7 @@ const built = RecipeEntity.create({
   rating: 0,
   tags: [],
   mealType: [],
+  tips: [],
   media: [],
   ownerId: 'u1',
   isPublished: true,

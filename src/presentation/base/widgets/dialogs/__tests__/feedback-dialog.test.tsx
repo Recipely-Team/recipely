@@ -10,6 +10,7 @@ import { act } from 'react-test-renderer';
 import type { ReactTestInstance } from 'react-test-renderer';
 import {
   renderComponent,
+  resolvePressStyles,
   textContent,
 } from '@presentation/base/test-support/render-component';
 import type { RenderResult } from '@presentation/base/test-support/render-result';
@@ -129,5 +130,17 @@ describe('FeedbackDialog', () => {
     };
     expect(flexOf(primary)).toBe(1);
     expect(flexOf(secondary)).toBe(1);
+  });
+
+  it('dims every action while it is pressed, and only then', () => {
+    const { root } = renderSheet({ onSecondary: jest.fn(), secondaryLabel: SECONDARY_LABEL });
+    const opacityOf = (styles: unknown[]): unknown[] => styles.map((style) => StyleSheet.flatten(style as ViewStyle)?.opacity).filter((opacity) => opacity !== undefined);
+
+    const idle = opacityOf(resolvePressStyles(root, { pressed: false }));
+    const pressed = opacityOf(resolvePressStyles(root, { pressed: true }));
+
+    expect(new Set(idle)).toEqual(new Set([1]));
+    expect(pressed).toHaveLength(idle.length);
+    expect(pressed.every((opacity) => typeof opacity === 'number' && opacity < 1)).toBe(true);
   });
 });

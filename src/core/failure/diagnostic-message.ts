@@ -23,6 +23,10 @@ export const DiagnosticMessage = {
     decryptFailed: (reason: string): string => `Failed to decrypt: ${reason}`,
     unknownReason: 'unknown',
   },
+  household: {
+    idRequired: 'Household id is required',
+    membersRequired: 'A household has at least one person',
+  },
   socialAuth: {
     firebaseNotConfiguredOnWeb: 'Firebase is not configured for web',
     googleCancelled: 'Google sign-in was cancelled',
@@ -135,6 +139,10 @@ export const DiagnosticMessage = {
       nameRequired: 'Collection name must be non-empty',
       nameTooLong: 'Collection name must be at most 40 characters',
       deleted: 'Collection was deleted',
+    },
+    recipeNote: {
+      required: 'Recipe note must be non-empty',
+      tooLong: 'Recipe note must be at most 1000 characters',
     },
     cookedPhoto: {
       idRequired: 'Cooked photo id must be non-empty',

@@ -10,6 +10,8 @@ import type { CollectionEntity } from '@domain/collections/collection-entity';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { recipeSummaryOf } from '@application/__fixtures__/recipe-summary-of';
+import { SEARCH_DEBOUNCE_MS } from '@presentation/base/constants/search-debounce';
+import { recipeListSearchStoreOf } from '@application/__fixtures__/recipe-list-search-store-of';
 import { StoreStatus } from '@application/store/store-status';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { CollectionPageStore } from '@application/collections/page/collection-page-store-contract';
@@ -74,6 +76,7 @@ const renderScreen = ({ id = 'c-1', collection = null, failure = null, recipes =
   const { root } = renderComponent(<CollectionScreen />, {
     collectionPageStore,
     collectionsStore,
+    recipeListSearchStore: recipeListSearchStoreOf(),
     savedRecipesStore,
   } as unknown as Partial<ApplicationStores>);
   return { root, collectionPageStore, collectionsStore };
@@ -203,6 +206,25 @@ describe('CollectionScreen — loaded', () => {
     await press(pressableLabelled(root, 'Lentil soup'));
 
     expect(mockRouter.push).toHaveBeenCalledWith(RoutePaths.recipeDetail('r-9'));
+  });
+});
+
+describe('CollectionScreen — search', () => {
+  it('says so when nothing matches, and Clear search brings the collection back', async () => {
+    const { root } = renderScreen({ recipes: loaded([recipeSummaryOf('r-1', 'Leftover soup')]) });
+    const field = root.find((n) => n.props['placeholder'] === t().myRecipes.searchPlaceholder && typeof n.props['onChangeText'] === 'function');
+    jest.useFakeTimers();
+    await act(async () => {
+      (field.props['onChangeText'] as (text: string) => void)('zzz');
+      await jest.advanceTimersByTimeAsync(SEARCH_DEBOUNCE_MS);
+    });
+    await act(async () => jest.advanceTimersByTimeAsync(SEARCH_DEBOUNCE_MS));
+    jest.useRealTimers();
+    expect(textContent(root)).toContain(t().myRecipes.searchEmptyTitle.replace('{q}', 'zzz'));
+
+    await press(pressableWithText(root, t().myRecipes.clearSearch));
+
+    expect(textContent(root)).not.toContain(t().myRecipes.searchEmptyBody);
   });
 });
 

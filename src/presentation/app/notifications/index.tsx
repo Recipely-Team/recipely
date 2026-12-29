@@ -27,7 +27,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontSizes, fontWeights, letterSpacings } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
-import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
+import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import { NotifRow } from '@presentation/app/notifications/items/notif-row';
 import { NotifListSkeleton } from '@presentation/app/notifications/items/notif-list-skeleton';
 import { ValueConstants } from '@core/constants';
@@ -36,7 +36,7 @@ import { NotificationsHeader } from '@presentation/app/notifications/body/notifi
 import { NotifSeparator } from '@presentation/app/notifications/items/notif-separator';
 import { NotificationFilterPills } from '@presentation/app/notifications/body/notification-filter-pills';
 import { useGoBackOrHome } from '@presentation/base/hooks/navigation/use-go-back-or-home';
-import { useOpenNotificationTarget } from '@presentation/app/notifications/hooks/use-open-notification-target';
+import { useOpenNotificationTarget } from '@presentation/base/widgets/notifications/hooks/use-open-notification-target';
 
 // Module-level so its identity is stable across renders.
 const notifKey = (item: NotifItem): string => String(item.id);

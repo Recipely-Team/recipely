@@ -9,7 +9,7 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useWebShellState } from '@presentation/base/web-shell/use-web-shell-state';
 import { WEB_CONTENT_MAX_WIDTH } from '@presentation/base/responsive/breakpoints';
-import { spacing, zIndices } from '@presentation/base/theme';
+import { spacing, zIndices, layoutSizes } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
 import { WebHeaderLogo } from '@presentation/base/widgets/web-header/web-header-logo';
 import { WebHeaderTabs } from '@presentation/base/widgets/web-header/web-header-tabs';
@@ -22,7 +22,6 @@ import { CharConstants, ValueConstants } from '@core/constants';
 import { RoutePaths } from '@presentation/base/constants';
 import { useSignedInUser } from '@presentation/base/hooks/auth/use-signed-in-user';
 
-const HEADER_HEIGHT = 68;
 
 /**
  * Maps the current pathname to a top-level tab key so sub-pages
@@ -170,7 +169,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: WEB_CONTENT_MAX_WIDTH.default,
     alignSelf: 'center',
-    height: HEADER_HEIGHT,
+    height: layoutSizes.webHeaderHeight,
     paddingHorizontal: spacing.xl,
     flexDirection: 'row',
     alignItems: 'center',

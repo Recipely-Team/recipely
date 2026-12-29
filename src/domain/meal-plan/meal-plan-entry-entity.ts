@@ -68,6 +68,10 @@ export class MealPlanEntryEntity extends BaseEntity<MealPlanEntryEntityProps> {
     return this.props.recipe;
   }
 
+  get addedBy(): string | null {
+    return this.props.addedBy ?? null;
+  }
+
   /** Whole kcal for the planned servings; null when the recipe has no calories. */
   get calories(): number | null {
     const perServing = this.props.recipe.caloriesPerServing;

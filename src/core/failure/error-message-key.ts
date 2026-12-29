@@ -127,6 +127,11 @@ export const ErrorMessageKey = {
   instagramNotConnected: 'errors.instagram.not_connected',
   instagramReturnInvalid: 'errors.validation.instagram_return_invalid',
 
+  // Household
+  householdTaken: 'errors.conflict.already_in_household',
+  householdFull: 'errors.conflict.household_full',
+  householdInviteDead: 'errors.not_found.household_invite',
+
   // Shopping list
   shoppingLabelRequired: 'errors.validation.shopping_label_required',
   shoppingLabelTooLong: 'errors.validation.shopping_label_too_long',

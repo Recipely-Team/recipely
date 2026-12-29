@@ -9,6 +9,8 @@ export interface ShoppingItemEntityProps {
   recipeId: string | null;
   recipeName: string | null;
   checked: boolean;
+  /** Who added it; absent from a server older than households. */
+  addedBy?: string;
   /** The server's order within the list. */
   position: number;
   createdAt: Date;

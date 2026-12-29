@@ -1,3 +1,4 @@
+import { UnknownFailure } from '@core/failure';
 /**
  * The docked timers bar is pinned over the content, so parking it is how the
  * user reaches what it covers. That choice has to survive a relaunch, must not
@@ -73,6 +74,14 @@ describe('timersBarStore', () => {
     await hydrating;
 
     expect(timersBarStore.getState().collapsed).toBe(true);
+  });
+
+  it('starts expanded when the stored preference cannot be read as a value', async () => {
+    jest.spyOn(kvStore, 'getItem').mockResolvedValueOnce({ ok: false, failure: new UnknownFailure('keychain locked') });
+
+    await timersBarStore.getState().hydrate();
+
+    expect(timersBarStore.getState().collapsed).toBe(false);
   });
 
   it('still collapses when the write fails', async () => {

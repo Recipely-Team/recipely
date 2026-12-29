@@ -18,6 +18,7 @@
   "ban-outline": 61802,
   "bar-chart": 61807,
   "bar-chart-outline": 61808,
+  "beer": 61843,
   "body": 61855,
   "book": 61861,
   "book-outline": 61862,
@@ -25,6 +26,8 @@
   "bookmark-outline": 61865,
   "bug": 61882,
   "build": 61885,
+  "bulb": 61888,
+  "bulb-outline": 61889,
   "cafe": 61897,
   "calculator": 61900,
   "calculator-outline": 61901,
@@ -155,6 +158,7 @@
   "notifications": 62581,
   "notifications-outline": 62591,
   "nutrition": 62596,
+  "nutrition-outline": 62597,
   "open": 62599,
   "options": 62602,
   "options-outline": 62603,
@@ -226,5 +230,6 @@
   "videocam-outline": 62993,
   "warning": 63016,
   "warning-outline": 63017,
-  "water": 63022
+  "water": 63022,
+  "wine": 63028
 }

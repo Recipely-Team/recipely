@@ -8,6 +8,8 @@ declare module 'react-test-renderer' {
   import type { ReactElement } from 'react';
 
   export interface ReactTestInstance {
+    /** The element type: a string for a host node, the component for a composite one. */
+    type: unknown;
     props: Record<string, unknown>;
     parent: ReactTestInstance | null;
     children: (ReactTestInstance | string)[];

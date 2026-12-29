@@ -11,6 +11,7 @@ import { rowAt } from '@presentation/base/hooks/assistant/args/resolving/row-at'
 import { startTimer } from '@presentation/base/timers/timer-controls';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { stepTimerId } from '@presentation/base/timers/step-timer-id';
+import { useAssistantRecipeNote } from '@presentation/app/recipes/[recipeId]/hooks/notes/use-assistant-recipe-note';
 import { resolveStepTarget } from '@presentation/app/recipes/[recipeId]/cook/model/resolve-step-target';
 import { spokenIngredientLines } from '@presentation/app/recipes/[recipeId]/model/portions/spoken-ingredient-lines';
 import type { UseCookModeResult } from '@presentation/app/recipes/[recipeId]/cook/model/use-cook-mode-result';
@@ -24,6 +25,7 @@ import type { UseCookModeResult } from '@presentation/app/recipes/[recipeId]/coo
  *   `readStep` with `next` / `previous` / `current`, the words the model
  *   already has for walking a recipe; here they also MOVE the screen, so what
  *   the cook hears and what the cook sees are the same step.
+ * - **A step is read with what it adds**, amounts included, so "how much flour?" needs no second question.
  * - **"Next" is the Next button**: it ticks the step being left. Past the last
  *   step it answers `no_such_step` rather than leaving cook mode on a word.
  * - **`startTimer` is the step's timer**, the one the step names ("simmer
@@ -36,7 +38,11 @@ import type { UseCookModeResult } from '@presentation/app/recipes/[recipeId]/coo
 export const useCookModeAssistant = (vm: UseCookModeResult): void => {
   const { recipeId, recipeName, steps, navigation, completedSteps, stepMinutes } = vm;
   const ingredients = useMemo(() => spokenIngredientLines(vm.ingredients), [vm.ingredients]);
+  const { usesByStep } = vm;
+  const usesNow = usesByStep[navigation.index] ?? [];
   const isReady = steps.length > ValueConstants.zero;
+
+  useAssistantRecipeNote(recipeId);
 
   useAssistantScreenContent(() =>
     [
@@ -51,6 +57,8 @@ export const useCookModeAssistant = (vm: UseCookModeResult): void => {
   useAssistantScreenReading(() =>
     recipeReading(recipeName, ingredients, steps, [
       `on screen: step ${String(navigation.index + ValueConstants.one)}: ${vm.currentStep}`,
+      ...(vm.note === null ? [] : [`my note: ${vm.note}`]),
+      ...(usesNow.length > ValueConstants.zero ? [`this step adds: ${usesNow.join(CharConstants.commaSpace)}`] : []),
     ]),
   );
 
@@ -64,9 +72,11 @@ export const useCookModeAssistant = (vm: UseCookModeResult): void => {
 
         if (target === navigation.index + ValueConstants.one) vm.onNext();
         else navigation.goTo(target);
-        return { ok: true, title: step, n: { step: target + ValueConstants.one, of: steps.length } };
+        const adds = usesByStep[target] ?? [];
+        const summary = adds.length > ValueConstants.zero ? { summary: `adds: ${adds.join(CharConstants.commaSpace)}` } : {};
+        return { ok: true, title: step, ...summary, n: { step: target + ValueConstants.one, of: steps.length } };
       },
-      [navigation, steps, vm],
+      [navigation, steps, vm, usesByStep],
     ),
     isReady,
   );

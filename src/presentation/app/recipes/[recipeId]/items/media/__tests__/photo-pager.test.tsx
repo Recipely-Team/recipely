@@ -92,3 +92,40 @@ describe('PhotoPager — what it reports', () => {
     expect(keyOf({ type: 'image', url: 'https://x.test/cover.jpg' }, 0)).toBe('https://x.test/cover.jpg');
   });
 });
+
+describe('PhotoPager — edges', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('ignores a scroll report before it has a width, instead of dividing by zero', () => {
+    const onSwipe = jest.fn();
+    const rendered = renderComponent(<PhotoPager media={FIVE} width={0} height={HEIGHT} current={0} onSwipe={onSwipe} />);
+
+    act(() => (rendered.root.findByType(FlatList).props['onScroll'] as (e: NativeSyntheticEvent<NativeScrollEvent>) => void)(scrollEvent(3)));
+
+    expect(onSwipe).not.toHaveBeenCalled();
+  });
+
+  it('never reports a page that does not exist, such as an over-scroll past the last photo', () => {
+    const onSwipe = jest.fn();
+    const pager = mount(0, onSwipe);
+
+    pager.scrollTo(5);
+    pager.scrollTo(-1);
+
+    expect(onSwipe).not.toHaveBeenCalled();
+  });
+
+  it('does not steer the row back after the user swiped, but does scroll for an arrow press', () => {
+    const scrollTo = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+    const pager = mount(0, jest.fn());
+    scrollTo.mockClear();
+
+    pager.scrollTo(2);
+    pager.jumpTo(2);
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    pager.jumpTo(4);
+    expect(scrollTo).toHaveBeenCalledWith({ offset: 4 * WIDTH, animated: true });
+  });
+});
+

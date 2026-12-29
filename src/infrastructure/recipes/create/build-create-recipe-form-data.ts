@@ -49,6 +49,12 @@ export const buildCreateRecipeFormData = async (
   if (input.mealType && Object.values(input.mealType).some((arr) => arr.length > ValueConstants.zero)) {
     formData.append('mealType', JSON.stringify(input.mealType));
   }
+  if (input.tips !== undefined) {
+    formData.append('tips', JSON.stringify(input.tips));
+  }
+  if (input.stepIngredients !== undefined) {
+    formData.append('stepIngredients', JSON.stringify(input.stepIngredients));
+  }
   if (input.visibility !== undefined) {
     formData.append('visibility', input.visibility);
   }

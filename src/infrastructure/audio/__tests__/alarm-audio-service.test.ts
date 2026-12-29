@@ -240,7 +240,26 @@ describe('AlarmAudioService', () => {
 
       // The initial play plus a capped number of retries — never a hot loop
       // driven by the status stream for as long as the overlay is up.
-      expect(audio.__player.play.mock.calls.length).toBeLessThanOrEqual(4);
+      expect(audio.__player.play).toHaveBeenCalledTimes(4);
+    });
+
+    it('ignores a status update that arrives after the alarm was dismissed', async () => {
+      await service.start();
+      const onStatus = audio.__player.addListener.mock.calls[0][1] as (s: AudioStatus) => void;
+      await service.stop();
+
+      onStatus({ isLoaded: true, playing: false } as AudioStatus);
+
+      expect(audio.__player.play).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not nudge a source that has not loaded yet', async () => {
+      await service.start();
+      const onStatus = audio.__player.addListener.mock.calls[0][1] as (s: AudioStatus) => void;
+
+      onStatus({ isLoaded: false, playing: false } as AudioStatus);
+
+      expect(audio.__player.play).toHaveBeenCalledTimes(1);
     });
   });
 });

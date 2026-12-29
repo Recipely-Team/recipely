@@ -5,6 +5,10 @@ import { usePortionScaling } from '@presentation/app/recipes/[recipeId]/hooks/us
 import { spokenIngredientLines } from '@presentation/app/recipes/[recipeId]/model/portions/spoken-ingredient-lines';
 import { cookTimerId } from '@presentation/app/recipes/[recipeId]/model/cook-timer-slot';
 import type { UseRecipeDetailResult } from '@presentation/app/recipes/[recipeId]/model/use-recipe-detail-result';
+import { personalFacts } from '@presentation/app/recipes/[recipeId]/model/personal-facts';
+import { useRecipeNote } from '@presentation/app/recipes/[recipeId]/hooks/notes/use-recipe-note';
+import { useAssistantRecipeNote } from '@presentation/app/recipes/[recipeId]/hooks/notes/use-assistant-recipe-note';
+import { useDietProfile } from '@presentation/base/hooks/diet/use-diet-profile';
 import { useAssistantConfirmation } from '@presentation/base/hooks/assistant/actions/use-assistant-confirmation';
 import { useAssistantRecipeActions } from '@presentation/base/hooks/assistant/actions/use-assistant-recipe-actions';
 import { useAssistantSaveToCollection } from '@presentation/base/hooks/assistant/actions/collections/use-assistant-save-to-collection';
@@ -31,6 +35,8 @@ interface RecipeDetailAssistant {
  * - **"Save it to Desserts" files this recipe** in a collection by name (`useAssistantSaveToCollection`).
  * - **It reads the lines the screen shows**: scaled to the chosen servings and
  *   units (`usePortionScaling`), headings read as their labels.
+ * - **It knows the viewer's note and what they avoid here** (`personalFacts`): a note is written
+ *   whole, so "add less salt to my note" needs the words already there.
  * - **The cook timer is driven, never watched**: the controls go straight to `timer-controls`.
  *   `useRecipeTimer` would subscribe this hook — and with it the whole detail tree — to the
  *   one-second tick while the countdown runs; only the time card needs to re-render.
@@ -53,6 +59,8 @@ export const useRecipeDetailAssistant = (
   );
   const portions = usePortionScaling(vm.recipe ?? null);
   const ingredients = useMemo(() => spokenIngredientLines(portions.ingredients), [portions.ingredients]);
+  const note = useRecipeNote(vm.recipeId);
+  const diet = useDietProfile();
   const timerId = cookTimerId(vm.recipeId);
   const recipeName = vm.recipe?.name ?? CharConstants.empty;
   const cookMinutes = vm.recipe?.cookTimeMinutes ?? ValueConstants.zero;
@@ -69,7 +77,7 @@ export const useRecipeDetailAssistant = (
     ingredients,
     instructions: vm.recipe?.instructions ?? [],
     cookTimeMinutes: cookMinutes,
-    facts: recipeFacts(vm.recipe ?? null),
+    facts: [...recipeFacts(vm.recipe ?? null), ...personalFacts(note, diet.check(vm.recipe?.contents ?? null))],
     // "Who said what", for the reading only — the screen line carries the count.
     comments: (vm.commentState?.items ?? []).map(
       ({ comment }) => `${comment.authorDisplayName}: ${comment.body}`,
@@ -91,6 +99,7 @@ export const useRecipeDetailAssistant = (
     onToggleStep: vm.onToggleStep,
   });
   useAssistantSaveToCollection(vm.recipeId);
+  useAssistantRecipeNote(vm.recipeId);
 
   const confirmUnsave = (): void => {
     setUnsavePending(false);

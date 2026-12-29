@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import type { PagedList } from '@application/store/paging/paged-list';
 import { StoreStatus } from '@application/store/store-status';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
-import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
+import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import { toCachedNotifItem } from '@presentation/app/notifications/model/to-cached-notif-item';
 
 const NO_ITEMS: NotifItem[] = [];

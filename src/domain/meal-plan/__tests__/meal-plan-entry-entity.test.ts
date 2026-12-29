@@ -1,4 +1,5 @@
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
+import { Servings } from '@domain/diary/entry/servings';
 import { MealSlot } from '@domain/diary/meal-slot';
 import { MealPlanEntryEntity } from '@domain/meal-plan/meal-plan-entry-entity';
 import { mealPlanEntryOf } from '@domain/meal-plan/__fixtures__/meal-plan-entry-of';
@@ -42,5 +43,29 @@ describe('MealPlanEntryEntity', () => {
   it('plans the same meal afresh for an undo', () => {
     const entry = mealPlanEntryOf({ meal: MealSlot.Lunch, servings: 3 });
     expect(entry.toNew()).toEqual({ date: entry.date, meal: MealSlot.Lunch, recipeId: 'recipe-1', servings: entry.servings });
+  });
+});
+
+describe('MealPlanEntryEntity recipe guard', () => {
+  it('returns ValidationFailure when the recipe has no id or no name', () => {
+    const base = mealPlanEntryOf();
+    const recipeProps = { ...base.recipe };
+
+    for (const recipe of [{ ...recipeProps, id: ' ' }, { ...recipeProps, name: '' }]) {
+      const result = MealPlanEntryEntity.create({
+        id: 'e1', date: base.date, meal: base.meal, position: 0, servings: base.servings, eaten: false, foodLogEntryId: null, recipe,
+      });
+
+      expect(!result.ok && result.failure.field).toBe('recipe');
+    }
+  });
+
+  it('shows new servings without changing the original', () => {
+    const entry = mealPlanEntryOf({ servings: 2 });
+    const three = Servings.create(3);
+    if (!three.ok) throw new Error('servings');
+
+    expect(entry.withServings(three.value).servings.value).toBe(3);
+    expect(entry.servings.value).toBe(2);
   });
 });

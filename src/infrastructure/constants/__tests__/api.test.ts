@@ -1,4 +1,5 @@
-import { recipeWebUrl, PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '@infrastructure/constants/api/api-hosts';
+import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
+import { creatorWebUrl, recipeWebUrl, PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '@infrastructure/constants/api/api-hosts';
 
 describe('recipeWebUrl', () => {
   it('builds the canonical recipe URL using the default web-app base', () => {
@@ -89,5 +90,17 @@ describe('legal page URLs', () => {
       else process.env.EXPO_PUBLIC_WEB_APP_URL = originalEnv;
       jest.resetModules();
     }
+  });
+});
+
+describe('creatorWebUrl', () => {
+  it('builds the canonical creator URL the app opens on its creators/[userId] route', () => {
+    expect(creatorWebUrl('u-7')).toBe('https://recipely.net/creators/u-7');
+  });
+});
+
+describe('ApiRoutes.games.session', () => {
+  it('encodes the game id so it cannot add path segments', () => {
+    expect(ApiRoutes.games.session('a/b c')).toBe('/games/a%2Fb%20c/session');
   });
 });

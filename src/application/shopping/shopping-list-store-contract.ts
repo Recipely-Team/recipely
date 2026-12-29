@@ -19,6 +19,8 @@ export interface ShoppingListStore {
   loadMore: () => Promise<void>;
   /** Pull-to-refresh: the rows stay until page 1 answers; a failure is returned and the rows kept. */
   refresh: () => Promise<Failure | null>;
+  /** Reads the loaded lines again in silence, for another person's change; false when it could not just now. */
+  follow: () => Promise<boolean>;
   /** One typed line; on success the touched line is shown at once. */
   addText: (text: string) => Promise<Result<ShoppingAddResult, Failure>>;
   /** A recipe's ingredient lines as the reader sees them (scaled, converted); `recipe` null for lines of no saved recipe. */

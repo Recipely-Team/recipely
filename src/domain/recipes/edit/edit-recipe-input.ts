@@ -9,6 +9,8 @@ export interface EditRecipeInput {
   name?: Record<string, string>;
   ingredients?: Record<string, string[]>;
   instructions?: Record<string, string[]>;
+  /** Sent with the lines it points into; the server drops its own map when they change. */
+  stepIngredients?: number[][];
   tags?: Record<string, string[]>;
   cuisine?: string;
   category?: string;

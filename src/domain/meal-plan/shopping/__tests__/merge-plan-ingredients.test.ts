@@ -58,3 +58,39 @@ describe('classifyGrocery', () => {
     expect(classifyGrocery('ılık su').isSkipped).toBe(true);
   });
 });
+
+describe('mergePlanIngredients edge cases', () => {
+  it('uses the written amounts when the recipe says it serves nobody', () => {
+    const [line] = mergePlanIngredients([recipe('r1', 'Omlet', ['2 eggs'], 4, 0)]);
+
+    expect(line?.drafts[0]?.quantity).toBe(2);
+  });
+
+  it('keeps a line with no amount next to one measured in grams, without inventing a number', () => {
+    const lines = mergePlanIngredients([recipe('r1', 'A', ['salt']), recipe('r2', 'B', ['2 g salt'])]);
+
+    expect(lines.find((line) => line.key === 'salt')?.drafts.map((d) => d.quantity)).toEqual([null, 2]);
+  });
+
+  it.each([[['salt'], ['2 salt']], [['2 salt'], ['salt']]])('takes the amount that exists when the same unit is written %j then %j', (first, second) => {
+    const lines = mergePlanIngredients([recipe('r1', 'A', first), recipe('r2', 'B', second)]);
+
+    expect(lines.find((line) => line.key === 'salt')?.drafts[0]?.quantity).toBe(2);
+  });
+
+  it('names a recipe once even when it lists the ingredient twice', () => {
+    const lines = mergePlanIngredients([recipe('r1', 'Omlet', ['1 egg', '2 egg'])]);
+
+    expect(lines.find((line) => line.key === 'egg')?.sources).toEqual(['Omlet']);
+  });
+
+  it('skips blank lines', () => {
+    expect(mergePlanIngredients([recipe('r1', 'A', ['', '   '])])).toEqual([]);
+  });
+
+  it('adds up decimals without float noise', () => {
+    const lines = mergePlanIngredients([recipe('r1', 'A', ['0.1 kg rice']), recipe('r2', 'B', ['0.2 kg rice'])]);
+
+    expect(lines.find((line) => line.key === 'rice')?.drafts[0]?.quantity).toBe(0.3);
+  });
+});

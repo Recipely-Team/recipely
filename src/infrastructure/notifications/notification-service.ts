@@ -8,11 +8,13 @@ import {
   TIMER_COMPLETE,
   DISMISS_ALARM_ACTION,
 } from '@domain/notifications/timer-notification-keys';
-import { TimeConstants, ValueConstants } from '@core/constants';
+import { TimeConstants } from '@core/constants';
+import { isString } from '@core/guards/type-guards';
 import { TIMER_WARNING } from '@domain/timers/timer-warning-keys';
 import { ENGAGEMENT_REMINDER } from '@domain/notifications/reminders/reminder-notification-keys';
 import { replaceScheduledReminders } from '@infrastructure/notifications/replace-scheduled-reminders';
 import { listenReminderOpened } from '@infrastructure/notifications/listen-reminder-opened';
+import { InAppNotificationTypes } from '@domain/notifications/in-app-notification-types';
 import type { ReminderOpened } from '@domain/notifications/reminders/reminder-opened';
 import type { TimerWarningAlert } from '@domain/timers/timer-warning-alert';
 import type { ReminderNotification } from '@domain/notifications/reminders/reminder-notification';
@@ -35,16 +37,6 @@ const Notifications = require('expo-notifications') as typeof NotificationsType;
 // Notification category identifier — the "Kapat" dismiss action lives under it.
 const TIMER_ALERT_CATEGORY = 'TIMER_ALERT';
 
-// WHY: only one notification — the in-app expo-audio loop is the continuous
-// alarm. Reminder notifications caused repeated dings every 2 min which
-// felt like spam rather than an alarm. User dismisses via the alarm screen
-// or the "Kapat" action on the single notification.
-/** Gap between the alarm and each follow-up nudge. */
-const REMINDER_INTERVAL_MINUTES = 2;
-const REMINDER_INTERVAL_MS =
-  REMINDER_INTERVAL_MINUTES * TimeConstants.secondsPerMinute * TimeConstants.millisecondsPerSecond;
-
-const REMINDER_COUNT = ValueConstants.zero;
 
 /**
  * The soonest a notification may be scheduled. A timer that has already elapsed
@@ -68,6 +60,8 @@ const ALARM_EMOJI = '⏰';
  *   `LogBox.ignoreLogs` registers before `require` initialises the module.
  * - **Channels:** alarm, quiet heads-up and reminder each have their own
  *   (`notification-channels.ts`); the alarm's is v4 because v3 shipped silent.
+ * - **In-app types stay out of the OS banner** in the foreground (`InAppNotificationTypes`); the app's own
+ *   banner shows them, and `onPushReceived` tells it to look now.
  * - **Quiet in the foreground:** a heads-up or reminder that arrives while the
  *   app is open plays no sound, and a reminder shows nothing at all; the user is
  *   already here.
@@ -82,8 +76,10 @@ export class NotificationService implements NotificationServiceInterface {
         handleNotification: async (n: NotificationsType.Notification) => {
           const type = (n.request.content.data)?.['type'];
           const isReminder = type === ENGAGEMENT_REMINDER;
+          // The app draws its own banner for these while it is open; the OS one would double it.
+          const isInApp = isString(type) && InAppNotificationTypes.has(type);
           return {
-            shouldShowBanner: !isReminder,
+            shouldShowBanner: !isReminder && !isInApp,
             shouldShowList: !isReminder,
             shouldPlaySound: type !== TIMER_WARNING && !isReminder,
             shouldSetBadge: false,
@@ -142,23 +138,16 @@ export class NotificationService implements NotificationServiceInterface {
     body: string,
   ): Promise<string[]> {
     if (isWeb()) return [];
-    const all = [endTimeMs];
-    for (let i = ValueConstants.one; i <= REMINDER_COUNT; i++) {
-      all.push(endTimeMs + i * REMINDER_INTERVAL_MS);
-    }
-    const results = await Promise.all(
-      all.map((t) =>
-        this.scheduleIn(t, ALERT_CHANNEL, {
-          title: `${ALARM_EMOJI} ${recipeName}`,
-          body,
-          // iOS reads sound from content; Android from the channel.
-          ...(isIos() ? { sound: 'default' } : {}),
-          categoryIdentifier: TIMER_ALERT_CATEGORY,
-          data: { type: TIMER_COMPLETE, timerId, recipeName },
-        }),
-      ),
-    );
-    return results.filter((id): id is string => id !== null);
+    // One notification only: the in-app audio loop is the continuous alarm, and repeat dings every 2 min read as spam.
+    const id = await this.scheduleIn(endTimeMs, ALERT_CHANNEL, {
+      title: `${ALARM_EMOJI} ${recipeName}`,
+      body,
+      // iOS reads sound from content; Android from the channel.
+      ...(isIos() ? { sound: 'default' } : {}),
+      categoryIdentifier: TIMER_ALERT_CATEGORY,
+      data: { type: TIMER_COMPLETE, timerId, recipeName },
+    });
+    return id === null ? [] : [id];
   }
 
   async scheduleTimerWarnings(
@@ -187,6 +176,15 @@ export class NotificationService implements NotificationServiceInterface {
   onReminderOpened(listener: (opened: ReminderOpened) => void): () => void {
     if (isWeb()) return () => undefined;
     return listenReminderOpened(Notifications, listener);
+  }
+
+  onPushReceived(listener: () => void): () => void {
+    if (isWeb()) return () => undefined;
+    const subscription = Notifications.addNotificationReceivedListener((n) => {
+      const type = n.request.content.data?.['type'];
+      if (isString(type) && InAppNotificationTypes.has(type)) listener();
+    });
+    return () => subscription.remove();
   }
 
   async cancel(notifIds: string[]): Promise<void> {

@@ -87,4 +87,31 @@ describe('FailureReporter', () => {
     // The crash still went out: one broken sink must not silence the other.
     expect(crashes).toHaveLength(1);
   });
+
+  describe('trail', () => {
+    afterEach(() => {
+      FailureReporter.setTrailSink(null);
+    });
+
+    it('hands a breadcrumb to the trail sink', () => {
+      const crumbs: string[] = [];
+      FailureReporter.setTrailSink((message) => crumbs.push(message));
+
+      FailureReporter.trail('import: draft fetched');
+
+      expect(crumbs).toEqual(['import: draft fetched']);
+    });
+
+    it('is silent without a sink, as in tests and before bootstrap', () => {
+      expect(() => FailureReporter.trail('import: started')).not.toThrow();
+    });
+
+    it('never lets a throwing sink break the flow it marks', () => {
+      FailureReporter.setTrailSink(() => {
+        throw new Error('crashlytics down');
+      });
+
+      expect(() => FailureReporter.trail('import: started')).not.toThrow();
+    });
+  });
 });

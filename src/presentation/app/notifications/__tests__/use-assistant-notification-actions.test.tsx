@@ -5,7 +5,7 @@ import { AssistantActionRegistry } from '@application/assistant/actions/assistan
 import { renderComponent } from '@presentation/base/test-support/render-component';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import type { ApplicationStores } from '@application/di/application-stores';
-import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
+import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import { useAssistantNotificationActions } from '@presentation/app/notifications/hooks/use-assistant-notification-actions';
 
 /**

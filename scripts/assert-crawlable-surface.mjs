@@ -35,7 +35,7 @@ const HOSTING = 'firebase.json';
 /**
  * The routed pages, as url paths.
  *
- * Only `index.tsx` registers a route (architecture.md §Presentation structure),
+ * Only `index.tsx` registers a route (docs/architecture.md §Presentation structure),
  * so the scan looks for that file and nothing else — co-located `body/`,
  * `model/` and friends are not pages however many `.tsx` they hold.
  */

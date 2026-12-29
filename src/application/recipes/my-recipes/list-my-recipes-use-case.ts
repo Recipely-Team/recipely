@@ -11,7 +11,7 @@ import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity'
 export class ListMyRecipesUseCase {
   constructor(private readonly repo: RecipeRepositoryInterface) {}
 
-  execute(page?: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
-    return this.repo.listMyRecipes(page);
+  execute(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
+    return this.repo.listMyRecipes(page, search);
   }
 }

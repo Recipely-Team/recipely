@@ -49,4 +49,13 @@ describe('a developer dialog in a release build', () => {
     expect(shown).toEqual(['something a developer should see']);
     expect(recordCrash).not.toHaveBeenCalled();
   });
+
+  it('installs nothing on a runtime that has no alert function (a native release build)', () => {
+    (globalThis as { __DEV__?: boolean }).__DEV__ = false;
+    Reflect.deleteProperty(globalThis, 'alert');
+
+    silenceDeveloperAlerts();
+
+    expect(typeof (globalThis as { alert?: unknown }).alert).toBe('undefined');
+  });
 });

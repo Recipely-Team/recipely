@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import { useDebouncedValue } from '@presentation/base/hooks/interaction/use-debounced-value';
 import { useWebShellState } from '@presentation/base/web-shell/use-web-shell-state';
-import { SEARCH_DEBOUNCE_MS } from '@presentation/app/recipes/model/search-debounce';
+import { SEARCH_DEBOUNCE_MS } from '@presentation/base/constants/search-debounce';
 import { CharConstants, ValueConstants } from '@core/constants';
 
 /**

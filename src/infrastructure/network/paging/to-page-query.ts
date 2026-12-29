@@ -6,10 +6,13 @@ import { FIRST_PAGE } from '@domain/common/first-page';
 interface PageRequest {
   page?: number | undefined;
   pageSize: number;
+  /** Matched on the server; absent asks for the whole list. */
+  search?: string | undefined;
 }
 
 /** Builds the paging query, defaulting to the first page when none is asked for. */
-export const toPageQuery: RequestMapper<PageRequest, PageQueryDto> = ({ page, pageSize }) => ({
+export const toPageQuery: RequestMapper<PageRequest, PageQueryDto> = ({ page, pageSize, search }) => ({
   page: page ?? FIRST_PAGE,
   pageSize,
+  ...(search !== undefined ? { search } : {}),
 });

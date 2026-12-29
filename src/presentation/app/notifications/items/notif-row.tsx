@@ -2,46 +2,17 @@ import type { TranslationsType } from '@presentation/i18n';
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
-import { spacing, radii, fontSizes, fontWeights, lineHeights, lineHeightFor, iconSizes, avatarSizes, borderWidths, opacities, colorAlphas } from '@presentation/base/theme';
+import { spacing, radii, fontSizes, fontWeights, lineHeights, lineHeightFor, borderWidths, opacities } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import type { NotifItem } from '@presentation/app/notifications/model/notif-item';
-import { NotifKind } from '@presentation/app/notifications/model/notif-kind';
-import { useKindMeta } from '@presentation/app/notifications/hooks/use-kind-meta';
+import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
+import { NotifKind } from '@presentation/base/widgets/notifications/model/notif-kind';
+import { NotifLeading } from '@presentation/base/widgets/notifications/notif-leading';
+import { notifActionText } from '@presentation/base/widgets/notifications/model/notif-action-text';
+import { notifSourceLine } from '@presentation/base/widgets/notifications/model/notif-source-line';
+import { CREATOR_SLOT } from '@presentation/base/widgets/notifications/model/creator-slot';
 import { CharConstants, ValueConstants } from '@core/constants';
-import { ProvenanceSeal } from '@presentation/base/widgets/badges/provenance-seal';
-import { SealSurface } from '@presentation/base/widgets/badges/seal-surface';
-import { importSourceLine } from '@presentation/app/notifications/model/import-source-line';
-import { CreatorHandleRules } from '@domain/creators/creator-handle-rules';
-import { creatorPlatformName } from '@presentation/base/widgets/creators/creator-platform-name';
-import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
-
-const actionText = (t: TranslationsType, n: NotifItem): string => {
-  const labels = t.notifications;
-  switch (n.kind) {
-    case NotifKind.Comment: return `${labels.commented} ${n.recipeName ?? CharConstants.empty}`;
-    case NotifKind.CookedPhoto: return `${labels.cooked} ${n.recipeName ?? CharConstants.empty}`;
-    case NotifKind.Like: return `${labels.liked} ${n.recipeName ?? CharConstants.empty}`;
-    case NotifKind.Favorite: return `${labels.saved} ${n.recipeName ?? CharConstants.empty}`;
-    case NotifKind.AiDone: return labels.aiDoneLabel;
-    case NotifKind.ImportDone: return labels.importDoneLabel;
-    case NotifKind.ImportFailed: return labels.importFailedLabel;
-    case NotifKind.ModerationApproved: return `${labels.modOk} ${n.recipeName ?? CharConstants.empty}`;
-    case NotifKind.ModerationPending: return `${labels.modPending} ${n.recipeName ?? CharConstants.empty}`;
-    case NotifKind.Follow: return labels.followed;
-    case NotifKind.CreatorApproved: return creatorLine(t, labels.creatorApproved, n);
-    case NotifKind.CreatorRejected: return creatorLine(t, labels.creatorRejected, n);
-    case NotifKind.CreatorRecipe: return labels.newRecipeFrom.replace(CREATOR_SLOT, n.actor);
-    // Never empty: unknown kinds fall back to the generic label.
-    case NotifKind.Generic: return n.recipeName ?? labels.genericLabel;
-  }
-};
-
-/** "verified your Instagram account" — the platform named; the handle goes on the line under it. */
-/** The `{creator}` slot in `newRecipeFrom`; each language puts the name where it reads naturally. */
-const CREATOR_SLOT = '{creator}';
 
 /** `template` cut so `slot` stands alone: "New recipe from {creator}" → ["New recipe from ", "{creator}", ""]. */
 const splitAround = (template: string, slot: string): string[] => template.split(slot).flatMap((part, i) => (i === ValueConstants.zero ? [part] : [slot, part]));
@@ -50,12 +21,8 @@ const splitAround = (template: string, slot: string): string[] => template.split
 const LABEL_JOIN = CharConstants.colonSpace;
 const rowLabel = (t: TranslationsType, item: NotifItem, sourceLine: string | undefined): string =>
   item.kind === NotifKind.CreatorRecipe
-    ? [actionText(t, item), item.recipeName].filter(Boolean).join(LABEL_JOIN)
-    : [item.actor, actionText(t, item), sourceLine].filter(Boolean).join(CharConstants.space);
-
-const creatorLine = (t: TranslationsType, template: string, n: NotifItem): string =>
-  // A platform this build cannot name: the row still says something, never blank.
-  n.creator === undefined ? t.notifications.genericLabel : template.replace('{platform}', creatorPlatformName(t, n.creator.platform));
+    ? [notifActionText(t, item), item.recipeName].filter(Boolean).join(LABEL_JOIN)
+    : [item.actor, notifActionText(t, item), sourceLine].filter(Boolean).join(CharConstants.space);
 
 export interface NotifRowProps {
   item: NotifItem;
@@ -79,14 +46,8 @@ const NotifRowComponent = ({ item, onTap, isCard = false }: NotifRowProps): Reac
   // Memoised: subscribe to the language so a switch still re-renders the row's copy.
   useLocale();
   const colors = useTheme().colors;
-  const meta = useKindMeta(item.kind);
   const isTappable = item.target !== null || !item.read;
-  const sourceLine =
-    item.source !== undefined
-      ? importSourceLine(t, item.source)
-      : item.creator !== undefined && item.creator.handle !== null
-        ? `${CreatorHandleRules.Prefix}${item.creator.handle}`
-        : undefined;
+  const sourceLine = notifSourceLine(t, item);
 
   return (
     <Pressable
@@ -109,19 +70,7 @@ const NotifRowComponent = ({ item, onTap, isCard = false }: NotifRowProps): Reac
         item.target === null && !item.read ? t.notifications.markOneHint : undefined
       }
     >
-      {item.kind === NotifKind.CreatorRecipe ? (
-        <View style={styles.seal}>
-          <AvatarImage uri={item.actorPhotoUrl} name={item.actor} size={avatarSizes.md} />
-        </View>
-      ) : item.source !== undefined ? (
-        <View style={styles.seal}>
-          <ProvenanceSeal marks={[item.source.platform]} surface={SealSurface.Page} size={avatarSizes.md} decorative />
-        </View>
-      ) : (
-        <View style={[styles.iconCircle, { backgroundColor: meta.color + colorAlphas.wash }]}>
-          <Ionicons name={meta.icon} size={iconSizes.xl} color={meta.color} />
-        </View>
-      )}
+      <NotifLeading item={item} />
       <View style={styles.rowBody}>
         {item.kind === NotifKind.CreatorRecipe ? (
           <>
@@ -143,7 +92,7 @@ const NotifRowComponent = ({ item, onTap, isCard = false }: NotifRowProps): Reac
         ) : (
           <ThemedText variant="body" style={styles.actionLine} numberOfLines={ValueConstants.two}>
             <ThemedText variant="body" style={{ fontWeight: fontWeights.bold }}>{item.actor}</ThemedText>
-            {CharConstants.space}{actionText(t, item)}
+            {CharConstants.space}{notifActionText(t, item)}
           </ThemedText>
         )}
         {sourceLine !== undefined ? (
@@ -182,15 +131,6 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
   },
-  iconCircle: {
-    width: avatarSizes.md,
-    height: avatarSizes.md,
-    borderRadius: avatarSizes.md / ValueConstants.two,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: ValueConstants.zero,
-  },
-  seal: { flexShrink: ValueConstants.zero },
   rowBody: { flex: ValueConstants.one, gap: spacing.xxs },
   actionLine: { fontSize: fontSizes.body, lineHeight: lineHeightFor(fontSizes.body, lineHeights.snug) },
   recipeTitle: { fontSize: fontSizes.body, fontWeight: fontWeights.semibold, lineHeight: lineHeightFor(fontSizes.body, lineHeights.snug) },

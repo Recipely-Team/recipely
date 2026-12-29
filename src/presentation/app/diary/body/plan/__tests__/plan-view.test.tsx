@@ -31,6 +31,20 @@ import { renderComponent } from '@presentation/base/test-support/render-componen
 import { PlanView, type PlanViewProps } from '@presentation/app/diary/body/plan/plan-view';
 import { PlanViewKind } from '@presentation/app/diary/model/plan/plan-view-kind';
 import { t } from '@presentation/i18n';
+import { PlanDayStrip } from '@presentation/app/diary/body/plan/plan-day-strip';
+import { PlanWeekGrid } from '@presentation/app/diary/body/plan/plan-week-grid';
+import { PlanSkeleton } from '@presentation/app/diary/body/plan/plan-skeleton';
+import { PlanShopBar } from '@presentation/app/diary/body/plan/plan-shop-bar';
+import { PlanEmptyWeek } from '@presentation/app/diary/body/plan/plan-empty-week';
+import { PlanWeekBar } from '@presentation/app/diary/body/plan/plan-week-bar';
+import { PlanMyWeekButton } from '@presentation/app/diary/body/plan/plan-my-week-button';
+import { AddToPlanSheet } from '@presentation/base/widgets/meal-plan/add-to-plan-sheet';
+import { PlanDaySection } from '@presentation/app/diary/body/plan/plan-day-section';
+import { MealActionsSheet } from '@presentation/app/diary/sheets/plan/meal-actions-sheet';
+import { MoveMealSheet } from '@presentation/app/diary/sheets/plan/move-meal-sheet';
+import { WeekMenuSheet } from '@presentation/app/diary/sheets/plan/week-menu-sheet';
+import { PlanShoppingSheet } from '@presentation/app/diary/sheets/plan/plan-shopping-sheet';
+import { ConfirmSheet } from '@presentation/base/widgets/sheets/confirm-sheet';
 import { SuggestMealPlanWeekUseCase } from '@application/meal-plan/read/suggest-meal-plan-week-use-case';
 
 const day = (raw: string): CalendarDate => {
@@ -64,7 +78,7 @@ const stores = (): Partial<ApplicationStores> =>
       copyPreviousWeek: new CopyPreviousWeekUseCase(repo),
       restore: new RestoreMealPlanEntriesUseCase(repo),
       shoppingList: new BuildPlanShoppingListUseCase(repo),
-      searchRecipes: new SearchRecipeGroupUseCase({} as FoodCatalogRepositoryInterface),
+      searchRecipes: new SearchRecipeGroupUseCase({ searchRecipes: async () => ok({ items: [], total: 0, page: 1, hasMore: false }) } as unknown as FoodCatalogRepositoryInterface),
       suggestWeek: new SuggestMealPlanWeekUseCase(repo),
     }),
   }) as unknown as Partial<ApplicationStores>;
@@ -158,5 +172,142 @@ describe('PlanView', () => {
     await act(async () => (root.find((node) => node.props['label'] === plan.add.replace('{n}', '1')).props as { onPress: () => void }).onPress());
     expect(repo.add).toHaveBeenCalledTimes(1);
     expect((repo.add as jest.Mock).mock.calls[0][0]).toMatchObject({ meal: 'dinner', recipeId: 'r-alt' });
+  });
+
+  describe('layout and sheets', () => {
+    const filledWeek = (): MealPlanWeek => MealPlanWeek.of(monday, [mealPlanEntryOf({ date: '2026-10-12' })]);
+    const call = (fn: unknown, ...args: unknown[]): void => {
+      act(() => {
+        (fn as (...a: unknown[]) => void)(...args);
+      });
+    };
+
+    it('swaps the day strip for the seven-day grid and a shop bar in the page on a wide screen', () => {
+      const { root } = renderComponent(<PlanView {...props({ kind: PlanViewKind.Week, week: filledWeek() }, { wide: true })} />, stores());
+
+      expect(root.findAllByType(PlanWeekGrid)).toHaveLength(1);
+      expect(root.findAllByType(PlanDayStrip)).toHaveLength(0);
+      expect(root.findByType(PlanShopBar).props['wide']).toBe(true);
+    });
+
+    it('shows the strip, one day and a shop bar below the scroll on a phone', () => {
+      const { root } = renderComponent(<PlanView {...props({ kind: PlanViewKind.Week, week: filledWeek() })} />, stores());
+
+      expect(root.findAllByType(PlanWeekGrid)).toHaveLength(0);
+      expect(root.findAllByType(PlanDayStrip)).toHaveLength(1);
+      expect(root.findByType(PlanShopBar).props['wide']).toBe(false);
+    });
+
+    it('shows a skeleton and no meals while the week loads', () => {
+      const { root } = renderComponent(<PlanView {...props({ kind: PlanViewKind.Loading })} />, stores());
+
+      expect(root.findAllByType(PlanSkeleton)).toHaveLength(1);
+      expect(root.findAllByType(PlanShopBar)).toHaveLength(0);
+      expect(root.findAllByType(PlanMyWeekButton)).toHaveLength(0);
+    });
+
+    it('offers "plan my week" on the current week but not on a week already past', () => {
+      const thisWeek = renderComponent(<PlanView {...props({ kind: PlanViewKind.Week, week: MealPlanWeek.of(monday, []) })} />, stores());
+      const lastMonday = day('2026-10-05');
+      const past = renderComponent(
+        <PlanView {...props({ kind: PlanViewKind.Week, week: MealPlanWeek.of(lastMonday, []) }, { weekStart: lastMonday, isCurrentWeek: false })} />,
+        stores(),
+      );
+
+      expect(thisWeek.root.findAllByType(PlanMyWeekButton)).toHaveLength(1);
+      expect(past.root.findAllByType(PlanMyWeekButton)).toHaveLength(0);
+    });
+
+    it('marks today\'s tile on the empty week only while the shown week is this week', () => {
+      const wednesday = day('2026-10-14');
+      const current = renderComponent(<PlanView {...props({ kind: PlanViewKind.Week, week: MealPlanWeek.of(monday, []) }, { today: wednesday, selected: wednesday })} />, stores());
+      const other = renderComponent(
+        <PlanView {...props({ kind: PlanViewKind.Week, week: MealPlanWeek.of(monday, []) }, { today: wednesday, selected: wednesday, isCurrentWeek: false })} />,
+        stores(),
+      );
+
+      expect(current.root.findByType(PlanEmptyWeek).props['todayIndex']).toBe(2);
+      expect(other.root.findByType(PlanEmptyWeek).props['todayIndex']).toBeNull();
+    });
+
+    it('adds from the empty week on today when the selected day is already past', () => {
+      const wednesday = day('2026-10-14');
+      const { root } = renderComponent(
+        <PlanView {...props({ kind: PlanViewKind.Week, week: MealPlanWeek.of(monday, []) }, { today: wednesday, selected: monday })} />,
+        stores(),
+      );
+      expect(root.findByType(AddToPlanSheet).props['request']).toBeNull();
+
+      call(root.findByType(PlanEmptyWeek).props['onAdd']);
+
+      const request = root.findByType(AddToPlanSheet).props['request'] as { date: CalendarDate; meal: unknown };
+      expect(request.date.equals(wednesday)).toBe(true);
+      expect(request.meal).toBeNull();
+    });
+
+    it('adds from the empty week on the selected day when it is still ahead', () => {
+      const friday = day('2026-10-16');
+      const { root } = renderComponent(
+        <PlanView {...props({ kind: PlanViewKind.Week, week: MealPlanWeek.of(monday, []) }, { selected: friday })} />,
+        stores(),
+      );
+
+      call(root.findByType(PlanEmptyWeek).props['onAdd']);
+
+      expect((root.findByType(AddToPlanSheet).props['request'] as { date: CalendarDate }).date.equals(friday)).toBe(true);
+    });
+
+    it('clears the week only after the menu and the confirmation, then closes both', async () => {
+      const { root } = renderComponent(<PlanView {...props({ kind: PlanViewKind.Week, week: filledWeek() })} />, stores());
+      expect(root.findByType(WeekMenuSheet).props['visible']).toBe(false);
+
+      call(root.findByType(PlanWeekBar).props['onMenu']);
+      expect(root.findByType(WeekMenuSheet).props['visible']).toBe(true);
+      expect(root.findByType(WeekMenuSheet).props['canClear']).toBe(true);
+
+      call(root.findByType(WeekMenuSheet).props['onClearWeek']);
+      expect(root.findByType(ConfirmSheet).props['visible']).toBe(true);
+      expect(repo.clear).not.toHaveBeenCalled();
+
+      await act(async () => (root.findByType(ConfirmSheet).props['onConfirm'] as () => void)());
+
+      expect(repo.clear).toHaveBeenCalledTimes(1);
+      expect(root.findByType(ConfirmSheet).props['visible']).toBe(false);
+    });
+
+    it('offers nothing to clear in the menu of an empty week', () => {
+      const { root } = renderComponent(<PlanView {...props({ kind: PlanViewKind.Week, week: MealPlanWeek.of(monday, []) })} />, stores());
+
+      expect(root.findByType(WeekMenuSheet).props['canClear']).toBe(false);
+      expect(root.findAllByType(PlanShoppingSheet)).toHaveLength(1);
+    });
+
+    it('mounts no shopping sheet while the week is not loaded, and opens it from the shop bar once it is', () => {
+      const loading = renderComponent(<PlanView {...props({ kind: PlanViewKind.Loading })} />, stores());
+      expect(loading.root.findAllByType(PlanShoppingSheet)).toHaveLength(0);
+
+      const { root } = renderComponent(<PlanView {...props({ kind: PlanViewKind.Week, week: filledWeek() })} />, stores());
+      expect(root.findByType(PlanShoppingSheet).props['visible']).toBe(false);
+      call(root.findByType(PlanShopBar).props['onPress']);
+      expect(root.findByType(PlanShoppingSheet).props['visible']).toBe(true);
+    });
+
+    it('opens the meal actions for the meal whose options were tapped, moves it from there, and closes', () => {
+      const entry = mealPlanEntryOf({ id: 'e-7', date: '2026-10-12' });
+      const { root } = renderComponent(<PlanView {...props({ kind: PlanViewKind.Week, week: MealPlanWeek.of(monday, [entry]) })} />, stores());
+      expect(root.findByType(MealActionsSheet).props['entry']).toBeNull();
+      expect(root.findByType(MoveMealSheet).props['entry']).toBeNull();
+
+      call(root.findByType(PlanDaySection).props['onOptions'], entry);
+      expect((root.findByType(MealActionsSheet).props['entry'] as { id: string }).id).toBe('e-7');
+      expect(root.findByType(MoveMealSheet).props['entry']).toBeNull();
+
+      call(root.findByType(MealActionsSheet).props['onMove'], entry);
+      expect(root.findByType(MealActionsSheet).props['entry']).toBeNull();
+      expect((root.findByType(MoveMealSheet).props['entry'] as { id: string }).id).toBe('e-7');
+
+      call(root.findByType(MoveMealSheet).props['onClose']);
+      expect(root.findByType(MoveMealSheet).props['entry']).toBeNull();
+    });
   });
 });

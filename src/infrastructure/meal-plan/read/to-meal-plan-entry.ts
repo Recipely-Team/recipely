@@ -26,6 +26,7 @@ export const toMealPlanEntry: Mapper<MealPlanEntryDto, MealPlanEntryEntity, Vali
     servings: servings.value,
     eaten: dto.eaten,
     foodLogEntryId: dto.foodLogEntryId,
+    ...(dto.addedBy === undefined ? {} : { addedBy: dto.addedBy }),
     recipe: {
       id: dto.recipe.id,
       name: dto.recipe.name,

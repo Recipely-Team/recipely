@@ -32,3 +32,11 @@ describe('guessedLinesOf', () => {
     expect(guessedLinesOf(draft({})).size).toBe(0);
   });
 });
+
+describe('guessedLinesOf with a draft that has no lines yet', () => {
+  it('names nothing for an import that read no ingredients and no steps', () => {
+    const set = guessedLinesOf({ importReading: { suggested: false, guessedIngredients: [0], guessedSteps: [0] } });
+
+    expect([...set]).toEqual([]);
+  });
+});

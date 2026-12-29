@@ -2,6 +2,9 @@ import type { ReactNode } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealPlanWeek } from '@domain/meal-plan/week/meal-plan-week';
+import { SharedThing } from '@application/households/shared-thing';
+import { useHousehold } from '@presentation/base/hooks/household/use-household';
+import { HouseholdStrip } from '@presentation/base/widgets/household/household-strip';
 import { FormBanner } from '@presentation/base/widgets/feedback/form-banner';
 import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsive-container';
 import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button';
@@ -30,7 +33,7 @@ import { PlanSheetKind } from '@presentation/app/diary/model/plan/plan-sheet-kin
 import type { PlanView as PlanViewState } from '@presentation/app/diary/model/plan/plan-view';
 import { spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { CharConstants, ValueConstants } from '@core/constants';
 import { usePlanMyWeek } from '@presentation/app/diary/hooks/plan/use-plan-my-week';
 import { PlanMyWeekButton } from '@presentation/app/diary/body/plan/plan-my-week-button';
 import { PlanMyWeekSheet } from '@presentation/app/diary/sheets/plan/plan-my-week-sheet';
@@ -75,6 +78,7 @@ export const PlanView = (props: PlanViewProps): React.JSX.Element => {
   const weekActions = usePlanWeekActions(weekStart);
   const planWeek = usePlanMyWeek(weekStart, today);
   const router = useRouter();
+  const isShared = useHousehold()?.isShared() ?? false;
   // Hidden on past weeks: there is nothing left to fill.
   const canPlanWeek = !weekStart.weekStart().isBefore(today.weekStart());
 
@@ -106,7 +110,8 @@ export const PlanView = (props: PlanViewProps): React.JSX.Element => {
           {view.kind === PlanViewKind.SignedOut ? (
             <PlanSignedOut />
           ) : (
-            <View style={styles.stack}>
+            <View style={[styles.stack, wide ? styles.wideStack : null]}>
+              <HouseholdStrip of={SharedThing.Plan} />
               <PlanWeekBar
                 weekStart={weekStart}
                 isCurrentWeek={isCurrentWeek}
@@ -176,7 +181,7 @@ export const PlanView = (props: PlanViewProps): React.JSX.Element => {
       <ConfirmSheet
         visible={sheets.sheet.kind === PlanSheetKind.ClearWeek}
         title={strings.clearTitle}
-        message={strings.clearBody}
+        message={isShared ? [strings.clearBody, t.household.clearBody].join(CharConstants.space) : strings.clearBody}
         confirmLabel={strings.clearWeek}
         destructive
         onConfirm={() => {
@@ -201,4 +206,5 @@ export const PlanView = (props: PlanViewProps): React.JSX.Element => {
 const styles = StyleSheet.create({
   root: { flex: ValueConstants.one },
   stack: { gap: spacing.md },
+  wideStack: { paddingTop: spacing.md },
 });

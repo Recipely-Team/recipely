@@ -56,3 +56,23 @@ describe('aes-envelope', () => {
     expect(() => decryptEnvelope(envelope, key)).toThrow(EnvelopeDecryptError);
   });
 });
+
+describe('aes-envelope when the cipher throws something that is not an Error', () => {
+  it('still reports an EnvelopeDecryptError, with an unknown reason', () => {
+    jest.isolateModules(() => {
+      jest.doMock('@noble/ciphers/aes.js', () => ({
+        gcm: () => ({
+          decrypt: () => {
+            throw 'native cipher failure';
+          },
+        }),
+      }));
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- must load after the doMock
+      const fresh = require('@infrastructure/crypto/aes-envelope') as typeof import('@infrastructure/crypto/aes-envelope');
+      const envelope = encryptEnvelope({ a: 1 }, keyFromHex('a'.repeat(64)));
+
+      expect(() => fresh.decryptEnvelope(envelope, fresh.keyFromHex('a'.repeat(64)))).toThrow(/decrypt/i);
+    });
+    jest.dontMock('@noble/ciphers/aes.js');
+  });
+});

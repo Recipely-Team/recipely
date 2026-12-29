@@ -8,6 +8,8 @@ import { scale } from '@presentation/base/theme/tokens/scale';
 export const avatarSizes = {
   /** The disc or seal leading an editor note: the import draft's note and "What we read" row. */
   noteDisc: scale(26),
+  /** One of the overlapping avatars of a household. */
+  stacked: scale(28),
   /** Byline avatar inside a stats row. */
   xs: scale(32),
   /** List-row avatar. */

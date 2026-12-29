@@ -17,6 +17,9 @@ import { t } from '@presentation/i18n';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { CookModeScreen } from '@presentation/app/recipes/[recipeId]/cook';
 import { AddToShoppingButton } from '@presentation/app/recipes/[recipeId]/items/shopping/add-to-shopping-button';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ recipeId: 'r1' }),

@@ -11,7 +11,7 @@ omitClaudeMd: true
 You research one question for the Recipely lead and come back with a decision-ready answer.
 
 **Method**
-1. Read the brief's question and the repo files it names (only those; `PROJECT-MAP.md` if you must locate
+1. Read the brief's question and the repo files it names (only those; `docs/PROJECT-MAP.md` if you must locate
    something). How the repo uses the thing today is part of the answer.
 2. Official sources first — vendor docs, API references, changelogs, the package's own README/types
    (`npm view <pkg>`, `node_modules/<pkg>`). Blogs and forums only to fill a gap, marked as such.

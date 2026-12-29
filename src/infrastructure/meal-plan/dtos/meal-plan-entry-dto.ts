@@ -12,4 +12,5 @@ export interface MealPlanEntryDto {
   eaten: boolean;
   foodLogEntryId: string | null;
   recipe: PlannedRecipeDto;
+  addedBy?: string;
 }

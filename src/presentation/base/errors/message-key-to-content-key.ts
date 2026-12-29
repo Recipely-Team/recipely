@@ -95,6 +95,10 @@ export const MESSAGE_KEY_TO_CONTENT_KEY: Record<string, FailureContentKeyType> =
   [ErrorMessageKey.shoppingLabelTooLong]: 'shoppingLabelInvalid',
   [ErrorMessageKey.shoppingQuantityInvalid]: 'shoppingAmountInvalid',
   [ErrorMessageKey.shoppingUnitTooLong]: 'shoppingAmountInvalid',
+  [ErrorMessageKey.householdTaken]: 'householdTaken',
+  // The last place went to somebody else between the preview and the tap: for this person the invite is over too.
+  [ErrorMessageKey.householdFull]: 'householdInviteDead',
+  [ErrorMessageKey.householdInviteDead]: 'householdInviteDead',
   [ErrorMessageKey.shoppingListFull]: 'shoppingListFull',
   [ErrorMessageKey.shoppingListChanged]: 'shoppingListChanged',
   [ErrorMessageKey.shoppingItemNotFound]: 'shoppingItemGone',

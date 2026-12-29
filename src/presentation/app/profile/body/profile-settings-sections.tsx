@@ -51,6 +51,8 @@ export const ProfileSettingsSections = ({ signOut, isWide }: ProfileSettingsSect
 
   const language = useLocale() as 'en' | 'tr';
   const router = useRouter();
+  const openDiet = (): void => router.push(RoutePaths.diet);
+  const openHousehold = (): void => router.push(RoutePaths.household);
   const openBlocked = (): void => router.push(RoutePaths.blocked);
   const [isFeedbackOpen, setFeedbackOpen] = useState(false);
   const deleteAccountFlow = useDeleteAccount();
@@ -77,6 +79,8 @@ export const ProfileSettingsSections = ({ signOut, isWide }: ProfileSettingsSect
           themeId={themeId}
           onSetThemeId={setThemeId}
           onSendFeedback={() => setFeedbackOpen(true)}
+          onOpenHousehold={openHousehold}
+          onOpenDiet={openDiet}
           onOpenBlocked={openBlocked}
           onDeleteAccount={deleteAccountFlow.open}
         />
@@ -108,6 +112,10 @@ export const ProfileSettingsSections = ({ signOut, isWide }: ProfileSettingsSect
 
           <SectionHeader title={t.settings.account} />
           <View style={[styles.group, { backgroundColor: colors.cardBackground }]}>
+            <SettingsRow icon="people-outline" label={t.household.title} onPress={openHousehold} />
+            <View style={[styles.rowSeparator, { backgroundColor: colors.border }]} />
+            <SettingsRow icon="nutrition-outline" label={t.diet.title} onPress={openDiet} />
+            <View style={[styles.rowSeparator, { backgroundColor: colors.border }]} />
             <SettingsRow
               icon="person-remove-outline"
               label={t.blocks.title}

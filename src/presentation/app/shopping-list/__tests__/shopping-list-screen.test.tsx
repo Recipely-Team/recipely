@@ -35,7 +35,7 @@ describe('ShoppingListScreen', () => {
     const { root } = await render();
     const text = textContent(root).join('|');
     const copy = t().shopping;
-    expect(text).toContain(upperCase(`${copy.toBuy} (1)`));
+    expect(text).toContain(upperCase(`${t().mealPlan.aisles.dairy} (1)`));
     expect(text).toContain(upperCase(`${copy.completed} (1)`));
     expect(text).toContain('1 l · Milk');
     expect(text).toContain(copy.fromRecipe.replace('{name}', 'Pancakes'));
@@ -49,9 +49,10 @@ describe('ShoppingListScreen', () => {
     act(() => setLocale(before === 'tr' ? 'en' : 'tr'));
     const text = textContent(root).join('|');
     const copy = t().shopping;
+    const heading = upperCase(`${t().mealPlan.aisles.dairy} (1)`);
     act(() => setLocale(before));
 
-    expect(text).toContain(upperCase(`${copy.toBuy} (1)`));
+    expect(text).toContain(heading);
     expect(text).toContain(upperCase(`${copy.completed} (1)`));
   });
 

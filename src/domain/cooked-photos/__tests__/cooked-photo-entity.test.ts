@@ -10,7 +10,7 @@ describe('CookedPhotoEntity', () => {
   });
 
   it.each(['id', 'url', 'cookId'] as const)('refuses a blank %s', (field) => {
-    const props = { id: 'p', url: 'u', recipeId: 'r', cookId: 'c', cookDisplayName: 'Elif', cookPhotoUrl: null, createdAt: new Date() };
+    const props = { id: 'p', url: 'u', recipeId: 'r', cookId: 'c', cookDisplayName: 'Elif', cookPhotoUrl: null, createdAt: new Date('2026-06-15T12:00:00.000Z') };
     expect(CookedPhotoEntity.create({ ...props, [field]: ' ' }).ok).toBe(false);
   });
 });

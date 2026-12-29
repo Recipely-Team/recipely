@@ -85,4 +85,11 @@ describe('useFilePages', () => {
     act(() => vm().move(2, 3));
     expect(names(vm())).toEqual(['2.jpg', '3.jpg', '1.jpg']);
   });
+
+  it('ignores moving a page from a position that holds none', () => {
+    const vm = drive();
+    act(() => vm().add([photo('1.jpg'), photo('2.jpg')]));
+    act(() => vm().move(7, 0));
+    expect(names(vm())).toEqual(['1.jpg', '2.jpg']);
+  });
 });

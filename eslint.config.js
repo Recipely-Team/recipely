@@ -4,7 +4,7 @@ const expoConfig = require('eslint-config-expo/flat');
 const oneDeclarationPerFile = require('./eslint-rules/one-declaration-per-file');
 
 // Expo inlines EXPO_PUBLIC_* variables only when read with a dot (`process.env.EXPO_PUBLIC_X`); a
-// bracket read compiles and ships undefined. They are declared in process-env.d.ts, so the dot form type-checks.
+// bracket read compiles and ships undefined. They are declared in src/types/process-env.d.ts, so the dot form type-checks.
 const EXPO_PUBLIC_BRACKET_READ = {
   selector:
     "MemberExpression[computed=true][object.type='MemberExpression'][object.object.name='process'][object.property.name='env'][property.value=/^EXPO_PUBLIC_/]",

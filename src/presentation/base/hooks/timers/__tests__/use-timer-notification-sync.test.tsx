@@ -8,6 +8,9 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { timerStore } from '@application/timers/timer-store';
 import type { TimerEntry } from '@application/timers/timer-entry';
 import { useTimerNotificationSync } from '@presentation/base/hooks/timers/use-timer-notification-sync';
+import { pinDate, pinnedNow, restorePinnedDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 /**
  * **Render storm's quiet cousin: the one-second clock never stopped.** The root-mounted sync
@@ -36,7 +39,7 @@ describe('useTimerNotificationSync — the one-second clock', () => {
   let renderer: ReactTestRenderer | null = null;
 
   beforeEach(() => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ now: pinnedNow() });
     timerStore.setState({ timers: {} });
   });
 
@@ -45,7 +48,7 @@ describe('useTimerNotificationSync — the one-second clock', () => {
     renderer = null;
     timerStore.setState({ timers: {} });
     jest.clearAllTimers();
-    jest.useRealTimers();
+    restorePinnedDate();
   });
 
   it('runs no interval while no timer is running', () => {

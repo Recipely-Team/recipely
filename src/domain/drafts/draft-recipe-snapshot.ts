@@ -32,6 +32,8 @@ export interface DraftRecipeSnapshot {
   tags?: string[];
   mealType?: string[];
   tips?: string[];
+  /** One list per instruction: 0-based positions in `ingredients`. Absent when unknown. */
+  stepIngredients?: number[][];
   caloriesPerServing?: number;
   nutrition?: RecipeNutrition;
 

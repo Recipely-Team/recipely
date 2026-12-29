@@ -6,14 +6,16 @@
         "appID": "8PB3FJ7CPA.net.recipely.app",
         "paths": [
           "/recipes/*",
-          "/creators/*"
+          "/creators/*",
+          "/household*"
         ]
       },
       {
         "appID": "8PB3FJ7CPA.net.recipely.app.dev",
         "paths": [
           "/recipes/*",
-          "/creators/*"
+          "/creators/*",
+          "/household*"
         ]
       }
     ]

@@ -149,7 +149,7 @@ flowchart LR
 
 Pages live in `src/presentation/app/<route>/index.tsx`, with their parts beside them in `body/`, `items/`,
 `sheets/`, `hooks/` and `model/`. The full rules, with the reason for each, are in
-[`architecture.md`](architecture.md) and [`CLAUDE.md`](CLAUDE.md).
+[`docs/architecture.md`](docs/architecture.md) and [`CLAUDE.md`](CLAUDE.md).
 
 ## 🚀 Getting started
 
@@ -172,7 +172,7 @@ npm run android      # emulator or device
 <br/>
 
 Every key is `EXPO_PUBLIC_*` because the app reads it on the device; the full list is declared in
-[`process-env.d.ts`](process-env.d.ts).
+[`src/types/process-env.d.ts`](src/types/process-env.d.ts).
 
 ```bash
 EXPO_PUBLIC_API_AES_KEY=             # 32-byte hex; must match the backend's API_AES_KEY
@@ -222,7 +222,7 @@ npm run check:structure      # about fifty architecture rules, unused code, unus
 ```
 
 A Husky pre-commit hook runs them on staged files. After adding or moving files, run `npm run map`: it
-regenerates [`PROJECT-MAP.md`](PROJECT-MAP.md), and the structure check fails while that file is stale.
+regenerates [`docs/PROJECT-MAP.md`](docs/PROJECT-MAP.md), and the structure check fails while that file is stale.
 
 > [!IMPORTANT]
 > **A bug fix ships the test that would have caught it**: a regression test that fails without the fix,
@@ -247,7 +247,7 @@ public/            static web pages (about, legal)
 ```
 
 Path aliases: `@core/*`, `@domain/*`, `@application/*`, `@infrastructure/*`, `@presentation/*`, `@assets/*`.
-For anything else, [`PROJECT-MAP.md`](PROJECT-MAP.md) says where each kind of file goes.
+For anything else, [`docs/PROJECT-MAP.md`](docs/PROJECT-MAP.md) says where each kind of file goes.
 
 </details>
 
@@ -262,7 +262,7 @@ Work goes feature branch → PR → `dev` → release PR → `main`. `main` is r
 | `main` | Tags a version, uploads to Play internal and TestFlight, deploys recipely.net |
 
 Release notes live in `distribution/whatsnew/` and `fastlane/metadata/`, in English and Turkish. The steps
-are in [`WORKFLOW.md`](WORKFLOW.md).
+are in [`docs/WORKFLOW.md`](docs/WORKFLOW.md).
 
 ## 🔒 Security
 
@@ -283,7 +283,7 @@ rather than in a public issue.
 Planned features and engineering work are in [`docs/roadmap.md`](docs/roadmap.md), each with why it
 matters and what is still open; released changes are in [`CHANGELOG.md`](CHANGELOG.md).
 
-To contribute, read [`WORKFLOW.md`](WORKFLOW.md) for the steps and [`CLAUDE.md`](CLAUDE.md) for the rules
+To contribute, read [`docs/WORKFLOW.md`](docs/WORKFLOW.md) for the steps and [`CLAUDE.md`](CLAUDE.md) for the rules
 every change follows: branch from `dev`, keep the four checks green, add a test for every behaviour you
 change, and open a PR to `dev`. Questions and bugs go to
 [GitHub issues](https://github.com/Recipely-Team/recipely/issues).
@@ -295,7 +295,7 @@ it, as long as your version is released under the same licence with its source a
 including over a network.
 
 The name **Recipely**, the logo and the store listings are reserved separately in
-[`TRADEMARKS.md`](TRADEMARKS.md). This repository is the client only: the backend is private, and no key
+[`docs/TRADEMARKS.md`](docs/TRADEMARKS.md). This repository is the client only: the backend is private, and no key
 or credential is committed here.
 
 <div align="right"><sub><a href="#top">↑ Back to top</a></sub></div>

@@ -78,3 +78,16 @@ describe('premium store', () => {
     expect(s.getState().entitlement).toBeNull();
   });
 });
+
+describe('premium store plans', () => {
+  it('lists the plans through the use case', async () => {
+    const s = configurePremiumStore({
+      loadPlans: { execute: async () => ok([{ productId: 'premium_yearly' }]) } as unknown as LoadPremiumPlansUseCase,
+      purchase: { execute: async () => ok(PREMIUM) } as unknown as PurchasePremiumUseCase,
+      restore: { execute: async () => ok(null) } as unknown as RestorePremiumUseCase,
+      loadStatus: { execute: async () => ok(PREMIUM) } as unknown as LoadPremiumStatusUseCase,
+    });
+
+    expect(await s.getState().loadPlans()).toEqual(ok([{ productId: 'premium_yearly' }]));
+  });
+});

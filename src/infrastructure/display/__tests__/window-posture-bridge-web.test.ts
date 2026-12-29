@@ -45,6 +45,12 @@ beforeEach(() => {
   delete target['viewport'];
 });
 
+const originalNavigator = Object.getOwnPropertyDescriptor(target, 'navigator');
+
+afterEach(() => {
+  if (originalNavigator !== undefined) Object.defineProperty(target, 'navigator', originalNavigator);
+});
+
 afterAll(() => {
   delete target['viewport'];
 });
@@ -101,5 +107,48 @@ describe('WindowPostureBridge (web) — Viewport Segments API', () => {
     unsubscribe();
     expect(windowListeners.size).toBe(0);
     queries.forEach((query) => expect(query.listeners.size).toBe(0));
+  });
+
+  it('reports half opened when the Device Posture API says the device is folded', () => {
+    target['viewport'] = segments([0, 0, 540, 720], [574, 0, 540, 720]);
+    const devicePosture = Object.assign(new EventTarget(), { type: 'folded' });
+    Object.defineProperty(target, 'navigator', { configurable: true, value: { devicePosture } });
+    expect(new WindowPostureBridge().current()).toMatchObject({ state: FoldState.HalfOpened });
+  });
+
+  it('keeps reading flat when navigator.devicePosture is not an event target', () => {
+    target['viewport'] = segments([0, 0, 540, 720], [574, 0, 540, 720]);
+    Object.defineProperty(target, 'navigator', { configurable: true, value: { devicePosture: { type: 'folded' } } });
+    expect(new WindowPostureBridge().current()).toMatchObject({ state: FoldState.Flat });
+  });
+
+  it('reports a fold change from the Device Posture API and stops listening on unsubscribe', () => {
+    target['viewport'] = segments([0, 0, 540, 720], [574, 0, 540, 720]);
+    const devicePosture = Object.assign(new EventTarget(), { type: 'continuous' });
+    Object.defineProperty(target, 'navigator', { configurable: true, value: { devicePosture } });
+    const listener = jest.fn();
+    const unsubscribe = new WindowPostureBridge().subscribe(listener);
+    devicePosture.type = 'folded';
+    devicePosture.dispatchEvent(new Event('change'));
+    expect(listener).toHaveBeenCalledWith(expect.objectContaining({ state: FoldState.HalfOpened }));
+    unsubscribe();
+    devicePosture.type = 'continuous';
+    devicePosture.dispatchEvent(new Event('change'));
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it('still follows window resizes in a browser without matchMedia', () => {
+    delete target['matchMedia'];
+    const listener = jest.fn();
+    new WindowPostureBridge().subscribe(listener);
+    target['viewport'] = segments([0, 0, 540, 720], [574, 0, 540, 720]);
+    windowListeners.forEach((fire) => fire());
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it('is inert during server rendering, where there is no window', () => {
+    delete target['window'];
+    const unsubscribe = new WindowPostureBridge().subscribe(jest.fn());
+    expect(unsubscribe()).toBeUndefined();
   });
 });

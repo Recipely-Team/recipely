@@ -2,7 +2,8 @@ import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repo
 import { ImportRecipeFromFilesUseCase } from '@application/recipes/import-file/import-recipe-from-files-use-case';
 import { configureFileImportStore } from '@application/recipes/import-file/file-import-store';
 import { StoreStatus } from '@application/store/store-status';
-import { ErrorMessageKey } from '@core/failure';
+import { ErrorMessageKey, NetworkFailure } from '@core/failure';
+import { fail } from '@core/result/result-helpers';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
 import { ImportFileMimeType } from '@domain/recipes/import-file/import-file-mime-type';
 
@@ -51,5 +52,19 @@ describe('configureFileImportStore', () => {
     store.getState().clear();
     await late;
     expect(store.getState().state.status).toBe(StoreStatus.Idle);
+  });
+});
+
+describe('configureFileImportStore when the server refuses', () => {
+  it('shows the failure and lets the user try again', async () => {
+    const refusal = new NetworkFailure('offline');
+    const store = configureFileImportStore({
+      importRecipeFromFilesUseCase: new ImportRecipeFromFilesUseCase(new FakeRecipeRepository({ importRecipeFromFilesResult: fail(refusal) })),
+    });
+
+    await store.getState().importFiles([photo('1.jpg')]);
+
+    const state = store.getState().state;
+    expect(state.status === StoreStatus.Error && state.failure).toBe(refusal);
   });
 });

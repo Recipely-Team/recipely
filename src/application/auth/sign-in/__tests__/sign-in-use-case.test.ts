@@ -6,6 +6,9 @@ import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';
 
+/** A date far from any real clock reading, so the session is valid whenever the test runs. */
+const FUTURE = new Date('2099-01-01T00:00:00.000Z');
+
 const buildSession = (): AuthSessionEntity => {
   const email = Email.create('u@example.com');
   if (!email.ok) throw new Error();
@@ -14,7 +17,7 @@ const buildSession = (): AuthSessionEntity => {
   const session = AuthSessionEntity.create({
     id: 's1',
     accessToken: 'tok',
-    expiresAt: new Date(Date.now() + 60_000),
+    expiresAt: FUTURE,
     user: user.value,
   });
   if (!session.ok) throw new Error();

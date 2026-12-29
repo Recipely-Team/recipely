@@ -33,3 +33,27 @@ describe('FoodQuantity', () => {
     expect(FoodQuantity.of(g, 37).value).toBe(40);
   });
 });
+
+describe('FoodQuantity at the edges', () => {
+  it('starts at 100 g when the product lists no unit at all', () => {
+    const quantity = FoodQuantity.defaultFor([]);
+
+    expect([quantity.value, quantity.unit.key, quantity.isBaseUnit]).toEqual([100, 'g', true]);
+  });
+
+  it('knows a serving unit is not a base unit', () => {
+    expect(FoodQuantity.of(glass, 1).isBaseUnit).toBe(false);
+  });
+
+  it('stays put when asked to go past the maximum', () => {
+    const top = FoodQuantity.of(g, 999999);
+
+    expect(top.increment()).toBe(top);
+  });
+
+  it('keeps the same quantity when switched to the unit it already has', () => {
+    const quantity = FoodQuantity.of(glass, 2);
+
+    expect(quantity.inUnit(glass)).toBe(quantity);
+  });
+});

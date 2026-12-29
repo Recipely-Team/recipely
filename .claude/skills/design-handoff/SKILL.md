@@ -40,7 +40,7 @@ Record the tokens, contrast measurements and reasoning in `src/presentation/desi
 (`ui-designer` owns this; involve it only for a genuinely new visual surface). The spec explains
 the prototype; it does not replace it. Colours go through `themes.ts`
 (`src/presentation/base/theme/colors/palette/`), measurements through the token modules in
-`src/presentation/base/theme/tokens/` (rule 5, `architecture.md` §5a). Validate every text/background
+`src/presentation/base/theme/tokens/` (rule 5, `docs/architecture.md` §5a). Validate every text/background
 pair with `contrastRatio()` from `src/presentation/base/theme/colors/contrast/contrast.ts` (WCAG AA:
 4.5:1 body, 3:1 large text and UI).
 

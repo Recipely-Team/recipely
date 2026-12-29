@@ -280,3 +280,57 @@ describe('CreatorClaimRepository.refreshCreatorClaim — overtaken by a request'
     expect(stored()?.user.creatorClaims.forPlatform('tiktok')?.tag.handle).toBe('new.handle');
   });
 });
+
+describe('CreatorClaimRepository — when the request cannot be made or answered', () => {
+  const failing = fail(new NetworkFailure('offline'));
+
+  it('refuses to request a tag when nobody is signed in', async () => {
+    const { repo, calls } = makeRepo(ok({}), null);
+
+    const result = await repo.requestCreatorTag(tagOf('instagram', 'chef'));
+
+    expect(!result.ok && result.failure).toBeInstanceOf(UnauthorizedFailure);
+    expect(calls).toEqual([]);
+  });
+
+  it('refuses to remove a tag when nobody is signed in', async () => {
+    const { repo, calls } = makeRepo(ok(undefined), null);
+
+    expect((await repo.removeCreatorTag('instagram')).ok).toBe(false);
+    expect(calls).toEqual([]);
+  });
+
+  it('refuses to refresh the claim when nobody is signed in', async () => {
+    const { repo, calls } = makeRepo(ok({}), null);
+
+    expect((await repo.refreshCreatorClaim()).ok).toBe(false);
+    expect(calls).toEqual([]);
+  });
+
+  it('keeps the stored claims when removing a tag fails', async () => {
+    const { repo, saved } = makeRepo(failing, buildSession(approvedClaim()));
+
+    const result = await repo.removeCreatorTag('instagram');
+
+    expect(!result.ok && result.failure).toBeInstanceOf(NetworkFailure);
+    expect(saved).toEqual([]);
+  });
+
+  it('keeps the stored claims when the refresh request fails', async () => {
+    const { repo, saved } = makeRepo(failing, buildSession(approvedClaim()));
+
+    const result = await repo.refreshCreatorClaim();
+
+    expect(result.ok).toBe(false);
+    expect(saved).toEqual([]);
+  });
+
+  it('refuses a claim the server answers with an unknown status', async () => {
+    const { repo, saved } = makeRepo(ok({ platform: 'instagram', handle: 'chef', status: 'mystery' }));
+
+    const result = await repo.requestCreatorTag(tagOf('instagram', 'chef'));
+
+    expect(result.ok).toBe(false);
+    expect(saved).toEqual([]);
+  });
+});

@@ -33,6 +33,8 @@ export const configureRecipeDetailStore = (deps: RecipeDetailStoreDeps): StoreAp
         set({ byId: { ...get().byId, [id]: { status: StoreStatus.Loading } } });
       }
       const isCurrent = loads.start(id);
+      // When it was asked for: a like or a note saved while it was on its way is newer than what it says.
+      const askedAt = Date.now();
       const result = await deps.getRecipe.execute(id);
       if (!isCurrent()) return;
       if (!result.ok) {
@@ -47,7 +49,7 @@ export const configureRecipeDetailStore = (deps: RecipeDetailStoreDeps): StoreAp
       set({
         byId: {
           ...get().byId,
-          [id]: { status: StoreStatus.Loaded, ...result.value, fetchedAt: Date.now() },
+          [id]: { status: StoreStatus.Loaded, ...result.value, fetchedAt: askedAt },
         },
       });
     },
@@ -87,7 +89,7 @@ export const configureRecipeDetailStore = (deps: RecipeDetailStoreDeps): StoreAp
         return {
           byId: {
             ...s.byId,
-            [recipe.id]: { status: StoreStatus.Loaded, recipe, likedByMe: isLikedByMe, fetchedAt },
+            [recipe.id]: { ...loaded, status: StoreStatus.Loaded, recipe, likedByMe: isLikedByMe, fetchedAt },
           },
         };
       }),

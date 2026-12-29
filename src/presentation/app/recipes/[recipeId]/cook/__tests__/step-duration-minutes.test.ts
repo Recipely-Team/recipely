@@ -28,3 +28,9 @@ describe('stepDurationMinutes — the timer a step offers', () => {
     expect(stepDurationMinutes(step)).toBeNull();
   });
 });
+
+describe('stepDurationMinutes — a duration that rounds to nothing', () => {
+  it.each(['Rest 0 minutes', 'Wait 0 hours'])('offers no timer for "%s"', (step) => {
+    expect(stepDurationMinutes(step)).toBeNull();
+  });
+});

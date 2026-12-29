@@ -28,6 +28,7 @@ export const recipeEntityOf = (overrides: Partial<RecipeEntityProps> = {}): Reci
     rating: 0,
     tags: [],
     mealType: [],
+    tips: [],
     ownerId: 'owner-1',
     likeCount: 0,
     viewCount: 0,

@@ -15,7 +15,7 @@ import { isBlank } from '@core/guards/type-guards';
  *
  * @remarks
  * - **A read model of a user's public profile**, not an aggregate of its own
- *   (architecture.md, Aggregates): its id IS the user id, and opening it loads
+ *   (docs/architecture.md, Aggregates): its id IS the user id, and opening it loads
  *   the `UserProfileEntity`.
  * - Validates that `id` and `displayName` are non-empty, like the profile, and
  *   that there is a tag — a listed creator without one would be nobody's account —

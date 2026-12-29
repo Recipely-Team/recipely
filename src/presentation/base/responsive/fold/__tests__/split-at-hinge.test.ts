@@ -47,4 +47,15 @@ describe('splitAtHinge — two panes, nothing under the hinge', () => {
     expect(splitAtHinge(540, DUO_HEIGHT, duoSpanned)).toBeNull();
     expect(splitAtHinge(DUO_WIDTH, DUO_HEIGHT, { ...duoSpanned, hinge: { ...duoSpanned.hinge, x: 0 } })).toBeNull();
   });
+
+  it('does not split a tabletop fold that sits on the top or bottom edge of the window', () => {
+    const tabletop: WindowPosture = { isSeparating: true, orientation: FoldOrientation.Horizontal, state: FoldState.HalfOpened, hinge: { x: 0, y: 0, width: 841, height: 0 } };
+
+    expect(splitAtHinge(841, 840, tabletop)).toBeNull();
+    expect(splitAtHinge(841, 840, { ...tabletop, hinge: { ...tabletop.hinge, y: 840 } })).toBeNull();
+  });
+
+  it('does not split a vertical hinge that ends at or beyond the right edge', () => {
+    expect(splitAtHinge(574, DUO_HEIGHT, duoSpanned)).toBeNull();
+  });
 });

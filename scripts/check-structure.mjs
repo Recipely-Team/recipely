@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Structural gate for the Recipely codebase. Enforces:
- *   A. One declaration per file (architecture.md §1) and one hook per file (§8).
+ *   A. One declaration per file (docs/architecture.md §1) and one hook per file (§8).
  *   B. Layer dependency direction (DDD layered architecture):
  *      core → nothing, domain → core, application → domain/core,
  *      presentation → application/domain/core. Infrastructure is reachable only
@@ -15,7 +15,7 @@
  *   H. Responsive sizing (CLAUDE.md §6b): no absolute lineHeight, no bare
  *      <TextInput multiline> outside the AutoGrowTextInput pair.
  *   I. Folder file counts (CLAUDE.md §14c): warn past 10, block past 15.
- *   J. PROJECT-MAP.md freshness (CLAUDE.md §15b).
+ *   J. docs/PROJECT-MAP.md freshness (CLAUDE.md §15b).
  *   K. No unguarded console.* in shipped code (CLAUDE.md §22).
  *   L. No hand-rolled bottom sheets (CLAUDE.md §23) — sheets go through the
  *      shared BottomSheet, which presents as a dialog on the web shell.
@@ -97,6 +97,9 @@
  *      opens for nobody else, so it is never handed out.
  *   BH. No text below 12: `fontSizes.micro` (11) only in the badge discs and chart
  *      axes design-spec.md names, and no literal `fontSize` under 12 (CLAUDE.md §6b).
+ *   BI. No `toLocaleLowerCase()` / `toLocaleUpperCase()` without a locale: the
+ *      device default turns Turkish `İ` into `i` + a combining dot and `i` into
+ *      `İ`, so the same word reads differently per phone (docs/regressions.md).
  *   T. Ads only on screens carrying publisher content, and the ad loader only
  *      in the widget that mounts a unit — never in a page and never in the web
  *      shell, which wraps every route. AdSense flagged both (CLAUDE.md §23e).
@@ -201,7 +204,7 @@ for (const file of files) {
   let typeLike = decls.filter((d) => d.kind === 'interface' || d.kind === 'type' || d.kind === 'enum');
   // Exception: ComponentNameProps alongside exactly one component.
   if (comps.length === 1) typeLike = typeLike.filter((d) => d.name !== `${comps[0].name}Props`);
-  // Exception: helper types alongside a class (architecture.md §1, exception 3).
+  // Exception: helper types alongside a class (docs/architecture.md §1, exception 3).
   if (classes.length >= 1) typeLike = [];
   // Exception: same-name const+type merge, and unions derived via `typeof <local const>`.
   typeLike = typeLike.filter((d) => {
@@ -1238,6 +1241,23 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
   }
 }
 
+// --- BI: case changes name their locale --------------------------------------
+// Instagram trigger words were lower-cased with the device default: on an English
+// phone "İNDİR" became a seven-character "i̇ndi̇r" that duplicated "indir" and
+// missed in the match preview. Name the locale, or fold `İ` first (DmKeywords).
+{
+  const BARE_CASE = /\.toLocale(?:Lower|Upper)Case\(\s*\)/g;
+  const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '');
+  for (const file of files) {
+    if (isTest(file) || !/\.tsx?$/.test(file)) continue;
+    const src = stripComments(fs.readFileSync(path.join(SRC, file), 'utf8'));
+    if (BARE_CASE.test(src)) {
+      errors.push(`${file}: toLocaleLowerCase()/toLocaleUpperCase() without a locale — the device language decides what İ and i become; pass the locale (rule BI)`);
+    }
+    BARE_CASE.lastIndex = 0;
+  }
+}
+
 // --- AH: accessibility labels go through t() (CLAUDE.md §11) -----------------
 // The mobile recipe detail's bookmark button announced "Add to favorites" on a
 // Turkish screen: the label was typed into the component while its three
@@ -1424,19 +1444,19 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
   }
 }
 
-// --- J: PROJECT-MAP.md must describe the tree that exists --------------------
+// --- J: docs/PROJECT-MAP.md must describe the tree that exists --------------------
 // The map only saves anyone time while it is true. It carries a fingerprint of
 // every folder and file name under src/; if the tree moved and the map did not,
 // fail here rather than letting a confidently wrong index rot in the repo.
 {
-  const mapPath = path.join(ROOT, 'PROJECT-MAP.md');
+  const mapPath = path.join(ROOT, 'docs/PROJECT-MAP.md');
   if (!fs.existsSync(mapPath)) {
-    errors.push('PROJECT-MAP.md is missing — run `npm run map`');
+    errors.push('docs/PROJECT-MAP.md is missing — run `npm run map`');
   } else {
     const { fingerprint } = await import('./generate-map.mjs');
     const recorded = /<!-- fingerprint: ([a-f0-9]+) -->/.exec(fs.readFileSync(mapPath, 'utf8'))?.[1];
     if (recorded !== fingerprint()) {
-      errors.push('PROJECT-MAP.md is stale — run `npm run map` (CLAUDE.md §15b)');
+      errors.push('docs/PROJECT-MAP.md is stale — run `npm run map` (CLAUDE.md §15b)');
     }
   }
 }

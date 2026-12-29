@@ -35,6 +35,8 @@ const PUBLIC_PATHS = new Set<string>([
   RoutePaths.creators,
   RoutePaths.games,
   RoutePaths.gamePlayPath,
+  // Kept on the device, so it needs no account.
+  RoutePaths.diet,
 ]);
 
 /**

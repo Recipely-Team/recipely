@@ -1,6 +1,7 @@
 import { buildCreateRecipeFormData } from '@infrastructure/recipes/create/build-create-recipe-form-data';
 import type { CreateRecipeInput } from '@domain/recipes/create/create-recipe-input';
 import { Difficulty } from '@domain/recipes/difficulty';
+import { RecipeVisibility } from '@domain/recipes/publishing/recipe-visibility';
 
 jest.mock('@infrastructure/network/upload/append-file-part', () => ({
   appendFilePart: jest.fn(async (formData: FormData, field: string, part: { fileName: string }) => {
@@ -76,5 +77,40 @@ describe('buildCreateRecipeFormData — the draft being published', () => {
     const formData = await buildCreateRecipeFormData(base);
 
     expect(formData.get('fromDraftId')).toBeNull();
+  });
+
+  describe('optional fields', () => {
+    it('leaves rating, tags, meal type, visibility and source draft out entirely when unset, so the backend applies its defaults', async () => {
+      const formData = await buildCreateRecipeFormData(base);
+
+      expect(['rating', 'tags', 'mealType', 'visibility', 'fromDraftId'].map((field) => formData.get(field))).toEqual([null, null, null, null, null]);
+    });
+
+    it('sends them when set, a rating of zero included', async () => {
+      const formData = await buildCreateRecipeFormData({
+        ...base,
+        rating: 0,
+        tags: { tr: ['kahvaltı', 'hızlı'] },
+        mealType: { tr: ['Kahvaltı'] },
+        visibility: RecipeVisibility.Private,
+        fromDraftId: 'draft-9',
+      });
+
+      expect([formData.get('rating'), formData.get('tags'), formData.get('mealType'), formData.get('visibility'), formData.get('fromDraftId')]).toEqual([
+        '0', '{"tr":["kahvaltı","hızlı"]}', '{"tr":["Kahvaltı"]}', RecipeVisibility.Private, 'draft-9',
+      ]);
+    });
+
+    it('omits a meal type whose every language list is empty', async () => {
+      const formData = await buildCreateRecipeFormData({ ...base, mealType: { tr: [], en: [] } });
+
+      expect(formData.get('mealType')).toBeNull();
+    });
+
+    it('JSON-encodes names and steps so non-ASCII text survives the multipart body', async () => {
+      const formData = await buildCreateRecipeFormData({ ...base, name: { tr: 'Çılbır' } });
+
+      expect(JSON.parse(String(formData.get('name')))).toEqual({ tr: 'Çılbır' });
+    });
   });
 });

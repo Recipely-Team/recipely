@@ -88,3 +88,24 @@ describe('ImportFileBatch.admit — a pick keeps what fits', () => {
     expect(ImportFileBatch.isFull([pdf()])).toBe(true);
   });
 });
+
+describe('ImportFileBatch.admit with files it cannot read', () => {
+  it('keeps the readable file and says the other kind is unsupported', () => {
+    const text = { uri: 'file:///a.txt', fileName: 'a.txt', mimeType: 'text/plain', sizeBytes: 10 };
+
+    const admitted = ImportFileBatch.admit([], [photo('a.jpg'), text]);
+
+    expect(admitted.files).toHaveLength(1);
+    expect(admitted.failure?.messageKey).toBe(ErrorMessageKey.importUnsupportedFile);
+  });
+
+  it('keeps what was already picked when nothing new can be used', () => {
+    const current = photos(2);
+    const text = { uri: 'file:///a.txt', fileName: 'a.txt', mimeType: 'text/plain', sizeBytes: 10 };
+
+    const admitted = ImportFileBatch.admit(current, [text]);
+
+    expect(admitted.files).toBe(current);
+    expect(admitted.failure).not.toBeNull();
+  });
+});

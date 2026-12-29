@@ -413,4 +413,85 @@ describe("useCommentHighlight scroll settling", () => {
     expect(fakes.scrollTo).not.toHaveBeenCalled();
     expect(harness.latest().highlightedCommentId).toBeNull();
   });
+
+  it("treats an empty commentId param as no deep link", () => {
+    mockCommentId = "";
+    const harness = driveHook(makeState({ items: decoyItems(2), total: 10 }));
+
+    expect(harness.latest().targetCommentId).toBeNull();
+    expect(mockLoadMore).not.toHaveBeenCalled();
+  });
+
+  it("does not measure while the scroll view has no inner content node yet", () => {
+    mockCommentId = "c-target";
+    const fakes = makeScrollFakes([1400]);
+    fakes.scrollViewRef.current = {
+      getInnerViewNode: () => null,
+      scrollTo: fakes.scrollTo,
+    } as unknown as ScrollViewInstance;
+    const measureLayout = jest.fn();
+    const harness = driveHook(loaded(), fakes);
+
+    harness.register({ measureLayout } as unknown as CommentNodeType);
+
+    expect(measureLayout).not.toHaveBeenCalled();
+    expect(fakes.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("keeps the flash and skips the scroll when the card unmounts (node handed back as null)", () => {
+    mockCommentId = "c-target";
+    const fakes = makeScrollFakes([1400]);
+    const harness = driveHook(loaded(), fakes);
+
+    harness.register(fakes.node);
+    harness.register(null as unknown as CommentNodeType);
+    harness.growContent();
+
+    expect(scrolledYs(fakes.scrollTo)).toEqual([1400 - SCROLL_OFFSET]);
+    expect(harness.latest().highlightedCommentId).toBe("c-target");
+  });
+
+  it("ignores a measurement that lands after the user grabbed the scroller", () => {
+    mockCommentId = "c-target";
+    const fakes = makeScrollFakes([1400]);
+    let finishMeasure: (x: number, y: number) => void = () => undefined;
+    const slowNode = {
+      measureLayout: (_inner: unknown, onSuccess: typeof finishMeasure): void => {
+        finishMeasure = onSuccess;
+      },
+    } as unknown as CommentNodeType;
+    const harness = driveHook(loaded(), fakes);
+
+    harness.register(slowNode);
+    harness.userScroll("onScrollBeginDrag");
+    act(() => {
+      finishMeasure(0, 1400);
+    });
+
+    expect(fakes.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("still flashes the comment when the measurement fails because the card unmounted", () => {
+    mockCommentId = "c-target";
+    const fakes = makeScrollFakes([1400]);
+    const failingNode = {
+      measureLayout: (_inner: unknown, _ok: unknown, onFail: () => void): void => {
+        onFail();
+      },
+    } as unknown as CommentNodeType;
+    const harness = driveHook(loaded(), fakes);
+
+    harness.register(failingNode);
+
+    expect(fakes.scrollTo).not.toHaveBeenCalled();
+    expect(harness.latest().highlightedCommentId).toBe("c-target");
+  });
+
+  it("waits without paging until the comment list has been requested at all", () => {
+    mockCommentId = "c-target";
+
+    driveHook(undefined);
+
+    expect(mockLoadMore).not.toHaveBeenCalled();
+  });
 });

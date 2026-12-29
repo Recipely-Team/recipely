@@ -2,8 +2,9 @@
 const mockCalls: string[] = [];
 const mockRemoval: { wait: Promise<void> } = { wait: Promise.resolve() };
 jest.mock('@infrastructure/notifications/push-token-registrar', () => ({
-  registerPushToken: async () => {
+  registerPushToken: async (send: (token: string, platform: string) => unknown) => {
     mockCalls.push('register');
+    await send('device-token', 'ios');
   },
   unregisterPushToken: async () => {
     mockCalls.push('remove');
@@ -26,19 +27,29 @@ const loading = { state: { status: StoreStatus.Loading } };
 
 const open = () => {
   const authStore = createStore<object>(() => loading);
-  const stores = { authStore, registerDeviceToken: { execute: jest.fn() } } as unknown as ApplicationStores;
+  const execute = jest.fn();
+  const stores = { authStore, registerDeviceToken: { execute } } as unknown as ApplicationStores;
   const Probe = (): null => {
     usePushRegistration(stores);
     return null;
   };
   renderComponent(<Probe />);
-  return (next: object) => act(async () => authStore.setState(next));
+  const become = (next: object) => act(async () => authStore.setState(next));
+  return Object.assign(become, { execute });
 };
 
 describe('usePushRegistration', () => {
   beforeEach(() => {
     mockCalls.length = 0;
     mockRemoval.wait = Promise.resolve();
+  });
+
+  it('hands the device token and platform to the server for the account that signed in', async () => {
+    const become = open();
+
+    await become(signedIn('ada'));
+
+    expect(become.execute).toHaveBeenCalledWith('device-token', 'ios');
   });
 
   it('stops a signed-out account from notifying this phone', async () => {

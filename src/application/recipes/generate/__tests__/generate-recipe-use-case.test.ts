@@ -2,6 +2,7 @@ import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repo
 import { GenerateRecipeUseCase } from '@application/recipes/generate/generate-recipe-use-case';
 import { ErrorMessageKey, UnknownFailure, ValidationFailure } from '@core/failure';
 import { fail, ok } from '@core/result/result-helpers';
+import { DietProfile } from '@domain/diet/diet-profile';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';
@@ -27,6 +28,7 @@ const makeRecipe = (overrides: Partial<Parameters<typeof RecipeEntity.create>[0]
     rating: 4.5,
     tags: ['quick'],
     mealType: ['Dinner'],
+    tips: [],
     ownerId: 'owner-1',
     likeCount: 0,
     viewCount: 0,
@@ -92,5 +94,13 @@ describe('GenerateRecipeUseCase.execute', () => {
 
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.failure).toBe(failure);
+  });
+
+  it("sends the cook's diet behind their words, and nothing extra without one", async () => {
+    const repo = new FakeRecipeRepository();
+    await new GenerateRecipeUseCase(repo).execute({ prompt: ' a cake ', diet: DietProfile.empty.withAvoided('milk', true) });
+    expect(repo.lastGenerateCall?.prompt).toBe('a cake\n\nDo not use any ingredient that contains: milk.');
+    await new GenerateRecipeUseCase(repo).execute({ prompt: 'a cake' });
+    expect(repo.lastGenerateCall?.prompt).toBe('a cake');
   });
 });

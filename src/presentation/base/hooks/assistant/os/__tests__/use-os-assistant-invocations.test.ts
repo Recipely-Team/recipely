@@ -1,3 +1,7 @@
+import { pinClock } from '@core/__fixtures__/pin-clock';
+
+const NOW = new Date('2026-06-15T12:00:00.000Z');
+
 interface Recorded {
   ran: { action: string; arg: string | undefined }[];
   acknowledged: string[];
@@ -115,7 +119,7 @@ const invocation = (invocationId: string, action = 'search', arg: string | null 
   invocationId,
   action,
   arg,
-  at: Date.now(),
+  at: NOW.getTime(),
 });
 
 const Probe = (): null => {
@@ -136,6 +140,7 @@ const foreground = async (): Promise<void> => {
 };
 
 beforeEach(() => {
+  pinClock(NOW);
   mockState.ran = [];
   mockState.acknowledged = [];
   mockState.queue = [];
@@ -147,6 +152,10 @@ beforeEach(() => {
   mockState.holdRun = null;
   mockAppStateListeners.length = 0;
   mockAppState.current = 'active';
+});
+
+afterEach(() => {
+  jest.useRealTimers();
 });
 
 describe('useOsAssistantInvocations — draining what the OS left behind', () => {
@@ -208,7 +217,7 @@ describe('useOsAssistantInvocations — the open-ended request', () => {
     invocationId: 'ask-1',
     action: null,
     arg,
-    at: Date.now(),
+    at: NOW.getTime(),
   });
 
   it('opens the panel and asks, rather than dispatching an action', async () => {
@@ -243,7 +252,7 @@ describe('useOsAssistantInvocations — a request nobody is waiting for any more
   // next launch, whenever that was, as a search the user had never connected
   // with anything.
   it('acknowledges a stale request without running it', async () => {
-    const now = Date.now();
+    const now = NOW.getTime();
     mockState.queue = [
       { ...invocation('old'), at: now - 10 * 60 * 1000 },
       { ...invocation('fresh', 'search', 'mercimek'), at: now },
@@ -282,7 +291,7 @@ describe('useOsAssistantInvocations — the assistant answering with an instruct
   // have handed that word to the assistant as though the user had typed it.
   it('runs the action an answered question came back with', async () => {
     mockState.queue = [
-      { id: 'askRecipely', invocationId: 'ask-2', action: 'search', arg: 'mercimek', at: Date.now() },
+      { id: 'askRecipely', invocationId: 'ask-2', action: 'search', arg: 'mercimek', at: NOW.getTime() },
     ];
 
     await mount();

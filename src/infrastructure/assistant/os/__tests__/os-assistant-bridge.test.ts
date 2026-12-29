@@ -172,3 +172,20 @@ describe('OsAssistantBridge — publishing downwards', () => {
     expect(mockKit['setCredentialsAsync']).toHaveBeenCalledWith({ token: null, languageCode: 'tr' });
   });
 });
+
+describe('OsAssistantBridge — queue housekeeping', () => {
+  it('still returns the valid invocations when removing a dropped one fails', async () => {
+    mockKit['getPendingInvocationsAsync']!.mockResolvedValue([raw({ invocationId: 'bad', action: 'writeBio' }), raw({ invocationId: 'good' })]);
+    mockKit['removePendingInvocationAsync']!.mockRejectedValue(new Error('queue locked'));
+
+    const accepted = await new OsAssistantBridge().pendingInvocations();
+
+    expect(accepted.map((i) => i.invocationId)).toEqual(['good']);
+  });
+
+  it('removes an acknowledged invocation from the queue', async () => {
+    await new OsAssistantBridge().acknowledge('inv-7');
+
+    expect(mockKit['removePendingInvocationAsync']!.mock.calls).toEqual([['inv-7']]);
+  });
+});

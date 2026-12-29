@@ -75,3 +75,27 @@ describe('fridge store', () => {
     expect(store.getState().availability).toBe(FridgeAvailability.Off);
   });
 });
+
+describe('fridge store actions', () => {
+  it('scans through the use case, so the photo limits still apply', async () => {
+    const r = repo();
+    const store = configureFridgeStore({ scan: new ScanFridgeUseCase(r), suggestIdeas: new SuggestFridgeIdeasUseCase(r), isEnabled: () => Promise.resolve(true) });
+
+    const none = await store.getState().scan({ photos: [], locale: null, note: null });
+    await store.getState().scan({ photos: [photo], locale: 'tr', note: null });
+
+    expect(none.ok).toBe(false);
+    expect(r.scan).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks for ideas through the use case, so a blank ingredient list is refused', async () => {
+    const r = repo();
+    const store = configureFridgeStore({ scan: new ScanFridgeUseCase(r), suggestIdeas: new SuggestFridgeIdeasUseCase(r), isEnabled: () => Promise.resolve(true) });
+
+    const refused = await store.getState().suggestIdeas(ideasInput({ ingredients: [' '] }));
+    await store.getState().suggestIdeas(ideasInput());
+
+    expect(refused.ok).toBe(false);
+    expect(r.suggestIdeas).toHaveBeenCalledTimes(1);
+  });
+});

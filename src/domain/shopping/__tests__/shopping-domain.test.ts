@@ -88,3 +88,12 @@ describe('shopping amounts', () => {
     expect(shoppingAmountText(3, null, '.')).toBe('3');
   });
 });
+
+describe('ShoppingItemEntity as a draft', () => {
+  it('turns back into the line that was added, unticked, with its recipe, so Undo restores it', () => {
+    const line = item({ label: 'Süt', quantity: 1, unit: 'l', recipeId: 'r1', recipeName: 'Pancakes', checked: true });
+
+    expect(line.recipeId).toBe('r1');
+    expect(line.toDraft()).toEqual({ label: 'Süt', quantity: 1, unit: 'l', recipeId: 'r1', recipeName: 'Pancakes' });
+  });
+});

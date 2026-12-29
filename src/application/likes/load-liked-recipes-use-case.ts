@@ -8,7 +8,7 @@ import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity'
 export class LoadLikedRecipesUseCase {
   constructor(private readonly repo: LikeRepositoryInterface) {}
 
-  execute(page?: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
-    return this.repo.listLiked(page);
+  execute(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
+    return this.repo.listLiked(page, search);
   }
 }

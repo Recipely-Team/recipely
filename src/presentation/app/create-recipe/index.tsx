@@ -92,6 +92,8 @@ const CreateRecipeContent = (): React.JSX.Element => {
             generateError={vm.generateError}
             onChangePrompt={vm.onChangePrompt}
             onAppendChip={vm.onAppendChip}
+            isDietLeftOut={vm.isDietLeftOut}
+            onToggleDiet={vm.onToggleDiet}
             onGenerate={vm.onGenerate}
             onStartBlank={vm.onStartBlank}
             onImportFromInstagram={vm.onImportFromInstagram}

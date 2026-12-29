@@ -283,6 +283,13 @@ chose …" (`use-recipe-detail-assistant.test.tsx`), both red without it. **What
 cook sees, hears and buys is one set of lines** — a second surface derives from the
 same state, never from the entity again.
 
+**A spoken "log it" with a blank name logged a food called nothing.** `parseLogFoodArg`
+trimmed the model's `name` only after checking it was non-empty, so `"  "` passed the
+check and came out as `""` — the caller's "no name, use the open recipe" fallback tests
+for `null`. *Guard:* a blank name is `null` (`nameOf`), pinned by "ignores a blank or
+non-text name and a non-text date" (`parse-log-food-arg.test.ts`). **Normalise, then
+test for emptiness** — never the other way round.
+
 ## Integration
 
 **A URL the server gave us is not a file we can upload.**
@@ -1009,6 +1016,18 @@ generated file, in the job that generates it — and a run-script phase that dec
 build product as its input will deadlock any target that embeds an extension.
 
 ---
+
+## A badge that moved while its list stood still
+
+**Symptom:** a notification arrived while the Notifications screen was open; the bell's
+number went up, the new row never appeared until a pull-to-refresh.
+
+**Root cause:** the app-wide poller re-read only the unread count. The count and the
+rows live in one store, but nothing tied the second to a change in the first.
+
+*Guard:* `notifications-store.test.ts` → "a new notification while the list is open":
+a changed count re-reads a loaded feed's first page, an unchanged one asks nothing.
+**Two values that describe one thing refresh together, or the screen contradicts itself.**
 
 ## The notification that outlived what it pointed at, again
 
@@ -1931,6 +1950,14 @@ or a key; `toLocale*` stays only where the text is something a person wrote.
 *The class:* **case-fold by what the value IS, not by where the user is.** A
 machine constant has no locale; folding it with one turns a comparison into a
 coin toss decided by the device's language.
+
+## The same Turkish word, a different trigger on every phone
+
+**Symptom:** an Instagram trigger word typed as "İNDİR" on a phone set to English was stored as "i̇ndi̇r", seven characters with a combining dot after each `i`. It sat beside "indir" as a second word, the match preview missed a capitalised Turkish comment, and each `İ` cost one more character of the 40 allowed (found in the coverage pass, 2026-12-24).
+
+**Root cause:** `DmKeywords` lower-cased with `toLocaleLowerCase()` and no locale. With the device default, `İ` becomes `i` + U+0307. Only a Turkish phone gives a plain `i`, and the backend's `foldText` already folds `İ` first, so the app was the one place that differed.
+
+*Guard:* `dm-keywords-turkish.test.ts` (runs as an English device; fails without the fix). `check:structure` rule BI fails any `toLocaleLowerCase()` / `toLocaleUpperCase()` in `src/` with no locale. **Rule: a case change names its locale, or folds `İ` first; the device default is a different answer per phone.** This is the other half of "case-fold by what the value IS" above: person-written text still needs a fixed rule for `İ`.
 
 ## A freshness check that could not see a wrong generator
 
@@ -3178,6 +3205,7 @@ when the component also renders on the web.**
 | Mac app (2026-11-26): on "Your chef" the Aura / Hat / Top / Apron / Accessory tabs were tall slabs, as high as the preview beside them | A React Native `ScrollView` defaults to `flexGrow: 1`. On the wide layout the horizontal tab strip sits in the column beside the preview, grew to fill that height, and its content container stretched every pill with it. Phones stack the preview above, so they never showed it. | `WardrobeSlotTabs` gives the strip `flexGrow: 0` and centres the pills in it. Test: `chef-wardrobe-screen.test.tsx` "keeps the slot tabs as short pills" (fails without the fix). Also pinned there: the assistant sees and presses the tabs and outfits by voice. **Rule: a horizontal `ScrollView` inside a flex column sets `flexGrow: 0`; check a new wide layout at desktop width, not only on a phone.** |
 | Saving a recipe or draft popped the "Keep this draft?" exit sheet — "do you want to save the draft" — right after the user tapped Save (reported 2026-12-01) | A save navigates to the saved recipe (`router.replace`) or back to it when editing (`router.back`), which removes the editor screen. That removal trips the same `useLeaveGuard` / `usePreventRemove` that the Android back button and the iOS swipe use, and the editor still held the saved content, so `hasUnkeptWork` was still true and the guard asked again — on the way out of a save the user had just confirmed. | The save marks the leave as intended (`useCreateExit.markSaved()`) the instant before it navigates; the guard then replays that navigation (`release`) instead of opening the sheet. Tests: `use-create-exit.no-second-prompt.test.tsx` (the guard still asks for any other removal, but lets the save through once `markSaved()` ran — fails without the release branch) and `use-recipe-save.test.tsx` (a successful save calls `markSaved`, a rejected one does not). **Rule: a programmatic navigation that leaves a guarded editor on purpose must disarm the leave guard before it navigates; the guard cannot tell a save landing from a user walking away.** |
 | On the phone, the voice assistant said it could not read a recipe that was open in the create/draft editor — "read me this page" returned nothing (reported 2026-12-01) | The editor's name, ingredients and steps are `AutoGrowTextInput` fields. Only `ThemedText` registered itself on the assistant's view of the screen, so a text field put nothing there; the draft was readable ONLY through the screen's bespoke describer, which registers on focus. The published recipe page survived the same way because its body is `ThemedText` and still showed up in the element snapshot — the draft had no such fallback, so any moment the describer was not the focused one (notably the save → saved-recipe hand-off, which the leave guard was also hijacking) left the page silent. | Editable fields register their typed value through `useInputScreenText`, wired into both `AutoGrowTextInput` platform files, so every page the user types into reads back without a per-screen describer; a `secureTextEntry` field registers nothing. Tests: `auto-grow-text-input.assistant.test.tsx` (the value is in the snapshot, an empty field adds nothing, a secret never appears — fails without the registration). Paired with the save-navigation fix in the row above. **Rule: whatever text the user can read on screen — typed into a field as much as printed in a label — the assistant can read too, except a secret; a capability that only `ThemedText` has is a capability the forms do not.** |
+| The assistant read a sentence with a nested text out of order — "for 1 hour" before "Bake at 200°" (found while moving the screen registry into `@live-assistant/core`, 2026-12-23) | Elements registered in `useEffect`, and the registry read them in registration order. React runs effects child-first, so a `ThemedText` nested inside another registered before its parent and was read first. | `useScreenElement` takes its render order (parents first, top to bottom) in a `useState` initialiser and passes it as `order`; the registry, now `@live-assistant/core`'s `ScreenRegistry` behind Recipely's adapter, reads by `order`. Test: `screen-elements.test.tsx` "reads a sentence with a nested text in the order it is written" (fails without `order`). **Rule: reading order is render order, never effect order.** |
 | "I can share a recipe with a link but it is not published" (owner, 2026-12-02) | The recipe page's share button (and the assistant's `shareRecipe`) opened the share sheet for every recipe, so an owner could send the link to a private, in-review or rejected recipe. Only the owner can open one of those; everybody else landed on "not found". | `RecipeEntity.isShareable` (published AND approved) feeds `vm.canShare`: the floating share button is not offered, the sheet cannot open, and `shareRecipe` answers `not_published` until the recipe is live. Tests: `recipe-floating-actions.share-unpublished.test.tsx` (private / in review / rejected are not shareable, no button) and `use-recipe-detail-assistant.test.tsx` (voice share refused for an unpublished recipe) — both fail without the fix. Guard: `check:structure` rule BG — a presentation file that builds `recipeWebUrl(...)` must read `canShare` / `isShareable`. Audited the other link surfaces: creator profiles are always public; Siri/Spotlight items stay on the device. **Rule: never hand out a link to something the receiver cannot open; gate it on the same state the server uses for visibility.** |
 | "Our app's performance is too low … specially for assistant; lower CPU and RAM for slow phones" (owner, 2026-12-02) | For a signed-in user the assistant button sits on every screen, and it looped two animations for ever: the ring pulse (a scaled view over a large shadow) and the chef mascot (`ChefMoving`, ~16 animated SVG parts at 30 fps). The phone could never go idle. The "sorry" chef left after a refused microphone looped the same way, since only the idle state ever stopped. Measured on a release build, Pixel 3 emulator capped at 2 cores / 2 GB, signed in: every tab burned 31–34 % of a core and drew ~390 frames per 10 s with nobody touching the phone. | Each status gets the chef moving for `assistantMetrics.ringPulses` (3) ring lengths — and the ring, when idle — then both rest (`ChefStill`) until the status changes; a timer decides, not the animation's end callback. After: 1.1–2.2 % of a core and **0 frames** on every tab. Test: `assistant-fab-rests.test.tsx` (moves during the pulses, still after; a lasting non-idle status rests too — fails without the fix). Also measured and rejected (no gain, reverted): building only the user's language catalogue, and `lazyImports`. Method and the official-guidance audit: `docs/performance.md`. **Rule: nothing on an always-mounted surface (FAB, tab bar, header) animates without end, in any state; check with the idle test — 10 s untouched must render 0 frames.** |
 | On a slow connection the app sat on its splash for 7–10 s; offline it waited out a timeout and then showed the user as signed out (measured on a 2-core / 2 GB emulator, 2026-12-02) | The first route draws nothing while the auth status is `Loading`, and `hydrate` resolved it through `GetSessionUseCase`, which renews an expired access token over the network before answering. A network failure fell back to the expired stored session, which the use case then mapped to "no session". | `hydrate` reads the device's saved session first (`GetStoredSessionUseCase`, no network) and opens signed in at once; an expired token is renewed in the background (the HTTP client also renews on a 401). A refused renewal signs out; an unreachable server keeps the user signed in. Tests: `auth-store.test.ts` "a saved session opens the app without waiting for the network" (signed in while the renewal hangs; stays signed in offline; signs out when refused) — fail without the fix. |
@@ -3197,3 +3225,91 @@ when the component also renders on the web.**
 | "When I create a draft and close it I have to press twice to delete it" (owner, 2026-12-22); production logged `errors.not_found.draft` for the same flow | The exit sheet's Discard and "save draft" answers navigate out with `goBackOrHome`, which removes the editor and trips the same leave guard the system back uses. Only a save had disarmed it (`markSaved`), so the sheet came straight back: the second press deleted the draft again (the 404) and only then left. | Any answer in the sheet marks the leave as intended (`leave()` sets `isLeavingOnPurpose`), so the guard replays the navigation. The backend also answers a repeat delete with success. Test: `use-create-exit.no-second-prompt.test.tsx` (Discard and "save draft" each leave on the first press, Discard deletes once — fail without the fix). **Rule: every on-purpose exit from a guarded editor disarms the guard, not only the one that was reported; grep for the others.** |
 | /diary on the website threw React error #418 on every browser (recipely-tests guest journey on dev, 2026-12-22) | The static export renders each page on the day the site is built. `useToday` passed its clock reader as the server snapshot too, and React reads the server snapshot again in the browser to hydrate — where it is the day the page is visited. On any day after a deploy the date text differed, and React threw the server's page away. | Both sides render a fixed `PRERENDER_DAY`; React re-renders with the real day straight after. Test: `use-today.hydration.test.tsx` (built yesterday, hydrated today: no mismatch, then today — fails without the fix). Guard: `web-export-needs-server-snapshot.test.ts` fails when a file that reads the clock passes the client reader as the server snapshot. **Rule: nothing that depends on the moment (clock, viewport, colour scheme, locale) goes into a server snapshot; the server and the hydration pass must agree.** |
 | /diary still threw React error #418 on every browser after the `useToday` fix — production too (recipely-tests, 2026-12-23) | The diary store chooses its selected day (`CalendarDate.today()`) when it is created, and the meal-plan store its week the same way, so the static export still carried the build day ("Tuesday, December 22") in the date strip. Fixing the one hook left every other clock read outside React untouched. | `/diary` and `/diary/calendar` render their date-bound body only after hydration (`useIsHydrated`); both pages are private (robots `Disallow`), so the pre-render keeps only the chrome. Test: `diary-hydration.test.tsx` (the server render holds no month name — fails without the fix; the browser render still shows the day). **Rule: a page whose body comes from a store seeded by the clock is gated on `useIsHydrated`, not only its hooks.** |
+
+## Banners for a backlog the user already had
+
+**Symptom:** signing in (or in again) on a device popped up to three banners for notifications that were days old; leaving the Notifications screen popped banners for rows just read there; on the web one banner closed under the pointer left every later banner paused.
+
+**Root cause:** "new to this session" was a client clock compared with the server's `createdAt`, set once at store creation and never at sign-in; the list page's own load fed the banner queue; the hover flag lived on a component that never unmounted.
+
+*Guard:* `notification-banner-store.test.ts` ("first page after sign-in shows no banners", paused cases), `notifications-store.test.ts` (a first page answering after `clear()` is dropped), `notification-banner-host.test.tsx` (list route, hover after the last card). **Rule: "new since X" is decided by what this session has already seen, never by comparing a device clock with a server timestamp; a feed that renders rows itself is not a banner source.**
+
+### 2026-12-28 — signing out left the last account's cached lists on the device
+
+**Symptom:** none reported; found while adding a third cache. After sign-out on a phone, the first page of the shopping list and of the saved recipes stayed in storage, and the next account could open on them while offline.
+
+**Root cause:** the caches moved from SecureStore to MMKV (`kvStore`), and `SecureTokenStorage.clear()` went on removing their keys from SecureStore. The test for it mocked one map behind both stores, so it stayed green. The sign-out test for in-memory stores had gone blind the same way: it looked for bound zustand hooks (functions) after the stores became plain objects, and found none.
+
+*Guard:* `session-token-storage.test.ts` ("wipes every offline copy from the store the caches are written to", one map per store), `register-application.test.ts` (fails when it finds fewer than 20 resettable stores). **Rule: a test that walks a list asserts the list is not empty; when data moves store, its delete moves with it.**
+
+### 2026-12-28 — a reloaded recipe page showed the reader as a guest
+
+**Symptom:** none reported; found while checking private notes. After reloading a recipe page on the web, a recipe the reader had liked showed an empty heart, and their note was missing, until they left the page and came back.
+
+**Root cause:** on the web the access token lives in memory, so the page asked for the recipe before the session was restored. The server answered as for a guest, and the load effect depended on the recipe id only.
+
+*Guard:* `use-recipe-detail.test.tsx` and `use-cook-recipe.test.ts` ("once the session is restored"). **Rule: a load whose answer depends on the reader depends on the reader's id as well.**
+
+### 2026-12-28 — every Android notification had a black square for an icon
+
+**Symptom:** none reported; found while checking the cooking card on Android 17. The status bar showed a plain square for each Recipely notification, and the Live Update chip had one too.
+
+**Root cause:** `expo-notifications` was given the app icon. Android uses only the transparency of a notification icon, and that picture is opaque from edge to edge.
+
+*Guard:* `plugins/__tests__/notificationIcon.test.js` reads the configured file and fails when its corner is not clear. **Rule: a notification icon is a single-colour shape on a transparent background.**
+
+### 2026-12-28 — a vegan was told to swap chicken stock for a stock that may be meat
+
+**Symptom (review, 2026-12-28):** the allergy and diet card offered "stock made without celery" to somebody who eats no meat.
+
+**Root cause:** the swap was missing from `SWAP_HOLDS`, and a swap missing there counts as holding nothing.
+
+*Guard:* `diet-profile.test.ts` pins the swaps of both stocks for vegan and celery-free readers. **Rule: a swap that does not promise what it is made of lists what it may hold.**
+
+### 2026-12-28 — recipes kept for offline were written back after sign-out
+
+**Symptom (review, 2026-12-28):** the next person on the phone could open the last one's private note without a connection.
+
+**Root cause:** sign-out empties the slot, but up to fifty downloads were still on their way and each wrote its answer into the emptied slot.
+
+*Guard:* `recipe-repository.offline.test.ts` signs out while a recipe is on its way. **Rule: a write that follows a request checks that the session it began in has not ended.** The lock-screen card left the same way: `clearSessionCaches` now clears the cooking session (`register-application.test.ts`).
+
+### 2026-12-28 — a household looked unchanged to the person waiting in it
+
+**Symptom (review, 2026-12-28):** the page kept showing one person after the invite was used; somebody taken out while ticking a line kept the others' lines.
+
+**Root cause:** the household was read on focus only until it had two people, and it was read as gone before the list had been read again, which stopped the beat that would have retried.
+
+*Guard:* `household-screen.test.tsx` and `household-store.test.ts`. **Rule: remember a change as seen only after everything it touches was read.**
+
+### 2026-12-29 — a list asked for before sign-out was written back after it
+
+**Symptom:** none reported; found in review. The next person on the phone, without a connection, could open on the last one's shopping list or saved recipes.
+
+**Root cause:** the same as the offline recipe copies the day before: sign-out empties the slot, and a first page still on its way was then written into it. The rule was applied to one of the two stores.
+
+*Guard:* `first-page-cache.test.ts` ("across a sign-out"). `FirstPageCache` runs the request itself, so a caller cannot forget to ask before it. **Rule: when a class of bug is fixed in one store, look for every other store of the same shape.**
+
+### 2026-12-29 — a note just saved could go back to its old text
+
+**Symptom:** none reported; found in review. A recipe asked for before a note was saved, and answered after, showed the note from before.
+
+**Root cause:** the answer was dated by its arrival, so it counted as newer than the save.
+
+*Guard:* `recipe-detail-store-liked.test.ts` ("dates an answer by when it was asked for"). **Rule: an answer is as old as its question.**
+
+### 2026-12-29 — reloading the editor of a private recipe closed it
+
+**Symptom:** none reported; found by the end-to-end test. On the web, a reload of the edit page of one's own private recipe ended on the feed with "not found".
+
+**Root cause:** the editor asked for the recipe before the session was restored, so as a stranger. The recipe page and cook mode ask again once the session is back; the editor did not.
+
+*Guard:* `use-editable-seed.test.ts` ("only once the session is back") and `live-diet-preview.spec.ts` in recipely-tests, which opens the editor by its address. **Rule: a screen that needs the account asks after the session is known, not on mount.**
+
+### 2026-12-29 — a kitchen timer rang minutes late on Android
+
+**Symptom:** none reported; found on the emulator. With the app ended, a 5-minute timer rang 3 min 45 s late, "1 minute left" arrived after the end, and the lock-screen countdown ran on below zero.
+
+**Root cause:** without the exact-alarm permission, which Android leaves off, a scheduled notification may come late by up to three quarters of its wait: 33 minutes on a 45-minute timer. The countdown is drawn by the system, which does not stop at zero.
+
+*Guard:* a notification's own timeout is exact and needs no permission. The cooking card times out at the timer's next moment; `CookingTimerReceiver` then brings the alert that is due (`TimerAlerts`) and puts the card back. No automated test: the module has no Android harness. Check by hand after touching it: start a timer, go home, `adb shell am kill com.recipely.app`, wait; again after a pause and resume, and in cooking mode with the timer on another recipe. Without a card on screen (notifications off, or the card swiped away) the alerts are still late. **Rule: test anything timed with the app ended, not only in the background.**

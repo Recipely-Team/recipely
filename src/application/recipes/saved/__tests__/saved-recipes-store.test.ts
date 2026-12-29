@@ -100,3 +100,25 @@ describe('savedRecipesStore', () => {
     expect(store.getState().has('previous-user')).toBe(false);
   });
 });
+
+describe('saved recipes store toggling', () => {
+  it('saves a recipe that was not saved, and a second local save of the same recipe changes nothing', () => {
+    const store = storeOver(jest.fn());
+
+    store.getState().toggle('a');
+    const afterToggle = store.getState().savedIds;
+    store.getState().addLocal('a');
+
+    expect(store.getState().has('a')).toBe(true);
+    expect(store.getState().savedIds).toBe(afterToggle);
+  });
+
+  it('forgets a recipe on toggle when it is saved, and counts the unsave', () => {
+    const store = storeOver(jest.fn());
+    store.getState().addLocal('a');
+
+    store.getState().toggle('a');
+
+    expect([store.getState().has('a'), store.getState().unsaves]).toEqual([false, 1]);
+  });
+});

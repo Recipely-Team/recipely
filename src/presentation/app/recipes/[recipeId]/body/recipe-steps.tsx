@@ -4,6 +4,8 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { SectionHeader } from '@presentation/base/widgets/text/section-header';
+import { RecipeTipsCard } from '@presentation/base/widgets/tips/recipe-tips-card';
+import { visibleRecipeTips } from '@presentation/base/widgets/tips/visible-recipe-tips';
 import { IngredientCard } from '@presentation/app/recipes/[recipeId]/items/steps/ingredient-card';
 import { IngredientGroupHeading } from '@presentation/app/recipes/[recipeId]/items/steps/ingredient-group-heading';
 import { InstructionCard } from '@presentation/app/recipes/[recipeId]/items/steps/instruction-card';
@@ -15,6 +17,8 @@ import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { UnitSystemToggle } from '@presentation/app/recipes/[recipeId]/items/steps/unit-system-toggle';
 import { AddToShoppingButton } from '@presentation/app/recipes/[recipeId]/items/shopping/add-to-shopping-button';
+import { DietNotice } from '@presentation/base/widgets/diet/diet-notice';
+import { MyNote } from '@presentation/app/recipes/[recipeId]/items/notes/my-note';
 import type { PortionScaling } from '@presentation/app/recipes/[recipeId]/model/portions/portion-scaling';
 
 export interface RecipeStepsProps {
@@ -49,9 +53,15 @@ const RecipeStepsComponent = ({
   const t = useTranslations();
   const colors = useTheme().colors;
   const ingredients = IngredientList.of(portions.ingredients);
+  const tips = visibleRecipeTips(recipe.tips);
 
   return (
     <>
+      <View style={styles.personal}>
+        <MyNote recipeId={recipeId} />
+        <DietNotice contents={recipe.contents} lines={portions.ingredients} />
+      </View>
+
       <SectionHeader title={t.recipes.ingredients} count={ingredients.filledCount} />
       <View style={styles.cardsList}>
         <UnitSystemToggle portions={portions} />
@@ -86,6 +96,13 @@ const RecipeStepsComponent = ({
           />
         ))}
       </View>
+
+      {tips.length > ValueConstants.zero ? (
+        <>
+          <SectionHeader title={t.recipes.tips} count={tips.length} />
+          <RecipeTipsCard tips={tips} />
+        </>
+      ) : null}
 
       {isOwner ? (
         isExpanded ? (
@@ -134,6 +151,10 @@ const RecipeStepsComponent = ({
 export const RecipeSteps = memo(RecipeStepsComponent);
 
 const styles = StyleSheet.create({
+  personal: {
+    marginTop: spacing.lg,
+    gap: spacing.md,
+  },
   cardsList: {
     gap: spacing.sm,
   },

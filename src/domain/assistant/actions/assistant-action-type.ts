@@ -33,6 +33,8 @@ export const AssistantAction = {
   SwitchTab: 'switchTab',
   Refresh: 'refresh',
   Search: 'search',
+  /** On My Recipes or a collection: searches only the list on screen (arg the words; none clears it). */
+  SearchHere: 'searchHere',
   AddFilter: 'addFilter',
   RemoveFilter: 'removeFilter',
   ClearFilters: 'clearFilters',
@@ -156,6 +158,20 @@ export const AssistantAction = {
   Subscribe: 'subscribe',
   /** On the premium screen: restores premium from purchases the store already holds. */
   RestorePurchases: 'restorePurchases',
+  /** On a recipe: writes the user's private note, the whole of it (none clears it). */
+  SetRecipeNote: 'setRecipeNote',
+  /** How the user eats (arg `none` | `vegetarian` | `vegan` | `pescatarian`). */
+  SetDiet: 'setDiet',
+  /** Adds one thing the user avoids, e.g. `milk` or `tree nuts`. */
+  AvoidFood: 'avoidFood',
+  /** Takes one thing off what the user avoids. */
+  AllowFood: 'allowFood',
+  /** Shares an invite to the household, starting one when there is none. */
+  InviteToHousehold: 'inviteToHousehold',
+  /** Opens an invite by its code (arg the code); joining waits for a yes. */
+  JoinHousehold: 'joinHousehold',
+  /** On the household page: asks whether to leave it. */
+  LeaveHousehold: 'leaveHousehold',
   // Collections of saved recipes. A collection is named by what the user calls it, ignoring case.
   /**
    * On a recipe: files it in the collection named by arg, making that collection

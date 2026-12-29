@@ -69,6 +69,26 @@ describe('diary read mappers', () => {
     expect(toDiaryDay({ ...dayDto, entries: [{ ...entryDto, meal: 'BRUNCH' }] }).ok).toBe(false);
   });
 
+  describe('toDiaryMonth rejects a month it cannot trust', () => {
+    const day = { date: '2026-09-29', calories: 2269, protein: 90, carbs: 250, fat: 80, entryCount: 4 };
+
+    it('fails on a malformed month key', () => {
+      expect(toDiaryMonth({ month: '2026-13', goals: goalsDto, days: [] }).ok).toBe(false);
+    });
+
+    it('fails on goals the domain refuses', () => {
+      expect(toDiaryMonth({ month: '2026-09', goals: { ...goalsDto, calories: -1 }, days: [] }).ok).toBe(false);
+    });
+
+    it('fails on a day row with an impossible date', () => {
+      expect(toDiaryMonth({ month: '2026-09', goals: goalsDto, days: [{ ...day, date: '2026-02-31' }] }).ok).toBe(false);
+    });
+
+    it('fails on a day row with negative nutrients', () => {
+      expect(toDiaryMonth({ month: '2026-09', goals: goalsDto, days: [{ ...day, calories: -5 }] }).ok).toBe(false);
+    });
+  });
+
   it('defaults fiber when an older backend leaves it out of the goals', () => {
     const { fiber: _omitted, ...withoutFiber } = goalsDto;
     const r = toNutritionGoals(withoutFiber);
@@ -100,6 +120,23 @@ describe('diary read mappers', () => {
     const r = toLoggableFood({ ...entryDto, servings: 2, product: null });
     expect(r.ok && r.value.perServing.calories).toBe(230);
     expect(r.ok && r.value.isQuickAdd).toBe(true);
+  });
+});
+
+describe('toFoodLogEntry and toDiaryDay reject an entry they cannot trust', () => {
+  it.each([
+    ['an impossible date', { date: '2026-02-30' }],
+    ['an unknown meal', { meal: 'BRUNCH' }],
+    ['negative nutrients', { calories: -1 }],
+    ['an unknown product source', { product: { source: 'martian', foodVariantId: null, offBarcode: null, unitKey: 'g', unitAmount: 1 } }],
+  ])('toFoodLogEntry fails on %s', (_name, overrides) => {
+    expect(toFoodLogEntry({ ...entryDto, ...overrides }).ok).toBe(false);
+  });
+
+  it('toDiaryDay fails on an impossible date, on goals the domain refuses, and on any unreadable entry', () => {
+    expect(toDiaryDay({ ...dayDto, date: '2026-13-01' }).ok).toBe(false);
+    expect(toDiaryDay({ ...dayDto, goals: { ...goalsDto, calories: -1 } }).ok).toBe(false);
+    expect(toDiaryDay({ ...dayDto, entries: [entryDto, { ...entryDto, meal: 'BRUNCH' }] }).ok).toBe(false);
   });
 });
 

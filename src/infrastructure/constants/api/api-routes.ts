@@ -69,6 +69,18 @@ export const ApiRoutes = {
     checked: '/me/shopping-list/items/checked',
     item: (id: string): string => `/me/shopping-list/items/${encodeURIComponent(id)}`,
   },
+  household: {
+    /** GET it, POST starts one, DELETE leaves it. */
+    root: '/me/household',
+    /** GET two short texts that change with the shared list and plan. */
+    pulse: '/me/household/pulse',
+    /** POST makes a new code. */
+    invite: '/me/household/invite',
+    /** GET who a code leads to. */
+    preview: (code: string): string => `/me/household/invites/${encodeURIComponent(code)}`,
+    join: '/me/household/join',
+    member: (userId: string): string => `/me/household/members/${encodeURIComponent(userId)}`,
+  },
   /** The viewer's weekly meal plan (backend #392); range routes take `from` / `to`. */
   mealPlan: {
     /** GET a range; DELETE clears it. */
@@ -114,6 +126,8 @@ export const ApiRoutes = {
       `/recipes/${encodeURIComponent(id)}/media/${encodeURIComponent(mediaId)}`,
     /** The cover photo, removed everywhere it appears. */
     cover: (id: string): string => `/recipes/${encodeURIComponent(id)}/cover`,
+    /** The caller's private note. */
+    note: (id: string): string => `/recipes/${encodeURIComponent(id)}/note`,
     /** Owner: offer a private recipe for publishing. */
     publish: (id: string): string => `/recipes/${encodeURIComponent(id)}/publish`,
     /** Owner: take a recipe back to private. */

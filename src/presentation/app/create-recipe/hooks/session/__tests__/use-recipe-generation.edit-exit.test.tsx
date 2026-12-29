@@ -24,6 +24,8 @@ import { RemoveRecipeMediaUseCase } from '@application/recipes/photos/remove-rec
 import { configureRecipeAuthoringStore } from '@application/recipes/create/recipe-authoring-store';
 import { configureDraftsStore } from '@application/drafts/drafts-store';
 import type { RecipeListStore } from '@application/recipes/list/recipe-list-store-contract';
+import { userOf } from '@presentation/base/test-support/user-of';
+import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import { renderComponent } from '@presentation/base/test-support/render-component';
@@ -77,7 +79,7 @@ const mount = () => {
     recipeListStore: unused<StoreApi<RecipeListStore>>(),
     recipeDetailStore,
   });
-  const stores = { recipeDetailStore, draftsStore, recipeAuthoringStore } as unknown as ApplicationStores;
+  const stores = { authStore: authStoreOf(userOf()), recipeDetailStore, draftsStore, recipeAuthoringStore } as unknown as ApplicationStores;
 
   let latest!: ReturnType<typeof useRecipeGeneration>;
   let setRecipe!: (update: (prev: EditableRecipe) => EditableRecipe) => void;

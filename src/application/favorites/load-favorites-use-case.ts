@@ -10,7 +10,7 @@ import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity'
 export class LoadFavoritesUseCase {
   constructor(private readonly repo: FavoritesRepositoryInterface) {}
 
-  execute(page?: number): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
-    return this.repo.listFavorites(page);
+  execute(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
+    return this.repo.listFavorites(page, search);
   }
 }

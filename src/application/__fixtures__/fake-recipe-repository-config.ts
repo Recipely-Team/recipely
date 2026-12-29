@@ -20,6 +20,7 @@ export interface FakeRecipeRepositoryConfig {
   enqueueInstagramImportResult?: Result<ImportJob, Failure>;
   getImportJobResult?: Result<ImportJob, Failure>;
   refineRecipeResult?: Result<RefinedRecipe, Failure>;
+  recipeNoteResult?: Result<void, Failure>;
   deleteRecipeResult?: Result<void, Failure>;
   addRecipePhotoResult?: Result<MediaItem, Failure>;
   removeRecipePhotoResult?: Result<void, Failure>;

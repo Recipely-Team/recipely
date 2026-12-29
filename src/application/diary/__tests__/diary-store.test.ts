@@ -146,6 +146,28 @@ describe('diary store', () => {
     expect(store.getState().days['2026-09-30']?.waterGlasses).toBe(3);
   });
 
+  it('reports a failed water tap on a day that was never loaded, with nothing on screen to roll back', async () => {
+    const repo = makeRepo();
+    repo.setWater.mockResolvedValueOnce(fail(failure));
+    const store = makeStore(repo);
+
+    const result = await store.getState().setWater(today, 5);
+
+    expect(!result.ok && result.failure).toBe(failure);
+    expect(store.getState().days['2026-09-30']).toBeUndefined();
+  });
+
+  it('puts a failed water tap back to what was shown when the day was held without a server read', async () => {
+    const repo = makeRepo();
+    repo.setWater.mockResolvedValueOnce(fail(failure));
+    const store = makeStore(repo);
+    store.setState({ days: { '2026-09-30': dayOf([], 6) } });
+
+    await store.getState().setWater(today, 9);
+
+    expect(store.getState().days['2026-09-30']?.waterGlasses).toBe(6);
+  });
+
   it('refuses an entry past the caps without a request', async () => {
     const repo = makeRepo();
     const huge = entry.food().entryFor(today, MealSlot.Lunch, Servings.nearest(20));
@@ -271,5 +293,33 @@ describe('diary store', () => {
     expect(store.getState().loads.goals).toEqual({ status: 'error', failure });
     store.getState().clearError(DiaryConcern.Goals);
     expect(store.getState().loads.goals.status).not.toBe('error');
+  });
+});
+
+describe('diary store: editing an entry', () => {
+  it('refreshes only the day it sits on when the edit did not move it', async () => {
+    const repo = makeRepo();
+    const store = makeStore(repo);
+    await store.getState().loadDay();
+    repo.getDay.mockClear();
+
+    const result = await store.getState().updateEntry(entry, { servings: 2 });
+    await flush();
+
+    expect(result.ok).toBe(true);
+    expect(repo.getDay.mock.calls.map(([date]) => date.value)).toEqual([today.value]);
+  });
+
+  it('refreshes both days when the edit moved it to another meal day', async () => {
+    const tomorrow = CalendarDate.of(2026, 10, 1);
+    const repo = makeRepo({ updateEntry: jest.fn().mockResolvedValue(ok(foodLogEntryOf({ id: 'e1', date: tomorrow }))) });
+    const store = makeStore(repo);
+    await store.getState().loadDay();
+    repo.getDay.mockClear();
+
+    await store.getState().updateEntry(entry, { servings: 2 });
+    await flush();
+
+    expect(repo.getDay.mock.calls.map(([date]) => date.value).sort()).toEqual([today.value, tomorrow.value]);
   });
 });

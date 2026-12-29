@@ -305,7 +305,7 @@ export interface ThemeColors {
 | secondaryText          | `#FFFFFF`   |
 | success                | `#34A853`   |
 | successLight           | `#E6F4EA`   |
-| warning                | `#FBBC04`   |
+| warning                | `#B45309`   |
 | warningLight           | `#FEF7E0`   |
 | cardBackground         | `#FFFFFF`   |
 | cardBorder             | `#F0F0F3`   |
@@ -3569,3 +3569,231 @@ below 12 exists in `src/presentation` today.
   exception files.
 - Open, not in this pass: dark pearl-white `textMuted` on `chipBackground` is 4.49 (use `chipText` there); light
   `warning` `#FBBC04` as an icon colour is ~1.7:1.
+
+## In-app notification banner (2026-12-23)
+A notification that arrives while the app is open slides in like a macOS notification. On a wide
+window (`hasTopNavigation`) it sits top right, under the web header. On a phone it sits at the top,
+under the status bar. Tapping it opens what a tapped push opens, and it leaves by itself after 5 s.
+
+Source: the prototype's `Board · Notification Banner.html` (version `1798049136-5e96`; light/dark ×
+English/Türkçe × the four palettes × 200% text, plus a live demo with real timers) and
+`project/specs/notification-banner-rn-spec.md`. That spec is the build input. This section records
+the decisions and measurements.
+
+### References
+- macOS Notification Center banners: top-right placement, close button on hover over the top-left corner, newest on top.
+- iOS notification banners and communication notifications: sender avatar with a small app or kind badge, swipe up to dismiss, a collapsed deck when several arrive.
+- Material 3 snackbar guidance: polite announcement, a longer timeout with a screen reader on (already our `SCREEN_READER_DURATION_FACTOR`).
+
+### Layout
+- One `NotificationBannerHost` at the root beside `ToastHost`, `pointerEvents="box-none"`.
+- Phone: top `insets.top + spacing.sm`, sides `spacing.sm`, max width `layoutSizes.maxContentLg`. Several arrivals form a deck: the newest in front, two older ones as 8px edges under it.
+- Wide: top = `layoutSizes.webHeaderHeight` (NEW, 68) + `spacing.md`, right `spacing.lg`, width `layoutSizes.maxContentMd`. Several arrivals form a column with gap `spacing.sm`, at most 3, newest on top.
+- Card: padding `spacing.md`, gap `spacing.md`, minHeight 64.
+
+### Tokens used
+| Element | Token | Notes |
+|---|---|---|
+| Card bg | `colors.surface` | solid; no blur |
+| Card edge | `colors.border` 1px + `shadows.lg` | the border carries the edge in dark mode |
+| Radius | `radii.xl` | |
+| Leading (person kinds) | `AvatarImage` `avatarSizes.md` | `actorPhotoUrl`, initials fallback |
+| Kind badge | `decorSizes.notifBadge`, `colors.primary` / `colors.primaryText`; like `colors.danger` / `colors.onDanger`; ring `colors.surface` | |
+| Leading (import / system kinds) | `ProvenanceSeal` / `NotifRow` icon disc (`useKindMeta`, `colorAlphas.wash`) | reused, not redrawn |
+| Title | `colors.text`, `fontSizes.medium`, bold, 2 lines | |
+| Time | `colors.textMuted`, `fontSizes.small`, `relativeTime.*` | wraps under the title when needed |
+| Body | `colors.text`, `fontSizes.caption`, 2 lines (3 at `fontScale` ≥ 1.5); a comment's words in `colors.textMuted` | |
+| Close (pointer only) | 24 circle (`targetSizes.min`), `colors.surface` + `colors.border` + `shadows.sm`, glyph `colors.text` | shows on hover / focus |
+| Layer | `zIndices.notificationBanner` (NEW, 160) | above toasts, below the alarm overlay |
+| Motion | `durations.bannerVisible` 5000, `bannerEnter` 460 (bezier 0.16, 1, 0.3, 1), `bannerEnterFade` 280, `bannerExit` 200 (all NEW); reduce motion → `durations.imageFade` fade only | |
+
+### Contrast pairs (`contrastRatio()`, weakest of the 8 palette × mode combinations)
+| Pair | Weakest | Where |
+|---|---|---|
+| `text` / `surface` (title, body, close glyph) | 9.68 | emerald dark |
+| `textMuted` / `surface` (time, comment words) | 4.67 | pearl dark |
+| `primaryText` / `primary` (badge glyph) | 5.68 | royal dark |
+| `onDanger` / `danger` (like badge glyph) | 6.54 | every light theme |
+| kind icon / its `wash` disc over `surface` | 3.73 | royal dark (graphic, 3:1 needed) |
+| `primary` / `avatarBackground` (initials) | 4.52 | pearl dark |
+| `surface` / `background` | 1.09–1.46 | not relied on: the edge is the border + shadow |
+
+### Interaction & state
+- Source: the notifications store's new unread rows, never the cold-start backlog. Native: `shouldShowBanner: false` for social and import types in the foreground, so the OS banner never doubles the in-app one. A received push refreshes the store at once.
+- Never shown on `/notifications`, where the list updates itself (#741).
+- Tap: `useOpenNotificationTarget(item.target)`, mark read, exit. Pressed: the app `Pressable`'s `opacities.pressed`.
+- Paused while hovered, pressed, dragged or focused. Dismiss: swipe (phone), close or `Esc` (wide), the a11y `dismiss` action, `onAccessibilityEscape`.
+
+### Accessibility
+- Polite announcement "New notification. {title}: {body}" (`useAnnounce` + `accessibilityLiveRegion="polite"`; web `aria-live="polite"` region). Focus does not move.
+- The card is a button labelled with title, body and time. Close and dismiss are labelled `notifications.bannerDismiss`.
+- The card grows with text size (`minHeight`, `lineHeightFor`); no `maxFontSizeMultiplier`.
+
+### Implementation notes for rn-developer
+- Spec: prototype `project/specs/notification-banner-rn-spec.md`.
+- New tokens (ts-developer): `durations.bannerVisible`, `bannerEnter`, `bannerEnterFade`, `bannerExit`; `zIndices.notificationBanner`; `layoutSizes.webHeaderHeight`.
+- New copy (14 locales): `notifications.bannerAnnounce`, `bannerDismiss`, `bannerOpenHint`, `bannerRegion`.
+- Reuse: `AvatarImage`, `ProvenanceSeal`, `useKindMeta`, `useOpenNotificationTarget`, `useAnnounce`, `useScreenReaderEnabled`, `SCREEN_READER_DURATION_FACTOR`.
+
+## Recipe tips (2026-12-24)
+The AI's 2–5 short practical tips (common mistakes, technique pointers, substitutions) shown as one
+quiet card after the steps, on the recipe page and in the create preview. A recipe without tips shows
+nothing: no heading, no card, no empty state.
+
+Source: the prototype's `Board · Recipe Tips.html` (version `1798101550-8541`; light/dark ×
+English/Türkçe × the four palettes, web column, Android ×2.0 and iOS AX5 ×3.1 text, the create preview
+and the refine proposal) and `project/specs/recipe-tips-rn-spec.md`, which is the build input. The
+shared prototype component is `src/recipe-tips.jsx`. This section records the decisions and
+measurements.
+
+### References
+- Apple HIG, Typography and Dynamic Type: body text grows without a cap; glyphs beside a wrapping line align to its first line.
+- Material 3, Lists: one container, hairline dividers between rows, a leading icon as the bullet.
+- The prototype's earlier tips card (a 140 px background bulb, a filled primary disc, numbered mono badges and a subtitle) was replaced: it competed with the numbered steps above it and repeated the section heading inside the card.
+
+### Decisions
+- One card for the whole list, not a card per tip: the steps are separate numbered cards, so a single unnumbered card reads as secondary to them.
+- `cardBackground` + `cardBorder`, the same surface as the other detail cards, not `chipBackground`: `chipBackground` is only 1.03–1.51 against `background`, so a tinted panel without a border did not read as a box on the light themes.
+- The bulb is the bullet, in `primary`; no numbers (a tip is not an ordered step).
+- Heading "Tips" / "Püf noktaları". Not "Chef's tips": the AI writes them, also for imports.
+- The create preview says where the tips come from in one line (`createRecipe.tipsNote`), because they cannot be edited there and a refine rewrites them.
+
+### Layout
+- Phone recipe page: after the Instructions list, before the owner's Delete button and Made by cooks. `SectionHeader` (`title`, `count`) then the card.
+- Web recipe page: main column after Instructions, before Made by cooks, in the column's `styles.section` with its `styles.heading` ("Tips · 3"). Not in the sidebar.
+- Create preview: after Steps and its Add step button, separated by the editor body's `spacing.lg` gap. Header row like the editor's Ingredients / Steps sections (bulb, subtitle, count), the note, then the card. No add button, no inputs.
+- Refine proposal: `tips` is a list field after `instructions`; dropped lines `danger` struck through, added lines `success`.
+
+### Tokens used
+| Element | Token | Notes |
+|---|---|---|
+| Card bg / border | `colors.cardBackground` / `colors.cardBorder`, `borderWidths.hairline` | `radii.lg`, `paddingHorizontal: spacing.md` |
+| Row | `gap: spacing.md`, `paddingVertical: spacing.md` | `alignItems: 'flex-start'` |
+| Row divider | `colors.border`, `borderWidths.hairline` | rows after the first |
+| Bulb | Ionicons `bulb-outline`, `iconSizes.lg`, `colors.primary` | slot `width: iconSizes.lg`, `minHeight: useTextLineHeight(fontSizes.body, lineHeights.relaxed)`, centred |
+| Tip text | `ThemedText` body, `colors.text` | `lineHeight: useTextLineHeight(fontSizes.body, lineHeights.relaxed)`, as the step text |
+| Phone heading | `SectionHeader` | `textMuted` label and count |
+| Web heading | the detail column's `styles.heading` | `colors.text`, count in the same string |
+| Create title / count | `ThemedText` subtitle / caption muted | bulb `iconSizes.lg` `primary` |
+| Create note | `ThemedText` caption, `colors.textSubtle` | `marginBottom: spacing.sm` |
+
+No new tokens.
+
+### Contrast pairs (`contrastRatio()` on `themes.ts`, weakest of the 8 palette × mode combinations)
+| Pair | Weakest | Needed |
+|---|---|---|
+| `text` / `cardBackground` (tip) | 9.68 | 4.5 |
+| `primary` / `cardBackground` (bulb, graphic) | 4.57 | 3.0 |
+| `textMuted` / `background` (phone heading, count) | 4.82 | 4.5 |
+| `text` / `background` (web heading, create title) | 11.67 | 4.5 |
+| `textSubtle` / `background`, `textSubtle` / `surface` (create note) | 4.82, 4.67 | 4.5 |
+| `success` / `chipBackground`, `danger` / `chipBackground` (proposal lines) | 5.35 | 4.5 |
+
+### Interaction & state
+- Read-only everywhere: nothing pressable, no hover or pressed state.
+- Tips arrive with the recipe; no loading or error state of their own (the detail skeleton covers the page).
+- Empty, missing or all-blank `tips`: the section is not rendered. Blank strings are dropped before counting; at most 5 are shown.
+
+### Accessibility
+- The card is a list (`role="list"`), each row a `listitem`; the bulb is hidden from screen readers.
+- Text renders through `ThemedText` (rule 30), so the assistant reads the tips with the page.
+- Every box grows with text (`minHeight`, `useTextLineHeight`); no `maxFontSizeMultiplier`. Checked at ×2.0 and ×3.1 on the board.
+
+### Implementation notes for rn-developer
+- Spec: prototype `project/specs/recipe-tips-rn-spec.md`.
+- One widget used by the recipe page and the create preview, so it lives in `base/widgets/` (rule 14), e.g. `base/widgets/cards/recipe-tips-card.tsx`.
+- Phone: render it inside `RecipeSteps` after the instructions list, before the owner actions. Web: in `web-recipe-detail.tsx` after the Instructions section. Create: after the steps `EditableItemsSection` in `recipe-preview-editor.tsx`. Proposal: `tips` as a `RecipeChangeKind.List` field in `diff-editable-recipes.ts`.
+- New copy (14 locales): `recipes.tips` (EN "Tips", TR "Püf noktaları"), `createRecipe.tipsNote` (EN "Written by the AI. Refining the recipe rewrites them.", TR "Yapay zekâ yazdı. Tarifi değiştirdiğinde bunlar da yenilenir."), `createRecipe.changeFields.tips` (EN "Tips", TR "Püf noktaları").
+- Data: `tips: readonly string[]` on the recipe read model and on `EditableRecipe` (ts-developer).
+
+## Find and cook (2026-12-28)
+What a cooking step uses, search inside the viewer's own lists, and the shopping list by aisle. Three
+changes on existing screens, no new route.
+
+Source: the prototype's `Board · Find and Cook.html` (version `1798467154-dcfc`; light/dark × English/Türkçe
+× the four palettes, web, ×2.0 and ×3.1 text) and `project/specs/find-and-cook-rn-spec.md`, which is the
+build input. The shared prototype component is `src/find-and-cook.jsx`.
+
+### Decisions
+- **"For this step" sits between the step's text and its timer**, read-only. Ticking off stays on the recipe page: two places to tick one list drift apart.
+- **No card when nobody knows.** The AI says which ingredients a step adds; for other recipes the text is read, and an ingredient that could be two lines is left out. No amount is better than another ingredient's.
+- **Search is under the tabs, not in the header.** The header's field searches every recipe; this one stays inside the list below it, and its placeholder says what it matches ("Search by name or ingredient").
+- **Not on Drafts and not over an empty list.** There is nothing to find.
+- **The tab counts do not change while searching.** They count the lists.
+- **Aisles replace "To buy"**, in the meal plan's order. Completed stays one section.
+
+### Layout and tokens
+- Card: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding, `spacing.sm` between rows. Amount chip as on the recipe page's ingredient card. At large text the name wraps under its amount (`flexWrap`).
+- Field: the feed's `SearchBar`, now in `base/widgets/inputs/`; `layoutSizes.maxContentLg` wide on an expanded width.
+- Every pair is one the recipe page already uses; measured on the board at 4.5:1 or more in all palettes.
+
+
+---
+
+## Notes and diet (2026-12-28)
+A private note on any recipe, and what a recipe holds that the reader avoids, with a swap. One new route
+(`/diet`, "Allergies and diet"); the rest is on the recipe page, cook mode and Create with AI.
+
+Source: the prototype's `Board · Notes and Diet.html` (version `1798494515-48e6`) and
+`project/specs/notes-and-diet-rn-spec.md`, which is the build input. The shared prototype component is
+`src/notes-and-diet.jsx`.
+
+### Decisions
+- **There is no "safe" state.** The app reads ingredient names and can miss one, so it says what it found, "we found nothing you avoid, but we can miss things", or that it could not check. The last two never share a sentence.
+- **The caution is in the warning itself**, not behind a link.
+- **The AI preview shows the same notice (2026-12-29)**, above Ingredients, before anything is saved. A line the cook changed was not read, so the notice says so beside what was found, and in place of "we found nothing".
+- **A swap never holds something else the reader avoids.** With no such swap the line is shown without one.
+- **The choices stay on the device.** They leave it only inside an AI recipe request, and the line above Generate says so and takes them out again. The board's sentence said only "stay on this device"; the app's names the exception.
+- **A note is plain text, one per recipe and reader**, and shows its lock line everywhere it is drawn. In cook mode it is under step 1, to read only.
+- **The countdown starts near the limit**, as "Characters left: {n}": a counter on an empty note is noise.
+- **On a phone the assistant's button rests above the step buttons in cook mode.** It covered "Next step".
+
+### Layout and tokens
+- Note card: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding; `spacing.lg` above it on a phone. Empty state: a dashed outline button.
+- Warning: the same card with a `warning` border and icon; the text keeps the normal text colour, so colour is never the only sign.
+- Chips on `/diet`: at least a touch target high, a check mark beside the fill when chosen, radio role for the diet and checkbox role for foods.
+
+## Household (2026-12-28)
+Up to six people share one shopping list and one meal plan. One new route (`/household`); a strip on the shopping list
+and the plan; "Added by {name}" on lines and meals; "People eating" in "Add week to shopping list".
+
+Source: the prototype's `Board · Household.html` (version `1798470633-ab81`) and `project/specs/household-rn-spec.md`,
+which is the build input. The shared prototype component is `src/household.jsx`.
+
+### Decisions
+- **Everything stays the property of the person who added it.** Joining adds theirs, leaving takes theirs along; nobody inherits or loses a line.
+- **Opening an invite shares nothing.** The page says whose household it is and what joining means; only "Join" does it, by tap or by a spoken yes.
+- **The invite lives in the address** (`?code=`): a reload keeps the question, sign-in on the way keeps it, "Not now" removes it. A typed code goes through the same question.
+- **Every reason an invite fails reads the same**: expired, full, replaced or never real. A stranger with a guessed code learns nothing.
+- **Other people's changes arrive in silence.** While a shared list or plan is on screen the app compares a small version text every five seconds and reads the rows only when it moved. No spinner, the reader's place is kept, and it waits while the reader's own change is on its way.
+- **Planned servings are per person**, so the shopping amounts are multiplied by the people eating, first set to the size of the household.
+- **Clearing a shared list or week says it is cleared for everyone.**
+
+### Layout and tokens
+- Cards: `cardBackground` + `cardBorder`, `radii.lg`, `spacing.md` padding. A dead invite has a `danger` border and says so in words.
+- Code: `fontSizes.title` heavy, `letterSpacings.code`, two groups of four, so it breaks at the dash at large text.
+- Strip: `minHeight: controlSizes.touchTarget`; up to three `avatarSizes.stacked` faces overlapping by `spacing.sm`, ringed in the card colour. Alone, only the shopping list offers to share.
+
+## Cooking on the lock screen (2026-12-28)
+The step in cooking mode and its timer on the lock screen, in the Dynamic Island and in Android's notification shade.
+No new route and no new widget: the phone draws the card (`modules/recipely-cooking-card`).
+
+Source: the prototype's `Board · Lock Screen.html` (version `1798480104-9b76`) and `project/specs/lock-screen-rn-spec.md`,
+which is the build input. The shared prototype component is `src/lock-screen.jsx`.
+
+### Decisions
+- **One card.** Cooking mode wins, with that recipe's own timer; otherwise the timer that ends first (`cookingCardSubject`).
+- **The buttons work without the app.** The native half keeps every step, so "Next step" moves the card even after the phone has ended the app. Cooking mode follows when it is running, and ticks the steps passed.
+- **The phone's light or dark, the palette's accent.** The card sits on the lock screen, not in the app. Weakest pair of the four palettes: `primary` on the light card 6.04, `primaryText` on `primary` 5.68.
+- **iOS cuts a card at 160 pt**, so the step's text (three lines) gives way, never the 44 pt buttons. The step number shares the recipe's line and there is no progress bar.
+- **Android uses the system's own template**, the only kind Android 16 promotes to a Live Update. After a timer ends its countdown runs on below zero until the alarm is answered.
+- **It makes no sound and asks for nothing.** The alarm and heads-ups stay separate; without notification permission Android shows no card. Its Android channel has normal importance with sound and vibration off: Android leaves a low-importance or "silent" notification off the lock screen.
+- **The app leaves the card alone until it has been opened.** A button can start the app in the background with no cooking mode open; touching the card then would take the steps away (`useCookingCardSync`).
+
+### Switching it on for iPhone
+The card is drawn by a widget extension, which Apple treats as an app of its own. Until it can be signed, `iosCard` is
+`false` in `app.json` and an iPhone build has no card. To turn it on, for `net.recipely.app` and `net.recipely.app.dev`:
+1. Register the App ID `<bundle id>.cooking-activity` (no capabilities needed).
+2. Make its App Store profile (production) and ad-hoc profile (dev).
+3. Save them, base64, as `IOS_APPSTORE_PROFILE_ACTIVITY_BASE64` and `IOS_ADHOC_PROFILE_DEV_ACTIVITY_BASE64`.
+4. Set `iosCard` to `true`. This changes the native fingerprint, so it goes with a store release.

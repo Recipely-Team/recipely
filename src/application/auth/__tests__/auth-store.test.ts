@@ -37,6 +37,10 @@ import { CreatorStatus } from '@domain/creators/creator-status';
 import { CreatorTag } from '@domain/creators/creator-tag';
 import { recipePageOf } from '@application/__fixtures__/recipe-page-of';
 
+/** Fixed dates far from any real clock reading, so "valid" and "expired" never depend on when the test runs. */
+const FUTURE = new Date('2099-01-01T00:00:00.000Z');
+const PAST = new Date('2000-01-01T00:00:00.000Z');
+
 const buildSession = (overrides: { expiresAt?: Date } = {}): AuthSessionEntity => {
   const email = Email.create('u@example.com');
   if (!email.ok) throw new Error();
@@ -45,7 +49,7 @@ const buildSession = (overrides: { expiresAt?: Date } = {}): AuthSessionEntity =
   const session = AuthSessionEntity.create({
     id: 's1',
     accessToken: 'tok',
-    expiresAt: overrides.expiresAt ?? new Date(Date.now() + 60_000),
+    expiresAt: overrides.expiresAt ?? FUTURE,
     user: user.value,
   });
   if (!session.ok) throw new Error();
@@ -97,6 +101,7 @@ const makeStore = (
   overrides: {
     savedRecipesStore?: StoreApi<SavedRecipesStore>;
     clearSessionCaches?: () => void;
+    onAccountDeleted?: (userId: string) => void;
     onSessionRestored?: () => void;
   } = {},
 ) => {
@@ -122,6 +127,7 @@ const makeStore = (
     requestCreatorTag: new RequestCreatorTagUseCase(repo),
     removeCreatorTag: new RemoveCreatorTagUseCase(repo),
     refreshCreatorClaim: new RefreshCreatorClaimUseCase(repo),
+    ...(overrides.onAccountDeleted !== undefined ? { onAccountDeleted: overrides.onAccountDeleted } : {}),
     clearSessionCaches:
       overrides.clearSessionCaches ??
       (() => savedRecipesStore.getState().setSaved(recipePageOf([]))),
@@ -334,7 +340,7 @@ describe('auth-store', () => {
   });
 
   it('hydrate returns unauthenticated when the persisted session is expired', async () => {
-    const expired = buildSession({ expiresAt: new Date(Date.now() - 1000) });
+    const expired = buildSession({ expiresAt: PAST });
     const store = makeStore(new FakeAuthRepository({ currentSessionResult: ok(expired) }));
 
     await store.getState().hydrate();
@@ -364,7 +370,7 @@ describe('auth-store', () => {
         this.saved = null;
       }
     }
-    const expired = (): AuthSessionEntity => buildSession({ expiresAt: new Date(Date.now() - 1000) });
+    const expired = (): AuthSessionEntity => buildSession({ expiresAt: PAST });
     const flush = async (): Promise<void> => {
       for (let i = 0; i < 5; i += 1) await Promise.resolve();
     };
@@ -547,7 +553,7 @@ describe('auth-store', () => {
       const session = AuthSessionEntity.create({
         id: 's1',
         accessToken: 'tok',
-        expiresAt: new Date(Date.now() + 60_000),
+        expiresAt: FUTURE,
         user: user.value,
       });
       if (!session.ok) throw new Error();
@@ -616,6 +622,27 @@ describe('auth-store', () => {
       expect(savedRecipesStore.getState().savedIds.size).toBe(0);
     });
 
+    it('has no account to forget when nobody was signed in', async () => {
+      const onAccountDeleted = jest.fn();
+      const store = makeStore(new FakeAuthRepository({ deleteAccountResult: ok(undefined) }), { onAccountDeleted });
+      expect(await store.getState().deleteAccount()).toBeNull();
+      expect(onAccountDeleted).not.toHaveBeenCalled();
+    });
+
+    it('drops what the device keeps under the account, only once the account is gone', async () => {
+      const session = buildSession();
+      const onAccountDeleted = jest.fn();
+      const refused = makeStore(new FakeAuthRepository({ signInResult: ok(session), deleteAccountResult: fail(new NetworkFailure('offline')) }), { onAccountDeleted });
+      await refused.getState().signIn('emilys@example.com', 'emilyspass');
+      await refused.getState().deleteAccount();
+      expect(onAccountDeleted).not.toHaveBeenCalled();
+
+      const store = makeStore(new FakeAuthRepository({ signInResult: ok(session), deleteAccountResult: ok(undefined) }), { onAccountDeleted });
+      await store.getState().signIn('emilys@example.com', 'emilyspass');
+      await store.getState().deleteAccount();
+      expect(onAccountDeleted).toHaveBeenCalledWith(session.user.id);
+    });
+
     it('returns the Failure and leaves the user authenticated on failure', async () => {
       const session = buildSession();
       const failure = new NetworkFailure('delete failed');
@@ -653,7 +680,7 @@ describe('auth store — creator claim', () => {
     const session = AuthSessionEntity.create({
       id: 's1',
       accessToken: 'tok',
-      expiresAt: new Date(Date.now() + 60_000),
+      expiresAt: FUTURE,
       user: user.value,
     });
     if (!session.ok) throw new Error();
@@ -737,7 +764,7 @@ describe('auth store — creator claim', () => {
       if (!email.ok) throw new Error();
       const user = UserEntity.create({ id: 'u2', email: email.value, displayName: 'B' });
       if (!user.ok) throw new Error();
-      const session = AuthSessionEntity.create({ id: 's2', accessToken: 'tok2', expiresAt: new Date(Date.now() + 60_000), user: user.value });
+      const session = AuthSessionEntity.create({ id: 's2', accessToken: 'tok2', expiresAt: FUTURE, user: user.value });
       if (!session.ok) throw new Error();
       return session.value;
     })();

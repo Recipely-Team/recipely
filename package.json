@@ -37,9 +37,9 @@
   "dependencies": {
     "@expo/app-integrity": "~58.0.2",
     "@expo/vector-icons": "^15.0.2",
-    "@live-assistant/audio": "0.4.1",
-    "@live-assistant/core": "0.4.1",
-    "@live-assistant/gemini": "0.4.1",
+    "@live-assistant/audio": "0.5.0",
+    "@live-assistant/core": "0.5.0",
+    "@live-assistant/gemini": "0.5.0",
     "@noble/ciphers": "^2.5.0",
     "@react-native-firebase/analytics": "^26.4.2",
     "@react-native-firebase/app": "^26.4.2",
@@ -123,7 +123,7 @@
         "preset": "jest-expo",
         "resolver": "react-native-reanimated/jest/resolver",
         "setupFilesAfterEnv": [
-          "<rootDir>/jest.setup.js"
+          "<rootDir>/config/jest.setup.js"
         ],
         "transform": {
           "\\.woff2$": "jest-expo/src/preset/assetFileTransformer.js"
@@ -158,14 +158,15 @@
           "<rootDir>/src/presentation/base/widgets/head/__tests__/page-title.test.tsx",
           "<rootDir>/public/about/__tests__/landing-language.test.ts",
           "<rootDir>/src/presentation/base/hooks/lifecycle/__tests__/use-today.hydration.test.tsx",
-          "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx"
+          "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx",
+          "<rootDir>/src/presentation/base/widgets/inputs/__tests__/auto-grow-text-input.web.test.tsx"
         ]
       },
       {
         "displayName": "web",
         "preset": "jest-expo/web",
         "setupFilesAfterEnv": [
-          "<rootDir>/jest.setup.js"
+          "<rootDir>/config/jest.setup.js"
         ],
         "transform": {
           "\\.woff2$": "jest-expo/src/preset/assetFileTransformer.js"
@@ -194,7 +195,8 @@
           "<rootDir>/src/presentation/base/widgets/head/__tests__/page-title.test.tsx",
           "<rootDir>/public/about/__tests__/landing-language.test.ts",
           "<rootDir>/src/presentation/base/hooks/lifecycle/__tests__/use-today.hydration.test.tsx",
-          "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx"
+          "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx",
+          "<rootDir>/src/presentation/base/widgets/inputs/__tests__/auto-grow-text-input.web.test.tsx"
         ]
       }
     ],
@@ -209,42 +211,63 @@
     ],
     "coverageThreshold": {
       "global": {
-        "lines": 72,
-        "statements": 71,
-        "branches": 61.5,
-        "functions": 67.5
+        "lines": 99,
+        "statements": 98.5,
+        "branches": 97,
+        "functions": 96.5
       },
       "./src/domain/": {
-        "lines": 96,
-        "statements": 96,
-        "branches": 92,
-        "functions": 95
+        "lines": 100,
+        "statements": 99.5,
+        "branches": 98.5,
+        "functions": 100
       },
       "./src/application/": {
-        "lines": 92,
-        "statements": 90,
-        "branches": 82,
-        "functions": 90
+        "lines": 99.5,
+        "statements": 99.5,
+        "branches": 98.5,
+        "functions": 99
       },
       "./src/core/": {
-        "lines": 92.5,
-        "statements": 93.5,
-        "branches": 91,
-        "functions": 89
+        "lines": 100,
+        "statements": 100,
+        "branches": 100,
+        "functions": 100
       },
       "./src/infrastructure/": {
-        "lines": 73.5,
-        "statements": 70.5,
-        "branches": 63.5,
-        "functions": 74.5
+        "lines": 99.5,
+        "statements": 99.5,
+        "branches": 98.5,
+        "functions": 99
       },
       "./src/presentation/": {
-        "lines": 65.5,
-        "statements": 64,
-        "branches": 55,
-        "functions": 55
+        "lines": 98.5,
+        "statements": 98,
+        "branches": 96.5,
+        "functions": 94.5
       }
     }
+  },
+  "knip": {
+    "entry": [
+      "src/presentation/app/**/{index,_layout,+html,+not-found,+native-intent,_sitemap}.tsx",
+      "src/**/*.{web,native,ios,android}.{ts,tsx}",
+      "src/presentation/navigation/route-context.js",
+      "src/presentation/navigation/route-context-lazy.js"
+    ],
+    "project": [
+      "src/**/*.{ts,tsx,js}"
+    ],
+    "expo": false,
+    "eslint": false,
+    "include": [
+      "files",
+      "exports",
+      "types",
+      "nsExports",
+      "nsTypes",
+      "enumMembers"
+    ]
   },
   "lint-staged": {
     "*.{ts,tsx}": [

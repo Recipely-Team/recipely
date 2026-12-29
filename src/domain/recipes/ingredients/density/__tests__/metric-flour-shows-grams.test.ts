@@ -64,3 +64,14 @@ describe('which names are weighed', () => {
     expect(densityOf(name)).toBeNull();
   });
 });
+
+describe('density conversion at the edges', () => {
+  it('weighs a tiny spoonful in half grams, since a scale cannot show finer', () => {
+    expect(converted('1 çay kaşığı tuz', UnitSystem.Metric, 0.25)).toMatch(/^[0-9.]+ g tuz$/);
+  });
+
+  it('leaves a bare count alone in either system', () => {
+    expect(converted('3 yumurta', UnitSystem.Metric)).toBe('3 yumurta');
+    expect(converted('3 yumurta', UnitSystem.Imperial)).toBe('3 yumurta');
+  });
+});

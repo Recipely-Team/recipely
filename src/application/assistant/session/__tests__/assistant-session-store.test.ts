@@ -44,6 +44,10 @@ function harness(
     /** Refuses at CAPTURE, the way a browser does — its prompt is inside getUserMedia. */
     micStartRefused?: boolean;
     messengerFails?: boolean;
+    /** The text answer's reply, when it should not be the default. */
+    reply?: string;
+    /** The grant request itself fails (no network), instead of being denied. */
+    mintFails?: boolean;
     textAction?: { action: { name: string; arg?: string } };
     /** Holds one startup step open so a test can end the session inside it. */
     stall?: 'ensureAccess' | 'mint' | 'micStart' | 'prepare' | 'connect';
@@ -152,6 +156,7 @@ function harness(
     mintSession: async (languageCode, resumptionHandle) => {
       await stall('mint');
       calls.mints.push({ languageCode, resumptionHandle });
+      if (overrides.mintFails === true) return { ok: false as const, failure: new NetworkFailure('offline') };
       const denied =
         overrides.grantDenied === true ||
         (overrides.denyReconnect === true && calls.mints.length > 1);
@@ -188,7 +193,7 @@ function harness(
       calls.asks.push({ message, languageCode, screenContext });
       return overrides.messengerFails === true
         ? { ok: false, failure: new NetworkFailure('offline') }
-        : { ok: true, value: { reply: 'tamam', ...(overrides.textAction ?? {}) } };
+        : { ok: true, value: { reply: overrides.reply ?? 'tamam', ...(overrides.textAction ?? {}) } };
     },
   };
 
@@ -1430,5 +1435,89 @@ describe('assistant session store — the wait after the user speaks', () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+});
+
+describe('assistant session store: edges', () => {
+  afterEach(async () => {
+    for (const store of openStores.splice(0)) await store.getState().stopVoice();
+  });
+
+  it('fails the start without a refusal reason when the grant cannot even be requested', async () => {
+    const { store } = harness({ mintFails: true });
+
+    await store.getState().startVoice('tr-TR');
+
+    expect(store.getState().session).toEqual({ status: AssistantStatus.Unavailable, deniedReason: null });
+  });
+
+  it('warns the model once when about a minute of budget is left', async () => {
+    jest.useFakeTimers();
+    try {
+      const { store, calls } = harness({ reportedSeconds: 60 });
+      await store.getState().startVoice('tr-TR');
+
+      await jest.advanceTimersByTimeAsync(15_000);
+      await settle();
+      await jest.advanceTimersByTimeAsync(15_000);
+      await settle();
+
+      expect(calls.texts).toHaveLength(1);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('ignores an empty typed turn', async () => {
+    const { store, calls } = harness();
+    await store.getState().startVoice('tr-TR');
+
+    store.getState().sendText('', 'tr-TR');
+
+    expect(calls.texts).toEqual([]);
+    expect(calls.asks).toEqual([]);
+  });
+
+  it('shows nothing for an empty typed reply', async () => {
+    const { store } = harness({ grantDenied: true, reply: '' });
+    await store.getState().startVoice('tr-TR');
+
+    store.getState().sendText('merhaba', 'tr-TR');
+    await settle();
+
+    expect(spoken(store.getState().transcript).map((l) => l.speaker)).toEqual([ChatRole.User]);
+  });
+
+  it('reports an action the typed answer chose that nothing could perform', async () => {
+    const { store } = harness({ grantDenied: true, textAction: { action: { name: AssistantAction.GenerateRecipe, arg: 'tavuk' } } });
+    await store.getState().startVoice('tr-TR');
+
+    store.getState().sendText('tarif yap', 'tr-TR');
+    await settle();
+
+    expect(store.getState().error).not.toBeNull();
+  });
+
+  it('drops a typed answer that lands after reset', async () => {
+    const { store } = harness({ grantDenied: true });
+    await store.getState().startVoice('tr-TR');
+
+    store.getState().sendText('merhaba', 'tr-TR');
+    store.getState().reset();
+    await settle();
+
+    expect(spoken(store.getState().transcript)).toEqual([]);
+  });
+
+  it('clears the error on request', async () => {
+    const { store } = harness({ grantDenied: true, messengerFails: true });
+    await store.getState().startVoice('tr-TR');
+    store.getState().sendText('merhaba', 'tr-TR');
+    await settle();
+    expect(store.getState().error).not.toBeNull();
+
+    store.getState().clearError();
+
+    expect(store.getState().error).toBeNull();
   });
 });

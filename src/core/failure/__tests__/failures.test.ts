@@ -1,4 +1,5 @@
 import {
+  CancelledFailure,
   ConflictFailure,
   ForbiddenFailure,
   NetworkFailure,
@@ -119,5 +120,17 @@ describe('ValidationFailure.fieldErrors', () => {
       { field: 'name', message: 'too short' },
       { message: 'a general problem' },
     ]);
+  });
+});
+
+describe('CancelledFailure', () => {
+  it('says the user cancelled, carries the cancelled code and no server message key', () => {
+    const failure = new CancelledFailure();
+
+    expect([failure.code, failure.message, failure.messageKey]).toEqual(['cancelled', 'Cancelled by the user', undefined]);
+  });
+
+  it('keeps a message it was given', () => {
+    expect(new CancelledFailure('Sign-in sheet dismissed').message).toBe('Sign-in sheet dismissed');
   });
 });

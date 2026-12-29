@@ -22,6 +22,7 @@ import { FoodDiaryRepository } from '@infrastructure/diary/food-diary-repository
 import { FoodCatalogRepository } from '@infrastructure/diary/foods/food-catalog-repository';
 import { InstagramRepository } from '@infrastructure/instagram/instagram-repository';
 import { CommentRepository } from '@infrastructure/comments/comment-repository';
+import { HouseholdRepository } from '@infrastructure/households/household-repository';
 import { BlockRepository } from '@infrastructure/blocks/block-repository';
 import { CollectionRepository } from '@infrastructure/collections/collection-repository';
 import { CookedPhotoRepository } from '@infrastructure/cooked-photos/cooked-photo-repository';
@@ -39,8 +40,9 @@ import { createAppAttestor } from '@infrastructure/integrity/create-app-attestor
 import { IS_DEV_BUILD } from '@infrastructure/constants/app-variant';
 import { kvStore } from '@infrastructure/storage/kv-store';
 import { secureKvStore } from '@infrastructure/storage/secure-kv-store';
+import { RecipeCopyStore } from '@infrastructure/recipes/offline/recipe-copy-store';
 import { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';
-import { FEED_FIRST_PAGE_STORAGE_KEY, SAVED_FIRST_PAGE_STORAGE_KEY, SHOPPING_FIRST_PAGE_STORAGE_KEY } from '@infrastructure/constants/storage';
+import { FEED_FIRST_PAGE_STORAGE_KEY, RECIPE_COPIES_STORAGE_KEY, SAVED_FIRST_PAGE_STORAGE_KEY, SHOPPING_FIRST_PAGE_STORAGE_KEY } from '@infrastructure/constants/storage';
 import { NotificationService } from '@infrastructure/notifications/notification-service';
 import { AlarmAudioService } from '@infrastructure/audio/alarm-audio-service';
 import { AdsService } from '@infrastructure/ads/ads-service';
@@ -51,6 +53,7 @@ import { ChefLookRepository } from '@infrastructure/chef/chef-look-repository';
 import { GameSessionRepository } from '@infrastructure/games/game-session-repository';
 import { GameCatalogRepository } from '@infrastructure/games/game-catalog-repository';
 import { OsAssistantBridge } from '@infrastructure/assistant/os/os-assistant-bridge';
+import { CookingCardBridge } from '@infrastructure/cooking/cooking-card-bridge';
 import { WindowPostureBridge } from '@infrastructure/display/window-posture-bridge';
 import { AssistantMessenger } from '@infrastructure/assistant/message/assistant-messenger';
 import { AssistantTokenRepository } from '@infrastructure/assistant/token/assistant-token-repository';
@@ -128,6 +131,8 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
   container.register(TOKENS.OsAssistant, () => new OsAssistantBridge());
   // Fold and hinge posture; the web half reads the Viewport Segments API.
   container.register(TOKENS.WindowPosture, () => new WindowPostureBridge());
+  // The cooking step and timer on the lock screen; nothing on the web.
+  container.register(TOKENS.CookingCard, () => new CookingCardBridge());
 
   const httpClientOptions: AxiosHttpClientOptions = {
     baseUrl: API_BASE_URL,
@@ -175,20 +180,23 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
   container.register(TOKENS.AccountRepository, () => new AccountRepository(http, storage));
   container.register(TOKENS.CreatorClaimRepository, () => new CreatorClaimRepository(http, storage));
   container.register(TOKENS.DeviceRepository, () => new DeviceRepository(http));
-  container.register(TOKENS.RecipeRepository, () => new RecipeRepository(http, new FirstPageCache(kvStore, FEED_FIRST_PAGE_STORAGE_KEY)));
+  // Not on the web: the page itself needs a connection, and a shared browser should keep no recipes.
+  const recipeCopies = devicePlatform === DevicePlatform.Web ? undefined : new RecipeCopyStore(kvStore, RECIPE_COPIES_STORAGE_KEY, storage);
+  container.register(TOKENS.RecipeRepository, () => new RecipeRepository(http, new FirstPageCache(kvStore, FEED_FIRST_PAGE_STORAGE_KEY, storage), recipeCopies));
   container.register(TOKENS.TaxonomyRepository, () => new TaxonomyRepository(http));
   container.register(TOKENS.RecipeDraftRepository, () => new RecipeDraftRepository(http));
-  container.register(TOKENS.FavoritesRepository, () => new FavoritesRepository(http, new FirstPageCache(kvStore, SAVED_FIRST_PAGE_STORAGE_KEY)));
+  container.register(TOKENS.FavoritesRepository, () => new FavoritesRepository(http, new FirstPageCache(kvStore, SAVED_FIRST_PAGE_STORAGE_KEY, storage)));
   container.register(TOKENS.FoodDiaryRepository, () => new FoodDiaryRepository(http));
   container.register(TOKENS.FoodCatalogRepository, () => new FoodCatalogRepository(http));
   container.register(TOKENS.InstagramRepository, () => new InstagramRepository(http));
   container.register(TOKENS.CommentRepository, () => new CommentRepository(http));
   container.register(TOKENS.CookedPhotoRepository, () => new CookedPhotoRepository(http));
+  container.register(TOKENS.HouseholdRepository, () => new HouseholdRepository(http));
   container.register(TOKENS.BlockRepository, () => new BlockRepository(http));
   container.register(TOKENS.CollectionRepository, () => new CollectionRepository(http));
   container.register(TOKENS.LikeRepository, () => new LikeRepository(http));
   container.register(TOKENS.NotificationRepository, () => new NotificationRepository(http));
-  container.register(TOKENS.ShoppingListRepository, () => new ShoppingListRepository(http, new FirstPageCache(kvStore, SHOPPING_FIRST_PAGE_STORAGE_KEY)));
+  container.register(TOKENS.ShoppingListRepository, () => new ShoppingListRepository(http, new FirstPageCache(kvStore, SHOPPING_FIRST_PAGE_STORAGE_KEY, storage)));
   container.register(TOKENS.ShoppingOutboxRepository, () => new ShoppingOutboxRepository(kvStore));
   container.register(TOKENS.MealPlanRepository, () => new MealPlanRepository(http));
   container.register(TOKENS.FridgeRepository, () => new FridgeRepository(http));

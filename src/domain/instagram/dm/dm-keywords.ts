@@ -7,6 +7,10 @@ import { BaseValueObject } from '@core/value-object/base-value-object';
 import { DmRuleLimits } from '@domain/instagram/dm/dm-rule-limits';
 
 const WHITESPACE_RUN = /\s+/g;
+const DOTTED_CAPITAL_I = /İ/g;
+
+/** Lower case with `locale`, `İ` always a plain `i` (no combining dot, whatever the device language). */
+const lowerCase = (text: string, locale?: string): string => text.replace(DOTTED_CAPITAL_I, 'i').toLocaleLowerCase(locale);
 
 /**
  * A rule's trigger words (Instagram automations spec, step 2): lower-cased,
@@ -16,6 +20,8 @@ const WHITESPACE_RUN = /\s+/g;
  * @remarks
  * - **`with` refuses rather than clamps**, so the field can say why.
  * - **Matching folds case with the reader's locale** — Turkish `İ` is `i`.
+ * - **`İ` is a plain `i` on every device**: a default-locale lower case turns it
+ *   into `i` + a combining dot, a different and longer word.
  */
 export class DmKeywords extends BaseValueObject<readonly string[]> {
   private constructor(words: readonly string[]) {
@@ -35,7 +41,7 @@ export class DmKeywords extends BaseValueObject<readonly string[]> {
   }
 
   static normalize(raw: string): string {
-    return raw.trim().replace(WHITESPACE_RUN, CharConstants.space).toLocaleLowerCase();
+    return lowerCase(raw.trim().replace(WHITESPACE_RUN, CharConstants.space));
   }
 
   get count(): number {
@@ -68,8 +74,8 @@ export class DmKeywords extends BaseValueObject<readonly string[]> {
 
   /** The first word the comment contains, case folded with `locale`; null when none. */
   matchIn(comment: string, locale: string): string | null {
-    const text = comment.toLocaleLowerCase(locale);
-    return this._value.find((word) => text.includes(word.toLocaleLowerCase(locale))) ?? null;
+    const text = lowerCase(comment, locale);
+    return this._value.find((word) => text.includes(lowerCase(word, locale))) ?? null;
   }
 
   override equals(other: DmKeywords): boolean {

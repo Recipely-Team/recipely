@@ -6,11 +6,9 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTranslations } from '@presentation/i18n';
 import { showDangerToast, showErrorToast } from '@presentation/base/feedback/show-toast';
-import {
-  failureKeyMessage,
-  failureToastMessage,
-} from '@presentation/base/errors/failure-lookups';
+import { failureKeyMessage, failureToastMessage } from '@presentation/base/errors/failure-lookups';
 import { ValidationFailure } from '@core/failure';
+import { useRequestDiet } from '@presentation/app/create-recipe/hooks/session/use-request-diet';
 import { useDraftAutosave } from '@presentation/app/create-recipe/hooks/session/use-draft-autosave';
 import { useDraftResume } from '@presentation/app/create-recipe/hooks/session/use-draft-resume';
 import { useEditableSeed } from '@presentation/app/create-recipe/hooks/session/use-editable-seed';
@@ -81,9 +79,7 @@ export const useRecipeGeneration = ({
   const upsertDraft = useStore(draftsStore, (s) => s.upsertDraft);
 
   // A draft opens in Resuming: it is fetched asynchronously.
-  const [phase, setPhase] = useState<PhaseType>(
-    draftId === undefined && editRecipeId === undefined ? PhaseType.Prompt : PhaseType.Resuming,
-  );
+  const [phase, setPhase] = useState<PhaseType>(draftId === undefined && editRecipeId === undefined ? PhaseType.Prompt : PhaseType.Resuming);
   const [prompt, setPrompt] = useState(CharConstants.empty);
   const [generateError, setGenerateError] = useState<string | null>(null);
   const [originalPrompt, setOriginalPrompt] = useState(CharConstants.empty);
@@ -162,6 +158,7 @@ export const useRecipeGeneration = ({
     upsertDraft,
   });
 
+  const { read: readDiet, isLeftOut: isDietLeftOut, toggle: onToggleDiet } = useRequestDiet();
   const { proposal, onSubmitRefine, onAcceptProposal, onRejectProposal } = useRefineProposal({
     recipe,
     setRecipe,
@@ -169,6 +166,7 @@ export const useRecipeGeneration = ({
     setChatHistory,
     chatExpanded: isChatExpanded,
     refining: isRefining,
+    readDiet,
   });
 
   const generation = useRef<number>(ValueConstants.zero);
@@ -187,7 +185,7 @@ export const useRecipeGeneration = ({
       setPhase(PhaseType.Generating);
       generation.current += ValueConstants.one;
       const mine = generation.current;
-      await recipeAuthoringStore.getState().generateRecipe(trimmed);
+      await recipeAuthoringStore.getState().generateRecipe(trimmed, await readDiet());
       // Cancelled while waiting: the answer is dropped, the prompt screen stays.
       if (mine !== generation.current) return;
       const state = recipeAuthoringStore.getState().generateState;
@@ -215,7 +213,7 @@ export const useRecipeGeneration = ({
       recipeAuthoringStore.getState().resetGenerateState();
       setPhase(PhaseType.Prompt);
     },
-    [recipeAuthoringStore, setRecipe, t],
+    [recipeAuthoringStore, setRecipe, t, readDiet],
   );
 
   // Any prompt edit clears the stale error.
@@ -270,6 +268,8 @@ export const useRecipeGeneration = ({
     generateError,
     onChangePrompt,
     onAppendChip,
+    isDietLeftOut,
+    onToggleDiet,
     onGenerate: () => void runGenerate(prompt),
     onCancelGenerate,
     onStartBlank,

@@ -15,6 +15,7 @@ export class GenerateRecipeUseCase {
 
   async execute(input: GenerateRecipeInput): Promise<Result<RecipeEntity, Failure>> {
     const prompt = GenerationPrompt.create(input.prompt);
-    return prompt.ok ? this.repo.generateRecipe(prompt.value.value) : fail(prompt.failure);
+    if (!prompt.ok) return fail(prompt.failure);
+    return this.repo.generateRecipe(input.diet?.addTo(prompt.value.value) ?? prompt.value.value);
   }
 }

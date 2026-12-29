@@ -10,6 +10,8 @@ import { borderWidths, controlSizes, fontWeights, iconSizes, lineHeightFor, line
 import { useTranslations } from '@presentation/i18n';
 import { CharConstants, ValueConstants } from '@core/constants';
 import { CookStepTimer } from '@presentation/app/recipes/[recipeId]/cook/items/cook-step-timer';
+import { NoteCard } from '@presentation/app/recipes/[recipeId]/items/notes/note-card';
+import { StepIngredientsCard } from '@presentation/app/recipes/[recipeId]/cook/items/step-ingredients-card';
 import { useRunningStepTimers } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-running-step-timers';
 import { CookCopyToken } from '@presentation/app/recipes/[recipeId]/cook/model/cook-copy-token';
 import { cookModeSizes } from '@presentation/app/recipes/[recipeId]/cook/model/cook-mode-sizes';
@@ -21,6 +23,10 @@ export interface CookStepPaneProps {
   steps: readonly string[];
   /** Zero-based. */
   index: number;
+  /** The ingredient lines this step adds; empty when nobody knows or it adds none. */
+  uses: readonly string[];
+  /** The cook's private note, on the first step only; `null` when there is none. */
+  note: string | null;
   isDone: boolean;
   onToggleDone: () => void;
   /** Minutes the step names, or `null` for no timer. */
@@ -30,14 +36,14 @@ export interface CookStepPaneProps {
 }
 
 /**
- * One step, large: "Step 3 of 8", a done tick, the text, and its timer.
+ * One step, large: "Step 3 of 8", a done tick, the text, what it adds, and its timer.
  *
  * Swiping the pane sideways pages the steps; the text scrolls vertically
  * when a long step outgrows the screen at a large font scale.
  */
 export const CookStepPane = (props: CookStepPaneProps): React.JSX.Element => {
   const t = useTranslations();
-  const { recipeId, recipeName, steps, index, isDone, onToggleDone, minutes, onSwipe } = props;
+  const { recipeId, recipeName, steps, index, uses, note, isDone, onToggleDone, minutes, onSwipe } = props;
   const colors = useTheme().colors;
   const { isExpanded } = useLayout();
   const scrollable = useAssistantScrollable();
@@ -79,6 +85,8 @@ export const CookStepPane = (props: CookStepPaneProps): React.JSX.Element => {
       <ScrollView {...scrollable} style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         {/* One plain string child: element children can drop out on a native re-measure. */}
         <ThemedText style={[styles.stepText, isExpanded && styles.stepTextExpanded, { color: colors.text }]}>{step}</ThemedText>
+        {note !== null ? <NoteCard text={note} /> : null}
+        <StepIngredientsCard lines={uses} />
         {minutes !== null ? (
           <CookStepTimer recipeId={recipeId} recipeName={recipeName} stepIndex={index} minutes={minutes} />
         ) : null}

@@ -1,3 +1,4 @@
+import { cookingSessionStore } from '@application/recipes/cooking/cooking-session-store';
 import type { ApplicationStores } from '@application/di/application-stores';
 
 /**
@@ -19,13 +20,17 @@ export const createClearSessionCaches = (stores: Omit<ApplicationStores, 'authSt
   stores.collectionsStore.getState().clear();
   stores.saveToStore.getState().clear();
   stores.collectionPageStore.getState().clear();
+  stores.recipeListSearchStore.getState().clear();
   stores.likesStore.getState().clear();
+  stores.householdStore.getState().clear();
   stores.shoppingListStore.getState().clear();
   stores.mealPlanStore.getState().clear();
   stores.recipeDetailStore.getState().clear();
+  stores.recipeNoteStore.getState().clear();
   stores.stepProgressStore.getState().clear();
   stores.portionChoiceStore.getState().clear();
   stores.notificationsStore.getState().clear();
+  stores.notificationBannerStore.getState().clear();
   stores.recipeAuthoringStore.getState().clear();
   stores.myRecipesStore.getState().clear();
   stores.draftsStore.getState().clear();
@@ -42,4 +47,5 @@ export const createClearSessionCaches = (stores: Omit<ApplicationStores, 'authSt
   stores.assistantSessionStore.getState().reset();
   stores.premiumStore.getState().clear();
   stores.chefStore.getState().clear();
+  cookingSessionStore.getState().clear();
 };

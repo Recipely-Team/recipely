@@ -35,7 +35,7 @@ import { renderComponent } from '@presentation/base/test-support/render-componen
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { useRecipeList } from '@presentation/app/recipes/hooks/use-recipe-list';
-import { SEARCH_DEBOUNCE_MS } from '@presentation/app/recipes/model/search-debounce';
+import { SEARCH_DEBOUNCE_MS } from '@presentation/base/constants/search-debounce';
 import { FEED_STALE_AFTER_MS } from '@presentation/app/recipes/model/feed-stale-after-ms';
 import { configureRecipeListStore } from '@application/recipes/list/recipe-list-store';
 import { isRecipeListRefreshing } from '@application/recipes/list/is-recipe-list-refreshing';
@@ -55,6 +55,9 @@ import type { RecipeListStore } from '@application/recipes/list/recipe-list-stor
 import { recipePageOf } from '@application/__fixtures__/recipe-page-of';
 import { RecipeOrigin } from '@domain/recipes/provenance/recipe-origin';
 import type { Page } from '@domain/common/page';
+import { pinDate, pinnedNow, restorePinnedDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 jest.mock('expo-router', () => ({
   useRouter: jest.fn(() => ({ push: jest.fn(), replace: jest.fn() })),
@@ -507,11 +510,11 @@ describe('useRecipeList — pull-to-refresh spinner and load parameters', () => 
     };
 
     beforeEach(() => {
-      jest.useFakeTimers();
+      jest.useFakeTimers({ now: pinnedNow() });
     });
 
     afterEach(() => {
-      jest.useRealTimers();
+      restorePinnedDate();
     });
 
     it('sends the query to the backend once the typing pauses', async () => {

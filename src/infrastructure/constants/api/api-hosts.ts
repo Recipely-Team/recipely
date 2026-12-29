@@ -68,5 +68,9 @@ export const recipeWebUrl = (recipeId: string): string =>
 export const creatorWebUrl = (userId: string): string =>
   `${WEB_APP_BASE_URL}/creators/${userId}`;
 
+/** The link an invite is shared as — opens the app's household route with the code in it. */
+export const householdInviteWebUrl = (code: string): string =>
+  `${WEB_APP_BASE_URL}/household?code=${encodeURIComponent(code)}`;
+
 /** Used only when the response omits both `expiresAt` and `expiresInSeconds`. */
 export const DEFAULT_CODE_TTL_SECONDS = 180;

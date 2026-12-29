@@ -1,4 +1,5 @@
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
+import { UnitSystem } from '@domain/recipes/ingredients/unit-system';
 
 const parseIngredient = (raw: string): { qty: string; name: string } => IngredientLine.of(raw).split();
 
@@ -57,5 +58,23 @@ describe('parseIngredient', () => {
 
   it('handles a long word after the number in English too', () => {
     expect(parseIngredient('2 tomatoes')).toEqual({ qty: '2', name: 'tomatoes' });
+  });
+});
+
+describe('IngredientLine text and unit reading', () => {
+  it('considers two lines that read the same equal', () => {
+    expect(IngredientLine.of('2 cups flour').equals(IngredientLine.of('2 cups flour'))).toBe(true);
+    expect(IngredientLine.of('2 cups flour').equals(IngredientLine.of('3 cups flour'))).toBe(false);
+  });
+
+  it('keeps the word the author wrote for a unit, and uses its own word once the unit changed', () => {
+    const line = IngredientLine.of('2 su bardağı un');
+
+    expect(line.unitText).toBe('su bardağı');
+    expect(line.inSystem(UnitSystem.Metric).unitText).toBe('g');
+  });
+
+  it('has no unit for a bare count or a line without an amount', () => {
+    expect([IngredientLine.of('3 eggs').unitText, IngredientLine.of('salt').unitText]).toEqual([null, null]);
   });
 });

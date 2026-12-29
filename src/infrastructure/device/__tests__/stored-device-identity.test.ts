@@ -103,4 +103,19 @@ describe('StoredDeviceIdentity', () => {
     expect((await identity.current()).ok).toBe(false);
     expect((await identity.current()).ok).toBe(true);
   });
+
+  it('answers the read failure and mints nothing when the store cannot be read', async () => {
+    const generate = makeIdGenerator();
+    const broken = {
+      isSecretStore: true as const,
+      getItem: (): Promise<Result<string | null, Failure>> => Promise.resolve(fail(new UnknownFailure('keychain locked'))),
+      setItem: (): Promise<Result<void, Failure>> => Promise.resolve(ok(undefined)),
+      removeItem: (): Promise<Result<void, Failure>> => Promise.resolve(ok(undefined)),
+    };
+
+    const result = await new StoredDeviceIdentity(broken, generate, DevicePlatform.Ios, null).current();
+
+    expect(result.ok).toBe(false);
+    expect(generate).not.toHaveBeenCalled();
+  });
 });

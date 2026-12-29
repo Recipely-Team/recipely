@@ -1,6 +1,7 @@
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
-import { renderComponent } from '@presentation/base/test-support/render-component';
+import { Text } from 'react-native';
+import { pressByLabel, pressByText, renderComponent, typeIntoLabel } from '@presentation/base/test-support/render-component';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import type { ApplicationStores } from '@application/di/application-stores';
@@ -53,5 +54,21 @@ describe('renderComponent — a component that registers an assistant action', (
     // Registered on the provider the caller supplied, not the harness default —
     // which is what keeps the suites that wrap their own provider working.
     await expect(inner.run(AssistantAction.Scroll, 'down')).resolves.toMatchObject({ ok: true });
+  });
+});
+
+describe('the press and type helpers', () => {
+  it('say which label was missing when nothing carries it', () => {
+    const { root } = renderComponent(<Text>Hello</Text>);
+
+    expect(() => pressByLabel(root, 'Nowhere')).toThrow('no pressable labelled Nowhere (#0)');
+    expect(() => typeIntoLabel(root, 'Nowhere', 'x')).toThrow('no input labelled Nowhere (#0)');
+  });
+
+  it('refuse to press text that is not inside a pressable', () => {
+    const { root } = renderComponent(<Text>Plain words</Text>);
+
+    expect(() => pressByText(root, 'Plain words')).toThrow('"Plain words" is not inside a pressable');
+    expect(() => pressByText(root, 'Absent')).toThrow('no text "Absent" (#0)');
   });
 });

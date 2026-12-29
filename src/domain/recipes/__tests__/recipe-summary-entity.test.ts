@@ -73,3 +73,23 @@ describe('RecipeSummaryEntity.isCurated', () => {
     expect(user.ok && user.value.isCurated).toBe(false);
   });
 });
+
+describe('RecipeSummaryEntity provenance and calories', () => {
+  it('carries its publication, origin, source platform and AI flag through to the card', () => {
+    const r = RecipeSummaryEntity.create({ ...validProps, isPublished: false, sourcePlatform: 'instagram' as never, aiWritten: true });
+
+    expect(r.ok && [r.value.isPublished, r.value.origin, r.value.sourcePlatform, r.value.aiWritten]).toEqual([false, RecipeOrigin.User, 'instagram', true]);
+  });
+
+  it('reads a recipe with no calorie figure as zero calories, and so not loggable', () => {
+    const r = RecipeSummaryEntity.create(validProps);
+
+    expect(r.ok && [r.value.caloriesPerServing, r.value.hasCalories]).toEqual([0, false]);
+  });
+
+  it('is loggable once it carries calories', () => {
+    const r = RecipeSummaryEntity.create({ ...validProps, caloriesPerServing: 320 });
+
+    expect(r.ok && [r.value.caloriesPerServing, r.value.hasCalories]).toEqual([320, true]);
+  });
+});

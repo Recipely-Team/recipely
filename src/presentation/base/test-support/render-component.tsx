@@ -10,6 +10,8 @@ import { freePremiumStore } from '@presentation/base/test-support/free-premium-s
 import { defaultChefStore } from '@presentation/base/test-support/default-chef-store';
 import { cookedPhotosStoreOf } from '@application/__fixtures__/cooked-photos-store-of';
 import { blocksStoreOf } from '@application/__fixtures__/blocks-store-of';
+import { householdStoreOf } from '@application/__fixtures__/household-store-of';
+import { recipeNoteStoreOf } from '@application/__fixtures__/recipe-note-store-of';
 import { gamesStoreOf } from '@presentation/base/test-support/games-store-of';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import { createStore as createVanillaStore } from 'zustand/vanilla';
@@ -37,12 +39,12 @@ if (typeof afterEach === 'function') {
   });
 }
 
-/** Fixed safe-area metrics so layout-dependent components render deterministically. */
 /** Viewport the harness pretends to render into — a 320×640 phone, the
  * narrowest layout the app supports, so a test that passes here passes wider. */
 const TEST_FRAME_WIDTH = 320;
 const TEST_FRAME_HEIGHT = 640;
 
+/** Fixed safe-area metrics so layout-dependent components render deterministically. */
 const SAFE_AREA_METRICS = {
   frame: {
     x: ValueConstants.zero,
@@ -84,7 +86,11 @@ export const renderComponent = (element: ReactElement, stores?: Partial<Applicat
     gamesStore: gamesStoreOf(),
     cookedPhotosStore: cookedPhotosStoreOf(),
     blocksStore: blocksStoreOf(),
+    householdStore: householdStoreOf(),
     authStore: authStoreOf(null),
+    // Every recipe surface reads the viewer's private note from these two; none is loaded or written here.
+    recipeDetailStore: createVanillaStore(() => ({ byId: {} })),
+    recipeNoteStore: recipeNoteStoreOf(),
     // Recipe cards name their cuisine through it; empty lists fall back to the raw value.
     taxonomyStore: createVanillaStore(() => ({ cuisines: [], categories: [] })),
     // A silent assistant: a speaking chef reads its voice level for lip-sync.
@@ -122,3 +128,55 @@ export const byRole = (root: ReactTestInstance, role: string): ReactTestInstance
 /** Every instance whose `testID` matches — for asserting presence/absence of a node. */
 export const allByTestId = (root: ReactTestInstance, testID: string): ReactTestInstance[] =>
   root.findAll((node: ReactTestInstance) => node.props['testID'] === testID);
+
+/** Whether `node` is the outermost element carrying `label` — wrappers pass the label down, so one control matches several nodes. */
+const isOutermostLabelled = (node: ReactTestInstance, label: string, handler: string): boolean => {
+  const carries = (candidate: ReactTestInstance | null): boolean =>
+    candidate !== null && (candidate.props['accessibilityLabel'] === label || candidate.props['label'] === label || candidate.props['placeholder'] === label) && typeof candidate.props[handler] === 'function';
+  return carries(node) && !carries(node.parent);
+};
+
+/** Presses the `nth` control labelled `label` (accessibility label or `label` prop); throws when absent. */
+export const pressByLabel = (root: ReactTestInstance, label: string, nth: number = ValueConstants.zero): void => {
+  const node = root.findAll((candidate: ReactTestInstance) => isOutermostLabelled(candidate, label, 'onPress'))[nth];
+  if (node === undefined) throw new Error(`no pressable labelled ${label} (#${nth})`);
+  act(() => (node.props['onPress'] as () => void)());
+};
+
+/** Types `text` into the `nth` input whose accessibility label or placeholder is `label`. */
+export const typeIntoLabel = (root: ReactTestInstance, label: string, text: string, nth: number = ValueConstants.zero): void => {
+  const node = root.findAll((candidate: ReactTestInstance) => isOutermostLabelled(candidate, label, 'onChangeText'))[nth];
+  if (node === undefined) throw new Error(`no input labelled ${label} (#${nth})`);
+  act(() => (node.props['onChangeText'] as (value: string) => void)(text));
+};
+
+/** The disabled flag of the control labelled `label`, read from its accessibility state. */
+export const isLabelDisabled = (root: ReactTestInstance, label: string): boolean => {
+  const node = root.find(
+    (candidate: ReactTestInstance) => candidate.props['accessibilityLabel'] === label && candidate.props['accessibilityState'] !== undefined,
+  );
+  return (node.props['accessibilityState'] as { disabled?: boolean }).disabled === true;
+};
+
+/**
+ * Resolves every function-valued `style` under `root` for the given press state
+ * and returns the results, so a test can assert what a pressed or hovered
+ * control looks like (and so those style branches are exercised).
+ */
+export const resolvePressStyles = (root: ReactTestInstance, state: { pressed?: boolean; hovered?: boolean }): unknown[] =>
+  root
+    .findAll((node: ReactTestInstance) => typeof node.props['style'] === 'function')
+    .map((node: ReactTestInstance) => (node.props['style'] as (s: typeof state) => unknown)(state));
+
+/** Presses the control whose visible text is `text`: the nearest pressable ancestor of that `<Text>`. */
+export const pressByText = (root: ReactTestInstance, text: string, nth: number = ValueConstants.zero): void => {
+  const label = root
+    .findAllByType('Text')
+    .filter((node: ReactTestInstance) => node.children.some((child) => child === text))[nth];
+  if (label === undefined) throw new Error(`no text "${text}" (#${nth})`);
+  let current: ReactTestInstance | null = label;
+  while (current !== null && typeof current.props['onPress'] !== 'function') current = current.parent;
+  if (current === null) throw new Error(`"${text}" is not inside a pressable`);
+  const target = current;
+  act(() => (target.props['onPress'] as () => void)());
+};

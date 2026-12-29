@@ -28,10 +28,13 @@ import type { UseSaveRecipeResult } from "@presentation/base/hooks/recipes/use-s
 import { renderComponent } from "@presentation/base/test-support/render-component";
 import type { ApplicationStores } from "@application/di/application-stores";
 import { StoresProvider } from "@presentation/bootstrap/stores-context";
+import { pinDate } from "@presentation/base/test-support/clock/pin-date";
 import { act } from "react-test-renderer";
 import { create } from "zustand";
 import type { SaveToStore } from "@application/collections/filing/save-to-store-contract";
 import { toastStore } from "@presentation/base/feedback/toast-store";
+
+pinDate();
 
 // ─── module mock — keep toast side-effects out of these unit tests ────────────
 jest.mock("@presentation/base/feedback/show-toast", () => ({

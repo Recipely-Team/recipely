@@ -1,3 +1,4 @@
+import { UnitSystem } from '@domain/recipes/ingredients/unit-system';
 import { Quantity } from '@domain/recipes/ingredients/quantity/quantity';
 import { MeasureUnit } from '@domain/recipes/ingredients/quantity/measure-unit';
 import { parseAmount } from '@domain/recipes/ingredients/quantity/parse-amount';
@@ -88,5 +89,31 @@ describe('formatAmount', () => {
 
   it('writes the decimal with the mark it is given', () => {
     expect(formatAmount(2.25, false, ',')).toBe('2,25');
+  });
+});
+
+describe('Quantity in the original system and as a label', () => {
+  it('stays as written when asked for the original system', () => {
+    const grams = quantity(500, MeasureUnit.Gram);
+
+    expect(grams.inSystem(UnitSystem.Original)).toBe(grams);
+  });
+
+  it('labels a unit with its own word when none was written, singular for one and plural for more', () => {
+    expect([quantity(1, MeasureUnit.Cup).unitLabel(), quantity(2, MeasureUnit.Cup).unitLabel()]).toEqual(['cup', 'cups']);
+  });
+
+  it('labels a bare count with nothing', () => {
+    expect(quantity(3).unitLabel()).toBe('');
+  });
+
+  it('writes a quantity as text with the unit the author used', () => {
+    expect(quantity(2, MeasureUnit.Cup).toText('.', 'su bardağı')).toBe('2 su bardağı');
+  });
+});
+
+describe('formatAmount near zero', () => {
+  it('writes an amount that rounds to nothing as a decimal rather than an empty fraction', () => {
+    expect(formatAmount(0.001, true, '.')).toBe('0');
   });
 });

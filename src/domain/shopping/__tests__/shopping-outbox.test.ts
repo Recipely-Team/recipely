@@ -22,3 +22,13 @@ describe('ShoppingOutbox', () => {
     expect(outbox.without('a').without('b').isEmpty()).toBe(true);
   });
 });
+
+describe('ShoppingOutbox equality', () => {
+  it('equals an outbox holding the same writes, and nothing else', () => {
+    const outbox = ShoppingOutbox.of([check('a', true)]);
+
+    expect(outbox.equals(ShoppingOutbox.of([check('a', true)]))).toBe(true);
+    expect(outbox.equals(ShoppingOutbox.of([check('a', false)]))).toBe(false);
+    expect(outbox.equals(ShoppingOutbox.empty())).toBe(false);
+  });
+});

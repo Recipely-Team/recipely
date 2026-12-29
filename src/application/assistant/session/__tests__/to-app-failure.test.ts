@@ -32,3 +32,11 @@ describe('toAppFailure', () => {
     );
   });
 });
+
+describe('toAppFailure for a refused credential', () => {
+  it('is a network failure that quotes why the session credential was refused', () => {
+    const failure = toAppFailure({ code: AssistantFailureCode.ConnectionRefused, detail: 'quota' });
+
+    expect([failure.code, failure.message]).toEqual([FailureCode.Network, DiagnosticMessage.assistant.connectionRefused('quota')]);
+  });
+});

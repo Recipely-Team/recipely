@@ -128,3 +128,29 @@ describe('NotificationEntity.isFailedImport', () => {
     expect(build({ type: 'follow', recipeId: null }).isFailedImport).toBe(false);
   });
 });
+
+describe('NotificationEntity.create', () => {
+  it.each(['', '   '])('returns ValidationFailure when the id is %j', (id) => {
+    const result = NotificationEntity.create(makeProps({ id }));
+
+    expect(result.ok).toBe(false);
+  });
+
+  it('exposes what it was built from', () => {
+    const entity = build({
+      message: 'Ayşe tarifini beğendi', sourcePlatform: null, sourceHandle: '@ayse', senderPhotoUrl: 'https://img/p.png', commentId: 'c1',
+    });
+
+    expect(entity).toMatchObject({
+      type: 'like', senderId: 'sender-1', senderDisplayName: 'Buse', senderPhotoUrl: 'https://img/p.png',
+      recipeId: 'recipe-1', recipeTitle: 'Panna Cotta', commentId: 'c1', message: 'Ayşe tarifini beğendi',
+      sourcePlatform: null, sourceHandle: '@ayse', read: false,
+    });
+    expect(entity.createdAt).toEqual(new Date('2026-06-01T12:00:00.000Z'));
+  });
+
+  it('has no creator platform unless one was given', () => {
+    expect(build().creatorPlatform).toBeNull();
+    expect(build({ creatorPlatform: 'instagram' }).creatorPlatform).toBe('instagram');
+  });
+});

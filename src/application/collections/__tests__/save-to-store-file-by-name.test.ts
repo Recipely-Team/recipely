@@ -1,5 +1,5 @@
 import { CancelledFailure, NetworkFailure, ValidationFailure } from '@core/failure';
-import { fail } from '@core/result/result-helpers';
+import { fail, ok } from '@core/result/result-helpers';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { configureSaveToStore } from '@application/collections/filing/save-to-store';
@@ -109,6 +109,19 @@ describe('save to store — filing by name', () => {
       repo.listChoices.mockImplementationOnce(firstPage).mockResolvedValueOnce(fail(offline));
       expect(await store.getState().fileByName('r-1', 'Tacos')).toEqual(fail(offline));
       expect(repo.create).not.toHaveBeenCalled();
+    });
+
+    it('stops reading when the server keeps promising more but sends an empty page, and creates the name', async () => {
+      const { repo, store } = setup(many(), []);
+      const firstPage = repo.listChoices.getMockImplementation()!;
+      repo.listChoices
+        .mockImplementationOnce(firstPage)
+        .mockResolvedValueOnce(ok({ items: [], total: 99, page: 2, pageSize: 20, hasMore: true }));
+
+      const result = await store.getState().fileByName('r-1', 'Nowhere');
+
+      expect(result.ok && result.value.wasCreated).toBe(true);
+      expect(repo.listChoices).toHaveBeenCalledTimes(2);
     });
 
     // Review finding: with the open sheet's own scroll loading page two, the search saw no new page and created.

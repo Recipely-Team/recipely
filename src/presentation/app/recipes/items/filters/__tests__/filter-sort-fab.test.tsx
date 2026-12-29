@@ -145,3 +145,49 @@ describe('FilterSortFab', () => {
     expect(labelWrapper(root)['marginLeft']).toBeGreaterThan(0);
   });
 });
+
+describe('FilterSortFab — morphing with the scroll', () => {
+  /** The FAB's animated container and label looks once measured, at a scroll offset past the header. */
+  const morphed = (scroll: number, reduceMotion: boolean): { container: Record<string, unknown>; label: Record<string, unknown> } => {
+    const Probe = (): React.JSX.Element => {
+      const scrollY = useSharedValue(scroll);
+      return <FilterSortFab scrollY={scrollY} reduceMotion={reduceMotion} activeCount={0} onPress={jest.fn()} />;
+    };
+    const { root } = renderComponent(<Probe />);
+    const measure = (node: ReturnType<typeof root.find>, width: number): void => {
+      act(() => void (node.props['onLayout'] as (e: unknown) => void)({ nativeEvent: { layout: { width } } }));
+    };
+    measure(root.find((n) => n.props['accessibilityRole'] === 'button' && typeof n.props['onLayout'] === 'function'), 160);
+    measure(root.find((n) => n.props['numberOfLines'] === 1 && typeof n.props['onLayout'] === 'function'), 100);
+    const container = root.findAll((n) => 'borderColor' in flattenStyle(n.props['style']) && 'bottom' in flattenStyle(n.props['style']))[0];
+    return { container: flattenStyle(container?.props['style']), label: labelWrapper(root) };
+  };
+
+  it('keeps a full label at rest and leaves it once the list scrolls well past the header', () => {
+    const rest = morphed(0, false);
+    const scrolled = morphed(10_000, false);
+
+    expect(rest.label['opacity']).toBe(1);
+    expect(JSON.stringify(scrolled.label)).not.toBe(JSON.stringify(rest.label));
+  });
+
+  it('stays extended however far the list scrolls when motion is reduced', () => {
+    const rest = morphed(0, true);
+    const scrolled = morphed(10_000, true);
+
+    expect(JSON.stringify(scrolled)).toBe(JSON.stringify(rest));
+    expect(scrolled.label['opacity']).toBe(1);
+  });
+
+  it('ignores a later measure that is narrower than the widest seen, and dims while pressed', () => {
+    const { root } = renderFab({ activeCount: 0, reduceMotion: false });
+    const pressable = root.find((n) => n.props['accessibilityRole'] === 'button' && typeof n.props['onLayout'] === 'function');
+
+    act(() => void (pressable.props['onLayout'] as (e: unknown) => void)({ nativeEvent: { layout: { width: 200 } } }));
+    act(() => void (pressable.props['onLayout'] as (e: unknown) => void)({ nativeEvent: { layout: { width: 120 } } }));
+
+    const style = pressable.props['style'] as (state: { pressed: boolean }) => unknown;
+    expect(JSON.stringify(style({ pressed: true }))).not.toBe(JSON.stringify(style({ pressed: false })));
+  });
+});
+

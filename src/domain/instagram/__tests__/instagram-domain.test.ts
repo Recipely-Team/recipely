@@ -58,3 +58,11 @@ describe('the Instagram return link', () => {
     expect(readInstagramReturn(readReturnQuery('x://y')).kind).toBe(InstagramReturnKind.Failed);
   });
 });
+
+describe('DmKeywords.of with unusable words', () => {
+  it('drops a blank or too-long word and keeps the rest, in order', () => {
+    const keywords = DmKeywords.of(['tarif', '   ', 'x'.repeat(41), 'LINK']);
+
+    expect(keywords.value).toEqual(['tarif', 'link']);
+  });
+});

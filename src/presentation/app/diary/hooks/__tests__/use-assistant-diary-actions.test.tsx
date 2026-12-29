@@ -30,6 +30,9 @@ import { renderComponent } from '@presentation/base/test-support/render-componen
 import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/diary-arg-error';
 import { useAssistantDiaryActions } from '@presentation/app/diary/hooks/use-assistant-diary-actions';
 import type { UseDiarySheetsResult } from '@presentation/app/diary/model/use-diary-sheets-result';
+import { pinDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const hit = (id: string, name: string, calories: number): RecipeFoodHit =>
   RecipeFoodHit.of({ id, name, imageUrl: null, perServing: nutrientsOf({ calories, protein: 20 }), isDraft: false });

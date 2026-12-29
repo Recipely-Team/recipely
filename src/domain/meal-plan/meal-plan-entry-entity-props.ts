@@ -14,4 +14,6 @@ export interface MealPlanEntryEntityProps {
   /** The diary entry "mark as eaten" wrote; null while not eaten. */
   foodLogEntryId: string | null;
   recipe: PlannedRecipe;
+  /** Who planned it; absent from a server older than households. */
+  addedBy?: string;
 }

@@ -23,6 +23,9 @@ import { UserEntity } from '@domain/auth/user-entity';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 import { useRecipeDetailAssistant } from '@presentation/app/recipes/[recipeId]/hooks/use-recipe-detail-assistant';
 import type { UseRecipeDetailResult } from '@presentation/app/recipes/[recipeId]/model/use-recipe-detail-result';
+import { pinDate, pinnedNow, restorePinnedDate } from '@presentation/base/test-support/clock/pin-date';
+
+pinDate();
 
 const scrollViewRef = { current: null };
 
@@ -139,7 +142,7 @@ describe('useRecipeDetailAssistant', () => {
   // Render storm: the hook read the cook timer through `useRecipeTimer`, which subscribes to the
   // one-second tick, so the WHOLE detail screen re-rendered every second while the timer ran.
   it('does not re-render the detail screen every second while its cook timer runs', () => {
-    jest.useFakeTimers();
+    jest.useFakeTimers({ now: pinnedNow() });
     try {
       const minuteMs = 60_000;
       timerStore.setState({
@@ -166,7 +169,7 @@ describe('useRecipeDetailAssistant', () => {
       expect(view.renders).toBe(rendersAfterMount);
     } finally {
       timerStore.setState({ timers: {} });
-      jest.useRealTimers();
+      restorePinnedDate();
     }
   });
 

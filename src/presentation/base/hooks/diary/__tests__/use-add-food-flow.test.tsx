@@ -8,6 +8,11 @@ import { foodLogEntryOf } from '@domain/diary/__fixtures__/food-log-entry-of';
 import { nutrientsOf } from '@domain/diary/__fixtures__/nutrients-of';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent } from '@presentation/base/test-support/render-component';
+import { renderHookIn } from '@presentation/base/test-support/render-hook';
+import { LoggableProduct } from '@domain/diary/foods/loggable-product';
+import { FoodQuantity } from '@domain/diary/foods/units/food-quantity';
+import { RecentFoodKind } from '@domain/diary/foods/search/recent-food-kind';
+import { AddFoodStep } from '@presentation/base/widgets/diary/add-food/state/add-food-step';
 import { showErrorToast, showSuccessToast, showWarningToast } from '@presentation/base/feedback/show-toast';
 import { useAddFoodFlow } from '@presentation/base/hooks/diary/use-add-food-flow';
 import { AddFoodRequestKind } from '@presentation/base/widgets/diary/add-food/request/add-food-request-kind';
@@ -44,13 +49,7 @@ const ayranDetail = () =>
     ],
   });
 
-const setup = (request: AddFoodRequestType, onOpenDiary?: () => void, detail = ayranDetail()) => {
-  const actions = {
-    addEntry: jest.fn().mockResolvedValue(ok(foodLogEntryOf())),
-    updateEntry: jest.fn().mockResolvedValue(ok(foodLogEntryOf())),
-    deleteEntry: jest.fn().mockResolvedValue(ok(undefined)),
-  };
-  const diaryStore = { getState: () => actions };
+const catalog = (detail = ayranDetail()) => {
   const repo = fakeFoodCatalogRepository();
   repo.getProduct.mockResolvedValue(detail);
   const foodCatalogStore = configureFoodCatalogStore({
@@ -59,6 +58,17 @@ const setup = (request: AddFoodRequestType, onOpenDiary?: () => void, detail = a
     listRecent: new ListRecentFoodPageUseCase(repo),
     loadDetail: new LoadFoodDetailUseCase(repo),
   });
+  return { repo, foodCatalogStore };
+};
+
+const setup = (request: AddFoodRequestType, onOpenDiary?: () => void, detail = ayranDetail()) => {
+  const actions = {
+    addEntry: jest.fn().mockResolvedValue(ok(foodLogEntryOf())),
+    updateEntry: jest.fn().mockResolvedValue(ok(foodLogEntryOf())),
+    deleteEntry: jest.fn().mockResolvedValue(ok(undefined)),
+  };
+  const diaryStore = { getState: () => actions };
+  const { repo, foodCatalogStore } = catalog(detail);
   const onClose = jest.fn();
   const flow: { current: AddFoodFlow | null } = { current: null };
   const Probe = (): null => {
@@ -70,7 +80,7 @@ const setup = (request: AddFoodRequestType, onOpenDiary?: () => void, detail = a
     if (flow.current === null) throw new Error('not rendered');
     return flow.current;
   };
-  return { actions, onClose, get };
+  return { actions, onClose, get, repo };
 };
 
 describe('useAddFoodFlow', () => {
@@ -212,5 +222,135 @@ describe('useAddFoodFlow', () => {
     await act(async () => get().remove());
     expect(onClose).toHaveBeenCalled();
     expect(actions.deleteEntry).toHaveBeenCalledWith(entry);
+  });
+
+  describe('navigation between the steps', () => {
+    it('opens a recipe from the pick list on its detail step and steps servings down but never below the minimum', () => {
+      const { get } = setup({ kind: AddFoodRequestKind.Pick, date, meal: null });
+      expect(get().step).toBe(AddFoodStep.Pick);
+      act(() => get().choose(food));
+      act(() => get().increment());
+      act(() => get().decrement());
+      expect([get().step, get().canGoBack, get().food?.name, get().servings.value]).toEqual([AddFoodStep.Detail, true, 'Menemen', 1]);
+      act(() => get().decrement());
+      act(() => get().decrement());
+      expect(get().servings.value).toBeGreaterThan(0);
+    });
+
+    it('back returns to the pick list and closes the opened product', async () => {
+      const { get } = setup({ kind: AddFoodRequestKind.Pick, date, meal: null });
+      await act(async () => get().chooseProduct(productOf({ foodVariantId: 'v1' })));
+      expect(get().step).toBe(AddFoodStep.Product);
+      act(() => get().back());
+      expect([get().step, get().canGoBack, get().product]).toEqual([AddFoodStep.Pick, false, null]);
+    });
+
+    it('re-logging a recent recipe opens its detail at one serving', () => {
+      const { get } = setup({ kind: AddFoodRequestKind.Pick, date, meal: null });
+      act(() => get().chooseRecent({ kind: RecentFoodKind.Food, key: 'k1', food }));
+      expect([get().step, get().food?.name, get().servings.value]).toEqual([AddFoodStep.Detail, 'Menemen', 1]);
+    });
+
+    it('re-logging a recent product opens it at the unit and amount it was logged in, and the stepper steps down', () => {
+      const { get } = setup({ kind: AddFoodRequestKind.Pick, date, meal: null });
+      const logged = LoggableProduct.fromLogged(
+        'Ayran',
+        { source: 'curated', foodVariantId: 'v1', offBarcode: null, unitKey: 'glass', unitAmount: 200 },
+        nutrientsOf({ calories: 76 }),
+      );
+      const quantity = FoodQuantity.of({ key: 'glass', amount: 200 }, 2);
+      act(() => get().chooseRecent({ kind: RecentFoodKind.Product, key: 'k2', product: logged, quantity }));
+      expect(get().step).toBe(AddFoodStep.Product);
+      const amountOf = () => {
+        const model = get().product;
+        return model?.status === StoreStatus.Loaded ? model.quantity.value : null;
+      };
+      expect(amountOf()).toBe(2);
+      act(() => get().incrementAmount());
+      expect(amountOf()).toBe(2.5);
+      act(() => get().decrementAmount());
+      expect(amountOf()).toBe(2);
+    });
+
+    it('retryProduct fetches the listed product again after a failed load', async () => {
+      const { repo, get } = setup({ kind: AddFoodRequestKind.Pick, date, meal: null });
+      repo.getProduct.mockResolvedValueOnce(fail(new NetworkFailure('offline')));
+      await act(async () => get().chooseProduct(productOf({ foodVariantId: 'v1' })));
+      const callsBefore = repo.getProduct.mock.calls.length;
+      await act(async () => get().retryProduct());
+      expect(repo.getProduct.mock.calls.length).toBe(callsBefore + 1);
+    });
+
+    it('retryProduct does nothing on a step that has no product to fetch', async () => {
+      const { repo, get } = setup({ kind: AddFoodRequestKind.Pick, date, meal: null });
+      await act(async () => get().retryProduct());
+      expect(repo.getProduct).not.toHaveBeenCalled();
+    });
+
+    it('submit on the pick step writes nothing', async () => {
+      const { actions, onClose, get } = setup({ kind: AddFoodRequestKind.Pick, date, meal: null });
+      await act(async () => get().submit());
+      expect(actions.addEntry).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it('submitQuickAdd logs one serving on the sheet’s day in the chosen meal', async () => {
+      const { actions, get } = setup({ kind: AddFoodRequestKind.Pick, date, meal: null });
+      await act(async () => get().submitQuickAdd(food, MealSlot.Snacks));
+      const entry = actions.addEntry.mock.calls[0][0];
+      expect([entry.date.value, entry.meal, entry.servings]).toEqual(['2026-09-29', MealSlot.Snacks, 1]);
+    });
+
+    it('setUnit, setVariant and the amount steppers ignore a flow that is not on the product step', () => {
+      const { get } = setup({ kind: AddFoodRequestKind.Food, date, meal: null, food });
+      act(() => {
+        get().setVariant(1);
+        get().setUnit({ key: 'ml', amount: 1 });
+        get().incrementAmount();
+      });
+      expect([get().step, get().servings.value]).toEqual([AddFoodStep.Detail, 1]);
+    });
+
+    it('a new request replaces the sheet state, and a null request keeps what was on screen for the exit animation', () => {
+      const other = LoggableFood.of({ name: 'Çorba', perServing: nutrientsOf({ calories: 120 }), recipeId: 'r2', imageUrl: null });
+      let request: AddFoodRequestType | null = null;
+      const actions = { addEntry: jest.fn(), updateEntry: jest.fn(), deleteEntry: jest.fn() };
+      const { foodCatalogStore } = catalog();
+      const handle = renderHookIn(() => useAddFoodFlow(request, jest.fn(), undefined), {
+        diaryStore: { getState: () => actions },
+        foodCatalogStore,
+      } as unknown as Partial<ApplicationStores>);
+      expect(handle.current.food).toBeNull();
+      request = { kind: AddFoodRequestKind.Food, date, meal: null, food };
+      handle.rerender();
+      expect(handle.current.food?.name).toBe('Menemen');
+      request = null;
+      handle.rerender();
+      expect(handle.current.food?.name).toBe('Menemen');
+      request = { kind: AddFoodRequestKind.Food, date, meal: null, food: other };
+      handle.rerender();
+      expect(handle.current.food?.name).toBe('Çorba');
+    });
+
+    it('ignores every action while the sheet has never been opened', () => {
+      const { foodCatalogStore } = catalog();
+      const handle = renderHookIn(() => useAddFoodFlow(null, jest.fn(), undefined), { foodCatalogStore } as unknown as Partial<ApplicationStores>);
+      act(() => handle.current.choose(food));
+      expect([handle.current.step, handle.current.food]).toEqual([AddFoodStep.Pick, null]);
+    });
+
+    it('the servings stepper does nothing on the pick step', () => {
+      const { get } = setup({ kind: AddFoodRequestKind.Pick, date, meal: null });
+      act(() => get().increment());
+      expect(get().servings.value).toBe(1);
+    });
+
+    it('picking a variant index the product lacks drops the stepped amount instead of crashing', async () => {
+      const { get } = setup({ kind: AddFoodRequestKind.Pick, date, meal: MealSlot.Lunch });
+      await act(async () => get().chooseProduct(productOf({ foodVariantId: 'v1' })));
+      act(() => get().incrementAmount());
+      act(() => get().setVariant(9));
+      expect(get().step).toBe(AddFoodStep.Product);
+    });
   });
 });

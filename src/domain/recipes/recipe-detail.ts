@@ -1,7 +1,7 @@
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 
 /**
- * A recipe as one viewer opened it: the aggregate plus whether that viewer liked it.
+ * A recipe as one viewer opened it: the aggregate, whether that viewer liked it, and their own note.
  *
  * @remarks
  * - **Viewer-relative data stays out of the entity** (rule 19): the same recipe is liked by
@@ -10,4 +10,6 @@ import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 export interface RecipeDetail {
   readonly recipe: RecipeEntity;
   readonly likedByMe: boolean;
+  /** The viewer's private note; absent when they wrote none. */
+  readonly myNote?: string;
 }

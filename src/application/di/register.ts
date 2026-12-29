@@ -6,6 +6,7 @@ import { registerDrafts } from '@application/di/features/register-drafts';
 import { registerDiary } from '@application/di/features/register-diary';
 import { registerInstagram } from '@application/di/features/register-instagram';
 import { registerComments } from '@application/di/features/community/register-comments';
+import { registerHousehold } from '@application/di/features/community/register-household';
 import { registerBlocks } from '@application/di/features/community/register-blocks';
 import { registerCollections } from '@application/di/features/register-collections';
 import { registerCookedPhotos } from '@application/di/features/community/register-cooked-photos';
@@ -26,6 +27,7 @@ import type { FeatureFlagResolver } from '@application/config/feature-flag-resol
 import { registerPremium } from '@application/di/features/register-premium';
 import { registerChef } from '@application/di/features/register-chef';
 import { registerCreators } from '@application/di/features/register-creators';
+import { registerListSearch } from '@application/di/features/register-list-search';
 import { registerAssistant } from '@application/di/features/register-assistant';
 import { registerAuth } from '@application/di/features/register-auth';
 import { createClearSessionCaches } from '@application/di/create-clear-session-caches';
@@ -63,8 +65,10 @@ export const registerApplication = (container: Container): ApplicationStores => 
   const premium = registerPremium(container);
   const chef = registerChef(container);
   const creators = registerCreators(container);
+  const household = registerHousehold(container, { ...shopping, ...mealPlan });
   const blocks = registerBlocks(container, { ...comments, ...cookedPhotos, ...creators });
   const collections = registerCollections(container, recipes);
+  const listSearch = registerListSearch(container, recipes);
   const assistant = registerAssistant(container);
   const features = {
     ...assistant,
@@ -74,7 +78,9 @@ export const registerApplication = (container: Container): ApplicationStores => 
     ...comments,
     ...cookedPhotos,
     ...blocks,
+    ...household,
     ...collections,
+    ...listSearch,
     ...misc,
     ...shopping,
     ...mealPlan,

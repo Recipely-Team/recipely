@@ -97,4 +97,14 @@ describe('InstagramRepository', () => {
       ['m2', 'IMAGE', null],
     ]);
   });
+
+  it('reads one rule by id, with the recipe it posts', async () => {
+    const firstRule = InstagramWireSamples.rulesPage.replace(/^[^[]*\[/, '').replace(/\][^\]]*$/, '');
+    const { http, calls } = answering(json(firstRule));
+
+    const result = await new InstagramRepository(http).getRule('r1');
+
+    expect(calls[0]).toMatchObject({ method: 'GET', url: '/me/instagram/rules/r1' });
+    expect(result.ok && [result.value.id, result.value.recipe?.name, result.value.keywords]).toEqual(['r1', 'Menemen', ['tarif', 'recipe']]);
+  });
 });

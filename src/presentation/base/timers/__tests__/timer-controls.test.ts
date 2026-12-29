@@ -12,6 +12,7 @@ import { container } from '@core/di/container';
 import { TOKENS } from '@application/di/tokens';
 import { FakeKeyValueStore } from '@application/__fixtures__/fake-key-value-store';
 import { FakeNotificationService } from '@application/__fixtures__/fake-notification-service';
+import { pinClock } from '@core/__fixtures__/pin-clock';
 import { timerStore } from '@application/timers/timer-store';
 import {
   startTimer,
@@ -30,7 +31,10 @@ import { t } from '@presentation/i18n';
 const fakeKvStore = new FakeKeyValueStore();
 const notificationService = new FakeNotificationService();
 
+const NOW = new Date('2026-06-15T12:00:00.000Z');
+
 const resetAll = (): void => {
+  pinClock(NOW);
   container.register(TOKENS.KeyValueStore, () => fakeKvStore);
   container.register(TOKENS.NotificationService, () => notificationService);
   timerStore.setState({ timers: {}, hydrated: false });
@@ -45,10 +49,14 @@ const resetAll = (): void => {
 
 describe('timer-controls', () => {
   beforeEach(resetAll);
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+  });
 
   describe('startTimer', () => {
     it('adds entry with all notification ids and a future endTimeMs', async () => {
-      const before = Date.now();
+      const before = NOW.getTime();
       await startTimer('r1:prep', 'r1', 'Pasta', 5);
 
       const entry = timerStore.getState().timers['r1:prep'];
@@ -77,13 +85,9 @@ describe('timer-controls', () => {
     });
 
     it('keeps the 5-minute heads-up on a 10-minute timer when the clock moves during start', async () => {
-      let clock = Date.now();
-      const tick = jest.spyOn(Date, 'now').mockImplementation(() => (clock += 1));
-      try {
-        await startTimer('r1:cook', 'r1', 'Pasta', 10);
-      } finally {
-        tick.mockRestore();
-      }
+      let clock = NOW.getTime();
+      jest.spyOn(Date, 'now').mockImplementation(() => (clock += 1));
+      await startTimer('r1:cook', 'r1', 'Pasta', 10);
       expect(notificationService.warningCalls[0]?.map((a) => a.body)).toEqual([
         t().timer.minutesLeft.replace('{n}', '5'),
         t().timer.oneMinuteLeft,
@@ -178,13 +182,26 @@ describe('timer-controls', () => {
     it('resumes a paused timer with a fresh endTimeMs and new notification ids', async () => {
       await startTimer('r1:prep', 'r1', 'Pasta', 5);
       await pauseTimer('r1:prep');
-      const before = Date.now();
+      const before = NOW.getTime();
       await resumeTimer('r1:prep');
 
       const entry = timerStore.getState().timers['r1:prep'];
       expect(entry?.isPaused).toBe(false);
       expect(entry?.endTimeMs).toBeGreaterThanOrEqual(before);
       expect(entry?.completionNotifIds).toEqual(['notif-1', 'notif-2', 'notif-3']);
+    });
+
+    it('does not bring a timer back that was dismissed while its alarms were being rescheduled', async () => {
+      await startTimer('r1:prep', 'r1', 'Pasta', 5);
+      await pauseTimer('r1:prep');
+      jest.spyOn(notificationService, 'scheduleTimerComplete').mockImplementation(async () => {
+        timerStore.setState({ timers: {} });
+        return ['late-1'];
+      });
+
+      await resumeTimer('r1:prep');
+
+      expect(timerStore.getState().timers['r1:prep']).toBeUndefined();
     });
 
     it('is a no-op when the timer is not paused', async () => {
@@ -270,7 +287,7 @@ describe('timer-controls', () => {
         recipeId: 'r1',
         recipeName: 'Pasta',
         durationSeconds: 1200,
-        endTimeMs: Date.now() + 1_200_000,
+        endTimeMs: NOW.getTime() + 1_200_000,
         isPaused: false,
         remainingMsOnPause: 0,
         completionNotifIds: [],

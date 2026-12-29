@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Lets the card be a Live Update on Android 16. Not a runtime permission. -->
+  <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+  <application>
+    <receiver android:name=".CookingStepReceiver" android:exported="false" />
+    <receiver android:name=".CookingTimerReceiver" android:exported="false" />
+  </application>
+</manifest>

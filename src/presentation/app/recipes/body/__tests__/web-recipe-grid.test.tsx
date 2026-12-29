@@ -15,11 +15,14 @@ import {
   renderComponent,
   textContent,
   allByTestId,
+  pressByLabel,
 } from '@presentation/base/test-support/render-component';
 import type { RenderResult } from '@presentation/base/test-support/render-result';
 import { WebRecipeGrid } from '@presentation/app/recipes/body/web-recipe-grid';
 import type { WebRecipeGridProps } from '@presentation/app/recipes/body/web-recipe-grid';
 import { t } from '@presentation/i18n';
+import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
+import { recipeSummaryOf as recipeOf } from '@application/__fixtures__/recipe-summary-of';
 
 jest.mock('@expo/vector-icons/Ionicons', () => {
   const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
@@ -38,6 +41,11 @@ jest.mock('@expo/vector-icons/MaterialCommunityIcons', () => {
 jest.mock('@presentation/base/widgets/cards/skeleton-card', () => {
   const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
   return { SkeletonCard: (): React.JSX.Element => <Text>skeleton-card</Text> };
+});
+
+jest.mock('@presentation/base/widgets/cards/web-recipe-list-item', () => {
+  const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { WebRecipeListItem: ({ recipe }: { recipe: { name: string } }): React.JSX.Element => <Text>{`card:${recipe.name}`}</Text> };
 });
 
 const baseProps: WebRecipeGridProps = {
@@ -115,3 +123,59 @@ describe('WebRecipeGrid — the recipe count', () => {
     expect(textContent(root).some((line) => line.includes('48'))).toBe(true);
   });
 });
+
+describe('WebRecipeGrid — what the heading says', () => {
+  it.each([
+    ['searching', { isSearching: true }, t().recipes.webSearchResults],
+    ['filtered to a cuisine', { activeCuisineLabel: 'Turkish' }, t().recipes.webCuisineRecipes.replace('{cuisine}', 'Turkish')],
+    ['unfiltered', {}, t().recipes.webAllRecipes],
+  ])('is titled for the view when %s', (_name, overrides, title) => {
+    expect(textContent(renderGrid(overrides).root)).toContain(title);
+  });
+
+  it('puts the search above the cuisine when both apply', () => {
+    const texts = textContent(renderGrid({ isSearching: true, activeCuisineLabel: 'Turkish' }).root);
+
+    expect(texts).toContain(t().recipes.webSearchResults);
+    expect(texts).not.toContain(t().recipes.webCuisineRecipes.replace('{cuisine}', 'Turkish'));
+  });
+});
+
+describe('WebRecipeGrid — controls', () => {
+  it('filters by difficulty from the segmented control, "All" clearing it', () => {
+    const onDifficultyChange = jest.fn();
+    const { root } = renderGrid({ onDifficultyChange, activeDifficulty: 'EASY' as WebRecipeGridProps['activeDifficulty'] });
+
+    pressByLabel(root, t().recipes.difficultyAll);
+    pressByLabel(root, difficultyLabel(t(), 'MEDIUM'));
+
+    expect(onDifficultyChange).toHaveBeenNthCalledWith(1, null);
+    expect(onDifficultyChange).toHaveBeenNthCalledWith(2, 'MEDIUM');
+  });
+
+  it('shows how many filters are on the filter button, and none when there are none', () => {
+    const none = textContent(renderGrid({ activeFilterCount: 0 }).root);
+    const some = textContent(renderGrid({ activeFilterCount: 3 }).root);
+
+    expect(none).not.toContain('3');
+    expect(some).toContain('3');
+  });
+
+  it('opens the filter sheet', () => {
+    const onOpenFilter = jest.fn();
+    const { root } = renderGrid({ onOpenFilter });
+
+    pressByLabel(root, t().recipes.filter);
+
+    expect(onOpenFilter).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('WebRecipeGrid — the cards', () => {
+  it.each([[1], [3]])('draws every recipe in a %i-column grid', (gridColumns) => {
+    const { root } = renderGrid({ recipes: [recipeOf('a'), recipeOf('b')], gridColumns });
+
+    expect(textContent(root)).toEqual(expect.arrayContaining(['card:Recipe a', 'card:Recipe b']));
+  });
+});
+

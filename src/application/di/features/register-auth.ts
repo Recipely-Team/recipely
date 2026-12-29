@@ -20,6 +20,7 @@ import { UploadAvatarUseCase } from '@application/auth/profile/upload-avatar-use
 import { UpdateProfileUseCase } from '@application/auth/profile/update-profile-use-case';
 import { DeleteAccountUseCase } from '@application/auth/session/delete-account-use-case';
 import { configureAuthStore } from '@application/auth/auth-store';
+import { dietStore } from '@application/diet/diet-store';
 import type { DeviceIdentityInterface } from '@domain/device/device-identity-interface';
 import type { DeviceRepositoryInterface } from '@domain/device/device-repository-interface';
 import { RecordDeviceUseCase } from '@application/device/record-device-use-case';
@@ -71,6 +72,7 @@ export const registerAuth = (
     loadFavorites: loadFavoritesUseCase,
     savedRecipesStore,
     clearSessionCaches,
+    onAccountDeleted: (userId) => void dietStore.getState().forget(userId),
     onSessionRestored: recordDeviceOnSessionRestore(recordDevice),
   });
 };

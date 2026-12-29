@@ -113,29 +113,19 @@ export const useAssistantRecipeActions = (deps: AssistantRecipeActionsDeps): voi
   const { favoritesStore, savedRecipesStore, likesStore } = useStores();
   const userId = useSignedInUserId();
   const addFavorite = useStore(favoritesStore, (s) => s.addFavorite);
-  const removeFavorite = useStore(favoritesStore, (s) => s.removeFavorite);
   const setLikedInStore = useStore(likesStore, (s) => s.setLiked);
   const isSaved = useStore(savedRecipesStore, (s) => s.savedIds.has(recipeId));
   const savedListState = useStore(savedRecipesStore, (s) => s.saved);
   const likeState = useStore(likesStore, (s) => s.byRecipe[recipeId]);
 
-  const setSaved = useCallback(
-    async (isWanted: boolean): Promise<AssistantActionResultType> => {
-      if (userId === null) return { ok: false, error: AssistantActionError.SignedOut };
-      if (isSaved === isWanted) {
-        // An unloaded saved set reads every recipe as not saved; only unsave needs it loaded.
-        if (!isWanted && savedListState.status !== StoreStatus.Loaded) {
-          return { ok: false, error: AssistantActionError.NotReady };
-        }
-        return { ok: true, title: recipeName };
-      }
+  const save = useCallback(async (): Promise<AssistantActionResultType> => {
+    if (userId === null) return { ok: false, error: AssistantActionError.SignedOut };
+    if (isSaved) return { ok: true, title: recipeName };
 
-      // The assistant must not announce a save that failed.
-      const failure = isWanted ? await addFavorite(recipeId) : await removeFavorite(recipeId);
-      return failure === null ? { ok: true, title: recipeName } : { ok: false, error: AssistantActionError.Failed };
-    },
-    [userId, isSaved, savedListState, recipeId, recipeName, addFavorite, removeFavorite],
-  );
+    // The assistant must not announce a save that failed.
+    const failure = await addFavorite(recipeId);
+    return failure === null ? { ok: true, title: recipeName } : { ok: false, error: AssistantActionError.Failed };
+  }, [userId, isSaved, recipeId, recipeName, addFavorite]);
 
   const setLiked = useCallback(
     async (isWanted: boolean): Promise<AssistantActionResultType> => {
@@ -169,7 +159,7 @@ export const useAssistantRecipeActions = (deps: AssistantRecipeActionsDeps): voi
     ]),
   );
 
-  useAssistantAction(AssistantAction.Save, useCallback(() => setSaved(true), [setSaved]));
+  useAssistantAction(AssistantAction.Save, save);
   useAssistantAction(
     AssistantAction.Unsave,
     useCallback(async (): Promise<AssistantActionResultType> => {

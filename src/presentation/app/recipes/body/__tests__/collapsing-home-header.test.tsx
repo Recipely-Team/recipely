@@ -162,3 +162,31 @@ describe('CollapsingHomeHeader', () => {
     expect(onSearchChange).toHaveBeenCalledWith('soup');
   });
 });
+
+describe('CollapsingHomeHeader — scroll-driven motion', () => {
+  /** Every distinct animated look the band's parts take at the given scroll position and hide offset. */
+  const looksAt = (options: { reduceMotion: boolean; scroll: number; hiddenBy: number }): string => {
+    const Probe = (): React.JSX.Element => {
+      const scrollY = useSharedValue(options.scroll);
+      const headerTranslateY = useSharedValue(options.hiddenBy);
+      return <CollapsingHomeHeader scrollY={scrollY} headerTranslateY={headerTranslateY} reduceMotion={options.reduceMotion} searchValue="" onSearchChange={jest.fn()} />;
+    };
+    const { root } = renderComponent(<Probe />);
+    return JSON.stringify(root.findAll((n) => n.props['style'] !== undefined).map((n) => flattenStyle(n.props['style'])['transform'] ?? flattenStyle(n.props['style'])['opacity']));
+  };
+
+  it('slides, shrinks and fades as the list scrolls and the band hides', () => {
+    const atRest = looksAt({ reduceMotion: false, scroll: 0, hiddenBy: 0 });
+    const scrolled = looksAt({ reduceMotion: false, scroll: 1000, hiddenBy: -120 });
+
+    expect(scrolled).not.toBe(atRest);
+  });
+
+  it('stays at rest geometry however far the list scrolls when motion is reduced', () => {
+    const atRest = looksAt({ reduceMotion: true, scroll: 0, hiddenBy: 0 });
+    const scrolled = looksAt({ reduceMotion: true, scroll: 1000, hiddenBy: -120 });
+
+    expect(scrolled).toBe(atRest);
+  });
+});
+

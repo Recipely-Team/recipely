@@ -1,4 +1,5 @@
-import { ok } from '@core/result/result-helpers';
+import { fail, ok } from '@core/result/result-helpers';
+import { NetworkFailure } from '@core/failure';
 import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 import { ShoppingOutbox } from '@domain/shopping/outbox/shopping-outbox';
 import { ShoppingPendingWriteKind } from '@domain/shopping/outbox/shopping-pending-write-kind';
@@ -46,5 +47,19 @@ describe('ShoppingOutboxRepository', () => {
     kv.seed(SHOPPING_OUTBOX_STORAGE_KEY, '[]');
     await new ShoppingOutboxRepository(kv).save(ShoppingOutbox.empty());
     expect(kv.peek(SHOPPING_OUTBOX_STORAGE_KEY)).toBeNull();
+  });
+
+  it('loads an empty outbox when nothing was ever queued', async () => {
+    const loaded = await new ShoppingOutboxRepository(memoryKv()).load();
+
+    expect(loaded.ok && loaded.value.isEmpty()).toBe(true);
+  });
+
+  it('hands the storage failure to the caller instead of pretending the queue is empty, so queued writes are not lost to a retry that overwrites them', async () => {
+    const kv = { ...memoryKv(), getItem: () => Promise.resolve(fail(new NetworkFailure('disk'))) };
+
+    const loaded = await new ShoppingOutboxRepository(kv).load();
+
+    expect(!loaded.ok && loaded.failure).toBeInstanceOf(NetworkFailure);
   });
 });

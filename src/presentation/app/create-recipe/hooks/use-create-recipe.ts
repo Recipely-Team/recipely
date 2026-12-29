@@ -54,6 +54,8 @@ export const useCreateRecipe = (): UseCreateRecipeResult => {
     generateError: generation.generateError,
     onChangePrompt: generation.onChangePrompt,
     onAppendChip: generation.onAppendChip,
+    isDietLeftOut: generation.isDietLeftOut,
+    onToggleDiet: generation.onToggleDiet,
     onGenerate: generation.onGenerate,
     onCancelGenerate: generation.onCancelGenerate,
     onStartBlank: generation.onStartBlank,

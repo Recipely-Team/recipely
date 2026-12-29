@@ -99,6 +99,39 @@ describe('PagedListLoader', () => {
     expect(ids(read())).toEqual(['b']);
   });
 
+  it('reread keeps the reader on the page they scrolled to', async () => {
+    const { loader, read } = makeLoader();
+    const rows = ['a', 'b', 'c', 'd', 'e'];
+    const fetch = (page: number) => Promise.resolve(pageOf(page, rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), rows.length));
+    expect(await loader.reread(() => true)).toBe(false);
+    await loader.load(fetch);
+    await loader.loadMore();
+    rows.unshift('new');
+
+    expect(await loader.reread(() => true)).toBe(true);
+    expect(ids(read())).toEqual(['new', 'a', 'b', 'c']);
+    expect(read()).toMatchObject({ page: 2, total: 6, hasMore: true });
+  });
+
+  it('reread drops an answer that would undo a change made meanwhile, and one with a page missing', async () => {
+    const { loader, read } = makeLoader();
+    const slow = deferredFetch();
+    const loading = loader.load(slow.fetch);
+    slow.pending[0]?.resolve(pageOf(1, ['a', 'b'], 2));
+    await loading;
+    const late = loader.reread(() => true);
+    loader.removeItem('a');
+    slow.pending[1]?.resolve(pageOf(1, ['a', 'b'], 2));
+    expect(await late).toBe(false);
+    expect(ids(read())).toEqual(['b']);
+
+    const failing = loader.reread(() => true);
+    slow.pending[2]?.resolve(fail(new NetworkFailure('offline')));
+    expect(await failing).toBe(false);
+    expect(await loader.reread(() => false)).toBe(false);
+    expect(ids(read())).toEqual(['b']);
+  });
+
   it('removeItem drops the row and floors total at zero', async () => {
     const { loader, read } = makeLoader();
     await loader.load(() => Promise.resolve(pageOf(1, ['a', 'b'], 0)));

@@ -61,7 +61,7 @@ const original = (): EditableRecipe => ({
 });
 
 /** The recipe the assistant would write: same dish, four servings, more garlic. */
-const refinedEntity = (): RecipeEntity => {
+const refinedEntity = (tips: string[] = []): RecipeEntity => {
   const result = RecipeEntity.create({
     origin: RecipeOrigin.User,
     id: 'r-refined',
@@ -80,6 +80,7 @@ const refinedEntity = (): RecipeEntity => {
     rating: 0,
     tags: [],
     mealType: [],
+    tips,
     ownerId: 'owner-1',
     likeCount: 0,
     viewCount: 0,
@@ -138,7 +139,7 @@ const mountProbe = (repo: FakeRecipeRepository, seedHistory: ChatMessage[] = [])
       chatHistory,
       setChatHistory,
       chatExpanded: true,
-      refining: false,
+      refining: false, readDiet: async () => undefined,
     });
     latest = {
       recipe: () => recipe,
@@ -230,6 +231,38 @@ describe('useRefineProposal — nothing is applied until the cook accepts', () =
   });
 });
 
+describe('useRefineProposal — the AI tips ride the proposal', () => {
+  const tipsRepo = (): FakeRecipeRepository =>
+    new FakeRecipeRepository({ refineRecipeResult: ok({ recipe: refinedEntity(['Salt the water well.']), summary: 'Added a tip.' }) });
+
+  it('lists a rewritten tips field as a change, without touching the recipe yet', async () => {
+    const probe = mountProbe(tipsRepo());
+
+    await flush(probe, 'add a tip');
+
+    expect(probe.proposal()?.changes.map((c) => c.field)).toContain('tips');
+    expect(probe.recipe().tips).toEqual([]);
+  });
+
+  it('puts the new tips into the recipe on accept', async () => {
+    const probe = mountProbe(tipsRepo());
+    await flush(probe, 'add a tip');
+
+    act(() => probe.accept());
+
+    expect(probe.recipe().tips).toEqual(['Salt the water well.']);
+  });
+
+  it('keeps the old tips on decline', async () => {
+    const probe = mountProbe(tipsRepo());
+    await flush(probe, 'add a tip');
+
+    act(() => probe.reject());
+
+    expect(probe.recipe().tips).toEqual([]);
+  });
+});
+
 describe('useRefineProposal — the transcript stays honest', () => {
   // WHY: the summary rides back to the backend as history on the next turn.
   // Unmarked, it reads there as an account of a change that never landed.
@@ -313,6 +346,7 @@ describe('useRefineProposal — an answer with nothing in it', () => {
       rating: 0,
       tags: [],
       mealType: [],
+      tips: [],
       ownerId: 'owner-1',
       likeCount: 0,
       viewCount: 0,
