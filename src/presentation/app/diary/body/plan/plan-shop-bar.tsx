@@ -48,8 +48,8 @@ const styles = StyleSheet.create({
   grow: { flex: ValueConstants.one },
   bar: {
     paddingTop: spacing.sm,
-    paddingLeft: spacing.lg,
-    paddingRight: spacing.lg + controlSizes.touchTarget + spacing.sm,
+    paddingStart: spacing.lg,
+    paddingEnd: spacing.lg + controlSizes.touchTarget + spacing.sm,
     paddingBottom: spacing.md,
     borderTopWidth: borderWidths.hairline,
   },

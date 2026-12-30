@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   menu: {
     position: 'absolute',
     top: '100%',
-    right: ValueConstants.zero,
+    end: ValueConstants.zero,
     marginTop: spacing.sm,
     minWidth: layoutSizes.webSortMenuMinWidth,
     padding: spacing.xs2,

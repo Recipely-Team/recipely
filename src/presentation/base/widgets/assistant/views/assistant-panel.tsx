@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    paddingRight: spacing.md,
+    paddingEnd: spacing.md,
     padding: spacing.xxs,
     borderRadius: radii.round,
   },

@@ -73,5 +73,5 @@ const styles = StyleSheet.create({
   art: { alignItems: 'center', justifyContent: 'center', borderRadius: radii.lg, overflow: 'hidden' },
   badges: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.xxs },
   badge: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs, paddingHorizontal: spacing.sm, paddingVertical: spacing.xxs, borderRadius: radii.round },
-  equipped: { marginLeft: 'auto' },
+  equipped: { marginStart: 'auto' },
 });

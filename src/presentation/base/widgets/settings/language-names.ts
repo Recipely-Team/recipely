@@ -8,10 +8,8 @@ import { LocaleConstants } from '@application/i18n/locale-constants';
  *   language is useless to the person who cannot read that language — which is
  *   exactly the person reaching for the picker. Every entry is the endonym, so
  *   the row a user wants is legible before they can read anything else.
- * - **Keyed by plain code, not by `LocaleConstants`.** Names may be written
- *   ahead of the catalogue that makes a language selectable; the picker only
- *   ever renders codes the app actually ships (`SUPPORTED_LOCALE_LIST`), so an
- *   entry with no catalogue yet is inert rather than a promise the app breaks.
+ * - **Every language the app ships has one**, or this file does not compile: four
+ *   rows once read "ar", "hi", "zh" and "ko".
  */
 export const LANGUAGE_NAMES: Readonly<Record<string, string>> = {
   [LocaleConstants.en]: 'English',
@@ -23,5 +21,9 @@ export const LANGUAGE_NAMES: Readonly<Record<string, string>> = {
   it: 'Italiano',
   ru: 'Русский',
   id: 'Bahasa Indonesia',
+  ar: 'العربية',
+  hi: 'हिन्दी',
+  zh: '简体中文',
   ja: '日本語',
-};
+  ko: '한국어',
+} satisfies Record<keyof typeof LocaleConstants, string>;

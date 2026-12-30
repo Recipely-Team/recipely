@@ -45,9 +45,9 @@ const styles = StyleSheet.create({
   line: {
     flex: ValueConstants.one,
     height: borderWidths.hairline,
-    marginLeft: spacing.md,
+    marginStart: spacing.md,
   },
   count: {
-    marginLeft: spacing.md,
+    marginStart: spacing.md,
   },
 });

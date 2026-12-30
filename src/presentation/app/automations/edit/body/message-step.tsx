@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   mono: { fontFamily: "monospace" },
-  counter: { marginLeft: "auto", flexShrink: ValueConstants.zero },
+  counter: { marginStart: "auto", flexShrink: ValueConstants.zero },
   used: { opacity: AutomationMetrics.disabledOpacity },
   switchRow: {
     flexDirection: "row",

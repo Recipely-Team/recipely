@@ -3,14 +3,14 @@ import { CharConstants } from '@core/constants';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
-import { ALL_LOCALE_LIST } from '@application/i18n/supported-locales';
+import { SUPPORTED_LOCALE_LIST } from '@application/i18n/supported-locales';
 import { LANGUAGE_NAMES } from '@presentation/base/widgets/settings/language-names';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
 
 /** The language a spoken word names: its code (`de`) or its own name (`Deutsch`), any case. */
 const localeFor = (said: string): string | null => {
   const word = said.trim().toLowerCase();
-  return ALL_LOCALE_LIST.find((code) => code === word || (LANGUAGE_NAMES[code] ?? CharConstants.empty).toLowerCase() === word) ?? null;
+  return SUPPORTED_LOCALE_LIST.find((code) => code === word || (LANGUAGE_NAMES[code] ?? CharConstants.empty).toLowerCase() === word) ?? null;
 };
 
 /**

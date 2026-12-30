@@ -16,6 +16,8 @@ export interface FoodSearchStore {
   recipes: PagedList<RecipeFoodHit>;
   /** Searches (or, for an empty query, lists the recipe groups); the newest call wins. */
   search: (query: string) => Promise<void>;
+  /** The same search again: the language of the names changed. A no-op while nothing is searched. */
+  reread: () => Promise<void>;
   /** The group's next page, when it has one and none is in flight. */
   loadMore: (group: FoodSearchGroupType) => Promise<void>;
   /** Drops everything. Called when the session ends. */

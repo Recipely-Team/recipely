@@ -32,8 +32,8 @@ export const DifficultyToggle = ({
             style={[
               styles.segment,
               {
-                borderLeftWidth: index > ValueConstants.zero ? ValueConstants.one : ValueConstants.zero,
-                borderLeftColor: colors.border,
+                borderStartWidth: index > ValueConstants.zero ? ValueConstants.one : ValueConstants.zero,
+                borderStartColor: colors.border,
                 backgroundColor: isActive ? colors.primary : BrandColors.transparent,
               },
             ]}

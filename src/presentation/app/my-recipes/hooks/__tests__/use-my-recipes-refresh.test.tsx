@@ -92,6 +92,7 @@ const makeStores = (loaders: Loaders) => {
   const recipeListStore = create<RecipeListStore>(() => ({
     state: IDLE_STATE,
     load: loaders.loadRecipes,
+    reread: jest.fn(),
     loadMore: jest.fn(),
     replace: jest.fn(),
     remove: jest.fn(),

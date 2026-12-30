@@ -40,7 +40,7 @@ export const PhotoCounterChip = ({ current, total, bottom }: PhotoCounterChipPro
 const styles = StyleSheet.create({
   chip: {
     position: 'absolute',
-    left: spacing.md,
+    start: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs2,

@@ -19,6 +19,6 @@ export const NotifSeparator = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  hairline: { height: StyleSheet.hairlineWidth, marginLeft: spacing.lg + avatarSizes.md + spacing.md },
+  hairline: { height: StyleSheet.hairlineWidth, marginStart: spacing.lg + avatarSizes.md + spacing.md },
   cardGap: { height: spacing.sm },
 });

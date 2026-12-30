@@ -53,6 +53,12 @@ export const configureSavedRecipesStore = (deps: SavedRecipesStoreDeps): StoreAp
       },
       setSaved: (page) => loader.settle(loader.begin(fetchPage), ok(page)),
       loadSaved: () => loader.refresh(fetchPage),
+      reread: async () => {
+        const { saved } = get();
+        if (saved.status === StoreStatus.Idle) return;
+        if (saved.status === StoreStatus.Loaded && !saved.isLoadingMore) await loader.reread(() => true);
+        else await loader.refresh(fetchPage);
+      },
       loadMoreSaved: () => loader.loadMore(),
       clear: () => {
         loader.reset();

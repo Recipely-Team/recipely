@@ -709,7 +709,6 @@ export const fr = {
       'royal-purple': 'Pourpre royal',
     },
     language: 'Langue',
-    languageComingSoon: 'Bientôt',
     account: 'Compte',
     signOut: 'Se déconnecter',
     signedOut: "Déconnecté",

@@ -23,6 +23,7 @@ export class LocaleService {
   private hydration: Promise<void> | null = null;
   private chosenByUser = false;
   private readonly listeners = new Set<() => void>();
+  private readonly switchListeners = new Set<() => void>();
 
   constructor(
     private readonly store: PreferenceStoreInterface,
@@ -74,6 +75,18 @@ export class LocaleService {
     this.chosenByUser = true;
     if (!this.apply(next)) return;
     void this.store.set(PreferenceSlot.Language, next);
+    for (const listener of this.switchListeners) listener();
+  }
+
+  /**
+   * Hears only a switch the user made. Restoring the saved language at start-up is not one: every request
+   * waits for it, so nothing was ever asked for in another language and nothing needs asking again.
+   */
+  onSwitch(listener: () => void): () => void {
+    this.switchListeners.add(listener);
+    return () => {
+      this.switchListeners.delete(listener);
+    };
   }
 
   /** Subscribes to language changes (backs `useSyncExternalStore` in presentation). */

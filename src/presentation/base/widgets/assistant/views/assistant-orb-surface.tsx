@@ -159,5 +159,5 @@ function assistantStatusValue(t: TranslationsType, status: AssistantStatusType, 
 }
 
 const styles = StyleSheet.create({
-  dock: { position: 'absolute', right: spacing.lg, alignItems: 'flex-end', gap: spacing.md },
+  dock: { position: 'absolute', end: spacing.lg, alignItems: 'flex-end', gap: spacing.md },
 });

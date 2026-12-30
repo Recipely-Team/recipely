@@ -56,13 +56,13 @@ const styles = StyleSheet.create({
   hit: {
     position: 'absolute',
     top: ValueConstants.zero,
-    right: ValueConstants.zero,
+    end: ValueConstants.zero,
     width: controlSizes.iconBtn,
     height: controlSizes.iconBtn,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: spacing.xxs,
-    marginRight: spacing.xxs,
+    marginEnd: spacing.xxs,
   },
   disc: {
     width: fridgeSizes.removeDisc,

@@ -79,11 +79,11 @@ const styles = StyleSheet.create({
   },
   underline: {
     position: 'absolute',
-    left: spacing.md,
-    right: spacing.md,
+    start: spacing.md,
+    end: spacing.md,
     bottom: -borderWidths.hairline,
     height: borderWidths.medium,
-    borderTopLeftRadius: radii.xs,
-    borderTopRightRadius: radii.xs,
+    borderTopStartRadius: radii.xs,
+    borderTopEndRadius: radii.xs,
   },
 });

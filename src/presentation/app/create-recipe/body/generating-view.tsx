@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   },
   cancel: {
     position: 'absolute',
-    left: spacing.md,
+    start: spacing.md,
     zIndex: ValueConstants.one,
     width: controlSizes.iconBtn,
     height: controlSizes.iconBtn,
@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
     height: STAGE,
     borderRadius: STAGE / ValueConstants.two,
     borderWidth: borderWidths.thick,
-    borderRightColor: BrandColors.transparent,
+    borderEndColor: BrandColors.transparent,
     borderBottomColor: BrandColors.transparent,
   },
   orbit: {
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
   twinkle: {
     position: 'absolute',
     top: -spacing.xs,
-    right: -spacing.xs,
+    end: -spacing.xs,
   },
   heading: {
     alignItems: 'center',

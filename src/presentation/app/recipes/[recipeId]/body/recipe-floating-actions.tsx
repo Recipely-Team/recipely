@@ -107,7 +107,7 @@ export const RecipeFloatingActions = ({
 const styles = StyleSheet.create({
   floatingActions: {
     position: 'absolute',
-    right: spacing.lg,
+    end: spacing.lg,
     flexDirection: 'row',
     gap: spacing.sm,
   },

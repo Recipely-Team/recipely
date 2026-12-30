@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.xs2,
     marginTop: spacing.xs2,
-    paddingLeft: spacing.xxs,
+    paddingStart: spacing.xxs,
   },
   fieldError: {
     flexShrink: ValueConstants.one,

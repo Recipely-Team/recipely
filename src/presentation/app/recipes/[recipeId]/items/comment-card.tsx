@@ -171,12 +171,12 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.semibold,
   },
   bodyText: {
-    marginLeft: AVATAR_SIZE + spacing.sm,
+    marginStart: AVATAR_SIZE + spacing.sm,
   },
   footerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginLeft: AVATAR_SIZE + spacing.sm,
+    marginStart: AVATAR_SIZE + spacing.sm,
   },
   likeBtn: {
     flexDirection: 'row',

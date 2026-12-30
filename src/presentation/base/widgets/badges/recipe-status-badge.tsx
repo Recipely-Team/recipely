@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
     bottom: spacing.md,
-    left: spacing.md,
+    start: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,

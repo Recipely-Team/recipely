@@ -1,8 +1,5 @@
-Düzeltildi: patlıcan, balık ve kıyma gibi malzemeler artık alışveriş listesinde doğru reyonda.
+Recipely artık 14 dil konuşuyor. Yeni: Arapça (sağdan sola), Hintçe, Çince, Japonca ve Korece.
 
-1.19 ile gelenler:
-• Birlikte: alışveriş listesini ve öğün planını altı kişiye kadar paylaş.
-• Alerjiler ve beslenme: uzak durduğun malzemeleri gösterir, yerine ne koyabileceğini önerir.
-• Her adım, gereken miktarları gösterir.
-• Malzemeyle ara, kendi listelerinde de ara.
-• Kaydettiğin tarifler internetsiz açılır.
+• Dili değiştirdiğinde tariflerin de değişir, açık olan tarif bile.
+• Mutfaklar ve kategoriler kendi dilinde.
+• Kaydettiğin tarifler internetsizken de yeni dilinde açılır.

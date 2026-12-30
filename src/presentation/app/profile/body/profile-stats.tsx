@@ -48,7 +48,7 @@ export const ProfileStats = ({ stats, isGrid = false }: ProfileStatsProps): Reac
     : [styles.statsRow, { backgroundColor: colors.surface, borderColor: colors.cardBorder }];
   const cellStyle = (idx: number, count: number) => [
     isGrid ? [styles.statTile, { backgroundColor: colors.surface }] : styles.statCell,
-    !isGrid && idx < count - ValueConstants.one ? [styles.statDivider, { borderRightColor: colors.border }] : null,
+    !isGrid && idx < count - ValueConstants.one ? [styles.statDivider, { borderEndColor: colors.border }] : null,
   ];
 
   if (stats.status === StoreStatus.Loading) {
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   statDivider: {
-    borderRightWidth: ValueConstants.one,
+    borderEndWidth: ValueConstants.one,
   },
   statValue: {
     fontWeight: fontWeights.heavy,

@@ -124,6 +124,6 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.small,
   },
   clearChip: {
-    marginLeft: spacing.xs2,
+    marginStart: spacing.xs2,
   },
 });

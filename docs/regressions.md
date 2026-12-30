@@ -3212,6 +3212,7 @@ when the component also renders on the web.**
 | Every Android start (and every time an animated chef left the screen) stalled the main thread: 2,626 `synchronouslyUpdateUIProps failed` warnings, ~296,000 log lines, in one cold start | Reanimated 4.5.1 (Expo SDK 57) sent synchronous prop updates to views that were already unmounted on React Native ≥ 0.86 and logged a full stack trace each time (upstream #10434, fixed by #10435 in 4.7.x). | Upgraded to Expo SDK 58 (React Native 0.88.1, React 19.3, Reanimated 4.7.1, worklets 0.13). Same cold start: 403 log lines, 0 failures. Migration: RN 0.88 ref instance types (`ScrollViewInstance` / `ViewInstance` / `TextInputInstance`), `react-native-webview` 14's `WebView<object>`, `expo-share-intent` 9, Jest 30 with Reanimated's own resolver and a separate `web` Jest project for jsdom suites, `react-test-renderer` listed explicitly, config plugins on `expo/config-plugins`. **Rule: read the device log of a release build after any native-library change — a warning flood is invisible in tests and in the UI, and costs the main thread.** |
 | Loading screens jumped when content arrived: the Profile stats card changed height (Mac), the Mac feed showed three window-tall grey boxes, Chefs / Games / Notifications / shopping list / creator page / comments showed a lone spinner and then a different layout (owner, 2026-12-02) | First loads were a centred `ActivityIndicator` or bars of guessed height; the Mac hero placeholder carried its aspect ratio on the flex-growing wrapper, which native layout resolved against the stretched row. | Placeholders now take the loaded shape: `SkeletonText` (an invisible line in the real font, so the height is right at every text size) and `SkeletonRow`, used by the Profile stats, `CreatorCardSkeleton`, `GameCardSkeleton`, `NotifListSkeleton`, `ShoppingListSkeleton`, `CreatorProfileSkeleton`, `CommentListSkeleton`; the hero's ratio moved inside its wrapper. Tests: `profile-stats.loading-shape`, `creators-grid.loading-shape`, `games-screen.loading-shape` (no spinner, the real columns of placeholders). **Rule: a first-load placeholder is the loaded layout with shimmer in it — same container, columns, paddings and text lines — never a spinner where content will be.** |
 | The shimmer lit only the left of each grey block — about 60 % of a phone card, a sliver of a tablet or Mac block — and kept sweeping under Reduce Motion | The highlight band travelled a fixed −120 → +120 px, and `SkeletonLoader` never read the Reduce Motion setting. Each bar also ran its own repeating animation. | The band crosses the measured block from edge to edge and widens with it (`shimmerBand`), all bars share one clock (`useShimmerClock`), and Reduce Motion draws the block still. Tests: `shimmer-band.test.ts` (fully left at 0, fully right at 1, at 360 / 800 / 1200 px), `skeleton-loader.reduce-motion.test.tsx`. |
+| Loading blocks on the web stood still, with a dark stripe in the middle, for anyone whose theme is not the default (owner, 2026-12-30) | Pages are prerendered in the default theme and switch to the saved one in the browser. The shimmer set its gradient through the CSS `background` shorthand; React rewrote only that property on the switch, and the shorthand resets `background-size` to `auto`, where a moving `background-position` moves nothing. The animation still reported "running", so the 2026 keyframes guard could not see it. | The gradient is `backgroundImage`, and `WebShimmer.style` returns `Omit<CSSProperties, 'background'>`, so the shorthand does not compile. Test: `web-shimmer.test.ts` "loading blocks keep moving after the theme changes". Beside it: photos in the web hero and cards shimmer until they arrive (`recipe-image.loading.test.tsx`). **Rule: a style that sets a longhand never sets its shorthand too.** |
 | On the Mac app and a wide iPad, the phone's bottom tab bar stretched across the window — five small icons a hand apart (owner, 2026-12-02) | The navigation chrome flag (`isWebShell`) was "web AND wide", so native wide windows kept the phone chrome (an earlier, deliberate choice in rule 6b2). | The flag became `hasTopNavigation` — width only, on every platform: a wide window gets the top header (navigation, search, sort, actions) and no TabBar; the header pads the status bar on native. Renamed with the change, since the old name described a platform (rule 6b2). Test: `layout-context.test.tsx` "gives a 13" iPad the wide layout and the top navigation". |
 | The assistant's chef did not move its lips with what it said — its mouth ran a fixed loop (owner, 2026-12-02) | The speaking mood's `talk` track was keyframes on the chef clock, unrelated to the audio. | While speaking, the mouth group follows the live voice level on the UI thread (`useAssistantVoiceLevel` → `ChefVoiceMouth`, `voiceMouth` mapping): nearly shut in silence, open on loud syllables; no React render per audio tick. The web keeps the loop (animated SVG props are native only, rule BE). Tests: `chef-lip-sync.test.tsx`. |
 | On an Android tablet held in landscape the app ran in a phone-sized window in the middle of the screen — the phone layout and bottom tabs, black bars either side (Nexus 10 emulator, 2026-12-02) | `usePortraitByDefault` locked every device to portrait at launch (and a closing game locked back to portrait); Android up to 15 letterboxes a portrait-locked app on a landscape tablet. iPads were held upright the same way. | `restoreDefaultOrientation()` locks portrait only when the screen's shorter side is under 600 dp (Android's tablet line) and unlocks a tablet; it runs at launch and when a landscape game closes. Test: `use-game-orientation.test.tsx` "lets a tablet turn freely again when the game closes" (fails without the fix). **Rule: a phone-only constraint (orientation, one column, bottom tabs) is decided by screen size, never applied to every device.** |
@@ -3321,3 +3322,62 @@ when the component also renders on the web.**
 **Root cause:** `groceryKey` stripped accents and lower-cased, but the dotless "ı" is a letter of its own, not an "i" with a mark, so it stayed and never met the ASCII keyword. `foldForMatch` and `normalizeScreenLabel` already knew this; the third fold did not.
 
 *Guard:* `classify-grocery.turkish.test.ts`. **Rule: a new text fold is tested with "ı" and "İ", not only with ü, ö, ç, ğ and ş.**
+
+## Languages that were translated and could not be chosen (2026-12-30)
+
+**The language list showed Arabic, Hindi, Chinese, Japanese and Korean as "coming soon", four of them as
+bare codes ("ar", "hi").** The catalogues were complete; a separate "preview" list held them back until
+someone checked how they looked, and nothing made that check happen. Arabic also had no mirrored layout.
+The server kept its own shorter list, so errors, cuisines and categories would have stayed English.
+
+*Guard:* there is one list (`LocaleConstants`), `supported-locales.test.ts` pins all fourteen, and
+`LANGUAGE_NAMES` names each. `check:structure` rule BJ blocks sides and arrows that do not mirror. The server
+answers in `RECIPE_LOCALES`, and a cuisine or category without a name in one of them does not compile.
+
+## The last word of a Hindi label was missing on Android (2026-12-30)
+
+**"Add to diary" read "to diary" and "30 minutes" read "30", on Android 15 and later only.** Those versions
+break lines by the drawn ink; React Native measures by the counted width, and Devanagari letters reach past it.
+The label was a pixel short, so its last word wrapped out of the box. The web and the tests never showed it.
+
+On iPhones the same labels lost the signs above their letters: the line was shorter than the script.
+
+*Guard:* `overhang-room.test.ts` and `tall-script-line.test.ts`; every text goes through `ReadableText` (rule BF). **Rule: a new script is
+tried on a real Android build, on labels sized to their own text, not only in the browser.**
+
+## An Arabic visitor got the English page's left-to-right layout (2026-12-30)
+
+**On the built website the words were Arabic and the layout was not; the development server showed both right.**
+Pages are built in English. In the browser `useLocale` said "Arabic" during React's first pass, and React keeps
+the built page's attributes when they differ, so `dir="ltr"` stayed for the whole visit.
+
+*Guard:* `reading-side.web.test.tsx` hydrates an English page in Arabic. Same class as `useToday`: **the server
+snapshot of `useSyncExternalStore` is what the build rendered, never the live value.**
+
+## In Arabic, sideways rows never loaded their second page (2026-12-30)
+
+**Collections, food shelves and cooked photos stopped at the first page, and on a phone set to Arabic the last
+photo's thumbnail opened the first photo.** A list counts from the left. Inside a mirrored page the browser's
+offsets run negative, and React Native itself turns them round by the *phone's* language, not the app's.
+
+*Guard:* `HorizontalList` keeps the list left-to-right and flips it; `ignore-device-direction.ts` switches React
+Native's own answer off; `horizontal-list.test.tsx`, `ignore-device-direction.test.ts`, and `check:structure`
+rule BJ, which blocks a sideways `FlatList` anywhere else and now reads `left:` / `right:` positions too.
+
+## The feed loaded twice for every visitor who does not read English (2026-12-30)
+
+**The feed appeared, went blank and loaded again.** Pages hydrate in English and switch to the visitor's language
+right after; the feed took that for a language switch. Its first request had already asked in the right language.
+
+*Guard:* `use-recipe-list.test.tsx`, "loads the feed once for a visitor whose language arrives after the first
+render". **Compare with the language requests ask in (`getLocale()`), not the one on screen.**
+
+## Recipes stayed in the old language after a language switch (2026-12-30)
+
+**An open recipe, cook mode and the lists behind Settings kept the old language.** The server writes recipes in the
+reader's language, so a switch makes everything already loaded stale. Each screen had to remember to ask again; the
+feed did, the recipe page did not.
+
+*Guard:* `createRereadInNewLanguage` is the one list, beside the sign-out one. Its test fails for a store that is in
+neither the re-read list nor the "holds no server text" list. `LocaleService.onSwitch` fires for a choice only, never
+for the language restored at start-up, so nothing loads twice.

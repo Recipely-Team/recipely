@@ -87,4 +87,11 @@ describe('launch campaign store', () => {
     await store.getState().prepare();
     expect(store.getState().state.status).toBe('none');
   });
+
+  it('refreshes the cache for a new language without showing anything now', async () => {
+    const { store, repo } = storeWith({});
+    await store.getState().reread();
+    expect(repo.refresh).toHaveBeenCalledTimes(1);
+    expect(store.getState().state.status).toBe('none');
+  });
 });

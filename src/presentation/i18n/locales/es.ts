@@ -709,7 +709,6 @@ export const es = {
       'royal-purple': 'Púrpura real',
     },
     language: 'Idioma',
-    languageComingSoon: 'Muy pronto',
     account: 'Cuenta',
     signOut: 'Cerrar sesión',
     signedOut: "Sesión cerrada",

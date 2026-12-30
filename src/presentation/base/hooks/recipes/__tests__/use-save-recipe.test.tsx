@@ -48,7 +48,7 @@ const makeSavedRecipesStore = (initial: Set<string> = new Set()) =>
   create<SavedRecipesStore>((set, get) => ({
     saved: { status: 'idle' },
     savedIds: initial,
-    unsaves: 0,
+    unsaves: 0, reread: jest.fn(),
     has: (id) => get().savedIds.has(id),
     toggle: (id) =>
       set((s) => {

@@ -34,6 +34,9 @@ export const configureLaunchCampaignStore = (deps: LaunchCampaignStoreDeps): Sto
       if (picked.ok && picked.value !== null) set({ state: { status: LaunchCampaignStatus.Ready, campaign: picked.value } });
       await deps.refreshLaunchCampaigns.execute();
     },
+    reread: async () => {
+      await deps.refreshLaunchCampaigns.execute();
+    },
     dismiss: async () => {
       const { state } = get();
       if (state.status !== LaunchCampaignStatus.Ready) return;

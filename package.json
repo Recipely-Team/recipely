@@ -159,7 +159,8 @@
           "<rootDir>/public/about/__tests__/landing-language.test.ts",
           "<rootDir>/src/presentation/base/hooks/lifecycle/__tests__/use-today.hydration.test.tsx",
           "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx",
-          "<rootDir>/src/presentation/base/widgets/inputs/__tests__/auto-grow-text-input.web.test.tsx"
+          "<rootDir>/src/presentation/base/widgets/inputs/__tests__/auto-grow-text-input.web.test.tsx",
+          "<rootDir>/src/presentation/base/widgets/direction/__tests__/reading-side.web.test.tsx"
         ]
       },
       {
@@ -196,7 +197,8 @@
           "<rootDir>/public/about/__tests__/landing-language.test.ts",
           "<rootDir>/src/presentation/base/hooks/lifecycle/__tests__/use-today.hydration.test.tsx",
           "<rootDir>/src/presentation/app/diary/__tests__/diary-hydration.test.tsx",
-          "<rootDir>/src/presentation/base/widgets/inputs/__tests__/auto-grow-text-input.web.test.tsx"
+          "<rootDir>/src/presentation/base/widgets/inputs/__tests__/auto-grow-text-input.web.test.tsx",
+          "<rootDir>/src/presentation/base/widgets/direction/__tests__/reading-side.web.test.tsx"
         ]
       }
     ],

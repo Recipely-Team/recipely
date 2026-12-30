@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { HeroCardShell } from '@presentation/base/widgets/layout/hero-card-shell';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -69,7 +70,7 @@ export const AuthHeroLayout = ({ icon, title, subtitle, backLabel, onBack, child
             accessibilityRole="button"
             accessibilityLabel={backLabel}
           >
-            <Ionicons name="chevron-back" size={iconSizes.xl} color={colors.onOverlay} />
+            <DirectionalIcon name="chevron-back" size={iconSizes.xl} color={colors.onOverlay} />
           </Pressable>
         </>
       }
@@ -82,13 +83,13 @@ export const AuthHeroLayout = ({ icon, title, subtitle, backLabel, onBack, child
 
 const styles = StyleSheet.create({
   gradient: {
-    borderBottomLeftRadius: radii.xxxl,
-    borderBottomRightRadius: radii.xxxl,
+    borderBottomStartRadius: radii.xxxl,
+    borderBottomEndRadius: radii.xxxl,
   },
   backBtn: {
     position: 'absolute',
     top: spacing.xxxl,
-    left: spacing.lg,
+    start: spacing.lg,
     width: controlSizes.iconBtn,
     height: controlSizes.iconBtn,
     borderRadius: controlSizes.iconBtn / ValueConstants.two,

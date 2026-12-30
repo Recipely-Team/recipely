@@ -28,8 +28,8 @@ const styles = StyleSheet.create({
   scrim: {
     position: 'absolute',
     top: ValueConstants.zero,
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     height: photoViewerSizes.topScrimHeight,
   },
 });

@@ -712,7 +712,6 @@ export const zh = {
       'royal-purple': '皇家紫',
     },
     language: '语言',
-    languageComingSoon: '即将推出',
     account: '账户',
     signOut: '退出登录',
     signedOut: "已退出登录",

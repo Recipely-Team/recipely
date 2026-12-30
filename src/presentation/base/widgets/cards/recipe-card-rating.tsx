@@ -45,6 +45,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   text: {
-    marginLeft: spacing.xs,
+    marginStart: spacing.xs,
   },
 });

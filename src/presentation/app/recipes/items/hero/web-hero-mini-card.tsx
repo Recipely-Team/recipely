@@ -34,6 +34,7 @@ export const WebHeroMiniCard = ({ recipe, rank, onPress }: WebHeroMiniCardProps)
       <RecipeImage
         uri={recipe.image}
         focus={recipe.imageFocus}
+        hasLoadingShimmer
         style={styles.image}
         accessibilityLabel={recipe.name}
         placeholderLabel={t.recipes.noPhoto}
@@ -85,8 +86,8 @@ const styles = StyleSheet.create({
   image: {
     position: 'absolute',
     top: ValueConstants.zero,
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     bottom: ValueConstants.zero,
     width: '100%',
     height: '100%',
@@ -95,14 +96,14 @@ const styles = StyleSheet.create({
   gradient: {
     position: 'absolute',
     bottom: ValueConstants.zero,
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     height: '60%',
   },
   rankBadge: {
     position: 'absolute',
     top: spacing.md,
-    left: spacing.md,
+    start: spacing.md,
     width: decorSizes.rankBadge,
     height: decorSizes.rankBadge,
     borderRadius: radii.round,
@@ -116,8 +117,8 @@ const styles = StyleSheet.create({
   content: {
     position: 'absolute',
     bottom: ValueConstants.zero,
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     padding: spacing.md,
     gap: spacing.xs,
   },

@@ -55,5 +55,5 @@ const styles = StyleSheet.create({
   column: { flex: ValueConstants.one, gap: spacing.xxs },
   titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: spacing.sm },
   title: { flexShrink: ValueConstants.one, fontWeight: fontWeights.bold },
-  time: { marginLeft: 'auto' },
+  time: { marginStart: 'auto' },
 });

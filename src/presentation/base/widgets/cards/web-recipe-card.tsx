@@ -107,6 +107,7 @@ export const WebRecipeCard = ({
             <RecipeImage
               uri={recipe.image}
               focus={recipe.imageFocus}
+              hasLoadingShimmer
               style={styles.image}
               accessibilityLabel={recipe.name}
               placeholderLabel={t.recipes.noPhoto}
@@ -210,14 +211,14 @@ const styles = StyleSheet.create({
   topLeft: {
     position: 'absolute',
     top: spacing.md,
-    left: spacing.md,
+    start: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs2,
   },
   photoCount: {
     position: 'absolute',
-    right: spacing.md,
+    end: spacing.md,
     bottom: spacing.md,
   },
   cuisineTag: {
@@ -231,7 +232,7 @@ const styles = StyleSheet.create({
   saveBtn: {
     position: 'absolute',
     top: spacing.md,
-    right: spacing.md,
+    end: spacing.md,
     width: controlSizes.iconBtnSm,
     height: controlSizes.iconBtnSm,
     borderRadius: radii.round,

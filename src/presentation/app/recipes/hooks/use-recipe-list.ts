@@ -51,11 +51,11 @@ type AssistantScrollHandleType = Parameters<AssistantScrollableProps['ref']>[0];
  *   on the debounce window left one frame claiming to be idle with no rows,
  *   which flashed "no results" at the start of every search. A failed refresh
  *   is excluded or the spinner would never stop.
- * - **Reloads that blank the rows** — a filter, sort, search or language change
+ * - **Reloads that blank the rows** — a filter, sort or search change
  *   replaces what the list should contain, so the feed empties while the next
  *   set arrives; leaving the old rows up read as a second load, or as if the
- *   tap had done nothing. A pull and the silent focus refetch deliberately do
- *   not count.
+ *   tap had done nothing. A pull, the silent focus refetch and a language
+ *   switch deliberately do not count.
  * - **Paging is offered only for current rows** — asking for page 2 of a query
  *   the user has typed past would append results nobody asked for.
  * - **Guest gating** — create and AI-generate are auth-only routes, so the tap

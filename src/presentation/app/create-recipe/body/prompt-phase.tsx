@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
   },
   heroBgIcon: {
     position: 'absolute',
-    right: -spacing.lg,
+    end: -spacing.lg,
     top: -spacing.lg,
     opacity: opacities.scrim,
   },

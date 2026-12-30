@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   checkBadge: {
     position: 'absolute',
     bottom: -borderWidths.medium,
-    right: -borderWidths.medium,
+    end: -borderWidths.medium,
     width: iconSizes.xl,
     height: iconSizes.xl,
     borderRadius: radii.round,

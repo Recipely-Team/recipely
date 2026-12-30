@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { ProvenanceSeal } from '@presentation/base/widgets/badges/provenance-seal';
 import { SealSurface } from '@presentation/base/widgets/badges/seal-surface';
@@ -68,7 +69,7 @@ export const ImportEntryCard = ({ onPress }: ImportEntryCardProps): React.JSX.El
           />
         </View>
       </View>
-      <Ionicons name="chevron-forward" size={iconSizes.lg} color={colors.textMuted} />
+      <DirectionalIcon name="chevron-forward" size={iconSizes.lg} color={colors.textMuted} />
     </Pressable>
   );
 };

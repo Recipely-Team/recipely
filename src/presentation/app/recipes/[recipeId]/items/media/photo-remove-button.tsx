@@ -35,7 +35,7 @@ export const PhotoRemoveButton = ({ disabled, bottom, onPress }: PhotoRemoveButt
 const styles = StyleSheet.create({
   button: {
     position: 'absolute',
-    right: spacing.md,
+    end: spacing.md,
     minHeight: controlSizes.floatingBtn,
     flexDirection: 'row',
     alignItems: 'center',

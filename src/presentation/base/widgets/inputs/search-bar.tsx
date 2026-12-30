@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     borderWidth: focusRing.width,
   },
   icon: {
-    marginRight: spacing.sm,
+    marginEnd: spacing.sm,
   },
   // The ring is the pill's; `outlineStyle` is web-only, so RN's TextStyle has no such key.
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion

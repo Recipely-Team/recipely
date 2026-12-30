@@ -3,6 +3,7 @@ import { FlatList, View, type NativeScrollEvent, type NativeSyntheticEvent } fro
 import { scrollThrottleMs } from '@presentation/base/constants';
 import { SmartPhoto } from '@presentation/app/recipes/[recipeId]/items/media/smart-photo';
 import { fillPhotoPosition } from '@presentation/app/recipes/[recipeId]/model/photos/fill-photo-position';
+import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
 import { useTranslations } from '@presentation/i18n';
 import { ValueConstants } from '@core/constants';
 import type { MediaItem } from '@domain/recipes/media/media-item';
@@ -81,6 +82,8 @@ export const PhotoPager = ({ media, width, height, current, onSwipe, renderPhoto
   };
 
   return (
+    // Its page is counted in pixels from the left, so the strip runs the same way in every language.
+    <LayoutDirection isRightToLeft={false}>
     <FlatList
       // Explicit: FlatList clips by default on Android, which crashes Fabric (rule R).
       removeClippedSubviews={false}
@@ -112,5 +115,6 @@ export const PhotoPager = ({ media, width, height, current, onSwipe, renderPhoto
       }}
       scrollEventThrottle={scrollThrottleMs.perFrame}
     />
+    </LayoutDirection>
   );
 };

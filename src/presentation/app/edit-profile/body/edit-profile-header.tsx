@@ -1,6 +1,6 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, opacities } from '@presentation/base/theme';
@@ -43,7 +43,7 @@ export const EditProfileHeader = ({
         accessibilityRole="button"
         accessibilityLabel={t.errors.back}
       >
-        <Ionicons name="chevron-back" size={iconSizes.xl} color={colors.text} />
+        <DirectionalIcon name="chevron-back" size={iconSizes.xl} color={colors.text} />
       </Pressable>
       <ThemedText variant="subtitle" style={styles.headerTitle}>
         {t.editProfile.title}

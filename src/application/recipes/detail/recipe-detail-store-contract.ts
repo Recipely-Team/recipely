@@ -6,6 +6,8 @@ import type { MediaItem } from '@domain/recipes/media/media-item';
 export interface RecipeDetailStore {
   byId: Record<string, RecipeDetailState>;
   load: (id: string) => Promise<void>;
+  /** Reads every cached recipe again, in place: the language changed. */
+  reread: () => Promise<void>;
   remove: (id: string) => void;
   /** Replaces a cached recipe with the server's newer answer (after a publish or edit). */
   put: (recipe: RecipeEntity) => void;

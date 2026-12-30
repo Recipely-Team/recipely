@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import type Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, iconSizes, opacities, radii } from '@presentation/base/theme';
 import { ValueConstants } from '@core/constants';
@@ -64,7 +65,7 @@ export const RoundIconButton = ({
         },
       ]}
     >
-      <Ionicons name={icon} size={iconSize} color={isPrimary ? colors.primaryText : colors.text} />
+      <DirectionalIcon name={icon} size={iconSize} color={isPrimary ? colors.primaryText : colors.text} />
     </Pressable>
   );
 };

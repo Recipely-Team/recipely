@@ -82,13 +82,13 @@ export const FilterSortFab = ({
 
   const labelStyle = useAnimatedStyle(() => {
     if (reduceMotion || labelWidth === ValueConstants.zero || scrollY.get() <= morphStart) {
-      return { opacity: ValueConstants.one, marginLeft: spacing.xs2 };
+      return { opacity: ValueConstants.one, marginStart: spacing.xs2 };
     }
     const progress = interpolate(scrollY.get(), morphRange, [ValueConstants.one, ValueConstants.zero], Extrapolation.CLAMP);
     return {
       opacity: progress,
       width: labelWidth * progress,
-      marginLeft: spacing.xs2 * progress,
+      marginStart: spacing.xs2 * progress,
     };
   });
 
@@ -141,7 +141,7 @@ export const FilterSortFab = ({
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    right: spacing.lg,
+    end: spacing.lg,
     minHeight: controlSizes.fabExtended,
     minWidth: controlSizes.fab,
     borderRadius: radii.round,
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
     top: -spacing.xs,
-    right: -spacing.xs,
+    end: -spacing.xs,
     minWidth: decorSizes.notifBadge,
     height: decorSizes.notifBadge,
     paddingHorizontal: spacing.xs,

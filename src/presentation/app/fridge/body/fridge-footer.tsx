@@ -64,6 +64,6 @@ export const FridgeFooter = ({ state, onFindIngredients, onCancel, onShowIdeas }
 const styles = StyleSheet.create({
   footer: { paddingTop: spacing.md, paddingHorizontal: spacing.lg, borderTopWidth: borderWidths.hairline },
   /** On a narrow window the voice assistant's orb floats at the bottom right; the button stops short of it. */
-  orbClearance: { paddingRight: spacing.lg + controlSizes.touchTarget + spacing.sm },
+  orbClearance: { paddingEnd: spacing.lg + controlSizes.touchTarget + spacing.sm },
   column: { width: '100%', maxWidth: WEB_CONTENT_MAX_WIDTH.fridge, alignSelf: 'center' },
 });

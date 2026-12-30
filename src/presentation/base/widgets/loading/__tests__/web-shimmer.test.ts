@@ -43,7 +43,19 @@ describe('WebShimmer', () => {
   it('paints a moving gradient between the two colours', () => {
     const style = WebShimmer.style('#eee', '#fff');
 
-    expect(style.background).toContain('#eee 25%, #fff 50%, #eee 75%');
+    expect(style.backgroundImage).toContain('#eee 25%, #fff 50%, #eee 75%');
     expect(String(style.animation)).toContain(WebShimmer.keyframesId);
+  });
+
+  // The page is prerendered in the default theme, then switches to the saved one. React rewrites
+  // only the property that changed, and a rewritten `background` shorthand resets `background-size`:
+  // the sweep had nowhere to go and every loading block stood still (owner, 2026-12-30).
+  // jsdom does not reset longhands, so this holds the style to the names a browser needs.
+  it('loading blocks keep moving after the theme changes: only the gradient differs, never a shorthand', () => {
+    const light = WebShimmer.style('#111', '#222');
+    const green = WebShimmer.style('#333', '#444');
+    const changed = Object.keys(green).filter((key) => Reflect.get(green, key) !== Reflect.get(light, key));
+
+    expect(changed).toEqual(['backgroundImage']);
   });
 });

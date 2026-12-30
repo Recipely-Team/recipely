@@ -14,7 +14,10 @@ const { installCrashHandlers } = require('./src/infrastructure/firebase/install-
 // Before the router, for the same reason as the line below it: the dialog this
 // silences was raised by a dependency during the first screen's render.
 const { silenceDeveloperAlerts } = require('./src/infrastructure/diagnostics/silence-developer-alerts');
+// Before the router too: lists and navigation read the phone's direction as they load.
+const { ignoreDeviceDirection } = require('./src/infrastructure/i18n/ignore-device-direction');
 
+ignoreDeviceDirection();
 silenceDeveloperAlerts();
 installCrashHandlers();
 

@@ -4,7 +4,7 @@ import { CommentListSkeleton } from '@presentation/app/recipes/[recipeId]/items/
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';
 import { COMMENT_MAX_LENGTH } from '@presentation/app/recipes/[recipeId]/model/comments/comment-limits';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { SectionHeader } from '@presentation/base/widgets/text/section-header';
 import { CommentCard } from '@presentation/app/recipes/[recipeId]/items/comment-card';
@@ -140,7 +140,7 @@ const RecipeCommentsSectionComponent = ({
             },
           ]}
         >
-          <Ionicons name="send" size={iconSizes.md} color={colors.onOverlay} />
+          <DirectionalIcon name="send" size={iconSizes.md} color={colors.onOverlay} />
         </Pressable>
       </View>
 

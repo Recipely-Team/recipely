@@ -9,7 +9,7 @@ import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repositor
 export class GetRecipeUseCase {
   constructor(private readonly repo: RecipeRepositoryInterface) {}
 
-  execute(id: string): Promise<Result<RecipeDetail, Failure>> {
-    return this.repo.getRecipe(id);
+  execute(id: string, isView: boolean = true): Promise<Result<RecipeDetail, Failure>> {
+    return this.repo.getRecipe(id, isView);
   }
 }

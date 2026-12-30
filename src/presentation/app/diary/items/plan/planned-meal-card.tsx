@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   menu: {
     position: 'absolute',
     top: spacing.sm,
-    right: spacing.sm,
+    end: spacing.sm,
     width: mealPlanSizes.gridMenuButton,
     height: mealPlanSizes.gridMenuButton,
     borderRadius: mealPlanSizes.gridMenuButton,

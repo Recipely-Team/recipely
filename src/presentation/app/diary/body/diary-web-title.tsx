@@ -45,7 +45,7 @@ export const DiaryWebTitle = ({ onOpenGoals, modeSwitch }: DiaryWebTitleProps): 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   spacer: { flex: ValueConstants.one },
-  modeSwitch: { marginLeft: spacing.sm },
+  modeSwitch: { marginStart: spacing.sm },
   ghost: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -106,8 +106,10 @@ const styles = StyleSheet.create({
   dividerLabel: {
     flexShrink: ValueConstants.zero,
   },
+  // Wraps as a whole: in Japanese the question and the link do not fit one line.
   signUpRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: spacing.lg,

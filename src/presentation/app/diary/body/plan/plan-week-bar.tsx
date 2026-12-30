@@ -105,5 +105,5 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
     justifyContent: 'center',
   },
-  summary: { flex: ValueConstants.one, textAlign: 'right' },
+  summary: { flex: ValueConstants.one, textAlign: 'end' },
 });

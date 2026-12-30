@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, controlSizes, borderWidths } from '@presentation/base/theme';
@@ -36,7 +37,7 @@ export const FileOptionRow = ({ icon, label, hint, onPress }: FileOptionRowProps
           {hint}
         </ThemedText>
       </View>
-      <Ionicons name="chevron-forward" size={iconSizes.md} color={colors.textMuted} />
+      <DirectionalIcon name="chevron-forward" size={iconSizes.md} color={colors.textMuted} />
     </Pressable>
   );
 };

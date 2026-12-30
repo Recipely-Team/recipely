@@ -257,7 +257,7 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
     `docs/PROJECT-MAP.md`. `check:structure` rule J.
 16. **Structure gate** — `npm run check:structure` must be green before any commit/PR. It also runs `knip` (no unused files,
     exports or types in `src/`) and `assert-i18n-keys-used` (no translation key nothing reads). It enforces rules 1,
-    6b, 8, 14, 14c, 15, 15b, 18, 21, 22, 23, 23b, 23c, 25, 24 (rules AB, AC, AQ, AR, AS and others), 27 (rule AD), 29 (rules AY, AZ, BA), 30 (rule BF), the recipe-link gate (rule BG) and the
+    6b, 8, 14, 14c, 15, 15b, 18, 21, 22, 23, 23b, 23c, 25, 24 (rules AB, AC, AQ, AR, AS and others), 27 (rule AD), 29 (rules AY, AZ, BA), 30 (rule BF), 31 (rule BJ), the recipe-link gate (rule BG) and the
     vocabulary half of rule 5 (rule P); the full letter list heads `scripts/check-structure.mjs`. `KNOWN_DEBT`
     only shrinks; never add to it without user approval. New rules land here from rule 24.
 17. **Ports over direct infrastructure** — presentation/application reach infrastructure capabilities only
@@ -329,6 +329,10 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
    "read me this page" covers every screen with no per-screen work. Never a raw react-native `Text` / `TextInput`;
    a secret field (password, one-time code, card) is never read — pass `isSecret` when its visibility can toggle.
    `check:structure` rule BF.
+31. **Layout follows the reading direction** — Arabic reads from the right: sides are `start` / `end`
+   (`paddingStart`, `borderTopEndRadius`), never `left` / `right`, and back / forward arrows are `DirectionalIcon`.
+   A strip or chart that counts pixels from the left is wrapped in `LayoutDirection isRightToLeft={false}`.
+   `check:structure` rule BJ.
 
 ### Pre-commit quality gate
 

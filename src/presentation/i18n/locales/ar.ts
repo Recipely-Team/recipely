@@ -709,7 +709,6 @@ export const ar = {
       'royal-purple': "أرجواني ملكي",
     },
     language: "اللغة",
-    languageComingSoon: 'قريبًا',
     account: "الحساب",
     signOut: "تسجيل الخروج",
     signedOut: "تم تسجيل الخروج",

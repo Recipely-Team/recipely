@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useStore } from 'zustand';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ValueConstants } from '@core/constants';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -59,7 +59,7 @@ export const GamesScreen = (): React.JSX.Element => {
       <ResponsiveContainer route="games" gutter={false} fill>
         <View style={styles.header}>
           <Pressable onPress={close} accessibilityRole="button" accessibilityLabel={t.games.back} style={[styles.back, { backgroundColor: colors.chipBackground }]}>
-            <Ionicons name="chevron-back" size={iconSizes.md} color={colors.text} />
+            <DirectionalIcon name="chevron-back" size={iconSizes.md} color={colors.text} />
           </Pressable>
           <ThemedText variant="headline" accessibilityRole="header">
             {t.games.title}

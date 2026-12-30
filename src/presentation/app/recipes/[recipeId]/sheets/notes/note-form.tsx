@@ -81,7 +81,7 @@ export const NoteForm = ({ recipeId, note, onDone }: NoteFormProps): React.JSX.E
 const styles = StyleSheet.create({
   form: { gap: spacing.md },
   input: { padding: spacing.md, fontSize: fontSizes.body, borderRadius: radii.lg, borderWidth: borderWidths.hairline, textAlignVertical: 'top' },
-  left: { textAlign: 'right' },
+  left: { textAlign: 'end' },
   delete: { minHeight: controlSizes.touchTarget, alignItems: 'center', justifyContent: 'center' },
   deleteLabel: { fontWeight: fontWeights.semibold },
 });

@@ -96,4 +96,48 @@ describe('trending-recipes-store', () => {
 
     expect(useCase.execute).toHaveBeenCalledWith(6);
   });
+
+  it('drops an answer in the old language that lands after the new one', async () => {
+    const answers: ((r: Result<RecipeSummaryEntity[], Failure>) => void)[] = [];
+    const listTrendingRecipes = { execute: () => new Promise((resolve) => answers.push(resolve)) } as unknown as ListTrendingRecipesUseCase;
+    const store = configureTrendingRecipesStore({ listTrendingRecipes });
+    const first = store.getState().load();
+    const second = store.getState().load();
+    answers[1]!(ok([makeRecipe({ name: 'حساء' })]));
+    await second;
+    answers[0]!(ok([makeRecipe({ name: 'Soup' })]));
+    await first;
+    const { state } = store.getState();
+    expect(state.status === 'loaded' && state.recipes.map((recipe) => recipe.name)).toEqual(['حساء']);
+  });
+
+  it('reads again in place for a new language, keeping what it shows when that fails', async () => {
+    const execute = jest.fn().mockResolvedValue(ok([makeRecipe({ name: 'Soup' })]));
+    const store = configureTrendingRecipesStore({ listTrendingRecipes: { execute } as unknown as ListTrendingRecipesUseCase });
+    await store.getState().reread();
+    expect(execute).not.toHaveBeenCalled();
+    await store.getState().load();
+    const shown = () => {
+      const { state } = store.getState();
+      return state.status === 'loaded' ? state.recipes.map((recipe) => recipe.name) : state.status;
+    };
+
+    execute.mockResolvedValueOnce(fail(new NetworkFailure('offline')));
+    const failing = store.getState().reread();
+    expect(shown()).toEqual(['Soup']);
+    await failing;
+    expect(shown()).toEqual(['Soup']);
+
+    execute.mockResolvedValueOnce(ok([makeRecipe({ name: 'Suppe' })]));
+    await store.getState().reread();
+    expect(shown()).toEqual(['Suppe']);
+  });
+
+  it('starts over when the first load had failed', async () => {
+    const execute = jest.fn().mockResolvedValueOnce(fail(new NetworkFailure('offline'))).mockResolvedValue(ok([makeRecipe()]));
+    const store = configureTrendingRecipesStore({ listTrendingRecipes: { execute } as unknown as ListTrendingRecipesUseCase });
+    await store.getState().load();
+    await store.getState().reread();
+    expect(store.getState().state.status).toBe('loaded');
+  });
 });

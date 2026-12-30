@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     padding: spacing.md,
   },
-  scan: { position: 'absolute', left: ValueConstants.zero, right: ValueConstants.zero, top: ValueConstants.zero, height: SCAN_HEIGHT, opacity: SCAN_OPACITY },
+  scan: { position: 'absolute', start: ValueConstants.zero, end: ValueConstants.zero, top: ValueConstants.zero, height: SCAN_HEIGHT, opacity: SCAN_OPACITY },
   found: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   foundChip: { paddingVertical: spacing.xxs, paddingHorizontal: spacing.sm, borderRadius: radii.round },
   ideaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

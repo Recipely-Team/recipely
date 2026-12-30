@@ -41,7 +41,7 @@ const campaign = (overrides: Partial<LaunchCampaign> = {}): LaunchCampaign => ({
 const render = (state: LaunchCampaignState, version: AppVersionState = { status: 'upToDate' }) => {
   const prepare = jest.fn(async () => undefined);
   const dismiss = jest.fn(async () => undefined);
-  const launchCampaignStore = createStore<LaunchCampaignStore>(() => ({ state, prepare, dismiss }));
+  const launchCampaignStore = createStore<LaunchCampaignStore>(() => ({ state, prepare, dismiss, reread: async () => undefined }));
   const appVersionStore = createStore<AppVersionStore>(() => ({
     state: version,
     check: jest.fn(async () => undefined),

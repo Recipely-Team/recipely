@@ -181,4 +181,29 @@ describe('RecipeCopyStore', () => {
     expect(await noteNow('a')).toBeUndefined();
     expect(await noteNow('b')).toBe('old');
   });
+
+  // A saved recipe opened in the old language in a kitchen with no signal.
+  it('fetches the saved recipes ahead again once the language changed', async () => {
+    let language = 'en';
+    const request = jest.fn(async (config: { url: string }) => ok(dtoOf(config.url.split('/').at(-1) ?? '', { name: `Recipe ${language}` })));
+    const copies = new RecipeCopyStore(memoryStore(), RECIPE_COPIES_STORAGE_KEY, undefined, () => language);
+    const repo = new RecipeRepository(withHttpVerbs(request as never), undefined, copies);
+    await repo.keepOffline(['a']);
+    await repo.keepOffline(['a']);
+    expect(request).toHaveBeenCalledTimes(1);
+
+    language = 'ar';
+    await repo.keepOffline(['a']);
+
+    expect((await copies.find('a'))?.name).toBe('Recipe ar');
+    expect(await copies.missing(['a'])).toEqual([]);
+  });
+
+  it('does not count a recipe the app reads for itself as a view', async () => {
+    const { repo, request } = setup((id) => ok(dtoOf(id)));
+    await repo.getRecipe('a');
+    expect(request).toHaveBeenLastCalledWith(expect.not.objectContaining({ params: { ahead: true } }));
+    await repo.getRecipe('a', false);
+    expect(request).toHaveBeenLastCalledWith(expect.objectContaining({ params: { ahead: true } }));
+  });
 });
