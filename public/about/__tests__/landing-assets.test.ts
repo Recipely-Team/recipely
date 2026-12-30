@@ -40,7 +40,7 @@ const templatedUrls = (): string[] => {
 const onDisk = (url: string): string => join(PUBLIC, url.replace(/\?.*$/, ''));
 
 describe('landing page assets', () => {
-  const urls = [...literalUrls(HTML), ...literalUrls(ABOUT_JS), ...templatedUrls()];
+  const urls = [...literalUrls(HTML), ...literalUrls(ABOUT_JS), ...literalUrls(ABOUT_CSS), ...templatedUrls()];
 
   it('finds the asset URLs it is meant to check', () => {
     expect(urls.length).toBeGreaterThan(15);
@@ -53,11 +53,22 @@ describe('landing page assets', () => {
   });
 
   it('versions every asset URL, so an edit reaches returning visitors', () => {
-    const unversioned = [...literalUrls(HTML), ...literalUrls(ABOUT_JS)].filter((url) => !VERSION.test(url));
+    const unversioned = [...literalUrls(HTML), ...literalUrls(ABOUT_JS), ...literalUrls(ABOUT_CSS)].filter((url) => !VERSION.test(url));
 
     expect(unversioned).toEqual([]);
     expect(ABOUT_JS).toMatch(/\$\{e\.dataset\.shot\}\.jpg\?v=\d+/);
     expect(ABOUT_JS).toMatch(/\$\{r\.img\}\?v=\d+/);
-    expect(ABOUT_CSS).toMatch(/panorama-lines\.svg\?v=\d+/);
+  });
+
+  it('gives every text on the page both languages', () => {
+    const strings = readFileSync(join(PUBLIC, 'about', 'assets', 'landing', 'about-i18n.js'), 'utf8');
+    const host: { ABOUT_STR?: Record<string, Record<string, unknown>> } = {};
+    new Function('window', strings)(host);
+    const used = [...HTML.matchAll(/data-i18n(?:-html|-aria|-alt)?="([^"]+)"/g)].map((m) => m[1] ?? '');
+    const missing = LANGUAGES.flatMap((lang) => used.filter((key) => !host.ABOUT_STR?.[lang]?.[key]).map((key) => `${lang}:${key}`));
+
+    expect(used.length).toBeGreaterThan(50);
+    expect(missing).toEqual([]);
+    expect(Object.keys(host.ABOUT_STR?.['tr'] ?? {}).sort()).toEqual(Object.keys(host.ABOUT_STR?.['en'] ?? {}).sort());
   });
 });
