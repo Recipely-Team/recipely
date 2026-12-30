@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { ActivityLevel } from '@domain/diary/goals/activity-level';
 import { BodySex } from '@domain/diary/goals/body-sex';
 import { GoalAim } from '@domain/diary/goals/goal-aim';
@@ -11,11 +11,11 @@ export const EMPTY_BODY_FORM: BodyForm = {
   sex: BodySex.Unspecified,
   activity: ActivityLevel.Light,
   values: {
-    cm: CharConstants.empty,
-    kg: CharConstants.empty,
-    feet: CharConstants.empty,
-    inches: CharConstants.empty,
-    pounds: CharConstants.empty,
-    age: CharConstants.empty,
+    cm: Chars.empty,
+    kg: Chars.empty,
+    feet: Chars.empty,
+    inches: Chars.empty,
+    pounds: Chars.empty,
+    age: Chars.empty,
   },
 };

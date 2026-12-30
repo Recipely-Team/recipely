@@ -15,7 +15,7 @@ import { StatusMarkerKind } from '@presentation/app/diary/shared/model/status-ma
 import type { GoalsForm } from '@presentation/app/diary/model/goals-form';
 import type { GoalsWorkOut } from '@presentation/app/diary/model/goals/goals-work-out';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { AtwaterFactors } from '@domain/diary/nutrition/atwater-factors';
 import { NutritionMacro } from '@domain/recipes/nutrition/nutrition-macro';
 
@@ -39,8 +39,8 @@ export const GoalsFields = ({ form, workOut }: GoalsFieldsProps): React.JSX.Elem
   const nutrition = t.nutrition;
   const { candidate } = form;
   const share = (macro: keyof typeof AtwaterFactors): string | null =>
-    candidate === null ? null : strings.calorieShare.replace('{n}', formatWholeNumber(candidate.calorieShare(macro) * ValueConstants.percent, locale));
-  const calories = parseDecimalInput(form.values.calories) ?? ValueConstants.zero;
+    candidate === null ? null : strings.calorieShare.replace('{n}', formatWholeNumber(candidate.calorieShare(macro) * Numbers.hundred, locale));
+  const calories = parseDecimalInput(form.values.calories) ?? Numbers.zero;
 
   return (
     <View style={styles.stack}>
@@ -60,9 +60,9 @@ export const GoalsFields = ({ form, workOut }: GoalsFieldsProps): React.JSX.Elem
         <RoundIconButton
           icon="remove"
           accessibilityLabel={strings.fewerCalories}
-          onPress={() => form.stepCalories(ValueConstants.minusOne)}
+          onPress={() => form.stepCalories(Numbers.minusOne)}
           size={controlSizes.touchTarget}
-          disabled={!NutritionGoals.canStepCalories(calories, ValueConstants.minusOne)}
+          disabled={!NutritionGoals.canStepCalories(calories, Numbers.minusOne)}
         />
         <SuffixField
           value={form.values.calories}
@@ -76,9 +76,9 @@ export const GoalsFields = ({ form, workOut }: GoalsFieldsProps): React.JSX.Elem
         <RoundIconButton
           icon="add"
           accessibilityLabel={strings.moreCalories}
-          onPress={() => form.stepCalories(ValueConstants.one)}
+          onPress={() => form.stepCalories(Numbers.one)}
           size={controlSizes.touchTarget}
-          disabled={!NutritionGoals.canStepCalories(calories, ValueConstants.one)}
+          disabled={!NutritionGoals.canStepCalories(calories, Numbers.one)}
         />
       </View>
       <GoalMacroRow label={nutrition.protein} value={form.values.protein} onChange={(v) => form.setField(NutritionMacro.Protein, v)} share={share(NutritionMacro.Protein)} />
@@ -106,8 +106,8 @@ const styles = StyleSheet.create({
   stack: { gap: spacing.sm },
   note: { paddingVertical: spacing.sm2, paddingHorizontal: spacing.lg, borderRadius: radii.lg, borderWidth: borderWidths.hairline },
   calorieRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.sm },
-  calorieField: { flex: ValueConstants.one, minHeight: controlSizes.input },
+  calorieField: { flex: Numbers.one, minHeight: controlSizes.input },
   calorieInput: { fontSize: fontSizes.display, fontWeight: fontWeights.heavy, textAlign: 'center' },
   warning: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.md, borderRadius: radii.lg },
-  warningText: { flex: ValueConstants.one },
+  warningText: { flex: Numbers.one },
 });

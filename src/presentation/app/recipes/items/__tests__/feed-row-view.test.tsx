@@ -13,7 +13,7 @@ import { renderComponent } from '@presentation/base/test-support/render-componen
 import { recipeSummaryOf } from '@application/__fixtures__/recipe-summary-of';
 import { FeedRowView } from '@presentation/app/recipes/items/feed-row-view';
 import { FeedRowKind } from '@presentation/app/recipes/model/ads/feed-row-kind';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const mockAdSlot = jest.fn();
 
@@ -43,8 +43,8 @@ describe('FeedRowView', () => {
     const onOpenRecipe = jest.fn();
     const rerender: { bump: () => void } = { bump: () => undefined };
     const Feed = (): React.JSX.Element => {
-      const [, setTick] = useState(ValueConstants.zero);
-      rerender.bump = () => setTick((n) => n + ValueConstants.one);
+      const [, setTick] = useState(Numbers.zero);
+      rerender.bump = () => setTick((n) => n + Numbers.one);
       return <FeedRowView row={row} gridColumns={1} adUnitId="unit-1" adWidth={343} onOpenRecipe={onOpenRecipe} />;
     };
     renderComponent(<Feed />);
@@ -60,8 +60,8 @@ describe('FeedRowView', () => {
 
     renderComponent(
       <FeedRowView
-        row={{ kind: FeedRowKind.Ad, ordinal: ValueConstants.zero }}
-        gridColumns={ValueConstants.one}
+        row={{ kind: FeedRowKind.Ad, ordinal: Numbers.zero }}
+        gridColumns={Numbers.one}
         adUnitId="unit-1"
         adWidth={343}
         onOpenRecipe={() => undefined}

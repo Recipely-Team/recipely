@@ -1,10 +1,11 @@
+import { Chars } from '@shared-kernel/core';
 import { Children, type ReactNode } from 'react';
 import { textOfChildren } from '@presentation/base/hooks/assistant/screen/text-of-children';
 
 /** Arabic and Devanagari: scripts whose letters reach past the width they are counted as. */
 const OVERHANGS = /[\u0600-\u06FF\u0900-\u097F]/;
 
-const NO_BREAK_SPACE = '\u00A0';
+const NO_BREAK_SPACE = Chars.noBreakSpace;
 
 /**
  * Ends Hindi and Arabic text with a no-break space, so its last word stays on the line.

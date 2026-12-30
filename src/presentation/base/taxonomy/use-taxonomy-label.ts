@@ -7,7 +7,7 @@ import { CUISINE_EMOJI } from '@presentation/base/taxonomy/cuisine-emoji';
 import { CATEGORY_EMOJI } from '@presentation/base/taxonomy/category-emoji';
 import { TAXONOMY_PLACEHOLDER_EMOJI } from '@presentation/base/taxonomy/taxonomy-placeholder';
 import type { TaxonomyLabel } from '@presentation/base/taxonomy/taxonomy-label';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const toMap = (items: readonly TaxonomyItem[]): Map<string, TaxonomyItem> =>
   new Map(items.map((item) => [item.key, item]));
@@ -19,7 +19,7 @@ interface UseTaxonomyLabelResult {
 
 /** First non-empty value, treating `undefined`/`''` as a miss. */
 const firstNonEmpty = (...values: (string | undefined)[]): string | undefined =>
-  values.find((v) => v !== undefined && v.length > ValueConstants.zero);
+  values.find((v) => v !== undefined && v.length > Numbers.zero);
 
 /**
  * Resolves a recipe's cuisine/category `key` to a localized name + emoji,

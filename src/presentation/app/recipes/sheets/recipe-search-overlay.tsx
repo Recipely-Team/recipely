@@ -9,7 +9,7 @@ import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { spacing } from '@presentation/base/theme';
 import { pluralCount, useTranslations } from '@presentation/i18n';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { ListConstants } from '@presentation/base/constants';
 
 export interface RecipeSearchOverlayProps {
@@ -77,11 +77,11 @@ export const RecipeSearchOverlay = ({
           </ThemedText>
         )}
       </View>
-      {isLoading && recipes.length === ValueConstants.zero ? (
+      {isLoading && recipes.length === Numbers.zero ? (
         <View style={styles.empty}>
           <ActivityIndicator color={colors.primary} />
         </View>
-      ) : recipes.length === ValueConstants.zero ? (
+      ) : recipes.length === Numbers.zero ? (
         // Scrolls, and takes taps with the keyboard up: the offer is taller than the room above the keys.
         <ScrollView contentContainerStyle={styles.emptyScroll} keyboardShouldPersistTaps="handled">
           <NoResultsState query={query} onCreateWithAi={onCreateWithAi} />
@@ -110,7 +110,7 @@ export const RecipeSearchOverlay = ({
 
 const styles = StyleSheet.create({
   panel: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   countRow: {
     paddingHorizontal: spacing.lg,
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   listContent: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.xxl,
   },
@@ -130,11 +130,11 @@ const styles = StyleSheet.create({
     height: spacing.md,
   },
   emptyScroll: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     justifyContent: 'center',
   },
   empty: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.xl,

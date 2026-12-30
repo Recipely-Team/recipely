@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { DmRuleEntity } from '@domain/instagram/dm/dm-rule-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { SegmentedTabs } from '@presentation/base/widgets/diary/segmented-tabs';
@@ -36,7 +36,7 @@ export const ActivitySummary = ({ rule, isPaused, filter, onFilter, onToggle }: 
           <KeywordChips keywords={rule.keywords} limit={null} />
           <View style={styles.recipe}>
             <Ionicons name="restaurant-outline" size={iconSizes.sm} color={colors.textSubtle} />
-            <SizedText size={fontSizes.medium} weight={fontWeights.bold} numberOfLines={ValueConstants.one}>
+            <SizedText size={fontSizes.medium} weight={fontWeights.bold} numberOfLines={Numbers.one}>
               {rule.recipe?.name ?? rule.recipeId}
             </SizedText>
           </View>
@@ -67,7 +67,7 @@ export const ActivitySummary = ({ rule, isPaused, filter, onFilter, onToggle }: 
 const styles = StyleSheet.create({
   stack: { gap: spacing.md, paddingBottom: spacing.sm },
   card: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radii.xl, borderWidth: borderWidths.hairline },
-  body: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xs },
+  body: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xs },
   recipe: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   stat: { padding: spacing.md, borderRadius: radii.lg, borderWidth: borderWidths.hairline, gap: spacing.xxs },
 });

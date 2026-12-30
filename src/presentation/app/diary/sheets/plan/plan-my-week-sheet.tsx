@@ -10,7 +10,7 @@ import { mealLabel } from '@presentation/base/utils/diary/meal-label';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { borderWidths, controlSizes, fontSizes, fontWeights, iconSizes, mealPlanSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { PlanWeekStep } from '@presentation/app/diary/model/plan/plan-week-step';
 import type { UsePlanMyWeekResult } from '@presentation/app/diary/model/plan/use-plan-my-week-result';
 import { PlanProposalRow } from '@presentation/app/diary/items/plan/plan-proposal-row';
@@ -37,7 +37,7 @@ export const PlanMyWeekSheet = ({ vm, rangeLabel, onBrowseRecipes }: PlanMyWeekS
   const footer = vm.emptyPool ? (
     <PrimaryButton label={strings.browse} onPress={onBrowseRecipes} />
   ) : vm.step === PlanWeekStep.Meals ? (
-    <PrimaryButton label={strings.show} onPress={vm.showPlan} loading={vm.loading} disabled={vm.meals.size === ValueConstants.zero} />
+    <PrimaryButton label={strings.show} onPress={vm.showPlan} loading={vm.loading} disabled={vm.meals.size === Numbers.zero} />
   ) : (
     <View style={styles.footerRow}>
       <Pressable
@@ -54,7 +54,7 @@ export const PlanMyWeekSheet = ({ vm, rangeLabel, onBrowseRecipes }: PlanMyWeekS
           label={strings.add.replace('{n}', String(vm.addCount))}
           onPress={vm.add}
           loading={vm.adding}
-          disabled={vm.addCount === ValueConstants.zero || vm.loading}
+          disabled={vm.addCount === Numbers.zero || vm.loading}
         />
       </View>
     </View>
@@ -102,14 +102,14 @@ export const PlanMyWeekSheet = ({ vm, rangeLabel, onBrowseRecipes }: PlanMyWeekS
         <View style={styles.stack}>
           <View style={styles.summary}>
             <SizedText size={fontSizes.caption} color={colors.textMuted} style={styles.grow}>
-              {[rangeLabel, chosen.map((meal) => mealLabel(t, meal)).join(CharConstants.commaSpace)].join(CharConstants.middotSpaced)}
+              {[rangeLabel, chosen.map((meal) => mealLabel(t, meal)).join(Chars.commaSpace)].join(Chars.middotSpaced)}
             </SizedText>
             <Pressable onPress={vm.change} accessibilityRole="button" accessibilityLabel={strings.change}>
               <SizedText size={fontSizes.body} weight={fontWeights.bold} color={colors.primary}>{strings.change}</SizedText>
             </Pressable>
           </View>
           {vm.loading ? <ActivityIndicator color={colors.primary} /> : null}
-          {!vm.loading && vm.days.length === ValueConstants.zero ? (
+          {!vm.loading && vm.days.length === Numbers.zero ? (
             <SizedText size={fontSizes.body} color={colors.textMuted} style={styles.center}>{strings.nothing}</SizedText>
           ) : null}
           {vm.days.map((day) => (
@@ -142,14 +142,14 @@ const styles = StyleSheet.create({
   day: { gap: spacing.sm },
   footerRow: { flexDirection: 'row', gap: spacing.sm2 },
   ghost: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: controlSizes.buttonSm,
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
   emptyPool: { alignItems: 'center', gap: spacing.sm2, paddingTop: spacing.lg },
   disc: { width: mealPlanSizes.lockDisc, height: mealPlanSizes.lockDisc, borderRadius: radii.round, alignItems: 'center', justifyContent: 'center' },
   center: { textAlign: 'center', maxWidth: mealPlanSizes.emptyBodyMaxWidth },

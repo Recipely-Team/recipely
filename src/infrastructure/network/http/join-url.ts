@@ -1,4 +1,4 @@
-import { CharConstants, RegexConstants } from '@core/constants';
+import { Chars, Patterns } from '@shared-kernel/core';
 
 /**
  * Resolves a request URL against a base.
@@ -12,7 +12,7 @@ import { CharConstants, RegexConstants } from '@core/constants';
  * with. Both were being spelled out per transport.
  */
 export const joinUrl = (baseUrl: string, url: string): string => {
-  if (RegexConstants.absoluteHttpUrl.test(url)) return url;
-  const path = url.startsWith(CharConstants.slash) ? url : `${CharConstants.slash}${url}`;
+  if (Patterns.httpUrl.test(url)) return url;
+  const path = url.startsWith(Chars.slash) ? url : `${Chars.slash}${url}`;
   return `${baseUrl}${path}`;
 };

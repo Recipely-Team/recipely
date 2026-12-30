@@ -23,7 +23,7 @@ import {
 import { useAnnounce } from '@presentation/base/hooks/accessibility/use-announce';
 import { useScreenReaderEnabled } from '@presentation/base/hooks/accessibility/use-screen-reader-enabled';
 import type { ToastItem } from '@presentation/base/feedback/toast-item';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { AnimationConstants } from '@presentation/base/constants';
 
 const ENTER_OFFSET = 16;
@@ -52,13 +52,13 @@ export const Toast = ({ item, onDismiss }: ToastProps): React.JSX.Element => {
   const { scheme } = useTheme();
   const surfaces = useSeveritySurfaces();
   const accent = surfaces[item.severity].icon;
-  const [anim] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [anim] = useState(() => new Animated.Value(Numbers.zero));
   const isScreenReaderOn = useScreenReaderEnabled();
   useAnnounce(item.message);
 
   const dismiss = useCallback(() => {
     Animated.timing(anim, {
-      toValue: ValueConstants.zero,
+      toValue: Numbers.zero,
       duration: EXIT_DURATION_MS,
       useNativeDriver: true,
     }).start(() => onDismiss(item.id));
@@ -72,7 +72,7 @@ export const Toast = ({ item, onDismiss }: ToastProps): React.JSX.Element => {
       tension: 80,
     }).start();
     const base = item.durationMs ?? (item.actionLabel !== undefined ? ACTION_TOAST_DURATION_MS : DEFAULT_TOAST_DURATION_MS);
-    if (base <= ValueConstants.zero) return;
+    if (base <= Numbers.zero) return;
     const floor = item.actionLabel !== undefined ? Math.max(base, ACTION_TOAST_DURATION_MS) : base;
     const timer = setTimeout(dismiss, isScreenReaderOn ? floor * SCREEN_READER_DURATION_FACTOR : floor);
     return () => clearTimeout(timer);
@@ -97,7 +97,7 @@ export const Toast = ({ item, onDismiss }: ToastProps): React.JSX.Element => {
               translateY: anim.interpolate({
                 // Copied: Animated.interpolate takes a mutable `number[]`.
                 inputRange: [...AnimationConstants.progressRange],
-                outputRange: [ENTER_OFFSET, ValueConstants.zero],
+                outputRange: [ENTER_OFFSET, Numbers.zero],
               }),
             },
           ],
@@ -146,12 +146,12 @@ const styles = StyleSheet.create({
   iconChip: {
     width: ICON_CHIP_SIZE,
     height: ICON_CHIP_SIZE,
-    borderRadius: ICON_CHIP_SIZE / ValueConstants.two,
+    borderRadius: ICON_CHIP_SIZE / Numbers.two,
     alignItems: 'center',
     justifyContent: 'center',
   },
   message: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontSize: fontSizes.caption,
     fontWeight: fontWeights.semibold,
   },

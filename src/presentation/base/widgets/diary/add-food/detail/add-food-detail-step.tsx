@@ -15,7 +15,7 @@ import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-n
 import { formatDayMonth } from '@presentation/base/utils/diary/format-day-month';
 import { controlSizes, diarySizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface AddFoodDetailStepProps {
   food: LoggableFood;
@@ -38,7 +38,7 @@ export const AddFoodDetailStep = (props: AddFoodDetailStepProps): React.JSX.Elem
   const { food, date } = props;
   const dayParts = [formatDayMonth(date, locale), ...(date.equals(today) ? [strings.today] : [])];
   const meta = [strings.perServingMeta.replace('{k}', formatWholeNumber(food.perServing.calories, locale)), ...dayParts].join(
-    CharConstants.middotSpaced,
+    Chars.middotSpaced,
   );
 
   return (
@@ -49,7 +49,7 @@ export const AddFoodDetailStep = (props: AddFoodDetailStepProps): React.JSX.Elem
         ) : null}
         <FoodThumb imageUrl={food.imageUrl} icon={food.isQuickAdd ? FoodThumbIcon.QuickAdd : null} size={diarySizes.foodThumbLarge} />
         <View style={styles.headerText}>
-          <SizedText size={fontSizes.heading} weight={fontWeights.bold} numberOfLines={ValueConstants.two}>
+          <SizedText size={fontSizes.heading} weight={fontWeights.bold} numberOfLines={Numbers.two}>
             {food.name}
           </SizedText>
           <SizedText size={fontSizes.small} muted>
@@ -73,5 +73,5 @@ export const AddFoodDetailStep = (props: AddFoodDetailStepProps): React.JSX.Elem
 const styles = StyleSheet.create({
   stack: { gap: spacing.md },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  headerText: { flex: ValueConstants.one, gap: spacing.xxs },
+  headerText: { flex: Numbers.one, gap: spacing.xxs },
 });

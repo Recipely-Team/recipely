@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface CreateRecipeHeaderProps {
   title: string;
@@ -80,8 +80,8 @@ export const CreateRecipeHeader = ({
       >
         <LinearGradient
           colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-          start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-          end={{ x: ValueConstants.one, y: ValueConstants.one }}
+          start={{ x: Numbers.zero, y: Numbers.zero }}
+          end={{ x: Numbers.one, y: Numbers.one }}
           style={styles.saveInner}
         >
           <Ionicons name="lock-closed" size={iconSizes.sm} color={colors.primaryText} />
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   saveInner: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     gap: spacing.xs,
     paddingHorizontal: spacing.lg,

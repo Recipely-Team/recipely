@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
@@ -39,7 +39,7 @@ export const ShoppingListScreen = (): React.JSX.Element => {
   const clearQuestion = vm.confirm === ShoppingConfirm.ClearAll ? copy.clearAllQ : copy.clearCompletedQ;
   const share = useShareShoppingList(vm.items);
   const { isExpanded } = useLayout();
-  const bar = <ShoppingListBar onBack={vm.onBack} onShare={vm.items.length > ValueConstants.zero ? share : null} />;
+  const bar = <ShoppingListBar onBack={vm.onBack} onShare={vm.items.length > Numbers.zero ? share : null} />;
   useAssistantShoppingActions({
     items: vm.items,
     listState: list.status === StoreStatus.Loaded ? ListState.Ready : list.status === StoreStatus.Error ? ListState.Failed : ListState.Loading,
@@ -71,7 +71,7 @@ export const ShoppingListScreen = (): React.JSX.Element => {
       <ConfirmSheet
         visible={vm.confirm !== null}
         title={vm.confirm === ShoppingConfirm.ClearAll ? copy.clearAll : copy.clearCompleted}
-        message={isShared ? [clearQuestion, t.household.clearBody].join(CharConstants.space) : clearQuestion}
+        message={isShared ? [clearQuestion, t.household.clearBody].join(Chars.space) : clearQuestion}
         confirmLabel={vm.confirm === ShoppingConfirm.ClearAll ? copy.clearAll : copy.clearCompleted}
         destructive
         loading={vm.isConfirming}
@@ -85,5 +85,5 @@ export const ShoppingListScreen = (): React.JSX.Element => {
 export default ShoppingListScreen;
 
 const styles = StyleSheet.create({
-  screen: { flex: ValueConstants.one },
+  screen: { flex: Numbers.one },
 });

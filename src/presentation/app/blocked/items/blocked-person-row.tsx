@@ -5,7 +5,7 @@ import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { avatarSizes, borderWidths, controlSizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface BlockedPersonRowProps {
   person: BlockedPersonEntity;
@@ -36,5 +36,5 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderBottomWidth: borderWidths.hairline,
   },
-  name: { flex: ValueConstants.one, minWidth: ValueConstants.zero },
+  name: { flex: Numbers.one, minWidth: Numbers.zero },
 });

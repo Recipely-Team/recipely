@@ -1,5 +1,5 @@
+import type { Mapper } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
-import type { Mapper } from '@core/mapper/mapper';
 import { UserProfileEntity } from '@domain/user-profile/user-profile-entity';
 import type { UserProfileDto } from '@infrastructure/user-profile/user-profile-dto';
 import { readCreatorTags } from '@infrastructure/creators/read-creator-tags';

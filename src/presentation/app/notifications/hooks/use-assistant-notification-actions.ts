@@ -11,7 +11,7 @@ import { listReading } from '@presentation/base/hooks/assistant/args/describing/
 import { recipeRoster } from '@presentation/base/hooks/assistant/args/describing/recipe-roster';
 import { SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
 import { rowAt } from '@presentation/base/hooks/assistant/args/resolving/row-at';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** What the notifications screen lends the assistant. */
 interface AssistantNotificationActionsDeps {
@@ -66,12 +66,12 @@ export const useAssistantNotificationActions = (deps: AssistantNotificationActio
     AssistantAction.MarkAllRead,
     useCallback(async (): Promise<AssistantActionResultType> => {
       // Nothing loaded yet looks like nothing unread: report not-ready.
-      if (items.length === ValueConstants.zero && unreadCount === ValueConstants.zero) {
+      if (items.length === Numbers.zero && unreadCount === Numbers.zero) {
         return { ok: false, error: AssistantActionError.NotReady };
       }
-      if (unreadCount === ValueConstants.zero) return { ok: true, n: { unread: ValueConstants.zero } };
+      if (unreadCount === Numbers.zero) return { ok: true, n: { unread: Numbers.zero } };
       onMarkAllRead();
-      return { ok: true, n: { unread: ValueConstants.zero } };
+      return { ok: true, n: { unread: Numbers.zero } };
     }, [items, unreadCount, onMarkAllRead]),
   );
 

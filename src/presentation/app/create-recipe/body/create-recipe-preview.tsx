@@ -7,7 +7,7 @@ import { CreateRecipeHeader } from '@presentation/app/create-recipe/body/create-
 import type { UseCreateRecipeResult } from '@presentation/app/create-recipe/model/use-create-recipe-result';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { controlSizes } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 
 export interface CreateRecipePreviewProps {
@@ -40,8 +40,8 @@ export const CreateRecipePreview = ({ vm }: CreateRecipePreviewProps): React.JSX
         <View style={[styles.refiningTrack, { backgroundColor: colors.border }]}>
           <LinearGradient
             colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-            start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-            end={{ x: ValueConstants.one, y: ValueConstants.zero }}
+            start={{ x: Numbers.zero, y: Numbers.zero }}
+            end={{ x: Numbers.one, y: Numbers.zero }}
             style={styles.refiningFill}
           />
         </View>
@@ -95,7 +95,7 @@ export const CreateRecipePreview = ({ vm }: CreateRecipePreviewProps): React.JSX
         proposal={vm.proposal}
         onAcceptProposal={vm.onAcceptProposal}
         onRejectProposal={vm.onRejectProposal}
-        bottomInset={vm.hasTopNavigation ? ValueConstants.zero : vm.insets.bottom}
+        bottomInset={vm.hasTopNavigation ? Numbers.zero : vm.insets.bottom}
       />
     </>
   );
@@ -111,6 +111,6 @@ const styles = StyleSheet.create({
     width: '40%',
   },
   content: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

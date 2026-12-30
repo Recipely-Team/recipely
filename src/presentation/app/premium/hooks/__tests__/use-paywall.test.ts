@@ -6,8 +6,8 @@ jest.mock('@presentation/base/hooks/subscriptions/use-is-premium', () => ({ useI
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { FailureCode, NetworkFailure, type Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, FailureCodes, ok } from '@shared-kernel/core';
+import { NetworkFailure } from '@core/failure';
 import { PremiumProductIds } from '@application/subscriptions/premium-product-ids';
 import type { ApplicationStores } from '@application/di/application-stores';
 import type { SubscriptionProduct } from '@domain/subscriptions/subscription-product';
@@ -96,7 +96,7 @@ describe('usePaywall', () => {
 
     it('stays quiet when the user closed the store sheet themselves', async () => {
       const { hook, purchase } = await ready();
-      purchase.mockResolvedValue(fail({ code: FailureCode.Cancelled } as Failure));
+      purchase.mockResolvedValue(fail({ code: FailureCodes.cancelled } as Failure));
 
       await act(async () => hook.current.purchase());
 

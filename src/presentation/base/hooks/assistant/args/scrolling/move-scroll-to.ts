@@ -1,5 +1,5 @@
 import type { AssistantScrollableProps } from '@presentation/base/hooks/assistant/actions/assistant-scrollable-props';
-import { hasKey } from '@core/guards/type-guards';
+import { hasKey } from '@shared-kernel/core';
 
 /** The handle a list hands back, named here so both callers describe the same thing. */
 type ScrollHandleType = Parameters<AssistantScrollableProps['ref']>[0];

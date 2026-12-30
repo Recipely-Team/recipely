@@ -1,5 +1,4 @@
-import { Failure } from '@core/failure/failure';
-import { FailureCode } from '@core/failure/failure-code';
+import { Failure, FailureCodes } from '@shared-kernel/core';
 
 /**
  * Failure produced when a network request cannot be completed due to
@@ -10,8 +9,9 @@ import { FailureCode } from '@core/failure/failure-code';
  * by design.
  */
 export class NetworkFailure extends Failure {
-  readonly code = FailureCode.Network;
-  constructor(readonly message: string = 'Network error') {
-    super();
+  constructor(
+    message: string = 'Network error',
+  ) {
+    super(FailureCodes.network, { message });
   }
 }

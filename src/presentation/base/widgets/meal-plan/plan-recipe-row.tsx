@@ -5,7 +5,7 @@ import { FoodThumb } from '@presentation/base/widgets/diary/food-thumb';
 import { FoodThumbIcon } from '@presentation/base/widgets/diary/food-thumb-icon';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { controlSizes, fontSizes, fontWeights, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanRecipeRowProps {
   name: string;
@@ -24,10 +24,10 @@ export const PlanRecipeRow = ({ name, imageUrl, meta, thumbSize = mealPlanSizes.
     <View style={styles.row}>
       <FoodThumb imageUrl={imageUrl} icon={imageUrl === null ? FoodThumbIcon.Food : null} size={thumbSize} />
       <View style={styles.text}>
-        <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} numberOfLines={ValueConstants.two}>
+        <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} numberOfLines={Numbers.two}>
           {name}
         </SizedText>
-        <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={Numbers.one}>
           {meta}
         </SizedText>
       </View>
@@ -48,6 +48,6 @@ export const PlanRecipeRow = ({ name, imageUrl, meta, thumbSize = mealPlanSizes.
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
   action: { minHeight: controlSizes.touchTarget, justifyContent: 'center', paddingHorizontal: spacing.sm, borderRadius: radii.md },
 });

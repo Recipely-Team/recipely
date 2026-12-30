@@ -1,6 +1,6 @@
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
 import { ImportFileMimeType } from '@domain/recipes/import-file/import-file-mime-type';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 
 const TYPE_BY_EXTENSION: Record<string, string> = {
   jpg: ImportFileMimeType.Jpeg,
@@ -11,7 +11,7 @@ const TYPE_BY_EXTENSION: Record<string, string> = {
   heif: ImportFileMimeType.Heif,
   pdf: ImportFileMimeType.Pdf,
 };
-const EXTENSION_SEPARATOR = CharConstants.dot;
+const EXTENSION_SEPARATOR = Chars.dot;
 
 /**
  * A browser `File` — picked or dropped — as a page the import can carry.
@@ -21,11 +21,11 @@ const EXTENSION_SEPARATOR = CharConstants.dot;
  * type, and the batch refuses it as unreadable.
  */
 export const toImportFile = (file: File): ImportFile => {
-  const extension = file.name.split(EXTENSION_SEPARATOR).pop()?.toLowerCase() ?? CharConstants.empty;
+  const extension = file.name.split(EXTENSION_SEPARATOR).pop()?.toLowerCase() ?? Chars.empty;
   return {
     uri: URL.createObjectURL(file),
     fileName: file.name,
-    mimeType: file.type !== CharConstants.empty ? file.type : (TYPE_BY_EXTENSION[extension] ?? CharConstants.empty),
+    mimeType: file.type !== Chars.empty ? file.type : (TYPE_BY_EXTENSION[extension] ?? Chars.empty),
     sizeBytes: file.size,
   };
 };

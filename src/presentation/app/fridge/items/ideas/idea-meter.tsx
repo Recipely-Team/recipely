@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { fridgeSizes, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface IdeaMeterProps {
   used: number;
@@ -15,7 +15,7 @@ export interface IdeaMeterProps {
  */
 export const IdeaMeter = ({ used, missing }: IdeaMeterProps): React.JSX.Element => {
   const colors = useTheme().colors;
-  const total = Math.max(ValueConstants.one, used + missing);
+  const total = Math.max(Numbers.one, used + missing);
   return (
     <View style={styles.row} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       {Array.from({ length: total }, (_, index) => (
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     gap: spacing.xxs,
   },
   segment: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     height: fridgeSizes.meterSegment,
     borderRadius: radii.round,
   },

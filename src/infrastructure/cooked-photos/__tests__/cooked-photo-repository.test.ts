@@ -1,5 +1,5 @@
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { CookedPhotoReportReason } from '@domain/cooked-photos/cooked-photo-report-reason';
 import { CookedPhotoRepository } from '@infrastructure/cooked-photos/cooked-photo-repository';
 import type { CookedPhotoDto } from '@infrastructure/cooked-photos/dtos/cooked-photo-dto';

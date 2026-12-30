@@ -49,7 +49,7 @@ describe('UserProfileEntity.create', () => {
 
     expect(result.ok).toBe(false);
     if (!result.ok) {
-      expect(result.failure.code).toBe('validation');
+      expect(result.failure.code.value).toBe('validation');
       expect(result.failure.field).toBe('id');
     }
   });
@@ -59,7 +59,7 @@ describe('UserProfileEntity.create', () => {
 
     expect(result.ok).toBe(false);
     if (!result.ok) {
-      expect(result.failure.code).toBe('validation');
+      expect(result.failure.code.value).toBe('validation');
       expect(result.failure.field).toBe('displayName');
     }
   });

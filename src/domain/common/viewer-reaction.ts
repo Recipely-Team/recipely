@@ -1,5 +1,4 @@
-import { ValueConstants } from '@core/constants';
-import { BaseValueObject } from '@core/value-object/base-value-object';
+import { Numbers, ValueObject } from '@shared-kernel/core';
 
 interface ViewerReactionValue {
   readonly count: number;
@@ -18,27 +17,27 @@ interface ViewerReactionValue {
  *   invalid reaction to report and no `Result` to unwrap.
  * - **Equality by value:** two reactions with the same count and standing are the same.
  */
-export class ViewerReaction extends BaseValueObject<ViewerReactionValue> {
+export class ViewerReaction extends ValueObject<ViewerReactionValue> {
   private constructor(value: ViewerReactionValue) {
     super(value);
   }
 
   static of(count: number, isMine: boolean): ViewerReaction {
-    const safe = Number.isFinite(count) ? Math.max(ValueConstants.zero, Math.trunc(count)) : ValueConstants.zero;
+    const safe = Number.isFinite(count) ? Math.max(Numbers.zero, Math.trunc(count)) : Numbers.zero;
     return new ViewerReaction({ count: safe, mine: isMine });
   }
 
   get count(): number {
-    return this._value.count;
+    return this.value.count;
   }
 
   get mine(): boolean {
-    return this._value.mine;
+    return this.value.mine;
   }
 
   set(isMine: boolean): ViewerReaction {
     if (isMine === this.mine) return this;
-    const step = isMine ? ValueConstants.one : -ValueConstants.one;
+    const step = isMine ? Numbers.one : -Numbers.one;
     return ViewerReaction.of(this.count + step, isMine);
   }
 
@@ -46,7 +45,7 @@ export class ViewerReaction extends BaseValueObject<ViewerReactionValue> {
     return this.set(!this.mine);
   }
 
-  override equals(other: BaseValueObject<ViewerReactionValue>): boolean {
+  override equals(other: ValueObject<ViewerReactionValue>): boolean {
     return other instanceof ViewerReaction && other.count === this.count && other.mine === this.mine;
   }
 }

@@ -6,14 +6,14 @@ import { BREAKPOINTS } from '@presentation/base/responsive/breakpoints';
 import { useIsHydrated } from '@presentation/base/responsive/use-is-hydrated';
 import { OrientationType } from '@presentation/base/responsive/orientation-type';
 import type { LayoutContextValue } from '@presentation/base/responsive/layout-context-value';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { WindowPostureInterface } from '@domain/display/window-posture-interface';
 import { useWindowPosture } from '@presentation/base/responsive/fold/use-window-posture';
 
 const DEFAULT_VALUE: LayoutContextValue = {
-  width: ValueConstants.zero,
-  height: ValueConstants.zero,
-  aspectRatio: ValueConstants.one,
+  width: Numbers.zero,
+  height: Numbers.zero,
+  aspectRatio: Numbers.one,
   orientation: OrientationType.Portrait,
   breakpoint: 'mobile',
   hasTopNavigation: false,
@@ -59,7 +59,7 @@ export const LayoutProvider = ({ children, postureSource }: LayoutProviderProps)
     const isExpanded = width >= BREAKPOINTS.desktop;
     const hasTopNavigation = isExpanded;
     const isCompact = breakpoint === BreakpointType.Mobile;
-    const aspectRatio = height === ValueConstants.zero ? ValueConstants.one : width / height;
+    const aspectRatio = height === Numbers.zero ? Numbers.one : width / height;
     return { width, height, aspectRatio, orientation, breakpoint, hasTopNavigation, isExpanded, isCompact, fold };
   }, [isGated, width, height, fold]);
 

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isBlank } from '@core/guards/type-guards';
+import { Chars, isBlank, Numbers } from '@shared-kernel/core';
 import { HouseholdCard } from '@presentation/app/household/items/household-card';
 import { HouseholdPrivateLine } from '@presentation/app/household/items/household-private-line';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -27,7 +26,7 @@ export interface HouseholdStartProps {
 export const HouseholdStart = ({ isPending, onStart, onCode }: HouseholdStartProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const [code, setCode] = useState<string>(CharConstants.empty);
+  const [code, setCode] = useState<string>(Chars.empty);
   const isEmpty = isBlank(code);
   const submit = (): void => {
     if (!isEmpty) onCode(code);
@@ -82,9 +81,9 @@ const styles = StyleSheet.create({
   codeCard: { marginTop: spacing.md },
   codeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   input: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     flexBasis: CODE_FIELD_MIN_WIDTH,
-    minWidth: ValueConstants.zero,
+    minWidth: Numbers.zero,
     minHeight: controlSizes.buttonSm,
     paddingHorizontal: spacing.md,
     fontSize: fontSizes.body,

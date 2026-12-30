@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Failure } from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
 import { failureContent } from '@presentation/base/errors/failure-lookups';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { useTranslations } from '@presentation/i18n';

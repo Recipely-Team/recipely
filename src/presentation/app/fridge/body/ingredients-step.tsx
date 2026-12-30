@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import type { Failure } from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { FormBanner } from '@presentation/base/widgets/feedback/form-banner';
 import { useTheme } from '@presentation/base/theme/context/use-theme';

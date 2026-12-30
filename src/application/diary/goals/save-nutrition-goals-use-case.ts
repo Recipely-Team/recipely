@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { NutritionGoals } from '@domain/diary/nutrition/nutrition-goals';
 import type { FoodDiaryRepositoryInterface } from '@domain/diary/food-diary-repository-interface';
 

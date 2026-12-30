@@ -1,14 +1,14 @@
 import type { AssistantActionType } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionHandlerType } from '@domain/assistant/actions/assistant-action-handler';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { isAssistantAction } from '@domain/assistant/actions/is-assistant-action';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import { ScreenElementRegistry } from '@application/assistant/screen/screen-element-registry';
 import { formatScreenSnapshot } from '@application/assistant/screen/format-screen-snapshot';
 
 /** Between the route and what is on it — "screen=/recipes; recipes=1) Baklava". */
-const SCREEN_LINE_SEPARATOR = CharConstants.semicolonSpace;
+const SCREEN_LINE_SEPARATOR = Chars.semicolonSpace;
 
 /** What a remembered failure says when the handler did not name a reason. */
 const UNNAMED_ERROR = 'failed';
@@ -75,7 +75,7 @@ export class AssistantActionRegistry {
   private readonly fallbacks = new Map<AssistantActionType, AssistantActionHandlerType>();
   /** Woken whenever a handler registers, so a caller can wait for a screen to arrive. */
   private readonly watchers = new Set<(action: AssistantActionType) => void>();
-  private describeScreen: () => string = () => CharConstants.empty;
+  private describeScreen: () => string = () => Chars.empty;
   /**
    * What each mounted screen is showing, innermost last.
    *
@@ -119,8 +119,8 @@ export class AssistantActionRegistry {
 
       // Remove this handler wherever it sits: two screens can share a key and both stay mounted.
       const at = current.lastIndexOf(handler);
-      if (at !== ValueConstants.minusOne) current.splice(at, ValueConstants.one);
-      if (current.length === ValueConstants.zero) this.handlers.delete(action);
+      if (at !== Numbers.minusOne) current.splice(at, Numbers.one);
+      if (current.length === Numbers.zero) this.handlers.delete(action);
     };
   }
 
@@ -138,7 +138,7 @@ export class AssistantActionRegistry {
 
   /** Whether some screen — not the fallback — answers `action` right now. */
   hasScreenHandler(action: AssistantActionType): boolean {
-    return (this.handlers.get(action) ?? []).length > ValueConstants.zero;
+    return (this.handlers.get(action) ?? []).length > Numbers.zero;
   }
 
   /**
@@ -203,8 +203,8 @@ export class AssistantActionRegistry {
     this.contentDescribers.push(describe);
     return () => {
       const at = this.contentDescribers.lastIndexOf(describe);
-      if (at !== ValueConstants.minusOne) {
-        this.contentDescribers.splice(at, ValueConstants.one);
+      if (at !== Numbers.minusOne) {
+        this.contentDescribers.splice(at, Numbers.one);
       }
     };
   }
@@ -220,20 +220,20 @@ export class AssistantActionRegistry {
     this.readingDescribers.push(read);
     return () => {
       const at = this.readingDescribers.lastIndexOf(read);
-      if (at !== ValueConstants.minusOne) {
-        this.readingDescribers.splice(at, ValueConstants.one);
+      if (at !== Numbers.minusOne) {
+        this.readingDescribers.splice(at, Numbers.one);
       }
     };
   }
 
   /** Everything the innermost screen is showing, for `readScreen` to say aloud. */
   get screenReading(): string {
-    const last = this.readingDescribers[this.readingDescribers.length - ValueConstants.one];
-    const reading = last === undefined ? CharConstants.empty : this.describe(last);
+    const last = this.readingDescribers[this.readingDescribers.length - Numbers.one];
+    const reading = last === undefined ? Chars.empty : this.describe(last);
     const seen = this.describe(() => formatScreenSnapshot(this.screenElements.snapshot()));
-    return [reading === CharConstants.empty ? this.screenContext : reading, seen]
-      .filter((part) => part !== CharConstants.empty)
-      .join(CharConstants.newline);
+    return [reading === Chars.empty ? this.screenContext : reading, seen]
+      .filter((part) => part !== Chars.empty)
+      .join(Chars.newline);
   }
 
   /** The last failure this session produced, or null if nothing has failed. */
@@ -245,10 +245,10 @@ export class AssistantActionRegistry {
   get screenContext(): string {
     // A throwing describer must not take the tool response with it.
     const route = this.describe(() => this.describeScreen());
-    const last = this.contentDescribers[this.contentDescribers.length - ValueConstants.one];
-    const content = last === undefined ? CharConstants.empty : this.describe(last);
+    const last = this.contentDescribers[this.contentDescribers.length - Numbers.one];
+    const content = last === undefined ? Chars.empty : this.describe(last);
     return [route, content]
-      .filter((part) => part !== CharConstants.empty)
+      .filter((part) => part !== Chars.empty)
       .join(SCREEN_LINE_SEPARATOR);
   }
 
@@ -256,7 +256,7 @@ export class AssistantActionRegistry {
     try {
       return from();
     } catch {
-      return CharConstants.empty;
+      return Chars.empty;
     }
   }
 
@@ -270,7 +270,7 @@ export class AssistantActionRegistry {
     }
 
     const stack = this.handlers.get(action) ?? [];
-    for (let at = stack.length - ValueConstants.one; at >= ValueConstants.zero; at -= ValueConstants.one) {
+    for (let at = stack.length - Numbers.one; at >= Numbers.zero; at -= Numbers.one) {
       try {
         const handler = stack[at];
         if (handler === undefined) continue;
@@ -291,7 +291,7 @@ export class AssistantActionRegistry {
       }
     }
 
-    if (stack.length === ValueConstants.zero) {
+    if (stack.length === Numbers.zero) {
       return this.withContext({ ok: false, error: AssistantActionError.UnavailableHere });
     }
     return this.withContext({ ok: false, error: AssistantActionError.NotFound });
@@ -303,7 +303,7 @@ export class AssistantActionRegistry {
         `error=${result.error ?? UNNAMED_ERROR}`,
         this.screenContext,
       ]
-        .filter((part) => part !== CharConstants.empty)
+        .filter((part) => part !== Chars.empty)
         .join(SCREEN_LINE_SEPARATOR);
     }
 
@@ -311,6 +311,6 @@ export class AssistantActionRegistry {
     if (result.ctx !== undefined) return result;
 
     const ctx = this.screenContext;
-    return ctx === CharConstants.empty ? result : { ...result, ctx };
+    return ctx === Chars.empty ? result : { ...result, ctx };
   }
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { router, type Href } from 'expo-router';
-import { CharConstants } from '@core/constants';
-import { ConflictFailure, type Failure } from '@core/failure';
+import { Chars, type Failure } from '@shared-kernel/core';
+import { ConflictFailure } from '@core/failure';
 import { CollectionName } from '@domain/collections/collection-name';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
@@ -53,7 +53,7 @@ export const useAssistantCollectionActions = (): AssistantCollectionActions => {
 
   const lookUp = async (raw: string | undefined): Promise<CollectionLookupType> => {
     if (userId === null) return { answer: { ok: false, error: AssistantActionError.SignedOut } };
-    const name = CollectionName.create(raw ?? CharConstants.empty);
+    const name = CollectionName.create(raw ?? Chars.empty);
     if (!name.ok) return { answer: { ok: false, error: AssistantActionError.Empty } };
     if (collectionsStore.getState().collections.status !== StoreStatus.Loaded) await collectionsStore.getState().load();
     const collections = collectionsStore.getState().collections;
@@ -64,8 +64,8 @@ export const useAssistantCollectionActions = (): AssistantCollectionActions => {
 
   useAssistantAction(AssistantAction.CreateCollection, async (arg?: string): Promise<AssistantActionResultType> => {
     if (userId === null) return { ok: false, error: AssistantActionError.SignedOut };
-    const name = arg?.trim() ?? CharConstants.empty;
-    if (name === CharConstants.empty) return { ok: false, error: AssistantActionError.Empty };
+    const name = arg?.trim() ?? Chars.empty;
+    if (name === Chars.empty) return { ok: false, error: AssistantActionError.Empty };
     const created = await collectionsStore.getState().create(name);
     return created.ok ? { ok: true, title: created.value.name } : failed(created.failure);
   });

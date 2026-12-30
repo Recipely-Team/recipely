@@ -15,7 +15,7 @@ import { borderWidths, fontSizes, opacities, fontWeights, iconSizes, letterSpaci
 import { appVersion } from '@presentation/base/utils/app-version';
 import { PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '@infrastructure/constants/api/api-hosts';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ProfileWebSettingsProps {
   language: string;
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xxl,
     marginBottom: spacing.lg,
   },
-  firstHeading: { marginTop: ValueConstants.zero },
+  firstHeading: { marginTop: Numbers.zero },
   card: {
     borderWidth: borderWidths.hairline,
     borderRadius: radii.xl,
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   },
   appearance: { gap: spacing.lg },
   // A list of rows draws its own padding.
-  listCard: { paddingVertical: ValueConstants.zero, paddingHorizontal: ValueConstants.zero, overflow: 'hidden' },
+  listCard: { paddingVertical: Numbers.zero, paddingHorizontal: Numbers.zero, overflow: 'hidden' },
   inlineRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -150,9 +150,9 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
   },
   rowLabel: { fontWeight: fontWeights.semibold },
-  modeControl: { minWidth: profileWebMetrics.modeControlMinWidth, flexShrink: ValueConstants.one },
+  modeControl: { minWidth: profileWebMetrics.modeControlMinWidth, flexShrink: Numbers.one },
   themeLabel: { marginBottom: spacing.md },
-  helpCopy: { flex: ValueConstants.one, minWidth: profileWebMetrics.helpCopyMinWidth },
+  helpCopy: { flex: Numbers.one, minWidth: profileWebMetrics.helpCopyMinWidth },
   helpButton: {
     flexDirection: 'row',
     alignItems: 'center',

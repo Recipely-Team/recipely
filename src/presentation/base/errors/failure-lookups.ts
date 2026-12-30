@@ -1,6 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
 import type { Failure } from '@presentation/base/types';
-import { FailureCode } from '@core/failure';
+import type { FailureKind } from '@shared-kernel/core';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 import type { IoniconNameType } from '@presentation/base/errors/ionicon-name';
 import type { FailureContentKeyType } from '@presentation/base/errors/failure-content-key';
@@ -15,7 +15,7 @@ import { MESSAGE_KEY_TO_CONTENT_KEY } from '@presentation/base/errors/message-ke
 //      that can separate two errors sharing one `code` (a refused prompt and an
 //      unusable AI response are both `unprocessable`), so it wins when we have
 //      dedicated copy for it.
-//   2. `failure.code` — the coarse bucket set by the failure's class. The
+//   2. `failure.kind` — the coarse bucket its code belongs to. The
 //      fallback for an unrecognised key, for client-raised/transport failures
 //      (no key at all), and for a backend older than the catalogue rollout.
 //      Behaviour here is unchanged from before the key channel existed.
@@ -23,22 +23,26 @@ import { MESSAGE_KEY_TO_CONTENT_KEY } from '@presentation/base/errors/message-ke
 // Everything downstream (content, toast message, severity, icon) is derived from
 // the SAME resolved content key, so a failure can never read as one thing and be
 // coloured as another.
-// Exhaustive by construction: `FailureCode` is a closed union, so a new code
+// Exhaustive by construction: `FailureKind` is a closed union, so a new kind
 // that arrives without copy here is a compile error rather than a silent
 // fall-through to the "unknown" wording.
-const CODE_TO_KEY: Record<FailureCode, FailureContentKeyType> = {
-  [FailureCode.Network]: 'network',
-  [FailureCode.Timeout]: 'timeout',
-  [FailureCode.Server]: 'server',
-  [FailureCode.NotFound]: 'notFound',
-  [FailureCode.Unauthorized]: 'unauthorized',
-  [FailureCode.Forbidden]: 'forbidden',
-  [FailureCode.Conflict]: 'conflict',
-  [FailureCode.RateLimit]: 'rateLimit',
-  [FailureCode.Validation]: 'validation',
-  [FailureCode.Cancelled]: 'cancelled',
-  [FailureCode.Unknown]: 'unknown',
+const KIND_TO_KEY: Record<FailureKind, FailureContentKeyType> = {
+  network: 'network',
+  timeout: 'timeout',
+  unavailable: 'server',
+  notFound: 'notFound',
+  unauthorized: 'unauthorized',
+  forbidden: 'forbidden',
+  conflict: 'conflict',
+  tooManyRequests: 'rateLimit',
+  validation: 'validation',
+  cancelled: 'cancelled',
+  storage: 'unknown',
+  unexpected: 'unknown',
 };
+
+/** Read this way because a server or a library newer than this app can bring a kind it does not know. */
+const KEY_BY_KIND: Partial<Record<string, FailureContentKeyType>> = KIND_TO_KEY;
 
 const KEY_TO_SEVERITY: Partial<Record<FailureContentKeyType, SeverityType>> = {
   notFound: SeverityType.Neutral,
@@ -185,11 +189,9 @@ const FALLBACK_ICON: IoniconNameType = 'sad-outline';
 const dedicatedKeyFor = (failure: Failure): FailureContentKeyType | undefined =>
   failure.messageKey === undefined ? undefined : MESSAGE_KEY_TO_CONTENT_KEY[failure.messageKey];
 
-/** Read as partial: a code from a newer server than this table still lands on the generic copy. */
-const KEY_BY_CODE: Partial<Record<string, FailureContentKeyType>> = CODE_TO_KEY;
-
+/** A code from a newer server than these tables still lands on the generic copy. */
 const keyFor = (failure: Failure): FailureContentKeyType =>
-  dedicatedKeyFor(failure) ?? KEY_BY_CODE[failure.code] ?? 'unknown';
+  dedicatedKeyFor(failure) ?? KEY_BY_KIND[failure.kind] ?? 'unknown';
 
 /** The semantic severity a failure should be rendered with (defaults to danger). */
 export const failureSeverity = (failure: Failure): SeverityType =>

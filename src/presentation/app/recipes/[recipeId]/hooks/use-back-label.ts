@@ -1,7 +1,7 @@
 import { useRootNavigationState } from 'expo-router';
 import { useTranslations } from '@presentation/i18n';
 import { RoutePaths } from '@presentation/base/constants';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Label for the recipe detail's back link, named after where back actually goes.
@@ -16,6 +16,6 @@ export const useBackLabel = (): string => {
   const t = useTranslations();
   // Typed as always present, but undefined until the navigator is ready.
   const state = useRootNavigationState() as ReturnType<typeof useRootNavigationState> | undefined;
-  const previous = state?.routes[state.index - ValueConstants.one]?.name;
+  const previous = state?.routes[state.index - Numbers.one]?.name;
   return previous === RoutePaths.recipesRouteName ? t.recipes.backToRecipes : t.common.back;
 };

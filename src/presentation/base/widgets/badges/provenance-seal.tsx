@@ -2,7 +2,7 @@ import { useTranslations } from '@presentation/i18n';
 import { Fragment } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { BrandColors, radii } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
@@ -48,11 +48,11 @@ export interface ProvenanceSealProps {
 export const ProvenanceSeal = ({ marks, surface, size, label: override, decorative = false }: ProvenanceSealProps): React.JSX.Element | null => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  if (marks.length === ValueConstants.zero) return null;
+  if (marks.length === Numbers.zero) return null;
 
   const isOnPhoto = surface === SealSurface.Photo;
   const glyph = Math.round(size * (isOnPhoto ? m.glyphShareOnPhoto : m.glyphShareOnPage));
-  const isPair = marks.length > ValueConstants.one;
+  const isPair = marks.length > Numbers.one;
   const label = override ?? provenanceLabel(t, marks);
 
   const face = (
@@ -66,7 +66,7 @@ export const ProvenanceSeal = ({ marks, surface, size, label: override, decorati
           height: size,
           minWidth: size,
           gap: Math.round(size * m.gapShare),
-          paddingHorizontal: isPair ? Math.round(size * m.pairPaddingShare) : ValueConstants.zero,
+          paddingHorizontal: isPair ? Math.round(size * m.pairPaddingShare) : Numbers.zero,
           borderWidth: isOnPhoto ? m.ringOnPhoto : m.ringOnPage,
           borderColor: isOnPhoto ? BrandColors.sealRing : colors.cardBorder,
         },
@@ -74,7 +74,7 @@ export const ProvenanceSeal = ({ marks, surface, size, label: override, decorati
     >
       {marks.map((mark, i) => (
         <Fragment key={mark}>
-          {i > ValueConstants.zero ? (
+          {i > Numbers.zero ? (
             <View style={[styles.divider, { height: Math.round(size * m.dividerHeightShare) }]} />
           ) : null}
           <ProvenanceGlyph mark={mark} size={glyph} />

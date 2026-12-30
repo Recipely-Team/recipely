@@ -1,5 +1,5 @@
+import { fail, ok } from '@shared-kernel/core';
 import { ErrorMessageKey, NotFoundFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { configureCollectionPageStore } from '@application/collections/page/collection-page-store';
 import { GetCollectionUseCase } from '@application/collections/page/get-collection-use-case';

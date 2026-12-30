@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { durations } from '@presentation/base/theme';
-import { TimeConstants } from '@core/constants';
+import { TimeUnits } from '@shared-kernel/core';
 
 const KEYFRAMES_ID = 'recipely-shimmer';
 const KEYFRAMES = `@keyframes ${KEYFRAMES_ID}{0%{background-position:200% 0}100%{background-position:-200% 0}}`;
@@ -33,6 +33,6 @@ export const WebShimmer = {
   style: (base: string, highlight: string): Omit<CSSProperties, 'background'> => ({
     backgroundImage: `linear-gradient(90deg, ${base} 25%, ${highlight} 50%, ${base} 75%)`,
     backgroundSize: '200% 100%',
-    animation: `${KEYFRAMES_ID} ${String(durations.shimmer / TimeConstants.millisecondsPerSecond)}s linear infinite`,
+    animation: `${KEYFRAMES_ID} ${String(durations.shimmer / TimeUnits.millisecondsPerSecond)}s linear infinite`,
   }),
 };

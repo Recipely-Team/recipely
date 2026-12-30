@@ -1,6 +1,5 @@
-import { NetworkFailure, type Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
+import { NetworkFailure } from '@core/failure';
 import type { UserProfileEntity } from '@domain/user-profile/user-profile-entity';
 import type { ViewedUserProfile } from '@domain/user-profile/viewed-user-profile';
 import type { UserProfileRepositoryInterface } from '@domain/user-profile/user-profile-repository-interface';

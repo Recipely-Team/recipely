@@ -1,8 +1,6 @@
-import { fail } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import { ErrorMessageKey, ValidationFailure, type Failure } from '@core/failure';
+import { fail, type Failure, isBlank, type Result } from '@shared-kernel/core';
+import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { isBlank } from '@core/guards/type-guards';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import type { FoodDiaryRepositoryInterface } from '@domain/diary/food-diary-repository-interface';
 import type { MealParseInputType } from '@domain/diary/meal/meal-parse-input';

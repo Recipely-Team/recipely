@@ -11,7 +11,7 @@ import { AssistantAction, type AssistantActionType } from '@domain/assistant/act
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
 import type { ApplicationStores } from '@application/di/application-stores';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { RoutePaths } from '@presentation/base/constants';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';

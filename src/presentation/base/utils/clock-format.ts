@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 /**
  * How a clock reading is padded: `9:05`, never `9:5`.
  *
@@ -10,5 +10,5 @@ import { CharConstants } from '@core/constants';
  */
 export const ClockFormat = {
   digits: 2,
-  pad: CharConstants.zeroDigit,
+  pad: Chars.zeroDigit,
 } as const;

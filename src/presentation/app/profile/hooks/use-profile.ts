@@ -7,7 +7,7 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 import { failureToastMessage } from '@presentation/base/errors/failure-lookups';
 import { useAvatarUpload } from '@presentation/base/hooks/profile/use-avatar-upload';
 import type { ProfileStatsState } from '@presentation/app/profile/model/profile-stats-state';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
 import { useSignedInUser } from '@presentation/base/hooks/auth/use-signed-in-user';
 
@@ -51,11 +51,11 @@ export const useProfile = (): UseProfileResult => {
 
   const user = useSignedInUser();
   const userId = user?.id;
-  const displayName = user?.displayName ?? CharConstants.empty;
-  const email = user?.email.value ?? CharConstants.empty;
+  const displayName = user?.displayName ?? Chars.empty;
+  const email = user?.email.value ?? Chars.empty;
   const photoUri = user?.photoUrl ?? undefined;
-  const handle = email.split(CharConstants.at)[ValueConstants.zero] ?? CharConstants.empty;
-  const bio = user?.bio?.trim() ?? CharConstants.empty;
+  const handle = email.split(Chars.at)[Numbers.zero] ?? Chars.empty;
+  const bio = user?.bio?.trim() ?? Chars.empty;
   const isCreator = user?.creatorClaims.isCreator ?? false;
 
   useEffect(() => {

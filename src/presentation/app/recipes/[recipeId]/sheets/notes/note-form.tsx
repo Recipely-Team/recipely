@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useStore } from 'zustand';
-import type { Failure } from '@core/failure';
-import { CharConstants } from '@core/constants';
+import { Chars, type Failure } from '@shared-kernel/core';
 import { RecipeNoteText } from '@domain/recipes/notes/recipe-note-text';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -28,7 +27,7 @@ export const NoteForm = ({ recipeId, note, onDone }: NoteFormProps): React.JSX.E
   const { recipeNoteStore } = useStores();
   const save = useStore(recipeNoteStore, (s) => s.save);
   const remove = useStore(recipeNoteStore, (s) => s.remove);
-  const [text, setText] = useState(note ?? CharConstants.empty);
+  const [text, setText] = useState(note ?? Chars.empty);
   const [isBusy, setBusy] = useState(false);
   const canSave = RecipeNoteText.create(text).ok && text.trim() !== note;
   const left = RecipeNoteText.maxLength - text.length;

@@ -1,5 +1,5 @@
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { LoadPremiumStatusUseCase } from '@application/subscriptions/load-premium-status-use-case';
 import { PurchasePremiumUseCase } from '@application/subscriptions/purchase-premium-use-case';
 import { RestorePremiumUseCase } from '@application/subscriptions/restore-premium-use-case';

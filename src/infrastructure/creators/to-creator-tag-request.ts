@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from '@shared-kernel/core';
 import type { CreatorTag } from '@domain/creators/creator-tag';
 import type { CreatorTagRequestDto } from '@infrastructure/creators/dtos/creator-tag-request-dto';
 

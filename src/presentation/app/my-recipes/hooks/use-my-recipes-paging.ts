@@ -1,14 +1,13 @@
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useStore } from 'zustand';
-import type { Failure } from '@core/failure';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { TabType } from '@presentation/app/my-recipes/model/tab-type';
 
 const totalOf = (list: PagedList<RecipeSummaryEntity>): number =>
-  list.status === StoreStatus.Loaded ? list.total : ValueConstants.zero;
+  list.status === StoreStatus.Loaded ? list.total : Numbers.zero;
 
 /**
  * The paging of the Saved, Liked and Created lists: each tab's server total

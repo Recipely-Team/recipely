@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
-import type { Failure } from '@core/failure';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
@@ -13,7 +13,6 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, iconSizes, controlSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
-import { CharConstants, ValueConstants } from '@core/constants';
 
 export interface FeedbackSheetProps {
   visible: boolean;
@@ -28,14 +27,14 @@ export const FeedbackSheet = ({ visible, onClose }: FeedbackSheetProps): React.J
   const submit = useStore(feedbackStore, (s) => s.submit);
   const isSubmitting = useStore(feedbackStore, (s) => s.isSubmitting);
 
-  const [subject, setSubject] = useState(CharConstants.empty);
-  const [message, setMessage] = useState(CharConstants.empty);
+  const [subject, setSubject] = useState(Chars.empty);
+  const [message, setMessage] = useState(Chars.empty);
   const [wasSent, setSent] = useState(false);
   // This sheet's own failure; another submitter's never shows here.
   const [error, setError] = useState<Failure | null>(null);
 
   // The UI requires a subject although the domain allows none.
-  const canSend = subject.trim().length > ValueConstants.zero && message.trim().length > ValueConstants.zero;
+  const canSend = subject.trim().length > Numbers.zero && message.trim().length > Numbers.zero;
 
   const handleSend = async (): Promise<void> => {
     const failure = await submit({ subject, message });
@@ -45,8 +44,8 @@ export const FeedbackSheet = ({ visible, onClose }: FeedbackSheetProps): React.J
 
   const handleClose = (): void => {
     setError(null);
-    setSubject(CharConstants.empty);
-    setMessage(CharConstants.empty);
+    setSubject(Chars.empty);
+    setMessage(Chars.empty);
     setSent(false);
     onClose();
   };
@@ -178,8 +177,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xl,
   },
   iconChip: {
-    width: iconSizes.xxxl * ValueConstants.two,
-    height: iconSizes.xxxl * ValueConstants.two,
+    width: iconSizes.xxxl * Numbers.two,
+    height: iconSizes.xxxl * Numbers.two,
     borderRadius: radii.round,
     alignItems: 'center',
     justifyContent: 'center',

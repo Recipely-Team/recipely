@@ -1,6 +1,5 @@
-import { ConflictFailure, NetworkFailure, type Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
+import { ConflictFailure, NetworkFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import { configureCreatorProfileStore } from '@application/creators/profile/creator-profile-store';
 import { GetViewedUserProfileUseCase } from '@application/user-profile/get-viewed-user-profile-use-case';

@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { hasUnitWord } from '@presentation/base/utils/diary/units/has-unit-word';
 
 /**
@@ -10,5 +10,5 @@ import { hasUnitWord } from '@presentation/base/utils/diary/units/has-unit-word'
 export const unitWord = (t: TranslationsType, unitKey: string, quantity: number): string => {
   if (!hasUnitWord(t, unitKey)) return unitKey;
   const word = t.diary.units[unitKey];
-  return quantity === ValueConstants.one ? word.one : word.other;
+  return quantity === Numbers.one ? word.one : word.other;
 };

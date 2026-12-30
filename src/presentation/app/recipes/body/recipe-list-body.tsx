@@ -26,7 +26,7 @@ import type { FeedRowType } from '@presentation/app/recipes/model/ads/feed-row';
 import { FeedRowView } from '@presentation/app/recipes/items/feed-row-view';
 import { useFeedRows } from '@presentation/app/recipes/hooks/use-feed-rows';
 import { MOBILE_FEED_GUTTER } from '@presentation/app/recipes/model/feed-content-width';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface RecipeListBodyProps {
   vm: UseRecipeListResult;
@@ -147,7 +147,7 @@ export const RecipeListBody = ({ vm }: RecipeListBodyProps): React.JSX.Element =
           vm.isReloadingResults ? (
             <FeedReloadingRows />
           ) : (
-          vm.activeFilterCount > ValueConstants.zero ? (
+          vm.activeFilterCount > Numbers.zero ? (
             <ErrorState
               icon="search"
               severity={SeverityType.Neutral}
@@ -172,7 +172,7 @@ export const RecipeListBody = ({ vm }: RecipeListBodyProps): React.JSX.Element =
         scrollEventThrottle={scrollThrottleMs.perFrame}
         onEndReached={vm.onEndReached}
         onEndReachedThreshold={ListConstants.endReachedThreshold}
-        ListFooterComponent={<FeedFooter isLoadingMore={vm.isLoadingMore} hasMore={vm.recipes.length > ValueConstants.zero ? vm.hasMore : undefined} />}
+        ListFooterComponent={<FeedFooter isLoadingMore={vm.isLoadingMore} hasMore={vm.recipes.length > Numbers.zero ? vm.hasMore : undefined} />}
         contentContainerStyle={[styles.listContent, styles.mobileListContent]}
         style={styles.list}
         refreshControl={
@@ -228,19 +228,19 @@ export const RecipeListBody = ({ vm }: RecipeListBodyProps): React.JSX.Element =
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   bodyContainer: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   bodyTopInset: {
     paddingTop: layoutSizes.homeHeaderMax,
   },
   list: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   listContent: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     paddingHorizontal: MOBILE_FEED_GUTTER,
     paddingTop: spacing.md,
     paddingBottom: spacing.xxl,

@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import type { CreatorClaimRepositoryInterface } from '@domain/auth/creator-claim-repository-interface';
 import { CreatorTag } from '@domain/creators/creator-tag';

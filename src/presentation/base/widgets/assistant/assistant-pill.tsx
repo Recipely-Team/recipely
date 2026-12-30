@@ -27,7 +27,7 @@ import { useKeyboardHeight } from '@presentation/base/hooks/interaction/use-keyb
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTabBarState } from '@presentation/navigation/use-tab-bar-state';
 import { controlSizes, spacing, zIndices } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The assistant's permanent handle, mounted once at the root.
@@ -105,7 +105,7 @@ export const AssistantPill = (): React.JSX.Element | null => {
   const edge = isExpanded ? spacing.xl : spacing.lg;
   const bottom =
     insets.bottom +
-    (hasTabBar ? controlSizes.tabBar : ValueConstants.zero) +
+    (hasTabBar ? controlSizes.tabBar : Numbers.zero) +
     floatingClearance +
     edge;
   // isExpanded is width, so a tablet takes this branch with a software keyboard: lift the dock.

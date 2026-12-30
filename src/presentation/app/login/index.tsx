@@ -13,7 +13,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { resolveRedirect } from '@presentation/navigation/resolve-redirect';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export const LoginScreen = (): React.JSX.Element => {
   const t = useTranslations();
@@ -37,8 +37,8 @@ export const LoginScreen = (): React.JSX.Element => {
         <>
           <LinearGradient
             colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-            start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-            end={{ x: ValueConstants.one, y: ValueConstants.one }}
+            start={{ x: Numbers.zero, y: Numbers.zero }}
+            end={{ x: Numbers.one, y: Numbers.one }}
             style={styles.gradient}
           />
           <LoginHero isLandscapeShell={false} />
@@ -61,9 +61,9 @@ export const LoginScreen = (): React.JSX.Element => {
 const styles = StyleSheet.create({
   gradient: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
+    top: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
     height: '40%',
     borderBottomStartRadius: radii.xxxl,
     borderBottomEndRadius: radii.xxxl,

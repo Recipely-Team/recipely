@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import type { VersionVerdict } from '@domain/app-version/version-verdict';
 import { UpdateRequiredReason } from '@domain/app-version/update-required-reason';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -45,7 +45,7 @@ export const UpdateRequiredGate = ({ verdict }: UpdateRequiredGateProps): React.
   const [isChecking, setChecking] = useState(false);
   const titleRef = useRef<ViewInstance>(null);
   const isBlocked = verdict.reason === UpdateRequiredReason.Blocked;
-  const required = (isBlocked ? verdict.latestVersion : verdict.minimumVersion) ?? verdict.latestVersion ?? CharConstants.empty;
+  const required = (isBlocked ? verdict.latestVersion : verdict.minimumVersion) ?? verdict.latestVersion ?? Chars.empty;
   const versionValues = { current: appVersion, required };
 
   useEffect(() => {
@@ -85,7 +85,7 @@ export const UpdateRequiredGate = ({ verdict }: UpdateRequiredGateProps): React.
           <ThemedText variant="body" style={[styles.centered, { color: colors.textSubtle }]}>
             {isBlocked ? t.appVersion.required.blockedBody : t.appVersion.required.body}
           </ThemedText>
-          {required.length > ValueConstants.zero ? (
+          {required.length > Numbers.zero ? (
             <ThemedText
               variant="caption"
               accessibilityLabel={t.appVersion.required.versionsA11y.replace('{current}', versionValues.current).replace('{required}', versionValues.required)}

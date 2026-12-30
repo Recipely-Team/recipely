@@ -1,9 +1,6 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import type { AssistantUsageReportType } from '@domain/assistant/session/assistant-usage-report';
 
 /**
@@ -18,7 +15,7 @@ import type { AssistantUsageReportType } from '@domain/assistant/session/assista
  *   cadence, which is a session concern, not the budget's.
  * - **A non-number is refused**: it neither ends a session nor warns.
  */
-export class AssistantBudget extends BaseValueObject<number> {
+export class AssistantBudget extends ValueObject<number> {
   private constructor(
     remainingSeconds: number,
     private readonly unlimited: boolean,
@@ -34,7 +31,7 @@ export class AssistantBudget extends BaseValueObject<number> {
   }
 
   get remainingSeconds(): number {
-    return this._value;
+    return this.value;
   }
 
   get isUnlimited(): boolean {
@@ -42,15 +39,15 @@ export class AssistantBudget extends BaseValueObject<number> {
   }
 
   isExhausted(): boolean {
-    return !this.unlimited && this._value <= ValueConstants.zero;
+    return !this.unlimited && this.value <= Numbers.zero;
   }
 
   /** Low enough to say so out loud, but not yet gone. */
   needsWarning(thresholdSeconds: number): boolean {
-    return !this.unlimited && !this.isExhausted() && this._value <= thresholdSeconds;
+    return !this.unlimited && !this.isExhausted() && this.value <= thresholdSeconds;
   }
 
-  override equals(other: BaseValueObject<number>): boolean {
+  override equals(other: ValueObject<number>): boolean {
     return other instanceof AssistantBudget && super.equals(other) && other.unlimited === this.unlimited;
   }
 }

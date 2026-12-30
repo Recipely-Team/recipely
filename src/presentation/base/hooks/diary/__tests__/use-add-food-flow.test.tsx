@@ -1,5 +1,5 @@
 import { act } from 'react-test-renderer';
-import { ok, fail } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { LoggableFood } from '@domain/diary/entry/loggable-food';

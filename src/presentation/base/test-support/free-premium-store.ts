@@ -1,5 +1,5 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 import type { PremiumStore } from '@application/subscriptions/premium-store-contract';
 
 /** A premium store for a free account that never calls a store or the backend — the render harness's default. */

@@ -46,6 +46,7 @@
     "@react-native-firebase/auth": "^26.4.2",
     "@react-native-firebase/crashlytics": "^26.4.2",
     "@react-native-google-signin/google-signin": "^17.0.0",
+    "@shared-kernel/core": "^0.1.2",
     "@shopify/flash-list": "~2.3.2",
     "axios": "^1.7.9",
     "expo": "~58.1.2",
@@ -101,6 +102,7 @@
   },
   "devDependencies": {
     "@react-native/jest-preset": "^0.88.1",
+    "@shared-kernel/eslint-plugin": "^0.1.2",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.2",
     "@types/react": "~19.3.0",

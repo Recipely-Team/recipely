@@ -1,9 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
-import { BaseValueObject } from '@core/value-object/base-value-object';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import { WaterGlasses } from '@domain/diary/day/water-glasses';
 import { CalorieStatus, type CalorieStatusType } from '@domain/diary/nutrition/calorie-status';
@@ -39,7 +36,7 @@ const inRange = (value: number, min: number, max: number): boolean =>
  *   glasses 1–12.
  * - **`calorieStatus`** is the one place the 90 / 110 / 125 % thresholds live.
  */
-export class NutritionGoals extends BaseValueObject<NutritionGoalValues> {
+export class NutritionGoals extends ValueObject<NutritionGoalValues> {
   private constructor(values: NutritionGoalValues) {
     super(values);
   }
@@ -53,7 +50,7 @@ export class NutritionGoals extends BaseValueObject<NutritionGoalValues> {
     if (!Number.isInteger(values.calories) || !inRange(values.calories, DiaryLimits.GoalCaloriesMin, DiaryLimits.GoalCaloriesMax)) {
       return invalid('calories');
     }
-    const badGram = GRAM_FIELDS.find((field) => !inRange(values[field], ValueConstants.zero, DiaryLimits.GoalMacroMax));
+    const badGram = GRAM_FIELDS.find((field) => !inRange(values[field], Numbers.zero, DiaryLimits.GoalMacroMax));
     if (badGram !== undefined) return invalid(badGram);
     const water = WaterGlasses.create(values.waterGlasses);
     if (!water.ok || water.value.value < DiaryLimits.GoalWaterMin) return invalid('waterGlasses');
@@ -76,27 +73,27 @@ export class NutritionGoals extends BaseValueObject<NutritionGoalValues> {
   }
 
   get calories(): number {
-    return this._value.calories;
+    return this.value.calories;
   }
 
   get protein(): number {
-    return this._value.protein;
+    return this.value.protein;
   }
 
   get carbs(): number {
-    return this._value.carbs;
+    return this.value.carbs;
   }
 
   get fat(): number {
-    return this._value.fat;
+    return this.value.fat;
   }
 
   get fiber(): number {
-    return this._value.fiber;
+    return this.value.fiber;
   }
 
   get waterGlasses(): number {
-    return this._value.waterGlasses;
+    return this.value.waterGlasses;
   }
 
   /** Kcal left against the goal; negative once over. */
@@ -125,7 +122,7 @@ export class NutritionGoals extends BaseValueObject<NutritionGoalValues> {
 
   /** Share of the calorie goal (0–1, may exceed 1) one macro's gram goal accounts for, at 4 / 4 / 9 kcal per gram. */
   calorieShare(macro: keyof typeof AtwaterFactors): number {
-    return (this._value[macro] * AtwaterFactors[macro]) / this.calories;
+    return (this.value[macro] * AtwaterFactors[macro]) / this.calories;
   }
 
   /** True when the macro goals miss the calorie goal by more than 10 % — the sheet's warning. */
@@ -134,6 +131,6 @@ export class NutritionGoals extends BaseValueObject<NutritionGoalValues> {
   }
 
   override equals(other: NutritionGoals): boolean {
-    return (Object.keys(DEFAULTS) as (keyof NutritionGoalValues)[]).every((key) => this._value[key] === other.value[key]);
+    return (Object.keys(DEFAULTS) as (keyof NutritionGoalValues)[]).every((key) => this.value[key] === other.value[key]);
   }
 }

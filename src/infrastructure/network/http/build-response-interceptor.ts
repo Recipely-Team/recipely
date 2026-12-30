@@ -3,7 +3,7 @@ import { LogTag, DECRYPT_FAILED_LOG } from '@infrastructure/constants/log-tag';
 import { decryptEnvelope } from '@infrastructure/crypto/aes-envelope';
 import { isEnvelope } from '@infrastructure/network/envelope/is-envelope';
 import type { AxiosHttpClientOptions } from '@infrastructure/network/http/axios-http-client-options';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 
 /**
  * Builds the axios response interceptor that decrypts AES-GCM envelopes back
@@ -32,7 +32,7 @@ export const buildResponseInterceptor = (
       }
     }
     if (options.enableLogging) {
-      console.log(`${LogTag.httpResponse} ${response.status} ${response.config.url ?? CharConstants.empty}`);
+      console.log(`${LogTag.httpResponse} ${response.status} ${response.config.url ?? Chars.empty}`);
     }
     return response;
   };

@@ -20,7 +20,7 @@ import {
 import { MealEntryRow } from '@presentation/app/diary/items/meal-entry-row';
 import { EmptyMealButton } from '@presentation/app/diary/items/empty-meal-button';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface MealCardProps {
   group: MealGroup;
@@ -34,7 +34,7 @@ export const MealCard = ({ group, onAdd, onEdit }: MealCardProps): React.JSX.Ele
   const colors = useTheme().colors;
   const locale = useLocale();
   const name = mealLabel(t, group.meal);
-  const hasItems = group.entries.length > ValueConstants.zero;
+  const hasItems = group.entries.length > Numbers.zero;
   return (
     <View style={[styles.card, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }]}>
       <View style={styles.header}>
@@ -65,7 +65,7 @@ export const MealCard = ({ group, onAdd, onEdit }: MealCardProps): React.JSX.Ele
       </View>
       {hasItems ? (
         group.entries.map((entry, i) => (
-          <View key={entry.id} style={i > ValueConstants.zero ? [styles.separated, { borderTopColor: colors.cardBorder }] : null}>
+          <View key={entry.id} style={i > Numbers.zero ? [styles.separated, { borderTopColor: colors.cardBorder }] : null}>
             <MealEntryRow entry={entry} onPress={onEdit} />
           </View>
         ))
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.sm,
     gap: spacing.sm,
   },
-  title: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm, flexShrink: ValueConstants.one },
+  title: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm, flexShrink: Numbers.one },
   addPill: {
     minHeight: controlSizes.iconBtnSm,
     paddingHorizontal: spacing.md,

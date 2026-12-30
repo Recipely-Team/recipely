@@ -5,7 +5,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { aspectRatios, borderWidths, fontSizes, fontWeights, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface AddPhotoTileProps {
   onPress: () => void;
@@ -32,7 +32,7 @@ export const AddPhotoTile = ({ onPress }: AddPhotoTileProps): React.JSX.Element 
 
 const styles = StyleSheet.create({
   tile: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     aspectRatio: aspectRatios.pagePortrait,
     borderRadius: radii.lg,
     borderWidth: borderWidths.thin,

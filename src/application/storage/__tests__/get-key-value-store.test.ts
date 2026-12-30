@@ -8,7 +8,7 @@ import { TOKENS } from '@application/di/tokens';
 import { getKeyValueStore } from '@application/storage/get-key-value-store';
 import { noopKeyValueStore } from '@application/storage/noop-key-value-store';
 import { FakeKeyValueStore } from '@application/__fixtures__/fake-key-value-store';
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 
 describe('getKeyValueStore', () => {
   beforeEach(() => {
@@ -35,9 +35,9 @@ describe('getKeyValueStore', () => {
   it('falls back to a store whose reads are null and writes are silently dropped', async () => {
     const store = getKeyValueStore();
 
-    await store.setItem('theme_id', 'royal-purple');
+    await store.write('theme_id', 'royal-purple');
 
-    await expect(store.getItem('theme_id')).resolves.toEqual(ok(null));
-    await expect(store.removeItem('theme_id')).resolves.toEqual(ok(undefined));
+    await expect(store.read('theme_id')).resolves.toEqual(ok(null));
+    await expect(store.remove('theme_id')).resolves.toEqual(ok(undefined));
   });
 });

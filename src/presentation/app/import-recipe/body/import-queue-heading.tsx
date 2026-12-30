@@ -17,7 +17,7 @@ import {
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { ImportStatusPill } from '@presentation/app/import-recipe/items/import-status-pill';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { ImportLook } from '@presentation/app/import-recipe/model/import-look';
 
 export interface ImportQueueHeadingProps {
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   originLabel: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
     fontWeight: fontWeights.semibold,
   },
   positionChip: {

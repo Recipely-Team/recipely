@@ -1,4 +1,4 @@
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { recipePageOf } from '@application/__fixtures__/recipe-page-of';
 import { configureRecipeListSearchStore } from '@application/recipes/list-search/recipe-list-search-store';

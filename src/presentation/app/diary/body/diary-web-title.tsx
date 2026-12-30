@@ -5,7 +5,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, diarySizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface DiaryWebTitleProps {
   onOpenGoals: () => void;
@@ -44,7 +44,7 @@ export const DiaryWebTitle = ({ onOpenGoals, modeSwitch }: DiaryWebTitleProps): 
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  spacer: { flex: ValueConstants.one },
+  spacer: { flex: Numbers.one },
   modeSwitch: { marginStart: spacing.sm },
   ghost: {
     flexDirection: 'row',

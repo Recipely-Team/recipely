@@ -1,9 +1,9 @@
+import { fail } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { FridgeDiet } from '@domain/fridge/ideas/fridge-diet';
 import { FridgeRepository } from '@infrastructure/fridge/fridge-repository';
 import { failingHttp } from '@infrastructure/network/http/__fixtures__/failing-http';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
-import { fail } from '@core/result/result-helpers';
 
 /** A client whose every verb, and its multipart upload, answers the failure. */
 const offline = (): AxiosHttpClient => ({

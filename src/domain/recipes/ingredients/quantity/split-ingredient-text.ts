@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { matchUnit } from '@domain/recipes/ingredients/quantity/match-unit';
 import { parseAmount } from '@domain/recipes/ingredients/quantity/parse-amount';
 import { Quantity } from '@domain/recipes/ingredients/quantity/quantity';
@@ -26,20 +26,20 @@ export const splitIngredientText = (trimmed: string): IngredientTextParts | null
   const unitStart = amount.length + afterAmount.length - afterAmount.trimStart().length;
   const matched = matchUnit(trimmed.slice(unitStart));
   const unitEnd = matched === null ? amount.length : unitStart + matched.length;
-  const shouldKeepUnit = matched !== null && trimmed.slice(unitEnd).trim().length > ValueConstants.zero;
+  const shouldKeepUnit = matched !== null && trimmed.slice(unitEnd).trim().length > Numbers.zero;
   const qtyEnd = shouldKeepUnit ? unitEnd : amount.length;
 
   const name = trimmed.slice(qtyEnd).trim();
-  if (name.length === ValueConstants.zero) return null;
+  if (name.length === Numbers.zero) return null;
 
   const quantity = Quantity.create(amount.amount, shouldKeepUnit ? matched.unit : null, amount.upTo);
   if (!quantity.ok) return null;
 
   return {
     quantity: quantity.value,
-    qtyText: trimmed.slice(ValueConstants.zero, qtyEnd).trim(),
-    unitToken: shouldKeepUnit ? trimmed.slice(unitStart, unitEnd) : CharConstants.empty,
+    qtyText: trimmed.slice(Numbers.zero, qtyEnd).trim(),
+    unitToken: shouldKeepUnit ? trimmed.slice(unitStart, unitEnd) : Chars.empty,
     name,
-    decimalMark: trimmed.slice(ValueConstants.zero, amount.length).match(DECIMAL)?.[ValueConstants.one] ?? null,
+    decimalMark: trimmed.slice(Numbers.zero, amount.length).match(DECIMAL)?.[Numbers.one] ?? null,
   };
 };

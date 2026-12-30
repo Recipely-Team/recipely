@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { appVersion } from '@presentation/base/utils/app-version';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';
 import { getLocale } from '@presentation/i18n';
 import { UnknownFailure } from '@core/failure';
@@ -15,7 +15,7 @@ import { AssistantActionError } from '@domain/assistant/actions/assistant-action
 const REPORT_SUBJECT = 'Voice assistant report';
 /** Separates the user's own words from the facts the app attached. */
 const DIAGNOSTIC_RULE = '\n\n--- diagnostics ---\n';
-const LINE_BREAK = CharConstants.newline;
+const LINE_BREAK = Chars.newline;
 /** Where the crash report files this, next to the other `Assistant.*` contexts. */
 const CRASH_CONTEXT = 'Assistant.reportProblem';
 /** Said in place of the user's words when they only pointed at the failure. */
@@ -50,7 +50,7 @@ export const useAssistantReportActions = (): void => {
     AssistantAction.ReportProblem,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const said = arg === undefined || arg === CharConstants.empty ? NO_WORDS : arg;
+        const said = arg === undefined || arg === Chars.empty ? NO_WORDS : arg;
         // Read before reporting, which is itself a failure.
         const seen = FailureReporter.lastFailure ?? NOTHING_FAILED;
         const message = [

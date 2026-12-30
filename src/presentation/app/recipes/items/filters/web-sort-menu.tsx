@@ -11,7 +11,7 @@ import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, layout
 import { useTranslations } from '@presentation/i18n';
 import { sortKeyLabels } from '@presentation/app/recipes/model/sorting/recipe-sort';
 import { type SortKey } from '@presentation/app/recipes/model/sorting/sort-key';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** DOM id of the anchor wrapper, used to scope the web outside-press check. */
 const ANCHOR_ID = 'web-sort-menu-anchor';
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   menu: {
     position: 'absolute',
     top: '100%',
-    end: ValueConstants.zero,
+    end: Numbers.zero,
     marginTop: spacing.sm,
     minWidth: layoutSizes.webSortMenuMinWidth,
     padding: spacing.xs2,

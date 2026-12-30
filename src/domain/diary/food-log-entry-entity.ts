@@ -1,9 +1,6 @@
-import { BaseEntity } from '@core/entity/base-entity';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { Entity, fail, isBlank, Numbers, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';
@@ -15,7 +12,6 @@ import type { FoodLogEntryChanges } from '@domain/diary/entry/food-log-entry-cha
 import type { FoodLogProduct } from '@domain/diary/entry/food-log-product';
 import { LoggableProduct } from '@domain/diary/foods/loggable-product';
 import { FoodQuantity } from '@domain/diary/foods/units/food-quantity';
-import { isBlank } from '@core/guards/type-guards';
 
 /**
  * One food the user logged on a day, in a meal — the food diary's aggregate
@@ -28,7 +24,7 @@ import { isBlank } from '@core/guards/type-guards';
  *   product's unit), not on a step: the stepper rules are `Servings`'s and
  *   `FoodQuantity`'s, and an entry is shown however it was logged.
  */
-export class FoodLogEntryEntity extends BaseEntity<FoodLogEntryEntityProps> {
+export class FoodLogEntryEntity extends Entity<FoodLogEntryEntityProps> {
   private constructor(props: FoodLogEntryEntityProps) {
     super(props);
   }
@@ -41,7 +37,7 @@ export class FoodLogEntryEntity extends BaseEntity<FoodLogEntryEntityProps> {
       return fail(new ValidationFailure(DiagnosticMessage.entity.diaryEntry.nameRequired, 'name'));
     }
     const max = props.product === null ? DiaryLimits.ServingsMax : DiaryLimits.ProductQuantityMax;
-    if (!(props.servings > ValueConstants.zero && props.servings <= max)) {
+    if (!(props.servings > Numbers.zero && props.servings <= max)) {
       return fail(new ValidationFailure(DiagnosticMessage.entity.diaryEntry.servingsInvalid, 'servings'));
     }
     return ok(new FoodLogEntryEntity(props));
@@ -108,8 +104,8 @@ export class FoodLogEntryEntity extends BaseEntity<FoodLogEntryEntityProps> {
   loggedProduct(): { product: LoggableProduct; quantity: FoodQuantity } | null {
     const product = this.props.product;
     if (product === null) return null;
-    const loggable = LoggableProduct.fromLogged(this.props.name, product, this.props.nutrients.scale(ValueConstants.one / this.props.servings));
-    const unit = loggable.units[ValueConstants.zero] ?? { key: product.unitKey, amount: product.unitAmount };
+    const loggable = LoggableProduct.fromLogged(this.props.name, product, this.props.nutrients.scale(Numbers.one / this.props.servings));
+    const unit = loggable.units[Numbers.zero] ?? { key: product.unitKey, amount: product.unitAmount };
     return { product: loggable, quantity: FoodQuantity.of(unit, this.props.servings) };
   }
 
@@ -117,7 +113,7 @@ export class FoodLogEntryEntity extends BaseEntity<FoodLogEntryEntityProps> {
   food(): LoggableFood {
     return LoggableFood.of({
       name: this.props.name,
-      perServing: this.props.nutrients.scale(ValueConstants.one / this.props.servings),
+      perServing: this.props.nutrients.scale(Numbers.one / this.props.servings),
       recipeId: this.props.recipeId,
       imageUrl: this.props.recipeImageUrl,
     });

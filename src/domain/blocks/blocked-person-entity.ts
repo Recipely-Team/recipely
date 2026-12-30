@@ -1,13 +1,10 @@
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, isBlank, ok, type Result } from '@shared-kernel/core';
 import type { BlockedPersonEntityProps } from '@domain/blocks/blocked-person-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
-import { isBlank } from '@core/guards/type-guards';
 
 /** Someone the viewer blocked, as the "Blocked people" list shows them. Its id is the user's id. */
-export class BlockedPersonEntity extends BaseEntity<BlockedPersonEntityProps> {
+export class BlockedPersonEntity extends Entity<BlockedPersonEntityProps> {
   private constructor(props: BlockedPersonEntityProps) {
     super(props);
   }

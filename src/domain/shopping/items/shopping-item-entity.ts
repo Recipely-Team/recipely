@@ -1,9 +1,6 @@
-import { BaseEntity } from '@core/entity/base-entity';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { Entity, fail, isBlank, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { isBlank } from '@core/guards/type-guards';
 import type { ShoppingItemDraft } from '@domain/shopping/items/shopping-item-draft';
 import type { ShoppingItemEntityProps } from '@domain/shopping/items/shopping-item-entity-props';
 
@@ -17,7 +14,7 @@ import type { ShoppingItemEntityProps } from '@domain/shopping/items/shopping-it
  * - **The server merges** a line with the same label and unit into an
  *   unchecked one, so two items here never mean "add these together".
  */
-export class ShoppingItemEntity extends BaseEntity<ShoppingItemEntityProps> {
+export class ShoppingItemEntity extends Entity<ShoppingItemEntityProps> {
   private constructor(props: ShoppingItemEntityProps) {
     super(props);
   }

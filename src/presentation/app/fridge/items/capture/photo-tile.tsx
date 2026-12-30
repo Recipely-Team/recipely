@@ -5,7 +5,7 @@ import { RecipeImage } from '@presentation/base/widgets/media/recipe-image';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { aspectRatios, controlSizes, fridgeSizes, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PhotoTileProps {
   uri: string;
@@ -44,7 +44,7 @@ export const PhotoTile = ({ uri, position, onRemove }: PhotoTileProps): React.JS
 
 const styles = StyleSheet.create({
   tile: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     aspectRatio: aspectRatios.pagePortrait,
     borderRadius: radii.lg,
     overflow: 'hidden',
@@ -55,8 +55,8 @@ const styles = StyleSheet.create({
   },
   hit: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    end: ValueConstants.zero,
+    top: Numbers.zero,
+    end: Numbers.zero,
     width: controlSizes.iconBtn,
     height: controlSizes.iconBtn,
     alignItems: 'center',

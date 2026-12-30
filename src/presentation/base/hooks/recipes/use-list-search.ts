@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { useStore } from 'zustand';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { StoreStatus } from '@application/store/store-status';
@@ -25,7 +25,7 @@ const NOTHING_YET: PagedList<RecipeSummaryEntity> = { status: StoreStatus.Idle }
  */
 export const useListSearch = (listId: string | null): UseListSearchResult => {
   const { recipeListSearchStore } = useStores();
-  const [text, setText] = useState<string>(CharConstants.empty);
+  const [text, setText] = useState<string>(Chars.empty);
   const term = text.trim();
   const asked = useDebouncedValue(term, SEARCH_DEBOUNCE_MS);
   const foundList = useStore(recipeListSearchStore, (s) => s.listId);
@@ -34,7 +34,7 @@ export const useListSearch = (listId: string | null): UseListSearchResult => {
   useFocusEffect(
     useCallback(() => {
       const store = recipeListSearchStore.getState();
-      if (listId === null || asked === CharConstants.empty) store.clear();
+      if (listId === null || asked === Chars.empty) store.clear();
       else void store.search(listId, asked);
     }, [recipeListSearchStore, listId, asked]),
   );
@@ -43,9 +43,9 @@ export const useListSearch = (listId: string | null): UseListSearchResult => {
   return {
     text,
     onChangeText: setText,
-    onClear: () => setText(CharConstants.empty),
+    onClear: () => setText(Chars.empty),
     term,
-    isSearching: listId !== null && term !== CharConstants.empty,
+    isSearching: listId !== null && term !== Chars.empty,
     results: foundList === listId ? found : NOTHING_YET,
     onLoadMore: () => void recipeListSearchStore.getState().loadMore(),
     refresh: () => recipeListSearchStore.getState().refresh(),

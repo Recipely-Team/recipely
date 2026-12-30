@@ -4,12 +4,8 @@ import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import type { AssistantMessageResponseDto } from '@infrastructure/assistant/message/dtos/assistant-message-response-dto';
 import type { AssistantMessengerInterface } from '@domain/assistant/session/assistant-messenger-interface';
 import type { AssistantTextReply } from '@domain/assistant/session/assistant-text-reply';
-import { CharConstants, ValueConstants } from '@core/constants';
-import type { Failure } from '@core/failure/failure';
-import { fail, ok } from '@core/result/result-helpers';
+import { Chars, fail, type Failure, isNonEmptyString, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
-import { isNonEmptyString } from '@core/guards/type-guards';
-import type { Result } from '@core/result/result';
 
 /**
  * The typed turn, over our own backend.
@@ -33,7 +29,7 @@ export class AssistantMessenger implements AssistantMessengerInterface {
         languageCode,
         ...(screenContext === undefined
           ? {}
-          : { screenContext: screenContext.slice(ValueConstants.zero, ApiLimits.assistantScreenContext) }),
+          : { screenContext: screenContext.slice(Numbers.zero, ApiLimits.assistantScreenContext) }),
       },
       // A model call: the default timeout cuts answers off.
       { timeout: AI_REQUEST_TIMEOUT_MS },
@@ -43,7 +39,7 @@ export class AssistantMessenger implements AssistantMessengerInterface {
     const name = result.value.action?.name;
     const arg = result.value.action?.arg;
     return ok({
-      reply: result.value.reply ?? CharConstants.empty,
+      reply: result.value.reply ?? Chars.empty,
       ...(isNonEmptyString(name)
         ? { action: isNonEmptyString(arg) ? { name, arg } : { name } }
         : {}),

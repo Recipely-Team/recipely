@@ -10,7 +10,7 @@ import {
   type EditProfileSaveOutcomeType,
 } from '@presentation/app/edit-profile/model/edit-profile-save-outcome';
 import { Answer, SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /** The profile-editing capability this hook needs, named where it is consumed. */
@@ -59,7 +59,7 @@ export const useAssistantProfileActions = (deps: AssistantProfileActionsDeps): v
   // unsaved tells the model there is something to offer to save.
   useAssistantScreenContent(() =>
     [
-      `profile=${displayName === CharConstants.empty ? UNNAMED : displayName}`,
+      `profile=${displayName === Chars.empty ? UNNAMED : displayName}`,
       `unsaved=${isDirty ? Answer.yes : Answer.no}`,
     ].join(SCREEN_PART_SEPARATOR),
   );
@@ -67,7 +67,7 @@ export const useAssistantProfileActions = (deps: AssistantProfileActionsDeps): v
   // The form for readScreen; the bio stays off the per-turn line.
   useAssistantScreenReading(() =>
     [
-      `name=${displayName === CharConstants.empty ? UNNAMED : displayName}`,
+      `name=${displayName === Chars.empty ? UNNAMED : displayName}`,
       `bio=${bio}`,
       `unsaved=${isDirty ? Answer.yes : Answer.no}`,
     ].join(SCREEN_PART_SEPARATOR),

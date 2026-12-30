@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { FoldOrientation } from '@domain/display/fold-orientation';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { OrientationType } from '@presentation/base/responsive/orientation-type';
@@ -37,8 +37,8 @@ export const useTwoPaneSplit = (): TwoPaneSplit => {
       isSplit: true,
       rowStyle: { columnGap: panes.second.x - panes.first.width },
       firstPaneStyle: {
-        flexGrow: ValueConstants.zero,
-        flexShrink: ValueConstants.zero,
+        flexGrow: Numbers.zero,
+        flexShrink: Numbers.zero,
         flexBasis: panes.first.width,
       },
     };

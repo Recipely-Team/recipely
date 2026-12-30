@@ -3,7 +3,7 @@ import {
   AssistantScrollDirection,
   type AssistantScrollDirectionType,
 } from '@presentation/base/hooks/assistant/args/scrolling/assistant-scroll-direction';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * How much of the viewport one assistant scroll step moves.
@@ -44,10 +44,10 @@ export function scrollTargetFor(
 ): number {
   const step = viewportHeight * SCROLL_STEP_SHARE;
 
-  if (direction === AssistantScrollDirection.Top) return ValueConstants.zero;
+  if (direction === AssistantScrollDirection.Top) return Numbers.zero;
   if (direction === AssistantScrollDirection.Bottom) return Number.MAX_SAFE_INTEGER;
   if (direction === AssistantScrollDirection.Up) {
-    return Math.max(ValueConstants.zero, currentOffset - step);
+    return Math.max(Numbers.zero, currentOffset - step);
   }
   return currentOffset + step;
 }

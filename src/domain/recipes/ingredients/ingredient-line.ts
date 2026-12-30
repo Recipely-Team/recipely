@@ -1,5 +1,5 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { CharConstants, RegexConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers, ValueObject } from '@shared-kernel/core';
+import { AppPatterns } from '@core/constants';
 import { splitIngredientText } from '@domain/recipes/ingredients/quantity/split-ingredient-text';
 import type { IngredientTextParts } from '@domain/recipes/ingredients/ingredient-text-parts';
 import type { Quantity } from '@domain/recipes/ingredients/quantity/quantity';
@@ -16,7 +16,7 @@ interface IngredientLineProps {
 }
 
 /** The character that turns an ingredient line into a heading. */
-const GROUP_MARKER = CharConstants.hash;
+const GROUP_MARKER = Chars.hash;
 /** The colon that closes a written heading is not part of its name. */
 const TRAILING_COLON = /\s*:\s*$/;
 /**
@@ -44,36 +44,36 @@ const isHeading = (trimmed: string): boolean => trimmed.startsWith(GROUP_MARKER)
  *   ("tuz") and a heading come back unchanged; an unchanged line renders as
  *   its original text, byte for byte.
  */
-export class IngredientLine extends BaseValueObject<IngredientLineProps> {
+export class IngredientLine extends ValueObject<IngredientLineProps> {
   private constructor(props: IngredientLineProps) {
     super(props);
   }
 
   static of(raw: string): IngredientLine {
     const trimmed = raw.trim();
-    const parts = isHeading(trimmed) || trimmed.length === ValueConstants.zero ? null : splitIngredientText(trimmed);
+    const parts = isHeading(trimmed) || trimmed.length === Numbers.zero ? null : splitIngredientText(trimmed);
     return new IngredientLine({ raw, parts, quantity: parts?.quantity ?? null });
   }
 
   /** The text the editor writes for a new group: the marker, a space, the label. */
-  static heading(label: string = CharConstants.empty): string {
-    return `${GROUP_MARKER}${CharConstants.space}${label}`;
+  static heading(label: string = Chars.empty): string {
+    return `${GROUP_MARKER}${Chars.space}${label}`;
   }
 
   get raw(): string {
-    return this._value.raw;
+    return this.value.raw;
   }
 
   get quantity(): Quantity | null {
-    return this._value.quantity;
+    return this.value.quantity;
   }
 
   get isBlank(): boolean {
-    return this._value.raw.trim().length === ValueConstants.zero;
+    return this.value.raw.trim().length === Numbers.zero;
   }
 
   get isGroup(): boolean {
-    return isHeading(this._value.raw.trim());
+    return isHeading(this.value.raw.trim());
   }
 
   /** A real ingredient: neither blank nor a heading. */
@@ -83,47 +83,47 @@ export class IngredientLine extends BaseValueObject<IngredientLineProps> {
 
   /** The heading's text without its markers or closing colon; empty when not yet named. */
   get groupLabel(): string {
-    return this._value.raw.trimStart().replace(RegexConstants.leadingIngredientGroupMarkers, CharConstants.empty).trim().replace(TRAILING_COLON, CharConstants.empty);
+    return this.value.raw.trimStart().replace(AppPatterns.leadingIngredientGroupMarkers, Chars.empty).trim().replace(TRAILING_COLON, Chars.empty);
   }
 
   /** What the line names without its amount — "un" of "2 su bardağı un"; anything else as written, trimmed. */
   get name(): string {
-    return this._value.parts?.name ?? this._value.raw.trim();
+    return this.value.parts?.name ?? this.value.raw.trim();
   }
 
   /** The unit as it reads ("yk.", "cups"); null for a bare count or a line with no amount. */
   get unitText(): string | null {
-    const { parts, quantity } = this._value;
+    const { parts, quantity } = this.value;
     if (parts === null || quantity === null || quantity.unit === null) return null;
-    return quantity.unitLabel(quantity.unit === parts.quantity.unit ? parts.unitToken : CharConstants.empty);
+    return quantity.unitLabel(quantity.unit === parts.quantity.unit ? parts.unitToken : Chars.empty);
   }
 
   /** The amount badge and the name; `qty` is empty when the line has no amount. */
-  split(fallbackDecimalMark: string = CharConstants.dot): { qty: string; name: string } {
-    const { parts, quantity } = this._value;
-    if (parts === null || quantity === null) return { qty: CharConstants.empty, name: this._value.raw.trim() };
+  split(fallbackDecimalMark: string = Chars.dot): { qty: string; name: string } {
+    const { parts, quantity } = this.value;
+    if (parts === null || quantity === null) return { qty: Chars.empty, name: this.value.raw.trim() };
     if (quantity.equals(parts.quantity)) return { qty: parts.qtyText, name: parts.name };
-    const written = quantity.unit === parts.quantity.unit ? parts.unitToken : CharConstants.empty;
+    const written = quantity.unit === parts.quantity.unit ? parts.unitToken : Chars.empty;
     return { qty: quantity.toText(parts.decimalMark ?? fallbackDecimalMark, written), name: parts.name };
   }
 
   scaled(factor: number): IngredientLine {
-    return this.withQuantity(this._value.quantity?.scale(factor) ?? null);
+    return this.withQuantity(this.value.quantity?.scale(factor) ?? null);
   }
 
   inSystem(system: UnitSystemType): IngredientLine {
-    const { quantity } = this._value;
+    const { quantity } = this.value;
     if (system === UnitSystem.Original || quantity === null) return this;
     const density = densityOf(this.name);
     return this.withQuantity(density === null ? quantity.inSystem(system) : convertByDensity(quantity, system, density));
   }
 
   /** The line as text: the original when nothing changed, else "<qty> <name>". */
-  toText(fallbackDecimalMark: string = CharConstants.dot): string {
-    const { parts, quantity } = this._value;
-    if (parts === null || quantity === null || quantity.equals(parts.quantity)) return this._value.raw;
+  toText(fallbackDecimalMark: string = Chars.dot): string {
+    const { parts, quantity } = this.value;
+    if (parts === null || quantity === null || quantity.equals(parts.quantity)) return this.value.raw;
     const { qty, name } = this.split(fallbackDecimalMark);
-    return `${qty}${CharConstants.space}${name}`;
+    return `${qty}${Chars.space}${name}`;
   }
 
   override equals(other: IngredientLine): boolean {
@@ -131,6 +131,6 @@ export class IngredientLine extends BaseValueObject<IngredientLineProps> {
   }
 
   private withQuantity(quantity: Quantity | null): IngredientLine {
-    return quantity === null ? this : new IngredientLine({ ...this._value, quantity });
+    return quantity === null ? this : new IngredientLine({ ...this.value, quantity });
   }
 }

@@ -12,7 +12,7 @@ import { ServingsStepper } from '@presentation/app/fridge/items/ingredients/serv
 import type { FridgeFilters } from '@presentation/app/fridge/model/filters/fridge-filters';
 import { MaxTimeKey } from '@presentation/app/fridge/model/filters/max-time-key';
 import { dietLabel } from '@presentation/app/fridge/model/filters/diet-label';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 
 export interface FiltersCardProps {
   filters: FridgeFilters;
@@ -37,7 +37,7 @@ export const FiltersCard = ({ filters, onChange }: FiltersCardProps): React.JSX.
   return (
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.cardBorder }]}>
       <SizedText accessibilityRole="header" size={fontSizes.medium} weight={fontWeights.bold}>
-        {copy.filtersTitle + CharConstants.middotSpaced}
+        {copy.filtersTitle + Chars.middotSpaced}
         <SizedText size={fontSizes.medium} weight={fontWeights.regular} muted>
           {copy.filtersOptional}
         </SizedText>

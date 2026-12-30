@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 const DECIMAL_COMMA = /,/g;
 
@@ -9,6 +9,6 @@ const DECIMAL_COMMA = /,/g;
  */
 export const parseDecimalInput = (text: string): number | null => {
   const trimmed = text.trim();
-  if (trimmed.length === ValueConstants.zero) return null;
-  return Number(trimmed.replace(DECIMAL_COMMA, CharConstants.dot));
+  if (trimmed.length === Numbers.zero) return null;
+  return Number(trimmed.replace(DECIMAL_COMMA, Chars.dot));
 };

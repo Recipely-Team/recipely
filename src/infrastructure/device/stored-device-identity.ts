@@ -1,11 +1,7 @@
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers, ok, type Result, type SecureStore } from '@shared-kernel/core';
 import type { DevicePlatform } from '@domain/notifications/device-platform';
 import type { DeviceIdentity } from '@domain/device/device-identity';
 import type { DeviceIdentityInterface } from '@domain/device/device-identity-interface';
-import type { SecureKeyValueStoreInterface } from '@domain/storage/secure-key-value-store-interface';
 import { DEVICE_ID_STORAGE_KEY } from '@infrastructure/constants/storage';
 import { ApiLimits } from '@infrastructure/constants/api/api-limits';
 
@@ -27,7 +23,7 @@ export class StoredDeviceIdentity implements DeviceIdentityInterface {
   private pending: Promise<Result<DeviceIdentity, Failure>> | null = null;
 
   constructor(
-    private readonly store: SecureKeyValueStoreInterface,
+    private readonly store: SecureStore,
     private readonly generateId: () => string,
     private readonly platform: DevicePlatform,
     private readonly appVersion: string | null,
@@ -44,7 +40,7 @@ export class StoredDeviceIdentity implements DeviceIdentityInterface {
   }
 
   private async resolve(): Promise<Result<DeviceIdentity, Failure>> {
-    const stored = await this.store.getItem(DEVICE_ID_STORAGE_KEY);
+    const stored = await this.store.read(DEVICE_ID_STORAGE_KEY);
     if (!stored.ok) {
       return stored;
     }
@@ -52,7 +48,7 @@ export class StoredDeviceIdentity implements DeviceIdentityInterface {
       return ok(this.identityOf(stored.value));
     }
     const deviceId = this.generateId();
-    const saved = await this.store.setItem(DEVICE_ID_STORAGE_KEY, deviceId);
+    const saved = await this.store.write(DEVICE_ID_STORAGE_KEY, deviceId);
     if (!saved.ok) {
       return saved;
     }
@@ -60,7 +56,7 @@ export class StoredDeviceIdentity implements DeviceIdentityInterface {
   }
 
   private static isUsableId(value: string): boolean {
-    return value.length > ValueConstants.zero && value.length <= ApiLimits.deviceId;
+    return value.length > Numbers.zero && value.length <= ApiLimits.deviceId;
   }
 
   private identityOf(deviceId: string): DeviceIdentity {

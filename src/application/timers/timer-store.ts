@@ -3,7 +3,7 @@ import { getPreferenceStore } from '@application/storage/get-preference-store';
 import { PreferenceSlot } from '@domain/storage/preference-slot';
 import type { TimerEntry } from '@application/timers/timer-entry';
 import type { TimerStore } from '@application/timers/timer-store-contract';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const persist = async (timers: Record<string, TimerEntry>): Promise<void> => {
   await getPreferenceStore().set(PreferenceSlot.Timers, JSON.stringify(timers));
@@ -45,7 +45,7 @@ export const timerStore = createStore<TimerStore>((set, get) => ({
   pause: async (id) => {
     const entry = get().timers[id];
     if (!entry || entry.isPaused) return;
-    const remainingMsOnPause = Math.max(ValueConstants.zero, entry.endTimeMs - Date.now());
+    const remainingMsOnPause = Math.max(Numbers.zero, entry.endTimeMs - Date.now());
     const updated: TimerEntry = { ...entry, isPaused: true, remainingMsOnPause };
     const timers = { ...get().timers, [id]: updated };
     set({ timers });

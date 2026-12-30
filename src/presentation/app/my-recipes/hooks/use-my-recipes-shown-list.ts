@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import { loadedItems } from '@application/store/paging/loaded-items';
 import { useListSearch } from '@presentation/base/hooks/recipes/use-list-search';
@@ -42,7 +42,7 @@ export const useMyRecipesShownList = (tab: TabType) => {
 
   return {
     search,
-    isSearchOffered: tab !== TabType.Drafts && (search.isSearching || ownItems.length > ValueConstants.zero),
+    isSearchOffered: tab !== TabType.Drafts && (search.isSearching || ownItems.length > Numbers.zero),
     drafts,
     draftsListState,
     loadMoreDrafts: lists.loadMoreDrafts,

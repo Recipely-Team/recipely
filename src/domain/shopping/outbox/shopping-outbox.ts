@@ -1,5 +1,4 @@
-import { ValueConstants } from '@core/constants';
-import { BaseValueObject } from '@core/value-object/base-value-object';
+import { Numbers, ValueObject } from '@shared-kernel/core';
 import { ShoppingPendingWriteKind } from '@domain/shopping/outbox/shopping-pending-write-kind';
 import type { ShoppingPendingWriteType } from '@domain/shopping/outbox/shopping-pending-write';
 
@@ -13,7 +12,7 @@ import type { ShoppingPendingWriteType } from '@domain/shopping/outbox/shopping-
  *   line is gone.
  * - **Immutable:** every change returns a new outbox, so a store can hold one safely.
  */
-export class ShoppingOutbox extends BaseValueObject<readonly ShoppingPendingWriteType[]> {
+export class ShoppingOutbox extends ValueObject<readonly ShoppingPendingWriteType[]> {
   private constructor(writes: readonly ShoppingPendingWriteType[]) {
     super(writes);
   }
@@ -28,26 +27,26 @@ export class ShoppingOutbox extends BaseValueObject<readonly ShoppingPendingWrit
   }
 
   get writes(): readonly ShoppingPendingWriteType[] {
-    return this._value;
+    return this.value;
   }
 
   isEmpty(): boolean {
-    return this._value.length === ValueConstants.zero;
+    return this.value.length === Numbers.zero;
   }
 
   with(write: ShoppingPendingWriteType): ShoppingOutbox {
-    const queued = this._value.find((pending) => pending.itemId === write.itemId);
+    const queued = this.value.find((pending) => pending.itemId === write.itemId);
     if (queued?.kind === ShoppingPendingWriteKind.Delete) return this;
-    if (queued === undefined) return new ShoppingOutbox([...this._value, write]);
-    return new ShoppingOutbox(this._value.map((pending) => (pending.itemId === write.itemId ? write : pending)));
+    if (queued === undefined) return new ShoppingOutbox([...this.value, write]);
+    return new ShoppingOutbox(this.value.map((pending) => (pending.itemId === write.itemId ? write : pending)));
   }
 
   /** The outbox without a line's write — sent, or refused for good. */
   without(itemId: string): ShoppingOutbox {
-    return new ShoppingOutbox(this._value.filter((pending) => pending.itemId !== itemId));
+    return new ShoppingOutbox(this.value.filter((pending) => pending.itemId !== itemId));
   }
 
-  override equals(other: BaseValueObject<readonly ShoppingPendingWriteType[]>): boolean {
-    return other instanceof ShoppingOutbox && JSON.stringify(other.writes) === JSON.stringify(this._value);
+  override equals(other: ValueObject<readonly ShoppingPendingWriteType[]>): boolean {
+    return other instanceof ShoppingOutbox && JSON.stringify(other.writes) === JSON.stringify(this.value);
   }
 }

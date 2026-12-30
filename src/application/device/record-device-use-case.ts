@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { DeviceIdentityInterface } from '@domain/device/device-identity-interface';
 import type { DeviceRepositoryInterface } from '@domain/device/device-repository-interface';
 

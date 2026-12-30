@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { AiUsageLimit } from '@domain/subscriptions/ai-usage-limit';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -22,7 +22,7 @@ export const AiLimitUsagePanel = ({ limit }: AiLimitUsagePanelProps): React.JSX.
   const today = useToday();
   const colors = useTheme().colors;
   const copy = t.aiLimit;
-  const share = limit.limit > ValueConstants.zero ? Math.min(ValueConstants.one, limit.used / limit.limit) : ValueConstants.one;
+  const share = limit.limit > Numbers.zero ? Math.min(Numbers.one, limit.used / limit.limit) : Numbers.one;
   const count = `${formatWholeNumber(limit.used, locale)} / ${formatWholeNumber(limit.limit, locale)}`;
 
   return (
@@ -36,7 +36,7 @@ export const AiLimitUsagePanel = ({ limit }: AiLimitUsagePanelProps): React.JSX.
         </SizedText>
       </View>
       <View style={[styles.track, { backgroundColor: colors.skeleton }]}>
-        <View style={[styles.fill, { width: `${share * ValueConstants.percent}%`, backgroundColor: colors.danger }]} />
+        <View style={[styles.fill, { width: `${share * Numbers.hundred}%`, backgroundColor: colors.danger }]} />
       </View>
       <View style={styles.row}>
         <View style={styles.label}>
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   panel: { marginTop: spacing.lg, padding: spacing.md, borderRadius: radii.lg, borderWidth: borderWidths.thin, gap: spacing.sm, alignSelf: 'stretch' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   label: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  value: { flexShrink: ValueConstants.one, textAlign: 'end' },
+  value: { flexShrink: Numbers.one, textAlign: 'end' },
   // A bar is a shape, not a text box: a pinned height is right here.
   track: { height: controlSizes.progressBar, borderRadius: radii.xs, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: radii.xs },

@@ -1,8 +1,6 @@
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
-import { ok } from '@core/result/result-helpers';
-import type { Failure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers, ok } from '@shared-kernel/core';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { CalendarMonth } from '@domain/diary/calendar/calendar-month';
 import type { DiaryDay } from '@domain/diary/day/diary-day';
@@ -66,8 +64,8 @@ const allIdle = (): Record<DiaryConcernType, DiaryLoadState> => ({
 export const configureDiaryStore = (deps: DiaryStoreDeps): StoreApi<DiaryStore> => {
   const today = deps.today ?? (() => CalendarDate.today());
   const water = new WaterTapLedger();
-  let session = ValueConstants.zero;
-  let goalsSaves = ValueConstants.zero;
+  let session = Numbers.zero;
+  let goalsSaves = Numbers.zero;
   /** Entry ids per date in the order the server last listed them — where a failed delete goes back. */
   const serverOrder = new Map<string, readonly string[]>();
 
@@ -168,7 +166,7 @@ export const configureDiaryStore = (deps: DiaryStoreDeps): StoreApi<DiaryStore> 
 
       saveGoals: async (goals) => {
         const requested = session;
-        goalsSaves += ValueConstants.one;
+        goalsSaves += Numbers.one;
         const result = await deps.saveGoals.execute(goals);
         if (requested !== session) return result;
         if (!result.ok) {
@@ -240,7 +238,7 @@ export const configureDiaryStore = (deps: DiaryStoreDeps): StoreApi<DiaryStore> 
       clearError: (concern) => set((s) => ({ loads: { ...s.loads, [concern]: IDLE } })),
 
       clear: () => {
-        session += ValueConstants.one;
+        session += Numbers.one;
         water.clear();
         serverOrder.clear();
         set({

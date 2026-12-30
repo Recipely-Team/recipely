@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { StoreStatus } from '@application/store/store-status';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useDebouncedValue } from '@presentation/base/hooks/interaction/use-debounced-value';
@@ -35,7 +35,7 @@ export const RecipeStep = ({ selected, onSelect, scrollable }: RecipeStepProps):
   const colors = useTheme().colors;
   const { automationsStore } = useStores();
   const recipes = useStore(automationsStore, (s) => s.recipes);
-  const [query, setQuery] = useState(CharConstants.empty);
+  const [query, setQuery] = useState(Chars.empty);
   const debounced = useDebouncedValue(query.trim(), ADD_FOOD_SEARCH_DEBOUNCE_MS);
   const copy = t.instagram;
 
@@ -94,7 +94,7 @@ export const RecipeStep = ({ selected, onSelect, scrollable }: RecipeStepProps):
 };
 
 const styles = StyleSheet.create({
-  flex: { flex: ValueConstants.one },
+  flex: { flex: Numbers.one },
   list: { gap: spacing.xs, paddingBottom: spacing.xl },
   header: { gap: spacing.sm, paddingBottom: spacing.sm },
   search: { minHeight: AutomationMetrics.connectButton, borderRadius: radii.lg, borderWidth: borderWidths.hairline, paddingHorizontal: spacing.md, fontSize: fontSizes.body },

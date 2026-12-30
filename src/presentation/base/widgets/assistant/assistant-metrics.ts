@@ -1,5 +1,5 @@
 import { scale } from '@presentation/base/theme/tokens/scale';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Sizes and timings only the assistant's chrome reads.
@@ -41,8 +41,8 @@ export const assistantMetrics = {
   miniMascot: scale(30),
   headerMascot: scale(24),
   bubbleMascot: scale(19),
-  waveBarWidth: scale(ValueConstants.two),
-  waveBarGap: scale(ValueConstants.two),
+  waveBarWidth: scale(Numbers.two),
+  waveBarGap: scale(Numbers.two),
   waveMiniBars: 16,
   waveMiniHeight: scale(16),
   wavePanelBars: 42,
@@ -87,7 +87,7 @@ export const assistantMetrics = {
   blinkIntervalMs: 3600,
   blinkDurationMs: 120,
   bobDurationMs: 1400,
-  bobTravel: scale(ValueConstants.two),
+  bobTravel: scale(Numbers.two),
   ringDurationMs: 2600,
   /** Pulses before the idle button rests; an endless loop kept every screen drawing. */
   ringPulses: 3,

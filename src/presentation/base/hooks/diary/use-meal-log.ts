@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { MealCandidate } from '@domain/diary/meal/meal-candidate';
 import type { MealParseInputType } from '@domain/diary/meal/meal-parse-input';
@@ -51,14 +51,14 @@ export const useMealLog = ({ initialText, onLog }: MealLogOptions): MealLog => {
   const [state, setState] = useState<MealLogState>({
     phase: initialText === null ? MealLogPhase.Compose : MealLogPhase.Parsing,
   });
-  const [text, setText] = useState(initialText ?? CharConstants.empty);
+  const [text, setText] = useState(initialText ?? Chars.empty);
   const [isPhotoDenied, setPhotoDenied] = useState(false);
-  const latest = useRef(ValueConstants.zero);
+  const latest = useRef(Numbers.zero);
 
   /** The state a parse leads to, or null when a later request superseded it. */
   const request = useCallback(
     async (input: MealParseInputType): Promise<MealLogState | null> => {
-      latest.current += ValueConstants.one;
+      latest.current += Numbers.one;
       const ticket = latest.current;
       const result = await parseMeal.execute(input);
       if (ticket !== latest.current) return null;
@@ -118,7 +118,7 @@ export const useMealLog = ({ initialText, onLog }: MealLogOptions): MealLog => {
       if (state.phase === MealLogPhase.Failed) void parse(state.retry);
     },
     edit: () => {
-      latest.current += ValueConstants.one;
+      latest.current += Numbers.one;
       setState({ phase: MealLogPhase.Compose });
     },
     toggle: (key) => updateRows((row) => (row.key === key ? { ...row, included: !row.included } : row)),
@@ -126,13 +126,13 @@ export const useMealLog = ({ initialText, onLog }: MealLogOptions): MealLog => {
       updateRows((row) => {
         if (row.key !== key) return row;
         const grams = parseDecimalInput(value);
-        const candidate = grams !== null && grams > ValueConstants.zero ? row.candidate.withGrams(grams) : row.candidate;
+        const candidate = grams !== null && grams > Numbers.zero ? row.candidate.withGrams(grams) : row.candidate;
         return { ...row, candidate, gramsText: value };
       }),
     selectedCount: chosen.length,
-    selectedCalories: chosen.reduce((sum, row) => sum + row.candidate.nutrients().calories, ValueConstants.zero),
+    selectedCalories: chosen.reduce((sum, row) => sum + row.candidate.nutrients().calories, Numbers.zero),
     add: async (meal) => {
-      if (chosen.length === ValueConstants.zero) return;
+      if (chosen.length === Numbers.zero) return;
       const saved = await onLog(chosen.map((row) => row.candidate), meal);
       if (saved.every(Boolean)) return;
       const savedKeys = new Set(chosen.filter((_, i) => saved[i] === true).map((row) => row.key));

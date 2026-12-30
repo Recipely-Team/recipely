@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { MealPlanLimits } from '@domain/meal-plan/meal-plan-limits';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontSizes, fontWeights, iconSizes, radii, spacing } from '@presentation/base/theme';
@@ -25,7 +25,7 @@ export const PlanPeopleStepper = ({ people, onChange }: PlanPeopleStepperProps):
         <RoundIconButton
           icon="remove"
           accessibilityLabel={t.household.fewer}
-          onPress={() => onChange(people - ValueConstants.one)}
+          onPress={() => onChange(people - Numbers.one)}
           disabled={people <= MealPlanLimits.peopleMin}
           size={controlSizes.touchTarget}
           iconSize={iconSizes.xl}
@@ -36,7 +36,7 @@ export const PlanPeopleStepper = ({ people, onChange }: PlanPeopleStepperProps):
         <RoundIconButton
           icon="add"
           accessibilityLabel={t.household.more}
-          onPress={() => onChange(people + ValueConstants.one)}
+          onPress={() => onChange(people + Numbers.one)}
           disabled={people >= MealPlanLimits.peopleMax}
           size={controlSizes.touchTarget}
           iconSize={iconSizes.xl}
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
   },
-  label: { flexShrink: ValueConstants.one },
+  label: { flexShrink: Numbers.one },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   count: { minWidth: iconSizes.brandInline, textAlign: 'center' },
 });

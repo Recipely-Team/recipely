@@ -8,15 +8,15 @@ const mockReads = jest.fn();
 
 jest.mock('@infrastructure/storage/secure-kv-store', () => ({
   secureKvStore: {
-    getItem: (key: string) => {
+    read: (key: string) => {
       mockReads(key);
       return Promise.resolve({ ok: true, value: mockStore.get(key) ?? null });
     },
-    setItem: (key: string, value: string) => {
+    write: (key: string, value: string) => {
       mockStore.set(key, value);
       return Promise.resolve({ ok: true, value: undefined });
     },
-    removeItem: (key: string) => {
+    remove: (key: string) => {
       mockStore.delete(key);
       return Promise.resolve({ ok: true, value: undefined });
     },
@@ -26,7 +26,7 @@ jest.mock('@infrastructure/storage/secure-kv-store', () => ({
 const mockCaches = new Map<string, string>();
 jest.mock('@infrastructure/storage/kv-store', () => ({
   kvStore: {
-    removeItem: (key: string) => {
+    remove: (key: string) => {
       mockCaches.delete(key);
       return Promise.resolve({ ok: true, value: undefined });
     },

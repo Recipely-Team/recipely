@@ -2,7 +2,7 @@ import { useToday } from '@presentation/base/hooks/lifecycle/use-today';
 import { StyleSheet, View } from 'react-native';
 import { type CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { LoggableProduct } from '@domain/diary/foods/loggable-product';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { FoodThumb } from '@presentation/base/widgets/diary/food-thumb';
 import { productThumbIcon } from '@presentation/base/widgets/diary/product-thumb-icon';
 import { RoundIconButton } from '@presentation/base/widgets/buttons/round-icon-button';
@@ -26,23 +26,23 @@ export const ProductHeader = ({ product, date, canGoBack, onBack }: ProductHeade
   const today = useToday();
   const locale = useLocale();
   const strings = t.diary;
-  const brandLine = [product.brand, product.packSize].filter((part) => part !== null).join(CharConstants.middotSpaced);
+  const brandLine = [product.brand, product.packSize].filter((part) => part !== null).join(Chars.middotSpaced);
   const meta = [
     product.baseUnit === null ? null : formatPerHundred(t, product.per100, product.baseUnit, locale),
     formatDayMonth(date, locale),
     date.equals(today) ? strings.today : null,
   ]
     .filter((part) => part !== null)
-    .join(CharConstants.middotSpaced);
+    .join(Chars.middotSpaced);
   return (
     <View style={styles.header}>
       {canGoBack ? <RoundIconButton icon="chevron-back" accessibilityLabel={t.common.back} onPress={onBack} size={controlSizes.iconBtn} /> : null}
       <FoodThumb imageUrl={product.imageUrl} icon={productThumbIcon(product.kind, product.isBranded)} size={diarySizes.foodThumbLarge} />
       <View style={styles.text}>
-        <SizedText size={fontSizes.heading} weight={fontWeights.bold} numberOfLines={ValueConstants.two}>
+        <SizedText size={fontSizes.heading} weight={fontWeights.bold} numberOfLines={Numbers.two}>
           {product.name}
         </SizedText>
-        {product.isBranded && brandLine.length > ValueConstants.zero ? (
+        {product.isBranded && brandLine.length > Numbers.zero ? (
           <SizedText size={fontSizes.small} weight={fontWeights.semibold}>
             {brandLine}
           </SizedText>
@@ -57,5 +57,5 @@ export const ProductHeader = ({ product, date, canGoBack, onBack }: ProductHeade
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
 });

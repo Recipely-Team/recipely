@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { DetailSkeleton } from '@presentation/app/recipes/[recipeId]/items/detail-skeleton';
 import type Ionicons from '@expo/vector-icons/Ionicons';
-import { FailureCode, UnknownFailure } from '@core/failure';
+import { FailureCodes } from '@shared-kernel/core';
+import { UnknownFailure } from '@core/failure';
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import {
   failureContent,
@@ -69,7 +70,7 @@ export const StateView = ({
       const f = failure ?? new UnknownFailure();
       const content = failureContent(t, f);
       // A recipe that is gone stays gone: retrying cannot succeed, so the way out becomes the primary action.
-      if (f.code === FailureCode.NotFound && onSecondary !== undefined && secondaryLabel !== undefined) {
+      if (f.code === FailureCodes.notFound && onSecondary !== undefined && secondaryLabel !== undefined) {
         return (
           <ErrorState
             severity={failureSeverity(f)}

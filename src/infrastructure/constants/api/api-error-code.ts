@@ -4,7 +4,7 @@
  * @remarks
  * - **Wider than the client's own vocabulary.** Several of these narrow onto a
  *   single `FailureCode`: `unprocessable` joins `validation`,
- *   `too_many_requests` joins `rate_limit`, `internal` joins `server`. That
+ *   `rate_limit` joins `too_many_requests`, `internal` joins `server`. That
  *   narrowing happens in `failureFromResponse` and nowhere else.
  * - **Owned by the backend.** Adding one here without the backend sending it
  *   achieves nothing; the two repositories ship independently, so check the

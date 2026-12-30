@@ -4,7 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, borderWidths } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface SelectChipProps {
   label: string;
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.thin,
   },
   flex: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   label: {
     fontWeight: fontWeights.semibold,

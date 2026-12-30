@@ -14,7 +14,7 @@ import { useAssistantReadActions } from '@presentation/base/hooks/assistant/acti
 import { recipeReading } from '@presentation/base/hooks/assistant/args/describing/recipe-reading';
 import { recipeRoster } from '@presentation/base/hooks/assistant/args/describing/recipe-roster';
 import { SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /** The draft-editing capability this hook needs, named where it is consumed. */
@@ -173,10 +173,10 @@ export const useAssistantDraftActions = (deps: AssistantDraftActionsDeps): void 
   useAssistantAction(
     AssistantAction.AddIngredient,
     async (arg?: string): Promise<AssistantActionResultType> => {
-      if (arg === undefined || arg === CharConstants.empty) return { ok: false, error: AssistantActionError.Empty };
+      if (arg === undefined || arg === Chars.empty) return { ok: false, error: AssistantActionError.Empty };
       // One state update, so two additions in one turn do not overwrite each other.
       onAppendIngredient(arg);
-      return { ok: true, n: { ...counts, ing: counts.ing + ValueConstants.one } };
+      return { ok: true, n: { ...counts, ing: counts.ing + Numbers.one } };
     },
     isDraftVisible,
   );
@@ -187,7 +187,7 @@ export const useAssistantDraftActions = (deps: AssistantDraftActionsDeps): void 
       const index = rowAt(recipe.ingredients, arg);
       if (index === null) return { ok: false, error: AssistantActionError.NotFound };
       onRemoveIngredient(index);
-      return { ok: true, n: { ...counts, ing: counts.ing - ValueConstants.one } };
+      return { ok: true, n: { ...counts, ing: counts.ing - Numbers.one } };
     },
     isDraftVisible,
   );
@@ -195,9 +195,9 @@ export const useAssistantDraftActions = (deps: AssistantDraftActionsDeps): void 
   useAssistantAction(
     AssistantAction.AddStep,
     async (arg?: string): Promise<AssistantActionResultType> => {
-      if (arg === undefined || arg === CharConstants.empty) return { ok: false, error: AssistantActionError.Empty };
+      if (arg === undefined || arg === Chars.empty) return { ok: false, error: AssistantActionError.Empty };
       onAppendStep(arg);
-      return { ok: true, n: { ...counts, step: counts.step + ValueConstants.one } };
+      return { ok: true, n: { ...counts, step: counts.step + Numbers.one } };
     },
     isDraftVisible,
   );
@@ -208,7 +208,7 @@ export const useAssistantDraftActions = (deps: AssistantDraftActionsDeps): void 
       const index = rowAt(recipe.instructions, arg);
       if (index === null) return { ok: false, error: AssistantActionError.NotFound };
       onRemoveStep(index);
-      return { ok: true, n: { ...counts, step: counts.step - ValueConstants.one } };
+      return { ok: true, n: { ...counts, step: counts.step - Numbers.one } };
     },
     isDraftVisible,
   );
@@ -226,7 +226,7 @@ export const useAssistantDraftActions = (deps: AssistantDraftActionsDeps): void 
   useAssistantAction(
     AssistantAction.RefineDraft,
     async (arg?: string): Promise<AssistantActionResultType> => {
-      if (arg === undefined || arg === CharConstants.empty) return { ok: false, error: AssistantActionError.Empty };
+      if (arg === undefined || arg === Chars.empty) return { ok: false, error: AssistantActionError.Empty };
       onSubmitRefine(arg);
       // awaiting: the refine is a proposal the user still accepts or rejects.
       return { ok: true, awaiting: true, n: counts };
@@ -247,7 +247,7 @@ export const useAssistantDraftActions = (deps: AssistantDraftActionsDeps): void 
   useAssistantAction(
     AssistantAction.GenerateRecipe,
     async (arg?: string): Promise<AssistantActionResultType> => {
-      if (arg === undefined || arg === CharConstants.empty) return { ok: false, error: AssistantActionError.EmptyPrompt };
+      if (arg === undefined || arg === Chars.empty) return { ok: false, error: AssistantActionError.EmptyPrompt };
       return onGenerateAnother(arg) ? { ok: true, awaiting: true } : { ok: true };
     },
     isDraftVisible,

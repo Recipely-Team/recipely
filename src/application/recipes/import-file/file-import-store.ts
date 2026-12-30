@@ -1,7 +1,7 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { ImportRecipeFromFilesUseCase } from '@application/recipes/import-file/import-recipe-from-files-use-case';
 import type { FileImportStore } from '@application/recipes/import-file/file-import-store-contract';
 
@@ -20,7 +20,7 @@ interface FileImportStoreDeps {
  *   reading still lands in My Recipes as a draft.
  */
 export const configureFileImportStore = (deps: FileImportStoreDeps): StoreApi<FileImportStore> => {
-  let session = ValueConstants.zero;
+  let session = Numbers.zero;
 
   return createStore<FileImportStore>((set) => ({
     state: { status: StoreStatus.Idle },
@@ -36,7 +36,7 @@ export const configureFileImportStore = (deps: FileImportStoreDeps): StoreApi<Fi
       });
     },
     clear: () => {
-      session += ValueConstants.one;
+      session += Numbers.one;
       set({ state: { status: StoreStatus.Idle } });
     },
   }));

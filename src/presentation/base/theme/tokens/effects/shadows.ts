@@ -1,7 +1,7 @@
 import { Platform, type ViewStyle } from 'react-native';
 import { BrandColors } from '@presentation/base/theme/colors/palette/brand-colors';
 import { scale } from '@presentation/base/theme/tokens/scale';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The cast shadow at each elevation step: vertical offset, blur radius and
@@ -28,7 +28,7 @@ const cast = ({
   alpha: number;
 }): ViewStyle => ({
   shadowColor: BrandColors.black,
-  shadowOffset: { width: ValueConstants.zero, height: scale(offsetY) },
+  shadowOffset: { width: Numbers.zero, height: scale(offsetY) },
   shadowOpacity: alpha,
   shadowRadius: scale(blur),
 });

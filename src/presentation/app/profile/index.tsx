@@ -20,7 +20,7 @@ import { ProfilePremiumRow } from '@presentation/app/profile/body/profile-premiu
 import { ProfileWebCard } from '@presentation/app/profile/body/profile-web-card';
 import { useSignOutFlow } from '@presentation/app/profile/hooks/use-sign-out-flow';
 import { profileWebMetrics } from '@presentation/app/profile/model/profile-web-metrics';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useAssistantProfileScreenActions } from '@presentation/app/profile/hooks/use-assistant-profile-screen-actions';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
@@ -60,7 +60,7 @@ export const ProfileScreen = (): React.JSX.Element => {
   );
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: hasTopNavigation ? ValueConstants.zero : insets.top }]}>
+    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: hasTopNavigation ? Numbers.zero : insets.top }]}>
       {hasTopNavigation ? null : <ProfileAppBar />}
       <ScrollView
         {...scrollable}
@@ -106,7 +106,7 @@ export const ProfileScreen = (): React.JSX.Element => {
         severity={SeverityType.Danger}
         visible={vm.uploadError !== null}
         title={t.errors.genericTitle}
-        message={vm.uploadError ?? CharConstants.empty}
+        message={vm.uploadError ?? Chars.empty}
         primaryLabel={t.common.ok}
         onPrimary={vm.onDismissUploadError}
         onClose={vm.onDismissUploadError}
@@ -116,7 +116,7 @@ export const ProfileScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   settingsSections: {
     marginTop: spacing.lg,
   },
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: profileWebMetrics.columnGap,
     paddingTop: profileWebMetrics.pageTop,
   },
-  rightColumn: { flex: ValueConstants.one, minWidth: ValueConstants.zero },
+  rightColumn: { flex: Numbers.one, minWidth: Numbers.zero },
 });
 
 export default ProfileScreen;

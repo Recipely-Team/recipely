@@ -1,5 +1,5 @@
+import { fail } from '@shared-kernel/core';
 import { ErrorMessageKey, NotFoundFailure } from '@core/failure';
-import { fail } from '@core/result/result-helpers';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { loadedItems } from '@application/store/paging/loaded-items';
 import { StoreStatus } from '@application/store/store-status';

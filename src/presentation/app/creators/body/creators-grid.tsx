@@ -3,7 +3,7 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { StoreStatus } from '@application/store/store-status';
 import type { CreatorSummaryEntity } from '@domain/creators/creator-summary-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { ListConstants } from '@presentation/base/constants';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
@@ -39,7 +39,7 @@ export const CreatorsGrid = ({ vm, scrollable }: CreatorsGridProps): React.JSX.E
   const t = useTranslations();
   const colors = useTheme().colors;
   const { listState, onOpenCreator, gap } = vm;
-  const cellInset = gap / ValueConstants.two;
+  const cellInset = gap / Numbers.two;
   const renderItem = useCallback(
     ({ item }: { item: CreatorSummaryEntity }) => (
       <View style={{ paddingHorizontal: cellInset, paddingBottom: gap }}>
@@ -62,7 +62,7 @@ export const CreatorsGrid = ({ vm, scrollable }: CreatorsGridProps): React.JSX.E
           accessibilityState={{ busy: true }}
         >
           {Array.from({ length: vm.columns * CreatorsGridMetrics.skeletonRows }, (_, i) => (
-            <View key={i} style={{ width: `${ValueConstants.percent / vm.columns}%`, paddingHorizontal: cellInset, paddingBottom: gap }}>
+            <View key={i} style={{ width: `${Numbers.hundred / vm.columns}%`, paddingHorizontal: cellInset, paddingBottom: gap }}>
               <CreatorCardSkeleton />
             </View>
           ))}
@@ -82,7 +82,7 @@ export const CreatorsGrid = ({ vm, scrollable }: CreatorsGridProps): React.JSX.E
       );
     }
     case StoreStatus.Loaded:
-      if (vm.creators.length === ValueConstants.zero) {
+      if (vm.creators.length === Numbers.zero) {
         return (
           <ScrollView {...scrollable} contentContainerStyle={styles.emptyContent} refreshControl={refreshControl}>
             <ChefsComingSoon onApply={vm.onApplyAsCreator} />
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxl,
   },
   emptyContent: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     paddingHorizontal: CreatorsGridMetrics.gutter,
   },
 });

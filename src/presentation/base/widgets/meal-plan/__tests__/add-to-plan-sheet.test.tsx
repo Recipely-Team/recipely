@@ -13,7 +13,7 @@ jest.mock('@presentation/base/widgets/meal-plan/plan-pick-step', () => ({
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { hitOf } from '@application/diary/foods/__fixtures__/food-fixtures';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { DiaryDay } from '@domain/diary/day/diary-day';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { RoundIconButton } from '@presentation/base/widgets/buttons/round-icon-button';
 import { RoundIconButtonTone } from '@presentation/base/widgets/buttons/round-icon-button-tone';
@@ -43,14 +43,14 @@ export const WaterCard = ({ day, onChange }: WaterCardProps): React.JSX.Element 
       <RoundIconButton
         icon="remove"
         accessibilityLabel={strings.removeWater}
-        onPress={() => onChange(day.waterGlasses - ValueConstants.one)}
+        onPress={() => onChange(day.waterGlasses - Numbers.one)}
         size={controlSizes.touchTarget}
         disabled={!day.canRemoveWater}
       />
       <RoundIconButton
         icon="add"
         accessibilityLabel={strings.addWater}
-        onPress={() => onChange(day.waterGlasses + ValueConstants.one)}
+        onPress={() => onChange(day.waterGlasses + Numbers.one)}
         size={controlSizes.touchTarget}
         tone={RoundIconButtonTone.Primary}
         disabled={!day.canAddWater}
@@ -78,5 +78,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
 });

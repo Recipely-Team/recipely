@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { shoppingAmountText } from '@domain/shopping/items/shopping-amount-text';
 import { HouseholdCopyToken } from '@presentation/base/utils/household/household-copy-token';
@@ -52,11 +52,11 @@ const ShoppingItemRowComponent = ({ item, addedBy, onToggle, onEdit, onRemove }:
         <TickBox checked={item.checked} />
         <View style={styles.text}>
           <ThemedText variant="body" style={[{ color: muted }, item.checked ? styles.done : null]}>
-            {amount.length > ValueConstants.zero ? `${amount}${CharConstants.middotSpaced}${item.label}` : item.label}
+            {amount.length > Numbers.zero ? `${amount}${Chars.middotSpaced}${item.label}` : item.label}
           </ThemedText>
-          {caption.length === ValueConstants.zero ? null : (
+          {caption.length === Numbers.zero ? null : (
             <ThemedText variant="caption" muted>
-              {caption.join(CharConstants.middotSpaced)}
+              {caption.join(Chars.middotSpaced)}
             </ThemedText>
           )}
         </View>
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   tick: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
@@ -97,6 +97,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     paddingStart: spacing.md,
   },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  text: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
   done: { textDecorationLine: 'line-through' },
 });

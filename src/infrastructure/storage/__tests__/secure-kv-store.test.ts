@@ -1,5 +1,5 @@
 /**
- * Contract test for the native `secureKvStore`: it must satisfy the `KeyValueStoreInterface`
+ * Contract test for the native `secureKvStore`: it must satisfy the `SecureStore`
  * port by delegating to `expo-secure-store` and round-tripping writes/reads,
  * returning `null` for absent keys. The platform module is replaced with an
  * in-memory backing because the jest-expo `expo-secure-store` mock does not
@@ -23,7 +23,7 @@ jest.mock('expo-secure-store', () => ({
 }));
 
 import { secureKvStore } from '@infrastructure/storage/secure-kv-store';
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 
 describe('secureKvStore (native)', () => {
   beforeEach(() => {
@@ -32,20 +32,20 @@ describe('secureKvStore (native)', () => {
   });
 
   it('returns null for a key that was never written', async () => {
-    await expect(secureKvStore.getItem('session')).resolves.toEqual(ok(null));
+    await expect(secureKvStore.read('session')).resolves.toEqual(ok(null));
   });
 
   it('round-trips a written value through the secure store', async () => {
-    await secureKvStore.setItem('session', 'token-123');
+    await secureKvStore.write('session', 'token-123');
 
-    await expect(secureKvStore.getItem('session')).resolves.toEqual(ok('token-123'));
+    await expect(secureKvStore.read('session')).resolves.toEqual(ok('token-123'));
   });
 
   it('returns null again after the key is removed', async () => {
-    await secureKvStore.setItem('session', 'token-123');
+    await secureKvStore.write('session', 'token-123');
 
-    await secureKvStore.removeItem('session');
+    await secureKvStore.remove('session');
 
-    await expect(secureKvStore.getItem('session')).resolves.toEqual(ok(null));
+    await expect(secureKvStore.read('session')).resolves.toEqual(ok(null));
   });
 });

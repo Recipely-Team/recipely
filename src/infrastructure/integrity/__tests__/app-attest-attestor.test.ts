@@ -1,8 +1,6 @@
 import { attestKeyAsync, generateAssertionAsync, generateKeyAsync } from '@expo/app-integrity';
-import { fail, ok } from '@core/result/result-helpers';
-import { type Failure, NetworkFailure } from '@core/failure';
-import type { Result } from '@core/result/result';
-import type { SecureKeyValueStoreInterface } from '@domain/storage/secure-key-value-store-interface';
+import { fail, type Failure, ok, type Result, type SecureStore } from '@shared-kernel/core';
+import { NetworkFailure } from '@core/failure';
 import { AppAttestAttestor } from '@infrastructure/integrity/app-attest-attestor';
 import type { AttestationRepository } from '@infrastructure/integrity/attestation-repository';
 import { APP_ATTEST_KEY_STORAGE_KEY } from '@infrastructure/constants/storage';
@@ -21,14 +19,14 @@ const generateKey = jest.mocked(generateKeyAsync);
 const attestKey = jest.mocked(attestKeyAsync);
 const assert = jest.mocked(generateAssertionAsync);
 
-const memoryStore = (initial: Record<string, string> = {}): SecureKeyValueStoreInterface & { values: Map<string, string> } => {
+const memoryStore = (initial: Record<string, string> = {}): SecureStore & { values: Map<string, string> } => {
   const values = new Map(Object.entries(initial));
   return {
-    isSecretStore: true,
+    isSecure: true,
     values,
-    getItem: (key) => Promise.resolve(ok(values.get(key) ?? null)),
-    setItem: (key, value) => Promise.resolve(ok(void values.set(key, value))),
-    removeItem: (key) => Promise.resolve(ok(void values.delete(key))),
+    read: (key) => Promise.resolve(ok(values.get(key) ?? null)),
+    write: (key, value) => Promise.resolve(ok(void values.set(key, value))),
+    remove: (key) => Promise.resolve(ok(void values.delete(key))),
   };
 };
 
@@ -132,7 +130,7 @@ describe('AppAttestAttestor', () => {
 
   it('sends no proof, and registers nothing, when the secure store cannot be read', async () => {
     const store = memoryStore();
-    store.getItem = () => Promise.resolve(fail(new NetworkFailure('keychain locked')));
+    store.read = () => Promise.resolve(fail(new NetworkFailure('keychain locked')));
     const repo = repository();
 
     expect(await new AppAttestAttestor(store, repo).headersFor('b')).toBeNull();
@@ -157,7 +155,7 @@ describe('AppAttestAttestor', () => {
 
   it('does not use a key it could not save, so it never signs with an id it would forget on relaunch', async () => {
     const store = memoryStore();
-    store.setItem = () => Promise.resolve(fail(new NetworkFailure('disk full')));
+    store.write = () => Promise.resolve(fail(new NetworkFailure('disk full')));
 
     expect(await new AppAttestAttestor(store, repository()).headersFor('b')).toBeNull();
   });

@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { TimeConstants, ValueConstants } from '@core/constants';
+import { Numbers, TimeUnits } from '@shared-kernel/core';
 
 /**
  * Formats a past date as a short relative "time ago" string in the active
@@ -8,12 +8,12 @@ import { TimeConstants, ValueConstants } from '@core/constants';
  */
 export const formatTimeAgo = (t: TranslationsType, date: Date): string => {
   const r = t.relativeTime;
-  const seconds = Math.max(ValueConstants.zero, Math.floor((Date.now() - date.getTime()) / TimeConstants.millisecondsPerSecond));
-  if (seconds < TimeConstants.secondsPerMinute) return r.justNow;
-  const minutes = Math.floor(seconds / TimeConstants.secondsPerMinute);
-  if (minutes < TimeConstants.minutesPerHour) return r.minutesAgo.replace('{n}', String(minutes));
-  const hours = Math.floor(minutes / TimeConstants.minutesPerHour);
-  if (hours < TimeConstants.hoursPerDay) return r.hoursAgo.replace('{n}', String(hours));
-  const days = Math.floor(hours / TimeConstants.hoursPerDay);
+  const seconds = Math.max(Numbers.zero, Math.floor((Date.now() - date.getTime()) / TimeUnits.millisecondsPerSecond));
+  if (seconds < TimeUnits.secondsPerMinute) return r.justNow;
+  const minutes = Math.floor(seconds / TimeUnits.secondsPerMinute);
+  if (minutes < TimeUnits.minutesPerHour) return r.minutesAgo.replace('{n}', String(minutes));
+  const hours = Math.floor(minutes / TimeUnits.minutesPerHour);
+  if (hours < TimeUnits.hoursPerDay) return r.hoursAgo.replace('{n}', String(hours));
+  const days = Math.floor(hours / TimeUnits.hoursPerDay);
   return r.daysAgo.replace('{n}', String(days));
 };

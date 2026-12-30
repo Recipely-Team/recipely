@@ -9,7 +9,7 @@ import { spacing, radii, fontSizes, fontWeights, iconSizes, decorSizes, opacitie
 import { useTranslations } from '@presentation/i18n';
 import { HERO_OVERLAY_DEEP, HERO_OVERLAY_FADE } from '@presentation/app/recipes/model/hero/web-hero-constants';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { formatRating } from '@presentation/base/utils/format-rating';
 
 export interface WebHeroMiniCardProps {
@@ -41,8 +41,8 @@ export const WebHeroMiniCard = ({ recipe, rank, onPress }: WebHeroMiniCardProps)
       />
       <LinearGradient
         colors={[HERO_OVERLAY_FADE, HERO_OVERLAY_DEEP]}
-        start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-        end={{ x: ValueConstants.zero, y: ValueConstants.one }}
+        start={{ x: Numbers.zero, y: Numbers.zero }}
+        end={{ x: Numbers.zero, y: Numbers.one }}
         style={styles.gradient}
       />
       <View style={[styles.rankBadge, { backgroundColor: colors.onOverlay }]}>
@@ -51,7 +51,7 @@ export const WebHeroMiniCard = ({ recipe, rank, onPress }: WebHeroMiniCardProps)
         </ThemedText>
       </View>
       <View style={styles.content}>
-        <ThemedText numberOfLines={ValueConstants.two} style={[styles.title, { color: colors.onOverlay }]}>
+        <ThemedText numberOfLines={Numbers.two} style={[styles.title, { color: colors.onOverlay }]}>
           {recipe.name}
         </ThemedText>
         <View style={styles.metaRow}>
@@ -76,7 +76,7 @@ export const WebHeroMiniCard = ({ recipe, rank, onPress }: WebHeroMiniCardProps)
 const styles = StyleSheet.create({
   // No height: the featured card's ratio sets the row.
   card: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderRadius: radii.xxl,
     overflow: 'hidden',
   },
@@ -85,19 +85,19 @@ const styles = StyleSheet.create({
   },
   image: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
-    bottom: ValueConstants.zero,
+    top: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
+    bottom: Numbers.zero,
     width: '100%',
     height: '100%',
     resizeMode: 'cover',
   },
   gradient: {
     position: 'absolute',
-    bottom: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
+    bottom: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
     height: '60%',
   },
   rankBadge: {
@@ -116,9 +116,9 @@ const styles = StyleSheet.create({
   },
   content: {
     position: 'absolute',
-    bottom: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
+    bottom: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
     padding: spacing.md,
     gap: spacing.xs,
   },

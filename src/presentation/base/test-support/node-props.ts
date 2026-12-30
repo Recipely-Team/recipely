@@ -1,4 +1,4 @@
-import { isString } from '@core/guards/type-guards';
+import { isString } from '@shared-kernel/core';
 import type { ReactTestInstance } from 'react-test-renderer';
 
 /**

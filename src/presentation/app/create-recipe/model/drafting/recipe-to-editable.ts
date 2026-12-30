@@ -2,7 +2,7 @@ import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { EditableDefaults } from '@presentation/app/create-recipe/model/drafting/editable-defaults';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * Seeds the editor from a recipe the AI generated or the app loaded.
@@ -21,15 +21,15 @@ export const recipeToEditable = (
   category: recipe.category,
   difficulty: recipe.difficulty,
   prepTimeMinutes:
-    recipe.prepTimeMinutes > ValueConstants.zero ? recipe.prepTimeMinutes : EditableDefaults.prepTimeMinutes,
+    recipe.prepTimeMinutes > Numbers.zero ? recipe.prepTimeMinutes : EditableDefaults.prepTimeMinutes,
   cookTimeMinutes:
-    recipe.cookTimeMinutes > ValueConstants.zero ? recipe.cookTimeMinutes : EditableDefaults.cookTimeMinutes,
-  servings: recipe.servings > ValueConstants.zero ? recipe.servings : EditableDefaults.servings,
+    recipe.cookTimeMinutes > Numbers.zero ? recipe.cookTimeMinutes : EditableDefaults.cookTimeMinutes,
+  servings: recipe.servings > Numbers.zero ? recipe.servings : EditableDefaults.servings,
   ingredients:
-    recipe.ingredients.length > ValueConstants.zero ? [...recipe.ingredients] : [CharConstants.empty],
+    recipe.ingredients.length > Numbers.zero ? [...recipe.ingredients] : [Chars.empty],
   instructions:
-    recipe.instructions.length > ValueConstants.zero ? [...recipe.instructions] : [CharConstants.empty],
-  media: recipe.media.length > ValueConstants.zero ? [...recipe.media] : [...prevMedia],
+    recipe.instructions.length > Numbers.zero ? [...recipe.instructions] : [Chars.empty],
+  media: recipe.media.length > Numbers.zero ? [...recipe.media] : [...prevMedia],
   tips: [...recipe.tips],
   stepMap:
     recipe.stepIngredients === null

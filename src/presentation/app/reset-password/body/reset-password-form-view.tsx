@@ -8,7 +8,7 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontWeights } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 interface ResetPasswordFormViewProps {
   newPassword: string;
@@ -73,7 +73,7 @@ export const ResetPasswordFormView = ({
           label={loading ? t.resetPassword.submitting : t.resetPassword.submit}
           onPress={onSubmit}
           loading={loading}
-          disabled={newPassword.length === ValueConstants.zero || confirmPassword.length === ValueConstants.zero || loading}
+          disabled={newPassword.length === Numbers.zero || confirmPassword.length === Numbers.zero || loading}
         />
       </View>
 

@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { normalizeScreenLabel } from '@domain/assistant/screen/normalize-screen-label';
 
 /**
@@ -14,10 +14,10 @@ import { normalizeScreenLabel } from '@domain/assistant/screen/normalize-screen-
  */
 export const matchScreenLabel = (labels: readonly string[], query: string): number | null => {
   const wanted = normalizeScreenLabel(query);
-  if (wanted.length === ValueConstants.zero) return null;
+  if (wanted.length === Numbers.zero) return null;
   const normalized = labels.map(normalizeScreenLabel);
   const exact = normalized.indexOf(wanted);
-  if (exact !== ValueConstants.minusOne) return exact;
+  if (exact !== Numbers.minusOne) return exact;
   const containing = normalized.flatMap((label, index) => (label.includes(wanted) ? [index] : []));
-  return containing.length === ValueConstants.one ? (containing[ValueConstants.zero] ?? null) : null;
+  return containing.length === Numbers.one ? (containing[Numbers.zero] ?? null) : null;
 };

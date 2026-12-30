@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import { ok, fail } from '@core/result/result-helpers';
-import type { Failure } from '@core/failure';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import type { GameCatalogItem } from '@domain/games/game-catalog-item';
 import type { GameCatalogRepositoryInterface } from '@domain/games/game-catalog-repository-interface';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';

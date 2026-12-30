@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure, UnknownFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { AccountRepository } from '@infrastructure/auth/account-repository';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { SecureTokenStorage } from '@infrastructure/storage/secure-token-storage';

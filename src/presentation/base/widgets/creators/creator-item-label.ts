@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import type { CreatorSummaryEntity } from '@domain/creators/creator-summary-entity';
 import { creatorPlatformName } from '@presentation/base/widgets/creators/creator-platform-name';
 
@@ -14,7 +14,7 @@ export const creatorItemLabel = (t: TranslationsType, creator: CreatorSummaryEnt
     .creators.itemLabel.replace('{name}', creator.displayName)
     .replace('{platform}', creatorPlatformName(t, primary.platform))
     .replace('{handle}', primary.displayHandle);
-  return [first, ...others.map((tag) => [creatorPlatformName(t, tag.platform), tag.displayHandle].join(CharConstants.space))].join(
-    CharConstants.commaSpace,
+  return [first, ...others.map((tag) => [creatorPlatformName(t, tag.platform), tag.displayHandle].join(Chars.space))].join(
+    Chars.commaSpace,
   );
 };

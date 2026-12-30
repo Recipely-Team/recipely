@@ -1,5 +1,5 @@
 import { base64ToBytes, bytesToBase64 } from '@core/codec/base64';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 
 describe('base64', () => {
   const withoutGlobals = (run: () => void) => {
@@ -42,7 +42,7 @@ describe('base64', () => {
     const encoded = Buffer.from([9, 250, 3, 200, 17]).toString('base64');
     const viaGlobals = base64ToBytes(encoded);
 
-    let viaBuffer = base64ToBytes(CharConstants.empty);
+    let viaBuffer = base64ToBytes(Chars.empty);
     withoutGlobals(() => {
       viaBuffer = base64ToBytes(encoded);
     });

@@ -13,8 +13,7 @@ import { useTranslations } from '@presentation/i18n';
 import type { ChatMessage } from '@domain/drafts/chat-message';
 import type { RefineProposal } from '@presentation/app/create-recipe/model/refine/refine-proposal';
 import { useKeyboardVisible } from '@presentation/app/create-recipe/hooks/use-keyboard-visible';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isBlank } from '@core/guards/type-guards';
+import { Chars, isBlank, Numbers } from '@shared-kernel/core';
 
 export interface RefineDockProps {
   chatHistory: readonly ChatMessage[];
@@ -61,13 +60,13 @@ export const RefineDock = ({
   const canSend = !isBlank(chatInput) && !refining;
   // The keyboard already covers the home indicator, so drop the bottom inset while it is up.
   const isKeyboardVisible = useKeyboardVisible();
-  const resolvedBottomInset = isKeyboardVisible ? ValueConstants.zero : bottomInset;
+  const resolvedBottomInset = isKeyboardVisible ? Numbers.zero : bottomInset;
 
   // Only free text clears the field; a chip sends its own instruction.
   const submitFreeText = (): void => {
     if (!canSend) return;
     onSubmit(chatInput.trim());
-    onChangeChatInput(CharConstants.empty);
+    onChangeChatInput(Chars.empty);
   };
 
   // Close after the keyboard hides, so two layout animations do not fight.
@@ -241,9 +240,9 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.thin,
   },
   input: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontSize: fontSizes.medium,
-    paddingVertical: ValueConstants.zero,
+    paddingVertical: Numbers.zero,
   },
   sendBtn: {
     width: controlSizes.iconBtn,

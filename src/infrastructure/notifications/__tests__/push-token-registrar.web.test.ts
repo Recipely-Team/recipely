@@ -19,7 +19,7 @@ jest.mock('firebase/messaging', () => ({
 }));
 
 import { setDevFlag } from '@infrastructure/diagnostics/__fixtures__/set-dev-flag';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { DevicePlatform } from '@domain/notifications/device-platform';
 

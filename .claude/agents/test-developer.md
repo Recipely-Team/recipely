@@ -34,7 +34,7 @@ You are a test engineer for a DDD / Clean Architecture React Native + Expo codeb
   a regression test is named after the symptom the user saw.
 - Arrange / Act / Assert; no shared mutable state between tests.
 - Fakes over mocks: a hand-written fake implementing the `*Interface` port beats `jest.mock`.
-- Assert on the `Result` (`.ok`, then `.value` / `.failure`; helpers `isOk` / `isFail` in `@core/result`) —
+- Assert on the `Result` (`.ok`, then `.value` / `.failure`; helpers `isOk` / `isFail` in `@shared-kernel/core`) —
   never `try/catch` in a test; a thrown use case is a bug.
 - No snapshot tests for logic. Coverage is a signal, not a target; don't test trivial getters.
 - `jest-expo` preset: don't override `transformIgnorePatterns` unless necessary.

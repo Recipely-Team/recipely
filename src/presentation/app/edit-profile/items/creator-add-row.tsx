@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { fontSizes, fontWeights, iconSizes, opacities, spacing } from '@presentation/base/theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -33,7 +33,7 @@ export const CreatorAddRow = ({ platform, disabled, onPress }: CreatorAddRowProp
       style={({ pressed }) => [styles.row, { opacity: pressed ? opacities.pressed : opacities.full }]}
     >
       <CreatorPlatformMark platform={platform} size={creatorMarkGeometry.row} />
-      <SizedText size={fontSizes.body} weight={fontWeights.bold} numberOfLines={ValueConstants.one} style={styles.label}>
+      <SizedText size={fontSizes.body} weight={fontWeights.bold} numberOfLines={Numbers.one} style={styles.label}>
         {label}
       </SizedText>
       <Ionicons name="add" size={iconSizes.lg} color={colors.primary} />
@@ -50,6 +50,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   label: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

@@ -3,7 +3,7 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jes
 
 import { act, type ReactTestInstance } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { NutritionGoals } from '@domain/diary/nutrition/nutrition-goals';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';

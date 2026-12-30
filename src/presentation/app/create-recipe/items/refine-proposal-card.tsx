@@ -17,7 +17,7 @@ import {
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { RecipeChangeKind } from '@presentation/app/create-recipe/model/refine/recipe-change-kind';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 import type { RecipeChangeType } from '@presentation/app/create-recipe/model/refine/recipe-change';
 import type { RecipeChangeFieldKeyType } from '@presentation/app/create-recipe/model/refine/recipe-change-field-key';
@@ -53,7 +53,7 @@ export const RefineProposalCard = ({
   const fieldLabel = (field: RecipeChangeFieldKeyType): string => t.createRecipe.changeFields[field];
 
   const valueLabel = (field: RecipeChangeFieldKeyType, value: string): string => {
-    if (value.length === ValueConstants.zero) return t.createRecipe.changeEmptyValue;
+    if (value.length === Numbers.zero) return t.createRecipe.changeEmptyValue;
     if (field === 'cuisine') return cuisineLabel(value).name;
     if (field === 'category') return categoryLabel(value).name;
     return value;
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   button: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: controlSizes.chip,
     alignItems: 'center',
     justifyContent: 'center',

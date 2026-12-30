@@ -18,7 +18,7 @@ import {
 import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/use-text-line-height';
 import { useTranslations } from '@presentation/i18n';
 import type { IngredientGroup } from '@domain/recipes/ingredients/ingredient-group';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useStableKeys } from '@presentation/app/create-recipe/hooks/use-stable-keys';
 import { GroupDeleteConfirm } from '@presentation/app/create-recipe/items/group-delete-confirm';
 
@@ -72,10 +72,10 @@ export const IngredientGroupCard = ({
       onChange={(next) => onChangeItem(item.index, next)}
       onRemove={() => onRemoveItem(item.index)}
       removeLabel={t.mediaPicker.remove}
-      onMoveUp={position > ValueConstants.zero ? () => onMoveItem(item.index, ValueConstants.minusOne) : undefined}
+      onMoveUp={position > Numbers.zero ? () => onMoveItem(item.index, Numbers.minusOne) : undefined}
       onMoveDown={
-        position < group.items.length - ValueConstants.one
-          ? () => onMoveItem(item.index, ValueConstants.one)
+        position < group.items.length - Numbers.one
+          ? () => onMoveItem(item.index, Numbers.one)
           : undefined
       }
     />
@@ -96,7 +96,7 @@ export const IngredientGroupCard = ({
   );
 
   // The ungrouped run is the plain, common case: no chrome, no heading.
-  if (group.headerIndex === ValueConstants.minusOne) {
+  if (group.headerIndex === Numbers.minusOne) {
     return (
       <View>
         <View style={styles.rows}>{rows}</View>
@@ -140,7 +140,7 @@ export const IngredientGroupCard = ({
       {isConfirming ? <GroupDeleteConfirm onDelete={onDeleteGroup} onCancel={() => setConfirming(false)} /> : null}
 
       <View style={styles.body}>
-        {group.items.length === ValueConstants.zero ? (
+        {group.items.length === Numbers.zero ? (
           <View style={[styles.empty, { borderColor: colors.border }]}>
             <ThemedText variant="caption" style={[styles.emptyLabel, { color: colors.textMuted }]}>
               {copy.emptyGroup}
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
   },
   title: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontSize: fontSizes.medium,
     fontWeight: fontWeights.bold,
   },

@@ -1,6 +1,7 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
-import { type Failure, UnknownFailure } from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
+import { UnknownFailure } from '@core/failure';
 import type { FeedbackSubmission } from '@domain/feedback/feedback-submission';
 import type { FeedbackStore } from '@application/feedback/feedback-store-contract';
 import type { SubmitFeedbackUseCase } from '@application/feedback/submit-feedback-use-case';

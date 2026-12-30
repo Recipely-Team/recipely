@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
@@ -16,7 +16,7 @@ export const GameCardSkeleton = (): React.JSX.Element => {
   return (
     <View style={[styles.card, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }]}>
       <View style={styles.art}>
-        <SkeletonLoader width="100%" height="100%" borderRadius={ValueConstants.zero} />
+        <SkeletonLoader width="100%" height="100%" borderRadius={Numbers.zero} />
       </View>
       <View style={styles.body}>
         <SkeletonText size={fontSizes.small} weight={fontWeights.bold} width="30%" />
@@ -31,7 +31,7 @@ export const GameCardSkeleton = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  card: { flex: ValueConstants.one, borderRadius: radii.xl, borderWidth: borderWidths.hairline, overflow: 'hidden' },
+  card: { flex: Numbers.one, borderRadius: radii.xl, borderWidth: borderWidths.hairline, overflow: 'hidden' },
   art: { width: '100%', aspectRatio: M.artAspect },
   body: { padding: spacing.lg, gap: spacing.xs },
   play: { width: '40%', minHeight: controlSizes.button, marginTop: spacing.sm },

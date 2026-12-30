@@ -9,7 +9,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
 import { spacing, radii, iconSizes, fontWeights, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useOwnerStatusPanel } from '@presentation/app/recipes/[recipeId]/hooks/use-owner-status-panel';
 import { PanelConfirm } from '@presentation/app/recipes/[recipeId]/model/publishing/panel-confirm';
 import { statusNote } from '@presentation/app/recipes/[recipeId]/model/publishing/status-note';
@@ -73,7 +73,7 @@ export const OwnerStatusPanel = ({ recipe, onAddPhoto }: OwnerStatusPanelProps):
         </View>
       </View>
 
-      {isPrivate && remaining > ValueConstants.zero ? (
+      {isPrivate && remaining > Numbers.zero ? (
         <PublishChecklist
           blockers={panel.blockers}
           hasCover={panel.hasCover}
@@ -89,7 +89,7 @@ export const OwnerStatusPanel = ({ recipe, onAddPhoto }: OwnerStatusPanelProps):
           <PanelAction
             primary
             icon="globe-outline"
-            label={remaining > ValueConstants.zero ? thingsLeftLabel(t, remaining) : t.publishing.publish}
+            label={remaining > Numbers.zero ? thingsLeftLabel(t, remaining) : t.publishing.publish}
             onPress={panel.onRequestPublish}
             disabled={!panel.canPublish || panel.isBusy}
           />
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   headerText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     gap: spacing.xxs,
   },
   note: {

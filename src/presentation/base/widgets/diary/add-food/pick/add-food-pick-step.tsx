@@ -5,7 +5,7 @@ import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';
 import type { RecentFoodType } from '@domain/diary/foods/search/recent-food';
 import type { MealCandidate } from '@domain/diary/meal/meal-candidate';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { SegmentedTabs } from '@presentation/base/widgets/diary/segmented-tabs';
 import { FoodSearchField } from '@presentation/base/widgets/diary/add-food/pick/food-search-field';
 import { SearchResultsBody } from '@presentation/base/widgets/diary/add-food/pick/search-results-body';
@@ -57,7 +57,7 @@ export const AddFoodPickStep = (props: AddFoodPickStepProps): React.JSX.Element 
   const [seenQuery, setSeenQuery] = useState(initialQuery);
   const [tab, setTab] = useState<PickTabType>(initialMealText === null ? PickTab.Recipes : PickTab.Meal);
   const [seenMealText, setSeenMealText] = useState(initialMealText);
-  const [quickName, setQuickName] = useState(CharConstants.empty);
+  const [quickName, setQuickName] = useState(Chars.empty);
   const mealLog = useMealLog({ initialText: initialMealText, onLog: props.onLogMeal });
   if (initialQuery !== seenQuery) {
     setSeenQuery(initialQuery);
@@ -68,23 +68,23 @@ export const AddFoodPickStep = (props: AddFoodPickStepProps): React.JSX.Element 
     if (initialMealText !== null) setTab(PickTab.Meal);
   }
   const trimmed = query.trim();
-  const isSearching = trimmed.length > ValueConstants.zero;
+  const isSearching = trimmed.length > Numbers.zero;
 
   const onChangeQuery = (text: string): void => {
     setQuery(text);
-    if (text.trim().length > ValueConstants.zero && (tab === PickTab.QuickAdd || tab === PickTab.Meal)) setTab(PickTab.Recipes);
+    if (text.trim().length > Numbers.zero && (tab === PickTab.QuickAdd || tab === PickTab.Meal)) setTab(PickTab.Recipes);
   };
 
   const body = (): React.JSX.Element => {
     if (isSearching || tab === PickTab.Recipes) {
       return (
         <SearchResultsBody
-          rawQuery={isSearching ? query : CharConstants.empty}
+          rawQuery={isSearching ? query : Chars.empty}
           onChoose={props.onChoose}
           onChooseProduct={props.onChooseProduct}
           onQuickAdd={() => {
             setQuickName(trimmed);
-            setQuery(CharConstants.empty);
+            setQuery(Chars.empty);
             setTab(PickTab.QuickAdd);
           }}
         />
@@ -125,6 +125,6 @@ export const AddFoodPickStep = (props: AddFoodPickStepProps): React.JSX.Element 
 };
 
 const styles = StyleSheet.create({
-  stack: { gap: spacing.md, flexShrink: ValueConstants.one },
-  body: { minHeight: diarySizes.pickBodyMinHeight, flexShrink: ValueConstants.one },
+  stack: { gap: spacing.md, flexShrink: Numbers.one },
+  body: { minHeight: diarySizes.pickBodyMinHeight, flexShrink: Numbers.one },
 });

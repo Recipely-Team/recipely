@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from "@expo/vector-icons/Ionicons";
 import type { DmRuleEntity } from "@domain/instagram/dm/dm-rule-entity";
-import { CharConstants, ValueConstants } from "@core/constants";
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useTheme } from "@presentation/base/theme/context/use-theme";
 import { useLayout } from "@presentation/base/responsive/use-layout";
 import { SizedText } from "@presentation/base/widgets/text/sized-text";
@@ -55,7 +55,7 @@ const RuleCardComponent = ({
         ...rule.keywords,
       ]
         .filter((part) => part !== null)
-        .join(CharConstants.commaSpace)}
+        .join(Chars.commaSpace)}
       style={({ pressed }) => [
         styles.card,
         {
@@ -87,7 +87,7 @@ const RuleCardComponent = ({
           <SizedText
             size={fontSizes.medium}
             weight={fontWeights.bold}
-            numberOfLines={ValueConstants.one}
+            numberOfLines={Numbers.one}
             style={styles.name}
           >
             {rule.recipe?.name ?? rule.media.caption ?? rule.recipeId}
@@ -96,7 +96,7 @@ const RuleCardComponent = ({
         <SizedText
           size={fontSizes.small}
           color={isPaused ? colors.danger : colors.textSubtle}
-          numberOfLines={ValueConstants.one}
+          numberOfLines={Numbers.one}
         >
           {ruleMeta(t, rule, isPaused, (n) => formatWholeNumber(n, locale))}
         </SizedText>
@@ -141,12 +141,12 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   body: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
     gap: spacing.xs,
   },
   recipe: { flexDirection: "row", alignItems: "center", gap: spacing.xs },
-  name: { flexShrink: ValueConstants.one },
+  name: { flexShrink: Numbers.one },
   actions: { alignItems: "center", gap: spacing.sm },
   delete: {
     width: controlSizes.iconBtnSm,

@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { ScreenSnapshot } from '@application/assistant/screen/screen-snapshot';
 
 /** Long enough for a full recipe page; a feed is cut rather than read for a minute. */
@@ -15,17 +15,17 @@ const CONTROL_SEPARATOR = ' | ';
  */
 export const formatScreenSnapshot = (snapshot: ScreenSnapshot): string => {
   const lines: string[] = [];
-  let used = ValueConstants.zero;
+  let used = Numbers.zero;
   const kept: string[] = [];
   for (const text of snapshot.texts) {
     if (used + text.length > MAX_TEXT_CHARS) {
-      kept.push(CharConstants.ellipsis);
+      kept.push(Chars.ellipsis);
       break;
     }
     kept.push(text);
     used += text.length;
   }
-  if (kept.length > ValueConstants.zero) lines.push(`On screen: ${kept.join(CharConstants.middotSpaced)}`);
-  if (snapshot.controls.length > ValueConstants.zero) lines.push(`Buttons (pressOnScreen): ${snapshot.controls.join(CONTROL_SEPARATOR)}`);
-  return lines.join(CharConstants.newline);
+  if (kept.length > Numbers.zero) lines.push(`On screen: ${kept.join(Chars.middotSpaced)}`);
+  if (snapshot.controls.length > Numbers.zero) lines.push(`Buttons (pressOnScreen): ${snapshot.controls.join(CONTROL_SEPARATOR)}`);
+  return lines.join(Chars.newline);
 };

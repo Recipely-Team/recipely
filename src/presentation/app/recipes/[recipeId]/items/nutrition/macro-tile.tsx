@@ -5,7 +5,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { borderWidths, fontSizes, fontWeights, lineHeights, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
 import type { MacroReading } from '@domain/recipes/nutrition/macro-reading';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { formatNutritionNumber } from '@presentation/app/recipes/[recipeId]/model/nutrition/format-nutrition-number';
 import { macroBarColors } from '@presentation/app/recipes/[recipeId]/model/nutrition/macro-bar-colors';
 import { nutritionPanelSizes } from '@presentation/app/recipes/[recipeId]/model/nutrition/nutrition-panel-sizes';
@@ -57,7 +57,7 @@ export const MacroTile = ({ reading, compact }: MacroTileProps): React.JSX.Eleme
 
 const styles = StyleSheet.create({
   tile: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
     padding: spacing.md,

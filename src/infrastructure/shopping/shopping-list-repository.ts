@@ -1,11 +1,8 @@
 import type { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';
 import { FIRST_PAGE } from '@domain/common/first-page';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import type { Page } from '@domain/common/page';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { ShoppingItemDraft } from '@domain/shopping/items/shopping-item-draft';
@@ -47,7 +44,7 @@ export class ShoppingListRepository implements ShoppingListRepositoryInterface {
   async countToBuy(): Promise<Result<number, Failure>> {
     const result = await this.http.get<ShoppingSummaryDto>(ApiRoutes.shopping.summary);
     if (!result.ok) return result;
-    return Number.isInteger(result.value.unchecked) && result.value.unchecked >= ValueConstants.zero
+    return Number.isInteger(result.value.unchecked) && result.value.unchecked >= Numbers.zero
       ? ok(result.value.unchecked)
       : fail(new ValidationFailure(DiagnosticMessage.shopping.summaryInvalid));
   }

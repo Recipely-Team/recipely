@@ -6,7 +6,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, borderWidths } from '@presentation/base/theme';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { ImportProgressRing } from '@presentation/app/import-recipe/body/import-progress-ring';
 import { ImportStageList } from '@presentation/app/import-recipe/body/import-stage-list';
 import { ImportStatusPill } from '@presentation/app/import-recipe/items/import-status-pill';
@@ -97,7 +97,7 @@ export const FileReadingView = ({
 
 const styles = StyleSheet.create({
   scroll: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   content: {
     paddingHorizontal: spacing.lg,
@@ -122,8 +122,8 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   stat: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
   },
   key: {
     fontWeight: fontWeights.semibold,

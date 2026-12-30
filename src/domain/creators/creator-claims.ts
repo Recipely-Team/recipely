@@ -1,9 +1,6 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';
 import { comparePlatforms } from '@domain/creators/compare-platforms';
 import type { CreatorClaim } from '@domain/creators/creator-claim';
@@ -26,7 +23,7 @@ const ordered = (claims: readonly CreatorClaim[]): readonly CreatorClaim[] =>
  *   approved platform changes nothing about that.
  * - **Immutable.** `with` / `without` return new collections.
  */
-export class CreatorClaims extends BaseValueObject<readonly CreatorClaim[]> {
+export class CreatorClaims extends ValueObject<readonly CreatorClaim[]> {
   private constructor(value: readonly CreatorClaim[]) {
     super(value);
   }
@@ -48,26 +45,26 @@ export class CreatorClaims extends BaseValueObject<readonly CreatorClaim[]> {
 
   /** Every claim, Instagram first. */
   get all(): readonly CreatorClaim[] {
-    return this._value;
+    return this.value;
   }
 
   get isEmpty(): boolean {
-    return this._value.length === ValueConstants.zero;
+    return this.value.length === Numbers.zero;
   }
 
   /** At least one platform approved — the Profile badge's rule. */
   get isCreator(): boolean {
-    return this._value.some((claim) => claim.isApproved);
+    return this.value.some((claim) => claim.isApproved);
   }
 
   /** The approved accounts, Instagram first. */
   approvedTags(): readonly CreatorTag[] {
-    return this._value.filter((claim) => claim.isApproved).map((claim) => claim.tag);
+    return this.value.filter((claim) => claim.isApproved).map((claim) => claim.tag);
   }
 
   /** The claim for `platform`, or `null` when there is none. */
   forPlatform(platform: CreatorPlatformType): CreatorClaim | null {
-    return this._value.find((claim) => claim.tag.platform === platform) ?? null;
+    return this.value.find((claim) => claim.tag.platform === platform) ?? null;
   }
 
   /** These claims with `claim` in place of its platform's previous one. */
@@ -80,15 +77,15 @@ export class CreatorClaims extends BaseValueObject<readonly CreatorClaim[]> {
     return new CreatorClaims(this.others(platform));
   }
 
-  override equals(other: BaseValueObject<readonly CreatorClaim[]>): boolean {
+  override equals(other: ValueObject<readonly CreatorClaim[]>): boolean {
     const theirs = other.value;
-    return theirs.length === this._value.length && this._value.every((claim, index) => {
+    return theirs.length === this.value.length && this.value.every((claim, index) => {
       const their = theirs[index];
       return their !== undefined && claim.equals(their);
     });
   }
 
   private others(platform: CreatorPlatformType): readonly CreatorClaim[] {
-    return this._value.filter((claim) => claim.tag.platform !== platform);
+    return this.value.filter((claim) => claim.tag.platform !== platform);
   }
 }

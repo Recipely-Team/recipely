@@ -1,7 +1,7 @@
 import { FakeRecipeDraftRepository } from '@application/__fixtures__/fake-recipe-draft-repository';
 import { GetLatestDraftUseCase } from '@application/drafts/read/get-latest-draft-use-case';
+import { fail, ok } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
 
 const makeDraft = (): RecipeDraft => ({

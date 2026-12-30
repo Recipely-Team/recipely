@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'expo-router';
 import { useStore } from 'zustand';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
 import { RoutePaths } from '@presentation/base/constants';
 import { useStores } from '@presentation/bootstrap/use-stores';
@@ -30,7 +30,7 @@ export const NotificationBannerHost = (): React.JSX.Element | null => {
     notificationBannerStore.getState().setPaused(isOnList);
   }, [notificationBannerStore, isOnList]);
 
-  if (isOnList || banners.length === ValueConstants.zero) return null;
+  if (isOnList || banners.length === Numbers.zero) return null;
 
   const open = (notification: NotificationEntity): void => {
     void notificationsStore.getState().markOneRead(notification.id);

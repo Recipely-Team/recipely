@@ -1,8 +1,6 @@
-import type { Result } from '@core/result/result';
-import { fail } from '@core/result/result-helpers';
-import { ErrorMessageKey, type Failure, ValidationFailure } from '@core/failure';
+import { fail, type Failure, isBlank, type Result } from '@shared-kernel/core';
+import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { isBlank } from '@core/guards/type-guards';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { readShoppingQuantity } from '@domain/shopping/items/read-shopping-quantity';
 import type { ShoppingListRepositoryInterface } from '@domain/shopping/shopping-list-repository-interface';

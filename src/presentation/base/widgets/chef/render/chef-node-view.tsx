@@ -1,5 +1,5 @@
 import { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { SharedValue } from 'react-native-reanimated';
 import type { ChefNode } from '@presentation/base/widgets/chef/model/chef-node';
 import type { ChefKeyframe } from '@presentation/base/widgets/chef/motion/chef-keyframe';
@@ -34,7 +34,7 @@ const definedOnly = <T extends Record<string, unknown>>(props: T): { [K in keyof
 
 /** `@sk` → `url(#<prefix>sk)`; any other value passes through. */
 const paint = (value: string | undefined, prefix: string): string | undefined =>
-  value?.startsWith(CharConstants.at) === true ? `url(#${prefix}${value.slice(ValueConstants.one)})` : value;
+  value?.startsWith(Chars.at) === true ? `url(#${prefix}${value.slice(Numbers.one)})` : value;
 
 /**
  * Draws one node of the chef and, for a group, everything inside it.
@@ -60,17 +60,17 @@ export const ChefNodeView = ({ node, context }: ChefNodeViewProps): React.JSX.El
     case 'path':
       return <Path {...common} d={node.d} />;
     case 'ellipse':
-      return <Ellipse {...common} cx={node.cx ?? ValueConstants.zero} cy={node.cy ?? ValueConstants.zero} rx={node.rx} ry={node.ry} />;
+      return <Ellipse {...common} cx={node.cx ?? Numbers.zero} cy={node.cy ?? Numbers.zero} rx={node.rx} ry={node.ry} />;
     case 'circle':
-      return <Circle {...common} cx={node.cx ?? ValueConstants.zero} cy={node.cy ?? ValueConstants.zero} r={node.r} />;
+      return <Circle {...common} cx={node.cx ?? Numbers.zero} cy={node.cy ?? Numbers.zero} r={node.r} />;
     case 'rect':
-      return <Rect {...common} x={node.x} y={node.y} width={node.width} height={node.height} rx={node.rx ?? ValueConstants.zero} />;
+      return <Rect {...common} x={node.x} y={node.y} width={node.width} height={node.height} rx={node.rx ?? Numbers.zero} />;
     case 'group': {
       const children = node.children.map((child, i) => <ChefNodeView key={i} node={child} context={context} />);
       const motion = node.motion;
       const plain = <G {...common}>{children}</G>;
       if (motion === undefined) return plain;
-      const rest = context.rest[motion] ?? context.rest[motion.replace(/\d+$/, CharConstants.empty)];
+      const rest = context.rest[motion] ?? context.rest[motion.replace(/\d+$/, Chars.empty)];
       if (context.clock === null) {
         const pose = restPose(rest);
         return (

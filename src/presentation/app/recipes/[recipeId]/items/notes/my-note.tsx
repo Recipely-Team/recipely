@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useSignedInUserId } from '@presentation/base/hooks/auth/use-signed-in-user-id';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
@@ -58,5 +58,5 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
     borderStyle: 'dashed',
   },
-  addLabel: { flex: ValueConstants.one, fontWeight: fontWeights.semibold },
+  addLabel: { flex: Numbers.one, fontWeight: fontWeights.semibold },
 });

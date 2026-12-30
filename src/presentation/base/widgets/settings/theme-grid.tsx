@@ -19,7 +19,7 @@ import {
   lineHeightFor,
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ThemeGridProps {
   selectedThemeId: ThemeIdType;
@@ -31,7 +31,7 @@ const SWATCH_SIZE = 56;
 /** Reserve exactly this many lines of label height so switching between a short
  * (English) and long (Turkish, or any other locale) theme name never shifts the
  * section below the grid. The same count drives `numberOfLines` on the label. */
-const LABEL_LINE_COUNT = ValueConstants.two;
+const LABEL_LINE_COUNT = Numbers.two;
 const LABEL_LINE_HEIGHT = lineHeightFor(fontSizes.small, lineHeights.snug);
 const LABEL_MIN_HEIGHT = LABEL_LINE_HEIGHT * LABEL_LINE_COUNT;
 
@@ -70,8 +70,8 @@ export const ThemeGrid = ({
             <View>
               <LinearGradient
                 colors={[variant.primaryGradientStart, variant.primaryGradientEnd]}
-                start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-                end={{ x: ValueConstants.one, y: ValueConstants.one }}
+                start={{ x: Numbers.zero, y: Numbers.zero }}
+                end={{ x: Numbers.one, y: Numbers.one }}
                 style={[
                   styles.swatch,
                   {
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   swatch: {
     width: SWATCH_SIZE,
     height: SWATCH_SIZE,
-    borderRadius: SWATCH_SIZE / ValueConstants.two,
+    borderRadius: SWATCH_SIZE / Numbers.two,
     overflow: 'hidden',
   },
   checkBadge: {

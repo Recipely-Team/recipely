@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { FIRST_PAGE } from '@domain/common/first-page';
 import type { CommentView } from '@domain/comments/comment-view';
 import { StoreStatus } from '@application/store/store-status';
@@ -15,7 +15,7 @@ export const commentsThreadView = (
   if (list.status !== StoreStatus.Loaded) {
     return {
       items: [],
-      total: ValueConstants.zero,
+      total: Numbers.zero,
       page: FIRST_PAGE,
       isLoading: list.status === StoreStatus.Loading,
       isLoadingMore: false,

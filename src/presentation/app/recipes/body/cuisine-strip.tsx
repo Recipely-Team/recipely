@@ -8,7 +8,7 @@ import { spacing, radii, fontSizes, fontWeights, avatarSizes, borderWidths, maxF
 import { useTranslations } from '@presentation/i18n';
 import { useTaxonomyLabel } from '@presentation/base/taxonomy/use-taxonomy-label';
 import { useTaxonomyOptions } from '@presentation/app/recipes/hooks/use-taxonomy-options';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface CuisineStripProps {
   selectedCuisines: string[];
@@ -43,7 +43,7 @@ export const CuisineStrip = ({ selectedCuisines, onToggle, gutter = true }: Cuis
     const node = scrollRef.current?.getScrollableNode() as unknown as HTMLElement | undefined;
     if (!node) return;
     const onWheel = (event: WheelEvent): void => {
-      if (event.deltaY === ValueConstants.zero) return;
+      if (event.deltaY === Numbers.zero) return;
       event.preventDefault();
       node.scrollLeft += event.deltaY;
     };
@@ -76,7 +76,7 @@ export const CuisineStrip = ({ selectedCuisines, onToggle, gutter = true }: Cuis
         <ThemedText
           variant="caption"
           style={[styles.label, { color: isActive ? colors.primary : colors.textMuted }]}
-          numberOfLines={ValueConstants.one}
+          numberOfLines={Numbers.one}
           // A circle's width is fixed: shrink before cutting "Turki…" at large text.
           adjustsFontSizeToFit
           minimumFontScale={maxFontScales.shrinkToFitFloor}

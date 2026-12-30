@@ -3,7 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { fontSizes, fontWeights, iconSizes, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PhotoCountChipProps {
   /** How many photos the recipe has. Nothing is drawn below two — one photo is the cover you are looking at. */
@@ -18,7 +18,7 @@ export interface PhotoCountChipProps {
  */
 export const PhotoCountChip = ({ count }: PhotoCountChipProps): React.JSX.Element | null => {
   const colors = useTheme().colors;
-  if (count < ValueConstants.two) return null;
+  if (count < Numbers.two) return null;
 
   return (
     <View style={[styles.chip, { backgroundColor: colors.overlay }]}>

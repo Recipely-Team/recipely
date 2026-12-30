@@ -6,7 +6,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { controlSizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface GradientCtaProps {
   label: string;
@@ -32,8 +32,8 @@ export const GradientCta = ({ label, onPress, icon, disabled = false }: Gradient
     >
       <LinearGradient
         colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-        start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-        end={{ x: ValueConstants.one, y: ValueConstants.one }}
+        start={{ x: Numbers.zero, y: Numbers.zero }}
+        end={{ x: Numbers.one, y: Numbers.one }}
         style={styles.inner}
       >
         {icon === undefined ? null : <Ionicons name={icon} size={iconSizes.md} color={colors.onOverlay} />}
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   inner: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: controlSizes.button,
     flexDirection: 'row',
     alignItems: 'center',

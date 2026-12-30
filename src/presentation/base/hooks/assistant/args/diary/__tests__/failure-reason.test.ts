@@ -8,6 +8,6 @@ describe('failureReason', () => {
 
   it('falls back to the failure code when there is no key', () => {
     const failure = new NetworkFailure();
-    expect(failureReason(failure)).toBe(failure.code);
+    expect(failureReason(failure)).toBe('network');
   });
 });

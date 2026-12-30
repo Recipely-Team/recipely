@@ -10,7 +10,7 @@ import { AVATAR_UPLOAD_MAX_EDGE } from '@infrastructure/constants/media-upload';
 import type { AvatarUpload } from '@presentation/base/hooks/profile/avatar-upload';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { askPickSource } from '@presentation/base/utils/ask-pick-source';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { uploadFileMeta } from '@presentation/base/utils/upload-file-meta';
 
 // No `quality` here on purpose: `shrinkForUpload` owns the one re-encode, the
@@ -20,7 +20,7 @@ const AVATAR_FILE_PREFIX = 'avatar';
 const PICKER_OPTIONS: ImagePicker.ImagePickerOptions = {
   mediaTypes: 'images',
   allowsEditing: true,
-  aspect: [ValueConstants.one, ValueConstants.one],
+  aspect: [Numbers.one, Numbers.one],
 };
 
 /**
@@ -54,7 +54,7 @@ export const useAvatarUpload = (): AvatarUpload => {
         source === PickSource.Camera
           ? await ImagePicker.launchCameraAsync(PICKER_OPTIONS)
           : await ImagePicker.launchImageLibraryAsync(PICKER_OPTIONS);
-      const asset = result.canceled ? undefined : result.assets[ValueConstants.zero];
+      const asset = result.canceled ? undefined : result.assets[Numbers.zero];
       if (asset === undefined) return;
 
       // Busy from the moment a photo exists: shrinking is real work.

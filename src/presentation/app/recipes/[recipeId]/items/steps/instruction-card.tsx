@@ -4,7 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, lineHeights, lineHeightFor, iconSizes, decorSizes, borderWidths, maxFontScales } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface InstructionCardProps {
   index: number;
@@ -56,7 +56,7 @@ export const InstructionCard = ({
             maxFontSizeMultiplier={maxFontScales.badge}
             style={[styles.numberText, { color: colors.primaryText }]}
           >
-            {index + ValueConstants.one}
+            {index + Numbers.one}
           </ThemedText>
         )}
       </Pressable>
@@ -100,14 +100,14 @@ const styles = StyleSheet.create({
     borderRadius: radii.round,
     alignItems: 'center',
     justifyContent: 'center',
-    flexShrink: ValueConstants.zero,
+    flexShrink: Numbers.zero,
   },
   numberText: {
     fontWeight: fontWeights.bold,
     fontSize: fontSizes.caption,
   },
   body: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   stepText: {
     lineHeight: lineHeightFor(fontSizes.body, lineHeights.relaxed),

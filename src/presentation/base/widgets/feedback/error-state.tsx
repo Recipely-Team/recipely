@@ -5,7 +5,7 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
 import type { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 import { spacing, fontWeights, opacities, decorSizes, radii } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const ACTION_MAX_WIDTH = 240;
 const BODY_MAX_WIDTH = 260;
@@ -83,7 +83,7 @@ export const ErrorState = ({
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.xl,

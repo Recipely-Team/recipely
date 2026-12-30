@@ -1,7 +1,7 @@
 import { FakeAuthRepository } from '@application/__fixtures__/fake-auth-repository';
 import { SignInUseCase } from '@application/auth/sign-in/sign-in-use-case';
-import { FailureCode, UnauthorizedFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, FailureCodes, ok } from '@shared-kernel/core';
+import { UnauthorizedFailure } from '@core/failure';
 import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';
@@ -73,7 +73,7 @@ describe('SignInUseCase', () => {
     const r = await new SignInUseCase(repo).execute('emilys', 'pw');
 
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.failure.code).toBe(FailureCode.Validation);
+    if (!r.ok) expect(r.failure.code).toBe(FailureCodes.validation);
     expect(calls).toEqual([]);
   });
 });

@@ -1,8 +1,8 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { InstagramConnectionStatus } from '@domain/instagram/connect/instagram-connection-status';
 import type { InstagramConnectionProps } from '@domain/instagram/connect/instagram-connection-props';
 
-const AT = CharConstants.at;
+const AT = Chars.at;
 
 /**
  * The viewer's Instagram professional account as Recipely holds it — a read
@@ -47,7 +47,7 @@ export class InstagramConnection {
 
   /** `@handle`, or empty when unknown. */
   get displayHandle(): string {
-    return this.props.username === null ? CharConstants.empty : `${AT}${this.props.username}`;
+    return this.props.username === null ? Chars.empty : `${AT}${this.props.username}`;
   }
 
   get tokenExpiresAt(): Date | null {

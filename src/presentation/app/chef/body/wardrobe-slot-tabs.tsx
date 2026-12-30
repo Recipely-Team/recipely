@@ -1,5 +1,5 @@
 import { ScrollView, StyleSheet } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { ChefLook } from '@domain/chef/chef-look';
 import { ChefSlot } from '@domain/chef/chef-slot';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
@@ -46,7 +46,7 @@ export const WardrobeSlotTabs = ({ slot, onSelect }: WardrobeSlotTabsProps): Rea
 };
 
 const styles = StyleSheet.create({
-  strip: { flexGrow: ValueConstants.zero },
+  strip: { flexGrow: Numbers.zero },
   row: { gap: spacing.sm, paddingBottom: spacing.xxs, alignItems: 'center' },
   tab: {
     minHeight: controlSizes.iconBtn,

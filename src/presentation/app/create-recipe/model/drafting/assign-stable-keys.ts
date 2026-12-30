@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Carries each row's key from the previous list to the next one, so an
@@ -21,12 +21,12 @@ export function assignStableKeys(
 ): string[] {
   if (prevValues.length === nextValues.length) {
     const changed = nextValues.filter((value, i) => value !== prevValues[i]).length;
-    if (changed <= ValueConstants.one) return [...prevKeys];
+    if (changed <= Numbers.one) return [...prevKeys];
   }
   const used = new Set<number>();
   return nextValues.map((value, i) => {
     const match = prevValues.findIndex((prev, j) => !used.has(j) && prev === value);
-    if (match !== ValueConstants.minusOne) {
+    if (match !== Numbers.minusOne) {
       used.add(match);
       return prevKeys[match] ?? newKey();
     }

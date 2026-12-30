@@ -17,7 +17,7 @@ import type { GalleryOwnerControls } from '@presentation/app/recipes/[recipeId]/
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, radii, spacing } from '@presentation/base/theme';
 import { isWeb } from '@infrastructure/constants/platform';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 
 export interface RecipePhotoViewerProps {
@@ -52,7 +52,7 @@ const RecipePhotoViewerComponent = ({
   media,
   variant,
   owner,
-  contentOverlap = ValueConstants.zero,
+  contentOverlap = Numbers.zero,
 }: RecipePhotoViewerProps): React.JSX.Element => {
   const colors = useTheme().colors;
   const viewport = useWindowDimensions();
@@ -62,13 +62,13 @@ const RecipePhotoViewerComponent = ({
   const total = media.length;
   const { current, goTo } = usePhotoViewer(total);
   const step = useCallback((delta: number): void => goTo(current + delta), [goTo, current]);
-  usePhotoArrowKeys(isFocused && total > ValueConstants.one, step);
+  usePhotoArrowKeys(isFocused && total > Numbers.one, step);
 
   const isFramed = variant === PhotoViewerVariant.Framed;
   const isWide = width >= photoViewerSizes.wideFrame;
   const height = heroFrameHeight(width, variant, viewport.height);
   // The framed border is inside the measured box; a page that ignored it would overhang by a hairline.
-  const inset = isFramed ? borderWidths.hairline * ValueConstants.two : ValueConstants.zero;
+  const inset = isFramed ? borderWidths.hairline * Numbers.two : Numbers.zero;
   const bottom = spacing.md + contentOverlap;
   const activeItem = media[current];
   const hoverProps = isWeb()
@@ -77,7 +77,7 @@ const RecipePhotoViewerComponent = ({
 
   const onLayout = (event: LayoutChangeEvent): void => {
     const next = Math.round(event.nativeEvent.layout.width);
-    if (next > ValueConstants.zero && next !== width) setWidth(next);
+    if (next > Numbers.zero && next !== width) setWidth(next);
   };
 
   return (
@@ -85,7 +85,7 @@ const RecipePhotoViewerComponent = ({
       <View
         {...hoverProps}
         onLayout={onLayout}
-        focusable={total > ValueConstants.one}
+        focusable={total > Numbers.one}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         style={[
@@ -95,7 +95,7 @@ const RecipePhotoViewerComponent = ({
           isFocused ? [styles.focusRing, { outlineColor: colors.primary }] : null,
         ]}
       >
-        {total === ValueConstants.zero ? (
+        {total === Numbers.zero ? (
           <PhotoEmptyHero
             variant={variant}
             {...(owner !== undefined ? { onAddFirst: owner.onAdd } : {})}
@@ -106,10 +106,10 @@ const RecipePhotoViewerComponent = ({
           <PhotoPager media={media} width={width - inset} height={height - inset} current={current} onSwipe={goTo} />
         )}
         {isFramed ? null : <HeroTopScrim />}
-        {total > ValueConstants.one && (isFramed || isWide) ? (
+        {total > Numbers.one && (isFramed || isWide) ? (
           <PhotoArrows current={current} total={total} revealed={!isWeb() || isHovered || isFocused} onStep={step} />
         ) : null}
-        {total > ValueConstants.one ? <PhotoCounterChip current={current} total={total} bottom={bottom} /> : null}
+        {total > Numbers.one ? <PhotoCounterChip current={current} total={total} bottom={bottom} /> : null}
         {owner !== undefined && activeItem !== undefined ? (
           <PhotoRemoveButton disabled={owner.isBusy} bottom={bottom} onPress={() => owner.onRemove(activeItem)} />
         ) : null}

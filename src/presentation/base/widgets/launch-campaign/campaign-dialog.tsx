@@ -18,7 +18,7 @@ import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { BrandColors, controlSizes, durations, fontWeights, radii, spacing, zIndices } from '@presentation/base/theme';
 import { campaignSizes } from '@presentation/base/widgets/launch-campaign/launch-campaign-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { isWeb } from '@infrastructure/constants/platform';
 
 const SHEET_EASING = Easing.bezier(...RISE_BEZIER);
@@ -44,11 +44,11 @@ export const CampaignDialog = ({ campaign, onClose, onCta }: CampaignDialogProps
   const insets = useSafeAreaInsets();
   const { isExpanded } = useLayout();
   const shouldReduceMotion = useReduceMotion();
-  const [progress] = useState(() => new Animated.Value(shouldReduceMotion ? ValueConstants.one : ValueConstants.zero));
+  const [progress] = useState(() => new Animated.Value(shouldReduceMotion ? Numbers.one : Numbers.zero));
 
   useEffect(() => {
     const animation = Animated.timing(progress, {
-      toValue: ValueConstants.one,
+      toValue: Numbers.one,
       duration: durations.campaignSheetRise,
       easing: SHEET_EASING,
       useNativeDriver: !isWeb(),
@@ -64,7 +64,7 @@ export const CampaignDialog = ({ campaign, onClose, onCta }: CampaignDialogProps
     };
   }, [onClose, progress]);
 
-  const rise = progress.interpolate({ inputRange: [ValueConstants.zero, ValueConstants.one], outputRange: [campaignSizes.sheetRiseOffset, ValueConstants.zero] });
+  const rise = progress.interpolate({ inputRange: [Numbers.zero, Numbers.one], outputRange: [campaignSizes.sheetRiseOffset, Numbers.zero] });
 
   return (
     <View style={[StyleSheet.absoluteFill, styles.root, isExpanded ? styles.centred : styles.bottom]} accessibilityViewIsModal>
@@ -100,7 +100,7 @@ export const CampaignDialog = ({ campaign, onClose, onCta }: CampaignDialogProps
           <ThemedText variant="title" accessibilityRole="header" style={styles.centredText}>
             {campaign.title}
           </ThemedText>
-          {campaign.body.length > ValueConstants.zero ? (
+          {campaign.body.length > Numbers.zero ? (
             <ThemedText variant="body" numberOfLines={BODY_LINES} style={[styles.body, styles.centredText, { color: colors.textSubtle }]}>
               {campaign.body}
             </ThemedText>
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
   },
   markWrap: {
     position: 'absolute',
-    top: campaignSizes.heroHeight - campaignSizes.dialogMarkWrap / ValueConstants.two,
+    top: campaignSizes.heroHeight - campaignSizes.dialogMarkWrap / Numbers.two,
     alignSelf: 'center',
     width: campaignSizes.dialogMarkWrap,
     height: campaignSizes.dialogMarkWrap,

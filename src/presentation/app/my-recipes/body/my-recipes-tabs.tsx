@@ -17,7 +17,7 @@ import {
   iconSizes,
   borderWidths,
 } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface MyRecipesTabsProps {
   tabs: readonly MyRecipesTab[];
@@ -79,7 +79,7 @@ export const MyRecipesTabs = ({ tabs, active, onChange }: MyRecipesTabsProps): R
             </View>
             <ThemedText
               variant="caption"
-              numberOfLines={ValueConstants.one}
+              numberOfLines={Numbers.one}
               style={[
                 styles.label,
                 {
@@ -107,10 +107,10 @@ const styles = StyleSheet.create({
     borderBottomWidth: borderWidths.hairline,
   },
   tab: {
-    flexGrow: ValueConstants.one,
-    flexShrink: ValueConstants.one,
-    flexBasis: ValueConstants.zero,
-    minWidth: ValueConstants.zero,
+    flexGrow: Numbers.one,
+    flexShrink: Numbers.one,
+    flexBasis: Numbers.zero,
+    minWidth: Numbers.zero,
     alignItems: 'center',
     gap: spacing.xs,
     // Room for the badge, which now sits fully above the glyph's top edge.

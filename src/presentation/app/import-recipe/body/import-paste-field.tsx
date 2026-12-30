@@ -21,7 +21,7 @@ import {
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
 import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/use-text-line-height';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { recognisedLinkLabel } from '@presentation/app/import-recipe/model/recognised-link-label';
 
 export interface ImportPasteFieldProps {
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   input: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontSize: fontSizes.body,
   },
   pasteBtn: {

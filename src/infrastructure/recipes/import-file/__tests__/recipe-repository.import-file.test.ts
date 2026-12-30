@@ -1,5 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { ok, type Result } from '@shared-kernel/core';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import { RecipeRepository } from '@infrastructure/recipes/recipe-repository';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';

@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, aspectRatios, borderWidths, decorSizes } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export const SkeletonCard = (): React.JSX.Element => {
   const colors = useTheme().colors;
@@ -16,7 +16,7 @@ export const SkeletonCard = (): React.JSX.Element => {
     >
       {/* The same 16:10 box the card's cover takes, so nothing jumps when rows arrive. */}
       <View style={styles.cover}>
-        <SkeletonLoader width="100%" height="100%" borderRadius={ValueConstants.zero} />
+        <SkeletonLoader width="100%" height="100%" borderRadius={Numbers.zero} />
       </View>
       <View style={styles.body}>
         <SkeletonLoader width="60%" height={decorSizes.skeletonLineMd} borderRadius={radii.sm} />

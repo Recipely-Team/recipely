@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
@@ -24,8 +24,8 @@ export const useAssistantPressOnScreen = (): void => {
   useAssistantAction(
     AssistantAction.PressOnScreen,
     useCallback(async (arg?: string): Promise<AssistantActionResultType> => {
-      const pressed = registry.screenElements.press(arg ?? CharConstants.empty);
-      if (pressed.outcome === ScreenPressOutcome.Pressed) return { ok: true, summary: pressed.label ?? CharConstants.empty };
+      const pressed = registry.screenElements.press(arg ?? Chars.empty);
+      if (pressed.outcome === ScreenPressOutcome.Pressed) return { ok: true, summary: pressed.label ?? Chars.empty };
       if (pressed.outcome === ScreenPressOutcome.Ambiguous) {
         return { ok: false, error: AssistantActionError.AmbiguousControl, summary: pressed.candidates.join(LIST_SEPARATOR) };
       }

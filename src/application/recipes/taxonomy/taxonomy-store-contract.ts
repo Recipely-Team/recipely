@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
 import type { TaxonomyItem } from '@domain/recipes/taxonomy/taxonomy-item';
 import { type StoreStatus } from '@application/store/store-status';
 

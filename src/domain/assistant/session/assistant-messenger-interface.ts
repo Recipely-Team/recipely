@@ -1,6 +1,5 @@
-import type { Failure } from '@core/failure/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { AssistantTextReply } from '@domain/assistant/session/assistant-text-reply';
-import type { Result } from '@core/result/result';
 
 /**
  * Port for the typed turn.

@@ -9,7 +9,7 @@ import { formatPlanWeekday } from '@presentation/base/utils/meal-plan/format-pla
 import { formatPlanDay } from '@presentation/base/utils/meal-plan/format-plan-day';
 import { borderWidths, controlSizes, fontSizes, fontWeights, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanDayPickerProps {
   /** The Monday of the week shown. */
@@ -41,8 +41,8 @@ export const PlanDayPicker = ({ week, selected, today, onSelect, onPage }: PlanD
         <SizedText size={fontSizes.caption} weight={fontWeights.semibold} color={colors.textMuted}>
           {formatWeekRange(week, locale)}
         </SizedText>
-        <RoundIconButton icon="chevron-back" accessibilityLabel={strings.previousWeek} onPress={() => onPage(ValueConstants.minusOne)} size={controlSizes.iconBtnSm} padToTouchTarget disabled={!canPageBack} />
-        <RoundIconButton icon="chevron-forward" accessibilityLabel={strings.nextWeek} onPress={() => onPage(ValueConstants.one)} size={controlSizes.iconBtnSm} padToTouchTarget />
+        <RoundIconButton icon="chevron-back" accessibilityLabel={strings.previousWeek} onPress={() => onPage(Numbers.minusOne)} size={controlSizes.iconBtnSm} padToTouchTarget disabled={!canPageBack} />
+        <RoundIconButton icon="chevron-forward" accessibilityLabel={strings.nextWeek} onPress={() => onPage(Numbers.one)} size={controlSizes.iconBtnSm} padToTouchTarget />
       </View>
       <View style={styles.row}>
         {week.weekDays().map((date) => {
@@ -81,10 +81,10 @@ export const PlanDayPicker = ({ week, selected, today, onSelect, onPage }: PlanD
 const styles = StyleSheet.create({
   stack: { gap: spacing.sm },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  label: { flex: ValueConstants.one },
+  label: { flex: Numbers.one },
   row: { flexDirection: 'row', gap: spacing.xs2 },
   day: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: mealPlanSizes.dayButton,
     borderRadius: radii.lg,
     alignItems: 'center',

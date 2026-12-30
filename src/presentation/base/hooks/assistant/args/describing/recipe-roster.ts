@@ -1,6 +1,6 @@
 import { ListState } from '@presentation/base/hooks/assistant/args/describing/list-state';
 import type { ListStateType } from '@presentation/base/hooks/assistant/args/describing/list-state';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * How many rows the screen line names before it starts counting instead.
@@ -33,14 +33,14 @@ const NOTHING = 'none';
  */
 export const recipeRoster = (label: string, names: readonly string[], state: ListStateType): string => {
   // Rows on hand are reported whatever the state.
-  if (names.length === ValueConstants.zero) {
+  if (names.length === Numbers.zero) {
     return `${label}=${state === ListState.Ready ? NOTHING : state}`;
   }
 
   const listed = names
-    .slice(ValueConstants.zero, MAX_NAMED)
-    .map((name, index) => `${index + ValueConstants.one}) ${name}`)
-    .join(CharConstants.space);
+    .slice(Numbers.zero, MAX_NAMED)
+    .map((name, index) => `${index + Numbers.one}) ${name}`)
+    .join(Chars.space);
   const rest = names.length - MAX_NAMED;
-  return rest > ValueConstants.zero ? `${label}=${listed} (+${rest} more)` : `${label}=${listed}`;
+  return rest > Numbers.zero ? `${label}=${listed} (+${rest} more)` : `${label}=${listed}`;
 };

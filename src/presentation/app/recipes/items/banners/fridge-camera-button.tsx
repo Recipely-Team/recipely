@@ -9,7 +9,7 @@ import { useFridgeAvailability } from '@presentation/base/hooks/recipes/use-frid
 import { RoutePaths } from '@presentation/base/constants';
 import { borderWidths, fridgeSizes, iconSizes, opacities, radii } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The camera shortcut beside the phone's AI banner (design spec → Cook from
@@ -31,8 +31,8 @@ export const FridgeCameraButton = (): React.JSX.Element | null => {
     >
       <LinearGradient
         colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-        start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-        end={{ x: ValueConstants.one, y: ValueConstants.one }}
+        start={{ x: Numbers.zero, y: Numbers.zero }}
+        end={{ x: Numbers.one, y: Numbers.one }}
         style={[styles.fill, { borderColor: colors.primary }]}
       >
         <Ionicons name="camera-outline" size={iconSizes.lg} color={colors.onOverlay} />
@@ -44,7 +44,7 @@ export const FridgeCameraButton = (): React.JSX.Element | null => {
 const styles = StyleSheet.create({
   button: { width: fridgeSizes.bannerCamera, alignSelf: 'stretch' },
   fill: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
     alignItems: 'center',

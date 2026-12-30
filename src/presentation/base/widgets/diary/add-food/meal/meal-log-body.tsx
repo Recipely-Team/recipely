@@ -1,5 +1,5 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -60,7 +60,7 @@ export const MealLogBody = ({ log, meal, isSubmitting }: MealLogBodyProps): Reac
       );
     }
     case MealLogPhase.Review:
-      if (state.rows.length === ValueConstants.zero) {
+      if (state.rows.length === Numbers.zero) {
         return (
           <PickMessage
             title={strings.mealLogNothing}

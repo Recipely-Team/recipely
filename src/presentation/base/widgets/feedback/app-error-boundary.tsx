@@ -4,7 +4,7 @@ import { isMissingPageError } from '@presentation/base/widgets/feedback/is-missi
 import { reloadForMissingPage } from '@presentation/base/widgets/feedback/reload-for-missing-page';
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import { t } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 
 export interface AppErrorBoundaryProps {
@@ -46,7 +46,7 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
   override componentDidCatch(error: Error, info: ErrorInfo): void {
     if (reloadForMissingPage(error, false)) return;
     // The component stack says where.
-    this.props.onError(error, `${CONTEXT}${info.componentStack ?? CharConstants.empty}`);
+    this.props.onError(error, `${CONTEXT}${info.componentStack ?? Chars.empty}`);
   }
 
   private readonly handleRetry = (): void => {
@@ -75,6 +75,6 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

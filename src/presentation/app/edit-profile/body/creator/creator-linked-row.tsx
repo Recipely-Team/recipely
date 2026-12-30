@@ -2,7 +2,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import type { CreatorClaim } from '@domain/creators/creator-claim';
 import { CreatorStatus } from '@domain/creators/creator-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { fontSizes, fontWeights, lineHeights, spacing } from '@presentation/base/theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -52,7 +52,7 @@ export const CreatorLinkedRow = ({ claim, isBusy, onRemove, onTryAgain }: Creato
           <SizedText size={fontSizes.body} weight={fontWeights.bold}>
             {creatorPlatformName(t, tag.platform)}
           </SizedText>
-          <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={Numbers.one}>
             {isApproved ? (
               <ReadableText
                 accessibilityRole="link"
@@ -101,8 +101,8 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   names: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
   },
   link: {
     textDecorationLine: 'underline',

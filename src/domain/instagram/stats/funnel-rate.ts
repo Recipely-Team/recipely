@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const PERCENT = 100;
 
@@ -7,4 +7,4 @@ const PERCENT = 100;
  * before is 0, so an empty range reads "0%" rather than nothing.
  */
 export const funnelRate = (step: number, previous: number): number =>
-  previous <= ValueConstants.zero ? ValueConstants.zero : Math.round((step / previous) * PERCENT);
+  previous <= Numbers.zero ? Numbers.zero : Math.round((step / previous) * PERCENT);

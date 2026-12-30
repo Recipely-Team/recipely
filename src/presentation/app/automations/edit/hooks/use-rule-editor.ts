@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StoreStatus } from '@application/store/store-status';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { DmKeywords } from '@domain/instagram/dm/dm-keywords';
 import { DmRuleDraft } from '@domain/instagram/dm/dm-rule-draft';
 import { useStores } from '@presentation/bootstrap/use-stores';
@@ -30,7 +30,7 @@ export const useRuleEditor = (): UseRuleEditorResult => {
   const t = useTranslations();
   const router = useRouter();
   const params = useLocalSearchParams<{ ruleId?: string }>();
-  const ruleId = params.ruleId === undefined || params.ruleId.length === ValueConstants.zero ? null : params.ruleId;
+  const ruleId = params.ruleId === undefined || params.ruleId.length === Numbers.zero ? null : params.ruleId;
   const { automationsStore } = useStores();
   const opened = useStore(automationsStore, (s) => s.opened);
   const copy = t.instagram;
@@ -38,7 +38,7 @@ export const useRuleEditor = (): UseRuleEditorResult => {
   const [step, setStep] = useState<EditorStepType>(ruleId === null ? EditorStep.Post : EditorStep.Keywords);
   const [mediaId, setMediaId] = useState<string | null>(null);
   const [keywords, setKeywords] = useState(DmKeywords.empty());
-  const [keywordInput, setKeywordInput] = useState(CharConstants.empty);
+  const [keywordInput, setKeywordInput] = useState(Chars.empty);
   const [keywordError, setKeywordError] = useState<string | null>(null);
   const [recipe, setRecipeState] = useState<{ id: string; name: string; image: string | null } | null>(null);
   const [dmText, setDmText] = useState(copy.defaultMessage);
@@ -68,14 +68,14 @@ export const useRuleEditor = (): UseRuleEditorResult => {
 
   const publicReply = isReplyOn ? replyText : null;
   const stepValid = [mediaId !== null, keywords.isValid, recipe !== null, DmRuleDraft.isDmTextValid(dmText) && DmRuleDraft.isPublicReplyValid(publicReply)];
-  const canReach = (target: EditorStepType): boolean => EDITOR_STEPS.slice(ValueConstants.zero, target).every((s) => stepValid[s]);
+  const canReach = (target: EditorStepType): boolean => EDITOR_STEPS.slice(Numbers.zero, target).every((s) => stepValid[s]);
   const toList = (): void => (router.canGoBack() ? router.back() : router.replace(RoutePaths.automations));
 
   const addKeyword = (raw: string): void => {
     const next = keywords.with(raw);
     if (!next.ok) return setKeywordError(keywords.isFull ? copy.keywordsMax : copy.keywordInvalid);
     setKeywords(next.value);
-    setKeywordInput(CharConstants.empty);
+    setKeywordInput(Chars.empty);
     setKeywordError(null);
   };
 
@@ -117,9 +117,9 @@ export const useRuleEditor = (): UseRuleEditorResult => {
       if (target <= step || canReach(target)) setStep(target);
     },
     next: () => {
-      if (stepValid[step] && step < EditorStep.Message) setStep(EDITOR_STEPS[step + ValueConstants.one] ?? step);
+      if (stepValid[step] && step < EditorStep.Message) setStep(EDITOR_STEPS[step + Numbers.one] ?? step);
     },
-    back: () => (step === EditorStep.Post || (ruleId !== null && step === EditorStep.Keywords) ? toList() : setStep(EDITOR_STEPS[step - ValueConstants.one] ?? step)),
+    back: () => (step === EditorStep.Post || (ruleId !== null && step === EditorStep.Keywords) ? toList() : setStep(EDITOR_STEPS[step - Numbers.one] ?? step)),
     close: toList,
     save: () => {
       const draft = DmRuleDraft.validate({ mediaId, keywords, recipeId: recipe?.id ?? null, dmText, publicReplyText: publicReply });

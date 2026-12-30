@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import { Animated, StyleSheet, View } from 'react-native';
 import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant-metrics';
 import { radii } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 
 /** Bars are shortest at the edges and tallest in the middle, as a share of full height. */
@@ -37,11 +37,11 @@ export interface AssistantWaveProps {
 export const AssistantWave = ({ active, color, bars, height }: AssistantWaveProps): React.JSX.Element => {
   // Read here, not passed down: the level ticks every 80 ms and only the bars draw it.
   const level = useStore(useStores().assistantSessionStore, (s) => s.level);
-  const [animated] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [animated] = useState(() => new Animated.Value(Numbers.zero));
 
   useEffect(() => {
     const settle = Animated.timing(animated, {
-      toValue: active ? level : ValueConstants.zero,
+      toValue: active ? level : Numbers.zero,
       duration: assistantMetrics.levelSettleMs,
       useNativeDriver: true,
     });
@@ -53,8 +53,8 @@ export const AssistantWave = ({ active, color, bars, height }: AssistantWaveProp
   const weights = useMemo(
     () =>
       Array.from({ length: bars }, (_, index) => {
-        const half = (bars - ValueConstants.one) / ValueConstants.two;
-        return ValueConstants.one - Math.abs(index - half) / half;
+        const half = (bars - Numbers.one) / Numbers.two;
+        return Numbers.one - Math.abs(index - half) / half;
       }),
     [bars],
   );
@@ -73,8 +73,8 @@ export const AssistantWave = ({ active, color, bars, height }: AssistantWaveProp
               transform: [
                 {
                   scaleY: animated.interpolate({
-                    inputRange: [ValueConstants.zero, ValueConstants.one],
-                    outputRange: [REST_SCALE, REST_SCALE + (ValueConstants.one - REST_SCALE) * (EDGE_SHARE + weight * CENTRE_SHARE)],
+                    inputRange: [Numbers.zero, Numbers.one],
+                    outputRange: [REST_SCALE, REST_SCALE + (Numbers.one - REST_SCALE) * (EDGE_SHARE + weight * CENTRE_SHARE)],
                   }),
                 },
               ],

@@ -1,9 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import { ValueConstants } from '@core/constants';
+import { fail, Numbers, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { BaseValueObject } from '@core/value-object/base-value-object';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import { ActivityLevel, type ActivityLevelType } from '@domain/diary/goals/activity-level';
 import type { BodyFieldType } from '@domain/diary/goals/body-field';
@@ -46,7 +43,7 @@ const CM_PER_METRE = 100;
  * - **Never helps someone underweight lose more**: below BMI 18.5 "lose" answers with the goals that keep weight steady.
  * - **Protein follows the weight at BMI 25 at most**, because body fat does not raise the need for it.
  */
-export class BodyProfile extends BaseValueObject<BodyProfileProps> {
+export class BodyProfile extends ValueObject<BodyProfileProps> {
   private constructor(props: BodyProfileProps) {
     super(props);
   }
@@ -87,7 +84,7 @@ export class BodyProfile extends BaseValueObject<BodyProfileProps> {
   }
 
   private caloriesFor(activity: ActivityLevelType, aim: GoalAimType): number {
-    const { ageYears, heightCm, weightKg, sex } = this._value;
+    const { ageYears, heightCm, weightKg, sex } = this.value;
     const resting = RESTING.perKg * weightKg + RESTING.perCm * heightCm - RESTING.perYear * ageYears + SEX_CONSTANT[sex];
     const step = DiaryLimits.GoalCaloriesStep;
     const rounded = Math.round((resting * ACTIVITY_FACTOR[activity] * AIM_FACTOR[aim]) / step) * step;
@@ -95,14 +92,14 @@ export class BodyProfile extends BaseValueObject<BodyProfileProps> {
   }
 
   private bodyMassIndex(): number {
-    return this._value.weightKg / this.squareMetres();
+    return this.value.weightKg / this.squareMetres();
   }
 
   private proteinWeight(): number {
-    return Math.min(this._value.weightKg, HIGH_BMI * this.squareMetres());
+    return Math.min(this.value.weightKg, HIGH_BMI * this.squareMetres());
   }
 
   private squareMetres(): number {
-    return (this._value.heightCm / CM_PER_METRE) ** ValueConstants.two;
+    return (this.value.heightCm / CM_PER_METRE) ** Numbers.two;
   }
 }

@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure, UnauthorizedFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';

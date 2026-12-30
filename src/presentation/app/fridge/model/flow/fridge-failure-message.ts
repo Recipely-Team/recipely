@@ -1,6 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import type { Failure } from '@core/failure';
-import { FailureCode } from '@core/failure/failure-code';
+import { type Failure, FailureCodes } from '@shared-kernel/core';
 import { failureContent } from '@presentation/base/errors/failure-lookups';
 
 /**
@@ -8,4 +7,4 @@ import { failureContent } from '@presentation/base/errors/failure-lookups';
  * as the flow's own "your photos are kept"; anything else as its catalogue body.
  */
 export const fridgeFailureMessage = (t: TranslationsType, failure: Failure): string =>
-  failure.code === FailureCode.Network ? t.fridge.offline : failureContent(t, failure).body;
+  failure.code === FailureCodes.network ? t.fridge.offline : failureContent(t, failure).body;

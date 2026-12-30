@@ -9,7 +9,7 @@ import { useTranslations } from '@presentation/i18n';
 import type { NutritionFacts } from '@domain/recipes/nutrition/nutrition-facts';
 import { NutritionBasis, type NutritionBasisType } from '@domain/recipes/nutrition/nutrition-basis';
 import type { NutritionSourceType } from '@domain/recipes/nutrition/nutrition-source';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { NutritionBasisSwitch } from '@presentation/app/recipes/[recipeId]/items/nutrition/nutrition-basis-switch';
 import { CalorieSummary } from '@presentation/app/recipes/[recipeId]/items/nutrition/calorie-summary';
 import { MacroTile } from '@presentation/app/recipes/[recipeId]/items/nutrition/macro-tile';
@@ -64,14 +64,14 @@ export const NutritionPanel = ({ facts, isCalculating, compact = false, source =
         <NutritionBasisSwitch weightGrams={weight} basis={reading.basis} onChange={setRequested} />
       )}
       <CalorieSummary reading={reading} compact={compact} />
-      {reading.macros.length === ValueConstants.zero ? null : (
+      {reading.macros.length === Numbers.zero ? null : (
         <View style={[styles.grid, compact ? styles.gridCompact : null]}>
           {pairUp(reading.macros).map((row) => (
             <View key={row.map((macro) => macro.macro).join()} style={[styles.gridRow, compact ? styles.gridCompact : null]}>
               {row.map((macro) => (
                 <MacroTile key={macro.macro} reading={macro} compact={compact} />
               ))}
-              {row.length < ValueConstants.two ? <View style={styles.spacer} /> : null}
+              {row.length < Numbers.two ? <View style={styles.spacer} /> : null}
             </View>
           ))}
         </View>
@@ -95,8 +95,8 @@ const styles = StyleSheet.create({
   grid: { gap: spacing.md },
   gridRow: { flexDirection: 'row', gap: spacing.md },
   gridCompact: { gap: spacing.sm2 },
-  spacer: { flex: ValueConstants.one },
+  spacer: { flex: Numbers.one },
   note: { flexDirection: 'row', gap: spacing.sm },
   noteIcon: { marginTop: spacing.xxs },
-  noteText: { flex: ValueConstants.one, fontSize: fontSizes.small },
+  noteText: { flex: Numbers.one, fontSize: fontSizes.small },
 });

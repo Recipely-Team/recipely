@@ -1,6 +1,5 @@
-import type { Failure } from '@core/failure';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 import { ErrorMessageKey } from '@core/failure';
-import { CharConstants, ValueConstants } from '@core/constants';
 import { PHOTO_NOTE_MAX_CHARS } from '@domain/common/photo-note';
 import { FridgeConfidence } from '@domain/fridge/scan/fridge-confidence';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
@@ -48,16 +47,16 @@ export const fridgeFlowReducer = (state: FridgeFlowState, action: FridgeFlowActi
   const { view } = state;
   switch (action.type) {
     case 'photosAdded':
-      return { ...state, photos: [...state.photos, ...action.photos].slice(ValueConstants.zero, FridgeLimits.photosMax) };
+      return { ...state, photos: [...state.photos, ...action.photos].slice(Numbers.zero, FridgeLimits.photosMax) };
     case 'photoRemoved':
       return { ...state, photos: state.photos.filter((_, index) => index !== action.index) };
     case 'noteChanged':
-      return { ...state, note: action.note.slice(ValueConstants.zero, PHOTO_NOTE_MAX_CHARS) };
+      return { ...state, note: action.note.slice(Numbers.zero, PHOTO_NOTE_MAX_CHARS) };
     case 'scanStarted':
-      return state.photos.length === ValueConstants.zero ? state : { ...state, view: { step: FridgeStep.Analysing } };
+      return state.photos.length === Numbers.zero ? state : { ...state, view: { step: FridgeStep.Analysing } };
     case 'scanSucceeded': {
       if (view.step !== FridgeStep.Analysing) return state;
-      if (action.ingredients.length === ValueConstants.zero) return { ...state, view: { step: FridgeStep.NothingFound } };
+      if (action.ingredients.length === Numbers.zero) return { ...state, view: { step: FridgeStep.NothingFound } };
       const names = action.ingredients.map((i) => ({ name: i.name, sure: i.confidence === FridgeConfidence.High }));
       return { ...ingredients(state, null), chips: chipsFrom(names, state.nextKey), nextKey: state.nextKey + names.length, source: IngredientSource.Scan };
     }
@@ -69,7 +68,7 @@ export const fridgeFlowReducer = (state: FridgeFlowState, action: FridgeFlowActi
     case 'scanCancelled':
       return { ...state, view: { step: FridgeStep.Capture, failure: null } };
     case 'retake':
-      return { ...state, photos: [], note: CharConstants.empty, view: { step: FridgeStep.Capture, failure: null } };
+      return { ...state, photos: [], note: Chars.empty, view: { step: FridgeStep.Capture, failure: null } };
     case 'typeInstead':
       return { ...state, chips: [], source: IngredientSource.Typed, view: { step: FridgeStep.Ingredients, failure: null, startAdding: true } };
     case 'chipRemoved':
@@ -77,15 +76,15 @@ export const fridgeFlowReducer = (state: FridgeFlowState, action: FridgeFlowActi
     case 'chipRestored': {
       if (state.chips.some((chip) => chip.key === action.chip.key)) return state;
       const chips = [...state.chips];
-      chips.splice(Math.min(action.index, chips.length), ValueConstants.zero, action.chip);
+      chips.splice(Math.min(action.index, chips.length), Numbers.zero, action.chip);
       return { ...state, chips };
     }
     case 'chipAdded': {
       const before = state.chips.map((chip) => chip.name);
       const after = normalizeFridgeIngredients([...before, action.name]);
       if (after.length === before.length) return state;
-      const name = after[after.length - ValueConstants.one] ?? action.name;
-      return { ...state, chips: [...state.chips, { key: String(state.nextKey), name, sure: true }], nextKey: state.nextKey + ValueConstants.one };
+      const name = after[after.length - Numbers.one] ?? action.name;
+      return { ...state, chips: [...state.chips, { key: String(state.nextKey), name, sure: true }], nextKey: state.nextKey + Numbers.one };
     }
     case 'filtersChanged':
       return { ...state, filters: { ...state.filters, ...action.filters } };

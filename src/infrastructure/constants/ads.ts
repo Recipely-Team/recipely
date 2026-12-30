@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { isIos } from '@infrastructure/constants/platform';
 
 /**
@@ -45,7 +45,7 @@ const TEST_BANNER_UNIT_ID = 'ca-app-pub-3940256099942544/6300978111';
  */
 const unitId = (ios: string | undefined, android: string | undefined): string => {
   const configured = isIos() ? ios : android;
-  return configured !== undefined && configured.trim().length > ValueConstants.zero
+  return configured !== undefined && configured.trim().length > Numbers.zero
     ? configured
     : TEST_BANNER_UNIT_ID;
 };
@@ -82,4 +82,4 @@ export const ADSENSE_CLIENT_ID = 'ca-pub-2891163996772365';
  * an undeclared CI secret arrives as an empty string, not as `undefined`.
  */
 export const webFeedSlotId = (): string =>
-  process.env.EXPO_PUBLIC_ADSENSE_WEB_FEED_SLOT_ID?.trim() ?? CharConstants.empty;
+  process.env.EXPO_PUBLIC_ADSENSE_WEB_FEED_SLOT_ID?.trim() ?? Chars.empty;

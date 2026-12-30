@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { FridgeDiet } from '@domain/fridge/ideas/fridge-diet';
 import { FridgeMaxMinutes, type FridgeMaxMinutesType } from '@domain/fridge/ideas/fridge-max-minutes';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
@@ -11,7 +11,7 @@ const ANY = 'any';
 const DECIMAL = 10;
 /** Dashes and spaces a spoken value may carry: `high-protein`, `high protein`. */
 const SEPARATORS = /[\s-]/g;
-const fold = (word: string): string => word.replace(SEPARATORS, CharConstants.empty).toLowerCase();
+const fold = (word: string): string => word.replace(SEPARATORS, Chars.empty).toLowerCase();
 
 const MINUTES: readonly number[] = Object.values(FridgeMaxMinutes);
 const DIETS: readonly string[] = Object.values(FridgeDiet);

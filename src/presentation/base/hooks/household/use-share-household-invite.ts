@@ -1,6 +1,6 @@
 import { Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { formatInviteCode } from '@domain/households/format-invite-code';
 import { householdInviteWebUrl } from '@infrastructure/constants/api/api-hosts';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
@@ -11,7 +11,7 @@ import { useTranslations } from '@presentation/i18n';
 export const useShareHouseholdInvite = (): ((code: string) => void) => {
   const t = useTranslations();
   return (code: string): void => {
-    const message = [t.household.shareMessage.replace(HouseholdCopyToken.code, formatInviteCode(code)), householdInviteWebUrl(code)].join(CharConstants.newline);
+    const message = [t.household.shareMessage.replace(HouseholdCopyToken.code, formatInviteCode(code)), householdInviteWebUrl(code)].join(Chars.newline);
     // The link is in the message, so no `url`: Android would drop it and iOS would show it twice.
     void Share.share({ message, title: t.household.title }).catch(async () => {
       try {

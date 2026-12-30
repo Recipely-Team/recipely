@@ -1,5 +1,5 @@
 import { ScreenElementKind as LibraryKind, ScreenRegistry } from '@live-assistant/core';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { matchScreenLabel } from '@domain/assistant/screen/match-screen-label';
 import { normalizeScreenLabel } from '@domain/assistant/screen/normalize-screen-label';
@@ -43,7 +43,7 @@ export class ScreenElementRegistry {
   snapshot(): ScreenSnapshot {
     const read = this.screen.read(MAX_READ_CHARS);
     return {
-      texts: read === CharConstants.empty ? [] : read.split(CharConstants.newline),
+      texts: read === Chars.empty ? [] : read.split(Chars.newline),
       controls: this.screen.targets(CONTROLS).map((target) => target.name),
     };
   }
@@ -56,7 +56,7 @@ export class ScreenElementRegistry {
     if (target === undefined) {
       const wanted = normalizeScreenLabel(query);
       const candidates = labels.filter((label) => normalizeScreenLabel(label).includes(wanted));
-      return { outcome: candidates.length > ValueConstants.one ? ScreenPressOutcome.Ambiguous : ScreenPressOutcome.NotFound, candidates };
+      return { outcome: candidates.length > Numbers.one ? ScreenPressOutcome.Ambiguous : ScreenPressOutcome.NotFound, candidates };
     }
     target.element.press?.();
     return { outcome: ScreenPressOutcome.Pressed, label: target.name, candidates: [] };

@@ -5,7 +5,7 @@ import { MediaType } from '@domain/recipes/media/media-type';
 import { isHostedMedia } from '@presentation/app/create-recipe/model/saving/is-hosted-media';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { emptyEditable } from '@presentation/app/create-recipe/model/drafting/empty-editable';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const isDifficulty = (value: string | undefined): value is Difficulty =>
   value === Difficulty.Easy || value === Difficulty.Medium || value === Difficulty.Hard;
@@ -18,13 +18,13 @@ const isDifficulty = (value: string | undefined): value is Difficulty =>
  */
 const draftCuisine = (text: string): string | null => {
   const trimmed = text.trim();
-  return trimmed.length > ValueConstants.zero ? trimmed : null;
+  return trimmed.length > Numbers.zero ? trimmed : null;
 };
 
 /** A persisted category, or nothing when the draft never carried one. */
 const draftCategory = (text: string | undefined): string | undefined => {
   const trimmed = text?.trim();
-  return trimmed !== undefined && trimmed.length > ValueConstants.zero ? trimmed : undefined;
+  return trimmed !== undefined && trimmed.length > Numbers.zero ? trimmed : undefined;
 };
 
 /**
@@ -59,7 +59,7 @@ export const snapshotToEditable = (snapshot: DraftRecipeSnapshot): EditableRecip
     .map((m) => ({ type: MediaType.Image, url: m.url }));
   const cover = snapshot.image;
   const media: MediaItem[] =
-    hosted.length > ValueConstants.zero ||
+    hosted.length > Numbers.zero ||
     cover === undefined ||
     !isHostedMedia({ type: MediaType.Image, url: cover })
       ? hosted
@@ -73,11 +73,11 @@ export const snapshotToEditable = (snapshot: DraftRecipeSnapshot): EditableRecip
     cookTimeMinutes: snapshot.cookTimeMinutes ?? base.cookTimeMinutes,
     servings: snapshot.servings ?? base.servings,
     ingredients:
-      snapshot.ingredients && snapshot.ingredients.length > ValueConstants.zero
+      snapshot.ingredients && snapshot.ingredients.length > Numbers.zero
         ? [...snapshot.ingredients]
         : base.ingredients,
     instructions:
-      snapshot.instructions && snapshot.instructions.length > ValueConstants.zero
+      snapshot.instructions && snapshot.instructions.length > Numbers.zero
         ? [...snapshot.instructions]
         : base.instructions,
     media,

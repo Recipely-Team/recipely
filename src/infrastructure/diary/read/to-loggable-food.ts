@@ -1,7 +1,5 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { ok } from '@core/result/result-helpers';
+import { type Mapper, Numbers, ok } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
 import { LoggableFood } from '@domain/diary/entry/loggable-food';
 import type { RecentFoodDto } from '@infrastructure/diary/dtos/recent-food-dto';
 import { toNutrients } from '@infrastructure/diary/read/to-nutrients';
@@ -17,11 +15,11 @@ export const toLoggableFood: Mapper<RecentFoodDto, LoggableFood, ValidationFailu
   const nutrients = toNutrients(dto);
   if (!nutrients.ok) return nutrients;
   const isProduct = dto.product !== undefined && dto.product !== null;
-  const servings = !isProduct && dto.servings > ValueConstants.zero ? dto.servings : ValueConstants.one;
+  const servings = !isProduct && dto.servings > Numbers.zero ? dto.servings : Numbers.one;
   return ok(
     LoggableFood.of({
       name: dto.name,
-      perServing: nutrients.value.scale(ValueConstants.one / servings),
+      perServing: nutrients.value.scale(Numbers.one / servings),
       recipeId: dto.recipeId,
       imageUrl: dto.recipeImageUrl,
     }),

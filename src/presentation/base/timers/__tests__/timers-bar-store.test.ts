@@ -1,3 +1,4 @@
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 /**
  * The docked timers bar is pinned over the content, so parking it is how the
@@ -15,9 +16,6 @@ import { container } from '@core/di/container';
 import { TOKENS } from '@application/di/tokens';
 import { FakeKeyValueStore } from '@application/__fixtures__/fake-key-value-store';
 import { timersBarStore } from '@presentation/base/timers/timers-bar-store';
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 
 const kvStore = new FakeKeyValueStore();
 
@@ -60,7 +58,7 @@ describe('timersBarStore', () => {
    */
   it('does not overwrite a choice the user already made on screen', async () => {
     let release = (): void => undefined;
-    jest.spyOn(kvStore, 'getItem').mockReturnValueOnce(
+    jest.spyOn(kvStore, 'read').mockReturnValueOnce(
       new Promise<Result<string | null, Failure>>((resolve) => {
         release = () => {
           resolve(ok(null));
@@ -77,7 +75,7 @@ describe('timersBarStore', () => {
   });
 
   it('starts expanded when the stored preference cannot be read as a value', async () => {
-    jest.spyOn(kvStore, 'getItem').mockResolvedValueOnce({ ok: false, failure: new UnknownFailure('keychain locked') });
+    jest.spyOn(kvStore, 'read').mockResolvedValueOnce({ ok: false, failure: new UnknownFailure('keychain locked') });
 
     await timersBarStore.getState().hydrate();
 
@@ -85,14 +83,14 @@ describe('timersBarStore', () => {
   });
 
   it('still collapses when the write fails', async () => {
-    jest.spyOn(kvStore, 'setItem').mockRejectedValueOnce(new Error('keychain locked'));
+    jest.spyOn(kvStore, 'write').mockRejectedValueOnce(new Error('keychain locked'));
 
     await expect(timersBarStore.getState().setCollapsed(true)).resolves.not.toThrow();
     expect(timersBarStore.getState().collapsed).toBe(true);
   });
 
   it('survives a storage read that fails', async () => {
-    jest.spyOn(kvStore, 'getItem').mockRejectedValueOnce(new Error('keychain locked'));
+    jest.spyOn(kvStore, 'read').mockRejectedValueOnce(new Error('keychain locked'));
 
     await expect(timersBarStore.getState().hydrate()).resolves.not.toThrow();
     expect(timersBarStore.getState().collapsed).toBe(false);

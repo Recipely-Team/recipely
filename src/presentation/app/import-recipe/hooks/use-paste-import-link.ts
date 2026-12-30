@@ -1,8 +1,7 @@
 import { useCallback, useState } from 'react';
 import * as Clipboard from 'expo-clipboard';
 import { ImportLink } from '@domain/recipes/import/import-link';
-import { CharConstants, ValueConstants } from '@core/constants';
-import type { Failure } from '@core/failure';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 
 /** View model for the paste-a-link screen. */
 interface UsePasteImportLinkResult {
@@ -44,7 +43,7 @@ interface UsePasteImportLinkResult {
  *   silently did nothing.
  */
 export const usePasteImportLink = (): UsePasteImportLinkResult => {
-  const [value, setValue] = useState(CharConstants.empty);
+  const [value, setValue] = useState(Chars.empty);
   const [isEmpty, setIsEmpty] = useState(false);
   const [failure, setFailure] = useState<Failure | null>(null);
   const [shouldShowManualHint, setShowManualHint] = useState(false);
@@ -74,7 +73,7 @@ export const usePasteImportLink = (): UsePasteImportLinkResult => {
     void (async () => {
       try {
         const text = await Clipboard.getStringAsync();
-        if (text.trim().length === ValueConstants.zero) {
+        if (text.trim().length === Numbers.zero) {
           setShowManualHint(true);
           return;
         }
@@ -89,7 +88,7 @@ export const usePasteImportLink = (): UsePasteImportLinkResult => {
 
   const submit = useCallback((): string | null => {
     setShowManualHint(false);
-    if (value.trim().length === ValueConstants.zero) {
+    if (value.trim().length === Numbers.zero) {
       setIsEmpty(true);
       setFailure(null);
       return null;

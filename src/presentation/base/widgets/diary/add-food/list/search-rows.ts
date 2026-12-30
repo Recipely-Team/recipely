@@ -1,5 +1,5 @@
 import type { FoodSearchStore } from '@application/diary/foods/food-search-store-contract';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { FoodSearchGroup, type FoodSearchGroupType } from '@domain/diary/foods/search/food-search-group';
 import type { PickRowEntryType } from '@presentation/base/widgets/diary/add-food/list/pick-row';
 import { PickRowType } from '@presentation/base/widgets/diary/add-food/list/pick-row-type';
@@ -33,7 +33,7 @@ export const searchRows = (lists: SearchLists, titles: Readonly<Record<FoodSearc
     const rows =
       group === FoodSearchGroup.Products
         ? pagedRows(lists.products, group, (product) => ({ type: PickRowType.Product, key: product.key, product }))
-        : pagedRows(lists[group], group, (hit) => ({ type: PickRowType.Recipe, key: [group, hit.key].join(CharConstants.colon), hit })).filter(
+        : pagedRows(lists[group], group, (hit) => ({ type: PickRowType.Recipe, key: [group, hit.key].join(Chars.colon), hit })).filter(
             (row) => {
               if (row.type !== PickRowType.Recipe) return true;
               if (shown.has(row.hit.id)) return false;
@@ -42,6 +42,6 @@ export const searchRows = (lists: SearchLists, titles: Readonly<Record<FoodSearc
             },
           );
     if (!rows.some((row) => row.type !== PickRowType.More)) return [];
-    return [{ type: PickRowType.Heading, key: [PickRowType.Heading, group].join(CharConstants.colon), title: titles[group] }, ...rows];
+    return [{ type: PickRowType.Heading, key: [PickRowType.Heading, group].join(Chars.colon), title: titles[group] }, ...rows];
   });
 };

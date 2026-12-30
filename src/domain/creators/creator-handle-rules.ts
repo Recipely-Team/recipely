@@ -1,5 +1,5 @@
 import { CreatorPlatform } from '@domain/creators/creator-platform';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 
 /**
  * The handle rules of docs/creator-tag-contract.md, named once.
@@ -13,10 +13,10 @@ import { CharConstants } from '@core/constants';
  */
 export const CreatorHandleRules = {
   /** Stripped once from the front, as people paste `@name`. */
-  Prefix: CharConstants.at,
+  Prefix: Chars.at,
   /** Lower-case letters, digits, `.` and `_` — checked after lower-casing. */
   Charset: /^[a-z0-9._]+$/,
-  Dot: CharConstants.dot,
+  Dot: Chars.dot,
   DoubleDot: '..',
   Length: {
     [CreatorPlatform.Instagram]: { Min: 1, Max: 30 },

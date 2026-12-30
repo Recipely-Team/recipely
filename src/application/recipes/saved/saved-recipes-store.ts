@@ -1,8 +1,7 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers, ok } from '@shared-kernel/core';
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
-import { ok } from '@core/result/result-helpers';
 import type { LoadFavoritesUseCase } from '@application/favorites/load-favorites-use-case';
 import type { SavedRecipesStore } from '@application/recipes/saved/saved-recipes-store-contract';
 import { PagedListLoader } from '@application/store/paging/paged-list-loader';
@@ -34,14 +33,14 @@ export const configureSavedRecipesStore = (deps: SavedRecipesStoreDeps): StoreAp
     const forget = (id: string): void => {
       const next = new Set(get().savedIds);
       next.delete(id);
-      set({ savedIds: next, unsaves: get().unsaves + ValueConstants.one });
+      set({ savedIds: next, unsaves: get().unsaves + Numbers.one });
       loader.removeItem(id);
     };
 
     return {
       saved: { status: StoreStatus.Idle },
       savedIds: new Set<string>(),
-      unsaves: ValueConstants.zero,
+      unsaves: Numbers.zero,
       has: (id) => get().savedIds.has(id),
       toggle: (id) => (get().savedIds.has(id) ? forget(id) : get().addLocal(id)),
       addLocal: (id) => {

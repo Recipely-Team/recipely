@@ -1,5 +1,5 @@
+import type { Mapper } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
-import type { Mapper } from '@core/mapper/mapper';
 import { CreatorSummaryEntity } from '@domain/creators/creator-summary-entity';
 import type { CreatorSummaryDto } from '@infrastructure/creators/dtos/creator-summary-dto';
 import { readCreatorTags } from '@infrastructure/creators/read-creator-tags';

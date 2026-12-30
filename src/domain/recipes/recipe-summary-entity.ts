@@ -1,21 +1,17 @@
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, isBlank, Numbers, ok, type Result } from '@shared-kernel/core';
 import { RecipeOrigin, type RecipeOriginType } from '@domain/recipes/provenance/recipe-origin';
 import type { ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
 import { toProvenanceMarks } from '@domain/recipes/provenance/to-provenance-marks';
 import type { SourcePlatformType } from '@domain/recipes/provenance/source-platform';
 import type { RecipeSummaryEntityProps } from '@domain/recipes/recipe-summary-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
 import type { FocalPoint } from '@domain/recipes/media/focal-point';
 import type { ImageCredit } from '@domain/recipes/media/image-credit';
 import type { NutritionSourceType } from '@domain/recipes/nutrition/nutrition-source';
 import type { Difficulty } from '@domain/recipes/difficulty';
-import { ValueConstants } from '@core/constants';
 import type { OwnerStatusType } from '@domain/recipes/publishing/owner-status';
 import { toOwnerStatus } from '@domain/recipes/publishing/to-owner-status';
-import { isBlank } from '@core/guards/type-guards';
 
 
 /**
@@ -25,7 +21,7 @@ import { isBlank } from '@core/guards/type-guards';
  * construction; use `RecipeSummaryEntity.create` to obtain an instance. The full
  * `Recipe` entity remains the detail-only shape and is unaffected by this type.
  */
-export class RecipeSummaryEntity extends BaseEntity<RecipeSummaryEntityProps> {
+export class RecipeSummaryEntity extends Entity<RecipeSummaryEntityProps> {
   private constructor(props: RecipeSummaryEntityProps) {
     super(props);
   }
@@ -109,11 +105,11 @@ export class RecipeSummaryEntity extends BaseEntity<RecipeSummaryEntityProps> {
   }
   /** Kcal per serving; 0 when the recipe has no calorie figure. */
   get caloriesPerServing(): number {
-    return this.props.caloriesPerServing ?? ValueConstants.zero;
+    return this.props.caloriesPerServing ?? Numbers.zero;
   }
   /** Whether the recipe carries calories — the food diary can log only those (design spec → Food Diary §1). */
   get hasCalories(): boolean {
-    return this.caloriesPerServing > ValueConstants.zero;
+    return this.caloriesPerServing > Numbers.zero;
   }
   /** A Recipely Kitchen recipe: credited to the Kitchen, not to the account that holds it. */
   get isCurated(): boolean {

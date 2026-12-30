@@ -1,5 +1,5 @@
+import { fail } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
-import { fail } from '@core/result/result-helpers';
 import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repository';
 import { recipeNoteStoreOf } from '@application/__fixtures__/recipe-note-store-of';
 import { RecipeNoteText } from '@domain/recipes/notes/recipe-note-text';

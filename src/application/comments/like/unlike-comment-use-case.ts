@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { CommentRepositoryInterface } from '@domain/comments/comment-repository-interface';
 
 /** Removes the current user's like from the given comment. */

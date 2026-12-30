@@ -1,8 +1,7 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
-import { isBlank } from '@core/guards/type-guards';
+import { isBlank, Numbers } from '@shared-kernel/core';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';
@@ -87,5 +86,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     borderRadius: radii.round,
   },
-  find: { flexGrow: ValueConstants.one },
+  find: { flexGrow: Numbers.one },
 });

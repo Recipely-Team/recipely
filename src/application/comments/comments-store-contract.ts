@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { CommentReportReasonType } from '@domain/comments/comment-report-reason';
 import type { RecipeCommentsState } from '@application/comments/list/recipe-comments-state';
 

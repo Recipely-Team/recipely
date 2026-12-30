@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -26,7 +26,7 @@ export const EditorFooter = ({ isLast, canContinue, isSaving, onBack, onNext }: 
   const { hasTopNavigation } = useLayout();
   const copy = t.instagram;
   return (
-    <View style={[styles.footer, { borderTopColor: colors.border, paddingBottom: (hasTopNavigation ? ValueConstants.zero : insets.bottom) + spacing.md }]}>
+    <View style={[styles.footer, { borderTopColor: colors.border, paddingBottom: (hasTopNavigation ? Numbers.zero : insets.bottom) + spacing.md }]}>
       <Pressable onPress={onBack} accessibilityRole="button" style={[styles.back, { borderColor: colors.cardBorder }]}>
         <SizedText size={fontSizes.body} weight={fontWeights.bold}>
           {copy.back}
@@ -42,5 +42,5 @@ export const EditorFooter = ({ isLast, canContinue, isSaving, onBack, onNext }: 
 const styles = StyleSheet.create({
   footer: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingTop: spacing.md, borderTopWidth: borderWidths.hairline },
   back: { minHeight: AutomationMetrics.connectButton, paddingHorizontal: spacing.lg, borderRadius: radii.round, borderWidth: borderWidths.hairline, justifyContent: 'center' },
-  next: { flex: ValueConstants.one },
+  next: { flex: Numbers.one },
 });

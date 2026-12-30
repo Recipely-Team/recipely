@@ -5,7 +5,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, borderWidths, opacities } from '@presentation/base/theme';
 import { TickBox } from '@presentation/base/widgets/inputs/tick-box';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface IngredientCardProps {
   raw: string;
@@ -21,7 +21,7 @@ export const IngredientCard = ({
 }: IngredientCardProps): React.JSX.Element => {
   const colors = useTheme().colors;
   const { qty, name } = IngredientLine.of(raw).split();
-  const display = name.length > ValueConstants.zero ? name : raw;
+  const display = name.length > Numbers.zero ? name : raw;
 
   return (
     <Pressable
@@ -39,7 +39,7 @@ export const IngredientCard = ({
     >
       <TickBox checked={checked} />
 
-      {qty.length > ValueConstants.zero ? (
+      {qty.length > Numbers.zero ? (
         <View style={[styles.qtyChip, { backgroundColor: colors.chipBackground }]}>
           <ThemedText
             variant="caption"
@@ -86,6 +86,6 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.small,
   },
   name: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

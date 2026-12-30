@@ -13,7 +13,7 @@ import { StoreStatus } from '@application/store/store-status';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
 import { useAssistantPressOnScreen } from '@presentation/base/hooks/assistant/actions/use-assistant-press-on-screen';
 import { useStores } from '@presentation/bootstrap/use-stores';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /**
@@ -43,7 +43,7 @@ import { AssistantActionError } from '@domain/assistant/actions/assistant-action
 const ID_MIN_LENGTH = 12;
 
 const looksLikeId = (arg: string): boolean =>
-  arg.length >= ID_MIN_LENGTH && !arg.includes(CharConstants.space);
+  arg.length >= ID_MIN_LENGTH && !arg.includes(Chars.space);
 
 export const useAssistantGlobalActions = (): void => {
   const { assistantActionRegistry: registry, assistantSessionStore, recipeListStore } = useStores();
@@ -61,7 +61,7 @@ export const useAssistantGlobalActions = (): void => {
   useAssistantAction(
     AssistantAction.Navigate,
     useCallback(async (arg?: string): Promise<AssistantActionResultType> => {
-      const name = arg ?? CharConstants.empty;
+      const name = arg ?? Chars.empty;
       // Web pages are refused on purpose: opening one ends the voice session.
       if (isAssistantExternalName(name)) {
         return { ok: false, error: AssistantActionError.LeavesTheApp };
@@ -77,7 +77,7 @@ export const useAssistantGlobalActions = (): void => {
   useAssistantAction(
     AssistantAction.Search,
     useCallback(async (arg?: string): Promise<AssistantActionResultType> => {
-      if (arg === undefined || arg === CharConstants.empty) {
+      if (arg === undefined || arg === Chars.empty) {
         return { ok: false, error: AssistantActionError.NothingToSearch };
       }
       // navigate, not push: the feed is usually already open, so push would stack a copy.
@@ -88,7 +88,7 @@ export const useAssistantGlobalActions = (): void => {
       const found = answered.status === StoreStatus.Loaded && answered.query.trim() === arg.trim() ? answered.recipes.length : undefined;
       // The count lets the model offer to create a recipe the library does not have.
       if (found === undefined) return { ok: true };
-      return found === ValueConstants.zero
+      return found === Numbers.zero
         ? { ok: true, n: { found }, summary: AssistantModelNote.searchFoundNothing(arg) }
         : { ok: true, n: { found } };
     }, [recipeListStore]),
@@ -97,7 +97,7 @@ export const useAssistantGlobalActions = (): void => {
   useAssistantAction(
     AssistantAction.GenerateRecipe,
     useCallback(async (arg?: string): Promise<AssistantActionResultType> => {
-      if (arg === undefined || arg === CharConstants.empty) {
+      if (arg === undefined || arg === Chars.empty) {
         return { ok: false, error: AssistantActionError.EmptyPrompt };
       }
       router.push(RoutePaths.createRecipeWithPrompt(arg) as Href);
@@ -109,7 +109,7 @@ export const useAssistantGlobalActions = (): void => {
     AssistantAction.OpenRecipe,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        if (arg === undefined || arg === CharConstants.empty) {
+        if (arg === undefined || arg === Chars.empty) {
           return { ok: false, error: AssistantActionError.NotFound };
         }
         // Read at call time: subscribing would re-render the always-mounted pill on every feed change.

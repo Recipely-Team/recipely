@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { MealSlot, type MealSlotType } from '@domain/diary/meal-slot';
 import { Servings } from '@domain/diary/entry/servings';
@@ -103,7 +103,7 @@ export const usePlanMyWeek = (weekStart: CalendarDate, today: CalendarDate): Use
     }
     setAdding(false);
     setVisible(false);
-    if (added.length === ValueConstants.zero) return;
+    if (added.length === Numbers.zero) return;
     toastStore.getState().show({
       severity: SeverityType.Neutral,
       message: t.mealPlan.planWeek.added.replace('{n}', String(added.length)),
@@ -117,7 +117,7 @@ export const usePlanMyWeek = (weekStart: CalendarDate, today: CalendarDate): Use
     step,
     meals,
     loading: isLoading,
-    emptyPool: suggestion !== null && suggestion.poolSize === ValueConstants.zero,
+    emptyPool: suggestion !== null && suggestion.poolSize === Numbers.zero,
     days,
     addCount: toAdd.length,
     adding: isAdding,

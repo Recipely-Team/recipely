@@ -1,6 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import type { Failure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
 import { ImportFileBatch } from '@domain/recipes/import-file/import-file-batch';
 import type { FilePage } from '@presentation/app/import-recipe/model/file/file-page';
@@ -34,17 +33,17 @@ const KEY_PREFIX = 'page-';
 export const useFilePages = (): UseFilePagesResult => {
   const [pages, setPages] = useState<readonly FilePage[]>([]);
   const [failure, setFailure] = useState<Failure | null>(null);
-  const nextKey = useRef(ValueConstants.zero);
+  const nextKey = useRef(Numbers.zero);
 
   const add = useCallback(
     (files: readonly ImportFile[]): void => {
       const admitted = ImportFileBatch.admit(pages.map((page) => page.file), files);
       setFailure(admitted.failure);
       const added = admitted.files.slice(pages.length).map((file) => {
-        nextKey.current += ValueConstants.one;
+        nextKey.current += Numbers.one;
         return { key: `${KEY_PREFIX}${nextKey.current}`, file };
       });
-      if (added.length > ValueConstants.zero) setPages([...pages, ...added]);
+      if (added.length > Numbers.zero) setPages([...pages, ...added]);
     },
     [pages],
   );
@@ -56,11 +55,11 @@ export const useFilePages = (): UseFilePagesResult => {
 
   const move = useCallback((from: number, to: number): void => {
     setPages((current) => {
-      if (to < ValueConstants.zero || to >= current.length || from === to) return current;
+      if (to < Numbers.zero || to >= current.length || from === to) return current;
       const next = [...current];
-      const [page] = next.splice(from, ValueConstants.one);
+      const [page] = next.splice(from, Numbers.one);
       if (page === undefined) return current;
-      next.splice(to, ValueConstants.zero, page);
+      next.splice(to, Numbers.zero, page);
       return next;
     });
   }, []);

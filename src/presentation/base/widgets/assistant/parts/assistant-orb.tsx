@@ -11,7 +11,7 @@ import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant
 import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-reduce-motion';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, colorAlphas, opacities, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 
 export interface AssistantOrbProps {
@@ -20,7 +20,7 @@ export interface AssistantOrbProps {
 }
 
 const SVG_SIZE = 100;
-const CENTRE = SVG_SIZE / ValueConstants.two;
+const CENTRE = SVG_SIZE / Numbers.two;
 const HIGHLIGHT_STOPS = ['0.42', '0'] as const;
 const [HIGHLIGHT_FROM, HIGHLIGHT_TO] = HIGHLIGHT_STOPS;
 /** The orb drawing, as fractions of its centre (circles) or of the orb (overlays). */
@@ -60,21 +60,21 @@ export const AssistantOrb = ({ status, isMuted }: AssistantOrbProps): React.JSX.
   const isSpeaking = status === AssistantStatus.Speaking && !isMuted;
   const isLive = assistantIsLive(status);
 
-  const [drift] = useState(() => new Animated.Value(ValueConstants.zero));
-  const [sweep] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [drift] = useState(() => new Animated.Value(Numbers.zero));
+  const [sweep] = useState(() => new Animated.Value(Numbers.zero));
 
   useEffect(() => {
     if (shouldReduceMotion) return;
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(drift, {
-          toValue: ValueConstants.one,
+          toValue: Numbers.one,
           duration: isSpeaking ? assistantMetrics.orbSpeakingBobMs : assistantMetrics.orbBobMs,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }),
         Animated.timing(drift, {
-          toValue: ValueConstants.zero,
+          toValue: Numbers.zero,
           duration: isSpeaking ? assistantMetrics.orbSpeakingBobMs : assistantMetrics.orbBobMs,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
@@ -87,12 +87,12 @@ export const AssistantOrb = ({ status, isMuted }: AssistantOrbProps): React.JSX.
 
   useEffect(() => {
     if (shouldReduceMotion || status !== AssistantStatus.Connecting) {
-      sweep.setValue(ValueConstants.zero);
+      sweep.setValue(Numbers.zero);
       return;
     }
     const loop = Animated.loop(
       Animated.timing(sweep, {
-        toValue: ValueConstants.one,
+        toValue: Numbers.one,
         duration: assistantMetrics.orbSweepMs,
         easing: Easing.linear,
         useNativeDriver: true,
@@ -103,13 +103,13 @@ export const AssistantOrb = ({ status, isMuted }: AssistantOrbProps): React.JSX.
   }, [sweep, status, shouldReduceMotion]);
 
   const bob = drift.interpolate({
-    inputRange: [ValueConstants.zero, ValueConstants.one],
-    outputRange: [ValueConstants.zero, -assistantMetrics.orbBobTravel],
+    inputRange: [Numbers.zero, Numbers.one],
+    outputRange: [Numbers.zero, -assistantMetrics.orbBobTravel],
   });
   // Breath and level share one handle; while speaking, size means loudness.
   const breath = drift.interpolate({
-    inputRange: [ValueConstants.zero, ValueConstants.one],
-    outputRange: [ValueConstants.one, ValueConstants.one + assistantMetrics.orbBreathGrowth],
+    inputRange: [Numbers.zero, Numbers.one],
+    outputRange: [Numbers.one, Numbers.one + assistantMetrics.orbBreathGrowth],
   });
 
   return (
@@ -122,7 +122,7 @@ export const AssistantOrb = ({ status, isMuted }: AssistantOrbProps): React.JSX.
             opacity: isMuted ? opacities.disabledFaint : opacities.full,
             transform: [
               { translateY: bob },
-              { scale: isSpeaking ? ValueConstants.one + level * assistantMetrics.orbLevelGrowth : breath },
+              { scale: isSpeaking ? Numbers.one + level * assistantMetrics.orbLevelGrowth : breath },
             ],
           },
         ]}
@@ -166,7 +166,7 @@ export const AssistantOrb = ({ status, isMuted }: AssistantOrbProps): React.JSX.
                 transform: [
                   {
                     translateX: sweep.interpolate({
-                      inputRange: [ValueConstants.zero, ValueConstants.one],
+                      inputRange: [Numbers.zero, Numbers.one],
                       outputRange: [-assistantMetrics.orb, assistantMetrics.orb],
                     }),
                   },
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   },
   waveBadge: {
     position: 'absolute',
-    bottom: ValueConstants.zero,
+    bottom: Numbers.zero,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xxs,
     borderRadius: radii.round,
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   },
   lift: {
     position: 'absolute',
-    bottom: ValueConstants.zero,
+    bottom: Numbers.zero,
     width: assistantMetrics.orbHalo,
     height: assistantMetrics.orbHalo * ORB_SHAPE.liftHeight,
     borderRadius: radii.round,

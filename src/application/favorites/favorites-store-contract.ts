@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
 
 export interface FavoritesStore {
   /** True while any save is on its way — kept for callers that only need "busy". */

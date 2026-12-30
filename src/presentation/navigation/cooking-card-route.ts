@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { cookingSessionStore } from '@application/recipes/cooking/cooking-session-store';
 import { RoutePaths } from '@presentation/base/constants';
 import { COOKING_CARD_PATH } from '@presentation/navigation/cooking-card-link';
@@ -16,11 +16,11 @@ const CARD_LINK = new RegExp(`^(?:[a-z][a-z0-9+.-]*:)?/*${COOKING_CARD_PATH}/([^
  */
 export const cookingCardRoute = (path: string): string | null => {
   const match = CARD_LINK.exec(path);
-  const id = match?.[ValueConstants.one];
+  const id = match?.[Numbers.one];
   if (id === undefined) return null;
   const recipeId = decodeURIComponent(id);
-  const step = match?.[ValueConstants.two];
+  const step = match?.[Numbers.two];
   if (step === undefined) return RoutePaths.recipeDetail(recipeId);
-  if (cookingSessionStore.getState().session?.recipeId === recipeId) return CharConstants.empty;
+  if (cookingSessionStore.getState().session?.recipeId === recipeId) return Chars.empty;
   return `${RoutePaths.recipeCook(recipeId)}?step=${step}`;
 };

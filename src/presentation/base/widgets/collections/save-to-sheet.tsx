@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useStore } from 'zustand';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { CollectionChoice } from '@domain/collections/collection-choice';
 import { StoreStatus } from '@application/store/store-status';
 import { useStores } from '@presentation/bootstrap/use-stores';
@@ -102,7 +102,7 @@ export const SaveToSheet = (): React.JSX.Element => {
     >
       {isNaming ? (
         <CollectionNameForm
-          initialName={CharConstants.empty}
+          initialName={Chars.empty}
           confirmLabel={t.collections.create}
           onCancel={() => setNamingFor(null)}
           onSubmit={async (name) => {
@@ -143,7 +143,7 @@ export const SaveToSheet = (): React.JSX.Element => {
 const styles = StyleSheet.create({
   thumb: { width: collectionSizes.rowCover, height: collectionSizes.rowCover },
   cover: { width: collectionSizes.rowCover, borderRadius: radii.md },
-  badge: { flex: ValueConstants.one, borderRadius: radii.md, alignItems: 'center', justifyContent: 'center' },
+  badge: { flex: Numbers.one, borderRadius: radii.md, alignItems: 'center', justifyContent: 'center' },
   dashed: { borderWidth: borderWidths.thin, borderStyle: 'dashed' },
   divider: { height: borderWidths.hairline, marginVertical: spacing.xs },
 });

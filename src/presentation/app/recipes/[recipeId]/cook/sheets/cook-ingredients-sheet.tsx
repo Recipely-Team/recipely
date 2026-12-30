@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, spacing } from '@presentation/base/theme';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { IngredientGroupHeading } from '@presentation/app/recipes/[recipeId]/items/steps/ingredient-group-heading';
 import { AddToShoppingButton } from '@presentation/app/recipes/[recipeId]/items/shopping/add-to-shopping-button';
 import { useTranslations } from '@presentation/i18n';
@@ -41,7 +41,7 @@ export const CookIngredientsSheet = ({ visible, recipeId, recipeName, ingredient
     >
       {lines.map((line, i) =>
         line.isGroup ? (
-          <IngredientGroupHeading key={`${String(i)}:${line.raw}`} label={line.groupLabel} isFirst={i === ValueConstants.zero} />
+          <IngredientGroupHeading key={`${String(i)}:${line.raw}`} label={line.groupLabel} isFirst={i === Numbers.zero} />
         ) : (
           <View
             // Lines repeat ("salt"); position disambiguates in a list that never reorders.

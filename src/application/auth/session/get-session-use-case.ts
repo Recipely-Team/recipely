@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { ok } from '@core/result/result-helpers';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import type { AuthRepositoryInterface } from '@domain/auth/auth-repository-interface';
 

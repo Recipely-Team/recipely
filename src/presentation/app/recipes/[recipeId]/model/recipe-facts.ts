@@ -1,5 +1,5 @@
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The facts printed beside a recipe, as screen-line parts.
@@ -26,7 +26,7 @@ export const recipeFacts = (recipe: RecipeEntity | null): readonly string[] => {
     `difficulty=${recipe.difficulty}`,
   ];
 
-  if (recipe.caloriesPerServing > ValueConstants.zero) {
+  if (recipe.caloriesPerServing > Numbers.zero) {
     parts.push(`kcalPerServing=${recipe.caloriesPerServing}`);
   }
   const nutrition = recipe.nutrition;

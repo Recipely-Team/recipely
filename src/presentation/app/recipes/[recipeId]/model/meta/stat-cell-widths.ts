@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { statGrid } from '@presentation/app/recipes/[recipeId]/model/meta/stat-grid';
 
 const CENTI = 100;
@@ -23,13 +23,13 @@ export const statCellWidths = (
   cardWidth: number,
   count: number,
   frame: { border: number; gap: number },
-  fontScale: number = ValueConstants.one,
+  fontScale: number = Numbers.one,
 ): readonly number[] | null => {
-  if (cardWidth <= ValueConstants.zero) return null;
-  const inner = cardWidth - frame.border * ValueConstants.two;
-  const columns = cardWidth / Math.max(fontScale, ValueConstants.one) <= statGrid.narrowMaxWidth ? Math.min(statGrid.narrowColumns, count) : count;
+  if (cardWidth <= Numbers.zero) return null;
+  const inner = cardWidth - frame.border * Numbers.two;
+  const columns = cardWidth / Math.max(fontScale, Numbers.one) <= statGrid.narrowMaxWidth ? Math.min(statGrid.narrowColumns, count) : count;
   // Rounded down: tiles that sum to a hair over the row wrap one tile early.
-  const cell = Math.floor(((inner - (columns - ValueConstants.one) * frame.gap) / columns) * CENTI) / CENTI;
-  const doesSpanLast = columns < count && count % columns !== ValueConstants.zero;
-  return Array.from({ length: count }, (_, i) => (doesSpanLast && i === count - ValueConstants.one ? inner : cell));
+  const cell = Math.floor(((inner - (columns - Numbers.one) * frame.gap) / columns) * CENTI) / CENTI;
+  const doesSpanLast = columns < count && count % columns !== Numbers.zero;
+  return Array.from({ length: count }, (_, i) => (doesSpanLast && i === count - Numbers.one ? inner : cell));
 };

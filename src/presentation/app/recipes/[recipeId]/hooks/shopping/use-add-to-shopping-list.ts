@@ -1,7 +1,7 @@
 import type { TranslationsType } from '@presentation/i18n';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { type Href, usePathname, useRouter } from 'expo-router';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
@@ -42,7 +42,7 @@ export const useAddToShoppingList = (source: ShoppingSource): UseAddToShoppingLi
   const { promptVisible, promptMessage, requestGate, closePrompt } = useGuestGate(userId);
   const [isAdding, setAdding] = useState(false);
   const { recipeId, recipeName, lines } = source;
-  const canAdd = useMemo(() => IngredientList.of(lines).filledCount > ValueConstants.zero, [lines]);
+  const canAdd = useMemo(() => IngredientList.of(lines).filledCount > Numbers.zero, [lines]);
 
   // A ref, not state: two taps in one frame both read state as idle and the server merge doubled every amount.
   const inFlight = useRef(false);

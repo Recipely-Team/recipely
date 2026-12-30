@@ -21,7 +21,7 @@ import { useTranslations } from '@presentation/i18n';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { RecipeCommentsState } from '@application/comments/list/recipe-comments-state';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { GalleryOwnerControls } from '@presentation/app/recipes/[recipeId]/model/gallery-owner-controls';
 import { PhotoCreditLine } from '@presentation/app/recipes/[recipeId]/items/media/photo-credit-line';
 import { RecipePhotoViewer } from '@presentation/app/recipes/[recipeId]/items/media/recipe-photo-viewer';
@@ -139,7 +139,7 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
 
           <View style={styles.section}>
             <ThemedText style={[styles.heading, { color: colors.text }]}>
-              {`${t.recipes.instructions}${CharConstants.middotSpaced}${String(recipe.instructions.length)}`}
+              {`${t.recipes.instructions}${Chars.middotSpaced}${String(recipe.instructions.length)}`}
             </ThemedText>
             <View style={styles.stepList}>
               {recipe.instructions.map((step, i) => (
@@ -154,10 +154,10 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
             </View>
           </View>
 
-          {tips.length > ValueConstants.zero ? (
+          {tips.length > Numbers.zero ? (
             <View style={styles.section}>
               <ThemedText style={[styles.heading, { color: colors.text }]}>
-                {`${t.recipes.tips}${CharConstants.middotSpaced}${String(tips.length)}`}
+                {`${t.recipes.tips}${Chars.middotSpaced}${String(tips.length)}`}
               </ThemedText>
               <RecipeTipsCard tips={tips} />
             </View>
@@ -221,12 +221,12 @@ const styles = StyleSheet.create({
   },
   mainColumn: {
     flex: MAIN_COLUMN_WEIGHT,
-    minWidth: ValueConstants.zero,
+    minWidth: Numbers.zero,
     gap: spacing.xl,
   },
   sideColumn: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
   },
   cover: {
     gap: spacing.sm,

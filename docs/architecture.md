@@ -21,7 +21,7 @@ src/
   application/        Use cases, vanilla Zustand stores, DI registration
   domain/             Entities, value objects, repository interfaces (ports)
   infrastructure/     Repository implementations, DTOs, mappers, network, storage (adapters)
-  core/               Framework-agnostic building blocks (Result, Failure, BaseEntity, DI)
+  core/               Framework-agnostic building blocks (Result, Failure, Entity, DI)
 ```
 
 Source dependencies point inward, toward the domain (Clean Architecture's dependency rule; the
@@ -152,9 +152,8 @@ repositories, use cases and ports, so it is composition knowledge and lives in
 
 | Module | Purpose |
 |--------|---------|
-| `src/core/result/result.ts` | `Result<T, F>` monad (`ok` / `fail`) for typed error handling |
-| `src/core/failure/` | The contract (`Failure` base class, `ErrorMessageKey`, `ValidationFieldError`) at the root; the concrete failures in `kinds/`; barrel `index.ts` |
-| `src/core/entity/base-entity.ts` | Base `BaseEntity<Props>` with identity equality |
+| `src/core/failure/` | `ErrorMessageKey`, `DiagnosticMessage`, `ValidationFieldError` at the root; the concrete failures in `kinds/`, the only place `new Failure(` may appear; barrel `index.ts` |
+| `@shared-kernel/core` (npm, our own library `shared-kernel`) | `Result`, `Failure`, `FailureCodes`, `Entity`, `ValueObject`, storage ports, `Chars`, `Numbers`, type guards. Shared by every app; add shareable things there |
 | `src/core/di/container.ts` | `Container` class (register/resolve with lazy singletons), keyed by a bare `symbol` |
 | `src/core/di/container-instance.ts` | Singleton `container` instance |
 
@@ -162,7 +161,7 @@ repositories, use cases and ports, so it is composition knowledge and lives in
 
 The heart of the application. Pure TypeScript, no framework dependencies.
 
-- **Entities** — `RecipeEntity`, `AuthSessionEntity`, `UserEntity`, `CommentEntity` extend `BaseEntity<Props>` with factory `create()`
+- **Entities** — `RecipeEntity`, `AuthSessionEntity`, `UserEntity`, `CommentEntity` extend `Entity<Props>` with factory `create()`
   methods returning `Result`.
 - **Value Objects** — e.g. `Email` (self-validating class with a factory `create()` returning `Result`).
 - **Enums / Literals** — typed string unions in their own files.
@@ -188,7 +187,7 @@ Implements domain interfaces with concrete I/O.
 - **DTOs** — One interface per file (`RecipeDto`, `RecipesListDto`, …).
 - **Mappers** — Pure functions (`toRecipe`, `toUser`) that convert DTOs to domain entities, returning
   `Result`. Mappers are stateless and have no dependencies, so plain exported functions are idiomatic.
-  They are typed to the shared function-type contracts in `@core/mapper`: a reconstituting DTO→domain
+  They are typed to the shared function-type contracts of `shared-kernel`: a reconstituting DTO→domain
   mapper is a `Mapper<TDto, TDomain, TFailure>` (returns `Result`); a total input→request-DTO mapper is a
   `RequestMapper<TInput, TDto>` (returns the DTO directly). These are **type aliases, not base classes** —
   mappers never become classes, and infallible field-copy transformers that fit neither contract stay
@@ -204,9 +203,9 @@ Implements domain interfaces with concrete I/O.
 - **Storage** — `SecureTokenStorage` serves the session from memory after the first read; on native it
   persists to SecureStore, on web it keeps tokens in memory only (the refresh token lives in the API's
   HttpOnly cookie). **Two key-value stores behind two ports:** `secureKvStore`
-  (`SecureKeyValueStoreInterface`, Expo SecureStore) holds only secrets — session, device id,
+  (`SecureStore`, Expo SecureStore) holds only secrets — session, device id,
   attestation key — and its consumers declare that port, so the compiler refuses the everyday store in
-  its place; `kvStore` (`KeyValueStoreInterface`, MMKV) holds everything else — caches, preferences,
+  its place; `kvStore` (`KeyValueStore`, MMKV) holds everything else — caches, preferences,
   timers, the shopping outbox — and moves a key out of SecureStore on its first read. Web: both are
   `localStorage` (`*.web.ts` pairs). `FirstPageCache` keeps the last
   first page of the feed, the shopping list and saved recipes for offline starts; user-scoped copies are
@@ -310,10 +309,10 @@ declaration it contains.
 
 ```ts
 // ✅ recipe-entity.ts — one entity class
-export class RecipeEntity extends BaseEntity<RecipeProps> { ... }
+export class RecipeEntity extends Entity<RecipeProps> { ... }
 
 // ❌ recipe-entity.ts — two unrelated declarations
-export class RecipeEntity extends BaseEntity<RecipeProps> { ... }
+export class RecipeEntity extends Entity<RecipeProps> { ... }
 export class RecipeMapper { ... }   // move to recipe-mapper.ts
 ```
 
@@ -332,7 +331,7 @@ where a class would add no value.
 | Use case | `class GetRecipeUseCase { execute(...) }` |
 | Repository | `class HttpRecipeRepository implements RecipeRepositoryInterface { ... }` |
 | HTTP / Storage | `class AxiosHttpClient { ... }` / `class SecureTokenStorage { ... }` |
-| Domain entity | `class RecipeEntity extends BaseEntity<RecipeProps> { ... }` |
+| Domain entity | `class RecipeEntity extends Entity<RecipeProps> { ... }` |
 | DTO mapper | `export const toRecipe = (dto: RecipeDto): Result<RecipeEntity, ...> => { ... }` |
 | Date formatter | `export const formatDate = (d: Date): string => { ... }` |
 
@@ -432,9 +431,9 @@ Hardcoded numbers, strings, colours, and sizes are forbidden outside dedicated c
 
 | Constant type | File |
 |---------------|------|
-| Empty string, separators (`,`, `.`, `/`, `\n`) | `src/core/constants/char-constants.ts` |
-| Structural numbers (`0`, `1`, `2`, `-1`) | `src/core/constants/value-constants.ts` |
-| Regexes shared by more than one file | `src/core/constants/regex-constants.ts` |
+| Empty string, separators (`,`, `.`, `/`, `\n`) | `Chars` of `@shared-kernel/core` |
+| Structural numbers (`0`, `1`, `2`, `-1`) | `Numbers` of `@shared-kernel/core` |
+| Regexes shared by more than one file | `Patterns` of `@shared-kernel/core` |
 | Locale codes (`en`, `tr`) | `src/application/i18n/locale-constants.ts` |
 | API endpoints, page sizes, timeouts | `src/infrastructure/constants/api.ts` |
 | Storage keys | `src/infrastructure/constants/storage.ts` |
@@ -460,47 +459,46 @@ const styles = StyleSheet.create({
 });
 ```
 
-#### `@core/constants` — named literals (default for all new code)
+#### `shared-kernel` — named literals (default for all new code)
 
-`src/core/constants/` homes literals whose meaning is **structural**, not visual. It imports
-nothing (core may only import `@core`), so every layer may consume it — always through the
-barrel, never a deep path.
+`@shared-kernel/core` homes literals whose meaning is **structural**, not visual, for every app. Every
+layer may import it.
 
 ```ts
-import { CharConstants, ValueConstants, RegexConstants } from '@core/constants';
+import { Chars, Numbers, Patterns } from '@shared-kernel/core';
 
 // ✅ correct
-const [name, setName] = useState(CharConstants.empty);
-if (items.length === ValueConstants.zero) return null;
-const first = parts[ValueConstants.zero];
-const padding = ValueConstants.zero;
+const [name, setName] = useState(Chars.empty);
+if (items.length === Numbers.zero) return null;
+const first = parts[Numbers.zero];
+const padding = Numbers.zero;
 
 // ❌ wrong — bare structural literals
 const [name, setName] = useState('');
 if (items.length === 0) return null;
 ```
 
-**What does NOT belong here** — putting a measurement in `ValueConstants` is a review finding:
+**What does NOT belong here** — putting a measurement in `Numbers` is a review finding:
 
 - Design measurements (spacing, radii, font/icon sizes, opacity) → `theme/` (§5a).
   `layoutSizes.homeHeaderMin` stays a bare `0` because it is a measurement sitting beside `132` and `96`.
 - API limits, page sizes, timeouts → `infrastructure/constants/api.ts`.
-- Arbitrary numbers. `ValueConstants` holds `zero`/`one`/`two`/`minusOne` only — never add `20`.
+- Arbitrary numbers. `Numbers` holds `zero`/`one`/`two`/`minusOne` only — never add `20`.
 - Feature-local regexes (ingredient parsing, route matching) stay next to the code that owns them.
-  Only a pattern that would otherwise be **re-declared in two files** is promoted to `RegexConstants`.
+  Only a pattern that would otherwise be **re-declared in two files** is promoted to `Patterns`.
 
 #### Two invariants that will break the build if ignored
 
-**1. `CharConstants` / `ValueConstants` values are deliberately widened** — written `'' as string`
+**1. `Chars` / `Numbers` values are deliberately widened** — written `'' as string`
 and `0 as number` inside the `as const` object. These assertions are **not** redundant and must
 never be "cleaned up". Without them the properties get literal types (`''`, `0`), which infects
-every call site relying on widening: `useState(ValueConstants.zero)` infers `useState<0>`, so any
+every call site relying on widening: `useState(Numbers.zero)` infers `useState<0>`, so any
 later `setX(someNumber)` fails to compile. This hit ~42 sites during the original migration.
 
-`LocaleConstants` and `RegexConstants` intentionally keep their literal types — the `'en' | 'tr'`
+`LocaleConstants` and `Patterns` intentionally keep their literal types — the `'en' | 'tr'`
 unions and narrowing depend on them. Do not widen those.
 
-**2. No `g` or `y` flag in `RegexConstants`.** The patterns are shared module-level instances;
+**2. No `g` or `y` flag in `Patterns`.** The patterns are shared module-level instances;
 a global/sticky RegExp carries `lastIndex` between calls, so two unrelated call sites would
 silently corrupt each other's matches. A pattern needing `g` is constructed per use.
 
@@ -515,7 +513,7 @@ locations={[0, 0.45, 0.8, 1]}
 vibrationPattern: [0, 500, 300, 500, 300, 500],
 
 // ❌ also wrong — half-named, hides the pattern the neighbours form
-locations={[ValueConstants.zero, 0.45, 0.8, 1]}
+locations={[Numbers.zero, 0.45, 0.8, 1]}
 
 // ✅ correct — the sequence is named where it is defined
 locations={HeroGradientConstants.locations}
@@ -527,7 +525,7 @@ Where a count drives the sequence, derive it instead of listing it:
 
 #### `presentation/base/constants/` — cross-cutting UI values only
 
-UI-specific values do **not** go in `@core/constants` (core is framework-free and shared by every
+UI-specific values do **not** go in `shared-kernel` (core is framework-free and shared by every
 layer). The genuinely cross-cutting ones live in `src/presentation/base/constants/`, consumed via
 the `@presentation/base/constants` barrel:
 
@@ -536,7 +534,7 @@ the `@presentation/base/constants` barrel:
 | `animation-constants.ts` | Driver ranges for `interpolate()` / `interpolateColor()` |
 | `route-paths.ts` | Every in-app expo-router navigation target |
 
-Scalars here carry `as number` / `as string` for the same reason as `@core/constants` — see the
+Scalars here carry `as number` / `as string` for the same reason as `shared-kernel` — see the
 widening invariant above.
 
 **The test for this folder is REUSE, not type.** A number is not "a constant" because it is a
@@ -879,7 +877,7 @@ A pre-commit hook (Husky + lint-staged) runs automatically on every `git commit`
      `KNOWN_DEBT` list,
    - relative imports (`./`, `../`) outside barrel `index.ts` files — use the `@layer/...` alias,
    - loose files at the `src/presentation/base/widgets/` root (category folders only),
-   - entity-naming violations (rule G): a class extending `BaseEntity` must be named `*Entity` and live
+   - entity-naming violations (rule G): a class extending `Entity` must be named `*Entity` and live
      in a `*-entity.ts` file (CLAUDE.md §21). The companion `*Type` suffix for bare type aliases is a
      judgment call, so it is enforced by `code-reviewer`, not this gate.
    - a stale or missing `PROJECT-MAP.md` (rule J): the generated map carries a fingerprint of
@@ -1038,7 +1036,7 @@ are split into sub-components in the same feature folder. No nested classes, no 
 ### Rule 5
 
 **No magic values** — hex codes, pixel numbers, and string keys are forbidden outside constants files:
-- Named literals (`''`, `0`, `,`, shared regexes, locale codes) → `@core/constants`
+- Named literals (`''`, `0`, `,`, shared regexes, locale codes) → `shared-kernel`
 - **Any design measurement** (spacing, radii, font/icon/control/media sizes, opacity, tracking,
   z-order, border widths, aspect ratios) → `@presentation/base/theme` — one module per purpose,
   see `architecture.md` §5a
@@ -1061,7 +1059,7 @@ drift. Where the library already publishes the vocabulary (expo's `PermissionSta
 use theirs rather than re-spelling it. Sentences that populate `Failure.message` live in
 `DiagnosticMessage` (`@core/failure`) — they are diagnostics, never user copy, but that
 is not a licence to type them at the throw site. Narrowing questions about values the
-app did not create go through `@core/guards/type-guards` rather than a hand-written
+app did not create go through `shared-kernel` rather than a hand-written
 `typeof` — the `x !== null` half of `typeof x === 'object'` is the half a reader skims,
 and `typeof null` is `'object'`. **Enforced mechanically** by `check:structure` (rule P).
 
@@ -1071,10 +1069,10 @@ page's `model/`, not a literal compared against a `useState<string | null>`. Tha
 accepted any string, so a mistyped field name compiled and simply never highlighted
 anything.
 
-**`@core/constants` is the default for structural literals.** New code writes
-`CharConstants.empty` instead of `''` and `ValueConstants.zero` instead of a standalone `0`
-(`useState(CharConstants.empty)`, `items.length === ValueConstants.zero`, `arr[ValueConstants.zero]`).
-A regex used by more than one file goes in `RegexConstants` rather than being re-declared.
+**`shared-kernel` is the default for structural literals.** New code writes
+`Chars.empty` instead of `''` and `Numbers.zero` instead of a standalone `0`
+(`useState(Chars.empty)`, `items.length === Numbers.zero`, `arr[Numbers.zero]`).
+A regex used by more than one file goes in `Patterns` rather than being re-declared.
 **Raw number sequences (`[0, 500, 300]`, gradient stops, animation ranges) are forbidden in
 components** — name the whole array in a constants file, never half-substitute it. UI values go
 in `@presentation/base/constants`, not core; values needed by infrastructure go in
@@ -1328,12 +1326,12 @@ id only, never object references (Evans 2003 p.89-93).
   `*-entity-props.ts` file (`RecipeEntityProps` in `recipe-entity-props.ts`). It is
   exported (tests and mappers construct entities), so rule 1 gives it its own file;
   `RecipeProps` next to `RecipeEntity` read as a different concept than it was.
-- **Value objects** — a class wrapping a validated primitive extends `BaseValueObject`
-  (`@core/value-object`), which supplies value equality and `value`. It keeps its bare
+- **Value objects** — a class wrapping a validated primitive extends `ValueObject`
+  (`shared-kernel`), which supplies value equality and `value`. It keeps its bare
   name (`Email`, not `EmailValueObject`): the base class already says what it is, and
   the suffix would repeat it at every use. Private constructor + static
   `create(): Result`, same as an entity.
-- **Entities** — a class extending `BaseEntity` is named `*Entity` and lives in a `*-entity.ts` file
+- **Entities** — a class extending `Entity` is named `*Entity` and lives in a `*-entity.ts` file
   (`RecipeEntity` in `recipe-entity.ts`). **Enforced mechanically** by `check:structure` (rule G).
   Value objects (`Email`), DTOs and `*Props` interfaces are NOT entities and take no `Entity` suffix.
 - **Bare type aliases** — a `type` alias that names a bare concept (a union/scalar shape with no

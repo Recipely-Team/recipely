@@ -1,8 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result } from '@shared-kernel/core';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';
@@ -14,7 +12,7 @@ import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 
 /** The recipe API sends 0 for "never filled in" as well as a measured zero (see `NutritionFacts`). */
 const reported = (value: number | undefined): number | null =>
-  value !== undefined && value > ValueConstants.zero ? value : null;
+  value !== undefined && value > Numbers.zero ? value : null;
 
 /**
  * Something the Add food sheet can log: a recipe, a recent food or a quick
@@ -53,7 +51,7 @@ export class LoggableFood {
       fiber: reported(nutrition?.fiber),
     });
     if (!perServing.ok) return perServing;
-    const imageUrl = recipe.image.length > ValueConstants.zero ? recipe.image : null;
+    const imageUrl = recipe.image.length > Numbers.zero ? recipe.image : null;
     return ok(new LoggableFood({ name: recipe.name, perServing: perServing.value, recipeId: recipe.id, imageUrl }));
   }
 
@@ -66,13 +64,13 @@ export class LoggableFood {
    */
   static quickAdd(name: string, perServing: Nutrients): Result<LoggableFood, ValidationFailure> {
     const trimmed = name.trim();
-    if (trimmed.length === ValueConstants.zero) {
+    if (trimmed.length === Numbers.zero) {
       return fail(new ValidationFailure(DiagnosticMessage.diary.foodNameRequired, 'name', ErrorMessageKey.diaryFoodNameRequired));
     }
     if (trimmed.length > DiaryLimits.NameMaxLength) {
       return fail(new ValidationFailure(DiagnosticMessage.diary.foodNameTooLong, 'name', ErrorMessageKey.diaryFoodNameTooLong));
     }
-    if (perServing.calories <= ValueConstants.zero || !perServing.isWithinEntryCaps) {
+    if (perServing.calories <= Numbers.zero || !perServing.isWithinEntryCaps) {
       return fail(new ValidationFailure(DiagnosticMessage.diary.nutrientTooHigh('calories'), 'calories', ErrorMessageKey.diaryNutrientInvalid));
     }
     return ok(new LoggableFood({ name: trimmed, perServing, recipeId: null, imageUrl: null }));

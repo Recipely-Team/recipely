@@ -1,5 +1,4 @@
-import { CharConstants } from '@core/constants';
-import { isObject, isString } from '@core/guards/type-guards';
+import { Chars, isRecord, isString } from '@shared-kernel/core';
 import type { GameToHost } from '@presentation/app/games/play/model/game-to-host';
 
 const KIT = 1;
@@ -17,17 +16,17 @@ export const parseGameMessage = (raw: unknown): GameToHost | null => {
       return null;
     }
   }
-  if (!isObject(data)) return null;
+  if (!isRecord(data)) return null;
   const o = data;
   if (o['kit'] !== KIT || !isString(o['type'])) return null;
-  const payload = isObject(o['payload']) ? o['payload'] : {};
+  const payload = isRecord(o['payload']) ? o['payload'] : {};
   switch (o['type']) {
     case 'ready':
     case 'exit':
     case 'score.submit':
       return { type: o['type'] };
     case 'haptic':
-      return { type: 'haptic', pattern: isString(payload['pattern']) ? payload['pattern'] : CharConstants.empty };
+      return { type: 'haptic', pattern: isString(payload['pattern']) ? payload['pattern'] : Chars.empty };
     default:
       return null;
   }

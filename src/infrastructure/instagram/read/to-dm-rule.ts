@@ -1,6 +1,5 @@
-import type { Mapper } from '@core/mapper/mapper';
+import { type Mapper, Numbers } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
 import { DmRuleEntity } from '@domain/instagram/dm/dm-rule-entity';
 import type { DmRuleDto } from '@infrastructure/instagram/dtos/dm-rule-dto';
 import { readDate } from '@infrastructure/instagram/read/read-date';
@@ -18,5 +17,5 @@ export const toDmRule: Mapper<DmRuleDto, DmRuleEntity, ValidationFailure> = (dto
     publicReplyText: dto.publicReplyText,
     enabled: dto.enabled,
     sentCount: dto.sentCount,
-    createdAt: readDate(dto.createdAt) ?? new Date(ValueConstants.zero),
+    createdAt: readDate(dto.createdAt) ?? new Date(Numbers.zero),
   });

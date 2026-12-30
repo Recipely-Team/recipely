@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { CreatorPlatform } from '@domain/creators/creator-platform';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { CreatorPlatformMark } from '@presentation/base/widgets/creators/creator-platform-mark';
 import { creatorMarkGeometry } from '@presentation/base/widgets/creators/creator-mark-geometry';
@@ -24,7 +24,7 @@ export const InstagramConnectRow = ({ phase, onConnect, onManual }: InstagramCon
   <View style={styles.row}>
     <View style={styles.head}>
       <CreatorPlatformMark platform={CreatorPlatform.Instagram} size={creatorMarkGeometry.row} />
-      <SizedText size={fontSizes.body} weight={fontWeights.bold} numberOfLines={ValueConstants.one}>
+      <SizedText size={fontSizes.body} weight={fontWeights.bold} numberOfLines={Numbers.one}>
         {creatorPlatformName(t, CreatorPlatform.Instagram)}
       </SizedText>
     </View>

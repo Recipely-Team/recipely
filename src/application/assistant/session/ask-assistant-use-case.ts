@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure/failure';
-import { CharConstants } from '@core/constants';
+import { Chars, type Failure, type Result } from '@shared-kernel/core';
 import type { AssistantMessengerInterface } from '@domain/assistant/session/assistant-messenger-interface';
 import type { AssistantTextReply } from '@domain/assistant/session/assistant-text-reply';
 
@@ -18,7 +16,7 @@ export class AskAssistantUseCase {
   constructor(private readonly messenger: AssistantMessengerInterface) {}
 
   execute(text: string, locale: string, screenContext: string): Promise<Result<AssistantTextReply, Failure>> {
-    const context = screenContext === CharConstants.empty ? undefined : screenContext;
+    const context = screenContext === Chars.empty ? undefined : screenContext;
     return this.messenger.ask(text, locale, context);
   }
 }

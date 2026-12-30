@@ -4,7 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { fontSizes, fontWeights, iconSizes, mealPlanSizes, opacities, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanActionRowProps {
   icon: keyof typeof Ionicons.glyphMap;
@@ -50,5 +50,5 @@ export const PlanActionRow = ({ icon, label, onPress, danger = false, disabledHi
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: mealPlanSizes.actionRowMin },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
 });

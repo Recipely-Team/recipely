@@ -2,8 +2,8 @@ import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repo
 import { ImportRecipeFromFilesUseCase } from '@application/recipes/import-file/import-recipe-from-files-use-case';
 import { configureFileImportStore } from '@application/recipes/import-file/file-import-store';
 import { StoreStatus } from '@application/store/store-status';
+import { fail } from '@shared-kernel/core';
 import { ErrorMessageKey, NetworkFailure } from '@core/failure';
-import { fail } from '@core/result/result-helpers';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
 import { ImportFileMimeType } from '@domain/recipes/import-file/import-file-mime-type';
 

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { shoppingAmountText } from '@domain/shopping/items/shopping-amount-text';
 import type { ShoppingItemEdit } from '@application/shopping/write/shopping-item-edit';
@@ -8,7 +8,7 @@ import { failureContent } from '@presentation/base/errors/failure-lookups';
 import type { UseShoppingItemEditorResult } from '@presentation/app/shopping-list/model/use-shopping-item-editor-result';
 import { useTranslations } from '@presentation/i18n';
 
-const EMPTY: ShoppingItemEdit = { label: CharConstants.empty, quantityText: CharConstants.empty, unit: CharConstants.empty };
+const EMPTY: ShoppingItemEdit = { label: Chars.empty, quantityText: Chars.empty, unit: Chars.empty };
 
 /**
  * The edit sheet for one line: its name, amount and unit. Whether the amount
@@ -30,7 +30,7 @@ export const useShoppingItemEditor = (): UseShoppingItemEditorResult => {
     setFields({
       label: item.label,
       quantityText: shoppingAmountText(item.quantity, null, t.recipes.portions.decimalMark),
-      unit: item.unit ?? CharConstants.empty,
+      unit: item.unit ?? Chars.empty,
     });
   }, [t]);
 

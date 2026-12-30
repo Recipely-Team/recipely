@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { usePathname } from 'expo-router';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { AnalyticsScreen } from '@infrastructure/constants/analytics/analytics-screen';
 import { analyticsService } from '@infrastructure/firebase/analytics-service';
 import { RoutePaths } from '@presentation/base/constants';
@@ -47,8 +47,8 @@ const SCREEN_BY_PATH: ReadonlyMap<string, string> = new Map([
 ]);
 
 /** Prefixes of the parameterised routes: `/recipes/<id>` and `/creators/<userId>`. */
-const RECIPE_DETAIL_PREFIX = `${RoutePaths.recipes}${CharConstants.slash}`;
-const CREATOR_PROFILE_PREFIX = `${RoutePaths.creators}${CharConstants.slash}`;
+const RECIPE_DETAIL_PREFIX = `${RoutePaths.recipes}${Chars.slash}`;
+const CREATOR_PROFILE_PREFIX = `${RoutePaths.creators}${Chars.slash}`;
 
 /**
  * The screen a path belongs to, or `null` when the path is not one users see.

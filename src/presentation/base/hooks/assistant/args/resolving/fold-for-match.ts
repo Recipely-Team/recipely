@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 /**
  * Folds a string so a spoken or typed name matches the text on screen.
  *
@@ -19,10 +19,10 @@ import { CharConstants } from '@core/constants';
  *   would let two different keys collide.
  */
 export const foldForMatch = (value: string): string =>
-  value.normalize('NFD').replace(COMBINING_MARKS, CharConstants.empty).toLowerCase().replace(DOTLESS_I, 'i').trim();
+  value.normalize('NFD').replace(COMBINING_MARKS, Chars.empty).toLowerCase().replace(DOTLESS_I, 'i').trim();
 
 /**
- * Local rather than in `RegexConstants`: only this file matches on folded text,
+ * Local rather than in `Patterns`: only this file matches on folded text,
  * and a shared `g`-flagged regex carries `lastIndex` between call sites.
  */
 const COMBINING_MARKS = /[\u0300-\u036f]/g;

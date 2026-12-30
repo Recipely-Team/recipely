@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { FunnelDay } from '@domain/instagram/stats/funnel-day';
 import { niceCeiling } from '@presentation/app/automations/stats/model/nice-ceiling';
 import { StatsMetrics } from '@presentation/app/automations/stats/model/stats-metrics';
@@ -22,23 +22,23 @@ interface ChartBar {
  */
 export const chartGeometry = (days: readonly FunnelDay[], width: number, height: number) => {
   const left = StatsMetrics.axisWidth;
-  const plotWidth = Math.max(ValueConstants.zero, width - left);
+  const plotWidth = Math.max(Numbers.zero, width - left);
   const plotHeight = height - TOP_PAD - BOTTOM_PAD;
-  const max = niceCeiling(Math.max(ValueConstants.zero, ...days.map((d) => d.sent), ...days.map((d) => d.opened)));
-  const slot = days.length > ValueConstants.zero ? plotWidth / days.length : plotWidth;
+  const max = niceCeiling(Math.max(Numbers.zero, ...days.map((d) => d.sent), ...days.map((d) => d.opened)));
+  const slot = days.length > Numbers.zero ? plotWidth / days.length : plotWidth;
   const barWidth = Math.min(StatsMetrics.barMaxWidth, slot * StatsMetrics.barShare);
-  const yOf = (value: number): number => TOP_PAD + plotHeight * (ValueConstants.one - value / max);
+  const yOf = (value: number): number => TOP_PAD + plotHeight * (Numbers.one - value / max);
   const centreOf = (index: number): number => left + slot * index + slot / HALF;
   const line = (pick: (d: FunnelDay) => number): string =>
-    days.map((d, i) => `${i === ValueConstants.zero ? 'M' : 'L'}${centreOf(i).toFixed(ValueConstants.one)} ${yOf(pick(d)).toFixed(ValueConstants.one)}`).join(CharConstants.space);
+    days.map((d, i) => `${i === Numbers.zero ? 'M' : 'L'}${centreOf(i).toFixed(Numbers.one)} ${yOf(pick(d)).toFixed(Numbers.one)}`).join(Chars.space);
   const bars: ChartBar[] = days.map((d, i) => ({
     x: centreOf(i) - barWidth / HALF,
     y: yOf(d.sent),
     width: barWidth,
-    height: Math.max(ValueConstants.zero, plotHeight + TOP_PAD - yOf(d.sent)),
+    height: Math.max(Numbers.zero, plotHeight + TOP_PAD - yOf(d.sent)),
   }));
-  const grid = [ValueConstants.zero, max / HALF, max].map((value) => ({ value, y: yOf(value) }));
+  const grid = [Numbers.zero, max / HALF, max].map((value) => ({ value, y: yOf(value) }));
   const indexAt = (x: number): number =>
-    Math.min(days.length - ValueConstants.one, Math.max(ValueConstants.zero, Math.floor((x - left) / slot)));
+    Math.min(days.length - Numbers.one, Math.max(Numbers.zero, Math.floor((x - left) / slot)));
   return { left, max, slot, bars, grid, centreOf, yOf, indexAt, opened: line((d) => d.opened), saved: line((d) => d.saved), labelY: height - LABEL_BASELINE_PAD };
 };

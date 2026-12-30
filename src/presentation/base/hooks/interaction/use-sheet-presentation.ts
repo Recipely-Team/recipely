@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, useWindowDimensions, type LayoutChangeEvent, type ViewStyle } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** How long the panel takes to travel in, and back out. */
 const PANEL_ENTER_MS = 260;
@@ -53,9 +53,9 @@ export const useSheetPresentation = (
   const { height: windowHeight } = useWindowDimensions();
   const [isMounted, setIsMounted] = useState(isVisible);
   const [panelHeight, setPanelHeight] = useState<number | null>(null);
-  const [scrim] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [scrim] = useState(() => new Animated.Value(Numbers.zero));
   /** 0 while resting, 1 while off-screen. */
-  const [away] = useState(() => new Animated.Value(ValueConstants.one));
+  const [away] = useState(() => new Animated.Value(Numbers.one));
 
   // Opening mounts the sheet in the same render, so it is there for the enter animation.
   if (isVisible && !isMounted) setIsMounted(true);
@@ -63,7 +63,7 @@ export const useSheetPresentation = (
   useEffect(() => {
     if (isVisible) {
       Animated.timing(scrim, {
-        toValue: ValueConstants.one,
+        toValue: Numbers.one,
         duration: SCRIM_ENTER_MS,
         easing: Easing.out(Easing.quad),
         // JS driver: the scrim shares a frame with the JS-driven panel; mixing drivers in one view is refused.
@@ -72,7 +72,7 @@ export const useSheetPresentation = (
       // Parked off-screen until its height is known (first open only).
       if (panelHeight === null) return;
       Animated.timing(away, {
-        toValue: ValueConstants.zero,
+        toValue: Numbers.zero,
         duration: PANEL_ENTER_MS,
         easing: Easing.out(Easing.cubic),
         // JS driver: the panel is Animated.add-ed to the JS-driven drag value; both must share a driver.
@@ -82,9 +82,9 @@ export const useSheetPresentation = (
     }
 
     // The scrim goes in the dismiss frame instead of riding the panel down.
-    scrim.setValue(ValueConstants.zero);
+    scrim.setValue(Numbers.zero);
     const exit = Animated.timing(away, {
-      toValue: ValueConstants.one,
+      toValue: Numbers.one,
       duration: PANEL_EXIT_MS,
       easing: Easing.in(Easing.cubic),
       // JS driver: the panel is Animated.add-ed to the JS-driven drag value; both must share a driver.
@@ -100,8 +100,8 @@ export const useSheetPresentation = (
   const panelMotion = isExpanded
     ? {
         opacity: away.interpolate({
-          inputRange: [ValueConstants.zero, ValueConstants.one],
-          outputRange: [ValueConstants.one, ValueConstants.zero],
+          inputRange: [Numbers.zero, Numbers.one],
+          outputRange: [Numbers.one, Numbers.zero],
         }),
       }
     : {
@@ -110,8 +110,8 @@ export const useSheetPresentation = (
             translateY: Animated.add(
               dragOffset,
               away.interpolate({
-                inputRange: [ValueConstants.zero, ValueConstants.one],
-                outputRange: [ValueConstants.zero, panelHeight ?? windowHeight],
+                inputRange: [Numbers.zero, Numbers.one],
+                outputRange: [Numbers.zero, panelHeight ?? windowHeight],
               }),
             ),
           },

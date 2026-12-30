@@ -1,4 +1,5 @@
 import { type InternalAxiosRequestConfig, AxiosHeaders } from 'axios';
+import { Chars } from '@shared-kernel/core';
 import { isFormData } from '@core/guards/type-guards';
 import { type HttpMethod, METHODS_WITH_BODY } from '@infrastructure/network/http/http-method';
 import { LogTag } from '@infrastructure/constants/log-tag';
@@ -7,7 +8,6 @@ import { MULTIPART_UPLOAD_TIMEOUT_MS } from '@infrastructure/constants/api/api-t
 import { encryptEnvelope } from '@infrastructure/crypto/aes-envelope';
 import { buildCommonHeaders } from '@infrastructure/network/http/build-common-headers';
 import type { AxiosHttpClientOptions } from '@infrastructure/network/http/axios-http-client-options';
-import { CharConstants } from '@core/constants';
 
 /**
  * Builds the axios request interceptor that attaches the common headers (JWT
@@ -28,8 +28,8 @@ export const buildRequestInterceptor = (
   return async (config: InternalAxiosRequestConfig): Promise<InternalAxiosRequestConfig> => {
     const { headers } = config;
     const common = await buildCommonHeaders(options, {
-      method: config.method ?? CharConstants.empty,
-      url: config.url ?? CharConstants.empty,
+      method: config.method ?? Chars.empty,
+      url: config.url ?? Chars.empty,
     });
     for (const [name, value] of Object.entries(common)) {
       // set(): AxiosHeaders has its own normalised storage.
@@ -54,13 +54,13 @@ export const buildRequestInterceptor = (
     config.headers[HttpHeader.contentType] = HttpMediaType.json;
 
     // Bodied methods are always encrypted (an empty envelope when there is no data).
-    if (METHODS_WITH_BODY.includes((config.method?.toUpperCase() ?? CharConstants.empty) as HttpMethod)) {
+    if (METHODS_WITH_BODY.includes((config.method?.toUpperCase() ?? Chars.empty) as HttpMethod)) {
       const bodyData: unknown = config.data ?? {};
       // Wrapped as { data } to mirror the response envelope.
       config.data = encryptEnvelope({ data: bodyData }, aesKey);
     }
     if (options.enableLogging) {
-      console.log(`${LogTag.httpRequest} ${config.method?.toUpperCase()} ${config.baseURL ?? CharConstants.empty}${config.url ?? CharConstants.empty}`);
+      console.log(`${LogTag.httpRequest} ${config.method?.toUpperCase()} ${config.baseURL ?? Chars.empty}${config.url ?? Chars.empty}`);
     }
     return config;
   };

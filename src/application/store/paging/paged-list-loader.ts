@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers, type Result } from '@shared-kernel/core';
 import type { Page } from '@domain/common/page';
 import { StoreStatus } from '@application/store/store-status';
 import { FIRST_PAGE } from '@domain/common/first-page';
@@ -36,11 +34,11 @@ type PageFetch<T> = (page: number) => Promise<Result<Page<T>, Failure>>;
  *   de-duplicated by key.
  */
 export class PagedListLoader<T> {
-  private generation = ValueConstants.zero;
+  private generation = Numbers.zero;
   private fetchPage: PageFetch<T> | null = null;
-  private pageSize = ValueConstants.zero;
+  private pageSize = Numbers.zero;
   /** Rows removed since the last page landed; the server's offsets moved by this much. */
-  private removed = ValueConstants.zero;
+  private removed = Numbers.zero;
 
   constructor(
     private readonly read: () => PagedList<T>,
@@ -50,7 +48,7 @@ export class PagedListLoader<T> {
 
   /** Starts a first page that later pages will fetch with `fetchPage`; returns the token `settle` needs. */
   begin(fetchPage: PageFetch<T>): number {
-    this.generation += ValueConstants.one;
+    this.generation += Numbers.one;
     this.fetchPage = fetchPage;
     this.write({ status: StoreStatus.Loading });
     return this.generation;
@@ -89,7 +87,7 @@ export class PagedListLoader<T> {
       await this.load(fetchPage);
       return null;
     }
-    this.generation += ValueConstants.one;
+    this.generation += Numbers.one;
     const token = this.generation;
     this.fetchPage = fetchPage;
     const result = await fetchPage(FIRST_PAGE);
@@ -127,8 +125,8 @@ export class PagedListLoader<T> {
     if (current.status !== StoreStatus.Loaded) return;
     const items = current.items.filter((item) => this.keyOf(item) !== key);
     if (items.length === current.items.length) return;
-    this.removed += ValueConstants.one;
-    this.write({ ...current, items, total: Math.max(ValueConstants.zero, current.total - ValueConstants.one) });
+    this.removed += Numbers.one;
+    this.write({ ...current, items, total: Math.max(Numbers.zero, current.total - Numbers.one) });
   }
 
   /** Drops every loaded row `isGone` answers yes to, and counts each one out. */
@@ -143,13 +141,13 @@ export class PagedListLoader<T> {
    * that leaves the window — deleted, or moved past it on the server — counts as
    * a removal for the next page's offset; re-reading one row too many is safe.
    */
-  rewriteItems(next: (items: readonly T[]) => readonly T[], totalDelta: number = ValueConstants.zero): void {
+  rewriteItems(next: (items: readonly T[]) => readonly T[], totalDelta: number = Numbers.zero): void {
     const current = this.read();
     if (current.status !== StoreStatus.Loaded) return;
     const items = next(current.items);
     const kept = new Set(items.map(this.keyOf));
     this.removed += current.items.filter((item) => !kept.has(this.keyOf(item))).length;
-    this.write({ ...current, items, total: Math.max(ValueConstants.zero, current.total + totalDelta) });
+    this.write({ ...current, items, total: Math.max(Numbers.zero, current.total + totalDelta) });
   }
 
   /** Replaces the row with the same key where it stands, or adds it at `position` and counts it. */
@@ -162,22 +160,22 @@ export class PagedListLoader<T> {
       return;
     }
     const items = position === ListPosition.Start ? [item, ...current.items] : [...current.items, item];
-    this.write({ ...current, items, total: current.total + ValueConstants.one });
+    this.write({ ...current, items, total: current.total + Numbers.one });
   }
 
   /** Back to idle; anything in flight is dropped. */
   reset(): void {
-    this.generation += ValueConstants.one;
+    this.generation += Numbers.one;
     this.fetchPage = null;
-    this.removed = ValueConstants.zero;
+    this.removed = Numbers.zero;
     this.write({ status: StoreStatus.Idle });
   }
 
   /** The 1-based page holding the first row not loaded yet, after the removals since the last page. */
   private nextPage(loadedPage: number): number {
-    if (this.pageSize <= ValueConstants.zero) return loadedPage + ValueConstants.one;
-    const offset = Math.max(ValueConstants.zero, loadedPage * this.pageSize - this.removed);
-    return Math.floor(offset / this.pageSize) + ValueConstants.one;
+    if (this.pageSize <= Numbers.zero) return loadedPage + Numbers.one;
+    const offset = Math.max(Numbers.zero, loadedPage * this.pageSize - this.removed);
+    return Math.floor(offset / this.pageSize) + Numbers.one;
   }
 
   /** A page arrived: its size sets the paging stride, and the removals it already reflects are settled. */

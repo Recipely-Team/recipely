@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { Failure } from '@core/failure';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
 import type { FridgePhoto } from '@domain/fridge/scan/fridge-photo';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -14,7 +14,6 @@ import { AddPhotoTile } from '@presentation/app/fridge/items/capture/add-photo-t
 import { FridgePrimaryButton } from '@presentation/app/fridge/items/buttons/fridge-primary-button';
 import { GhostButton } from '@presentation/app/fridge/items/buttons/ghost-button';
 import { fridgeFailureMessage } from '@presentation/app/fridge/model/flow/fridge-failure-message';
-import { ValueConstants } from '@core/constants';
 
 export interface CaptureStepProps {
   photos: readonly FridgePhoto[];
@@ -60,7 +59,7 @@ export const CaptureStep = ({ photos, note, onChangeNote, failure, canUseCamera,
         </SizedText>
       </View>
 
-      {photos.length === ValueConstants.zero ? (
+      {photos.length === Numbers.zero ? (
         <View style={[styles.zone, { borderColor: colors.border }]}>
           <View style={[styles.disc, { backgroundColor: colors.chipBackground }]}>
             <Ionicons name="camera" size={iconSizes.xxxl} color={colors.primary} />
@@ -74,13 +73,13 @@ export const CaptureStep = ({ photos, note, onChangeNote, failure, canUseCamera,
         <>
           <View style={styles.grid}>
             {photos.map((photo, index) => (
-              <PhotoTile key={photo.uri} uri={photo.uri} position={index + ValueConstants.one} onRemove={() => onRemovePhoto(index)} />
+              <PhotoTile key={photo.uri} uri={photo.uri} position={index + Numbers.one} onRemove={() => onRemovePhoto(index)} />
             ))}
             {Array.from({ length: room }, (_, slot) => (
               <AddPhotoTile key={`slot-${slot}`} onPress={onChoosePhotos} />
             ))}
           </View>
-          {room > ValueConstants.zero ? sources(true) : null}
+          {room > Numbers.zero ? sources(true) : null}
           <PhotoNoteField value={note} onChangeText={onChangeNote} placeholder={t.photoNote.fridgePlaceholder} editable />
         </>
       )}
@@ -133,6 +132,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   tipText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

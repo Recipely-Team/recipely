@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
 import type { RecipeNoteEdit } from '@application/recipes/notes/recipe-note-edit';
 
 export interface RecipeNoteStore {

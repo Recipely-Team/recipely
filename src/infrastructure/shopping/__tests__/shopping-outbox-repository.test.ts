@@ -1,6 +1,5 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type KeyValueStore, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 import { ShoppingOutbox } from '@domain/shopping/outbox/shopping-outbox';
 import { ShoppingPendingWriteKind } from '@domain/shopping/outbox/shopping-pending-write-kind';
 import { ShoppingOutboxRepository } from '@infrastructure/shopping/shopping-outbox-repository';
@@ -8,10 +7,10 @@ import { SHOPPING_OUTBOX_STORAGE_KEY } from '@infrastructure/constants/storage';
 
 const memoryKv = () => {
   const data = new Map<string, string>();
-  const kv: KeyValueStoreInterface = {
-    getItem: (key) => Promise.resolve(ok(data.get(key) ?? null)),
-    setItem: (key, value) => Promise.resolve(ok(void data.set(key, value))),
-    removeItem: (key) => Promise.resolve(ok(void data.delete(key))),
+  const kv: KeyValueStore = {
+    read: (key) => Promise.resolve(ok(data.get(key) ?? null)),
+    write: (key, value) => Promise.resolve(ok(void data.set(key, value))),
+    remove: (key) => Promise.resolve(ok(void data.delete(key))),
   };
   return { ...kv, seed: (key: string, value: string) => data.set(key, value), peek: (key: string) => data.get(key) ?? null };
 };
@@ -56,7 +55,7 @@ describe('ShoppingOutboxRepository', () => {
   });
 
   it('hands the storage failure to the caller instead of pretending the queue is empty, so queued writes are not lost to a retry that overwrites them', async () => {
-    const kv = { ...memoryKv(), getItem: () => Promise.resolve(fail(new NetworkFailure('disk'))) };
+    const kv = { ...memoryKv(), read: () => Promise.resolve(fail(new NetworkFailure('disk'))) };
 
     const loaded = await new ShoppingOutboxRepository(kv).load();
 

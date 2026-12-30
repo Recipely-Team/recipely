@@ -23,8 +23,7 @@ import type { SavedRecipesStore } from '@application/recipes/saved/saved-recipes
 import type { RequestCreatorTagUseCase } from '@application/creators/claim/request-creator-tag-use-case';
 import type { RemoveCreatorTagUseCase } from '@application/creators/claim/remove-creator-tag-use-case';
 import type { RefreshCreatorClaimUseCase } from '@application/creators/claim/refresh-creator-claim-use-case';
-import type { Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 
 interface AuthStoreDeps {

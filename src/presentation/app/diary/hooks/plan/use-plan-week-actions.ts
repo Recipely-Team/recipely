@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
@@ -31,7 +31,7 @@ export const usePlanWeekActions = (weekStart: CalendarDate): PlanWeekActions => 
     const strings = t.mealPlan;
     toastStore.getState().show({
       severity: SeverityType.Neutral,
-      message: copied > ValueConstants.zero ? strings.copied.replace('{n}', String(copied)) : strings.nothingToCopy,
+      message: copied > Numbers.zero ? strings.copied.replace('{n}', String(copied)) : strings.nothingToCopy,
     });
   }, [mealPlanStore, weekStart, t]);
 
@@ -45,7 +45,7 @@ export const usePlanWeekActions = (weekStart: CalendarDate): PlanWeekActions => 
     toastStore.getState().show({
       severity: SeverityType.Neutral,
       message: t.mealPlan.weekCleared,
-      ...(held.length === ValueConstants.zero
+      ...(held.length === Numbers.zero
         ? {}
         : {
             actionLabel: t.mealPlan.undo,

@@ -1,6 +1,6 @@
 import { decodeJwtPayload } from '@infrastructure/network/jwt/decode-jwt';
 import { JwtClaim } from '@infrastructure/network/jwt/jwt-claim';
-import { TimeConstants } from '@core/constants';
+import { TimeUnits } from '@shared-kernel/core';
 
 const FALLBACK_EXPIRES_MS = 3_600_000;
 
@@ -13,7 +13,7 @@ export const expiresAtFromToken = (token: string): Date => {
   const expiresAt = claims.ok ? claims.value[JwtClaim.expiresAt] : undefined;
   if (typeof expiresAt === 'number') {
     // `exp` is a Unix time in SECONDS; `Date` wants milliseconds.
-    return new Date(expiresAt * TimeConstants.millisecondsPerSecond);
+    return new Date(expiresAt * TimeUnits.millisecondsPerSecond);
   }
   return new Date(Date.now() + FALLBACK_EXPIRES_MS);
 };

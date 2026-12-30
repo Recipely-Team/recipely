@@ -2,7 +2,7 @@ import type { TranslationsType } from '@presentation/i18n';
 import { Linking, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import { ProvenanceMark, type ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
-import { CharConstants, UrlConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers, UrlSchemes } from '@shared-kernel/core';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { instagramProfileUrl, tiktokProfileUrl } from '@presentation/base/constants';
@@ -15,8 +15,8 @@ import { useTranslations } from '@presentation/i18n';
 /** The `{handle}` slot the import copy leaves for the account name. */
 const HANDLE_SLOT = '{handle}';
 /** Handles are shown the way the platforms write them, not the way we store them. */
-const HANDLE_PREFIX = CharConstants.at;
-const WEB_SCHEME = UrlConstants.httpsScheme;
+const HANDLE_PREFIX = Chars.at;
+const WEB_SCHEME = UrlSchemes.https;
 
 /** The marks that name an outside source; the AI mark qualifies one and Recipely Kitchen is ours. */
 type SourceMarkType = Exclude<ProvenanceMarkType, typeof ProvenanceMark.Ai | typeof ProvenanceMark.Curated>;
@@ -48,21 +48,21 @@ const SOURCE_WORDS: Record<SourceMarkType, {
     sentence: (t) => t.recipes.originFacebookDetailLabel,
     fallback: (t) => t.recipes.originFacebookA11y,
     open: (t) => t.recipes.originFacebookHandleA11y,
-    prefix: CharConstants.empty,
+    prefix: Chars.empty,
     href: (_page, sourceUrl) => sourceUrl ?? null,
   },
   [ProvenanceMark.YouTube]: {
     sentence: (t) => t.recipes.originYoutubeDetailLabel,
     fallback: (t) => t.recipes.originYoutubeA11y,
     open: (t) => t.recipes.originYoutubeHandleA11y,
-    prefix: CharConstants.empty,
+    prefix: Chars.empty,
     href: (_channel, sourceUrl) => sourceUrl ?? null,
   },
   [ProvenanceMark.Pinterest]: {
     sentence: (t) => t.recipes.originPinterestDetailLabel,
     fallback: (t) => t.recipes.originPinterestA11y,
     open: (t) => t.recipes.originPinterestHandleA11y,
-    prefix: CharConstants.empty,
+    prefix: Chars.empty,
     href: (_account, sourceUrl) => sourceUrl ?? null,
   },
   // A site is named as a site, and its link is the page the recipe came from.
@@ -70,7 +70,7 @@ const SOURCE_WORDS: Record<SourceMarkType, {
     sentence: (t) => t.recipes.originWebDetailLabel,
     fallback: (t) => t.recipes.originWebA11y,
     open: (t) => t.recipes.originWebHandleA11y,
-    prefix: CharConstants.empty,
+    prefix: Chars.empty,
     href: (host, sourceUrl) => sourceUrl ?? `${WEB_SCHEME}${host}`,
   },
 };
@@ -115,7 +115,7 @@ export interface ProvenanceNoteProps {
 export const ProvenanceNote = ({ marks, sourceHandle, sourceUrl, style }: ProvenanceNoteProps): React.JSX.Element | null => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  if (marks.length === ValueConstants.zero) return null;
+  if (marks.length === Numbers.zero) return null;
 
   const seal = <ProvenanceSeal marks={marks} surface={SealSurface.Page} size={provenanceSealMetrics.pageSize} />;
   const isCurated = marks.includes(ProvenanceMark.Curated);
@@ -137,11 +137,11 @@ export const ProvenanceNote = ({ marks, sourceHandle, sourceUrl, style }: Proven
   }
 
   const words = SOURCE_WORDS[platform];
-  const tail = marks.includes(ProvenanceMark.Ai) ? t.recipes.originEditedByAiSuffix : CharConstants.empty;
+  const tail = marks.includes(ProvenanceMark.Ai) ? t.recipes.originEditedByAiSuffix : Chars.empty;
   // No handle: still say where it came from.
   const [before, after] =
-    sourceHandle === undefined ? [words.fallback(t), CharConstants.empty] : words.sentence(t).split(HANDLE_SLOT);
-  const shownHandle = `${words.prefix}${sourceHandle ?? CharConstants.empty}`;
+    sourceHandle === undefined ? [words.fallback(t), Chars.empty] : words.sentence(t).split(HANDLE_SLOT);
+  const shownHandle = `${words.prefix}${sourceHandle ?? Chars.empty}`;
   const href = sourceHandle === undefined ? null : words.href(sourceHandle, sourceUrl);
 
   return (

@@ -18,10 +18,9 @@ import {
   failureSeverity,
 } from '@presentation/base/errors/failure-lookups';
 import { useTranslations } from '@presentation/i18n';
-import type { Failure } from '@core/failure';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import type { AssistantScrollableProps } from '@presentation/base/hooks/assistant/actions/assistant-scrollable-props';
-import { ValueConstants } from '@core/constants';
 
 type DraftItem = React.ComponentProps<typeof DraftCard>['draft'];
 
@@ -156,7 +155,7 @@ export const MyRecipesList = ({
   }
 
   // Only with nothing to fall back on; a failed reload keeps the rows.
-  if (loadFailure !== null && (tab === TabType.Drafts ? drafts.length : items.length) === ValueConstants.zero) {
+  if (loadFailure !== null && (tab === TabType.Drafts ? drafts.length : items.length) === Numbers.zero) {
     const content = failureContent(t, loadFailure);
     return (
       <ErrorState
@@ -171,7 +170,7 @@ export const MyRecipesList = ({
   }
 
   if (tab === TabType.Drafts) {
-    if (drafts.length === ValueConstants.zero) {
+    if (drafts.length === Numbers.zero) {
       return (
         <ScrollView
           {...scrollable}
@@ -202,7 +201,7 @@ export const MyRecipesList = ({
     );
   }
 
-  if (items.length === ValueConstants.zero) {
+  if (items.length === Numbers.zero) {
     return (
       <ScrollView
         {...scrollable}
@@ -229,8 +228,8 @@ export const MyRecipesList = ({
       onEndReachedThreshold={ListConstants.endReachedThreshold}
       ListHeaderComponent={header}
       ListFooterComponent={<FeedFooter isLoadingMore={isLoadingMoreItems} failure={itemsMoreFailure} onRetry={onItemsEndReached} />}
-      ItemSeparatorComponent={gridColumns === ValueConstants.one ? Separator : undefined}
-      contentContainerStyle={[styles.listContent, gridColumns > ValueConstants.one ? styles.gridContent : null]}
+      ItemSeparatorComponent={gridColumns === Numbers.one ? Separator : undefined}
+      contentContainerStyle={[styles.listContent, gridColumns > Numbers.one ? styles.gridContent : null]}
       style={styles.list}
     />
   );
@@ -242,7 +241,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxl,
   },
   list: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   separator: {
     height: spacing.md,
@@ -254,7 +253,7 @@ const styles = StyleSheet.create({
   },
   // flexGrow keeps the empty state pullable.
   emptyContent: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
   },
   emptyHeader: {
     paddingHorizontal: spacing.lg,

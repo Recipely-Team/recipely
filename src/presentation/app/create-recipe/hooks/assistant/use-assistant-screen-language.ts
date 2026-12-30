@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
@@ -10,7 +10,7 @@ import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/u
 /** The language a spoken word names: its code (`de`) or its own name (`Deutsch`), any case. */
 const localeFor = (said: string): string | null => {
   const word = said.trim().toLowerCase();
-  return SUPPORTED_LOCALE_LIST.find((code) => code === word || (LANGUAGE_NAMES[code] ?? CharConstants.empty).toLowerCase() === word) ?? null;
+  return SUPPORTED_LOCALE_LIST.find((code) => code === word || (LANGUAGE_NAMES[code] ?? Chars.empty).toLowerCase() === word) ?? null;
 };
 
 /**
@@ -26,7 +26,7 @@ export const useAssistantScreenLanguage = (onChange: (locale: string) => void): 
     AssistantAction.SetScreenLanguage,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const locale = localeFor(arg ?? CharConstants.empty);
+        const locale = localeFor(arg ?? Chars.empty);
         if (locale === null) return { ok: false, error: AssistantActionError.UnknownLanguage };
         onChange(locale);
         return { ok: true, title: LANGUAGE_NAMES[locale] ?? locale };

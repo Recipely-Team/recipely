@@ -1,5 +1,4 @@
-import { Failure } from '@core/failure/failure';
-import { FailureCode } from '@core/failure/failure-code';
+import { Failure, FailureCodes } from '@shared-kernel/core';
 
 /**
  * Failure produced when the request conflicts with the current server state
@@ -9,12 +8,11 @@ import { FailureCode } from '@core/failure/failure-code';
  * conflict it is.
  */
 export class ConflictFailure extends Failure {
-  readonly code = FailureCode.Conflict;
   constructor(
-    readonly message: string = 'Conflict',
-    readonly field?: string,
+    message: string = 'Conflict',
+    field?: string,
     messageKey?: string,
   ) {
-    super(messageKey);
+    super(FailureCodes.conflict, { message, field, messageKey });
   }
 }

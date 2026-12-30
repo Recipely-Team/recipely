@@ -1,5 +1,5 @@
 import { isWeb } from '@infrastructure/constants/platform';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** A local file to append to a multipart `FormData` body. */
 interface FilePart {
@@ -25,7 +25,7 @@ export async function appendFilePart(
     const resp = await fetch(part.uri);
     const fetched = await resp.blob();
     // A picked HEIC arrives typeless; send the picked type.
-    const blob = fetched.type.length > ValueConstants.zero ? fetched : new Blob([fetched], { type: part.mimeType });
+    const blob = fetched.type.length > Numbers.zero ? fetched : new Blob([fetched], { type: part.mimeType });
     formData.append(field, blob, part.fileName);
   } else {
     formData.append(field, {

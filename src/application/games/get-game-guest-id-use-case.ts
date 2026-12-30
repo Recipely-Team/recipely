@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import { ok } from '@core/result/result-helpers';
-import type { Failure } from '@core/failure';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import { PreferenceSlot } from '@domain/storage/preference-slot';
 import type { PreferenceStoreInterface } from '@domain/storage/preference-store-interface';
 

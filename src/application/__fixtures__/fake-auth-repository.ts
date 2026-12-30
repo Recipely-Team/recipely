@@ -1,6 +1,5 @@
-import { type Failure, UnknownFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
+import { UnknownFailure } from '@core/failure';
 import type { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import type { RegistrationChallenge } from '@domain/auth/registration-challenge';
 import type { AuthRepositoryInterface } from '@domain/auth/auth-repository-interface';

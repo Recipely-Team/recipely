@@ -1,6 +1,5 @@
-import type { Result } from '@core/result/result';
-import { fail } from '@core/result/result-helpers';
-import { ErrorMessageKey, type Failure, ValidationFailure } from '@core/failure';
+import { fail, type Failure, type Result } from '@shared-kernel/core';
+import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealPlanEntryEntity } from '@domain/meal-plan/meal-plan-entry-entity';

@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, iconSizes, mediaSizes, layoutSizes, opacities, decorSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface RegisterHeroProps {
   isLandscapeShell: boolean;
@@ -38,8 +38,8 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xl + decorSizes.cardOverlap,
   },
   heroLandscape: {
-    paddingTop: ValueConstants.zero,
-    paddingBottom: ValueConstants.zero,
+    paddingTop: Numbers.zero,
+    paddingBottom: Numbers.zero,
     maxWidth: layoutSizes.maxContentXl,
   },
   title: {

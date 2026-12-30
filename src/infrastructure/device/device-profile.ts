@@ -1,8 +1,7 @@
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 import { getLocales } from 'expo-localization';
-import { hasKey, isString } from '@core/guards/type-guards';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, hasKey, isString, Numbers } from '@shared-kernel/core';
 import type { DeviceProfileType } from '@infrastructure/device/device-profile-type';
 
 /** What a field says when the platform does not publish it. */
@@ -43,12 +42,12 @@ export const readDeviceProfile = (): DeviceProfileType => {
     appVersion: Constants.expoConfig?.version ?? UNKNOWN,
     // Build number: unique per binary, unlike the version.
     build: ios?.buildNumber ?? (android === undefined ? UNKNOWN : String(android.versionCode)),
-    locale: getLocales()[ValueConstants.zero]?.languageTag ?? UNKNOWN,
+    locale: getLocales()[Numbers.zero]?.languageTag ?? UNKNOWN,
   };
 };
 
 function readString(source: unknown, key: string): string | null {
   if (!hasKey(source, key)) return null;
   const value = source[key];
-  return isString(value) && value !== CharConstants.empty ? value : null;
+  return isString(value) && value !== Chars.empty ? value : null;
 }

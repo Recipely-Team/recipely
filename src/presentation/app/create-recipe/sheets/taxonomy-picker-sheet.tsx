@@ -17,7 +17,7 @@ import { CUISINE_EMOJI } from '@presentation/base/taxonomy/cuisine-emoji';
 import { CATEGORY_EMOJI } from '@presentation/base/taxonomy/category-emoji';
 import { TAXONOMY_PLACEHOLDER_EMOJI } from '@presentation/base/taxonomy/taxonomy-placeholder';
 import type { Catalog } from '@presentation/app/create-recipe/model/taxonomy/catalog';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * `kind` selects which catalog (cuisine vs category) is shown. The emitted
@@ -63,13 +63,13 @@ const useCatalog = (kind: TaxonomyPickerKind): Catalog => {
     const isReady = status === StoreStatus.Ready;
     if (kind === TaxonomyPickerKind.Cuisine) {
       const items =
-        isReady && cuisines.length > ValueConstants.zero
+        isReady && cuisines.length > Numbers.zero
           ? cuisines
           : localItems(CUISINE_KEY_VALUES, CUISINE_EMOJI, tr.cuisineNames);
       return { items, title: tr.createRecipe.pickCuisineTitle };
     }
     const items =
-      isReady && categories.length > ValueConstants.zero
+      isReady && categories.length > Numbers.zero
         ? categories
         : localItems(RECIPE_CATEGORY_VALUES, CATEGORY_EMOJI, tr.categoryNames);
     return { items, title: tr.createRecipe.pickCategoryTitle };
@@ -114,7 +114,7 @@ export const TaxonomyPickerSheet = (props: TaxonomyPickerSheetProps): React.JSX.
               <ThemedText style={styles.optionEmoji}>{item.emoji}</ThemedText>
               <ThemedText
                 variant="caption"
-                numberOfLines={ValueConstants.one}
+                numberOfLines={Numbers.one}
                 style={[styles.optionLabel, { color: isActive ? colors.primary : colors.text }]}
               >
                 {item.name}

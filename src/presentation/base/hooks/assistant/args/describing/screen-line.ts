@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 /**
  * The screen line's own punctuation and vocabulary.
  *
@@ -12,7 +12,7 @@ import { CharConstants } from '@core/constants';
  *   the model never has to guess whether `saved=true` and `saved=yes` are the
  *   same fact.
  */
-export const SCREEN_PART_SEPARATOR = CharConstants.semicolonSpace;
+export const SCREEN_PART_SEPARATOR = Chars.semicolonSpace;
 
 /** How a screen line answers a yes-or-no about what is on screen. */
 export const Answer = { yes: 'yes', no: 'no' } as const;

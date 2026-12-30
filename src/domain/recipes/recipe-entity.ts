@@ -1,9 +1,7 @@
 import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, isBlank, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { RecipeEntityProps } from '@domain/recipes/recipe-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { FocalPoint } from '@domain/recipes/media/focal-point';
@@ -11,7 +9,6 @@ import type { ImageCredit } from '@domain/recipes/media/image-credit';
 import type { NutritionSourceType } from '@domain/recipes/nutrition/nutrition-source';
 import type { Difficulty } from '@domain/recipes/difficulty';
 import type { RecipeNutrition } from '@domain/recipes/recipe-nutrition';
-import { ValueConstants } from '@core/constants';
 import { NutritionFacts } from '@domain/recipes/nutrition/nutrition-facts';
 import { RecipeOrigin, type RecipeOriginType } from '@domain/recipes/provenance/recipe-origin';
 import type { ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
@@ -25,7 +22,6 @@ import type { CoverRemoval } from '@domain/recipes/publishing/cover-removal';
 import { MediaType } from '@domain/recipes/media/media-type';
 import { guessStepIngredients } from '@domain/recipes/steps/guess-step-ingredients';
 import { RecipeLimits } from '@domain/recipes/recipe-limits';
-import { isBlank } from '@core/guards/type-guards';
 
 
 /** Shared, so a recipe with nothing blocking it answers with the same empty list every time. */
@@ -40,7 +36,7 @@ const NO_BLOCKERS: readonly PublishBlockerType[] = [];
  *   read `isPublished`, the moderation status and the owner-only blockers; a
  *   publish or cover removal returns a NEW entity carrying the server's answer.
  */
-export class RecipeEntity extends BaseEntity<RecipeEntityProps> {
+export class RecipeEntity extends Entity<RecipeEntityProps> {
   private constructor(props: RecipeEntityProps) {
     super(props);
   }
@@ -52,7 +48,7 @@ export class RecipeEntity extends BaseEntity<RecipeEntityProps> {
     if (isBlank(props.name)) {
       return fail(new ValidationFailure(DiagnosticMessage.entity.recipe.nameRequired, 'name'));
     }
-    if (props.caloriesPerServing < ValueConstants.zero) {
+    if (props.caloriesPerServing < Numbers.zero) {
       return fail(new ValidationFailure(DiagnosticMessage.entity.recipe.caloriesNegative, 'caloriesPerServing'));
     }
     if (props.servings < RecipeLimits.servingsMin) {
@@ -126,7 +122,7 @@ export class RecipeEntity extends BaseEntity<RecipeEntityProps> {
    */
   heroPhotos(): readonly MediaItem[] {
     const images = this.props.media.filter((m) => m.type === MediaType.Image);
-    if (images.length > ValueConstants.zero) return images;
+    if (images.length > Numbers.zero) return images;
     if (isBlank(this.props.image)) return [];
     const focus = this.props.imageFocus;
     return [{ type: MediaType.Image, url: this.props.image, ...(focus !== undefined ? { focus } : {}) }];
@@ -227,11 +223,11 @@ export class RecipeEntity extends BaseEntity<RecipeEntityProps> {
   }
   /** A private recipe with nothing left on its checklist. Rejected is never publishable. */
   get canPublish(): boolean {
-    return this.ownerStatus === OwnerStatus.Private && this.publishBlockers.length === ValueConstants.zero;
+    return this.ownerStatus === OwnerStatus.Private && this.publishBlockers.length === Numbers.zero;
   }
   /** Whether a gallery item is the cover — removed with its own request, everywhere it appears. */
   isCover(item: MediaItem): boolean {
-    return this.props.image.length > ValueConstants.zero && item.url === this.props.image;
+    return this.props.image.length > Numbers.zero && item.url === this.props.image;
   }
   withPublishOutcome(outcome: PublishOutcome): RecipeEntity {
     return new RecipeEntity({
@@ -247,7 +243,7 @@ export class RecipeEntity extends BaseEntity<RecipeEntityProps> {
       (m) => !(m.id !== undefined && removed.has(m.id)) && m.url !== this.props.image,
     );
     const media =
-      kept.length === ValueConstants.zero && removal.image.length > ValueConstants.zero
+      kept.length === Numbers.zero && removal.image.length > Numbers.zero
         ? [{ type: MediaType.Image, url: removal.image }]
         : kept;
     // The old cover's focus describes a photo that is gone; the new cover keeps its own, if it has one.

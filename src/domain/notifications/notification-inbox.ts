@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
 
 /**
@@ -31,8 +31,8 @@ export class NotificationInbox {
   }
 
   markAllRead(): NotificationInbox {
-    if (this.unread === ValueConstants.zero && this.notifications.every((n) => n.read)) return this;
-    return new NotificationInbox(this.notifications.map((n) => n.asRead()), ValueConstants.zero);
+    if (this.unread === Numbers.zero && this.notifications.every((n) => n.read)) return this;
+    return new NotificationInbox(this.notifications.map((n) => n.asRead()), Numbers.zero);
   }
 
   markRead(id: string): NotificationInbox {
@@ -40,7 +40,7 @@ export class NotificationInbox {
     if (target === undefined || target.read) return this;
     return new NotificationInbox(
       this.notifications.map((n) => (n.id === id ? n.asRead() : n)),
-      Math.max(ValueConstants.zero, this.unread - ValueConstants.one),
+      Math.max(Numbers.zero, this.unread - Numbers.one),
     );
   }
 }

@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, controlSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface StartBlankButtonProps {
   onPress: () => void;
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   dividerLine: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     height: StyleSheet.hairlineWidth,
   },
   blankBtn: {

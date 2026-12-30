@@ -1,4 +1,4 @@
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 import type { PreferenceStoreInterface } from '@domain/storage/preference-store-interface';
 
 /** Null-object preference store for DI-less test mounts: reads `null`, drops writes. */

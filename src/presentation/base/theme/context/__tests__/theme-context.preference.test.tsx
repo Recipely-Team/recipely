@@ -10,7 +10,7 @@ jest.mock('@presentation/base/responsive/use-is-hydrated', () => ({ useIsHydrate
 
 import { act, create } from 'react-test-renderer';
 import { container } from '@core/di/container';
-import { fail } from '@core/result/result-helpers';
+import { fail } from '@shared-kernel/core';
 import { NotFoundFailure } from '@core/failure';
 import { TOKENS } from '@application/di/tokens';
 import { FakeKeyValueStore } from '@application/__fixtures__/fake-key-value-store';
@@ -112,7 +112,7 @@ describe('AppThemeProvider colour scheme', () => {
   });
 
   it('keeps the defaults when storage cannot be read', async () => {
-    jest.spyOn(store, 'getItem').mockResolvedValue(fail(new NotFoundFailure('no storage')));
+    jest.spyOn(store, 'read').mockResolvedValue(fail(new NotFoundFailure('no storage')));
 
     const theme = await mount();
 

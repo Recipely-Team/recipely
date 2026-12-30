@@ -1,8 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';
@@ -14,7 +12,7 @@ import { MealMatchKind } from '@domain/diary/meal/meal-match-kind';
 import type { MealMatch } from '@domain/diary/meal/meal-match';
 import type { MealCandidateProps } from '@domain/diary/meal/meal-candidate-props';
 
-const isPositive = (value: number): boolean => Number.isFinite(value) && value > ValueConstants.zero;
+const isPositive = (value: number): boolean => Number.isFinite(value) && value > Numbers.zero;
 
 const clampGrams = (grams: number): number =>
   Math.min(DiaryLimits.ProductQuantityMax, Math.max(DiaryLimits.MealGramsMin, Math.round(grams)));
@@ -37,11 +35,11 @@ export class MealCandidate {
   private constructor(private readonly props: MealCandidateProps) {}
 
   static create(props: MealCandidateProps): Result<MealCandidate, ValidationFailure> {
-    const label = props.label.trim().slice(ValueConstants.zero, DiaryLimits.NameMaxLength);
-    if (label.length === ValueConstants.zero || !isPositive(props.grams) || !isPositive(props.portionGrams)) {
+    const label = props.label.trim().slice(Numbers.zero, DiaryLimits.NameMaxLength);
+    if (label.length === Numbers.zero || !isPositive(props.grams) || !isPositive(props.portionGrams)) {
       return fail(new ValidationFailure(DiagnosticMessage.diary.mealItemInvalid, 'grams'));
     }
-    const confidence = Math.min(ValueConstants.one, Math.max(ValueConstants.zero, props.confidence));
+    const confidence = Math.min(Numbers.one, Math.max(Numbers.zero, props.confidence));
     return ok(new MealCandidate({ ...props, label, confidence, grams: clampGrams(props.grams) }));
   }
 
@@ -83,7 +81,7 @@ export class MealCandidate {
 
   entryFor(date: CalendarDate, meal: MealSlotType): NewFoodLogEntry {
     const base = { date, meal, name: this.props.label, nutrients: this.nutrients(), recipeId: null };
-    if (!this.isCatalogueFood) return { ...base, servings: ValueConstants.one, product: null };
+    if (!this.isCatalogueFood) return { ...base, servings: Numbers.one, product: null };
     return {
       ...base,
       servings: this.props.grams,
@@ -92,7 +90,7 @@ export class MealCandidate {
         foodVariantId: this.props.match.id,
         offBarcode: null,
         unitKey: FoodBaseUnit.Grams,
-        unitAmount: ValueConstants.one,
+        unitAmount: Numbers.one,
       },
     };
   }

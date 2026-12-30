@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsive-container';
 import { PageTitle } from '@presentation/base/widgets/head/page-title';
@@ -43,7 +43,7 @@ export const CreatorsScreen = (): React.JSX.Element => {
       <PageTitle subject={t.creators.title} />
       <ResponsiveContainer route="creators" gutter={false} fill>
         {/* Shown while loading too, so the grid does not drop a line when the chefs arrive. */}
-        <ChefsHeading showSubtitle={vm.creators.length > ValueConstants.zero || vm.listState.status === StoreStatus.Loading || vm.listState.status === StoreStatus.Idle} />
+        <ChefsHeading showSubtitle={vm.creators.length > Numbers.zero || vm.listState.status === StoreStatus.Loading || vm.listState.status === StoreStatus.Idle} />
         <CreatorsGrid vm={vm} scrollable={scrollable} />
       </ResponsiveContainer>
     </View>
@@ -51,7 +51,7 @@ export const CreatorsScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
 });
 
 export default CreatorsScreen;

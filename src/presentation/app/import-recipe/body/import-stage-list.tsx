@@ -12,7 +12,7 @@ import {
   borderWidths,
   opacities,
 } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ImportStageListProps {
   /** Stages below this index are done; this one is in progress. */
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.round,
   },
   label: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontSize: fontSizes.medium,
   },
 });

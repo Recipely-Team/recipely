@@ -9,7 +9,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
 import { spacing, radii, fontWeights, iconSizes, controlSizes, borderWidths, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { COUNT_TOKEN, MAX_TOKEN } from '@presentation/app/import-recipe/model/file/count-token';
 import type { FilePage } from '@presentation/app/import-recipe/model/file/file-page';
 import { FilePageThumb } from '@presentation/app/import-recipe/items/file-page-thumb';
@@ -39,12 +39,12 @@ export const FilePageSheet = ({ pages, index, isPdf, onMove, onRemove, onClose }
   const danger = useSeveritySurfaces().danger;
   const copy = t.fileImport;
   const page = index === null ? undefined : pages[index];
-  const at = index ?? ValueConstants.zero;
+  const at = index ?? Numbers.zero;
   const title =
-    page === undefined ? copy.pdfLabel : isPdf ? page.file.fileName : copy.page.replace(COUNT_TOKEN, String(at + ValueConstants.one));
+    page === undefined ? copy.pdfLabel : isPdf ? page.file.fileName : copy.page.replace(COUNT_TOKEN, String(at + Numbers.one));
   const moves = [
-    { label: copy.moveEarlier, icon: 'chevron-back', to: at - ValueConstants.one },
-    { label: copy.moveLater, icon: 'chevron-forward', to: at + ValueConstants.one },
+    { label: copy.moveEarlier, icon: 'chevron-back', to: at - Numbers.one },
+    { label: copy.moveLater, icon: 'chevron-forward', to: at + Numbers.one },
   ] as const;
 
   return (
@@ -53,16 +53,16 @@ export const FilePageSheet = ({ pages, index, isPdf, onMove, onRemove, onClose }
         <View style={styles.body}>
           {isPdf ? null : (
             <ThemedText variant="caption" style={{ color: colors.textMuted }}>
-              {copy.pageCount.replace(COUNT_TOKEN, String(at + ValueConstants.one)).replace(MAX_TOKEN, String(pages.length))}
+              {copy.pageCount.replace(COUNT_TOKEN, String(at + Numbers.one)).replace(MAX_TOKEN, String(pages.length))}
             </ThemedText>
           )}
           <View style={[styles.preview, { borderColor: colors.cardBorder }]}>
             <FilePageThumb file={page.file} large />
           </View>
-          {!isPdf && pages.length > ValueConstants.one ? (
+          {!isPdf && pages.length > Numbers.one ? (
             <View style={styles.moves}>
               {moves.map((move) => {
-                const isOff = move.to < ValueConstants.zero || move.to >= pages.length;
+                const isOff = move.to < Numbers.zero || move.to >= pages.length;
                 return (
                   <Pressable
                     key={move.label}
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   move: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

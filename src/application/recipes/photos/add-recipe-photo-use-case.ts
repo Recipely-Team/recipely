@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repository-interface';
 

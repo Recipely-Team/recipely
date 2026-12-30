@@ -1,9 +1,6 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
+import { Chars, fail, Numbers, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { DiagnosticMessage, FailureField } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
-import { CharConstants, ValueConstants } from '@core/constants';
 
 interface FocalPointValue {
   readonly x: number;
@@ -26,7 +23,7 @@ interface FocalPointValue {
  * - **Equality compares both axes** — the base class compares by `===`, which
  *   an object value would never satisfy.
  */
-export class FocalPoint extends BaseValueObject<FocalPointValue> {
+export class FocalPoint extends ValueObject<FocalPointValue> {
   private constructor(value: FocalPointValue) {
     super(value);
   }
@@ -39,22 +36,22 @@ export class FocalPoint extends BaseValueObject<FocalPointValue> {
   }
 
   get x(): number {
-    return this._value.x;
+    return this.value.x;
   }
 
   get y(): number {
-    return this._value.y;
+    return this.value.y;
   }
 
-  override equals(other: BaseValueObject<FocalPointValue>): boolean {
-    return this._value.x === other.value.x && this._value.y === other.value.y;
+  override equals(other: ValueObject<FocalPointValue>): boolean {
+    return this.value.x === other.value.x && this.value.y === other.value.y;
   }
 
   override toString(): string {
-    return `${this._value.x}${CharConstants.comma}${this._value.y}`;
+    return `${this.value.x}${Chars.comma}${this.value.y}`;
   }
 
   private static inFrame(n: number): boolean {
-    return Number.isFinite(n) && n >= ValueConstants.zero && n <= ValueConstants.one;
+    return Number.isFinite(n) && n >= Numbers.zero && n <= Numbers.one;
   }
 }

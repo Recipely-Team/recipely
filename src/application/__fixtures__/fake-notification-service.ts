@@ -1,5 +1,5 @@
 import type { ScheduleTimerCompleteCall } from "@application/__fixtures__/schedule-timer-complete-call";
-import { ValueConstants } from "@core/constants";
+import { Numbers } from '@shared-kernel/core';
 import type { NotificationServiceInterface } from "@domain/notifications/notification-service-interface";
 import type { TimerWarningAlert } from "@domain/timers/timer-warning-alert";
 import type { ReminderNotification } from "@domain/notifications/reminders/reminder-notification";
@@ -12,8 +12,8 @@ import type { ReminderOpened } from "@domain/notifications/reminders/reminder-op
  * are public so a test can arrange the return values it needs.
  */
 export class FakeNotificationService implements NotificationServiceInterface {
-  initCount = ValueConstants.zero;
-  requestPermissionsCount = ValueConstants.zero;
+  initCount = Numbers.zero;
+  requestPermissionsCount = Numbers.zero;
   scheduleCalls: ScheduleTimerCompleteCall[] = [];
   cancelCalls: string[][] = [];
   warningCalls: (readonly TimerWarningAlert[])[] = [];

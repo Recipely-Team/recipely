@@ -12,7 +12,7 @@ import { formatPlanDay } from '@presentation/base/utils/meal-plan/format-plan-da
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { borderWidths, fontSizes, fontWeights, mealPlanSizes, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanDaySectionProps {
   week: MealPlanWeek;
@@ -39,7 +39,7 @@ export const PlanDaySection = ({ week, date, today, goal, onAdd, onOpen, onStep,
   const locale = useLocale();
   const strings = t.mealPlan;
   const planned = week.dayCalories(date);
-  const isOver = goal > ValueConstants.zero && planned > goal;
+  const isOver = goal > Numbers.zero && planned > goal;
   const canAdd = week.canPlanOn(date, today) && !week.isDayFull(date);
   return (
     <View style={styles.stack}>

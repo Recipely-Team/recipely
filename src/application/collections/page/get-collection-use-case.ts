@@ -1,5 +1,4 @@
-import type { Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import type { CollectionRepositoryInterface } from '@domain/collections/collection-repository-interface';
 

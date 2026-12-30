@@ -20,7 +20,7 @@ import { WebFilterModal } from '@presentation/app/recipes/sheets/web-filter-moda
 import { SignInPromptSheet } from '@presentation/base/widgets/sheets/sign-in-prompt-sheet';
 import { RemindersOfferSheet } from '@presentation/app/recipes/sheets/reminders-offer-sheet';
 import { countActiveFilters } from '@presentation/app/recipes/model/filtering/filter-mutations';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** What the editorial hero renders: one featured recipe and two runners-up. */
 const HERO_RECIPE_COUNT = 3;
@@ -51,7 +51,7 @@ export const RecipeListScreen = (): React.JSX.Element => {
   const featured = useMemo<readonly RecipeSummaryEntity[]>(
     () =>
       vm.isExpanded && !vm.isSearching && trendingState.status === StoreStatus.Loaded
-        ? trendingState.recipes.slice(ValueConstants.zero, HERO_RECIPE_COUNT)
+        ? trendingState.recipes.slice(Numbers.zero, HERO_RECIPE_COUNT)
         : [],
     [vm.isExpanded, vm.isSearching, trendingState],
   );
@@ -67,7 +67,7 @@ export const RecipeListScreen = (): React.JSX.Element => {
   // Two numbered rosters (grid, hero) so the model can answer about rows.
   useAssistantScreenContent(() =>
     [
-      ...(featured.length > ValueConstants.zero
+      ...(featured.length > Numbers.zero
         ? [recipeRoster('featured', featured.map((recipe) => recipe.name), feedListState)]
         : []),
       recipeRoster('recipes', vm.recipes.map((recipe) => recipe.name), feedListState),
@@ -76,7 +76,7 @@ export const RecipeListScreen = (): React.JSX.Element => {
   // The whole list for readScreen (the screen line is capped at eight).
   useAssistantScreenReading(() =>
     [
-      ...(featured.length > ValueConstants.zero
+      ...(featured.length > Numbers.zero
         ? [listReading('featured', featured.map((recipe) => recipe.name), feedListState)]
         : []),
       listReading('recipes', vm.recipes.map((recipe) => recipe.name), feedListState),
@@ -109,7 +109,7 @@ export const RecipeListScreen = (): React.JSX.Element => {
       <WebFilterModal
         visible={vm.hasTopNavigation && vm.sheetOpen === RecipeSheet.Filter}
         pending={vm.pendingFilters}
-        hasActiveFilters={countActiveFilters(vm.pendingFilters) > ValueConstants.zero}
+        hasActiveFilters={countActiveFilters(vm.pendingFilters) > Numbers.zero}
         onToggleCuisine={vm.onTogglePendingCuisine}
         onToggleCategory={vm.onTogglePendingCategory}
         onToggleDifficulty={vm.onTogglePendingDifficulty}

@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { fontWeights } from '@presentation/base/theme';
 import { SiteMetadata } from '@presentation/base/constants/site-metadata';
 import { useTranslations, useLocale } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { PROD_WEB_APP_DOMAIN } from '@infrastructure/constants/api/api-hosts';
 import { isWeb } from '@infrastructure/constants/platform';
 import { ShareCardLayout as L } from '@presentation/app/recipes/[recipeId]/model/share/share-card-layout';
@@ -62,7 +62,7 @@ export const RecipeShareCard = forwardRef<ViewInstance, RecipeShareCardProps>(
     const tier = shareCardNameTier(recipeName);
     const meta = shareCardMeta(t, cuisine, totalMinutes, servings);
     const { shown, hidden } = shareCardIngredients(ingredients);
-    const [footerBefore, footerAfter = CharConstants.empty] = t.recipes.shareCardFooter.split(DOMAIN_PLACEHOLDER);
+    const [footerBefore, footerAfter = Chars.empty] = t.recipes.shareCardFooter.split(DOMAIN_PLACEHOLDER);
 
     return (
       <View
@@ -99,12 +99,12 @@ export const RecipeShareCard = forwardRef<ViewInstance, RecipeShareCardProps>(
             >
               {recipeName}
             </ReadableText>
-            {meta.length > ValueConstants.zero ? (
-              <ReadableText {...FIXED_TEXT} numberOfLines={ValueConstants.one} style={[styles.meta, accent]}>
+            {meta.length > Numbers.zero ? (
+              <ReadableText {...FIXED_TEXT} numberOfLines={Numbers.one} style={[styles.meta, accent]}>
                 {meta}
               </ReadableText>
             ) : null}
-            {shown.length > ValueConstants.zero ? (
+            {shown.length > Numbers.zero ? (
               <>
                 <View style={[styles.rule, { backgroundColor: rule }]} />
                 <ReadableText {...FIXED_TEXT} style={[styles.label, { color: colors.textSubtle }]}>
@@ -113,13 +113,13 @@ export const RecipeShareCard = forwardRef<ViewInstance, RecipeShareCardProps>(
                 <ReadableText {...FIXED_TEXT} numberOfLines={L.ingredients.lines} style={[styles.ingredients, { color: colors.text }]}>
                   {shown.map((name, index) => (
                     <ReadableText key={`${String(index)}-${name}`}>
-                      {index > ValueConstants.zero ? <ReadableText style={[styles.strong, accent]}>{L.separator}</ReadableText> : null}
+                      {index > Numbers.zero ? <ReadableText style={[styles.strong, accent]}>{L.separator}</ReadableText> : null}
                       {name}
                     </ReadableText>
                   ))}
-                  {hidden > ValueConstants.zero ? (
+                  {hidden > Numbers.zero ? (
                     <ReadableText style={[styles.strong, accent]}>
-                      {CharConstants.space + CharConstants.space + t.recipes.shareCardMore.replace('{n}', String(hidden))}
+                      {Chars.space + Chars.space + t.recipes.shareCardMore.replace('{n}', String(hidden))}
                     </ReadableText>
                   ) : null}
                 </ReadableText>
@@ -132,7 +132,7 @@ export const RecipeShareCard = forwardRef<ViewInstance, RecipeShareCardProps>(
                   {SiteMetadata.appName}
                 </ReadableText>
               </View>
-              <ReadableText {...FIXED_TEXT} numberOfLines={ValueConstants.one} style={[styles.footerText, { color: colors.textSubtle }]}>
+              <ReadableText {...FIXED_TEXT} numberOfLines={Numbers.one} style={[styles.footerText, { color: colors.textSubtle }]}>
                 {footerBefore}
                 <ReadableText style={[styles.strong, { color: colors.text }]}>{PROD_WEB_APP_DOMAIN + footerAfter}</ReadableText>
               </ReadableText>
@@ -148,18 +148,18 @@ RecipeShareCard.displayName = 'RecipeShareCard';
 
 const styles = StyleSheet.create({
   card: { width: L.width, height: L.height, overflow: 'hidden' },
-  photo: { position: 'absolute', top: ValueConstants.zero, start: ValueConstants.zero, width: L.width, height: L.photoHeight },
+  photo: { position: 'absolute', top: Numbers.zero, start: Numbers.zero, width: L.width, height: L.photoHeight },
   emptyLogo: {
     position: 'absolute',
     top: L.emptyPhoto.logoTop,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
     alignItems: 'center',
     opacity: L.emptyPhoto.logoOpacity,
   },
-  topScrim: { position: 'absolute', top: ValueConstants.zero, start: ValueConstants.zero, end: ValueConstants.zero, height: L.topScrimHeight },
-  bottom: { position: 'absolute', start: ValueConstants.zero, end: ValueConstants.zero, bottom: ValueConstants.zero },
-  fade: { height: L.fadeHeight, marginBottom: -L.fadeSeamOverlap, zIndex: ValueConstants.one },
+  topScrim: { position: 'absolute', top: Numbers.zero, start: Numbers.zero, end: Numbers.zero, height: L.topScrimHeight },
+  bottom: { position: 'absolute', start: Numbers.zero, end: Numbers.zero, bottom: Numbers.zero },
+  fade: { height: L.fadeHeight, marginBottom: -L.fadeSeamOverlap, zIndex: Numbers.one },
   content: { paddingHorizontal: L.contentPaddingHorizontal, paddingBottom: L.contentPaddingBottom },
   name: { fontWeight: fontWeights.heavy, includeFontPadding: false },
   meta: {
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     includeFontPadding: false,
   },
   footerText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     textAlign: 'end',
     fontSize: L.footerText.size,
     lineHeight: L.footerText.lineHeight,

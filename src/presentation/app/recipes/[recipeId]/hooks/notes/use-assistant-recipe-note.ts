@@ -1,5 +1,5 @@
 import { useStore } from 'zustand';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
@@ -16,8 +16,8 @@ export const useAssistantRecipeNote = (recipeId: string): void => {
 
   useAssistantAction(AssistantAction.SetRecipeNote, async (arg?: string): Promise<AssistantActionResultType> => {
     if (userId === null) return { ok: false, error: AssistantActionError.SignedOut };
-    const text = arg?.trim() ?? CharConstants.empty;
-    const failure = text === CharConstants.empty ? await remove(recipeId) : await save(recipeId, text);
+    const text = arg?.trim() ?? Chars.empty;
+    const failure = text === Chars.empty ? await remove(recipeId) : await save(recipeId, text);
     return failure === null ? { ok: true } : { ok: false, error: AssistantActionError.Failed };
   });
 };

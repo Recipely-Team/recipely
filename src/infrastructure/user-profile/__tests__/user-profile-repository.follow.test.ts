@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { UserProfileDto } from '@infrastructure/user-profile/user-profile-dto';
 import type { RecipeListItemDto } from '@infrastructure/recipes/dtos/recipe-list-item-dto';

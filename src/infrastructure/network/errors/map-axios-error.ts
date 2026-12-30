@@ -1,13 +1,8 @@
 import { AxiosError } from 'axios';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { AxiosErrorCode } from '@infrastructure/network/http/http-status';
-import {
-  type Failure,
-  NetworkFailure,
-  TimeoutFailure,
-  UnknownFailure,
-  ValidationFailure,
-} from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
+import { NetworkFailure, TimeoutFailure, UnknownFailure, ValidationFailure } from '@core/failure';
 import { failureFromResponse } from '@infrastructure/network/errors/failure-from-response';
 import { EnvelopeDecryptError } from '@infrastructure/crypto/envelope-decrypt-error';
 

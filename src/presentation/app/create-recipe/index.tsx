@@ -19,7 +19,7 @@ import { PhotosSheet } from '@presentation/app/create-recipe/sheets/photos-sheet
 import { ExitSheet } from '@presentation/app/create-recipe/sheets/exit-sheet';
 import { ConfirmSheet } from '@presentation/base/widgets/sheets/confirm-sheet';
 import { FeedbackDialog } from '@presentation/base/widgets/dialogs/feedback-dialog';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 
 const CreateRecipeContent = (): React.JSX.Element => {
@@ -121,7 +121,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
     return (
       <View style={[styles.root, { backgroundColor: colors.background }]}>
         <ResponsiveContainer route="createRecipe" gutter={false} fill>
-          <GeneratingView activeStep={vm.genStep} onCancel={vm.onCancelGenerate} topInset={vm.hasTopNavigation ? ValueConstants.zero : vm.insets.top} />
+          <GeneratingView activeStep={vm.genStep} onCancel={vm.onCancelGenerate} topInset={vm.hasTopNavigation ? Numbers.zero : vm.insets.top} />
         </ResponsiveContainer>
       </View>
     );
@@ -165,7 +165,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
       <ConfirmSheet
         visible={vm.saveError !== null}
         title={t.createRecipe.saveErrorTitle}
-        message={vm.saveError ?? CharConstants.empty}
+        message={vm.saveError ?? Chars.empty}
         confirmLabel={t.common.retry}
         onConfirm={vm.onConfirmSaveError}
         onClose={vm.onCloseSaveError}
@@ -174,7 +174,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
         severity={SeverityType.Danger}
         visible={vm.saveIssue !== null}
         title={t.createRecipe.saveErrorTitle}
-        message={vm.saveIssue ?? CharConstants.empty}
+        message={vm.saveIssue ?? Chars.empty}
         primaryLabel={t.common.ok}
         onPrimary={vm.onCloseSaveIssue}
         onClose={vm.onCloseSaveIssue}
@@ -185,7 +185,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });
 

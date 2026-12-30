@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { StyleSheet, View } from 'react-native';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { HorizontalList } from '@presentation/base/widgets/lists/horizontal-list';
@@ -74,7 +74,7 @@ export const CollectionStrip = ({ isExpanded }: CollectionStripProps): React.JSX
         visible={strip.isNaming}
         title={t.collections.newCollection}
         confirmLabel={t.collections.create}
-        initialName={CharConstants.empty}
+        initialName={Chars.empty}
         onSubmit={strip.create}
         onClose={strip.stopNaming}
       />

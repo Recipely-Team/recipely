@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { fractionValue } from '@domain/recipes/ingredients/quantity/vulgar-fractions';
 
 /**
@@ -23,18 +23,18 @@ const PRECISION: readonly { under: number; places: number }[] = [
 ];
 
 const decimal = (value: number, decimalMark: string): string => {
-  const places = PRECISION.find((step) => value < step.under)?.places ?? ValueConstants.zero;
-  return String(Number(value.toFixed(places))).replace(CharConstants.dot, decimalMark);
+  const places = PRECISION.find((step) => value < step.under)?.places ?? Numbers.zero;
+  return String(Number(value.toFixed(places))).replace(Chars.dot, decimalMark);
 };
 
 const fraction = (value: number): string | null => {
   const whole = Math.floor(value);
   const rest = value - whole;
-  if (rest < FRACTION_TOLERANCE) return whole > ValueConstants.zero ? String(whole) : null;
-  if (rest > ValueConstants.one - FRACTION_TOLERANCE) return String(whole + ValueConstants.one);
+  if (rest < FRACTION_TOLERANCE) return whole > Numbers.zero ? String(whole) : null;
+  if (rest > Numbers.one - FRACTION_TOLERANCE) return String(whole + Numbers.one);
   const glyph = COMMON_FRACTIONS.find(({ part }) => Math.abs(rest - part) < FRACTION_TOLERANCE)?.glyph;
   if (glyph === undefined) return null;
-  return whole > ValueConstants.zero ? `${String(whole)}${glyph}` : glyph;
+  return whole > Numbers.zero ? `${String(whole)}${glyph}` : glyph;
 };
 
 export const formatAmount = (value: number, isAsFraction: boolean, decimalMark: string): string =>

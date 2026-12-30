@@ -5,7 +5,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatServings } from '@presentation/base/utils/diary/format-servings';
 import { controlSizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ServingsStepperProps {
   servings: Servings;
@@ -48,5 +48,5 @@ export const ServingsStepper = ({ servings, onIncrement, onDecrement }: Servings
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  value: { flex: ValueConstants.one, textAlign: 'center' },
+  value: { flex: Numbers.one, textAlign: 'center' },
 });

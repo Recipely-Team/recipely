@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { FailureCode } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { FailureCodes, Numbers } from '@shared-kernel/core';
 import { PremiumProductIds } from '@application/subscriptions/premium-product-ids';
 import type { SubscriptionProduct } from '@domain/subscriptions/subscription-product';
 import { PaywallPhase } from '@presentation/app/premium/model/paywall-phase';
@@ -40,7 +39,7 @@ export const usePaywall = () => {
       .loadPlans()
       .then((result) => {
         if (!isCurrent) return;
-        if (result.ok && result.value.length > ValueConstants.zero) {
+        if (result.ok && result.value.length > Numbers.zero) {
           setPlans(result.value);
           setPhase(PaywallPhase.Ready);
         } else {
@@ -73,7 +72,7 @@ export const usePaywall = () => {
       return;
     }
     setPhase(PaywallPhase.Ready);
-    if (result.failure.code !== FailureCode.Cancelled) setMessage(t.premium.purchaseFailed);
+    if (result.failure.code !== FailureCodes.cancelled) setMessage(t.premium.purchaseFailed);
   };
 
   const restore = async (): Promise<void> => {

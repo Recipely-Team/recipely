@@ -14,7 +14,7 @@ import { timersBarStore } from '@presentation/base/timers/timers-bar-store';
 import { spacing, radii, fontWeights, iconSizes, controlSizes, borderWidths, zIndices, maxFontScales } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
 import { stepTimerPrefix } from '@presentation/base/timers/step-timer-prefix';
 
@@ -63,18 +63,18 @@ export const ActiveTimersBar = (): React.JSX.Element | null => {
   const timers = useStore(timerStore, (s) => s.timers);
   const isCollapsed = useStore(timersBarStore, (s) => s.collapsed);
   const setCollapsed = useStore(timersBarStore, (s) => s.setCollapsed);
-  const currentRecipeId = RECIPE_DETAIL_PATH.exec(pathname)?.[ValueConstants.one] ?? null;
-  const cookingRecipeId = RECIPE_COOK_PATH.exec(pathname)?.[ValueConstants.one] ?? null;
+  const currentRecipeId = RECIPE_DETAIL_PATH.exec(pathname)?.[Numbers.one] ?? null;
+  const cookingRecipeId = RECIPE_COOK_PATH.exec(pathname)?.[Numbers.one] ?? null;
   const entries = Object.values(timers).filter(
     (entry) =>
       entry.recipeId !== currentRecipeId &&
       (cookingRecipeId === null || !entry.id.startsWith(stepTimerPrefix(cookingRecipeId))),
   );
 
-  if (entries.length === ValueConstants.zero) return null;
+  if (entries.length === Numbers.zero) return null;
 
   const bottom =
-    insets.bottom + (hasTabBar ? controlSizes.tabBar : ValueConstants.zero) + spacing.sm;
+    insets.bottom + (hasTabBar ? controlSizes.tabBar : Numbers.zero) + spacing.sm;
 
   if (isCollapsed) {
     return (
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
   },
   chipScroll: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   hideBtn: {
     width: controlSizes.floatingBtn,

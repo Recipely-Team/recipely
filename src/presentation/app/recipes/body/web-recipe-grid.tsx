@@ -16,12 +16,12 @@ import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, border
 import { useTranslations } from '@presentation/i18n';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { DIFFICULTY_VALUES, type Difficulty } from '@domain/recipes/difficulty';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { ListConstants } from '@presentation/base/constants';
 
 const GRID_GAP = spacing.lg2;
 /** Skeleton rows shown in the grid area while the list (re)loads. */
-const SKELETON_ROWS = ValueConstants.two;
+const SKELETON_ROWS = Numbers.two;
 
 export interface WebRecipeGridProps {
   recipes: RecipeSummaryEntity[];
@@ -136,11 +136,11 @@ export const WebRecipeGrid = ({
         <ThemedText style={[styles.filterLabel, { color: colors.text }]}>
           {t.recipes.filter}
         </ThemedText>
-        {activeFilterCount > ValueConstants.zero ? (
+        {activeFilterCount > Numbers.zero ? (
           <View style={[styles.filterBadge, { backgroundColor: colors.primary }]}>
             <ThemedText
               style={[styles.filterBadgeText, { color: colors.primaryText }]}
-              numberOfLines={ValueConstants.one}
+              numberOfLines={Numbers.one}
             >
               {activeFilterCount}
             </ThemedText>
@@ -176,7 +176,7 @@ export const WebRecipeGrid = ({
             </View>
           ))}
         </View>
-      ) : recipes.length === ValueConstants.zero ? (
+      ) : recipes.length === Numbers.zero ? (
         <View style={[styles.empty, { borderColor: colors.border }]}>
           <NoResultsState query={query} onCreateWithAi={onCreateWithAi} />
         </View>
@@ -193,7 +193,7 @@ export const WebRecipeGrid = ({
           renderItem={renderItem}
           numColumns={gridColumns}
           scrollEnabled={false}
-          columnWrapperStyle={gridColumns > ValueConstants.one ? styles.gridRow : undefined}
+          columnWrapperStyle={gridColumns > Numbers.one ? styles.gridRow : undefined}
           contentContainerStyle={styles.gridContent}
         />
       )}
@@ -273,8 +273,8 @@ const styles = StyleSheet.create({
     gap: GRID_GAP,
   },
   gridCell: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
   },
   empty: {
     borderWidth: borderWidths.thin,

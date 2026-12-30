@@ -29,7 +29,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { RoutePaths } from '@presentation/base/constants';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export const MyRecipesScreen = (): React.JSX.Element => {
   const t = useTranslations();
@@ -158,7 +158,7 @@ export const MyRecipesScreen = (): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   webHeaderWrap: {
     paddingHorizontal: spacing.lg,

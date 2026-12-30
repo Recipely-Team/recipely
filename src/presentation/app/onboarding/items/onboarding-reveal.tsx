@@ -3,7 +3,7 @@ import { isWeb } from '@infrastructure/constants/platform';
 import { Animated, Easing, type StyleProp, type ViewStyle } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { AnimationConstants } from '@presentation/base/constants';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const RISE_DISTANCE = 14;
 const FLOAT_DISTANCE = 7;
@@ -35,7 +35,7 @@ export interface OnboardingRevealProps {
 export const OnboardingReveal = ({
   children,
   active = true,
-  delay = ValueConstants.zero,
+  delay = Numbers.zero,
   float = false,
   style,
 }: OnboardingRevealProps): React.JSX.Element => {
@@ -88,11 +88,11 @@ export const OnboardingReveal = ({
 
   const riseY = progress.interpolate({
     inputRange: [...AnimationConstants.progressRange],
-    outputRange: [RISE_DISTANCE, ValueConstants.zero],
+    outputRange: [RISE_DISTANCE, Numbers.zero],
   });
   const floatY = floatValue.interpolate({
     inputRange: [...AnimationConstants.progressRange],
-    outputRange: [ValueConstants.zero, -FLOAT_DISTANCE],
+    outputRange: [Numbers.zero, -FLOAT_DISTANCE],
   });
   const translateY = float ? Animated.add(riseY, floatY) : riseY;
 

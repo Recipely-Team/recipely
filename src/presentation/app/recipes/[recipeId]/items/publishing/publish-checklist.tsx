@@ -5,7 +5,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, iconSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { blockerLook } from '@presentation/app/recipes/[recipeId]/model/publishing/blocker-look';
 import { PanelAction } from '@presentation/app/recipes/[recipeId]/items/publishing/panel-action';
 
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   rowText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   rowActions: {
     flexDirection: 'row',

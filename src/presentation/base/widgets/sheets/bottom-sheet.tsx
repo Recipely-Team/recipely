@@ -10,7 +10,7 @@ import { useSheetPresentation } from '@presentation/base/hooks/interaction/use-s
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { spacing, radii, controlSizes, borderWidths, layoutSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface BottomSheetProps {
   visible: boolean;
@@ -163,7 +163,7 @@ export const BottomSheet = ({
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     justifyContent: 'flex-end',
   },
   rootWeb: {
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
   },
   // flexShrink lets the scroll yield to the pinned footer at the height cap.
   scroll: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
   },
   content: {
     paddingHorizontal: spacing.lg,

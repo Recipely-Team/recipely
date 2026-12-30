@@ -1,5 +1,5 @@
 import { webFeedSlotId } from '@infrastructure/constants/ads';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import type { AdsServiceInterface } from '@domain/ads/ads-service-interface';
 
 /**
@@ -20,6 +20,6 @@ import type { AdsServiceInterface } from '@domain/ads/ads-service-interface';
  */
 export class AdsService implements AdsServiceInterface {
   async prepare(): Promise<boolean> {
-    return webFeedSlotId() !== CharConstants.empty;
+    return webFeedSlotId() !== Chars.empty;
   }
 }

@@ -1,8 +1,8 @@
-import { TimeConstants } from '@core/constants';
+import { TimeUnits } from '@shared-kernel/core';
 import type { RemindersChoiceType } from '@domain/notifications/reminders/reminders-choice';
 
 /** How long after the first open the question waits: it is asked on a return visit, never the first one. */
-const OFFER_DELAY_MS = TimeConstants.millisecondsPerDay;
+const OFFER_DELAY_MS = TimeUnits.millisecondsPerDay;
 
 /**
  * True when the "may we remind you?" question should be asked now.

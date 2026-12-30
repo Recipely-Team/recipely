@@ -16,8 +16,7 @@
  * opposite things in neighbouring families.
  *
  * Values carry `as number` on purpose so call sites feeding them into animated
- * or interpolated styles are not narrowed to a literal type (see the widening
- * note in `@core/constants/value-constants.ts`).
+ * or interpolated styles are not narrowed to a literal type.
  */
 export const opacities = {
   /** Fully opaque — the resting state of every enabled control. */

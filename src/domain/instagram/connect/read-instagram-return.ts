@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { InstagramReturnKind } from '@domain/instagram/connect/instagram-return-kind';
 import type { InstagramReturnType } from '@domain/instagram/connect/instagram-return';
 
@@ -15,8 +15,8 @@ type ReturnParams = Readonly<Record<string, string | undefined>>;
  * usable status or code is a failed login, never a silent success.
  */
 export const readInstagramReturn = (params: ReturnParams): InstagramReturnType => {
-  const code = params['code']?.trim() ?? CharConstants.empty;
-  if (params['status'] === STATUS_AUTHORIZED && code.length > ValueConstants.zero) return { kind: InstagramReturnKind.Authorized, code };
+  const code = params['code']?.trim() ?? Chars.empty;
+  if (params['status'] === STATUS_AUTHORIZED && code.length > Numbers.zero) return { kind: InstagramReturnKind.Authorized, code };
   if (params['status'] === STATUS_ERROR && params['reason'] === REASON_DENIED) return { kind: InstagramReturnKind.Denied };
   return { kind: InstagramReturnKind.Failed };
 };

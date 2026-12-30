@@ -9,7 +9,7 @@ import type { StoreApi } from 'zustand/vanilla';
 
 import { configureLikesStore } from '@application/likes/likes-store';
 import type { SetRecipeLikeUseCase } from '@application/likes/set-recipe-like-use-case';
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 import type { LikesStore } from '@application/likes/likes-store-contract';
 import { configureLikedRecipesStore } from '@application/recipes/liked/liked-recipes-store';
 import type { LoadLikedRecipesUseCase } from '@application/likes/load-liked-recipes-use-case';

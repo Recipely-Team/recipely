@@ -5,7 +5,7 @@ import { useStore } from 'zustand';
 import { LaunchCampaignStatus } from '@application/campaigns/launch-campaign-status';
 import { AppVersionStatus } from '@application/app-version/app-version-status';
 import { CampaignVariant } from '@domain/campaigns/campaign-variant';
-import { UrlConstants } from '@core/constants';
+import { UrlSchemes } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants/route-paths';
 import { resolveRedirect } from '@presentation/navigation/resolve-redirect';
@@ -52,7 +52,7 @@ export const LaunchCampaignHost = (): React.JSX.Element | null => {
     dismiss();
     const link = campaign.ctaLink;
     if (link === null) return;
-    if (link.startsWith(UrlConstants.httpsScheme)) void Linking.openURL(link).catch(() => undefined);
+    if (link.startsWith(UrlSchemes.https)) void Linking.openURL(link).catch(() => undefined);
     else router.push(resolveRedirect(link) as Href);
   };
 

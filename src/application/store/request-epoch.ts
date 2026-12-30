@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * **Request epoch** — tells a store whether an answer still belongs to the
@@ -16,10 +16,10 @@ import { ValueConstants } from '@core/constants';
  *   if (requested !== session) return` pattern.
  */
 export class RequestEpoch {
-  private epoch = ValueConstants.zero;
+  private epoch = Numbers.zero;
 
   start(): () => boolean {
-    this.epoch += ValueConstants.one;
+    this.epoch += Numbers.one;
     const mine = this.epoch;
     return () => mine === this.epoch;
   }
@@ -30,6 +30,6 @@ export class RequestEpoch {
   }
 
   invalidate(): void {
-    this.epoch += ValueConstants.one;
+    this.epoch += Numbers.one;
   }
 }

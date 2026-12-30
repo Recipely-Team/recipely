@@ -3,7 +3,7 @@ import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-te
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface SuffixFieldProps {
   value: string;
@@ -61,8 +61,8 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   input: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
     fontSize: fontSizes.body,
     paddingVertical: spacing.sm,
   },

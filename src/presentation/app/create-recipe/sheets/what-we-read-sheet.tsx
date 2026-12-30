@@ -6,7 +6,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, borderWidths, controlSizes, lineHeightFor, lineHeights, layoutSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { ImportReview } from '@presentation/app/create-recipe/model/review/import-review';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 
 /** The backend keeps this much of the caption and transcript; at the cap, say so. */
 const SOURCE_TEXT_CAP = 4000;
@@ -27,7 +27,7 @@ export const WhatWeReadSheet = ({ visible, review, onClose }: WhatWeReadSheetPro
   const t = useTranslations();
   const colors = useTheme().colors;
   const copy = t.createRecipe.importReview;
-  const text = review.sourceText ?? CharConstants.empty;
+  const text = review.sourceText ?? Chars.empty;
   const url = review.sourceUrl;
   return (
     <BottomSheet

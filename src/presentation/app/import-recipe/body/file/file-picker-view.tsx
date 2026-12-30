@@ -2,8 +2,7 @@ import { useScrollEndPadding } from '@presentation/base/hooks/interaction/use-sc
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { Failure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { ProvenanceMark } from '@domain/recipes/provenance/provenance-mark';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { FormBanner } from '@presentation/base/widgets/feedback/form-banner';
@@ -59,7 +58,7 @@ export const FilePickerView = (props: FilePickerViewProps): React.JSX.Element =>
   const scrollable = useAssistantScrollable();
   const copy = t.fileImport;
   const { pages, pickFailure, onPick } = props;
-  const isEmpty = pages.length === ValueConstants.zero;
+  const isEmpty = pages.length === Numbers.zero;
 
   return (
     <>
@@ -152,7 +151,7 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   leadText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   footer: {
     paddingHorizontal: spacing.lg,
@@ -167,7 +166,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   noteText: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
     textAlign: 'center',
   },
 });

@@ -1,6 +1,6 @@
 import { getLocales } from 'expo-localization';
 import type { DeviceLocaleProviderInterface } from '@domain/i18n/device-locale-provider-interface';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * Reads the device's preferred language via `expo-localization`. The value is
@@ -10,6 +10,6 @@ import { CharConstants, ValueConstants } from '@core/constants';
  */
 export class ExpoDeviceLocaleProvider implements DeviceLocaleProviderInterface {
   getDeviceLocale(): string {
-    return getLocales()[ValueConstants.zero]?.languageCode ?? CharConstants.empty;
+    return getLocales()[Numbers.zero]?.languageCode ?? Chars.empty;
   }
 }

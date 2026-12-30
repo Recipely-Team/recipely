@@ -6,7 +6,7 @@ import type { RecentFoodType } from '@domain/diary/foods/search/recent-food';
 import { ListConstants } from '@presentation/base/constants/list-constants';
 import type { PickRowEntryType } from '@presentation/base/widgets/diary/add-food/list/pick-row';
 import { PickRowView } from '@presentation/base/widgets/diary/add-food/pick/rows/pick-row-view';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface FoodPickListProps {
   rows: readonly PickRowEntryType[];
@@ -47,5 +47,5 @@ export const FoodPickList = ({ rows, header, onEndReached, ...handlers }: FoodPi
 );
 
 const styles = StyleSheet.create({
-  list: { flexGrow: ValueConstants.zero, flexShrink: ValueConstants.one },
+  list: { flexGrow: Numbers.zero, flexShrink: Numbers.one },
 });

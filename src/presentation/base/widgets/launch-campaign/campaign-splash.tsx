@@ -16,7 +16,7 @@ import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { BrandColors, controlSizes, durations, fontWeights, letterSpacings, radii, spacing, zIndices } from '@presentation/base/theme';
 import { campaignSizes } from '@presentation/base/widgets/launch-campaign/launch-campaign-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 
 export interface CampaignSplashProps {
@@ -82,7 +82,7 @@ export const CampaignSplash = ({ campaign, isCovered, onShown, onClose, onCta }:
             {campaign.title}
           </ThemedText>
         </Animated.View>
-        {campaign.body.length > ValueConstants.zero ? (
+        {campaign.body.length > Numbers.zero ? (
           <Animated.View style={subtitle}>
             <ThemedText variant="body" style={styles.subtitle}>
               {campaign.body}
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     paddingEnd: spacing.sm,
   },
   skipLabel: { color: BrandColors.white, fontWeight: fontWeights.semibold },
-  centre: { flex: ValueConstants.one, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xxl },
+  centre: { flex: Numbers.one, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xxl },
   tile: {
     width: campaignSizes.splashTile,
     height: campaignSizes.splashTile,
