@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { isString } from '@core/guards/type-guards';
 import { Image } from 'expo-image';
-import type { ImageStyle, StyleProp } from 'react-native';
+import { StyleSheet, View, type ImageStyle, type StyleProp } from 'react-native';
 import { RecipePlaceholder } from '@presentation/base/widgets/media/recipe-placeholder';
 import { ValueConstants } from '@core/constants';
+import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { durations } from '@presentation/base/theme';
 import { toContentPosition } from '@presentation/base/widgets/media/to-content-position';
 import type { FocalPoint } from '@domain/recipes/media/focal-point';
+
+/** Marks the shimmer behind a photo that has not arrived. */
+export const RECIPE_IMAGE_SHIMMER_TEST_ID = 'recipe-image-shimmer';
 
 export interface RecipeImageProps {
   /** Remote recipe / media URI. Empty, missing, or failed shows the placeholder. */
@@ -24,6 +28,8 @@ export interface RecipeImageProps {
   placeholderCompact?: boolean;
   /** Where the dish sits in the photo; the crop centres on it. Absent crops centred. */
   focus?: FocalPoint | undefined;
+  /** Shimmer behind the photo until it arrives; for a photo that fills its parent. */
+  hasLoadingShimmer?: boolean;
 }
 
 /**
@@ -46,6 +52,8 @@ export interface RecipeImageProps {
  * - **Every photo is described or deliberately silent.** A blind user heard
  *   "image" on card after card, or nothing at all. A label makes the photo an
  *   `image` the screen reader names; `null` hides it, so a card is read once.
+ * - **A photo on its way shimmers** where the caller asks for it: the web hero
+ *   showed names over plain dark boxes for seconds on a slow connection.
  * - **`transition` is deliberately short.** It hides the decode step; long
  *   enough to read as a fade, short enough not to feel like a delay.
  */
@@ -56,9 +64,11 @@ export const RecipeImage = ({
   placeholderLabel,
   placeholderCompact,
   focus,
+  hasLoadingShimmer = false,
 }: RecipeImageProps): React.JSX.Element => {
   // Rows are recycled, so a failure belongs to the uri that failed, not to the row.
   const [failedUri, setFailedUri] = useState<string | null>(null);
+  const [loadedUri, setLoadedUri] = useState<string | null>(null);
   const hasFailed = failedUri !== null && failedUri === uri;
 
   const hasImage = isString(uri) && uri.trim().length > ValueConstants.zero;
@@ -67,7 +77,7 @@ export const RecipeImage = ({
     return <RecipePlaceholder label={placeholderLabel} compact={placeholderCompact} />;
   }
 
-  return (
+  const photo = (
     <Image
       source={{ uri }}
       style={style}
@@ -79,7 +89,20 @@ export const RecipeImage = ({
       cachePolicy="memory-disk"
       transition={durations.imageFade}
       recyclingKey={uri}
+      {...(hasLoadingShimmer ? { onLoad: () => setLoadedUri(uri) } : {})}
       onError={() => setFailedUri(uri)}
     />
+  );
+  if (!hasLoadingShimmer) return photo;
+
+  return (
+    <>
+      {loadedUri === uri ? null : (
+        <View style={StyleSheet.absoluteFill} testID={RECIPE_IMAGE_SHIMMER_TEST_ID}>
+          <SkeletonLoader width="100%" height="100%" borderRadius={ValueConstants.zero} />
+        </View>
+      )}
+      {photo}
+    </>
   );
 };
