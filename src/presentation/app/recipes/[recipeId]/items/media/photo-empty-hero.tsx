@@ -60,8 +60,8 @@ export const PhotoEmptyHero = ({ variant, onAddFirst, disabled, overlap }: Photo
 const styles = StyleSheet.create({
   anchor: {
     position: 'absolute',
-    left: spacing.lg,
-    right: spacing.lg,
+    start: spacing.lg,
+    end: spacing.lg,
     alignItems: 'center',
   },
   button: {

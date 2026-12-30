@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   badgeSlot: {
     position: 'absolute',
     bottom: iconSizes.lg - spacing.xxs,
-    left: iconSizes.lg - spacing.xxs,
+    start: iconSizes.lg - spacing.xxs,
     width: iconSizes.lg + iconSizes.lg,
     alignItems: 'flex-start',
   },
@@ -142,8 +142,8 @@ const styles = StyleSheet.create({
   },
   underline: {
     position: 'absolute',
-    left: spacing.xs,
-    right: spacing.xs,
+    start: spacing.xs,
+    end: spacing.xs,
     bottom: -borderWidths.hairline,
     height: borderWidths.medium,
     borderRadius: radii.round,

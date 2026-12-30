@@ -1,4 +1,5 @@
-import { ALL_LOCALE_LIST, DEFAULT_LOCALE, SUPPORTED_LOCALE_LIST, isPreviewLocale, toSupportedLocale } from '@application/i18n/supported-locales';
+import { isRightToLeft } from '@application/i18n/is-right-to-left';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALE_LIST, toSupportedLocale } from '@application/i18n/supported-locales';
 
 describe('toSupportedLocale', () => {
   it.each([
@@ -21,13 +22,14 @@ describe('toSupportedLocale', () => {
   });
 });
 
-describe('isPreviewLocale', () => {
-  it('is true for every language listed after the selectable ones, and for no selectable one', () => {
-    const selectable = SUPPORTED_LOCALE_LIST;
-    const previews = ALL_LOCALE_LIST.filter((l) => !selectable.includes(l));
+describe('the languages the app offers', () => {
+  // The picker listed Arabic, Hindi, Chinese, Japanese and Korean as "coming soon" (owner, 2026-12-30).
+  it('offers all fourteen, and a phone set to one opens in it', () => {
+    expect(SUPPORTED_LOCALE_LIST).toHaveLength(14);
+    expect(['ar-EG', 'hi-IN', 'zh-Hans-CN', 'ja-JP', 'ko-KR'].map(toSupportedLocale)).toEqual(['ar', 'hi', 'zh', 'ja', 'ko']);
+  });
 
-    expect(previews.every(isPreviewLocale)).toBe(true);
-    expect(selectable.some(isPreviewLocale)).toBe(false);
-    expect(isPreviewLocale('klingon')).toBe(false);
+  it('mirrors the layout for Arabic alone', () => {
+    expect(SUPPORTED_LOCALE_LIST.filter(isRightToLeft)).toEqual(['ar']);
   });
 });

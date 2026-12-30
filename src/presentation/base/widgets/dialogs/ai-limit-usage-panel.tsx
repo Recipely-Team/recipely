@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   panel: { marginTop: spacing.lg, padding: spacing.md, borderRadius: radii.lg, borderWidth: borderWidths.thin, gap: spacing.sm, alignSelf: 'stretch' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   label: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  value: { flexShrink: ValueConstants.one, textAlign: 'right' },
+  value: { flexShrink: ValueConstants.one, textAlign: 'end' },
   // A bar is a shape, not a text box: a pinned height is right here.
   track: { height: controlSizes.progressBar, borderRadius: radii.xs, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: radii.xs },

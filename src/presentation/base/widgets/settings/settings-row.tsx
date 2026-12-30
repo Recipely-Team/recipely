@@ -2,6 +2,7 @@ import { type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, controlSizes, iconSizes, opacities } from '@presentation/base/theme';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -55,7 +56,7 @@ export const SettingsRow = ({
       </ThemedText>
       {rightElement}
       {isChevronVisible && !rightElement ? (
-        <Ionicons name="chevron-forward" size={iconSizes.lg} color={colors.textMuted} />
+        <DirectionalIcon name="chevron-forward" size={iconSizes.lg} color={colors.textMuted} />
       ) : null}
     </Pressable>
   );
@@ -70,6 +71,6 @@ const styles = StyleSheet.create({
   },
   label: {
     flex: ValueConstants.one,
-    marginLeft: spacing.md,
+    marginStart: spacing.md,
   },
 });

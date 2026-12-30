@@ -175,8 +175,8 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
   },
   sheet: {
-    borderTopLeftRadius: radii.xl,
-    borderTopRightRadius: radii.xl,
+    borderTopStartRadius: radii.xl,
+    borderTopEndRadius: radii.xl,
     maxHeight: '78%',
     overflow: 'hidden',
   },

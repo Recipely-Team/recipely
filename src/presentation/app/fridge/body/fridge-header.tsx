@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   column: { gap: spacing.sm, width: '100%', maxWidth: WEB_CONTENT_MAX_WIDTH.fridge, alignSelf: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   title: { flex: ValueConstants.one, textAlign: 'center' },
-  counter: { minWidth: controlSizes.iconBtn, textAlign: 'right' },
+  counter: { minWidth: controlSizes.iconBtn, textAlign: 'end' },
   progress: { flexDirection: 'row', gap: spacing.xs },
   segment: { flex: ValueConstants.one, height: fridgeSizes.progressSegment, borderRadius: radii.xs },
 });

@@ -68,8 +68,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.xl,
     borderWidth: borderWidths.hairline,
     paddingVertical: spacing.md,
-    paddingRight: spacing.md,
-    paddingLeft: spacing.lg,
+    paddingEnd: spacing.md,
+    paddingStart: spacing.lg,
   },
   disc: {
     width: diarySizes.waterDisc,

@@ -81,6 +81,6 @@ const styles = StyleSheet.create({
   seal: {
     position: 'absolute',
     top: spacing.sm,
-    right: spacing.sm,
+    end: spacing.sm,
   },
 });

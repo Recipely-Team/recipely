@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   cameraBtn: {
     position: 'absolute',
     bottom: -spacing.xxs,
-    right: -spacing.xxs,
+    end: -spacing.xxs,
     width: CAMERA_BTN,
     height: CAMERA_BTN,
     borderRadius: CAMERA_BTN / ValueConstants.two,

@@ -24,7 +24,7 @@ export const EatenBadge = (): React.JSX.Element => {
 const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
-    right: -borderWidths.medium,
+    end: -borderWidths.medium,
     bottom: -borderWidths.medium,
     width: mealPlanSizes.eatenBadge,
     height: mealPlanSizes.eatenBadge,

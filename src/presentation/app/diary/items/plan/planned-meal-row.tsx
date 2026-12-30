@@ -88,7 +88,7 @@ export const PlannedMealRow = ({ entry, onOpen, onStep, onOptions, first }: Plan
 };
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm, paddingLeft: spacing.lg, paddingRight: spacing.xs },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm, paddingStart: spacing.lg, paddingEnd: spacing.xs },
   open: { borderRadius: mealPlanSizes.plannedThumbRadius },
   body: { flex: ValueConstants.one, gap: spacing.xs },
   eatenLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radii.round,
     borderWidth: borderWidths.thin,
-    marginLeft: 'auto',
+    marginStart: 'auto',
   },
   allLabel: {
     fontWeight: fontWeights.bold,

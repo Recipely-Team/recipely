@@ -140,8 +140,8 @@ export const ActiveTimersBar = (): React.JSX.Element | null => {
 const styles = StyleSheet.create({
   bar: {
     position: 'absolute',
-    left: spacing.md,
-    right: spacing.md,
+    start: spacing.md,
+    end: spacing.md,
     zIndex: zIndices.timersBar,
   },
   barInner: {

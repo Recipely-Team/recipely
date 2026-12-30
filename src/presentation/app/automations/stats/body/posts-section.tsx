@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   card: { padding: spacing.lg, gap: spacing.sm, borderRadius: radii.xl, borderWidth: borderWidths.hairline },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, paddingTop: spacing.sm },
   grow: { flex: ValueConstants.one },
-  right: { textAlign: 'right' },
+  right: { textAlign: 'end' },
   caps: { letterSpacing: letterSpacings.wide },
   chevronSpace: { width: spacing.lg2 },
   more: { alignSelf: 'center', minHeight: controlSizes.iconBtn, paddingHorizontal: spacing.lg, borderRadius: radii.round, borderWidth: borderWidths.hairline, justifyContent: 'center', marginTop: spacing.sm },

@@ -712,7 +712,6 @@ export const tr: TranslationsType = {
       'royal-purple': 'Kraliyet Moru',
     },
     language: 'Dil',
-    languageComingSoon: 'Yakında',
     account: 'Hesap',
     signOut: 'Çıkış yap',
     signedOut: "Çıkış yapıldı",

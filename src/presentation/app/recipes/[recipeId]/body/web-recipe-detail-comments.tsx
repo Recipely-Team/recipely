@@ -2,7 +2,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';
 import { COMMENT_MAX_LENGTH } from '@presentation/app/recipes/[recipeId]/model/comments/comment-limits';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { CommentCard } from '@presentation/app/recipes/[recipeId]/items/comment-card';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -83,7 +83,7 @@ export const WebRecipeDetailComments = ({
             { backgroundColor: colors.primary, opacity: pressed || isSubmitDisabled ? opacities.disabledFaint : opacities.full },
           ]}
         >
-          <Ionicons name="send" size={iconSizes.md} color={colors.onOverlay} />
+          <DirectionalIcon name="send" size={iconSizes.md} color={colors.onOverlay} />
         </Pressable>
       </View>
 

@@ -23,6 +23,7 @@ import { OnboardingDots } from '@presentation/app/onboarding/items/onboarding-do
 import { OnboardingActions } from '@presentation/app/onboarding/items/onboarding-actions';
 import type { OnboardingSlide as OnboardingSlideModel } from '@presentation/app/onboarding/model/onboarding-slide';
 import type { UseOnboardingResult } from '@presentation/app/onboarding/model/use-onboarding-result';
+import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
 import { SiteMetadata } from '@presentation/base/constants/site-metadata';
 
 const LOGO_SIZE = 26;
@@ -87,6 +88,7 @@ export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): Re
 
       <View style={styles.carousel} onLayout={onLayout}>
         {width > ValueConstants.zero ? (
+          <LayoutDirection isRightToLeft={false} style={styles.carousel}>
           <ScrollView
             ref={scrollRef}
             horizontal
@@ -106,6 +108,7 @@ export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): Re
               />
             ))}
           </ScrollView>
+          </LayoutDirection>
         ) : null}
       </View>
 
@@ -128,8 +131,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingLeft: spacing.lg2,
-    paddingRight: spacing.sm,
+    paddingStart: spacing.lg2,
+    paddingEnd: spacing.sm,
     paddingBottom: spacing.sm2,
   },
   brand: {

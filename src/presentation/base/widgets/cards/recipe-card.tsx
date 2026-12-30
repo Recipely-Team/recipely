@@ -205,20 +205,20 @@ const styles = StyleSheet.create({
   coverOverlay: {
     position: 'absolute',
     top: ValueConstants.zero,
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     aspectRatio: aspectRatios.heroWide,
   },
   coverCorner: {
     position: 'absolute',
-    right: spacing.sm2,
+    end: spacing.sm2,
     bottom: spacing.sm2,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs2,
   },
   cornerCreated: {
-    right: spacing.sm,
+    end: spacing.sm,
     bottom: spacing.sm,
   },
   info: {

@@ -153,10 +153,10 @@ export const AssistantSheet = ({
 const styles = StyleSheet.create({
   sheet: {
     position: 'absolute',
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
-    borderTopLeftRadius: radii.xxl,
-    borderTopRightRadius: radii.xxl,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
+    borderTopStartRadius: radii.xxl,
+    borderTopEndRadius: radii.xxl,
     borderTopWidth: borderWidths.hairline,
   },
   grabberRow: { paddingVertical: spacing.sm, alignItems: 'center' },

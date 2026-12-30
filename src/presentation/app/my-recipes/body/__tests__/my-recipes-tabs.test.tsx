@@ -114,9 +114,10 @@ describe('MyRecipesTabs', () => {
 
     // Android resolved `left: '100%'` against the tab COLUMN, so every count sat over
     // the next tab (Saved's 7 above Liked, Drafts' count off-screen). Numbers only.
-    expect(typeof style.left).toBe('number');
+    expect(typeof style.start).toBe('number');
     expect(typeof style.bottom).toBe('number');
     // The earlier bug: an anchor on the right edge pins the far side and widens inward.
+    expect(style.end).toBeUndefined();
     expect(style.right).toBeUndefined();
   });
 });

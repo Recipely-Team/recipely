@@ -5,7 +5,7 @@ import { StoreStatus } from '@application/store/store-status';
 import { StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { LinearGradient } from 'expo-linear-gradient';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { type Href, useLocalSearchParams, useRouter } from 'expo-router';
 import { resolveRedirect } from '@presentation/navigation/resolve-redirect';
 import { useGoBackOrHome } from '@presentation/base/hooks/navigation/use-go-back-or-home';
@@ -61,7 +61,7 @@ export const VerifyCodeScreen = (): React.JSX.Element => {
             accessibilityRole="button"
             accessibilityLabel={t.verify.changeEmail}
           >
-            <Ionicons name="chevron-back" size={iconSizes.xl} color={colors.onOverlay} />
+            <DirectionalIcon name="chevron-back" size={iconSizes.xl} color={colors.onOverlay} />
           </Pressable>
           <VerifyHero isLandscapeShell={false} email={email} isLinkMode={isLinkMode} />
         </>
@@ -77,16 +77,16 @@ const styles = StyleSheet.create({
   gradient: {
     position: 'absolute',
     top: ValueConstants.zero,
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     height: mediaSizes.heroImageHeight,
-    borderBottomLeftRadius: radii.xxxl,
-    borderBottomRightRadius: radii.xxxl,
+    borderBottomStartRadius: radii.xxxl,
+    borderBottomEndRadius: radii.xxxl,
   },
   backBtn: {
     position: 'absolute',
     top: spacing.xxxl,
-    left: spacing.lg,
+    start: spacing.lg,
     width: controlSizes.iconBtn,
     height: controlSizes.iconBtn,
     borderRadius: radii.round,

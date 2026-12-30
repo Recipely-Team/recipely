@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useRouter } from 'expo-router';
 import { useStore } from 'zustand';
 import { ValueConstants } from '@core/constants';
@@ -62,7 +63,7 @@ export const HouseholdStrip = ({ of }: HouseholdStripProps): React.JSX.Element |
           </SizedText>
         ) : null}
       </View>
-      <Ionicons name="chevron-forward" size={iconSizes.lg} color={colors.textMuted} />
+      <DirectionalIcon name="chevron-forward" size={iconSizes.lg} color={colors.textMuted} />
     </Pressable>
   );
 };

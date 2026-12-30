@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { type LayoutChangeEvent, type GestureResponderEvent, StyleSheet, View } from 'react-native';
 import Svg, { Line, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
 import { ValueConstants } from '@core/constants';
 import type { FunnelDay } from '@domain/instagram/stats/funnel-day';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -46,6 +47,7 @@ export const DailyChart = ({ days, wide }: DailyChartProps): React.JSX.Element =
         {copy.chart}
       </SizedText>
       <ChartLegend />
+      <LayoutDirection isRightToLeft={false}>
       <View
         onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)}
         style={{ height }}
@@ -111,6 +113,7 @@ export const DailyChart = ({ days, wide }: DailyChartProps): React.JSX.Element =
           </View>
         ) : null}
       </View>
+      </LayoutDirection>
     </View>
   );
 };

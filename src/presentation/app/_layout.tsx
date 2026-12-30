@@ -24,6 +24,9 @@ import { SaveToSheet } from '@presentation/base/widgets/collections/save-to-shee
 import { SplashOverlay } from '@presentation/base/widgets/loading/splash-overlay';
 import { AppUpdateHost } from '@presentation/base/widgets/app-update/app-update-host';
 import { LaunchCampaignHost } from '@presentation/base/widgets/launch-campaign/launch-campaign-host';
+import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
+import { useIsRightToLeft } from '@presentation/i18n/use-is-right-to-left';
+import { useDocumentLanguage } from '@presentation/base/widgets/direction/use-document-language';
 import { WebHeader } from '@presentation/base/widgets/web-header/web-header';
 import { RootTabBar } from '@presentation/base/widgets/navigation/root-tab-bar';
 import { AlarmScreen } from '@presentation/navigation/alarm-screen';
@@ -120,11 +123,13 @@ const RootEffects = (): null => {
   usePushNotificationTap();
   usePortraitByDefault();
   useWindowBackground(colors.background);
+  useDocumentLanguage();
   return null;
 };
 
 const RootStack = (): React.JSX.Element => {
   const { scheme, colors } = useTheme();
+  const isRightToLeft = useIsRightToLeft();
 
   const reactNavTheme = useMemo(() => navigationTheme(scheme, colors), [scheme, colors]);
   // Stable unless the theme changes: a new object here re-derives every screen's options.
@@ -146,7 +151,7 @@ const RootStack = (): React.JSX.Element => {
           running. Without a painted container the strip it vacated shows
           whatever is behind the app for the length of that animation —
           black on Android. `useWindowBackground` is the floor under this. */}
-      <View style={[styles.root, { backgroundColor: colors.background }]}>
+      <LayoutDirection isRightToLeft={isRightToLeft} style={[styles.root, { backgroundColor: colors.background }]}>
       {/* BEFORE the Stack, and that is the whole of it. helmet resolves a
           title by taking the LAST instance pushed, and instances are pushed
           during render — so a screen inside the Stack renders first and the
@@ -217,7 +222,7 @@ const RootStack = (): React.JSX.Element => {
       <SplashOverlay />
       <AppUpdateHost />
       <StatusBar style="auto" />
-      </View>
+      </LayoutDirection>
     </ThemeProvider>
   );
 };

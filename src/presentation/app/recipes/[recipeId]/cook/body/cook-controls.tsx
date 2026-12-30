@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
@@ -38,7 +38,7 @@ export const CookControls = ({ isFirst, isLast, onPrevious, onNext }: CookContro
           },
         ]}
       >
-        <Ionicons name="chevron-back" size={iconSizes.lg} color={colors.text} />
+        <DirectionalIcon name="chevron-back" size={iconSizes.lg} color={colors.text} />
         <ThemedText variant="body" style={[styles.label, { color: colors.text }]}>
           {t.cookMode.previous}
         </ThemedText>
@@ -58,7 +58,7 @@ export const CookControls = ({ isFirst, isLast, onPrevious, onNext }: CookContro
         >
           {nextLabel}
         </ThemedText>
-        <Ionicons name={isLast ? 'checkmark' : 'chevron-forward'} size={iconSizes.lg} color={isLast ? colors.onSuccess : colors.primaryText} />
+        <DirectionalIcon name={isLast ? 'checkmark' : 'chevron-forward'} size={iconSizes.lg} color={isLast ? colors.onSuccess : colors.primaryText} />
       </Pressable>
     </View>
   );

@@ -3322,3 +3322,24 @@ when the component also renders on the web.**
 **Root cause:** `groceryKey` stripped accents and lower-cased, but the dotless "ı" is a letter of its own, not an "i" with a mark, so it stayed and never met the ASCII keyword. `foldForMatch` and `normalizeScreenLabel` already knew this; the third fold did not.
 
 *Guard:* `classify-grocery.turkish.test.ts`. **Rule: a new text fold is tested with "ı" and "İ", not only with ü, ö, ç, ğ and ş.**
+
+## Languages that were translated and could not be chosen (2026-12-30)
+
+**The language list showed Arabic, Hindi, Chinese, Japanese and Korean as "coming soon", four of them as
+bare codes ("ar", "hi").** The catalogues were complete; a separate "preview" list held them back until
+someone checked how they looked, and nothing made that check happen. Arabic also had no mirrored layout.
+The server kept its own shorter list, so errors, cuisines and categories would have stayed English.
+
+*Guard:* there is one list (`LocaleConstants`), `supported-locales.test.ts` pins all fourteen, and
+`LANGUAGE_NAMES` names each. `check:structure` rule BJ blocks sides and arrows that do not mirror. The server
+answers in `RECIPE_LOCALES`, and a cuisine or category without a name in one of them does not compile.
+
+## The last word of a Hindi label was missing on Android (2026-12-30)
+
+**"Add to diary" read "to diary" and "30 minutes" read "30", on Android 15 and later only.** Those versions
+break lines by the drawn ink; React Native measures by the counted width, and Devanagari letters reach past it.
+The label was a pixel short, so its last word wrapped out of the box. The web and the tests never showed it.
+
+*Guard:* `overhang-room.test.ts`; every text goes through `ReadableText` (rule BF). **Rule: a new script is
+tried on a real Android build, on labels sized to their own text, not only in the browser.**
+

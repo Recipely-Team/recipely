@@ -51,20 +51,16 @@ describe('useAssistantSettingsActions', () => {
     expect(spies.onSetLanguage).toHaveBeenCalledWith('tr');
   });
 
-  // Arabic has a complete catalogue but is deliberately not offered — the app
-  // has no RTL layout, so selecting it leaves the interface harder to read
-  // than before. Only the offered list knows that.
-  it('refuses a locale the app carries but does not offer', async () => {
+  // Arabic was carried but refused until its layout existed (2026-12-30).
+  it('switches to Arabic, by code or by its own name', async () => {
     const { registry, spies } = harness();
 
     await act(async () => {
-      await expect(registry.run(AssistantAction.SetPreference, 'language=ar')).resolves.toMatchObject({
-        ok: false,
-        error: 'unknown_language',
-      });
+      await expect(registry.run(AssistantAction.SetPreference, 'language=ar')).resolves.toMatchObject({ ok: true });
+      await expect(registry.run(AssistantAction.SetPreference, 'language=العربية')).resolves.toMatchObject({ ok: true });
     });
 
-    expect(spies.onSetLanguage).not.toHaveBeenCalled();
+    expect(spies.onSetLanguage.mock.calls).toEqual([['ar'], ['ar']]);
   });
 
   it('refuses a locale that does not exist at all', async () => {

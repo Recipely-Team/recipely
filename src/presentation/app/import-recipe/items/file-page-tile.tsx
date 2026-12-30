@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   },
   number: {
     position: 'absolute',
-    left: spacing.xs2,
+    start: spacing.xs2,
     top: spacing.xs2,
     minWidth: NUMBER_CHIP,
     height: NUMBER_CHIP,
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   },
   removeTarget: {
     position: 'absolute',
-    right: REMOVE_OVERHANG,
+    end: REMOVE_OVERHANG,
     top: REMOVE_OVERHANG,
     width: controlSizes.touchTarget,
     height: controlSizes.touchTarget,

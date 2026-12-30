@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ALL_LOCALE_LIST, isPreviewLocale } from '@application/i18n/supported-locales';
+import { SUPPORTED_LOCALE_LIST } from '@application/i18n/supported-locales';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { LANGUAGE_NAMES } from '@presentation/base/widgets/settings/language-names';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
-import { spacing, radii, fontWeights, iconSizes, controlSizes, opacities } from '@presentation/base/theme';
+import { spacing, radii, fontWeights, iconSizes, controlSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 
 export interface LanguageSelectorProps {
@@ -50,36 +50,21 @@ export const LanguageSelector = ({ value, onChange }: LanguageSelectorProps): Re
 
       <BottomSheet visible={isOpen} title={t.settings.language} onClose={() => setOpen(false)}>
         <ScrollView contentContainerStyle={styles.list}>
-          {ALL_LOCALE_LIST.map((locale) => {
+          {SUPPORTED_LOCALE_LIST.map((locale) => {
             const isActive = locale === value;
-            // Translated but unverified: shown, not selectable.
-            const isPreview = isPreviewLocale(locale);
             return (
               <Pressable
                 key={locale}
                 onPress={() => select(locale)}
-                disabled={isPreview}
-                style={[
-                  styles.row,
-                  isActive ? { backgroundColor: colors.chipBackground } : null,
-                  isPreview ? styles.previewRow : null,
-                ]}
+                style={[styles.row, isActive ? { backgroundColor: colors.chipBackground } : null]}
                 accessibilityRole="button"
-                accessibilityState={{ selected: isActive, disabled: isPreview }}
+                accessibilityState={{ selected: isActive }}
                 accessibilityLabel={LANGUAGE_NAMES[locale] ?? locale}
               >
                 <ThemedText variant="body" style={isActive ? styles.activeLabel : undefined}>
                   {LANGUAGE_NAMES[locale] ?? locale}
                 </ThemedText>
-                {isPreview ? (
-                  <View style={[styles.badge, { backgroundColor: colors.chipBackground }]}>
-                    <ThemedText variant="caption" style={[styles.badgeLabel, { color: colors.chipText }]}>
-                      {t.settings.languageComingSoon}
-                    </ThemedText>
-                  </View>
-                ) : isActive ? (
-                  <Ionicons name="checkmark" size={iconSizes.lg} color={colors.primary} />
-                ) : null}
+                {isActive ? <Ionicons name="checkmark" size={iconSizes.lg} color={colors.primary} /> : null}
               </Pressable>
             );
           })}
@@ -115,16 +100,5 @@ const styles = StyleSheet.create({
   },
   activeLabel: {
     fontWeight: fontWeights.bold,
-  },
-  previewRow: {
-    opacity: opacities.disabled,
-  },
-  badge: {
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xxs,
-    borderRadius: radii.round,
-  },
-  badgeLabel: {
-    fontWeight: fontWeights.semibold,
   },
 });

@@ -45,8 +45,8 @@ export const ScanSweep = ({ height }: ScanSweepProps): React.JSX.Element => {
 const styles = StyleSheet.create({
   band: {
     position: 'absolute',
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     top: ValueConstants.zero,
   },
 });

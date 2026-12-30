@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, lineHeightFor, iconSizes, decorSizes, controlSizes, borderWidths, opacities } from '@presentation/base/theme';
@@ -72,7 +73,7 @@ export const WebAiBanner = ({ onPress, wide = false }: WebAiBannerProps): React.
             <ThemedText style={[styles.actionLabel, { color: colors.heroButtonText }]}>
               {t.recipes.aiStart}
             </ThemedText>
-            <Ionicons name="arrow-forward" size={iconSizes.md} color={colors.heroButtonText} />
+            <DirectionalIcon name="arrow-forward" size={iconSizes.md} color={colors.heroButtonText} />
           </View>
         </View>
       </LinearGradient>
@@ -107,7 +108,7 @@ const styles = StyleSheet.create({
   decor: {
     position: 'absolute',
     top: -spacing.xl,
-    right: -spacing.md,
+    end: -spacing.md,
     opacity: opacities.scrimFaint,
   },
   text: {

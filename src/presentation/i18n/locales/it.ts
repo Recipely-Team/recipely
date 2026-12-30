@@ -709,7 +709,6 @@ export const it = {
       'royal-purple': 'Viola reale',
     },
     language: 'Lingua',
-    languageComingSoon: 'Prossimamente',
     account: 'Account',
     signOut: 'Esci',
     signedOut: "Disconnesso",

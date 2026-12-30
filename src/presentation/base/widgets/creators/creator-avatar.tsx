@@ -49,7 +49,7 @@ export const CreatorAvatar = ({ name, photoUrl, platforms, size, markSize, groun
         <View accessible accessibilityRole="image" accessibilityLabel={label} style={styles.marks}>
           {/* Drawn back to front: the second account first, so the primary paints over it. */}
           {[...platforms].reverse().map((platform, index, all) => (
-            <View key={platform} style={index === all.length - ValueConstants.one ? null : { marginRight: overlap }}>
+            <View key={platform} style={index === all.length - ValueConstants.one ? null : { marginEnd: overlap }}>
               <CreatorPlatformMark platform={platform} size={markSize} haloColor={groundColor} />
             </View>
           ))}
@@ -62,7 +62,7 @@ export const CreatorAvatar = ({ name, photoUrl, platforms, size, markSize, groun
 const styles = StyleSheet.create({
   marks: {
     position: 'absolute',
-    right: MARK_OFFSET,
+    end: MARK_OFFSET,
     bottom: MARK_OFFSET,
     flexDirection: 'row',
     zIndex: ValueConstants.one,

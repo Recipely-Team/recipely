@@ -45,12 +45,12 @@ const AssistantBubbleComponent = ({ speaker, text }: AssistantBubbleProps): Reac
           styles.bubble,
           shadows.md,
           isMine
-            ? { backgroundColor: colors.primary, borderBottomRightRadius: radii.xs }
+            ? { backgroundColor: colors.primary, borderBottomEndRadius: radii.xs }
             : {
                 backgroundColor: colors.surface,
                 borderColor: colors.cardBorder,
                 borderWidth: borderWidths.hairline,
-                borderBottomLeftRadius: radii.xs,
+                borderBottomStartRadius: radii.xs,
               },
         ]}
       >

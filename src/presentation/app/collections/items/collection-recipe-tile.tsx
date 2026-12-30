@@ -64,5 +64,5 @@ const styles = StyleSheet.create({
   tile: { gap: spacing.xs },
   photo: { aspectRatio: aspectRatios.cardCoverTall, borderRadius: radii.lg, borderWidth: borderWidths.hairline, overflow: 'hidden' },
   image: { width: '100%', height: '100%' },
-  save: { position: 'absolute', top: spacing.md, right: spacing.md },
+  save: { position: 'absolute', top: spacing.md, end: spacing.md },
 });

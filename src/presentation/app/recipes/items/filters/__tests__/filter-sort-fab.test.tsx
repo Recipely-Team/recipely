@@ -38,7 +38,7 @@ const flattenStyle = (style: unknown): Record<string, unknown> => {
 /** The animated wrapper host node around the label text (the overflow-hidden box). */
 const labelWrapper = (root: RenderResult['root']): Record<string, unknown> => {
   const node = root.findAll(
-    (n) => flattenStyle(n.props['style'])['overflow'] === 'hidden' && 'marginLeft' in flattenStyle(n.props['style']),
+    (n) => flattenStyle(n.props['style'])['overflow'] === 'hidden' && 'marginStart' in flattenStyle(n.props['style']),
   )[0];
   return flattenStyle(node?.props['style']);
 };
@@ -141,8 +141,8 @@ describe('FilterSortFab', () => {
     // collapses; the gap must be gone or it would offset the icon by gap/2.
     expect(rowStyle['justifyContent']).toBe('center');
     expect(rowStyle['gap']).toBeUndefined();
-    // Spacing now lives on the label wrapper's animatable marginLeft instead.
-    expect(labelWrapper(root)['marginLeft']).toBeGreaterThan(0);
+    // Spacing now lives on the label wrapper's animatable marginStart instead.
+    expect(labelWrapper(root)['marginStart']).toBeGreaterThan(0);
   });
 });
 

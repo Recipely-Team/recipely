@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
-import { I18nManager, PanResponder, type GestureResponderHandlers } from 'react-native';
+import { PanResponder, type GestureResponderHandlers } from 'react-native';
 import { ValueConstants } from '@core/constants';
+import { useIsRightToLeft } from '@presentation/i18n/use-is-right-to-left';
 import { swipePageDirection } from '@presentation/base/hooks/interaction/swipe-page-direction';
 
 /**
@@ -16,15 +17,17 @@ import { swipePageDirection } from '@presentation/base/hooks/interaction/swipe-p
 export const useHorizontalSwipe = (
   onPage: (direction: number) => void,
   threshold: number,
-): GestureResponderHandlers =>
-  useMemo(
+): GestureResponderHandlers => {
+  const isRightToLeft = useIsRightToLeft();
+  return useMemo(
     () =>
       PanResponder.create({
         onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > Math.abs(g.dy) && Math.abs(g.dx) > threshold / ValueConstants.two,
         onPanResponderRelease: (_, g) => {
           if (Math.abs(g.dx) <= threshold) return;
-          onPage(swipePageDirection(g.dx, I18nManager.isRTL));
+          onPage(swipePageDirection(g.dx, isRightToLeft));
         },
       }).panHandlers,
-    [onPage, threshold],
+    [onPage, threshold, isRightToLeft],
   );
+};

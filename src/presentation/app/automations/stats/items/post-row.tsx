@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { CharConstants, ValueConstants } from '@core/constants';
 import type { StatsPost } from '@domain/instagram/stats/stats-post';
 import { funnelRate } from '@domain/instagram/stats/funnel-rate';
@@ -73,7 +73,7 @@ export const PostRow = ({ post, wide, onPress }: PostRowProps): React.JSX.Elemen
           </View>
         </>
       )}
-      <Ionicons name="chevron-forward" size={iconSizes.md} color={colors.textMuted} />
+      <DirectionalIcon name="chevron-forward" size={iconSizes.md} color={colors.textMuted} />
     </Pressable>
   );
 };
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, minHeight: StatsMetrics.postRow, paddingVertical: spacing.md, borderTopWidth: StyleSheet.hairlineWidth },
   grow: { flex: ValueConstants.one, minWidth: ValueConstants.zero },
   stack: { gap: spacing.xs },
-  number: { textAlign: 'right', fontVariant: ['tabular-nums'] },
+  number: { textAlign: 'end', fontVariant: ['tabular-nums'] },
   tabular: { fontVariant: ['tabular-nums'] },
   rate: { alignItems: 'flex-end' },
   caps: { letterSpacing: letterSpacings.wide },

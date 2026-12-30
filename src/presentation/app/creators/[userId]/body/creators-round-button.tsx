@@ -1,7 +1,8 @@
 import type { ComponentProps } from 'react';
 import { StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import type Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, iconSizes, opacities, radii } from '@presentation/base/theme';
 
@@ -25,7 +26,7 @@ export const CreatorsRoundButton = ({ icon, label, onPress }: CreatorsRoundButto
         { opacity: pressed ? opacities.pressed : opacities.full },
       ]}
     >
-      <Ionicons name={icon} size={iconSizes.xl} color={colors.text} />
+      <DirectionalIcon name={icon} size={iconSizes.xl} color={colors.text} />
     </Pressable>
   );
 };

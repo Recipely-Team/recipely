@@ -10,6 +10,8 @@
  */
 
 import { act } from 'react-test-renderer';
+import { StyleSheet, TextInput, type TextStyle } from 'react-native';
+import { setLocale } from '@presentation/i18n';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
@@ -31,6 +33,15 @@ describe('ReadableTextInput — the assistant reads what is typed', () => {
   it('registers the typed value', () => {
     const { texts } = mount(<ReadableTextInput value="flour" onChangeText={jest.fn()} />);
     expect(texts()).toContain('flour');
+  });
+
+  it('keeps the text, the value and the style of a field in Arabic', () => {
+    setLocale('ar');
+    const { root, texts } = mount(<ReadableTextInput value="دقيق" style={{ padding: 4 }} />);
+    setLocale('en');
+
+    expect(texts()).toContain('دقيق');
+    expect(StyleSheet.flatten(root.findByType(TextInput).props['style'] as TextStyle)?.padding).toBe(4);
   });
 
   it('reads an uncontrolled field from its default value', () => {

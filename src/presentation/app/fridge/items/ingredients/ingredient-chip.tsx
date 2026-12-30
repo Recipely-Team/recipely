@@ -70,8 +70,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.xs2,
     borderRadius: radii.round,
-    paddingLeft: spacing.md + spacing.xxs,
-    paddingRight: spacing.sm2,
+    paddingStart: spacing.md + spacing.xxs,
+    paddingEnd: spacing.sm2,
   },
   unsure: {
     borderWidth: borderWidths.thin,

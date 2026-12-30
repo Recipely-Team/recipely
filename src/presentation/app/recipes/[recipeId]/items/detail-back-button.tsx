@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useGoBackOrHome } from '@presentation/base/hooks/navigation/use-go-back-or-home';
 import { controlSizes, iconSizes, radii, spacing, zIndices } from '@presentation/base/theme';
@@ -29,7 +29,7 @@ export const DetailBackButton = ({ label, top }: DetailBackButtonProps): React.J
       onPress={goBackOrHome}
       style={[styles.button, { top, backgroundColor: colors.overlayLight }]}
     >
-      <Ionicons name="chevron-back" size={iconSizes.xxl} color={colors.onOverlay} />
+      <DirectionalIcon name="chevron-back" size={iconSizes.xxl} color={colors.onOverlay} />
     </Pressable>
   );
 };
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
   // Pinned: a circle, not a text box.
   button: {
     position: 'absolute',
-    left: spacing.lg,
+    start: spacing.lg,
     width: controlSizes.floatingBtn,
     height: controlSizes.floatingBtn,
     borderRadius: radii.round,

@@ -62,11 +62,11 @@ const styles = StyleSheet.create({
   gradient: {
     position: 'absolute',
     top: ValueConstants.zero,
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     height: '40%',
-    borderBottomLeftRadius: radii.xxxl,
-    borderBottomRightRadius: radii.xxxl,
+    borderBottomStartRadius: radii.xxxl,
+    borderBottomEndRadius: radii.xxxl,
   },
   card: {
     marginTop: '10%',

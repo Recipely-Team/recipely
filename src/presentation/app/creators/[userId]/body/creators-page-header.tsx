@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ValueConstants } from '@core/constants';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -45,7 +45,7 @@ export const CreatorsPageHeader = ({ onBack, backLabel, trailing }: CreatorsPage
             accessibilityLabel={label}
             style={({ pressed }) => [styles.backLink, { opacity: pressed ? opacities.pressed : opacities.full }]}
           >
-            <Ionicons name="chevron-back" size={iconSizes.md} color={colors.textMuted} />
+            <DirectionalIcon name="chevron-back" size={iconSizes.md} color={colors.textMuted} />
             <SizedText size={fontSizes.medium} weight={fontWeights.semibold} color={colors.textMuted}>
               {label}
             </SizedText>

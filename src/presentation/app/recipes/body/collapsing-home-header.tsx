@@ -117,8 +117,8 @@ const styles = StyleSheet.create({
   band: {
     // top is set inline from insets: absolute children ignore the SafeAreaView padding.
     position: 'absolute',
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     height: layoutSizes.homeHeaderMax,
     zIndex: zIndices.stickyHeader,
   },

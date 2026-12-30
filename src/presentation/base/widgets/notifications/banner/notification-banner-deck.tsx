@@ -33,8 +33,8 @@ export const NotificationBannerDeck = ({ banners, isStackHovered, onDismiss, onO
             styles.edge,
             shadows.sm,
             {
-              left: spacing.md * (i + ValueConstants.one),
-              right: spacing.md * (i + ValueConstants.one),
+              start: spacing.md * (i + ValueConstants.one),
+              end: spacing.md * (i + ValueConstants.one),
               bottom: spacing.sm * (behind.length - i - ValueConstants.one),
               backgroundColor: colors.surface,
               borderColor: colors.border,
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     height: spacing.sm * ValueConstants.two,
     borderWidth: borderWidths.hairline,
-    borderBottomLeftRadius: radii.lg,
-    borderBottomRightRadius: radii.lg,
+    borderBottomStartRadius: radii.lg,
+    borderBottomEndRadius: radii.lg,
   },
 });

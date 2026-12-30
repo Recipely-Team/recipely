@@ -4,7 +4,7 @@ import { StoreStatus } from '@application/store/store-status';
 import { StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { LinearGradient } from 'expo-linear-gradient';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { type Href, useLocalSearchParams, useRouter } from 'expo-router';
 import { resolveRedirect } from '@presentation/navigation/resolve-redirect';
 import { useGoBackOrHome } from '@presentation/base/hooks/navigation/use-go-back-or-home';
@@ -53,7 +53,7 @@ export const RegisterScreen = (): React.JSX.Element => {
             onPress={goBack}
             style={[styles.backButton, { backgroundColor: colors.gradientSurface, borderColor: colors.gradientBorder }]}
           >
-            <Ionicons name="chevron-back" size={iconSizes.xl} color={colors.onOverlay} />
+            <DirectionalIcon name="chevron-back" size={iconSizes.xl} color={colors.onOverlay} />
           </Pressable>
           <RegisterHero isLandscapeShell={false} />
         </>
@@ -69,16 +69,16 @@ const styles = StyleSheet.create({
   gradient: {
     position: 'absolute',
     top: ValueConstants.zero,
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     height: decorSizes.gradientHeight,
-    borderBottomLeftRadius: radii.xxxl,
-    borderBottomRightRadius: radii.xxxl,
+    borderBottomStartRadius: radii.xxxl,
+    borderBottomEndRadius: radii.xxxl,
   },
   backButton: {
     position: 'absolute',
     top: controlSizes.tabBar,
-    left: spacing.lg,
+    start: spacing.lg,
     width: controlSizes.iconBtn,
     height: controlSizes.iconBtn,
     borderRadius: radii.round,

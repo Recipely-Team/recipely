@@ -224,6 +224,6 @@ const styles = StyleSheet.create({
   },
   rowSeparator: {
     height: StyleSheet.hairlineWidth,
-    marginLeft: controlSizes.searchBar + spacing.sm2,
+    marginStart: controlSizes.searchBar + spacing.sm2,
   },
 });

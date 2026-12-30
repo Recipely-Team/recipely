@@ -33,7 +33,7 @@ export const UpdateBadge = ({ markSize, reason }: UpdateBadgeProps): React.JSX.E
         {
           width: size,
           height: size,
-          right: size * OFFSET_SHARE,
+          end: size * OFFSET_SHARE,
           bottom: size * OFFSET_SHARE,
           backgroundColor: isBlocked ? colors.danger : colors.primary,
           borderColor: colors.background,

@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ValueConstants } from '@core/constants';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -37,7 +37,7 @@ export const ProfileChefRow = (): React.JSX.Element => {
           {t.chef.rowSubtitle}
         </SizedText>
       </View>
-      <Ionicons name="chevron-forward" size={iconSizes.md} color={colors.textMuted} />
+      <DirectionalIcon name="chevron-forward" size={iconSizes.md} color={colors.textMuted} />
     </Pressable>
   );
 };

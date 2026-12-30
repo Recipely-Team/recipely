@@ -43,6 +43,6 @@ const styles = StyleSheet.create({
   card: { borderRadius: radii.lg, borderWidth: borderWidths.hairline, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, gap: spacing.xs },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   headerText: { flex: ValueConstants.one, gap: spacing.xxs },
-  indented: { marginLeft: AVATAR_SIZE + spacing.sm },
+  indented: { marginStart: AVATAR_SIZE + spacing.sm },
   footer: { minHeight: targetSizes.min },
 });

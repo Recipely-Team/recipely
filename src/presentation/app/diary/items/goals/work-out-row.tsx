@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -33,7 +34,7 @@ export const WorkOutRow = ({ onPress }: WorkOutRowProps): React.JSX.Element => {
           {strings.hint}
         </SizedText>
       </View>
-      <Ionicons name="chevron-forward" size={iconSizes.lg} color={colors.textMuted} />
+      <DirectionalIcon name="chevron-forward" size={iconSizes.lg} color={colors.textMuted} />
     </Pressable>
   );
 };

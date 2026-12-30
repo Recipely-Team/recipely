@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   errorRow: {
-    marginLeft: controlSizes.iconBtn + spacing.md,
+    marginStart: controlSizes.iconBtn + spacing.md,
   },
   iconBadge: {
     width: controlSizes.iconBtn,
@@ -71,6 +71,6 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.semibold,
   },
   control: {
-    marginLeft: 'auto',
+    marginStart: 'auto',
   },
 });

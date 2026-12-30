@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
+import { ScrollView, StyleSheet, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
 import { PhotoThumb } from '@presentation/app/recipes/[recipeId]/items/photo-strip/photo-thumb';
 import { PhotoAddTile } from '@presentation/app/recipes/[recipeId]/items/photo-strip/photo-add-tile';
 import { PhotoViewerVariant, type PhotoViewerVariantType } from '@presentation/app/recipes/[recipeId]/model/photos/photo-viewer-variant';
 import type { GalleryOwnerControls } from '@presentation/app/recipes/[recipeId]/model/gallery-owner-controls';
 import { borderWidths, spacing } from '@presentation/base/theme';
+import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
 import { ValueConstants } from '@core/constants';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { photoKey } from '@presentation/app/recipes/[recipeId]/model/photos/photo-key';
@@ -40,7 +41,7 @@ export const PhotoThumbStrip = ({ media, current, thumbWidth, variant, onSelect,
   const onLayout = (event: LayoutChangeEvent): void => setViewport(event.nativeEvent.layout.width);
 
   return (
-    <View style={[styles.row, variant === PhotoViewerVariant.Bleed ? styles.bleed : null]}>
+    <LayoutDirection isRightToLeft={false} style={[styles.row, variant === PhotoViewerVariant.Bleed ? styles.bleed : null]}>
       <ScrollView
         ref={scrollRef}
         horizontal
@@ -67,7 +68,7 @@ export const PhotoThumbStrip = ({ media, current, thumbWidth, variant, onSelect,
       {owner !== undefined ? (
         <PhotoAddTile thumbWidth={thumbWidth} disabled={owner.isBusy} onPress={owner.onAdd} />
       ) : null}
-    </View>
+    </LayoutDirection>
   );
 };
 

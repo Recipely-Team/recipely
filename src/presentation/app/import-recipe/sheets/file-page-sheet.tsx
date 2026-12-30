@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
 import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -72,7 +73,7 @@ export const FilePageSheet = ({ pages, index, isPdf, onMove, onRemove, onClose }
                     accessibilityState={{ disabled: isOff }}
                     style={[styles.move, { borderColor: colors.border, opacity: isOff ? opacities.inactive : opacities.full }]}
                   >
-                    <Ionicons name={move.icon} size={iconSizes.md} color={colors.text} />
+                    <DirectionalIcon name={move.icon} size={iconSizes.md} color={colors.text} />
                     <ThemedText variant="body" style={styles.moveLabel}>
                       {move.label}
                     </ThemedText>

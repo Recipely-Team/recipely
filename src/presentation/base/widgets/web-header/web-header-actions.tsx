@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
     top: -spacing.xs,
-    right: -spacing.xs,
+    end: -spacing.xs,
     minWidth: decorSizes.notifBadge,
     minHeight: decorSizes.notifBadge,
     paddingHorizontal: spacing.xs,
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  cartBadge: { top: -spacing.xs, right: -spacing.xs },
+  cartBadge: { top: -spacing.xs, end: -spacing.xs },
   badgeText: {
     fontSize: fontSizes.micro,
     fontWeight: fontWeights.bold,

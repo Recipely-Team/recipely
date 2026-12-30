@@ -206,11 +206,11 @@ const styles = StyleSheet.create({
   // Both edges pinned so the panel's full width has a span; box-none keeps it click-through.
   dock: {
     position: 'absolute',
-    left: spacing.md,
-    right: spacing.md,
+    start: spacing.md,
+    end: spacing.md,
     zIndex: zIndices.assistant,
     alignItems: 'flex-end',
     gap: spacing.sm,
   },
-  dockWide: { left: 'auto', right: spacing.xl },
+  dockWide: { start: 'auto', end: spacing.xl },
 });

@@ -100,6 +100,10 @@
  *   BI. No `toLocaleLowerCase()` / `toLocaleUpperCase()` without a locale: the
  *      device default turns Turkish `İ` into `i` + a combining dot and `i` into
  *      `İ`, so the same word reads differently per phone (docs/regressions.md).
+ *   BJ. No `marginLeft` / `paddingRight` / `textAlign: 'left'` and no raw back,
+ *      forward or send arrow under `presentation/`: Arabic reads from the right,
+ *      and those stay put while the rest of the screen mirrors. `start` / `end`
+ *      and `DirectionalIcon` follow the language; `// physical: <why>` opts out.
  *   T. Ads only on screens carrying publisher content, and the ad loader only
  *      in the widget that mounts a unit — never in a page and never in the web
  *      shell, which wraps every route. AdSense flagged both (CLAUDE.md §23e).
@@ -1238,6 +1242,33 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
         errors.push(`${file}: scaleFont(${m[1]}) below 12 — a type size starts at 12 (rule BH)`);
       }
     }
+  }
+}
+
+// --- BJ: layout follows the reading direction --------------------------------
+// Arabic reads from the right. A `paddingLeft` or a raw back arrow stays put when
+// the rest of the row mirrors, so sides are `start` / `end` and arrows go through
+// DirectionalIcon. A line about the physical screen says so: `// physical: <why>`,
+// and the files below count pixels from the left on purpose.
+{
+  const PHYSICAL_FILES = new Set([
+    'presentation/app/create-recipe/items/photos/photo-grid-tile.tsx',
+    'presentation/app/create-recipe/items/photos/photo-grid-add-tile.tsx',
+    'presentation/app/recipes/[recipeId]/items/media/photo-arrows.tsx',
+    'presentation/app/automations/stats/body/daily-chart.tsx',
+  ]);
+  const SIDED = /\b(?:margin|padding)(?:Left|Right)\b|\bborder(?:Left|Right)(?:Width|Color)\b|\bborder(?:Top|Bottom)(?:Left|Right)Radius\b|textAlign: '(?:left|right)'/;
+  const RAW_ARROW = /<Ionicons\b[^>]*['"](?:(?:chevron|arrow)-(?:back|forward)|send)['"]/;
+  for (const file of files) {
+    if (isTest(file) || !file.startsWith('presentation/') || file.includes('i18n/locales/') || !/\.tsx?$/.test(file)) continue;
+    if (PHYSICAL_FILES.has(file)) continue;
+    const src = fs.readFileSync(path.join(SRC, file), 'utf8');
+    src.split('\n').forEach((line, i) => {
+      if (/^\s*(?:\*|\/\/)/.test(line) || line.includes('// physical:')) return;
+      const sided = line.match(SIDED);
+      if (sided) errors.push(`${file}:${i + 1}: ${sided[0]} does not mirror in Arabic — use the Start / End form, or say \`// physical: <why>\` (rule BJ)`);
+    });
+    if (RAW_ARROW.test(src)) errors.push(`${file}: a back/forward arrow drawn with Ionicons does not mirror in Arabic — use DirectionalIcon (rule BJ)`);
   }
 }
 

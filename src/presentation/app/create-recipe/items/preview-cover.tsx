@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   coverImage: { width: '100%', height: '100%', resizeMode: 'cover' },
   photoBtn: {
     position: 'absolute',
-    right: spacing.md,
+    end: spacing.md,
     bottom: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',

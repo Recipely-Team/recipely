@@ -148,17 +148,17 @@ RecipeShareCard.displayName = 'RecipeShareCard';
 
 const styles = StyleSheet.create({
   card: { width: L.width, height: L.height, overflow: 'hidden' },
-  photo: { position: 'absolute', top: ValueConstants.zero, left: ValueConstants.zero, width: L.width, height: L.photoHeight },
+  photo: { position: 'absolute', top: ValueConstants.zero, start: ValueConstants.zero, width: L.width, height: L.photoHeight },
   emptyLogo: {
     position: 'absolute',
     top: L.emptyPhoto.logoTop,
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     alignItems: 'center',
     opacity: L.emptyPhoto.logoOpacity,
   },
-  topScrim: { position: 'absolute', top: ValueConstants.zero, left: ValueConstants.zero, right: ValueConstants.zero, height: L.topScrimHeight },
-  bottom: { position: 'absolute', left: ValueConstants.zero, right: ValueConstants.zero, bottom: ValueConstants.zero },
+  topScrim: { position: 'absolute', top: ValueConstants.zero, start: ValueConstants.zero, end: ValueConstants.zero, height: L.topScrimHeight },
+  bottom: { position: 'absolute', start: ValueConstants.zero, end: ValueConstants.zero, bottom: ValueConstants.zero },
   fade: { height: L.fadeHeight, marginBottom: -L.fadeSeamOverlap, zIndex: ValueConstants.one },
   content: { paddingHorizontal: L.contentPaddingHorizontal, paddingBottom: L.contentPaddingBottom },
   name: { fontWeight: fontWeights.heavy, includeFontPadding: false },
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
   },
   footerText: {
     flex: ValueConstants.one,
-    textAlign: 'right',
+    textAlign: 'end',
     fontSize: L.footerText.size,
     lineHeight: L.footerText.lineHeight,
     fontWeight: fontWeights.medium,

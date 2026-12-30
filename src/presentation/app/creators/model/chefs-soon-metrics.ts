@@ -18,10 +18,10 @@ export const ChefsSoonMetrics = {
   chipGlyph: scale(18),
   /** Where the four chips sit in the hero box, and their stagger (ms). */
   chipSpots: [
-    { icon: 'restaurant-outline', left: scale(4), top: scale(22), delay: 0 },
-    { icon: 'heart-outline', right: scale(4), top: scale(10), delay: 800 },
-    { icon: 'star-outline', left: scale(12), bottom: scale(14), delay: 1600 },
-    { icon: 'flame-outline', right: scale(10), bottom: scale(30), delay: 2400 },
+    { icon: 'restaurant-outline', start: scale(4), top: scale(22), delay: 0 },
+    { icon: 'heart-outline', end: scale(4), top: scale(10), delay: 800 },
+    { icon: 'star-outline', start: scale(12), bottom: scale(14), delay: 1600 },
+    { icon: 'flame-outline', end: scale(10), bottom: scale(30), delay: 2400 },
   ],
   /** How far a chip bobs, and one full bob. */
   bobDistance: scale(5),
