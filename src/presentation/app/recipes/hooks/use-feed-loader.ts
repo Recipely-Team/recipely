@@ -3,7 +3,6 @@ import { useStore } from 'zustand';
 import { StoreStatus } from '@application/store/store-status';
 import type { RecipeFilters } from '@domain/recipes/list/recipe-filters';
 import { useStores } from '@presentation/bootstrap/use-stores';
-import { getLocale, useLocale } from '@presentation/i18n';
 import { useSignedInUserId } from '@presentation/base/hooks/auth/use-signed-in-user-id';
 import { useLatestRef } from '@presentation/base/hooks/lifecycle/use-latest-ref';
 import { useIsScreenFocused } from '@presentation/base/hooks/assistant/use-is-screen-focused';
@@ -33,19 +32,18 @@ interface FeedQuery {
  *   detail page used to re-request page 1. A change to the user's own recipes
  *   (publish, create), a block or a different viewer (sign-in, sign-out) makes the next
  *   focus refetch at once: the rows carry the viewer's liked and saved state.
- * - **A language switch and a new query reload**; both skip their mount run,
- *   which the idle load has already covered.
+ * - **A new query reloads**, skipping its mount run, which the idle load has already covered. A language
+ *   switch is the store's (`createRereadInNewLanguage`), so nothing here watches the language.
  * - **Pull-to-refresh** — `isPullRefreshing` tracks ONLY a user-initiated pull.
  *   Setting `RefreshControl.refreshing` programmatically calls
  *   `beginRefreshing` on iOS, which animates the list down and back: a visible
  *   jump on a filter tap.
  * - **`isReloading`** counts the reloads that replace what the list contains
- *   (filter, sort, search, language), so the feed can blank while they run.
+ *   (filter, sort, search), so the feed can blank while they run.
  */
 export const useFeedLoader = ({ filters, sortBy, debouncedSearch }: FeedQuery) => {
   const { recipeListStore, myRecipesStore, blocksStore } = useStores();
   const userId = useSignedInUserId();
-  const language = useLocale();
   const state = useStore(recipeListStore, (s) => s.state);
   const loadFromStore = useStore(recipeListStore, (s) => s.load);
   const loadMore = useStore(recipeListStore, (s) => s.loadMore);
@@ -93,13 +91,6 @@ export const useFeedLoader = ({ filters, sortBy, debouncedSearch }: FeedQuery) =
   const reloadCurrent = useEffectEvent(() => {
     void reload(toRecipeFilters(filters, sortBy, debouncedSearch));
   });
-  // The language asked in, not the one shown: a web page hydrates in English while its requests already ask in Arabic.
-  const askedInRef = useRef<string | null>(null);
-  useEffect(() => {
-    const askedIn = askedInRef.current;
-    askedInRef.current = getLocale();
-    if (askedIn !== null && askedIn !== askedInRef.current) reloadCurrent();
-  }, [language]);
   const didSearchRef = useRef(false);
   useEffect(() => {
     if (!didSearchRef.current) {

@@ -57,4 +57,47 @@ describe('recipeDetailStore — answers that outlive their request', () => {
     const state = store.getState().byId[RECIPE_ID];
     expect(state?.status === StoreStatus.Loaded && [state.recipe.name, state.likedByMe]).toEqual(['New', false]);
   });
+
+  // Changing the language left an open recipe, and cook mode, in the old one (2026-12-30).
+  it('reads every cached recipe again, the last opened first, and keeps each on screen meanwhile', async () => {
+    const asked: string[] = [];
+    let language = 'en';
+    const store = configureRecipeDetailStore({
+      getRecipe: new GetRecipeUseCase({
+        getRecipe: async (id: string, isView?: boolean) => {
+          asked.push(`${id}:${language}${isView === false ? ':unseen' : ''}`);
+          return ok({ recipe: recipeEntityOf({ id, name: `${id} ${language}` }), likedByMe: false });
+        },
+      } as Partial<RecipeRepositoryInterface> as RecipeRepositoryInterface),
+      addRecipePhoto: {} as AddRecipePhotoUseCase,
+      removeRecipeMedia: {} as RemoveRecipeMediaUseCase,
+    });
+    for (const id of ['old', 'new']) await store.getState().load(id);
+    asked.length = 0;
+    language = 'ar';
+
+    const rereading = store.getState().reread();
+    expect(store.getState().byId['new']?.status).toBe(StoreStatus.Loaded);
+    await rereading;
+
+    // Not a view: nobody opened anything, and the author's count would grow with every switch.
+    expect(asked).toEqual(['new:ar:unseen', 'old:ar:unseen']);
+    const shown = store.getState().byId['old'];
+    expect(shown?.status === StoreStatus.Loaded && shown.recipe.name).toBe('old ar');
+
+    // Reading again is not opening: the recipe on screen still comes first the next time.
+    asked.length = 0;
+    await store.getState().reread();
+    expect(asked[0]).toBe('new:ar:unseen');
+  });
+
+  it('stops reading again when the session ends', async () => {
+    const { store, pending } = deferredStore();
+    void store.getState().load(RECIPE_ID);
+    const rereading = store.getState().reread();
+    store.getState().clear();
+    pending[1]!(liked(true));
+    await rereading;
+    expect(store.getState().byId).toEqual({});
+  });
 });

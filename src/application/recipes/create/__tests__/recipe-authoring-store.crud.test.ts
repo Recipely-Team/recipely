@@ -141,6 +141,22 @@ describe("recipeAuthoringStore CRUD", () => {
     expect(mineAdded).toHaveBeenCalledTimes(1);
   });
 
+  // Its text is in the old language; kept here, it would hide the server's translation for the whole session.
+  it("a recipe finished after a language switch or a sign-out is not kept on the device", async () => {
+    let finish: () => void = () => undefined;
+    const createRecipeUseCase = {
+      execute: () => new Promise((resolve) => (finish = () => resolve(ok(makeRecipe({ id: "r-late" }))))),
+    } as unknown as CreateRecipeUseCase;
+    const { store } = makeStore({ createRecipeUseCase });
+    const creating = store.getState().createRecipe(createInput);
+    store.getState().clear();
+    finish();
+    await creating;
+
+    expect(store.getState().createState.status).toBe("success");
+    expect(store.getState().localRecipes).toEqual([]);
+  });
+
   it("a failed create changes no list", async () => {
     const failure = new UnknownFailure("boom");
     const createRecipeUseCase = { execute: () => Promise.resolve(fail(failure)) } as unknown as CreateRecipeUseCase;

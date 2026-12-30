@@ -23,6 +23,8 @@ export interface FoodCatalogStore {
   /** Fetches every variant of a listed product; the newest call wins. */
   openProduct: (product: FoodProduct) => Promise<void>;
   closeProduct: () => void;
+  /** Whatever has loaded, again: the language of the names changed. */
+  reread: () => Promise<void>;
   /** Drops everything. Called when the session ends. */
   clear: () => void;
 }

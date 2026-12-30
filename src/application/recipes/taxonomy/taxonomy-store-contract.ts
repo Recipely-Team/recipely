@@ -14,10 +14,8 @@ export interface TaxonomyStore {
    */
   load: () => Promise<void>;
   /**
-   * Re-fetches the catalogs even when already `ready`. Used when the app
-   * locale changes: the backend localizes names via `Accept-Language`, so the
-   * cached entries are in the previous language until re-fetched. Still a
-   * no-op while a fetch is in flight.
+   * Fetches the catalogs again: the server names them in the reader's language, and that changed. The newest
+   * fetch wins, so one still on its way in the old language is dropped. A no-op before the first `load`.
    */
   reload: () => Promise<void>;
 }

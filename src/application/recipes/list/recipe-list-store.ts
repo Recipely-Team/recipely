@@ -19,6 +19,7 @@ export const configureRecipeListStore = (deps: RecipeListStoreDeps): StoreApi<Re
   // Only the latest load may write; `isLatestLoad` is that load's check, which an append borrows.
   const epoch = new RequestEpoch();
   let isLatestLoad = epoch.start();
+  let lastFilters: RecipeFilters | undefined;
 
   return createStore<RecipeListStore>((set, get) => ({
     state: { status: StoreStatus.Idle },
@@ -27,6 +28,7 @@ export const configureRecipeListStore = (deps: RecipeListStoreDeps): StoreApi<Re
       // Responses can arrive out of order: only the latest request may write.
       const isCurrent = epoch.start();
       isLatestLoad = isCurrent;
+      lastFilters = filters;
 
       const current = get().state;
       if (current.status === StoreStatus.Loaded) {
@@ -57,6 +59,10 @@ export const configureRecipeListStore = (deps: RecipeListStoreDeps): StoreApi<Re
         total: result.value.total,
       };
       set({ state: loaded });
+    },
+
+    reread: async () => {
+      if (get().state.status !== StoreStatus.Idle) await get().load(lastFilters);
     },
 
     /**

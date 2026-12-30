@@ -121,4 +121,29 @@ describe('saved recipes store toggling', () => {
 
     expect([store.getState().has('a'), store.getState().unsaves]).toEqual([false, 1]);
   });
+
+  // Reading only the first page again put out the bookmark of a recipe saved long ago.
+  it('reads every loaded page again for a new language, keeping all bookmarks', async () => {
+    const pageOf = (page: number) => ok(recipePageOf([recipeSummaryOf(page === 1 ? 'a' : 'b')], { page, total: 2, pageSize: 1 }));
+    const execute = jest.fn(async (page: number) => pageOf(page));
+    const store = storeOver(execute);
+    await store.getState().reread();
+    expect(execute).not.toHaveBeenCalled();
+    await store.getState().loadSaved();
+    await store.getState().loadMoreSaved();
+    execute.mockClear();
+
+    await store.getState().reread();
+
+    expect(execute.mock.calls).toEqual([[1], [2]]);
+    expect([...store.getState().savedIds]).toEqual(['a', 'b']);
+  });
+
+  it('asks again when the first answer, in the old language, is still on its way', async () => {
+    const execute = jest.fn().mockReturnValueOnce(new Promise(() => undefined)).mockResolvedValue(ok(recipePageOf([recipeSummaryOf('new')])));
+    const store = storeOver(execute);
+    void store.getState().loadSaved();
+    await store.getState().reread();
+    expect(ids(store)).toEqual(['new']);
+  });
 });

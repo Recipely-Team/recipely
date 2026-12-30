@@ -108,4 +108,23 @@ describe('food catalog store: recent foods across pages', () => {
     const recent = store.getState().recent;
     expect(recent.status === StoreStatus.Loaded && recent.items.map((r) => r.key)).toEqual(['a', 'b', 'c']);
   });
+
+  // An open Add food sheet sat on its loading blocks after the language was changed by voice.
+  it('reads what is open again for a new language, and nothing that is not', async () => {
+    const { repo, store } = setup();
+    await store.getState().reread();
+    expect(repo.listProducts).not.toHaveBeenCalled();
+    expect(repo.listRecent).not.toHaveBeenCalled();
+    repo.getProduct.mockResolvedValue(ok(detailOf()));
+    await store.getState().loadProducts();
+    await store.getState().loadRecent();
+    await store.getState().openProduct(productOf());
+    for (const call of [repo.listProducts, repo.listRecent]) call.mockClear();
+
+    await store.getState().reread();
+
+    expect(repo.listProducts).toHaveBeenCalledTimes(1);
+    expect(repo.listRecent).toHaveBeenCalledTimes(1);
+    expect(store.getState().detail.status).toBe(StoreStatus.Loaded);
+  });
 });

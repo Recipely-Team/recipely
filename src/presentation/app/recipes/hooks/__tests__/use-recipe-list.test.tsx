@@ -486,16 +486,6 @@ describe('useRecipeList — pull-to-refresh spinner and load parameters', () => 
     expect(execute).toHaveBeenCalledTimes(1);
   });
 
-  it('loads the feed again when the language is really switched', async () => {
-    const execute = jest.fn();
-    await mountLoaded(execute);
-    execute.mockReturnValueOnce(Promise.resolve(ok(recipePageOf([makeRecipe('r1')]))));
-
-    await act(async () => setLocale('tr'));
-
-    expect(execute).toHaveBeenCalledTimes(2);
-  });
-
   it('sends the advertised default sort on the initial load', async () => {
     // Regression: a bare `load()` on mount fell back to the backend's default
     // ordering (createdAt desc) while the header showed "popular" — so the

@@ -26,7 +26,8 @@ export interface RecipeRepositoryInterface {
   listMyRecipes(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>>;
   /** Stores a copy of each recipe this device has none of, one request at a time; stops quietly at the first that fails. */
   keepOffline(ids: readonly string[]): Promise<void>;
-  getRecipe(id: string): Promise<Result<RecipeDetail, Failure>>;
+  /** `isView` false: the app reads it for itself (a new language), so it is not counted as somebody opening it. */
+  getRecipe(id: string, isView?: boolean): Promise<Result<RecipeDetail, Failure>>;
   createRecipe(
     input: CreateRecipeInput,
     onProgress?: CreateRecipeProgressCallback,

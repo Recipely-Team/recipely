@@ -59,7 +59,7 @@ import type { RecipeListItemDto } from '@infrastructure/recipes/dtos/recipe-list
  * via HTTP. Image uploads are handled as multipart form-data with
  * platform-specific blob construction for web vs. native.
  */
-/** Tells the API nobody is reading this recipe yet, so it is not counted as a view. */
+/** Tells the API nobody is opening this recipe now, so it is not counted as a view. */
 const AHEAD_QUERY = { ahead: true };
 
 /** The field name `imageUpload.single('photo')` reads on the backend. */
@@ -100,8 +100,8 @@ export class RecipeRepository implements RecipeRepositoryInterface {
     return toRecipePage(result.value);
   }
 
-  async getRecipe(id: string): Promise<Result<RecipeDetail, Failure>> {
-    const result = await this.fetchRecipe(id);
+  async getRecipe(id: string, isView: boolean = true): Promise<Result<RecipeDetail, Failure>> {
+    const result = await this.fetchRecipe(id, isView);
     if (!result.ok) {
       return result;
     }
@@ -116,8 +116,9 @@ export class RecipeRepository implements RecipeRepositoryInterface {
     this.keeping = this.keeping.then(async () => {
       for (const id of (await this.copies?.missing(ids)) ?? []) {
         if (isSession?.() !== true) return;
+        const language = this.copies?.language();
         const result = await this.http.get<RecipeDto>(ApiRoutes.recipes.byId(id), { params: AHEAD_QUERY });
-        if (result.ok) await this.copies?.save(result.value, isSession);
+        if (result.ok) await this.copies?.save(result.value, isSession, language);
         // One recipe gone is not a reason to skip the rest; anything else is a reason to stop asking.
         else if (!(result.failure instanceof NotFoundFailure)) return;
       }
@@ -292,11 +293,12 @@ export class RecipeRepository implements RecipeRepositoryInterface {
   }
 
   /** The recipe from the API, or this device's copy when the API cannot be reached. */
-  private async fetchRecipe(id: string): Promise<Result<RecipeDto, Failure>> {
+  private async fetchRecipe(id: string, isView: boolean): Promise<Result<RecipeDto, Failure>> {
     const isSession = this.copies?.sameSession();
-    const result = await this.http.get<RecipeDto>(ApiRoutes.recipes.byId(id));
+    const language = this.copies?.language();
+    const result = await this.http.get<RecipeDto>(ApiRoutes.recipes.byId(id), isView ? undefined : { params: AHEAD_QUERY });
     if (result.ok) {
-      void this.copies?.save(result.value, isSession);
+      void this.copies?.save(result.value, isSession, language);
       return result;
     }
     // Deleted or made private since: the copy must not bring it back.

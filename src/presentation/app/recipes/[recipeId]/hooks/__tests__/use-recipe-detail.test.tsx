@@ -228,6 +228,7 @@ const makeStores = (commentsStore: StoreApi<CommentsStore>, overrides: StoreOver
   const recipeDetailStore = create<RecipeDetailStore>(() => ({
     byId: { [RECIPE_ID]: overrides.detailState ?? { status: 'loading' } },
     load: jest.fn(),
+    reread: jest.fn(),
     replace: jest.fn(),
     put: jest.fn(),
     remove: jest.fn(),

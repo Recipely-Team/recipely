@@ -73,7 +73,7 @@ describe('recipe publishing store', () => {
     const failure = await store.getState().publish(RECIPE_ID);
 
     expect(failure).toBe(refusal);
-    expect(load).toHaveBeenCalledWith(RECIPE_ID);
+    expect(load).toHaveBeenCalledWith(RECIPE_ID, true);
     expect(store.getState().isBusy).toBe(false);
   });
 

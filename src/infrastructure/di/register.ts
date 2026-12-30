@@ -181,7 +181,7 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
   container.register(TOKENS.CreatorClaimRepository, () => new CreatorClaimRepository(http, storage));
   container.register(TOKENS.DeviceRepository, () => new DeviceRepository(http));
   // Not on the web: the page itself needs a connection, and a shared browser should keep no recipes.
-  const recipeCopies = devicePlatform === DevicePlatform.Web ? undefined : new RecipeCopyStore(kvStore, RECIPE_COPIES_STORAGE_KEY, storage);
+  const recipeCopies = devicePlatform === DevicePlatform.Web ? undefined : new RecipeCopyStore(kvStore, RECIPE_COPIES_STORAGE_KEY, storage, () => container.resolve<LocaleService>(TOKENS.LocaleService).getLocale());
   container.register(TOKENS.RecipeRepository, () => new RecipeRepository(http, new FirstPageCache(kvStore, FEED_FIRST_PAGE_STORAGE_KEY, storage), recipeCopies));
   container.register(TOKENS.TaxonomyRepository, () => new TaxonomyRepository(http));
   container.register(TOKENS.RecipeDraftRepository, () => new RecipeDraftRepository(http));

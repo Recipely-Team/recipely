@@ -1,31 +1,19 @@
 import type { StoreApi } from 'zustand/vanilla';
-import { useEffect, useRef } from 'react';
-import { useLocale } from '@presentation/i18n/use-locale';
+import { useEffect } from 'react';
 import type { AuthStore } from '@application/auth/auth-store-contract';
 import type { TaxonomyStore } from '@application/recipes/taxonomy/taxonomy-store-contract';
 
 /**
- * Keeps the backend cuisine + category catalogs loaded and in the app's
- * language. Loads on mount for everyone — the taxonomy endpoints are public
- * (guest browsing) — retries via `load()` (idempotent) whenever the auth state
- * changes, and force-refetches via `reload()` when the locale changes, because
- * the backend localizes catalog names through the `Accept-Language` header
- * and the cached entries would otherwise stay in the previous language.
+ * Keeps the backend cuisine + category catalogs loaded. Loads on mount for
+ * everyone — the taxonomy endpoints are public (guest browsing) — and retries
+ * via `load()` (idempotent) whenever the auth state changes. A language switch
+ * re-reads them through `createRereadInNewLanguage`.
  */
 export const useTaxonomySync = (taxonomyStore: StoreApi<TaxonomyStore>, authStore: StoreApi<AuthStore>): void => {
-  const locale = useLocale();
-  const initialLocale = useRef(locale);
-
   useEffect(() => {
     void taxonomyStore.getState().load();
     return authStore.subscribe(() => {
       void taxonomyStore.getState().load();
     });
   }, [taxonomyStore, authStore]);
-
-  useEffect(() => {
-    if (locale === initialLocale.current) return;
-    initialLocale.current = locale;
-    void taxonomyStore.getState().reload();
-  }, [locale, taxonomyStore]);
 };

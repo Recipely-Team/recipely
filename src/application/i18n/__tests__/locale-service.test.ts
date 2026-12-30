@@ -157,4 +157,23 @@ describe('LocaleService when the stored language cannot be read', () => {
 
     expect(service.getLocale()).toBe('tr');
   });
+
+  // Restoring the saved language used to look like a switch, and everything was loaded twice.
+  it('tells switch listeners about a choice, never about the language restored at start-up', async () => {
+    const service = new LocaleService(makeStore('tr'), deviceLocale('en'));
+    const onSwitch = jest.fn();
+    const stop = service.onSwitch(onSwitch);
+    await service.hydrate();
+    expect(service.getLocale()).toBe('tr');
+    expect(onSwitch).not.toHaveBeenCalled();
+
+    service.setLocale('tr');
+    expect(onSwitch).not.toHaveBeenCalled();
+    service.setLocale('ar');
+    expect(onSwitch).toHaveBeenCalledTimes(1);
+
+    stop();
+    service.setLocale('en');
+    expect(onSwitch).toHaveBeenCalledTimes(1);
+  });
 });

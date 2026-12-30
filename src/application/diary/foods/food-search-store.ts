@@ -93,6 +93,14 @@ export const configureFoodSearchStore = (deps: FoodSearchStoreDeps): StoreApi<Fo
         return done;
       },
 
+      reread: async () => {
+        const { query, search } = get();
+        if (query === null) return;
+        // The same query on its way was asked in the old language: do not join it.
+        inFlight = null;
+        await search(query);
+      },
+
       loadMore: (group) => loaders[group].loadMore(),
 
       clear: () => {
