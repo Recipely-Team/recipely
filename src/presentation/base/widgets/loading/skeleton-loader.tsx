@@ -98,5 +98,5 @@ export const SkeletonLoader = ({
 };
 
 const styles = StyleSheet.create({
-  band: { position: 'absolute', top: ValueConstants.zero, bottom: ValueConstants.zero, left: ValueConstants.zero },
+  band: { position: 'absolute', top: ValueConstants.zero, bottom: ValueConstants.zero, left: ValueConstants.zero }, // physical: slides by pixels
 });

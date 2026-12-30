@@ -14,9 +14,10 @@ const NO_BREAK_SPACE = '\u00A0';
  *   little past its counted width, so a label sized to its own text was one pixel short when drawn: the last
  *   word moved to a second line outside the box. "Add to diary" read "to diary", "30 minutes" read "30".
  * - **A no-break space**, because it is counted and has no ink. An ordinary one is not counted at a line's end.
+ * - **Nested words count**: the outermost text adds the space, so none lands in mid-sentence.
  * - **Looks at the words, not the app's language**: the language list shows "हिन्दी" in every language.
  */
 export const withOverhangRoom = (children: ReactNode): ReactNode => {
-  if (!OVERHANGS.test(textOfChildren(children, false))) return children;
+  if (!OVERHANGS.test(textOfChildren(children, true))) return children;
   return [...Children.toArray(children), NO_BREAK_SPACE];
 };

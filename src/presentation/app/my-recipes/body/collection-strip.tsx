@@ -1,7 +1,7 @@
 import { CharConstants } from '@core/constants';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
-import { ListConstants } from '@presentation/base/constants';
+import { HorizontalList } from '@presentation/base/widgets/lists/horizontal-list';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { collectionSizes, controlSizes, fontSizes, fontWeights, opacities, spacing } from '@presentation/base/theme';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
@@ -61,18 +61,11 @@ export const CollectionStrip = ({ isExpanded }: CollectionStripProps): React.JSX
           ) : null}
         </View>
       ) : (
-        <FlatList
-          horizontal
+        <HorizontalList
           data={rows}
           keyExtractor={keyOf}
           renderItem={({ item }) => renderRow(item)}
-          showsHorizontalScrollIndicator={false}
-          removeClippedSubviews={false}
-          initialNumToRender={ListConstants.initialRows}
-          maxToRenderPerBatch={ListConstants.rowsPerBatch}
-          windowSize={ListConstants.windowSize}
           onEndReached={strip.loadMore}
-          onEndReachedThreshold={ListConstants.endReachedThreshold}
           style={styles.bleed}
           contentContainerStyle={styles.row}
         />

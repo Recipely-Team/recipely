@@ -3340,6 +3340,34 @@ answers in `RECIPE_LOCALES`, and a cuisine or category without a name in one of 
 break lines by the drawn ink; React Native measures by the counted width, and Devanagari letters reach past it.
 The label was a pixel short, so its last word wrapped out of the box. The web and the tests never showed it.
 
-*Guard:* `overhang-room.test.ts`; every text goes through `ReadableText` (rule BF). **Rule: a new script is
+On iPhones the same labels lost the signs above their letters: the line was shorter than the script.
+
+*Guard:* `overhang-room.test.ts` and `tall-script-line.test.ts`; every text goes through `ReadableText` (rule BF). **Rule: a new script is
 tried on a real Android build, on labels sized to their own text, not only in the browser.**
 
+## An Arabic visitor got the English page's left-to-right layout (2026-12-30)
+
+**On the built website the words were Arabic and the layout was not; the development server showed both right.**
+Pages are built in English. In the browser `useLocale` said "Arabic" during React's first pass, and React keeps
+the built page's attributes when they differ, so `dir="ltr"` stayed for the whole visit.
+
+*Guard:* `reading-side.web.test.tsx` hydrates an English page in Arabic. Same class as `useToday`: **the server
+snapshot of `useSyncExternalStore` is what the build rendered, never the live value.**
+
+## In Arabic, sideways rows never loaded their second page (2026-12-30)
+
+**Collections, food shelves and cooked photos stopped at the first page, and on a phone set to Arabic the last
+photo's thumbnail opened the first photo.** A list counts from the left. Inside a mirrored page the browser's
+offsets run negative, and React Native itself turns them round by the *phone's* language, not the app's.
+
+*Guard:* `HorizontalList` keeps the list left-to-right and flips it; `ignore-device-direction.ts` switches React
+Native's own answer off; `horizontal-list.test.tsx`, `ignore-device-direction.test.ts`, and `check:structure`
+rule BJ, which blocks a sideways `FlatList` anywhere else and now reads `left:` / `right:` positions too.
+
+## The feed loaded twice for every visitor who does not read English (2026-12-30)
+
+**The feed appeared, went blank and loaded again.** Pages hydrate in English and switch to the visitor's language
+right after; the feed took that for a language switch. Its first request had already asked in the right language.
+
+*Guard:* `use-recipe-list.test.tsx`, "loads the feed once for a visitor whose language arrives after the first
+render". **Compare with the language requests ask in (`getLocale()`), not the one on screen.**

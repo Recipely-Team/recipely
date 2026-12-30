@@ -173,8 +173,8 @@ const styles = StyleSheet.create({
   bloom: {
     position: 'absolute',
     top: -BLOOM_SPREAD,
-    left: -BLOOM_SPREAD,
-    right: -BLOOM_SPREAD,
+    start: -BLOOM_SPREAD,
+    end: -BLOOM_SPREAD,
     bottom: -BLOOM_SPREAD,
     borderRadius: RING_SIZE,
     overflow: 'hidden',
@@ -186,13 +186,13 @@ const styles = StyleSheet.create({
   ring: {
     position: 'absolute',
     top: ValueConstants.zero,
-    left: ValueConstants.zero,
+    start: ValueConstants.zero,
   },
   rim: {
     position: 'absolute',
     top: DISH_INSET,
-    left: DISH_INSET,
-    right: DISH_INSET,
+    start: DISH_INSET,
+    end: DISH_INSET,
     bottom: DISH_INSET,
     borderRadius: RING_SIZE,
     padding: RIM_WIDTH,
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
   },
   check: {
     position: 'absolute',
-    right: ValueConstants.zero,
+    end: ValueConstants.zero,
     bottom: ValueConstants.zero,
     width: CHECK_BADGE,
     height: CHECK_BADGE,

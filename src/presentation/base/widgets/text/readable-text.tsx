@@ -1,11 +1,15 @@
+import { useContext } from 'react';
 import { Text, type TextProps } from 'react-native';
 import { CharConstants, ValueConstants } from '@core/constants';
+import { isString } from '@core/guards/type-guards';
 import { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { useScreenElement } from '@presentation/base/hooks/assistant/screen/use-screen-element';
 import { rightToLeftLine } from '@presentation/base/widgets/direction/right-to-left-line';
 import { RIGHT_TO_LEFT_TEXT } from '@presentation/base/widgets/direction/right-to-left-text';
 import { useIsRightToLeft } from '@presentation/i18n/use-is-right-to-left';
 import { useIsJoinedScript } from '@presentation/i18n/use-is-joined-script';
+import { InsideTextContext } from '@presentation/base/widgets/text/inside-text-context';
+import { tallScriptLine } from '@presentation/base/widgets/text/tall-script-line';
 import { withOverhangRoom } from '@presentation/base/widgets/text/overhang-room';
 import { textOfChildren } from '@presentation/base/hooks/assistant/screen/text-of-children';
 
@@ -23,22 +27,27 @@ import { textOfChildren } from '@presentation/base/hooks/assistant/screen/text-o
  *   the nested words here too would say them twice.
  * - **Arabic and Hindi letters join**, and letter spacing pulls them apart, so no
  *   text in those languages is spaced, whatever its style asks for.
+ * - **Hindi is taller than its line**, so a line holding it is raised (`tallScriptLine`).
  * - **Hidden from accessibility is hidden from the assistant**: the assistant
  *   reads what a screen reader would.
  */
 export const ReadableText = (props: TextProps): React.JSX.Element => {
   const isJoinedScript = useIsJoinedScript();
   const isRightToLeft = useIsRightToLeft();
+  const isInsideText = useContext(InsideTextContext);
   useScreenElement(ScreenElementKind.Text, () => ({
     label:
       props.accessibilityElementsHidden === true || props.importantForAccessibility === 'no-hide-descendants'
         ? CharConstants.empty
         : textOfChildren(props.children, false),
   }));
-  const children = withOverhangRoom(props.children);
-  if (!isJoinedScript) return <Text {...props}>{children}</Text>;
-  const direction = isRightToLeft ? [RIGHT_TO_LEFT_TEXT, rightToLeftLine(textOfChildren(props.children, false))] : undefined;
-  return <Text {...props} style={[direction, props.style, UNSPACED]}>{children}</Text>;
+  const words = textOfChildren(props.children, false);
+  const roomy = isInsideText ? props.children : withOverhangRoom(props.children);
+  const children = isString(props.children) ? roomy : <InsideTextContext value>{roomy}</InsideTextContext>;
+  const tallLine = tallScriptLine(words, props.style);
+  if (!isJoinedScript && tallLine === undefined) return <Text {...props}>{children}</Text>;
+  const direction = isRightToLeft ? [RIGHT_TO_LEFT_TEXT, rightToLeftLine(words)] : undefined;
+  return <Text {...props} style={[direction, props.style, isJoinedScript ? UNSPACED : undefined, tallLine]}>{children}</Text>;
 };
 
 const UNSPACED = { letterSpacing: ValueConstants.zero };

@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   offscreen: {
     position: 'absolute',
     top: ValueConstants.zero,
-    left: -ShareCardLayout.width * ValueConstants.two,
+    left: -ShareCardLayout.width * ValueConstants.two, // physical: parked off the screen
   },
   channelRow: {
     flexDirection: 'row',

@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 3029 source files.
+[architecture.md](architecture.md). 3034 source files.
 
 ## Layers
 
@@ -133,7 +133,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `fridge/` — dtos, read, write _(11)_
 - `games/` — dtos _(6)_
 - `households/` — dtos _(8)_
-- `i18n/` _(1)_
+- `i18n/` _(3)_
 - `instagram/` — dtos, read, stats, write _(27)_
 - `integrity/` — dtos _(9)_
 - `likes/` _(1)_
@@ -176,7 +176,7 @@ locale list `application/i18n/locale-constants.ts`.
 - `timers/` — timer control helpers _(9)_
 - `utils/` (diary, household, instagram, meal-plan, subscriptions) — small pure helpers _(40)_
 - `web-shell/` — web-only shared UI state (header search query) _(3)_
-- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, collections, creators, dialogs, diary, diet, direction, feedback, head, household, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, notifications, settings, sheets, text, timers, tips, tooltip, web-header) — shared components, grouped by category _(348)_
+- `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, collections, creators, dialogs, diary, diet, direction, feedback, head, household, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, notifications, settings, sheets, text, timers, tips, tooltip, web-header) — shared components, grouped by category _(351)_
 
 ### Design tokens — `base/theme/tokens/`
 
@@ -209,4 +209,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: a2e28f8b797e7ef4 -->
+<!-- fingerprint: 753ac2ec35136f34 -->

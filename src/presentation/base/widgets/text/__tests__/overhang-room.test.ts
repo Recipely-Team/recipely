@@ -1,4 +1,5 @@
 /** On Android the last word of Hindi labels vanished: "डायरी में जोड़ें" showed "डायरी में" (Pixel 3, API 37, 2026-12-30). */
+import { createElement } from 'react';
 import { withOverhangRoom } from '@presentation/base/widgets/text/overhang-room.android';
 
 describe('room for overhanging letters on Android', () => {
@@ -11,5 +12,10 @@ describe('room for overhanging letters on Android', () => {
   it('leaves every other text exactly as it was', () => {
     expect(withOverhangRoom('Add to diary')).toBe('Add to diary');
     expect(withOverhangRoom('記録に追加')).toBe('記録に追加');
+  });
+
+  it('sees the words of a nested text, so the outermost one ends with the space', () => {
+    const name = createElement('Text', null, 'हिन्दी');
+    expect(withOverhangRoom(['Language: ', name])).toHaveLength(3);
   });
 });

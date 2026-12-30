@@ -1,10 +1,10 @@
-import { FlatList, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { FoodCategory } from '@domain/diary/foods/food-category';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
-import { ListConstants } from '@presentation/base/constants/list-constants';
+import { HorizontalList } from '@presentation/base/widgets/lists/horizontal-list';
 import { borderWidths, diarySizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { CharConstants, ValueConstants } from '@core/constants';
@@ -25,18 +25,10 @@ export const CategoryChips = ({ categories, selected, onSelect, onEndReached }: 
   const { hasTopNavigation } = useLayout();
   const chips: readonly { key: string | null; name: string }[] = [{ key: null, name: t.diary.allShelves }, ...categories];
   return (
-    <FlatList
-      // Explicit: FlatList clips by default on Android, which crashes Fabric (rule R).
-      removeClippedSubviews={false}
-      initialNumToRender={ListConstants.initialRows}
-      maxToRenderPerBatch={ListConstants.rowsPerBatch}
-      windowSize={ListConstants.windowSize}
-      horizontal
+    <HorizontalList
       data={chips}
       keyExtractor={(chip) => chip.key ?? CharConstants.empty}
       onEndReached={onEndReached}
-      onEndReachedThreshold={ListConstants.endReachedThreshold}
-      showsHorizontalScrollIndicator={false}
       contentContainerStyle={styles.row}
       accessibilityRole="radiogroup"
       renderItem={({ item }) => {
