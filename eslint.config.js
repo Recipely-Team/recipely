@@ -70,8 +70,8 @@ module.exports = defineConfig([
   },
   {
     // What every app shares comes from shared-kernel: no second copy of its characters, types or failure codes.
-    // Something a second app could use is added there, not here.
-    ...sharedKernel.configs.recommended,
+    // Something a second app could use is added there, not here. `strict` adds one class per file and 300 lines of code.
+    ...sharedKernel.configs.strict,
     files: ['src/**/*.ts', 'src/**/*.tsx'],
     ignores: ['**/__tests__/**', '**/__fixtures__/**', '**/__mocks__/**', 'src/presentation/i18n/locales/**'],
   },
