@@ -1,8 +1,7 @@
 /**
  * Shared animation driver values.
  *
- * Scalars carry `as number` on purpose — see the widening note in
- * `@core/constants` `value-constants.ts`; literal types here would narrow
+ * Scalars carry `as number` on purpose: literal types here would narrow
  * `useSharedValue` / `Animated.Value` call sites.
  */
 export const AnimationConstants = {

@@ -152,9 +152,8 @@ repositories, use cases and ports, so it is composition knowledge and lives in
 
 | Module | Purpose |
 |--------|---------|
-| `src/core/result/result.ts` | `Result<T, F>` monad (`ok` / `fail`) for typed error handling |
-| `src/core/failure/` | The contract (`Failure` base class, `ErrorMessageKey`, `ValidationFieldError`) at the root; the concrete failures in `kinds/`; barrel `index.ts` |
-| `shared-kernel` (npm, our own library) | `Result`, `Failure`, `FailureCodes`, `Entity`, `ValueObject`, storage ports, `Chars`, `Numbers`, type guards. Shared by every app; add shareable things there |
+| `src/core/failure/` | `ErrorMessageKey`, `DiagnosticMessage`, `ValidationFieldError` at the root; the concrete failures in `kinds/`, the only place `new Failure(` may appear; barrel `index.ts` |
+| `@shared-kernel/core` (npm, our own library `shared-kernel`) | `Result`, `Failure`, `FailureCodes`, `Entity`, `ValueObject`, storage ports, `Chars`, `Numbers`, type guards. Shared by every app; add shareable things there |
 | `src/core/di/container.ts` | `Container` class (register/resolve with lazy singletons), keyed by a bare `symbol` |
 | `src/core/di/container-instance.ts` | Singleton `container` instance |
 
@@ -432,9 +431,9 @@ Hardcoded numbers, strings, colours, and sizes are forbidden outside dedicated c
 
 | Constant type | File |
 |---------------|------|
-| Empty string, separators (`,`, `.`, `/`, `\n`) | `src/core/constants/char-constants.ts` |
-| Structural numbers (`0`, `1`, `2`, `-1`) | `src/core/constants/value-constants.ts` |
-| Regexes shared by more than one file | `src/core/constants/regex-constants.ts` |
+| Empty string, separators (`,`, `.`, `/`, `\n`) | `Chars` of `@shared-kernel/core` |
+| Structural numbers (`0`, `1`, `2`, `-1`) | `Numbers` of `@shared-kernel/core` |
+| Regexes shared by more than one file | `Patterns` of `@shared-kernel/core` |
 | Locale codes (`en`, `tr`) | `src/application/i18n/locale-constants.ts` |
 | API endpoints, page sizes, timeouts | `src/infrastructure/constants/api.ts` |
 | Storage keys | `src/infrastructure/constants/storage.ts` |
@@ -462,12 +461,11 @@ const styles = StyleSheet.create({
 
 #### `shared-kernel` — named literals (default for all new code)
 
-`src/core/constants/` homes literals whose meaning is **structural**, not visual. It imports
-nothing (core may only import `@core`), so every layer may consume it — always through the
-barrel, never a deep path.
+`@shared-kernel/core` homes literals whose meaning is **structural**, not visual, for every app. Every
+layer may import it.
 
 ```ts
-import { Chars, Numbers, Patterns } from 'shared-kernel';
+import { Chars, Numbers, Patterns } from '@shared-kernel/core';
 
 // ✅ correct
 const [name, setName] = useState(Chars.empty);

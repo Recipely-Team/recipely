@@ -5,7 +5,7 @@
  * for the browser global (the jest environment is node, which has none).
  */
 import { kvStore } from '@infrastructure/storage/kv-store.web';
-import { type KeyValueStore, ok } from '@shared-kernel/core';
+import { FailureCodes, type KeyValueStore, ok } from '@shared-kernel/core';
 
 const mem = new Map<string, string>();
 
@@ -47,5 +47,14 @@ describe('kvStore (web)', () => {
     await webStore.remove('theme_id');
 
     await expect(webStore.read('theme_id')).resolves.toEqual(ok(null));
+  });
+
+  it('answers a failure, not a throw, when the browser blocks storage (private mode)', async () => {
+    const getItem = jest.spyOn(globalThis.localStorage, 'getItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+
+    expect(await webStore.read('k')).toMatchObject({ ok: false, failure: { code: FailureCodes.storageRead } });
+    getItem.mockRestore();
   });
 });

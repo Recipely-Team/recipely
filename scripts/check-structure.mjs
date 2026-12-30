@@ -924,6 +924,7 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
 //   - a status literal outside the one file that defines the vocabulary;
 //   - a `Failure` built from a sentence typed at the call site instead of the
 //     `DiagnosticMessage` catalogue;
+//   - a bare `new Failure(`, which no `instanceof NotFoundFailure` branch would see;
 //   - a hand-written `typeof x === 'object'`, whose companion `x !== null` is the
 //     half a reader skims past — `typeof null` is 'object'.
 {
@@ -943,6 +944,9 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
     }
     for (const m of src.matchAll(/new (\w*Failure)\(\s*['"`]([^'"`]{4,})/g)) {
       errors.push(`${file}: ${m[1]} built from an inline message "${m[2].slice(0, 32)}…" — add it to DiagnosticMessage (CLAUDE.md §5)`);
+    }
+    if (!file.includes('core/failure/kinds/') && /\bnew Failure\(|\bFailure\.fromHttpStatus\(/.test(src)) {
+      errors.push(`${file}: a bare Failure — build a kind from core/failure/kinds, or every instanceof check misses it (CLAUDE.md §5)`);
     }
   }
 }

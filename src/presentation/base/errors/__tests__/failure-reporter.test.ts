@@ -10,6 +10,7 @@
 
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';
 import { NetworkFailure, ServerFailure, UnknownFailure, ValidationFailure } from '@core/failure';
+import { readFailed, writeFailed } from '@shared-kernel/core';
 
 describe('FailureReporter', () => {
   let crashes: { error: unknown; context: string }[] = [];
@@ -44,6 +45,14 @@ describe('FailureReporter', () => {
     expect(crashes).toHaveLength(1);
     expect(crashes[0]?.context).toBe('Login.signIn');
     expect(String((crashes[0]?.error as Error).message)).toBe('network: ERR_NETWORK: Network Error at [redacted]');
+  });
+
+  it('reports a phone that cannot read or write its storage as a crash', () => {
+    FailureReporter.report(readFailed(new Error('disk')), 'Settings');
+    FailureReporter.report(writeFailed(new Error('disk')), 'Settings');
+
+    expect(events.map((e) => e.code)).toEqual(['storage_read', 'storage_write']);
+    expect(crashes).toHaveLength(2);
   });
 
   it('reports only the unforeseen ones as crashes', () => {

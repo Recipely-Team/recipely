@@ -8,7 +8,7 @@ import { Failure, FailureCodes } from '@shared-kernel/core';
  * - **It is not an error.** Nothing broke, nothing was refused, and there is
  *   nothing to retry differently. A screen that renders error copy for it tells
  *   a user who simply tapped outside a sheet that something went wrong.
- *   Consumers check `code === FailureCode.Cancelled` and stay silent.
+ *   Consumers check `kind === FailureKind.cancelled` and stay silent.
  * - **Why it is a `Failure` at all.** The operation produced no session, and
  *   `Result<T, Failure>` is the one channel a use case answers on (rule 12).
  *   Widening every social sign-in to `Result<Session | null, …>` would have put

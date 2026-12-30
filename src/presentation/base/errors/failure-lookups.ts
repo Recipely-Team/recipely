@@ -189,8 +189,7 @@ const FALLBACK_ICON: IoniconNameType = 'sad-outline';
 const dedicatedKeyFor = (failure: Failure): FailureContentKeyType | undefined =>
   failure.messageKey === undefined ? undefined : MESSAGE_KEY_TO_CONTENT_KEY[failure.messageKey];
 
-/** Read as partial: a code from a newer server than this table still lands on the generic copy. */
-
+/** A code from a newer server than these tables still lands on the generic copy. */
 const keyFor = (failure: Failure): FailureContentKeyType =>
   dedicatedKeyFor(failure) ?? KEY_BY_KIND[failure.kind] ?? 'unknown';
 

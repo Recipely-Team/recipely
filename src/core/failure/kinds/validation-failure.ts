@@ -26,6 +26,7 @@ export class ValidationFailure extends Failure {
     super(FailureCodes.validation, { message, field, messageKey });
   }
 
+  /** Splits `message` back into one entry per field: `'; '` between fields, `': '` between a field and its text. */
   fieldErrors(): ValidationFieldError[] {
     return this.message.split(Chars.semicolonSpace).map((segment) => {
       const separatorIndex = segment.indexOf(Chars.colonSpace);

@@ -165,7 +165,7 @@ Entry point is `expo-router/entry` (set in `package.json` `main`). App config li
 - `src/application/` — Use cases, Zustand stores, DI registration, test fixtures.
 - `src/domain/` — Entities, value objects, repository interfaces. Pure TypeScript, no framework deps.
 - `src/infrastructure/` — Repository implementations, DTOs, mappers, HTTP client, storage, constants.
-- `src/core/` — what is Recipely's own beside **`shared-kernel`** (our public library: `Result`, `Failure`, `FailureCodes`, `Entity`,
+- `src/core/` — what is Recipely's own beside **`shared-kernel`** (our public library, imported as `@shared-kernel/core`: `Result`, `Failure`, `FailureCodes`, `Entity`,
   `ValueObject`, storage ports, `Chars`, `Numbers`): the failure kinds, `DiagnosticMessage`, the DI `Container`. Building
   blocks only — the DI token list is composition knowledge and lives in `application/di/`.
 

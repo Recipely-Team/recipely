@@ -21,7 +21,8 @@ jest.mock('expo-secure-store', () => ({
 }));
 
 import { kvStore } from '@infrastructure/storage/kv-store';
-import { ok } from '@shared-kernel/core';
+import * as SecureStorage from 'expo-secure-store';
+import { FailureCodes, ok } from '@shared-kernel/core';
 
 describe('kvStore (native, MMKV)', () => {
   beforeEach(() => mockSecure.clear());
@@ -45,5 +46,11 @@ describe('kvStore (native, MMKV)', () => {
     mockSecure.set('k.old', 'x');
     await kvStore.remove('k.old');
     expect(await kvStore.read('k.old')).toEqual(ok(null));
+  });
+
+  it('answers a failure, not a throw, when the phone cannot read its storage', async () => {
+    jest.mocked(SecureStorage.getItemAsync).mockRejectedValueOnce(new Error('keystore'));
+
+    expect(await kvStore.read('k.broken')).toMatchObject({ ok: false, failure: { code: FailureCodes.storageRead } });
   });
 });

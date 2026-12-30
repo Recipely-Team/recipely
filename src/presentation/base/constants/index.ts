@@ -7,7 +7,7 @@
  *   → `@presentation/base/theme`.
  * - A value only one page reads → that page's `model/` folder.
  * - A value only one shared widget reads → a sibling file next to the widget.
- * - Structural literals (`''`, `0`, separators, shared regexes) → `@core/constants`.
+ * - Structural literals (`''`, `0`, separators, shared regexes) → `@shared-kernel/core`.
  * - API endpoints, limits and storage keys → `src/infrastructure/constants/`.
  *
  * The test is reuse, not type: a number is not "a constant" because it is a
