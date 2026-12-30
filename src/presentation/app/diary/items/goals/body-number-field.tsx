@@ -3,7 +3,7 @@ import { SuffixField } from '@presentation/base/widgets/diary/suffix-field';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { diarySizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** One box of a measurement; height in feet has two. */
 interface NumberBox {

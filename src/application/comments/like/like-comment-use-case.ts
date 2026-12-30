@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { CommentRepositoryInterface } from '@domain/comments/comment-repository-interface';
 
 /** Sends a like for the given comment on behalf of the current user. */

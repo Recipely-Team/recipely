@@ -4,7 +4,7 @@ import { ReportCommentSheet, type ReportCommentSheetProps } from '@presentation/
 import { FeedbackDialog } from '@presentation/base/widgets/dialogs/feedback-dialog';
 import { SignInPromptSheet } from '@presentation/base/widgets/sheets/sign-in-prompt-sheet';
 import { useTranslations } from '@presentation/i18n';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 
 export interface RecipeDetailSheetsProps {

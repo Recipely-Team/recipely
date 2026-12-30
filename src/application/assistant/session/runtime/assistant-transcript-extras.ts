@@ -4,7 +4,7 @@ import type { AssistantTranscriptLineKind } from '@application/assistant/session
 import { toTranscriptLines } from '@application/assistant/session/assistant-transcript-lines';
 import type { AssistantActionType } from '@domain/assistant/actions/assistant-action-type';
 import type { ChatRole } from '@domain/drafts/chat-role';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** A line the app adds itself; its id is given when it is placed. */
 type NewLine =

@@ -1,4 +1,4 @@
-import type { RequestMapper } from 'shared-kernel';
+import type { RequestMapper } from '@shared-kernel/core';
 import type { DeviceIdentity } from '@domain/device/device-identity';
 import type { DeviceContextDto } from '@infrastructure/device/device-context-dto';
 

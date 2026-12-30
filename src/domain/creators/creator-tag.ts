@@ -1,4 +1,4 @@
-import { Chars, fail, ok, type Result, ValueObject } from 'shared-kernel';
+import { Chars, fail, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage, FailureField } from '@core/failure/diagnostic-message';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';

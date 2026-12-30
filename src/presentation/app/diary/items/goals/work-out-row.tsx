@@ -6,7 +6,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, diarySizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface WorkOutRowProps {
   onPress: () => void;

@@ -18,7 +18,7 @@ import { formatTimeAgo } from '@presentation/base/utils/format-time-ago';
 import { withName } from '@presentation/base/utils/with-name';
 import { useTranslations } from '@presentation/i18n';
 import type { CommentNodeType } from '@presentation/app/recipes/[recipeId]/model/comments/comment-node';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { AnimationConstants } from '@presentation/base/constants';
 
 export interface CommentCardProps {

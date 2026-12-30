@@ -1,5 +1,5 @@
 import type { ScheduleTimerCompleteCall } from "@application/__fixtures__/schedule-timer-complete-call";
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { NotificationServiceInterface } from "@domain/notifications/notification-service-interface";
 import type { TimerWarningAlert } from "@domain/timers/timer-warning-alert";
 import type { ReminderNotification } from "@domain/notifications/reminders/reminder-notification";

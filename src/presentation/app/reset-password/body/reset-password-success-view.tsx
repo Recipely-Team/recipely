@@ -5,7 +5,7 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontWeights, iconSizes, decorSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 interface ResetPasswordSuccessViewProps {
   onBack: () => void;

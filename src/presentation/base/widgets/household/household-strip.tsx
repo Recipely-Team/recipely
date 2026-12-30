@@ -3,7 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useRouter } from 'expo-router';
 import { useStore } from 'zustand';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import { householdOf } from '@application/households/household-of';
 import { SharedThing, type SharedThingType } from '@application/households/shared-thing';

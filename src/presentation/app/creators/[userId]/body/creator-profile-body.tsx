@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { StoreStatus } from '@application/store/store-status';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ListConstants } from '@presentation/base/constants';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';

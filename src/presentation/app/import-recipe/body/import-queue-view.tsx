@@ -15,7 +15,7 @@ import { ImportQueueStats } from '@presentation/app/import-recipe/body/import-qu
 import { importLookFor } from '@presentation/app/import-recipe/model/import-look-for';
 import { importStageKeysFor } from '@presentation/app/import-recipe/model/import-stage-keys';
 import { ImportDish } from '@presentation/app/import-recipe/model/import-dish';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 
 export interface ImportQueueViewProps {

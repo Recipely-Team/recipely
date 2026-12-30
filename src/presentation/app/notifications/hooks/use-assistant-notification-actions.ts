@@ -11,7 +11,7 @@ import { listReading } from '@presentation/base/hooks/assistant/args/describing/
 import { recipeRoster } from '@presentation/base/hooks/assistant/args/describing/recipe-roster';
 import { SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
 import { rowAt } from '@presentation/base/hooks/assistant/args/resolving/row-at';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** What the notifications screen lends the assistant. */
 interface AssistantNotificationActionsDeps {

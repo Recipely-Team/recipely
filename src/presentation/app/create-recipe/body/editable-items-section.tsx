@@ -13,7 +13,7 @@ import {
   controlSizes,
   borderWidths,
 } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface EditableItemsSectionProps {
   icon: React.ComponentProps<typeof Ionicons>['name'];

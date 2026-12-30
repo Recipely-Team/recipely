@@ -1,6 +1,6 @@
 import { G } from 'react-native-svg';
 import Animated, { useAnimatedProps } from 'react-native-reanimated';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { sampleTrack } from '@presentation/base/widgets/chef/motion/sample-track-animation';
 import { toMatrix } from '@presentation/base/widgets/chef/motion/matrix-animation';
 import { restPose } from '@presentation/base/widgets/chef/motion/rest-pose-animation';

@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';
 import type { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
 import { RecentFoodKind } from '@domain/diary/foods/search/recent-food-kind';

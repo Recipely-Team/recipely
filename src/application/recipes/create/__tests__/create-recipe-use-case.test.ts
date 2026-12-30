@@ -1,6 +1,6 @@
 import { CreateRecipeUseCase } from '@application/recipes/create/create-recipe-use-case';
 import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { CreateRecipeInput } from '@domain/recipes/create/create-recipe-input';

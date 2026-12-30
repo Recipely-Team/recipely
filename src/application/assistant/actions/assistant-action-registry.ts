@@ -1,7 +1,7 @@
 import type { AssistantActionType } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionHandlerType } from '@domain/assistant/actions/assistant-action-handler';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { isAssistantAction } from '@domain/assistant/actions/is-assistant-action';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import { ScreenElementRegistry } from '@application/assistant/screen/screen-element-registry';

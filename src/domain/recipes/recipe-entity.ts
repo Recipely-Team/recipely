@@ -1,5 +1,5 @@
 import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
-import { Entity, fail, isBlank, Numbers, ok, type Result } from 'shared-kernel';
+import { Entity, fail, isBlank, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { RecipeEntityProps } from '@domain/recipes/recipe-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { ValidationFailure } from '@core/failure';

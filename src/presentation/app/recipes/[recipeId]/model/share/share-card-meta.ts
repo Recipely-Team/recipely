@@ -1,6 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
 import { getLocale } from '@presentation/i18n/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ShareCardLayout } from '@presentation/app/recipes/[recipeId]/model/share/share-card-layout';
 
 const MINUTES_PER_HOUR = 60;

@@ -1,4 +1,4 @@
-import { Numbers, ValueObject } from 'shared-kernel';
+import { Numbers, ValueObject } from '@shared-kernel/core';
 
 interface ViewerReactionValue {
   readonly count: number;

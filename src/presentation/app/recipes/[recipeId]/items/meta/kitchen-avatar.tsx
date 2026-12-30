@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, BrandColors } from '@presentation/base/theme';
 import { RecipelyLogo } from '@presentation/base/widgets/brand/recipely-logo';

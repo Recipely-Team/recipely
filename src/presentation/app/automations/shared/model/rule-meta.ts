@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { DmRuleEntity } from '@domain/instagram/dm/dm-rule-entity';
 
 /** "124 sent · Off" / "124 sent · Paused" — a rule card's meta line (spec §2). */

@@ -1,4 +1,4 @@
-import { fail } from 'shared-kernel';
+import { fail } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { FridgeDiet } from '@domain/fridge/ideas/fridge-diet';
 import { FridgeRepository } from '@infrastructure/fridge/fridge-repository';

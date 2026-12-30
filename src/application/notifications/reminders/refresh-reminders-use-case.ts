@@ -1,4 +1,4 @@
-import { Chars, Numbers, TimeUnits } from 'shared-kernel';
+import { Chars, Numbers, TimeUnits } from '@shared-kernel/core';
 import type { NotificationServiceInterface } from '@domain/notifications/notification-service-interface';
 import type { PreferenceStoreInterface } from '@domain/storage/preference-store-interface';
 import type { ReminderCopy } from '@domain/notifications/reminders/reminder-copy';

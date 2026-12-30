@@ -1,5 +1,5 @@
 import { t } from '@presentation/i18n';
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import { ErrorMessageKey, NetworkFailure, NotFoundFailure, RateLimitFailure, ServerFailure, UnauthorizedFailure, ValidationFailure } from '@core/failure';
 import {
   failureContent,

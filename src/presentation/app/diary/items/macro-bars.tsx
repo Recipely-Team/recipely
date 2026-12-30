@@ -5,7 +5,7 @@ import { useDiaryTones } from '@presentation/base/theme/colors/tones/use-diary-t
 import { diarySizes, spacing } from '@presentation/base/theme';
 import { MacroBar } from '@presentation/app/diary/items/macro-bar';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { NutritionMacro } from '@domain/recipes/nutrition/nutrition-macro';
 
 export interface MacroBarsProps {

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { type LayoutChangeEvent, type GestureResponderEvent, StyleSheet, View } from 'react-native';
 import Svg, { Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { FunnelDay } from '@domain/instagram/stats/funnel-day';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';

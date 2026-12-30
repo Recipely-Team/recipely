@@ -14,7 +14,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, lineHeights, iconSizes, layoutSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { NutritionPanel } from '@presentation/app/recipes/[recipeId]/items/nutrition/nutrition-panel';
 import { AddToDiaryButton } from '@presentation/app/recipes/[recipeId]/items/diary/add-to-diary-button';
 import { AddToPlanButton } from '@presentation/app/recipes/[recipeId]/items/diary/add-to-plan-button';

@@ -1,4 +1,4 @@
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 
 /**
  * A failed write as the model reads it: the backend's message key when there

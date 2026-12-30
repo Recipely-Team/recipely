@@ -1,7 +1,7 @@
 import { RequestEpoch } from '@application/store/request-epoch';
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import { createStore } from 'zustand/vanilla';
 import { recipeToSummary } from '@domain/recipes/recipe-to-summary';
 import type { RecipeAuthoringStore } from '@application/recipes/create/recipe-authoring-store-contract';

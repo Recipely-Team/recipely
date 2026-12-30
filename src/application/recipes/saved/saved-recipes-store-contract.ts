@@ -1,5 +1,5 @@
 import type { Page } from '@domain/common/page';
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import type { PagedList } from '@application/store/paging/paged-list';
 

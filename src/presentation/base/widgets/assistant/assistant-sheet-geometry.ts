@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant-metrics';
 
 /** Where the typing sheet sits, and how tall it is. Only its own module names it. */

@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repository-interface';
 
 /** The most recently saved recipes; older ones get a copy when they are opened. */

@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Splits a list into rows of two — the macro grid's two columns. */
 export const pairUp = <T>(items: readonly T[]): T[][] => {

@@ -9,7 +9,7 @@ import { recipeReading } from '@presentation/base/hooks/assistant/args/describin
 import { SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
 import { rowAt } from '@presentation/base/hooks/assistant/args/resolving/row-at';
 import { startTimer } from '@presentation/base/timers/timer-controls';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { stepTimerId } from '@presentation/base/timers/step-timer-id';
 import { useAssistantRecipeNote } from '@presentation/app/recipes/[recipeId]/hooks/notes/use-assistant-recipe-note';
 import { resolveStepTarget } from '@presentation/app/recipes/[recipeId]/cook/model/resolve-step-target';

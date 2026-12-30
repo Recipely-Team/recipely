@@ -5,7 +5,7 @@ import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { avatarSizes, borderWidths, controlSizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface BlockedPersonRowProps {
   person: BlockedPersonEntity;

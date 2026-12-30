@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { ErrorMessageKey } from '@core/failure';
 import type { FridgeRepositoryInterface } from '@domain/fridge/fridge-repository-interface';
 import { FridgeDiet } from '@domain/fridge/ideas/fridge-diet';

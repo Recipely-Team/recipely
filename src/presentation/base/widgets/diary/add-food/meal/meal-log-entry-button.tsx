@@ -5,7 +5,7 @@ import { DirectionalIcon } from '@presentation/base/widgets/direction/directiona
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, diarySizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 
 export interface MealLogEntryButtonProps {

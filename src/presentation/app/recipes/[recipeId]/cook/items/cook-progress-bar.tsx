@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { controlSizes, radii } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface CookProgressBarProps {
   /** Zero-based step on screen. */

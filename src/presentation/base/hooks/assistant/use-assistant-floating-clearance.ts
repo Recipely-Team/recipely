@@ -2,7 +2,7 @@ import { usePathname } from 'expo-router';
 import { RoutePaths } from '@presentation/base/constants';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { controlSizes, spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Routes that already put a floating control in the bottom-right corner.

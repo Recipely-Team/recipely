@@ -1,4 +1,4 @@
-import { Failure, FailureCodes } from 'shared-kernel';
+import { Failure, FailureCodes } from '@shared-kernel/core';
 
 /**
  * Failure produced when the server itself errored (HTTP 5xx). The fault is on

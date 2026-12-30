@@ -1,4 +1,4 @@
-import { fail, Numbers, ok, type Result, ValueObject } from 'shared-kernel';
+import { fail, Numbers, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { DiaryLimits } from '@domain/diary/diary-limits';

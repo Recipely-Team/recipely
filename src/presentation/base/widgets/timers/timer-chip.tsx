@@ -11,7 +11,7 @@ import type { TimerEntry } from '@application/timers/timer-entry';
 import { spacing, radii, fontSizes, fontWeights, lineHeights, lineHeightFor, iconSizes, controlSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { RoutePaths } from '@presentation/base/constants';
-import { Numbers, TimeUnits } from 'shared-kernel';
+import { Numbers, TimeUnits } from '@shared-kernel/core';
 
 interface TimerChipProps {
   entry: TimerEntry;

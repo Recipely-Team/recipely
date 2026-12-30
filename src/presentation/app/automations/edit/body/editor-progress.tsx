@@ -1,6 +1,6 @@
 import { useTranslations } from '@presentation/i18n';
 import { StyleSheet, View } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { AutomationMetrics } from '@presentation/base/widgets/instagram/automation-metrics';
 import { radii, spacing } from '@presentation/base/theme';

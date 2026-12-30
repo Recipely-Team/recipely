@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { UserProfileEntity } from '@domain/user-profile/user-profile-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, fontSizes, fontWeights, lineHeights, spacing } from '@presentation/base/theme';
 import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';

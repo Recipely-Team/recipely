@@ -1,4 +1,4 @@
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { UnauthorizedFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { optional } from '@core/guards/type-guards';

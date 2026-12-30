@@ -1,4 +1,4 @@
-import { hasKey, isString } from 'shared-kernel';
+import { hasKey, isString } from '@shared-kernel/core';
 
 /**
  * What a provider error says, with its code first: `10: DEVELOPER_ERROR` from

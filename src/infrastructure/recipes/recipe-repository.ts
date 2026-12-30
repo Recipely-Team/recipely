@@ -1,4 +1,4 @@
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { type RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { RecipeDetail } from '@domain/recipes/recipe-detail';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';

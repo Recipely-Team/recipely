@@ -1,4 +1,4 @@
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 

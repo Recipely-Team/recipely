@@ -5,7 +5,7 @@ import { FoodThumb } from '@presentation/base/widgets/diary/food-thumb';
 import { FoodThumbIcon } from '@presentation/base/widgets/diary/food-thumb-icon';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { controlSizes, fontSizes, fontWeights, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanRecipeRowProps {
   name: string;

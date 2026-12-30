@@ -21,7 +21,7 @@ import { FeedbackSheet } from '@presentation/app/profile/sheets/feedback-sheet';
 import { WebFeedbackModal } from '@presentation/app/profile/sheets/web-feedback-modal';
 import { appVersion } from '@presentation/base/utils/app-version';
 import { PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '@infrastructure/constants/api/api-hosts';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useAssistantSettingsActions } from '@presentation/app/profile/hooks/use-assistant-settings-actions';
 import type { useSignOutFlow } from '@presentation/app/profile/hooks/use-sign-out-flow';
 import { ProfileWebSettings } from '@presentation/app/profile/body/profile-web-settings';

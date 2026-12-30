@@ -29,7 +29,7 @@ import { AssistantGrantStatus } from '@domain/assistant/session/assistant-grant-
 import type { AssistantTokenRepositoryInterface } from '@domain/assistant/session/assistant-token-repository-interface';
 import type { LiveSessionCredentials } from '@domain/assistant/session/live-session-credentials';
 import { ChatRole } from '@domain/drafts/chat-role';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 interface AssistantSessionStoreDeps {
   session: AssistantSession<LiveSessionCredentials>;

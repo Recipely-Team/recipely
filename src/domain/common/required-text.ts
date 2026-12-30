@@ -1,4 +1,4 @@
-import { fail, isBlank, ok, type Result, ValueObject } from 'shared-kernel';
+import { fail, isBlank, ok, type Result, ValueObject } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 
 /**

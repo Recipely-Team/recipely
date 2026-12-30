@@ -1,7 +1,7 @@
 /** Help & Feedback: the phone sheet and the web dialog both need a subject and a message, say when sending failed, and thank the sender. */
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import type { ApplicationStores } from '@application/di/application-stores';
 import type { FeedbackStore } from '@application/feedback/feedback-store-contract';

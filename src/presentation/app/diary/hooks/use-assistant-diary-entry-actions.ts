@@ -5,7 +5,7 @@ import type { AssistantActionResultType } from '@domain/assistant/actions/assist
 import type { DiaryDay } from '@domain/diary/day/diary-day';
 import type { FoodLogEntryEntity } from '@domain/diary/food-log-entry-entity';
 import { Servings } from '@domain/diary/entry/servings';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
 import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/diary-arg-error';

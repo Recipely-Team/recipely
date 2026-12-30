@@ -1,4 +1,4 @@
-import type { SecureStore } from 'shared-kernel';
+import type { SecureStore } from '@shared-kernel/core';
 import { isAndroid, isIos } from '@infrastructure/constants/platform';
 import { createAppAttestor } from '@infrastructure/integrity/create-app-attestor';
 import { AppAttestAttestor } from '@infrastructure/integrity/app-attest-attestor';

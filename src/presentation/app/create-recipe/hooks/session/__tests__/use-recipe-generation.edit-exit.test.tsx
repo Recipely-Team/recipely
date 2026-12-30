@@ -10,7 +10,7 @@
 import type { MyRecipesStore } from '@application/recipes/my-recipes/my-recipes-store-contract';
 import { useState } from 'react';
 import { act } from 'react-test-renderer';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import type { StoreApi } from 'zustand/vanilla';
 import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repository';

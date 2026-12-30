@@ -10,7 +10,7 @@ import { DayCell } from '@presentation/app/diary/items/day-cell';
 import { formatLongDate } from '@presentation/app/diary/model/format-long-date';
 import { useHorizontalSwipe } from '@presentation/base/hooks/interaction/use-horizontal-swipe';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 import type { DayLook } from '@presentation/app/diary/model/day-look';
 

@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** The longest note a user may add to photos sent to the AI (specs/photo-note-rn-spec.md). */
 export const PHOTO_NOTE_MAX_CHARS = 300;

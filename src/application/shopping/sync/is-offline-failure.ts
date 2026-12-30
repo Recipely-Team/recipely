@@ -1,4 +1,4 @@
-import { type Failure, FailureCodes } from 'shared-kernel';
+import { type Failure, FailureCodes } from '@shared-kernel/core';
 
 /**
  * The API was never reached — the request timed out or the connection dropped — so the change

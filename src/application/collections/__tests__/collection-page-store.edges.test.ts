@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { ErrorMessageKey, NotFoundFailure } from '@core/failure';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { configureCollectionPageStore } from '@application/collections/page/collection-page-store';

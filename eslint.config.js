@@ -1,7 +1,7 @@
 // https://docs.expo.dev/guides/using-eslint/
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
-const { default: sharedKernel } = require('eslint-plugin-shared-kernel');
+const { default: sharedKernel } = require('@shared-kernel/eslint-plugin');
 const oneDeclarationPerFile = require('./eslint-rules/one-declaration-per-file');
 
 // Expo inlines EXPO_PUBLIC_* variables only when read with a dot (`process.env.EXPO_PUBLIC_X`); a

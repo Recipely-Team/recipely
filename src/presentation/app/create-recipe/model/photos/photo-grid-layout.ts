@@ -1,5 +1,5 @@
 import { spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { photoGridColumns } from '@presentation/app/create-recipe/model/photos/photo-grid-columns';
 
 /** The cover spans this many columns and rows. */

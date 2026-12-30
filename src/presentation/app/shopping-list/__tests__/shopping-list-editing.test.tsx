@@ -9,7 +9,7 @@ jest.mock('expo-router', () => ({
 }));
 
 import { act, type ReactTestInstance } from 'react-test-renderer';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { ErrorMessageKey, NetworkFailure, ValidationFailure } from '@core/failure';
 import { fakeShoppingRepository, shoppingItemOf, shoppingStoreOf } from '@application/shopping/__fixtures__/shopping-fixtures';
 import type { ApplicationStores } from '@application/di/application-stores';

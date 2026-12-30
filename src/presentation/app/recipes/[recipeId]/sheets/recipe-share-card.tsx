@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { fontWeights } from '@presentation/base/theme';
 import { SiteMetadata } from '@presentation/base/constants/site-metadata';
 import { useTranslations, useLocale } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { PROD_WEB_APP_DOMAIN } from '@infrastructure/constants/api/api-hosts';
 import { isWeb } from '@infrastructure/constants/platform';
 import { ShareCardLayout as L } from '@presentation/app/recipes/[recipeId]/model/share/share-card-layout';

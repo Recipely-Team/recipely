@@ -2,7 +2,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
 import type { NotificationsStore } from '@application/notifications/notifications-store-contract';
-import { type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { Page } from '@domain/common/page';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
 import { PagedListLoader } from '@application/store/paging/paged-list-loader';

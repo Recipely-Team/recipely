@@ -1,4 +1,4 @@
-import type { RequestMapper } from 'shared-kernel';
+import type { RequestMapper } from '@shared-kernel/core';
 import type { FoodProductsQueryDto } from '@infrastructure/diary/foods/write/food-products-query-dto';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
 

@@ -1,4 +1,4 @@
-import { type Failure, ok, type Result } from 'shared-kernel';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { GameSession } from '@domain/games/game-session';
 import type { GameSessionRepositoryInterface } from '@domain/games/game-session-repository-interface';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';

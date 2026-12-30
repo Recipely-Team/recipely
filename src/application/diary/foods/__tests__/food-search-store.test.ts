@@ -1,4 +1,4 @@
-import { fail, ok, type Result } from 'shared-kernel';
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import type { Page } from '@domain/common/page';
 import { StoreStatus } from '@application/store/store-status';

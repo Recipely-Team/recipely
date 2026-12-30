@@ -1,5 +1,5 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { defaultChefLook } from '@domain/chef/default-chef-look';
 import type { ChefStore } from '@application/chef/chef-store-contract';
 

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { useRouter } from 'expo-router';
 import { StoreStatus } from '@application/store/store-status';
-import { Chars, type Failure, Numbers } from 'shared-kernel';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 import { toPhotoNote } from '@domain/common/photo-note';
 import { useAssistantPhotoNote } from '@presentation/base/hooks/assistant/actions/use-assistant-photo-note';
 import { useStores } from '@presentation/bootstrap/use-stores';

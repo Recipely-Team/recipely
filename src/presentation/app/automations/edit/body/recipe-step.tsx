@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { StoreStatus } from '@application/store/store-status';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useDebouncedValue } from '@presentation/base/hooks/interaction/use-debounced-value';

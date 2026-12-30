@@ -19,7 +19,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, avatarSizes, borderWidths, shadows, targetSizes } from '@presentation/base/theme';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { formatRating } from '@presentation/base/utils/format-rating';
 import { ProvenanceNote } from '@presentation/base/widgets/badges/provenance-note';
 import type { GalleryOwnerControls } from '@presentation/app/recipes/[recipeId]/model/gallery-owner-controls';

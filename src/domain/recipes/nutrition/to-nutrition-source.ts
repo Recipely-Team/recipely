@@ -1,4 +1,4 @@
-import { isString } from 'shared-kernel';
+import { isString } from '@shared-kernel/core';
 import { NutritionSource, type NutritionSourceType } from '@domain/recipes/nutrition/nutrition-source';
 
 const KNOWN: ReadonlySet<string> = new Set(Object.values(NutritionSource));

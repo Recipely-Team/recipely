@@ -1,4 +1,4 @@
-import { type Mapper, Numbers, ok } from 'shared-kernel';
+import { type Mapper, Numbers, ok } from '@shared-kernel/core';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import { MealParseNote, type MealParseNoteType } from '@domain/diary/meal/meal-parse-note';
 import type { MealParseResult } from '@domain/diary/meal/meal-parse-result';

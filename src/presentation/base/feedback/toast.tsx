@@ -23,7 +23,7 @@ import {
 import { useAnnounce } from '@presentation/base/hooks/accessibility/use-announce';
 import { useScreenReaderEnabled } from '@presentation/base/hooks/accessibility/use-screen-reader-enabled';
 import type { ToastItem } from '@presentation/base/feedback/toast-item';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { AnimationConstants } from '@presentation/base/constants';
 
 const ENTER_OFFSET = 16;

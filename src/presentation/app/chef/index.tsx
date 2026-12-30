@@ -2,7 +2,7 @@ import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';

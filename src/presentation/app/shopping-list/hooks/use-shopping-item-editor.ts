@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { shoppingAmountText } from '@domain/shopping/items/shopping-amount-text';
 import type { ShoppingItemEdit } from '@application/shopping/write/shopping-item-edit';

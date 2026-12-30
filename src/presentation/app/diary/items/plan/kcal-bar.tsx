@@ -2,7 +2,7 @@ import { StyleSheet, View, type DimensionValue } from 'react-native';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useDiaryTones } from '@presentation/base/theme/colors/tones/use-diary-tones';
 import { radii } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface KcalBarProps {
   planned: number;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
-import { Chars, type Failure, Numbers } from 'shared-kernel';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
 import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button';
 import { WebFeedbackForm } from '@presentation/app/profile/sheets/web-feedback-form';

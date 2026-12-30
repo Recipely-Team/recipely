@@ -1,5 +1,5 @@
 import { RoutePaths } from '@presentation/base/constants';
-import { Chars, isString, Numbers } from 'shared-kernel';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
 import { AppPatterns } from '@core/constants';
 
 /**

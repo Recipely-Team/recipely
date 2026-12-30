@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { ActivityLevel } from '@domain/diary/goals/activity-level';
 import { BodySex } from '@domain/diary/goals/body-sex';
 import { GoalAim } from '@domain/diary/goals/goal-aim';

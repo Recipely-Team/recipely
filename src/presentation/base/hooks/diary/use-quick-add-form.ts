@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { LoggableFood } from '@domain/diary/entry/loggable-food';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import { Nutrients } from '@domain/diary/nutrition/nutrients';

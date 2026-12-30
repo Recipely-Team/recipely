@@ -4,7 +4,7 @@
  */
 import { act, type ReactTestInstance } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { CancelledFailure, UnknownFailure } from '@core/failure';
 import type { PremiumStore } from '@application/subscriptions/premium-store-contract';
 import type { ApplicationStores } from '@application/di/application-stores';

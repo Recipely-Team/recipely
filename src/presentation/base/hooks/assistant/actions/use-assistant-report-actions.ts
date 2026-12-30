@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { appVersion } from '@presentation/base/utils/app-version';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';
 import { getLocale } from '@presentation/i18n';
 import { UnknownFailure } from '@core/failure';

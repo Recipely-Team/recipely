@@ -6,7 +6,7 @@ import { HeroCook } from '@presentation/app/onboarding/items/hero-cook';
 import { HeroPlan } from '@presentation/app/onboarding/items/hero-plan';
 import { HeroFridge } from '@presentation/app/onboarding/items/hero-fridge';
 import { OnboardingSlideKind } from '@presentation/app/onboarding/model/onboarding-slide-kind';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** The web stage is roomier; the art grows with it, capped as the spec says. */
 const HERO_WEB_SCALE = 1.25;

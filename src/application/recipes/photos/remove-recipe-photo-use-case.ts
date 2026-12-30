@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repository-interface';
 
 /** Takes one photo back off a recipe the signed-in user owns. */

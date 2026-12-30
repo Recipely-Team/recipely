@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant-metrics';
 

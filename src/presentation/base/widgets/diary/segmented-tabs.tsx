@@ -4,7 +4,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { diarySizes, fontSizes, fontWeights, lineHeights, radii, spacing } from '@presentation/base/theme';
 import type { SegmentOption } from '@presentation/base/widgets/diary/segment-option';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface SegmentedTabsProps<K extends string> {
   options: readonly SegmentOption<K>[];

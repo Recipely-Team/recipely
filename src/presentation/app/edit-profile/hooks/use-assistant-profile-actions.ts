@@ -10,7 +10,7 @@ import {
   type EditProfileSaveOutcomeType,
 } from '@presentation/app/edit-profile/model/edit-profile-save-outcome';
 import { Answer, SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /** The profile-editing capability this hook needs, named where it is consumed. */

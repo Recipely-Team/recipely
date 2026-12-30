@@ -3,7 +3,7 @@ import { isWeb } from '@infrastructure/constants/platform';
 import { Animated, Easing, type StyleProp, type ViewStyle } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { AnimationConstants } from '@presentation/base/constants';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const RISE_DISTANCE = 14;
 const FLOAT_DISTANCE = 7;

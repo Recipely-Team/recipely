@@ -9,7 +9,7 @@ import { editableToSnapshot } from '@presentation/app/create-recipe/model/drafti
 import { recipeToEditable } from '@presentation/app/create-recipe/model/drafting/recipe-to-editable';
 import { buildRefineReply } from '@presentation/app/create-recipe/model/generation/build-refine-reply';
 import { diffEditableRecipes } from '@presentation/app/create-recipe/model/refine/diff-editable-recipes';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 import type { Dispatch, SetStateAction } from 'react';
 import type { DietProfile } from '@domain/diet/diet-profile';

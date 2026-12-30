@@ -6,7 +6,7 @@ import { pauseTimer, resumeTimer, stopTimer } from '@presentation/base/timers/ti
 import { rowAt } from '@presentation/base/hooks/assistant/args/resolving/row-at';
 import { timerStore } from '@application/timers/timer-store';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /**

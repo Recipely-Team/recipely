@@ -8,7 +8,7 @@ import { statusLabel } from '@presentation/app/diary/shared/model/status-label';
 import { statusMarkerFor } from '@presentation/app/diary/shared/model/status-marker-for';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const TONED = [CalorieStatus.Under, CalorieStatus.On, CalorieStatus.Over, CalorieStatus.Far] as const;
 

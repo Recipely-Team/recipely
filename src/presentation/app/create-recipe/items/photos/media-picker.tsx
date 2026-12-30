@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { lineHeightFor, lineHeights, fontSizes, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { useMediaPick } from '@presentation/app/create-recipe/hooks/use-media-pick';
 import { photoGridLayout } from '@presentation/app/create-recipe/model/photos/photo-grid-layout';

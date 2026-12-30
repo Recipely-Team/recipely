@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NotFoundFailure } from '@core/failure';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import type { CollectionRepositoryInterface } from '@domain/collections/collection-repository-interface';

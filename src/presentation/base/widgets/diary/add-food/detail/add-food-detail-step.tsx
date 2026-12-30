@@ -15,7 +15,7 @@ import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-n
 import { formatDayMonth } from '@presentation/base/utils/diary/format-day-month';
 import { controlSizes, diarySizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface AddFoodDetailStepProps {
   food: LoggableFood;

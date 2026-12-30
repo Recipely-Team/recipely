@@ -1,4 +1,4 @@
-import { isString } from 'shared-kernel';
+import { isString } from '@shared-kernel/core';
 
 /** A field the model sent as a number or a numeric string; `undefined` when absent, `NaN` when unreadable. */
 export const readNumber = (value: unknown): number | undefined => {

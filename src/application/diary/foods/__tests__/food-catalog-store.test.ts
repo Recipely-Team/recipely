@@ -1,4 +1,4 @@
-import { ok, type Result } from 'shared-kernel';
+import { ok, type Result } from '@shared-kernel/core';
 import type { NotFoundFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import type { FoodDetail } from '@domain/diary/foods/product/food-detail';

@@ -9,7 +9,7 @@ import {
 } from '@presentation/base/hooks/assistant/args/scrolling/scroll-tuning';
 import type { AssistantScrollDirectionType } from '@presentation/base/hooks/assistant/args/scrolling/assistant-scroll-direction';
 import { moveScrollTo } from '@presentation/base/hooks/assistant/args/scrolling/move-scroll-to';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** The handle the props carry, named here so the ref that holds it has a type. */
 type ScrollHandleType = Parameters<AssistantScrollableProps['ref']>[0];

@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import type { CreatorTag } from '@domain/creators/creator-tag';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';

@@ -1,4 +1,4 @@
-import { FailureCodes } from 'shared-kernel';
+import { FailureCodes } from '@shared-kernel/core';
 
 // The provider is loaded in an isolated module registry, so its failure classes are not ours: compare codes.
 

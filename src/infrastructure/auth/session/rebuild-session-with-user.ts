@@ -1,4 +1,4 @@
-import { type Failure, ok, type Result } from 'shared-kernel';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import type { RecipelyUserDto } from '@infrastructure/auth/dtos/recipely-user-dto';
 import { toUser } from '@infrastructure/auth/user-info-mapper';

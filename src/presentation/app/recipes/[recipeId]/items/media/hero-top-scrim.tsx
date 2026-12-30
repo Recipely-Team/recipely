@@ -3,7 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { BrandColors } from '@presentation/base/theme/colors/palette/brand-colors';
 import { photoViewerSizes } from '@presentation/app/recipes/[recipeId]/model/photos/photo-viewer-sizes';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The shade across the top of the phone hero, so the back, share, like and

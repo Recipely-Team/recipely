@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * The string an attestation is bound to: verb, path and the request's own id.

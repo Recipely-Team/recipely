@@ -1,4 +1,4 @@
-import { Chars, isRecord, isString } from 'shared-kernel';
+import { Chars, isRecord, isString } from '@shared-kernel/core';
 import type { GameToHost } from '@presentation/app/games/play/model/game-to-host';
 
 const KIT = 1;

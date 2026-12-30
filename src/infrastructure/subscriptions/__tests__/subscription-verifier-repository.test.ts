@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { DevicePlatform } from '@domain/notifications/device-platform';
 import { SubscriptionVerifierRepository } from '@infrastructure/subscriptions/subscription-verifier-repository';

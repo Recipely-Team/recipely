@@ -1,4 +1,4 @@
-import { type Failure, ok, type Result } from 'shared-kernel';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { DeviceIdentity } from '@domain/device/device-identity';
 import type { DeviceRepositoryInterface } from '@domain/device/device-repository-interface';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';

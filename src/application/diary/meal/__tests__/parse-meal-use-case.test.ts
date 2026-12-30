@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { ErrorMessageKey } from '@core/failure';
 import type { FoodDiaryRepositoryInterface } from '@domain/diary/food-diary-repository-interface';
 import { MealParseInputKind } from '@domain/diary/meal/meal-parse-input-kind';

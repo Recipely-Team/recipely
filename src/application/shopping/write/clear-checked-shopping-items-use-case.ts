@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { ShoppingListRepositoryInterface } from '@domain/shopping/shopping-list-repository-interface';
 
 /** Removes every ticked line ("Clear completed"); answers how many went. */

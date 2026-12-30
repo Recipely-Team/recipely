@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, Easing } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { isWeb } from '@infrastructure/constants/platform';
 import { AnimationConstants } from '@presentation/base/constants';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** How long each slide holds before the next one (Onboarding 2026 spec). */
 const SLIDE_MS = 6000;

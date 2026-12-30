@@ -6,7 +6,7 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({
 }));
 
 import { createStore } from 'zustand/vanilla';
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';
 import type { ApplicationStores } from '@application/di/application-stores';

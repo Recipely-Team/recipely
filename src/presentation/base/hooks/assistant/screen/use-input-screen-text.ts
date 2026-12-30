@@ -1,4 +1,4 @@
-import { Chars, isString } from 'shared-kernel';
+import { Chars, isString } from '@shared-kernel/core';
 import { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { useScreenElement } from '@presentation/base/hooks/assistant/screen/use-screen-element';
 

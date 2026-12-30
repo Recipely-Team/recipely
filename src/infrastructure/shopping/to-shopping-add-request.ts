@@ -1,4 +1,4 @@
-import type { RequestMapper } from 'shared-kernel';
+import type { RequestMapper } from '@shared-kernel/core';
 import type { ShoppingItemDraft } from '@domain/shopping/items/shopping-item-draft';
 import type { ShoppingAddRequestDto } from '@infrastructure/shopping/dtos/shopping-add-request-dto';
 

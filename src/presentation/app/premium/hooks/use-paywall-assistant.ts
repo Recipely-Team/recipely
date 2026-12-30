@@ -1,5 +1,5 @@
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import { PremiumProductIds } from '@application/subscriptions/premium-product-ids';
 import type { SubscriptionProduct } from '@domain/subscriptions/subscription-product';

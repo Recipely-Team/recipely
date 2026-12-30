@@ -1,6 +1,6 @@
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import type { AttestationChallengeDto } from '@infrastructure/integrity/dtos/attestation-challenge-dto';
 import type { AppleKeyRegistrationDto } from '@infrastructure/integrity/dtos/apple-key-registration-dto';
 

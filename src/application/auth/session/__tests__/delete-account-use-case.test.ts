@@ -1,6 +1,6 @@
 import { FakeAuthRepository } from '@application/__fixtures__/fake-auth-repository';
 import { DeleteAccountUseCase } from '@application/auth/session/delete-account-use-case';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 
 describe('DeleteAccountUseCase', () => {

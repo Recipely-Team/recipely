@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import type { Page } from '@domain/common/page';
 import { nutrientsOf } from '@domain/diary/__fixtures__/nutrients-of';
 import { FoodProduct } from '@domain/diary/foods/product/food-product';

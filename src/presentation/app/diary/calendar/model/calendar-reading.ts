@@ -1,7 +1,7 @@
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { CalendarMonth } from '@domain/diary/calendar/calendar-month';
 import type { DiaryMonth } from '@domain/diary/month/diary-month';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { datePart } from '@presentation/app/diary/model/assistant/date-part';
 import { formatMonthYear } from '@presentation/app/diary/shared/model/format-month-year';
 

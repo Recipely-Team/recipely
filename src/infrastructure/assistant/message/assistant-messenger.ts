@@ -4,7 +4,7 @@ import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import type { AssistantMessageResponseDto } from '@infrastructure/assistant/message/dtos/assistant-message-response-dto';
 import type { AssistantMessengerInterface } from '@domain/assistant/session/assistant-messenger-interface';
 import type { AssistantTextReply } from '@domain/assistant/session/assistant-text-reply';
-import { Chars, fail, type Failure, isNonEmptyString, Numbers, ok, type Result } from 'shared-kernel';
+import { Chars, fail, type Failure, isNonEmptyString, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 
 /**

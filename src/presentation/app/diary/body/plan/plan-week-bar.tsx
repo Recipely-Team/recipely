@@ -7,7 +7,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatWeekRange } from '@presentation/base/utils/meal-plan/format-week-range';
 import { borderWidths, controlSizes, fontSizes, fontWeights, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface PlanWeekBarProps {
   weekStart: CalendarDate;

@@ -1,4 +1,4 @@
-import { type Failure, isNonEmptyString, ok, type Result } from 'shared-kernel';
+import { type Failure, isNonEmptyString, ok, type Result } from '@shared-kernel/core';
 import { CreatorNotificationType } from '@domain/notifications/creator-notification-type';
 import { toCreatorPlatform } from '@domain/creators/to-creator-platform';
 import type { DevicePlatform } from '@domain/notifications/device-platform';

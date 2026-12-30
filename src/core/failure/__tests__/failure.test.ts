@@ -1,4 +1,4 @@
-import { type Failure, FailureCodes } from 'shared-kernel';
+import { type Failure, FailureCodes } from '@shared-kernel/core';
 import { NetworkFailure, NotFoundFailure, UnauthorizedFailure, UnknownFailure, ValidationFailure } from '@core/failure';
 
 describe('Failure subclasses', () => {

@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { Diet } from '@domain/diet/diet';
 import { kindList } from '@presentation/base/diet/kind-list';
 import { useDietProfile } from '@presentation/base/hooks/diet/use-diet-profile';

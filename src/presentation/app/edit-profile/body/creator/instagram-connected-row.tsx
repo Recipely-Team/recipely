@@ -3,7 +3,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { CreatorPlatform } from '@domain/creators/creator-platform';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { InstagramConnection } from '@domain/instagram/connect/instagram-connection';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';

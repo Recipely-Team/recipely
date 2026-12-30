@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { StatsMetrics } from '@presentation/app/automations/stats/model/stats-metrics';

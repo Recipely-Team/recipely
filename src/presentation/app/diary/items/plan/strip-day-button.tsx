@@ -9,7 +9,7 @@ import { formatPlanDay } from '@presentation/base/utils/meal-plan/format-plan-da
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { borderWidths, fontSizes, fontWeights, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface StripDayButtonProps {
   date: CalendarDate;

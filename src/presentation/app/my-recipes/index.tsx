@@ -29,7 +29,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { RoutePaths } from '@presentation/base/constants';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export const MyRecipesScreen = (): React.JSX.Element => {
   const t = useTranslations();

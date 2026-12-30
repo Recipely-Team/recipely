@@ -5,7 +5,7 @@
  * for the browser global (the jest environment is node, which has none).
  */
 import { kvStore } from '@infrastructure/storage/kv-store.web';
-import { type KeyValueStore, ok } from 'shared-kernel';
+import { type KeyValueStore, ok } from '@shared-kernel/core';
 
 const mem = new Map<string, string>();
 

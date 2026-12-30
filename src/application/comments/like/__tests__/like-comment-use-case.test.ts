@@ -1,5 +1,5 @@
 import { LikeCommentUseCase } from '@application/comments/like/like-comment-use-case';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import type { CommentRepositoryInterface } from '@domain/comments/comment-repository-interface';
 

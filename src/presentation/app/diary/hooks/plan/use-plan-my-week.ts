@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { MealSlot, type MealSlotType } from '@domain/diary/meal-slot';
 import { Servings } from '@domain/diary/entry/servings';

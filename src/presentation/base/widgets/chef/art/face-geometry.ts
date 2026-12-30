@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { chefColors as c } from '@presentation/base/theme/colors/palette/chef-colors';
 import { chefGeometry as geo } from '@presentation/base/widgets/chef/model/chef-geometry';
 import type { ChefNode } from '@presentation/base/widgets/chef/model/chef-node';

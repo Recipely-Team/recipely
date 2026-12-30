@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useStore } from 'zustand';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { CollectionChoice } from '@domain/collections/collection-choice';
 import { StoreStatus } from '@application/store/store-status';
 import { useStores } from '@presentation/bootstrap/use-stores';

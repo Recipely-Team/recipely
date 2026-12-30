@@ -2,7 +2,7 @@ import type { TranslationsType } from '@presentation/i18n';
 import { Linking, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import { ProvenanceMark, type ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
-import { Chars, Numbers, UrlSchemes } from 'shared-kernel';
+import { Chars, Numbers, UrlSchemes } from '@shared-kernel/core';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { instagramProfileUrl, tiktokProfileUrl } from '@presentation/base/constants';

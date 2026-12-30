@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { FoldOrientation } from '@domain/display/fold-orientation';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { OrientationType } from '@presentation/base/responsive/orientation-type';

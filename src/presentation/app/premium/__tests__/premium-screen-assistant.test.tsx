@@ -4,7 +4,7 @@
  */
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';

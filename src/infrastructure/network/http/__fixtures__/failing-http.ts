@@ -1,4 +1,4 @@
-import { fail, type Failure } from 'shared-kernel';
+import { fail, type Failure } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import { withHttpVerbs } from '@infrastructure/network/http/__fixtures__/with-http-verbs';

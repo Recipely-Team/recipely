@@ -2,7 +2,7 @@ import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { fontSizes, fontWeights, lineHeights, spacing } from '@presentation/base/theme';
 import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/use-text-line-height';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface NotificationBannerTextProps {
   title: string;

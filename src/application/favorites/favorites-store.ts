@@ -1,4 +1,4 @@
-import { type Failure, Numbers, type Result } from 'shared-kernel';
+import { type Failure, Numbers, type Result } from '@shared-kernel/core';
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
 import { UnknownFailure } from '@core/failure';

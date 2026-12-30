@@ -4,7 +4,7 @@ import { SuffixField } from '@presentation/base/widgets/diary/suffix-field';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { controlSizes, diarySizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface GoalMacroRowProps {
   label: string;

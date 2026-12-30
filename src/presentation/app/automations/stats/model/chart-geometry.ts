@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { FunnelDay } from '@domain/instagram/stats/funnel-day';
 import { niceCeiling } from '@presentation/app/automations/stats/model/nice-ceiling';
 import { StatsMetrics } from '@presentation/app/automations/stats/model/stats-metrics';

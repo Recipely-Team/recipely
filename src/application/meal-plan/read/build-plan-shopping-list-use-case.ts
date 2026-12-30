@@ -1,4 +1,4 @@
-import { type Failure, ok, type Result } from 'shared-kernel';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { MealPlanWeek } from '@domain/meal-plan/week/meal-plan-week';
 import { PlanShopping } from '@domain/meal-plan/shopping/plan-shopping';

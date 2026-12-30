@@ -4,7 +4,7 @@ import type { AssistantActionResultType } from '@domain/assistant/actions/assist
 import { machineLower } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
 import { StepCursor } from '@presentation/base/hooks/assistant/args/resolving/step-cursor';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /** Joins ingredient lines into one spoken list. */

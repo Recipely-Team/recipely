@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { NewFoodLogEntry } from '@domain/diary/entry/new-food-log-entry';
 import type { FoodLogEntryEntity } from '@domain/diary/food-log-entry-entity';
 import type { FoodDiaryRepositoryInterface } from '@domain/diary/food-diary-repository-interface';

@@ -1,5 +1,5 @@
 import { ClipPath, Defs, LinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { ChefGradient } from '@presentation/base/widgets/chef/model/chef-gradient';
 import { chefGeometry } from '@presentation/base/widgets/chef/model/chef-geometry';
 

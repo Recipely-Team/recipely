@@ -25,7 +25,7 @@ import { FridgeProgress } from '@presentation/app/fridge/model/flow/fridge-progr
 import { spacing } from '@presentation/base/theme';
 import { WEB_CONTENT_MAX_WIDTH } from '@presentation/base/responsive/breakpoints';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Cook from my fridge (design spec → Cook from my fridge): photos →

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { isBlank, Numbers } from 'shared-kernel';
+import { isBlank, Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import { householdOf } from '@application/households/household-of';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';

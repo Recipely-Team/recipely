@@ -4,7 +4,7 @@ jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
 jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jest.fn(), showSuccessToast: jest.fn() }));
 
 import { createStore } from 'zustand/vanilla';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import type { ApplicationStores } from '@application/di/application-stores';
 import type { FridgeIdea } from '@domain/fridge/ideas/fridge-idea';

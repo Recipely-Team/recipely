@@ -1,5 +1,5 @@
 import * as SecureStorage from 'expo-secure-store';
-import { type SecureStore, SystemSecureStore } from 'shared-kernel';
+import { type SecureStore, SystemSecureStore } from '@shared-kernel/core';
 
 /**
  * The key-value store for secrets only — the session, the device id, the attestation key —

@@ -10,7 +10,7 @@ jest.mock('expo-router', () => ({
 }));
 
 import { act } from 'react-test-renderer';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { configureAutomationsStore } from '@application/instagram/automations-store';
 import { ListDmRulesUseCase } from '@application/instagram/rules/list-dm-rules-use-case';

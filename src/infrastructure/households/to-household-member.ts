@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { HouseholdMember } from '@domain/households/household-member';
 import type { HouseholdMemberDto } from '@infrastructure/households/dtos/household-member-dto';
 

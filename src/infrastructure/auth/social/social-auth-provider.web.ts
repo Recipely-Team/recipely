@@ -4,7 +4,7 @@ import {
   getAuth,
   signInWithPopup,
 } from 'firebase/auth';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { AppleAuth } from '@infrastructure/constants/apple-auth';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { CancelledFailure, UnknownFailure } from '@core/failure';

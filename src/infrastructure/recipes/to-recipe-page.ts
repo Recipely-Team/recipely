@@ -1,4 +1,4 @@
-import { type Failure, type Mapper, ok } from 'shared-kernel';
+import { type Failure, type Mapper, ok } from '@shared-kernel/core';
 import { mapRecipeSummaries } from '@infrastructure/recipes/map-recipe-summaries';
 import { toPage } from '@infrastructure/network/paging/to-page';
 import type { Page } from '@domain/common/page';

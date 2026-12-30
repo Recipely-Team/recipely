@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { ChefLookRepository } from '@infrastructure/chef/chef-look-repository';
 import { failingHttp } from '@infrastructure/network/http/__fixtures__/failing-http';

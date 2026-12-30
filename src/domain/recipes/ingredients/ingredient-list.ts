@@ -1,4 +1,4 @@
-import { Chars, Numbers, ValueObject } from 'shared-kernel';
+import { Chars, Numbers, ValueObject } from '@shared-kernel/core';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
 import type { IngredientGroup } from '@domain/recipes/ingredients/ingredient-group';
 import type { UnitSystemType } from '@domain/recipes/ingredients/unit-system';

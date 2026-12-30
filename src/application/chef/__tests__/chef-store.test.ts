@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { ForbiddenFailure } from '@core/failure';
 import type { ChefLookRepositoryInterface } from '@domain/chef/chef-look-repository-interface';
 import { defaultChefLook } from '@domain/chef/default-chef-look';

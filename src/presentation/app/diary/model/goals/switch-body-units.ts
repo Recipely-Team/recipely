@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { BodyUnits } from '@domain/diary/goals/body-units';
 import type { BodyForm } from '@presentation/app/diary/model/goals/body-form';
 import { readBodyForm } from '@presentation/app/diary/model/goals/read-body-form';

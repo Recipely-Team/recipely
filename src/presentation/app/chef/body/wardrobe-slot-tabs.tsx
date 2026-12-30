@@ -1,5 +1,5 @@
 import { ScrollView, StyleSheet } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { ChefLook } from '@domain/chef/chef-look';
 import { ChefSlot } from '@domain/chef/chef-slot';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';

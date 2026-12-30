@@ -1,5 +1,5 @@
 import { ImportJobStatus } from '@domain/recipes/import/import-job-status';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { SourcePlatform } from '@domain/recipes/provenance/source-platform';
 import { importStageKeysFor } from '@presentation/app/import-recipe/model/import-stage-keys';
 

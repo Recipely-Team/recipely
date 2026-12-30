@@ -5,7 +5,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/use-text-line-height';
 import { spacing, radii, fontSizes, lineHeights, iconSizes, borderWidths } from '@presentation/base/theme';
 import { visibleRecipeTips } from '@presentation/base/widgets/tips/visible-recipe-tips';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface RecipeTipsCardProps {
   tips: readonly string[];

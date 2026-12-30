@@ -1,5 +1,5 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import { householdOf } from '@application/households/household-of';
 import type { HouseholdStore } from '@application/households/household-store-contract';
 import { SharedThing, type SharedThingType } from '@application/households/shared-thing';

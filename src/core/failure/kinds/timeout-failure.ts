@@ -1,4 +1,4 @@
-import { Failure, FailureCodes } from 'shared-kernel';
+import { Failure, FailureCodes } from '@shared-kernel/core';
 
 /**
  * Failure produced when a request was sent but the server did not respond

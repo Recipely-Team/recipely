@@ -3,7 +3,7 @@ import type { ThemeColors } from '@presentation/base/theme/colors/palette/theme-
 import type { ThemeDefinition } from '@presentation/base/theme/context/theme-definition';
 import type { VariantSemantics } from '@presentation/base/theme/colors/surfaces/variant-semantics';
 import type { Palette } from '@presentation/base/theme/colors/palette/palette';
-import { Chars, Numbers, Patterns, Radix } from 'shared-kernel';
+import { Chars, Numbers, Patterns, Radix } from '@shared-kernel/core';
 import { ThemeVariant } from '@presentation/base/theme/context/theme-variant';
 import { contrastRatio } from '@presentation/base/theme/colors/contrast/contrast';
 

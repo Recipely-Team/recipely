@@ -13,7 +13,7 @@ import { renderComponent } from '@presentation/base/test-support/render-componen
 import { recipeSummaryOf } from '@application/__fixtures__/recipe-summary-of';
 import { FeedRowView } from '@presentation/app/recipes/items/feed-row-view';
 import { FeedRowKind } from '@presentation/app/recipes/model/ads/feed-row-kind';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const mockAdSlot = jest.fn();
 

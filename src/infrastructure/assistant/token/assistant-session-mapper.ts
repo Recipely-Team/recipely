@@ -2,7 +2,7 @@ import { AssistantDenialReason, type AssistantDenialReasonType } from '@domain/a
 import { AssistantGrantStatus } from '@domain/assistant/session/assistant-grant-status';
 import type { AssistantSessionGrantType } from '@domain/assistant/session/assistant-session-grant';
 import type { AssistantSessionResponseDto } from '@infrastructure/assistant/token/dtos/assistant-session-response-dto';
-import { Chars, isNonEmptyString, Numbers } from 'shared-kernel';
+import { Chars, isNonEmptyString, Numbers } from '@shared-kernel/core';
 
 /**
  * Narrows the server's answer into a grant or a denial.

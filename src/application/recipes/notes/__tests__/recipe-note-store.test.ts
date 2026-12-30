@@ -1,4 +1,4 @@
-import { fail } from 'shared-kernel';
+import { fail } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repository';
 import { recipeNoteStoreOf } from '@application/__fixtures__/recipe-note-store-of';

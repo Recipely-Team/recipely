@@ -1,4 +1,4 @@
-import { fail, ok, type Result } from 'shared-kernel';
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { CancelledFailure, NetworkFailure, ValidationFailure } from '@core/failure';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';

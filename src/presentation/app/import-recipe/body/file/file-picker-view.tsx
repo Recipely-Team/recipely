@@ -2,7 +2,7 @@ import { useScrollEndPadding } from '@presentation/base/hooks/interaction/use-sc
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { ProvenanceMark } from '@domain/recipes/provenance/provenance-mark';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { FormBanner } from '@presentation/base/widgets/feedback/form-banner';

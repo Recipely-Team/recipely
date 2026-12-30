@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { iconSizes, spacing } from '@presentation/base/theme';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';

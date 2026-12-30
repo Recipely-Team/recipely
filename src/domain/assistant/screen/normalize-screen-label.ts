@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 const WHITESPACE_RUN = /\s+/g;
 const COMBINING_MARKS = /\p{M}/gu;

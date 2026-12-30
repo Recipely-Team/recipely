@@ -8,7 +8,7 @@ import { diarySizes, fontSizes, fontWeights, opacities, radii, spacing } from '@
 import { dayA11yLabel } from '@presentation/app/diary/shared/model/day-a11y-label';
 import { formatWeekdayShort } from '@presentation/app/diary/shared/model/format-weekday-short';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface DayCellProps {
   date: CalendarDate;

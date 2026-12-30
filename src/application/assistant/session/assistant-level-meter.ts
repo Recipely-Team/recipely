@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** ~12 readings a second: fast enough to look live, slow enough that a 20 ms
  *  capture frame does not re-render the panel. */

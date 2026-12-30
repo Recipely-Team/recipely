@@ -1,4 +1,4 @@
-import type { RequestMapper } from 'shared-kernel';
+import type { RequestMapper } from '@shared-kernel/core';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { CopyMealPlanRequestDto } from '@infrastructure/meal-plan/dtos/copy-meal-plan-request-dto';
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { FailureCodes, Numbers } from 'shared-kernel';
+import { FailureCodes, Numbers } from '@shared-kernel/core';
 import { PremiumProductIds } from '@application/subscriptions/premium-product-ids';
 import type { SubscriptionProduct } from '@domain/subscriptions/subscription-product';
 import { PaywallPhase } from '@presentation/app/premium/model/paywall-phase';

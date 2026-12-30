@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { getTickNowMs, subscribeToTick } from '@presentation/base/timers/timer-tick';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 // Both are module-level so their identity is stable across renders: a new
 // `subscribe` identity would make useSyncExternalStore re-subscribe on every

@@ -1,6 +1,6 @@
 import { RefreshControl, ScrollView, StyleSheet } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { ListConstants } from '@presentation/base/constants';
 import { failureContent, failureIcon, failureSeverity } from '@presentation/base/errors/failure-lookups';

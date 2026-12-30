@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 /**
  * The shade across the bottom of a card's cover, so the chips there read on a
  * white plate: clear down to 60%, then darkening to the edge. Stops and

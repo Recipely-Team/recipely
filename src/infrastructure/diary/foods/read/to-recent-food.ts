@@ -1,4 +1,4 @@
-import { Chars, type Mapper, Numbers, ok } from 'shared-kernel';
+import { Chars, type Mapper, Numbers, ok } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { LoggableProduct } from '@domain/diary/foods/loggable-product';
 import { FoodQuantity } from '@domain/diary/foods/units/food-quantity';

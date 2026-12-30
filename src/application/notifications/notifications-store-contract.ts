@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
 

@@ -1,4 +1,4 @@
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import type { RecipeDetailState } from '@application/recipes/detail/recipe-detail-state';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { MediaItem } from '@domain/recipes/media/media-item';

@@ -9,7 +9,7 @@ import { CookedPhotoDraftStatus } from '@presentation/app/recipes/[recipeId]/mod
 import { cookedPhotoSizes } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-sizes';
 import type { CookedPhotoDraft } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-draft';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface CookedPhotoDraftFormProps {
   draft: CookedPhotoDraft;

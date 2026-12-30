@@ -2,7 +2,7 @@ import { configureLikesStore } from '@application/likes/likes-store';
 import type { SetRecipeLikeUseCase } from '@application/likes/set-recipe-like-use-case';
 import type { LikedRecipesStore } from '@application/recipes/liked/liked-recipes-store-contract';
 import type { StoreApi } from 'zustand/vanilla';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { ConflictFailure, NetworkFailure } from '@core/failure';
 
 const deferred = <T>() => {

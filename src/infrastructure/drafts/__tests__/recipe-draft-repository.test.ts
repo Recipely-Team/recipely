@@ -1,4 +1,4 @@
-import { fail, ok, type Result } from 'shared-kernel';
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure, NotFoundFailure, UnknownFailure } from '@core/failure';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { RecipeDraftDto } from '@infrastructure/drafts/dtos/recipe-draft-dto';

@@ -1,6 +1,6 @@
 import { decodeJwtPayload } from '@infrastructure/network/jwt/decode-jwt';
 import { JwtClaim } from '@infrastructure/network/jwt/jwt-claim';
-import { TimeUnits } from 'shared-kernel';
+import { TimeUnits } from '@shared-kernel/core';
 
 const FALLBACK_EXPIRES_MS = 3_600_000;
 

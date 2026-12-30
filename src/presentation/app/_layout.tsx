@@ -35,7 +35,7 @@ import { navigationTheme } from '@presentation/navigation/navigation-theme';
 import { useWindowBackground } from '@presentation/navigation/use-window-background';
 import { useIconFonts } from '@presentation/navigation/use-icon-fonts';
 import { alarmStore } from '@application/timers/alarm-store';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { usePortraitByDefault } from '@presentation/base/hooks/lifecycle/use-portrait-by-default';
 import { RoutePaths } from '@presentation/base/constants';
 import { AiLimitDialog } from '@presentation/base/widgets/dialogs/ai-limit-dialog';

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, type ViewInstance } from 'react-native';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTranslations } from '@presentation/i18n';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';

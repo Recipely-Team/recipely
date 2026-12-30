@@ -3,7 +3,7 @@ import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-load
 import { aspectRatios, controlSizes, fontSizes, radii, spacing } from '@presentation/base/theme';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Recipe detail while it loads: the hero photo at its own 4:3, then the

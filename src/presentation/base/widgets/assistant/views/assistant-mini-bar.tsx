@@ -13,7 +13,7 @@ import { assistantStatusLabel } from '@presentation/base/widgets/assistant/assis
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontWeights, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 
 export interface AssistantMiniBarProps {

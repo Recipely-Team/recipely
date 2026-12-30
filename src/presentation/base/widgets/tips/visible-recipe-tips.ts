@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** The most tips one recipe shows; the AI writes two to five. */
 const MAX_VISIBLE_TIPS = 5;

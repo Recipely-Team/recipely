@@ -6,7 +6,7 @@ import { PhotoViewerVariant, type PhotoViewerVariantType } from '@presentation/a
 import type { GalleryOwnerControls } from '@presentation/app/recipes/[recipeId]/model/gallery-owner-controls';
 import { borderWidths, spacing } from '@presentation/base/theme';
 import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { photoKey } from '@presentation/app/recipes/[recipeId]/model/photos/photo-key';
 

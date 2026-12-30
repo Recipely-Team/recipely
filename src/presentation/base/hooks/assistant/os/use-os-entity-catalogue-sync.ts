@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useStore } from 'zustand';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import type { OsRecipeHandle } from '@domain/assistant/os/os-recipe-handle';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';

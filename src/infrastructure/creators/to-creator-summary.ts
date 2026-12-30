@@ -1,4 +1,4 @@
-import type { Mapper } from 'shared-kernel';
+import type { Mapper } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { CreatorSummaryEntity } from '@domain/creators/creator-summary-entity';
 import type { CreatorSummaryDto } from '@infrastructure/creators/dtos/creator-summary-dto';

@@ -1,4 +1,4 @@
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { CancelledFailure, UnknownFailure } from '@core/failure';
 import { GOOGLE_WEB_CLIENT_ID } from '@infrastructure/constants/build-secrets';

@@ -1,5 +1,5 @@
 import type { AlarmAudioServiceInterface } from '@domain/audio/alarm-audio-service-interface';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Recording test double for `AlarmAudioServiceInterface`. It plays no audio but tracks

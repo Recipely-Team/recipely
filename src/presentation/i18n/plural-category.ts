@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** One CLDR plural category — the key `pluralCount` reads from a locale's forms. */
 type PluralCategory = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';

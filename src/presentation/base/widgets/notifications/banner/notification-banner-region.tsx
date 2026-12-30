@@ -3,7 +3,7 @@ import { LayoutAnimation, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { durations, layoutSizes, spacing, zIndices } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { BannerPlacement } from '@presentation/base/widgets/notifications/model/banner-placement';

@@ -7,7 +7,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { assistantActionLabel } from '@presentation/base/widgets/assistant/assistant-action-label';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, colorAlphas, fontWeights, iconSizes, radii, spacing } from '@presentation/base/theme';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 
 export interface AssistantActionChipProps {

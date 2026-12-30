@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** The parts a product's name is composed from. */
 interface FoodNameParts {

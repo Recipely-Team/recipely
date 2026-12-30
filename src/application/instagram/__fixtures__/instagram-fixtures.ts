@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { InstagramConnection } from '@domain/instagram/connect/instagram-connection';
 import { DmRuleEntity } from '@domain/instagram/dm/dm-rule-entity';
 import type { DmRuleEntityProps } from '@domain/instagram/dm/dm-rule-entity-props';

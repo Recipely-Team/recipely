@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import type { UseShoppingAddDraftResult } from '@presentation/app/shopping-list/model/use-shopping-add-draft-result';

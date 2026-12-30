@@ -17,7 +17,7 @@ import { CUISINE_EMOJI } from '@presentation/base/taxonomy/cuisine-emoji';
 import { CATEGORY_EMOJI } from '@presentation/base/taxonomy/category-emoji';
 import { TAXONOMY_PLACEHOLDER_EMOJI } from '@presentation/base/taxonomy/taxonomy-placeholder';
 import type { Catalog } from '@presentation/app/create-recipe/model/taxonomy/catalog';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * `kind` selects which catalog (cuisine vs category) is shown. The emitted

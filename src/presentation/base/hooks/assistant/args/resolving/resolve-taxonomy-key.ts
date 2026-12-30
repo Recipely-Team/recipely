@@ -1,6 +1,6 @@
 import { foldForMatch } from '@presentation/base/hooks/assistant/args/resolving/fold-for-match';
 import { machineLower } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** The shape every taxonomy list shares: a machine key and the name a user reads. */
 interface TaxonomyOption {

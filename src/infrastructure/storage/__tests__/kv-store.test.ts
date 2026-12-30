@@ -21,7 +21,7 @@ jest.mock('expo-secure-store', () => ({
 }));
 
 import { kvStore } from '@infrastructure/storage/kv-store';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 
 describe('kvStore (native, MMKV)', () => {
   beforeEach(() => mockSecure.clear());

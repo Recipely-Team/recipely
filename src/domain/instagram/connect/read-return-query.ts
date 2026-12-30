@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 const QUERY = Chars.questionMark;
 const PAIR = Chars.ampersand;

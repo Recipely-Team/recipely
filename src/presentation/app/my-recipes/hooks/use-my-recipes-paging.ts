@@ -1,6 +1,6 @@
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useStore } from 'zustand';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';

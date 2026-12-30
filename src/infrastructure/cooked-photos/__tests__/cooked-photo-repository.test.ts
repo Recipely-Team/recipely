@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { CookedPhotoReportReason } from '@domain/cooked-photos/cooked-photo-report-reason';
 import { CookedPhotoRepository } from '@infrastructure/cooked-photos/cooked-photo-repository';

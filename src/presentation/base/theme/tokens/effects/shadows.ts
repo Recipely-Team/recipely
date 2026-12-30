@@ -1,7 +1,7 @@
 import { Platform, type ViewStyle } from 'react-native';
 import { BrandColors } from '@presentation/base/theme/colors/palette/brand-colors';
 import { scale } from '@presentation/base/theme/tokens/scale';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The cast shadow at each elevation step: vertical offset, blur radius and

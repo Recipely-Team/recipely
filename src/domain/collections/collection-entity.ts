@@ -1,4 +1,4 @@
-import { Entity, fail, isBlank, Numbers, ok, type Result } from 'shared-kernel';
+import { Entity, fail, isBlank, Numbers, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { CollectionEntityProps } from '@domain/collections/collection-entity-props';

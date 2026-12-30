@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { MediaType } from '@domain/recipes/media/media-type';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { askPickSource } from '@presentation/base/utils/ask-pick-source';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';

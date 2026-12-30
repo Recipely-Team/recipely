@@ -8,7 +8,7 @@ import type { RecipePhotoUpload } from '@presentation/app/recipes/[recipeId]/mod
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { useTranslations } from '@presentation/i18n';
 import { useStores } from '@presentation/bootstrap/use-stores';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { uploadFileMeta } from '@presentation/base/utils/upload-file-meta';
 

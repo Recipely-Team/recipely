@@ -1,6 +1,6 @@
 import { AddCommentUseCase } from '@application/comments/add/add-comment-use-case';
 import type { CommentRepositoryInterface } from '@domain/comments/comment-repository-interface';
-import { fail } from 'shared-kernel';
+import { fail } from '@shared-kernel/core';
 import { NetworkFailure, ValidationFailure } from '@core/failure';
 
 const build = () => {

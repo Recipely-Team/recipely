@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import type { UpdateProfileInput } from '@domain/auth/update-profile-input';
 

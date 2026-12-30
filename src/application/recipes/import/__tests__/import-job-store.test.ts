@@ -12,7 +12,7 @@ import type { EnqueueInstagramImportUseCase } from '@application/recipes/import/
 import type { GetImportJobUseCase } from '@application/recipes/import/get-import-job-use-case';
 import type { ImportJob } from '@domain/recipes/import/import-job';
 import { ImportJobStatus } from '@domain/recipes/import/import-job-status';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 
 const REEL = 'https://www.instagram.com/reel/abc/';

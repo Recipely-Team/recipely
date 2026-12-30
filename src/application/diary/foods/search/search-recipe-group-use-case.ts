@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { Page } from '@domain/common/page';
 import type { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
 import type { RecipeHitGroupType } from '@domain/diary/foods/search/recipe-hit-group-type';

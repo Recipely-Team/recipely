@@ -1,5 +1,5 @@
 import { ImportLink } from '@domain/recipes/import/import-link';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 const URL_IN_TEXT = /https?:\/\/\S+/;
 /** Punctuation a sentence puts after a link, which is not part of it. */

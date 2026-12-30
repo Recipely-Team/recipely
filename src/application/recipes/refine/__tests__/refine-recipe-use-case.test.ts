@@ -1,6 +1,6 @@
 import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repository';
 import { RefineRecipeUseCase } from '@application/recipes/refine/refine-recipe-use-case';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { ErrorMessageKey, UnknownFailure, ValidationFailure } from '@core/failure';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { DraftRecipeSnapshot } from '@domain/drafts/draft-recipe-snapshot';

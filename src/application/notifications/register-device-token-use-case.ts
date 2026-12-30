@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { NotificationRepositoryInterface } from '@domain/notifications/notification-repository-interface';
 import type { DevicePlatform } from '@domain/notifications/device-platform';
 

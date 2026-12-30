@@ -1,4 +1,4 @@
-import { type Mapper, Numbers } from 'shared-kernel';
+import { type Mapper, Numbers } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { ShoppingItemDto } from '@infrastructure/shopping/dtos/shopping-item-dto';

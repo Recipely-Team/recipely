@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** What a numbered list says when it has nothing in it. */
 const NOTHING = 'none';

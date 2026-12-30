@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings } from '@presentation/base/theme';
 import { upperCase } from '@presentation/i18n/upper-case';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { ImportLook } from '@presentation/app/import-recipe/model/import-look';
 
 export interface ImportStatusPillProps {

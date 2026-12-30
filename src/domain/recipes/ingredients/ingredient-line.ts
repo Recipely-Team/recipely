@@ -1,4 +1,4 @@
-import { Chars, Numbers, ValueObject } from 'shared-kernel';
+import { Chars, Numbers, ValueObject } from '@shared-kernel/core';
 import { AppPatterns } from '@core/constants';
 import { splitIngredientText } from '@domain/recipes/ingredients/quantity/split-ingredient-text';
 import type { IngredientTextParts } from '@domain/recipes/ingredients/ingredient-text-parts';

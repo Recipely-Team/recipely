@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { FridgeFlowState } from '@presentation/app/fridge/model/flow/fridge-flow-state';
 import { FridgeStep } from '@presentation/app/fridge/model/flow/fridge-step';
 import { IngredientSource } from '@presentation/app/fridge/model/flow/ingredient-source';

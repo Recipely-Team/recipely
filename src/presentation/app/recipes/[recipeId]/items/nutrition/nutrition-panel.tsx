@@ -9,7 +9,7 @@ import { useTranslations } from '@presentation/i18n';
 import type { NutritionFacts } from '@domain/recipes/nutrition/nutrition-facts';
 import { NutritionBasis, type NutritionBasisType } from '@domain/recipes/nutrition/nutrition-basis';
 import type { NutritionSourceType } from '@domain/recipes/nutrition/nutrition-source';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { NutritionBasisSwitch } from '@presentation/app/recipes/[recipeId]/items/nutrition/nutrition-basis-switch';
 import { CalorieSummary } from '@presentation/app/recipes/[recipeId]/items/nutrition/calorie-summary';
 import { MacroTile } from '@presentation/app/recipes/[recipeId]/items/nutrition/macro-tile';

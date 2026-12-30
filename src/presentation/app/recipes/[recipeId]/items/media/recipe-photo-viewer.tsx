@@ -17,7 +17,7 @@ import type { GalleryOwnerControls } from '@presentation/app/recipes/[recipeId]/
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, radii, spacing } from '@presentation/base/theme';
 import { isWeb } from '@infrastructure/constants/platform';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 
 export interface RecipePhotoViewerProps {

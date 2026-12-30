@@ -1,4 +1,4 @@
-import { Chars, isRecord, isString, Numbers, ValueObject } from 'shared-kernel';
+import { Chars, isRecord, isString, Numbers, ValueObject } from '@shared-kernel/core';
 import { ContentKind, type ContentKindType } from '@domain/recipes/contents/content-kind';
 import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
 import { AVOIDABLE_KINDS, type AvoidableKindType } from '@domain/diet/avoidable-kinds';

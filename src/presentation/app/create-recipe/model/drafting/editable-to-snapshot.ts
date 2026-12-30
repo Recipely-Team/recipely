@@ -4,7 +4,7 @@ import { MediaType } from '@domain/recipes/media/media-type';
 import { isHostedMedia } from '@presentation/app/create-recipe/model/saving/is-hosted-media';
 import { cleanLines } from '@presentation/app/create-recipe/model/saving/clean-lines';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { guessedLinesOf } from '@domain/drafts/guessed-lines-of';
 
 /**

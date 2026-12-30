@@ -7,7 +7,7 @@ import { ForgotPasswordInputView } from '@presentation/app/forgot-password/body/
 import { ForgotPasswordSuccessView } from '@presentation/app/forgot-password/body/forgot-password-success-view';
 import { useTranslations } from '@presentation/i18n';
 import { RoutePaths } from '@presentation/base/constants';
-import { Chars, isBlank } from 'shared-kernel';
+import { Chars, isBlank } from '@shared-kernel/core';
 
 export const ForgotPasswordScreen = (): React.JSX.Element => {
   const t = useTranslations();

@@ -1,4 +1,4 @@
-import { type Failure, type Mapper, ok } from 'shared-kernel';
+import { type Failure, type Mapper, ok } from '@shared-kernel/core';
 import type { CreatorSummaryEntity } from '@domain/creators/creator-summary-entity';
 import { toCreatorSummary } from '@infrastructure/creators/to-creator-summary';
 import { toPage } from '@infrastructure/network/paging/to-page';

@@ -1,4 +1,4 @@
-import { Chars, fail, isBlank, isString, type Mapper, Numbers, ok } from 'shared-kernel';
+import { Chars, fail, isBlank, isString, type Mapper, Numbers, ok } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { DIFFICULTY_VALUES } from '@domain/recipes/difficulty';

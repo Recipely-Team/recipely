@@ -24,7 +24,7 @@ import {
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { CARD_HOVER_LIFT } from '@presentation/base/widgets/cards/card-hover-lift';
 import { formatRating } from '@presentation/base/utils/format-rating';
 import { ProvenanceSeal } from '@presentation/base/widgets/badges/provenance-seal';

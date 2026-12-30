@@ -1,4 +1,4 @@
-import { fail, ok, type Result } from 'shared-kernel';
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { withHttpVerbs } from '@infrastructure/network/http/__fixtures__/with-http-verbs';
 import { NotificationRepository } from '@infrastructure/notifications/notification-repository';

@@ -1,4 +1,4 @@
-import type { Mapper } from 'shared-kernel';
+import type { Mapper } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { UserProfileEntity } from '@domain/user-profile/user-profile-entity';
 import type { UserProfileDto } from '@infrastructure/user-profile/user-profile-dto';

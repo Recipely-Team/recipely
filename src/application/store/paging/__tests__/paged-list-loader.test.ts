@@ -1,7 +1,7 @@
 import { PagedListLoader } from '@application/store/paging/paged-list-loader';
 import { ListPosition } from '@application/store/paging/list-position';
 import type { PagedList } from '@application/store/paging/paged-list';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import type { Page } from '@domain/common/page';
 

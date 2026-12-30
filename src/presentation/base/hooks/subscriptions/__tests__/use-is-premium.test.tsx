@@ -5,7 +5,7 @@
 import { act } from 'react-test-renderer';
 import { Text } from 'react-native';
 import { createStore } from 'zustand/vanilla';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import type { PremiumStore } from '@application/subscriptions/premium-store-contract';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';

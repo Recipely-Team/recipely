@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { foldForMatch } from '@presentation/base/hooks/assistant/args/resolving/fold-for-match';
 
 const WORD = /\s+/;

@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { useStore } from 'zustand';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { StoreStatus } from '@application/store/store-status';

@@ -1,7 +1,7 @@
 import type { AssistantTokenRepositoryInterface } from '@domain/assistant/session/assistant-token-repository-interface';
 import type { AssistantUsageReportType } from '@domain/assistant/session/assistant-usage-report';
 import { AssistantBudget } from '@domain/assistant/session/assistant-budget';
-import { Numbers, TimeUnits } from 'shared-kernel';
+import { Numbers, TimeUnits } from '@shared-kernel/core';
 
 interface AssistantHeartbeatListener {
   /** Every accepted report: the budget the server now holds. */

@@ -1,4 +1,4 @@
-import { Numbers, ValueObject } from 'shared-kernel';
+import { Numbers, ValueObject } from '@shared-kernel/core';
 import { ShoppingPendingWriteKind } from '@domain/shopping/outbox/shopping-pending-write-kind';
 import type { ShoppingPendingWriteType } from '@domain/shopping/outbox/shopping-pending-write';
 

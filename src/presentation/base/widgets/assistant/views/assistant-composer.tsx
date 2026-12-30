@@ -16,7 +16,7 @@ import {
   radii,
   spacing,
 } from '@presentation/base/theme';
-import { Chars, isBlank, Numbers } from 'shared-kernel';
+import { Chars, isBlank, Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 
 export interface AssistantComposerProps {

@@ -24,7 +24,7 @@ import {
   spacing,
 } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { IS_DEV_BUILD } from '@infrastructure/constants/app-variant';
 import { useTranslations } from '@presentation/i18n';
 

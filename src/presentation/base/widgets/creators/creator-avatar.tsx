@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { borderWidths, spacing } from '@presentation/base/theme';
 import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
 import { CreatorPlatformMark } from '@presentation/base/widgets/creators/creator-platform-mark';

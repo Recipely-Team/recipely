@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { CalendarMonth } from '@domain/diary/calendar/calendar-month';
 import { CalorieStatus, type CalorieStatusType } from '@domain/diary/nutrition/calorie-status';

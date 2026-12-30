@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useStore } from 'zustand';
 import { type Href, useFocusEffect, useRouter } from "expo-router";
 import { StoreStatus } from "@application/store/store-status";
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useStores } from "@presentation/bootstrap/use-stores";
 import { useInstagramConnect } from "@presentation/base/hooks/instagram/use-instagram-connect";
 import {

@@ -11,7 +11,7 @@ import { useTaxonomyOptions } from '@presentation/app/recipes/hooks/use-taxonomy
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, decorSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface AllCuisinesSheetProps {
   visible: boolean;

@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { machineLower } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
 
 /** Local: only target names are folded this way. */

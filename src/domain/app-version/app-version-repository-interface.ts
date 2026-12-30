@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { VersionVerdict } from '@domain/app-version/version-verdict';
 
 /**

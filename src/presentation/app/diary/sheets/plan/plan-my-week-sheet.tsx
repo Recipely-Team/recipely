@@ -10,7 +10,7 @@ import { mealLabel } from '@presentation/base/utils/diary/meal-label';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { borderWidths, controlSizes, fontSizes, fontWeights, iconSizes, mealPlanSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { PlanWeekStep } from '@presentation/app/diary/model/plan/plan-week-step';
 import type { UsePlanMyWeekResult } from '@presentation/app/diary/model/plan/use-plan-my-week-result';
 import { PlanProposalRow } from '@presentation/app/diary/items/plan/plan-proposal-row';

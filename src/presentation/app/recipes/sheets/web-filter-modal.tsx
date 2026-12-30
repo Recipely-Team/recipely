@@ -12,7 +12,7 @@ import { useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { spacing, fontSizes, fontWeights, letterSpacings, layoutSizes } from '@presentation/base/theme';
 import { DIFFICULTY_VALUES, type Difficulty } from '@domain/recipes/difficulty';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface WebFilterModalProps {
   visible: boolean;

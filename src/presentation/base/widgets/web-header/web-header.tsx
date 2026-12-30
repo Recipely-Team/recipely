@@ -18,7 +18,7 @@ import type { TabItem } from '@presentation/base/widgets/navigation/tab-item';
 import { TabIconFamily } from '@presentation/base/widgets/navigation/tab-icon-family';
 import { WebHeaderSearch } from '@presentation/base/widgets/web-header/web-header-search';
 import { WebHeaderActions } from '@presentation/base/widgets/web-header/web-header-actions';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
 import { useSignedInUser } from '@presentation/base/hooks/auth/use-signed-in-user';
 

@@ -1,6 +1,6 @@
 import { configureRecipeListStore } from '@application/recipes/list/recipe-list-store';
 import type { ListRecipesUseCase } from '@application/recipes/list/list-recipes-use-case';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import { recipePageOf } from '@application/__fixtures__/recipe-page-of';

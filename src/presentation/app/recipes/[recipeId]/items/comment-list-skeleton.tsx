@@ -4,7 +4,7 @@ import { avatarSizes, borderWidths, radii, spacing, targetSizes } from '@present
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { SkeletonText } from '@presentation/base/widgets/loading/skeleton-text';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Cards shown while the thread loads. */
 const CARDS = 3;

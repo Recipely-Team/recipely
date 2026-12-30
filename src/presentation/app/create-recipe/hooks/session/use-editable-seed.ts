@@ -9,7 +9,7 @@ import { fromRecipeIdOf } from '@presentation/app/create-recipe/model/drafting/f
 import { recipeToEditable } from '@presentation/app/create-recipe/model/drafting/recipe-to-editable';
 import { editableToSnapshot } from '@presentation/app/create-recipe/model/drafting/editable-to-snapshot';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 /** Where the editor's first contents come from, when they come from a recipe that exists. */
 interface EditableSeedArgs {

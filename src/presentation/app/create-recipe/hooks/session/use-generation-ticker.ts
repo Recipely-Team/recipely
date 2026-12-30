@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PhaseType } from '@presentation/app/create-recipe/model/phase-type';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const GEN_STEP_COUNT = 5;
 const GEN_STEP_INTERVAL_MS = 620;

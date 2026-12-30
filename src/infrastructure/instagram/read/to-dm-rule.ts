@@ -1,4 +1,4 @@
-import { type Mapper, Numbers } from 'shared-kernel';
+import { type Mapper, Numbers } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { DmRuleEntity } from '@domain/instagram/dm/dm-rule-entity';
 import type { DmRuleDto } from '@infrastructure/instagram/dtos/dm-rule-dto';

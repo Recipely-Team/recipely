@@ -1,7 +1,7 @@
 import { configureTaxonomyStore } from '@application/recipes/taxonomy/taxonomy-store';
 import type { LoadTaxonomyUseCase } from '@application/recipes/taxonomy/load-taxonomy-use-case';
 import type { TaxonomyCatalog } from '@application/recipes/taxonomy/taxonomy-catalog';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 
 const catalog: TaxonomyCatalog = {

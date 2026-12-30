@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { StoreStatus } from '@application/store/store-status';
-import { type FailureCode, Chars, FailureCodes, Numbers } from 'shared-kernel';
+import { type FailureCode, Chars, FailureCodes, Numbers } from '@shared-kernel/core';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsive-container';

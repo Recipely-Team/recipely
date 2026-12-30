@@ -4,7 +4,7 @@ import { StoreStatus } from '@application/store/store-status';
 import { type Href, useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants';
-import { isString, Numbers } from 'shared-kernel';
+import { isString, Numbers } from '@shared-kernel/core';
 
 /**
  * Routes reachable without an authenticated session. Every other path is gated

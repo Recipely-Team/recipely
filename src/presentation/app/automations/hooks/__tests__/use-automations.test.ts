@@ -10,7 +10,7 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jes
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import { dmRuleOf } from '@application/instagram/__fixtures__/instagram-fixtures';

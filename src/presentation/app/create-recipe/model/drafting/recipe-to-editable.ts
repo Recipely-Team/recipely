@@ -2,7 +2,7 @@ import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { EditableDefaults } from '@presentation/app/create-recipe/model/drafting/editable-defaults';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * Seeds the editor from a recipe the AI generated or the app loaded.

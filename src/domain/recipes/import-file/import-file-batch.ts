@@ -1,4 +1,4 @@
-import { fail, Numbers, ok, type Result, ValueObject } from 'shared-kernel';
+import { fail, Numbers, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';

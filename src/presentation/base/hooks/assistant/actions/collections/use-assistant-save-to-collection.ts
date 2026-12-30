@@ -1,5 +1,5 @@
 import { useStore } from 'zustand';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { ConflictFailure } from '@core/failure';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';

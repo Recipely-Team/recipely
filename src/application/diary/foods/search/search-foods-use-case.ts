@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { FoodSearchResults } from '@domain/diary/foods/search/food-search-results';
 import type { FoodCatalogRepositoryInterface } from '@domain/diary/foods/food-catalog-repository-interface';
 

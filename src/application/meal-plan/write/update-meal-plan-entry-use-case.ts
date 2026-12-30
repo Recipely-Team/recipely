@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { MealPlanEntryEntity } from '@domain/meal-plan/meal-plan-entry-entity';
 import type { MealPlanEntryChanges } from '@domain/meal-plan/week/meal-plan-entry-changes';
 import type { MealPlanRepositoryInterface } from '@domain/meal-plan/meal-plan-repository-interface';

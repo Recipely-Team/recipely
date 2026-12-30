@@ -1,4 +1,4 @@
-import { Chars, fail, Numbers, ok, Patterns, type Result, ValueObject } from 'shared-kernel';
+import { Chars, fail, Numbers, ok, Patterns, type Result, ValueObject } from '@shared-kernel/core';
 import { DiagnosticMessage, FailureField } from '@core/failure/diagnostic-message';
 import { ValidationFailure } from '@core/failure';
 

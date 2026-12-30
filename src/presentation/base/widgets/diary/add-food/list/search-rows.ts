@@ -1,5 +1,5 @@
 import type { FoodSearchStore } from '@application/diary/foods/food-search-store-contract';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { FoodSearchGroup, type FoodSearchGroupType } from '@domain/diary/foods/search/food-search-group';
 import type { PickRowEntryType } from '@presentation/base/widgets/diary/add-food/list/pick-row';
 import { PickRowType } from '@presentation/base/widgets/diary/add-food/list/pick-row-type';

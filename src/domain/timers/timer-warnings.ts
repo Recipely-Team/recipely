@@ -1,4 +1,4 @@
-import { TimeUnits } from 'shared-kernel';
+import { TimeUnits } from '@shared-kernel/core';
 import type { TimerWarning } from '@domain/timers/timer-warning';
 
 /** Minutes-left marks a heads-up can sit at, longest first. */

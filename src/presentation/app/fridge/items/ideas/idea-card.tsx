@@ -10,7 +10,7 @@ import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
 import { useTranslations } from '@presentation/i18n';
 import { IdeaMeter } from '@presentation/app/fridge/items/ideas/idea-meter';
 import { MissingChips } from '@presentation/app/fridge/items/ideas/missing-chips';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface IdeaCardProps {
   idea: FridgeIdea;

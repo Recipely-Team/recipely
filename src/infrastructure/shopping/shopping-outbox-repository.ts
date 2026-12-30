@@ -1,4 +1,4 @@
-import { type Failure, type KeyValueStore, ok, type Result } from 'shared-kernel';
+import { type Failure, type KeyValueStore, ok, type Result } from '@shared-kernel/core';
 import { ShoppingOutbox } from '@domain/shopping/outbox/shopping-outbox';
 import type { ShoppingOutboxRepositoryInterface } from '@domain/shopping/outbox/shopping-outbox-repository-interface';
 import { SHOPPING_OUTBOX_STORAGE_KEY } from '@infrastructure/constants/storage';

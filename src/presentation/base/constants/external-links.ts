@@ -1,4 +1,4 @@
-import { Chars, UrlSchemes } from 'shared-kernel';
+import { Chars, UrlSchemes } from '@shared-kernel/core';
 
 /**
  * Addresses outside the app.

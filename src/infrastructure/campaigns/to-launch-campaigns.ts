@@ -1,4 +1,4 @@
-import { Chars, fail, isNonEmptyString, isRecord, isString, type Mapper, Numbers, ok, Patterns, UrlSchemes } from 'shared-kernel';
+import { Chars, fail, isNonEmptyString, isRecord, isString, type Mapper, Numbers, ok, Patterns, UrlSchemes } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { CampaignArt, type CampaignArtType } from '@domain/campaigns/campaign-art';

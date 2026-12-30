@@ -1,7 +1,7 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { RequestEpoch } from '@application/store/request-epoch';
 import { KeyedRequestEpoch } from '@application/store/keyed-request-epoch';
 import type { RecipeDetailStore } from '@application/recipes/detail/recipe-detail-store-contract';

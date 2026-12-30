@@ -4,7 +4,7 @@ import type { CountUnreadNotificationsUseCase } from "@application/notifications
 import { configureNotificationsStore } from "@application/notifications/notifications-store";
 import type { MarkAllReadUseCase } from "@application/notifications/read/mark-all-read-use-case";
 import type { MarkOneReadUseCase } from "@application/notifications/read/mark-one-read-use-case";
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { NotificationEntity } from "@domain/notifications/notification-entity";
 

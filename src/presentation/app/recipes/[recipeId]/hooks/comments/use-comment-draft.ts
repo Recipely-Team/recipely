@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Chars, isBlank } from 'shared-kernel';
+import { Chars, isBlank } from '@shared-kernel/core';
 import type { UseCommentDraftResult } from '@presentation/app/recipes/[recipeId]/model/comments/use-comment-draft-result';
 
 /**

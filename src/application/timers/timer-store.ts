@@ -3,7 +3,7 @@ import { getPreferenceStore } from '@application/storage/get-preference-store';
 import { PreferenceSlot } from '@domain/storage/preference-slot';
 import type { TimerEntry } from '@application/timers/timer-entry';
 import type { TimerStore } from '@application/timers/timer-store-contract';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const persist = async (timers: Record<string, TimerEntry>): Promise<void> => {
   await getPreferenceStore().set(PreferenceSlot.Timers, JSON.stringify(timers));

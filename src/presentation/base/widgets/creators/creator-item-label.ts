@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { CreatorSummaryEntity } from '@domain/creators/creator-summary-entity';
 import { creatorPlatformName } from '@presentation/base/widgets/creators/creator-platform-name';
 

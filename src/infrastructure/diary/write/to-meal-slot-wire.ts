@@ -1,4 +1,4 @@
-import type { RequestMapper } from 'shared-kernel';
+import type { RequestMapper } from '@shared-kernel/core';
 import { MealSlot, type MealSlotType } from '@domain/diary/meal-slot';
 import { MealSlotWire, type MealSlotWireType } from '@infrastructure/diary/dtos/meal-slot-wire-dto';
 

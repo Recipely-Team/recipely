@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * A star rating as one decimal place — `4.5`, never `4.4999999999999996`.

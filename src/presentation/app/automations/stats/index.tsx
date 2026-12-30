@@ -1,6 +1,6 @@
 import { useScrollEndPadding } from '@presentation/base/hooks/interaction/use-scroll-end-padding';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { StatsRange, type StatsRangeType } from '@domain/instagram/stats/stats-range';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';

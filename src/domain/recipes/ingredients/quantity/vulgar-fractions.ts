@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 /**
  * The Unicode fractions a recipe may write instead of `1/2`, each with the

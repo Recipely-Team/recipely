@@ -19,7 +19,7 @@ import {
   lineHeightFor,
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ThemeGridProps {
   selectedThemeId: ThemeIdType;

@@ -8,7 +8,7 @@ import { AddFoodDetailStep, type AddFoodDetailStepProps } from '@presentation/ba
 import { NutrientTotalBox } from '@presentation/base/widgets/diary/add-food/detail/nutrient-total-box';
 import { isLabelDisabled, pressByLabel, pressByText, renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { mealLabel } from '@presentation/base/utils/diary/meal-label';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { t } from '@presentation/i18n';
 import { pinDate } from '@presentation/base/test-support/clock/pin-date';
 

@@ -6,7 +6,7 @@ import type { RefineRecipeUseCase } from '@application/recipes/refine/refine-rec
 import type { RefineRecipeInput } from '@application/recipes/refine/refine-recipe-input';
 import type { MyRecipesStore } from '@application/recipes/my-recipes/my-recipes-store-contract';
 import type { DeleteRecipeUseCase } from '@application/recipes/delete/delete-recipe-use-case';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { RefinedRecipe } from '@domain/recipes/refine/refined-recipe';

@@ -4,7 +4,7 @@
  * The first page of a query is kept; a timeout or a dropped connection on the
  * same query answers from it. An answer the API gave (an error status) never does.
  */
-import { fail, type Failure, type KeyValueStore, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, type KeyValueStore, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure, NotFoundFailure } from '@core/failure';
 import { RecipeRepository } from '@infrastructure/recipes/recipe-repository';
 import { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';

@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure, NotFoundFailure, ValidationFailure } from '@core/failure';
 import { ShoppingOutbox } from '@domain/shopping/outbox/shopping-outbox';
 import { ShoppingPendingWriteKind } from '@domain/shopping/outbox/shopping-pending-write-kind';

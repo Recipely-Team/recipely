@@ -1,4 +1,4 @@
-import type { KeyValueStore } from 'shared-kernel';
+import type { KeyValueStore } from '@shared-kernel/core';
 import { container } from '@core/di/container';
 import { TOKENS } from '@application/di/tokens';
 import { noopKeyValueStore } from '@application/storage/noop-key-value-store';

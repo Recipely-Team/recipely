@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import { configureUserProfileStore } from '@application/user-profile/user-profile-store';

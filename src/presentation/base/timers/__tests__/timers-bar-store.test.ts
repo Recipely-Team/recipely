@@ -1,4 +1,4 @@
-import { type Failure, ok, type Result } from 'shared-kernel';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 /**
  * The docked timers bar is pinned over the content, so parking it is how the

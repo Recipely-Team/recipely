@@ -1,4 +1,4 @@
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { ConflictFailure, NetworkFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import { configureCreatorProfileStore } from '@application/creators/profile/creator-profile-store';

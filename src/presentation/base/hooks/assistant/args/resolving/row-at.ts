@@ -1,5 +1,5 @@
 import { foldForMatch } from '@presentation/base/hooks/assistant/args/resolving/fold-for-match';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * The row NUMBER an argument names, or null when it names something else.

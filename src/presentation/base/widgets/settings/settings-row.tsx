@@ -6,7 +6,7 @@ import { DirectionalIcon } from '@presentation/base/widgets/direction/directiona
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, controlSizes, iconSizes, opacities } from '@presentation/base/theme';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface SettingsRowProps {
   icon: string;

@@ -1,4 +1,4 @@
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { CookRecipeStatus } from '@presentation/app/recipes/[recipeId]/cook/model/cook-recipe-status';
 

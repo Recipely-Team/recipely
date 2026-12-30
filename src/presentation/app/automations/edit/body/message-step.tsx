@@ -4,7 +4,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { DmMessageToken } from "@domain/instagram/dm/dm-message-token";
 import { DmRuleLimits } from "@domain/instagram/dm/dm-rule-limits";
 import { DmRuleDraft } from "@domain/instagram/dm/dm-rule-draft";
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from "@presentation/base/theme/context/use-theme";
 import { useLayout } from "@presentation/base/responsive/use-layout";
 import { SizedText } from "@presentation/base/widgets/text/sized-text";

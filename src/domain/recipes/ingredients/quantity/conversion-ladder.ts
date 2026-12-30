@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { MeasureDimension, type MeasureDimensionType } from '@domain/recipes/ingredients/quantity/measure-dimension';
 import { MeasureUnit, type MeasureUnitType } from '@domain/recipes/ingredients/quantity/measure-unit';
 import { MEASURE_UNITS } from '@domain/recipes/ingredients/quantity/measure-unit-catalogue';

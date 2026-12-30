@@ -1,4 +1,4 @@
-import { fail, type Mapper } from 'shared-kernel';
+import { fail, type Mapper } from '@shared-kernel/core';
 import { optional } from '@core/guards/type-guards';
 import type { ValidationFailure } from '@core/failure';
 import { Email } from '@domain/common/email';

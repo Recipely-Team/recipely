@@ -2,7 +2,7 @@ import type { RegisterTokenFn } from '@infrastructure/notifications/register-tok
 import { LogTag, LogMessage } from '@infrastructure/constants/log-tag';
 import { deleteToken, getMessaging, getToken, isSupported } from 'firebase/messaging';
 import { getFirebaseApp } from '@infrastructure/firebase/firebase-init.web';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { DevicePlatform } from '@domain/notifications/device-platform';
 
 /** The global the browser exposes when it supports notifications at all. */

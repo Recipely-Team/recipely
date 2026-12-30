@@ -30,7 +30,7 @@ import type { StoreApi } from 'zustand/vanilla';
 
 import { useState } from 'react';
 import { act } from 'react-test-renderer';
-import { fail, type Failure, ok } from 'shared-kernel';
+import { fail, type Failure, ok } from '@shared-kernel/core';
 import { ErrorMessageKey, NetworkFailure, NotFoundFailure, UnknownFailure, ValidationFailure } from '@core/failure';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';

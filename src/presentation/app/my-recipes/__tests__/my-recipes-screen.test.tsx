@@ -44,7 +44,7 @@ jest.mock('@presentation/base/hooks/recipes/use-save-recipe', () => ({
 import { act } from 'react-test-renderer';
 import { create } from 'zustand';
 import { NetworkFailure } from '@core/failure/kinds/network-failure';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { recipeSummaryOf } from '@application/__fixtures__/recipe-summary-of';
 import { recipeListSearchStoreOf } from '@application/__fixtures__/recipe-list-search-store-of';
 import { StoreStatus } from '@application/store/store-status';

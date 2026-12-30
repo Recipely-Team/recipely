@@ -12,7 +12,7 @@ import { CountBadge } from '@presentation/base/widgets/text/count-badge';
 import { CountBadgeTone } from '@presentation/base/widgets/text/count-badge-tone';
 import { spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The shopping cart every tab app bar carries just left of the bell (design

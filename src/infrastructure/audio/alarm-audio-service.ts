@@ -9,7 +9,7 @@ import {
   type AudioSource,
   type AudioStatus,
 } from 'expo-audio';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { AlarmAudioServiceInterface } from '@domain/audio/alarm-audio-service-interface';
 import { ALARM_SOUND_ASSET } from '@infrastructure/constants/assets';
 

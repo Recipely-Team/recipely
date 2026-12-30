@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { useId } from 'react';
 import { View } from 'react-native';
 import Svg from 'react-native-svg';

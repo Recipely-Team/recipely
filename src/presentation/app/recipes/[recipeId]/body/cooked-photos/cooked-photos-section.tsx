@@ -22,7 +22,7 @@ import { CookedPhotosSkeleton } from '@presentation/app/recipes/[recipeId]/items
 import { AddCookedPhotoSheet } from '@presentation/app/recipes/[recipeId]/sheets/cooked-photos/add-cooked-photo-sheet';
 import { CookedPhotoViewer } from '@presentation/app/recipes/[recipeId]/sheets/cooked-photos/cooked-photo-viewer';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface CookedPhotosSectionProps {
   recipe: RecipeEntity;

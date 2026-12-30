@@ -1,5 +1,5 @@
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The facts printed beside a recipe, as screen-line parts.

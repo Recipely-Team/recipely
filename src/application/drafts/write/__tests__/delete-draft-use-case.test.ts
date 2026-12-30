@@ -1,6 +1,6 @@
 import { FakeRecipeDraftRepository } from '@application/__fixtures__/fake-recipe-draft-repository';
 import { DeleteDraftUseCase } from '@application/drafts/write/delete-draft-use-case';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 
 describe('DeleteDraftUseCase.execute', () => {

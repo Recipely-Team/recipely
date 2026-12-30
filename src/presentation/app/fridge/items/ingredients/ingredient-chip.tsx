@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, durations, fontSizes, fontWeights, fridgeSizes, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { FridgeChip } from '@presentation/app/fridge/model/flow/fridge-chip';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface IngredientChipProps {
   chip: FridgeChip;

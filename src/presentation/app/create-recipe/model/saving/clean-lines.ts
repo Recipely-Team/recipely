@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Trims every line and drops the empty ones. */
 export const cleanLines = (lines: readonly string[]): string[] =>

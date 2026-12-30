@@ -2,7 +2,7 @@ import type { TranslationsType } from '@presentation/i18n';
 import { NotificationFilter, type NotificationFilterType } from '@presentation/app/notifications/model/notification-filter';
 import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import type { SectionData } from '@presentation/app/notifications/model/section-data';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Groups the visible notifications into today / yesterday / earlier.

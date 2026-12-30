@@ -1,5 +1,5 @@
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 
 /**

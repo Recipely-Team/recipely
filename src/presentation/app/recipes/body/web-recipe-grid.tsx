@@ -16,7 +16,7 @@ import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, border
 import { useTranslations } from '@presentation/i18n';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { DIFFICULTY_VALUES, type Difficulty } from '@domain/recipes/difficulty';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ListConstants } from '@presentation/base/constants';
 
 const GRID_GAP = spacing.lg2;

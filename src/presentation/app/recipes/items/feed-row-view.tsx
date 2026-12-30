@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 import { AdSlot } from '@presentation/base/widgets/ads/ad-slot';
 import { RecipeListItem } from '@presentation/app/recipes/items/cards/recipe-list-item';

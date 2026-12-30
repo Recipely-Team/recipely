@@ -5,7 +5,7 @@ import { SmartPhoto } from '@presentation/app/recipes/[recipeId]/items/media/sma
 import { fillPhotoPosition } from '@presentation/app/recipes/[recipeId]/model/photos/fill-photo-position';
 import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { photoKey } from '@presentation/app/recipes/[recipeId]/model/photos/photo-key';
 

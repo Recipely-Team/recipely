@@ -1,4 +1,4 @@
-import { type Failure, FailureCodes } from 'shared-kernel';
+import { type Failure, FailureCodes } from '@shared-kernel/core';
 import { ErrorMessageKey } from '@core/failure';
 import { MealFailureAction, type MealFailureActionType } from '@presentation/base/widgets/diary/add-food/meal/state/meal-failure-action';
 

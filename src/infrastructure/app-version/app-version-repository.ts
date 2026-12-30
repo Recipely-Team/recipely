@@ -1,4 +1,4 @@
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { AppVersionRepositoryInterface } from '@domain/app-version/app-version-repository-interface';
 import { VersionCheckStatus } from '@domain/app-version/version-check-status';

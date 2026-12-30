@@ -1,5 +1,5 @@
 import { webFeedSlotId } from '@infrastructure/constants/ads';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { AdsServiceInterface } from '@domain/ads/ads-service-interface';
 
 /**

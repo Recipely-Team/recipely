@@ -7,7 +7,7 @@ import { borderWidths, fontSizes, fontWeights, opacities, radii, spacing } from 
 import { formatTimeAgo } from '@presentation/base/utils/format-time-ago';
 import { cookedPhotoSizes } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { CookedPhotoEntity } from '@domain/cooked-photos/cooked-photo-entity';
 
 export interface CookedPhotoTileProps {

@@ -24,7 +24,7 @@ import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsiv
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
 import { useTranslations } from '@presentation/i18n';
 

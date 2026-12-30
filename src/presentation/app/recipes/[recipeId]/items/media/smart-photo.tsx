@@ -7,7 +7,7 @@ import { durations, opacities } from '@presentation/base/theme';
 import { isPortraitPhoto } from '@presentation/app/recipes/[recipeId]/model/photos/is-portrait-photo';
 import { photoViewerSizes } from '@presentation/app/recipes/[recipeId]/model/photos/photo-viewer-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { toContentPosition } from '@presentation/base/widgets/media/to-content-position';
 import type { FocalPoint } from '@domain/recipes/media/focal-point';
 

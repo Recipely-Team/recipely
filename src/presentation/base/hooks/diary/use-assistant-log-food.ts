@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { isString, Numbers } from 'shared-kernel';
+import { isString, Numbers } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';

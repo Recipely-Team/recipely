@@ -10,7 +10,7 @@ import { StatusMarker } from '@presentation/app/diary/shared/items/status-marker
 import { statusMarkerFor } from '@presentation/app/diary/shared/model/status-marker-for';
 import { dayA11yLabel } from '@presentation/app/diary/shared/model/day-a11y-label';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface MonthCellProps {
   date: CalendarDate;

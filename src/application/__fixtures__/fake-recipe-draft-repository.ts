@@ -1,6 +1,6 @@
 import type { FakeRecipeDraftRepositoryConfig } from "@application/__fixtures__/fake-recipe-draft-repository-config";
 import type { ListDraftsCall } from "@application/__fixtures__/list-drafts-call";
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import type { RecipeDraft } from "@domain/drafts/recipe-draft";
 import type { RecipeDraftRepositoryInterface } from "@domain/drafts/recipe-draft-repository-interface";

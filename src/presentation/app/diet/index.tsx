@@ -1,5 +1,5 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { dietStore } from '@application/diet/diet-store';
 import { AVOIDABLE_KINDS } from '@domain/diet/avoidable-kinds';

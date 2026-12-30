@@ -1,6 +1,6 @@
 import { StoreStatus } from '@application/store/store-status';
 import type { PagedList } from '@application/store/paging/paged-list';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { ListPhaseType } from '@presentation/base/widgets/diary/add-food/list/list-phase';
 import { PickPhase } from '@presentation/base/widgets/diary/add-food/list/pick-phase';
 

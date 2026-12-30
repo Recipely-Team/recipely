@@ -1,4 +1,4 @@
-import { ok, type Result } from 'shared-kernel';
+import { ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { ShoppingListRepository } from '@infrastructure/shopping/shopping-list-repository';
 import { failingHttp } from '@infrastructure/network/http/__fixtures__/failing-http';

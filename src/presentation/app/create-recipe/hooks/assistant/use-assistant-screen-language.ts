@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';

@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { statGrid } from '@presentation/app/recipes/[recipeId]/model/meta/stat-grid';
 
 const CENTI = 100;

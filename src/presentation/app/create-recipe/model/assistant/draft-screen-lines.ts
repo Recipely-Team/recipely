@@ -2,7 +2,7 @@ import type { RecipeDraft } from '@domain/drafts/recipe-draft';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { machineLower } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
 import { SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 /** What the screen line says while the editor has not been reached yet. */
 const NO_DRAFT = 'draft=none';

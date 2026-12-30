@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Chars, type Failure, Numbers, type Result } from 'shared-kernel';
+import { Chars, type Failure, Numbers, type Result } from '@shared-kernel/core';
 import { ErrorMessageKey } from '@core/failure/error-message-key';
 import type { HouseholdEntity } from '@domain/households/household-entity';
 import type { HouseholdMember } from '@domain/households/household-member';

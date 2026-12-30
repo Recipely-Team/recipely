@@ -15,7 +15,7 @@ import { StatusMarkerKind } from '@presentation/app/diary/shared/model/status-ma
 import type { GoalsForm } from '@presentation/app/diary/model/goals-form';
 import type { GoalsWorkOut } from '@presentation/app/diary/model/goals/goals-work-out';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { AtwaterFactors } from '@domain/diary/nutrition/atwater-factors';
 import { NutritionMacro } from '@domain/recipes/nutrition/nutrition-macro';
 

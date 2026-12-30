@@ -1,4 +1,4 @@
-import { Chars, type Failure, Numbers } from 'shared-kernel';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 import { ErrorMessageKey } from '@core/failure';
 import { PHOTO_NOTE_MAX_CHARS } from '@domain/common/photo-note';
 import { FridgeConfidence } from '@domain/fridge/scan/fridge-confidence';

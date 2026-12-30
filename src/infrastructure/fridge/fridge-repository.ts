@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { FridgeRepositoryInterface } from '@domain/fridge/fridge-repository-interface';
 import type { FridgeIngredient } from '@domain/fridge/scan/fridge-ingredient';
 import type { FridgeScanInput } from '@domain/fridge/scan/fridge-scan-input';

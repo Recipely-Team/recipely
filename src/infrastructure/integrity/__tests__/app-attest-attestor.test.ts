@@ -1,5 +1,5 @@
 import { attestKeyAsync, generateAssertionAsync, generateKeyAsync } from '@expo/app-integrity';
-import { fail, type Failure, ok, type Result, type SecureStore } from 'shared-kernel';
+import { fail, type Failure, ok, type Result, type SecureStore } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { AppAttestAttestor } from '@infrastructure/integrity/app-attest-attestor';
 import type { AttestationRepository } from '@infrastructure/integrity/attestation-repository';

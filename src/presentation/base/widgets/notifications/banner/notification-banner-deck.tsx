@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, radii, spacing } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
 import { BannerPlacement } from '@presentation/base/widgets/notifications/model/banner-placement';
 import { NotificationBanner } from '@presentation/base/widgets/notifications/banner/notification-banner';

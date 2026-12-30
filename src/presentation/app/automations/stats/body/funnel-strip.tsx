@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { CreatorStats } from '@domain/instagram/stats/creator-stats';
 import type { FunnelCounts } from '@domain/instagram/stats/funnel-counts';
 import { funnelRate } from '@domain/instagram/stats/funnel-rate';

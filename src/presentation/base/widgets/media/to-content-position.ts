@@ -1,6 +1,6 @@
 import type { ImageContentPosition } from 'expo-image';
 import type { FocalPoint } from '@domain/recipes/media/focal-point';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** A focal point is a share of the frame; expo-image positions by percentage. */
 const CENTRED: ImageContentPosition = 'center';

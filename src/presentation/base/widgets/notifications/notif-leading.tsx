@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { iconSizes, avatarSizes, colorAlphas } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ProvenanceSeal } from '@presentation/base/widgets/badges/provenance-seal';
 import { SealSurface } from '@presentation/base/widgets/badges/seal-surface';
 import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';

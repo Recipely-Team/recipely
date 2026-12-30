@@ -1,4 +1,4 @@
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import { NetworkFailure, TimeoutFailure } from '@core/failure';
 
 /** The request never got an answer from the API — it timed out or the connection dropped. */

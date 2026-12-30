@@ -39,7 +39,7 @@ import type { RecipeListState } from '@application/recipes/list/recipe-list-stat
 import type { SavedRecipesStore } from '@application/recipes/saved/saved-recipes-store-contract';
 import type { MyRecipesStore } from '@application/recipes/my-recipes/my-recipes-store-contract';
 import type { DraftsStore } from '@application/drafts/drafts-store-contract';
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 
 jest.mock('@presentation/base/feedback/show-toast', () => ({

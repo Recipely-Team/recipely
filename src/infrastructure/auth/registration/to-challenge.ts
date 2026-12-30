@@ -1,7 +1,7 @@
 import type { RegistrationChallenge } from '@domain/auth/registration-challenge';
 import { DEFAULT_CODE_TTL_SECONDS } from '@infrastructure/constants/api/api-hosts';
 import type { RegistrationChallengeDto } from '@infrastructure/auth/registration/registration-challenge-dto';
-import { TimeUnits } from 'shared-kernel';
+import { TimeUnits } from '@shared-kernel/core';
 
 /**
  * Maps a registration challenge DTO to its domain value. Prefers the backend's

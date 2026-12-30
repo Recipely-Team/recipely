@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import { NotifKind } from '@presentation/base/widgets/notifications/model/notif-kind';
 import { notifActionText } from '@presentation/base/widgets/notifications/model/notif-action-text';

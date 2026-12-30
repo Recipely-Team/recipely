@@ -2,7 +2,7 @@ import { memo } from "react";
 import { useStore } from 'zustand';
 import { StyleSheet, View } from "react-native";
 import type { RecipeSummaryEntity } from "@domain/recipes/recipe-summary-entity";
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useStores } from "@presentation/bootstrap/use-stores";
 import { WebRecipeCard } from "@presentation/base/widgets/cards/web-recipe-card";
 import { CreatorRecipeTile } from "@presentation/app/creators/[userId]/items/creator-recipe-tile";

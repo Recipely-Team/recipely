@@ -1,5 +1,5 @@
 import { gcm } from '@noble/ciphers/aes.js';
-import { isString, Numbers, Patterns, Radix } from 'shared-kernel';
+import { isString, Numbers, Patterns, Radix } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { randomBytes } from '@noble/ciphers/utils.js';
 import type { Envelope } from '@infrastructure/crypto/envelope';

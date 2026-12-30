@@ -20,7 +20,7 @@ import {
   BrandColors,
   avatarSizes,
 } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { countBadgeLabel } from '@presentation/base/widgets/text/count-badge-label';
 
 const NOTIF_BTN_SIZE = controlSizes.webHeaderBtn;

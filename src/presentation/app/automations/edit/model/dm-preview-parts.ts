@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { DmMessageToken } from '@domain/instagram/dm/dm-message-token';
 
 /** One run of the DM preview: plain text, or the link drawn underlined. */

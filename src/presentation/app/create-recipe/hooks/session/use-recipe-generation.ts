@@ -7,7 +7,7 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTranslations } from '@presentation/i18n';
 import { showDangerToast, showErrorToast } from '@presentation/base/feedback/show-toast';
 import { failureKeyMessage, failureToastMessage } from '@presentation/base/errors/failure-lookups';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { useRequestDiet } from '@presentation/app/create-recipe/hooks/session/use-request-diet';
 import { useDraftAutosave } from '@presentation/app/create-recipe/hooks/session/use-draft-autosave';

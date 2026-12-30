@@ -1,6 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
 import { SourcePlatform, type SourcePlatformType } from '@domain/recipes/provenance/source-platform';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { ImportSource } from '@presentation/base/widgets/notifications/model/import-source';
 
 /** The `{handle}` slot the provenance copy leaves for the account name. */

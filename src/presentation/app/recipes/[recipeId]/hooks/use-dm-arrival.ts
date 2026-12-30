@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocalSearchParams } from 'expo-router';
-import { isString, Numbers, Patterns } from 'shared-kernel';
+import { isString, Numbers, Patterns } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 
 /**

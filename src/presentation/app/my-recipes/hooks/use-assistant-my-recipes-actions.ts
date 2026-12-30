@@ -8,7 +8,7 @@ import { draftName } from '@presentation/app/my-recipes/model/draft-name';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { TabType } from '@presentation/app/my-recipes/model/tab-type';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /** What this screen lends the assistant, named where it is consumed. */

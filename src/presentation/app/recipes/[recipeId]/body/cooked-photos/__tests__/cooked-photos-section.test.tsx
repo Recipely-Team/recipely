@@ -16,7 +16,7 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({
 }));
 
 import { act, type ReactTestInstance } from 'react-test-renderer';
-import { fail } from 'shared-kernel';
+import { fail } from '@shared-kernel/core';
 import { ErrorMessageKey, NetworkFailure, ValidationFailure } from '@core/failure';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';

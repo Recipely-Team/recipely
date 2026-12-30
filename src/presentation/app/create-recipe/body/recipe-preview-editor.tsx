@@ -23,7 +23,7 @@ import { useTaxonomyLabel } from '@presentation/base/taxonomy/use-taxonomy-label
 import { FieldErrorText } from '@presentation/app/create-recipe/items/field-error-text';
 import { NO_CREATE_RECIPE_FIELD_ERRORS } from '@presentation/app/create-recipe/model/validation/map-field-errors-to-inputs';
 import type { CreateRecipeFieldErrors } from '@presentation/app/create-recipe/model/validation/create-recipe-field-errors';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { useStableKeys } from '@presentation/app/create-recipe/hooks/use-stable-keys';
 import { ImportReviewBlock } from '@presentation/app/create-recipe/body/import-review-block';

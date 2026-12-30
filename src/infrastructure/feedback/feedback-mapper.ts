@@ -1,4 +1,4 @@
-import { Chars, type RequestMapper } from 'shared-kernel';
+import { Chars, type RequestMapper } from '@shared-kernel/core';
 import { DEFAULT_FEEDBACK_CATEGORY } from '@domain/feedback/feedback-category';
 import type { FeedbackSubmission } from '@domain/feedback/feedback-submission';
 import type { FeedbackRequestDto } from '@infrastructure/feedback/feedback-dto';

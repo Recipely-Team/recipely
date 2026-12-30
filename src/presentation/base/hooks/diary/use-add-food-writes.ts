@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { NewFoodLogEntry } from '@domain/diary/entry/new-food-log-entry';
 import type { FoodLogEntryChanges } from '@domain/diary/entry/food-log-entry-changes';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { toastStore } from '@presentation/base/feedback/toast-store';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';

@@ -8,7 +8,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTranslations } from '@presentation/i18n';
 import type { TabBarKey } from '@presentation/base/widgets/navigation/tab-bar-key';
 import type { TabItem } from '@presentation/base/widgets/navigation/tab-item';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { TabIcon } from '@presentation/base/widgets/navigation/tab-icon';
 import { TabIconFamily } from '@presentation/base/widgets/navigation/tab-icon-family';
 

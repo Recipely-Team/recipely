@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { ChefLook } from '@domain/chef/chef-look';
 import { ChefSlot } from '@domain/chef/chef-slot';
 import { useTheme } from '@presentation/base/theme/context/use-theme';

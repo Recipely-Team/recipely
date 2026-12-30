@@ -1,6 +1,6 @@
 import { ListState } from '@presentation/base/hooks/assistant/args/describing/list-state';
 import type { ListStateType } from '@presentation/base/hooks/assistant/args/describing/list-state';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * How many rows the screen line names before it starts counting instead.

@@ -5,7 +5,7 @@ import { useSignedInUserId } from '@presentation/base/hooks/auth/use-signed-in-u
 import { useStores } from '@presentation/bootstrap/use-stores';
 import type { CookRecipeState } from '@presentation/app/recipes/[recipeId]/cook/model/cook-recipe-state';
 import { CookRecipeStatus } from '@presentation/app/recipes/[recipeId]/cook/model/cook-recipe-status';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The recipe cook mode walks through, from the same stores the recipe page reads.

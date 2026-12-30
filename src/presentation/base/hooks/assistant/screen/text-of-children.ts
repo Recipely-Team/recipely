@@ -1,5 +1,5 @@
 import { Children, isValidElement, type ReactNode } from 'react';
-import { Chars, isString, Numbers } from 'shared-kernel';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
 
 /** Deep enough for a label inside an icon row inside a button, not a whole subtree. */
 const MAX_DEPTH = 4;

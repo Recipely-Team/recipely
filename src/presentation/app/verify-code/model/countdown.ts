@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ClockFormat } from '@presentation/base/utils/clock-format';
 
 export const SECOND_MS = 1000;

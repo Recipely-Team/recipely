@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { SubscriptionProduct } from '@domain/subscriptions/subscription-product';
 import type { PremiumEntitlement } from '@domain/subscriptions/premium-entitlement';
 

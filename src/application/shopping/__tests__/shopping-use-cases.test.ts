@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { ErrorMessageKey, NetworkFailure } from '@core/failure';
 import { ListShoppingItemsUseCase } from '@application/shopping/read/list-shopping-items-use-case';
 import { AddShoppingItemUseCase } from '@application/shopping/write/add-shopping-item-use-case';

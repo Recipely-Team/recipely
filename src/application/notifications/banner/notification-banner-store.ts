@@ -1,6 +1,6 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { NotificationBannerStore } from '@application/notifications/banner/notification-banner-store-contract';
 
 /** The most banners on screen at once. */

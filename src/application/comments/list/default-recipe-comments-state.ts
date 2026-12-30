@@ -1,6 +1,6 @@
 import type { RecipeCommentsState } from '@application/comments/list/recipe-comments-state';
 import { FIRST_PAGE } from '@domain/common/first-page';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Returns the empty per-recipe comments state used before any load. */
 export const defaultRecipeCommentsState = (): RecipeCommentsState => ({

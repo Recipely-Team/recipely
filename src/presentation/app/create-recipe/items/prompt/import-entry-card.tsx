@@ -19,7 +19,7 @@ import {
   borderWidths,
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ImportEntryCardProps {
   onPress: () => void;

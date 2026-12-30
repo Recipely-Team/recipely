@@ -1,4 +1,4 @@
-import { isString, Numbers } from 'shared-kernel';
+import { isString, Numbers } from '@shared-kernel/core';
 import type { CommentNodeType } from "@presentation/app/recipes/[recipeId]/model/comments/comment-node";
 import type { UseCommentHighlightResult } from "@presentation/app/recipes/[recipeId]/model/comments/use-comment-highlight-result";
 import { spacing } from "@presentation/base/theme";

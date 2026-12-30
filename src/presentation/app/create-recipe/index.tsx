@@ -19,7 +19,7 @@ import { PhotosSheet } from '@presentation/app/create-recipe/sheets/photos-sheet
 import { ExitSheet } from '@presentation/app/create-recipe/sheets/exit-sheet';
 import { ConfirmSheet } from '@presentation/base/widgets/sheets/confirm-sheet';
 import { FeedbackDialog } from '@presentation/base/widgets/dialogs/feedback-dialog';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 
 const CreateRecipeContent = (): React.JSX.Element => {

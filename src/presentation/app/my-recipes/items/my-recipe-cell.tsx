@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { RecipeCard } from '@presentation/base/widgets/cards/recipe-card';
 import { WebRecipeListItem } from '@presentation/base/widgets/cards/web-recipe-list-item';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 import { useTaxonomyLabel } from '@presentation/base/taxonomy/use-taxonomy-label';
 import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';

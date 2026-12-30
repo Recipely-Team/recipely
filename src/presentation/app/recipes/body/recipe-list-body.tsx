@@ -26,7 +26,7 @@ import type { FeedRowType } from '@presentation/app/recipes/model/ads/feed-row';
 import { FeedRowView } from '@presentation/app/recipes/items/feed-row-view';
 import { useFeedRows } from '@presentation/app/recipes/hooks/use-feed-rows';
 import { MOBILE_FEED_GUTTER } from '@presentation/app/recipes/model/feed-content-width';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface RecipeListBodyProps {
   vm: UseRecipeListResult;

@@ -10,7 +10,7 @@ import { importStageFor } from '@presentation/app/import-recipe/model/import-sta
 import { importStageKeysFor } from '@presentation/app/import-recipe/model/import-stage-keys';
 import { ImportLink } from '@domain/recipes/import/import-link';
 import { SourcePlatform, type SourcePlatformType } from '@domain/recipes/provenance/source-platform';
-import { Chars, type Failure, Numbers } from 'shared-kernel';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';

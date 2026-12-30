@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { shoppingSections } from '@presentation/app/shopping-list/model/shopping-sections';
 import { shoppingAmountText } from '@domain/shopping/items/shopping-amount-text';

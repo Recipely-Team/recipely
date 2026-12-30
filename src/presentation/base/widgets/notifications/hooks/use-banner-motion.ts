@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { avatarSizes, durations, layoutSizes, spacing } from '@presentation/base/theme';
 import { easings } from '@presentation/base/theme/tokens/effects/easings';
 import { AnimationConstants } from '@presentation/base/constants';

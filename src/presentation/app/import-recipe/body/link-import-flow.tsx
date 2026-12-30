@@ -15,7 +15,7 @@ import { useTranslations } from '@presentation/i18n';
 import { useImportRecipe } from '@presentation/app/import-recipe/hooks/use-import-recipe';
 import { ImportPasteView } from '@presentation/app/import-recipe/body/import-paste-view';
 import { ImportQueueView } from '@presentation/app/import-recipe/body/import-queue-view';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface LinkImportFlowProps {
   /** The shared link to queue straight away; undefined asks for one. */

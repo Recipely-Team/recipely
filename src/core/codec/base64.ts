@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * Byte ⇄ base64 conversion for the AES envelope every `/api/v1` request is

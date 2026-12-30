@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { PageSizes } from '@application/config/page-sizes';
 import { RenameCollectionUseCase } from '@application/collections/edit/rename-collection-use-case';

@@ -1,5 +1,5 @@
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 /**
  * What to call a draft out loud.

@@ -1,4 +1,4 @@
-import { Entity, fail, isBlank, Numbers, ok, type Result } from 'shared-kernel';
+import { Entity, fail, isBlank, Numbers, ok, type Result } from '@shared-kernel/core';
 import { RecipeOrigin, type RecipeOriginType } from '@domain/recipes/provenance/recipe-origin';
 import type { ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
 import { toProvenanceMarks } from '@domain/recipes/provenance/to-provenance-marks';

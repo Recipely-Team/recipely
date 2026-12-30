@@ -14,7 +14,7 @@ import { useAssistantReadActions } from '@presentation/base/hooks/assistant/acti
 import { recipeReading } from '@presentation/base/hooks/assistant/args/describing/recipe-reading';
 import { recipeRoster } from '@presentation/base/hooks/assistant/args/describing/recipe-roster';
 import { SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /** The draft-editing capability this hook needs, named where it is consumed. */

@@ -8,7 +8,7 @@ import { useShareCard } from '@presentation/app/recipes/[recipeId]/hooks/share/u
 import { ShareCardLayout } from '@presentation/app/recipes/[recipeId]/model/share/share-card-layout';
 import { spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface ShareChannelsProps {
   /** The card is drawn only while the sheet is open, so its photo loads then. */

@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { hasUnitWord } from '@presentation/base/utils/diary/units/has-unit-word';
 
 /**

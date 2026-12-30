@@ -5,7 +5,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, borderWidths, opacities } from '@presentation/base/theme';
 import { TickBox } from '@presentation/base/widgets/inputs/tick-box';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface IngredientCardProps {
   raw: string;

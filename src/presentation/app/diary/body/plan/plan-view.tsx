@@ -33,7 +33,7 @@ import { PlanSheetKind } from '@presentation/app/diary/model/plan/plan-sheet-kin
 import type { PlanView as PlanViewState } from '@presentation/app/diary/model/plan/plan-view';
 import { spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { usePlanMyWeek } from '@presentation/app/diary/hooks/plan/use-plan-my-week';
 import { PlanMyWeekButton } from '@presentation/app/diary/body/plan/plan-my-week-button';
 import { PlanMyWeekSheet } from '@presentation/app/diary/sheets/plan/plan-my-week-sheet';

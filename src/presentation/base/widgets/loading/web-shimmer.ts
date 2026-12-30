@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { durations } from '@presentation/base/theme';
-import { TimeUnits } from 'shared-kernel';
+import { TimeUnits } from '@shared-kernel/core';
 
 const KEYFRAMES_ID = 'recipely-shimmer';
 const KEYFRAMES = `@keyframes ${KEYFRAMES_ID}{0%{background-position:200% 0}100%{background-position:-200% 0}}`;

@@ -4,7 +4,7 @@ import { isMissingPageError } from '@presentation/base/widgets/feedback/is-missi
 import { reloadForMissingPage } from '@presentation/base/widgets/feedback/reload-for-missing-page';
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import { t } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 
 export interface AppErrorBoundaryProps {

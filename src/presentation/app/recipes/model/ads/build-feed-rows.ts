@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { FEED_ROWS_BEFORE_FIRST_AD, FEED_ROWS_BETWEEN_ADS } from '@infrastructure/constants/ads';
 import { FeedRowKind } from '@presentation/app/recipes/model/ads/feed-row-kind';
 

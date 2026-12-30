@@ -1,4 +1,4 @@
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { CancelledFailure, NetworkFailure, UnauthorizedFailure, ValidationFailure } from '@core/failure';
 import { AuthRepository } from '@infrastructure/auth/auth-repository';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';

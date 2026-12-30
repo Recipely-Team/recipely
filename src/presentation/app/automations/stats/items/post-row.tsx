@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { StatsPost } from '@domain/instagram/stats/stats-post';
 import { funnelRate } from '@domain/instagram/stats/funnel-rate';
 import { useTheme } from '@presentation/base/theme/context/use-theme';

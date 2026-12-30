@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { DietCheckStatus } from '@domain/diet/diet-check-status';
 import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
 import { kindList } from '@presentation/base/diet/kind-list';

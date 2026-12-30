@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ContentKind, type ContentKindType } from '@domain/recipes/contents/content-kind';
 import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
 import type { IngredientContentDto } from '@infrastructure/recipes/contents/ingredient-content-dto';

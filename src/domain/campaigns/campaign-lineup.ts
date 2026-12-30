@@ -1,4 +1,4 @@
-import { ValueObject } from 'shared-kernel';
+import { ValueObject } from '@shared-kernel/core';
 import type { LaunchCampaign } from '@domain/campaigns/launch-campaign';
 import { CampaignVariant } from '@domain/campaigns/campaign-variant';
 

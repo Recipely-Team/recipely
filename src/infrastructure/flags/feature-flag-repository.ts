@@ -1,4 +1,4 @@
-import { fail, type Failure, isRecord, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, isRecord, ok, type Result } from '@shared-kernel/core';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { FeatureFlagRepositoryInterface } from '@domain/flags/feature-flag-repository-interface';
 import type { FeatureFlagsResponseDto } from '@infrastructure/flags/feature-flags-dto';

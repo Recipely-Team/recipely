@@ -12,7 +12,7 @@ import { formatMacroLine } from '@presentation/base/utils/diary/format-macro-lin
 import { formatFoodPortion } from '@presentation/base/utils/diary/units/format-food-portion';
 import { diarySizes, fontSizes, fontWeights, opacities, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface MealEntryRowProps {
   entry: FoodLogEntryEntity;

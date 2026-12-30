@@ -7,7 +7,7 @@ import { ImportFileMimeType } from '@domain/recipes/import-file/import-file-mime
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';
 import type { PickImportFilesCallback } from '@presentation/app/import-recipe/model/file/pick-import-files';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { PhotoPickFeedback } from '@presentation/base/feedback/photo-pick-feedback';
 
 // No `quality`: `shrinkForUpload` owns the one re-encode.

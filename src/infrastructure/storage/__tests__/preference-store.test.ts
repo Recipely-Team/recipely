@@ -2,7 +2,7 @@
  * Preference store adapter tests: each slot must read and write the exact key
  * existing installs already hold, or that setting silently resets for every user.
  */
-import { type KeyValueStore, ok } from 'shared-kernel';
+import { type KeyValueStore, ok } from '@shared-kernel/core';
 import { PreferenceSlot } from '@domain/storage/preference-slot';
 import { PreferenceStore } from '@infrastructure/storage/preference-store';
 

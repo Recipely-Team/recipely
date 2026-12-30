@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
-import { Chars, isString, Numbers } from 'shared-kernel';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import { StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';

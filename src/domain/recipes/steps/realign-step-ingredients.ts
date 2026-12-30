@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { StepIngredientMap } from '@domain/recipes/steps/step-ingredient-map';
 
 /** Old position → new position; a line that is gone has none. */

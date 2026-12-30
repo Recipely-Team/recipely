@@ -18,7 +18,7 @@ import { StartBlankButton } from '@presentation/app/create-recipe/items/prompt/s
 import { PromptModeCards } from '@presentation/app/create-recipe/items/prompt/prompt-mode-cards';
 import { FieldErrorText } from '@presentation/app/create-recipe/items/field-error-text';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
-import { isBlank, Numbers } from 'shared-kernel';
+import { isBlank, Numbers } from '@shared-kernel/core';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 
 export interface PromptPhaseProps {

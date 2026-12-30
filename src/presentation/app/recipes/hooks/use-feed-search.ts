@@ -3,7 +3,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useDebouncedValue } from '@presentation/base/hooks/interaction/use-debounced-value';
 import { useWebShellState } from '@presentation/base/web-shell/use-web-shell-state';
 import { SEARCH_DEBOUNCE_MS } from '@presentation/base/constants/search-debounce';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * The feed's search text: what is typed, what is trimmed, what is asked for.

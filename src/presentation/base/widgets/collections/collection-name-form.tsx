@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { ErrorMessageKey } from '@core/failure/error-message-key';
 import { CollectionLimits } from '@domain/collections/collection-limits';
 import { CollectionName } from '@domain/collections/collection-name';

@@ -11,7 +11,7 @@ import { formatTimeAgo } from '@presentation/base/utils/format-time-ago';
 import { pluralCount, useLocale, useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { MediaType } from '@domain/recipes/media/media-type';
 

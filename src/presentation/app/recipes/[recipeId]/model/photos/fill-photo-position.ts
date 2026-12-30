@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const INDEX_SLOT = '{i}';
 const TOTAL_SLOT = '{n}';

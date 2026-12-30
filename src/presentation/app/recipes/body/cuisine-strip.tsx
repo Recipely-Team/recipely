@@ -8,7 +8,7 @@ import { spacing, radii, fontSizes, fontWeights, avatarSizes, borderWidths, maxF
 import { useTranslations } from '@presentation/i18n';
 import { useTaxonomyLabel } from '@presentation/base/taxonomy/use-taxonomy-label';
 import { useTaxonomyOptions } from '@presentation/app/recipes/hooks/use-taxonomy-options';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface CuisineStripProps {
   selectedCuisines: string[];

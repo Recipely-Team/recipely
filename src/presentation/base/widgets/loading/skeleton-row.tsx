@@ -2,7 +2,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { SkeletonText, type SkeletonTextProps } from '@presentation/base/widgets/loading/skeleton-text';
 import { radii, spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface SkeletonRowProps {
   /** The round avatar or icon at the start, by its real size; none when absent. */

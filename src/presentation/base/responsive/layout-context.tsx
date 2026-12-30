@@ -6,7 +6,7 @@ import { BREAKPOINTS } from '@presentation/base/responsive/breakpoints';
 import { useIsHydrated } from '@presentation/base/responsive/use-is-hydrated';
 import { OrientationType } from '@presentation/base/responsive/orientation-type';
 import type { LayoutContextValue } from '@presentation/base/responsive/layout-context-value';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { WindowPostureInterface } from '@domain/display/window-posture-interface';
 import { useWindowPosture } from '@presentation/base/responsive/fold/use-window-posture';
 

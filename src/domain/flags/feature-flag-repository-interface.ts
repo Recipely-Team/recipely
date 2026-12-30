@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 
 /**
  * Port to the remote switches an admin sets over the app's feature flags.

@@ -10,7 +10,7 @@ import { AVATAR_UPLOAD_MAX_EDGE } from '@infrastructure/constants/media-upload';
 import type { AvatarUpload } from '@presentation/base/hooks/profile/avatar-upload';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { askPickSource } from '@presentation/base/utils/ask-pick-source';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { uploadFileMeta } from '@presentation/base/utils/upload-file-meta';
 
 // No `quality` here on purpose: `shrinkForUpload` owns the one re-encode, the

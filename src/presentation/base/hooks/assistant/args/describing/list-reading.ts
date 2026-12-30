@@ -1,7 +1,7 @@
 import { numberedLines } from '@presentation/base/hooks/assistant/args/describing/numbered-lines';
 import { ListState } from '@presentation/base/hooks/assistant/args/describing/list-state';
 import type { ListStateType } from '@presentation/base/hooks/assistant/args/describing/list-state';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * A list screen as the assistant reads it out loud.

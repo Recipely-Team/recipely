@@ -4,7 +4,7 @@ import { ApiLiveTool } from '@application/assistant/session/live-tool-contract';
 import type { AssistantTranscriptLineType } from '@application/assistant/session/assistant-transcript-line';
 import { AssistantTranscriptLineKind } from '@application/assistant/session/assistant-transcript-line-kind';
 import { isAssistantAction } from '@domain/assistant/actions/is-assistant-action';
-import { Chars, isString, Numbers } from 'shared-kernel';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
 
 /** Longer than a phrase is not a chip: it wraps, and the transcript stops being scannable. */
 const MAX_DETAIL_CHARS = 40;

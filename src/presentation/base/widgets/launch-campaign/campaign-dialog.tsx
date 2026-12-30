@@ -18,7 +18,7 @@ import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { BrandColors, controlSizes, durations, fontWeights, radii, spacing, zIndices } from '@presentation/base/theme';
 import { campaignSizes } from '@presentation/base/widgets/launch-campaign/launch-campaign-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { isWeb } from '@infrastructure/constants/platform';
 
 const SHEET_EASING = Easing.bezier(...RISE_BEZIER);

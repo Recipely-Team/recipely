@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** The day last read; the same object until the date actually changes, as useSyncExternalStore requires. */
 let today = CalendarDate.today();

@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { creatorPlatformName } from '@presentation/base/widgets/creators/creator-platform-name';
 import { CREATOR_SLOT } from '@presentation/base/widgets/notifications/model/creator-slot';
 import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';

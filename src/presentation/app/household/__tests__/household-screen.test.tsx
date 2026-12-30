@@ -18,7 +18,7 @@ import { act } from 'react-test-renderer';
 import { fakeHouseholdRepository } from '@application/__fixtures__/fake-household-repository';
 import { householdStoreOf } from '@application/__fixtures__/household-store-of';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure, NotFoundFailure } from '@core/failure';
 import { ErrorMessageKey } from '@core/failure/error-message-key';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';

@@ -40,7 +40,7 @@ jest.mock('@presentation/base/hooks/auth/use-signed-in-user-id', () => ({ useSig
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import type { ApplicationStores } from '@application/di/application-stores';

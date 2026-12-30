@@ -5,7 +5,7 @@ import { useStore } from 'zustand';
 import { LaunchCampaignStatus } from '@application/campaigns/launch-campaign-status';
 import { AppVersionStatus } from '@application/app-version/app-version-status';
 import { CampaignVariant } from '@domain/campaigns/campaign-variant';
-import { UrlSchemes } from 'shared-kernel';
+import { UrlSchemes } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants/route-paths';
 import { resolveRedirect } from '@presentation/navigation/resolve-redirect';

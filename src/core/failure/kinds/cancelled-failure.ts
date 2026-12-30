@@ -1,4 +1,4 @@
-import { Failure, FailureCodes } from 'shared-kernel';
+import { Failure, FailureCodes } from '@shared-kernel/core';
 
 /**
  * The user ended the flow themselves — a Google/Apple sign-in sheet dismissed,

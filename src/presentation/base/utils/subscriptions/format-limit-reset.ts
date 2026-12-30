@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { TranslationsType } from '@presentation/i18n';
 

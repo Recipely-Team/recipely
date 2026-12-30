@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { ChefLookRepositoryInterface } from '@domain/chef/chef-look-repository-interface';
 import type { ChefWardrobeState } from '@domain/chef/chef-wardrobe-state';
 

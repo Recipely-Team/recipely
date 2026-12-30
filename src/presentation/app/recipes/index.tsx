@@ -20,7 +20,7 @@ import { WebFilterModal } from '@presentation/app/recipes/sheets/web-filter-moda
 import { SignInPromptSheet } from '@presentation/base/widgets/sheets/sign-in-prompt-sheet';
 import { RemindersOfferSheet } from '@presentation/app/recipes/sheets/reminders-offer-sheet';
 import { countActiveFilters } from '@presentation/app/recipes/model/filtering/filter-mutations';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** What the editorial hero renders: one featured recipe and two runners-up. */
 const HERO_RECIPE_COUNT = 3;

@@ -1,4 +1,4 @@
-import { fail, type Failure, type Result } from 'shared-kernel';
+import { fail, type Failure, type Result } from '@shared-kernel/core';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repository-interface';
 import { GenerationPrompt } from '@domain/recipes/create/generation-prompt';

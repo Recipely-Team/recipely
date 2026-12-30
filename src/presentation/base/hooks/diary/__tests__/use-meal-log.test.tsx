@@ -1,5 +1,5 @@
 import { act } from 'react-test-renderer';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { ErrorMessageKey, NetworkFailure, RateLimitFailure } from '@core/failure';
 import type { MealParseResult } from '@domain/diary/meal/meal-parse-result';
 import { MealSlot } from '@domain/diary/meal-slot';

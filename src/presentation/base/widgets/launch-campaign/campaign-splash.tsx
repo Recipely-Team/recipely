@@ -16,7 +16,7 @@ import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { BrandColors, controlSizes, durations, fontWeights, letterSpacings, radii, spacing, zIndices } from '@presentation/base/theme';
 import { campaignSizes } from '@presentation/base/widgets/launch-campaign/launch-campaign-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 
 export interface CampaignSplashProps {

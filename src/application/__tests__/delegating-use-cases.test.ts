@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { SignInWithAppleUseCase } from '@application/auth/sign-in/sign-in-with-apple-use-case';
 import { SignInWithGoogleUseCase } from '@application/auth/sign-in/sign-in-with-google-use-case';
 import { DeleteCommentUseCase } from '@application/comments/delete/delete-comment-use-case';

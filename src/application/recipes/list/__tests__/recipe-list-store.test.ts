@@ -1,6 +1,6 @@
 import { configureRecipeListStore } from '@application/recipes/list/recipe-list-store';
 import type { ListRecipesUseCase } from '@application/recipes/list/list-recipes-use-case';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';

@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Share of the card's width a sideways drag must cover to dismiss. */
 const WIDTH_SHARE = 1 / 3;

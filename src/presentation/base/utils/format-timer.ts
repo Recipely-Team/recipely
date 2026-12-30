@@ -1,5 +1,5 @@
 /** Formats a second count as zero-padded MM:SS (e.g. 90 → "01:30"). */
-import { Numbers, TimeUnits } from 'shared-kernel';
+import { Numbers, TimeUnits } from '@shared-kernel/core';
 import { ClockFormat } from '@presentation/base/utils/clock-format';
 
 export const formatTimer = (totalSeconds: number): string => {

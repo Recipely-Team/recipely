@@ -1,4 +1,4 @@
-import { TimeUnits } from 'shared-kernel';
+import { TimeUnits } from '@shared-kernel/core';
 import type { OsIntentInvocation } from '@domain/assistant/os/os-intent-invocation';
 
 const FRESH_FOR_MINUTES = 2;

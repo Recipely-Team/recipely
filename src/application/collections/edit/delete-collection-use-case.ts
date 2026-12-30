@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { CollectionRepositoryInterface } from '@domain/collections/collection-repository-interface';
 
 /** Deletes a collection; its recipes stay saved. */

@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';

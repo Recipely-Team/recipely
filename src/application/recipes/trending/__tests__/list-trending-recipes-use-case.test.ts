@@ -1,6 +1,6 @@
 import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repository';
 import { ListTrendingRecipesUseCase } from '@application/recipes/trending/list-trending-recipes-use-case';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';

@@ -10,7 +10,7 @@ import { planMealLabel } from '@presentation/base/utils/meal-plan/plan-meal-labe
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { mealPlanSizes, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 export interface MealActionsSheetProps {
   /** The meal acted on; null closes the sheet. */

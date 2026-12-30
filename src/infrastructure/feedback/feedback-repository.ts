@@ -1,4 +1,4 @@
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { FeedbackRepositoryInterface } from '@domain/feedback/feedback-repository-interface';
 import type { FeedbackSubmission } from '@domain/feedback/feedback-submission';

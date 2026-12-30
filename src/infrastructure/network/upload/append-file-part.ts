@@ -1,5 +1,5 @@
 import { isWeb } from '@infrastructure/constants/platform';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** A local file to append to a multipart `FormData` body. */
 interface FilePart {

@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, avatarSizes, borderWidths, iconSizes } from '@presentation/base/theme';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface RecipeAuthorCardProps {
   authorName: string;

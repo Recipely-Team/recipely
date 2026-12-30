@@ -8,7 +8,7 @@ import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/us
 import { controlSizes, fontSizes, lineHeights, opacities } from '@presentation/base/theme';
 import { photoViewerSizes } from '@presentation/app/recipes/[recipeId]/model/photos/photo-viewer-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 const AUTHOR_SLOT = '{author}';
 const LICENSE_SLOT = '{license}';

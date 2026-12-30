@@ -14,7 +14,7 @@ import { spacing, radii, iconSizes, controlSizes, borderWidths, opacities } from
 import type { UseCommentHighlightResult } from '@presentation/app/recipes/[recipeId]/model/comments/use-comment-highlight-result';
 import type { RecipeCommentsState } from '@application/comments/list/recipe-comments-state';
 import type { CommentEntity } from '@domain/comments/comment-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useCommentDraft } from '@presentation/app/recipes/[recipeId]/hooks/comments/use-comment-draft';
 
 export interface RecipeCommentsSectionProps {

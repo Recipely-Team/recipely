@@ -1,4 +1,4 @@
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { LogTag } from '@infrastructure/constants/log-tag';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { UnknownFailure, ValidationFailure } from '@core/failure';

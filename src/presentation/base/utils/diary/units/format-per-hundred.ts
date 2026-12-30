@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { Nutrients } from '@domain/diary/nutrition/nutrients';
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { unitWord } from '@presentation/base/utils/diary/units/unit-word';

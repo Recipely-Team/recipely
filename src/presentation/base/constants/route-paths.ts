@@ -1,6 +1,6 @@
 import { ImportSource } from '@presentation/base/constants/import-source';
 import { EditProfileSection } from '@presentation/base/constants/edit-profile-section';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 /**
  * Every in-app expo-router navigation target in one place, so route strings

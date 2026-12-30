@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { InstagramLinkResult } from '@domain/instagram/connect/instagram-link-result';
 import type { InstagramConnectionState } from '@application/instagram/connect/instagram-connection-state';
 

@@ -4,7 +4,7 @@ import { Password } from '@domain/auth/password';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { authFormMessage } from '@presentation/base/errors/auth-form-message';
 import { useTranslations } from '@presentation/i18n';
-import { Chars, FailureKind } from 'shared-kernel';
+import { Chars, FailureKind } from '@shared-kernel/core';
 
 /**
  * The reset-password form: the two fields, the rules they must pass, and the

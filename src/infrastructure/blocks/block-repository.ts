@@ -1,4 +1,4 @@
-import { type Failure, ok, type Result } from 'shared-kernel';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { Page } from '@domain/common/page';
 import { BlockedPersonEntity } from '@domain/blocks/blocked-person-entity';
 import type { BlockRepositoryInterface } from '@domain/blocks/block-repository-interface';

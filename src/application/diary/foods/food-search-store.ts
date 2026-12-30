@@ -1,7 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
-import { Numbers, ok } from 'shared-kernel';
+import { Numbers, ok } from '@shared-kernel/core';
 import { FoodSearchGroup } from '@domain/diary/foods/search/food-search-group';
 import type { RecipeHitGroupType } from '@domain/diary/foods/search/recipe-hit-group-type';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';

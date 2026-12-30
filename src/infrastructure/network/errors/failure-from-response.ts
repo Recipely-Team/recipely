@@ -1,4 +1,4 @@
-import { type Failure, isRecord } from 'shared-kernel';
+import { type Failure, isRecord } from '@shared-kernel/core';
 import { ConflictFailure, ForbiddenFailure, NotFoundFailure, RateLimitFailure, ServerFailure, UnauthorizedFailure, UnknownFailure, ValidationFailure } from '@core/failure';
 import type { RecipelyErrorPayload } from '@infrastructure/network/errors/recipely-error-payload';
 import { HttpStatus } from '@infrastructure/network/http/http-status';

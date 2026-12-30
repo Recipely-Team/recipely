@@ -30,7 +30,7 @@ import { upperCase } from '@presentation/i18n/upper-case';
 import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import { NotifRow } from '@presentation/app/notifications/items/notif-row';
 import { NotifListSkeleton } from '@presentation/app/notifications/items/notif-list-skeleton';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useNotifItems } from '@presentation/app/notifications/hooks/use-notif-items';
 import { NotificationsHeader } from '@presentation/app/notifications/body/notifications-header';
 import { NotifSeparator } from '@presentation/app/notifications/items/notif-separator';

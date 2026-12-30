@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { NotificationRepositoryInterface } from '@domain/notifications/notification-repository-interface';
 
 /** Marks a single notification as read for the current user. */

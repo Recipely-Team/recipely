@@ -9,7 +9,7 @@ import { RecipeVisibility } from '@domain/recipes/publishing/recipe-visibility';
 
 import { cleanLines } from '@presentation/app/create-recipe/model/saving/clean-lines';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Builds the create-recipe API payload from the editor state for a given locale. */
 export const buildCreateInput = (

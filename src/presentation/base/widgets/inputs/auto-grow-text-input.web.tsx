@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { StyleSheet, type TextStyle, type TextInputInstance } from 'react-native';
 import type { AutoGrowTextInputProps } from '@presentation/base/widgets/inputs/auto-grow-text-input-props';
 import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * Web implementation of the auto-growing multi-line field.

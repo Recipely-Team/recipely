@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { UserProfileEntity } from '@domain/user-profile/user-profile-entity';
 import type { ViewedUserProfile } from '@domain/user-profile/viewed-user-profile';
 import type { Page } from '@domain/common/page';

@@ -21,7 +21,7 @@ import {
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTranslations } from '@presentation/i18n';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { CARD_HOVER_LIFT } from '@presentation/base/widgets/cards/card-hover-lift';
 import { RECIPE_CARD_TAG_LIMIT } from '@presentation/base/widgets/cards/recipe-card-tag-limit';
 import type { ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';

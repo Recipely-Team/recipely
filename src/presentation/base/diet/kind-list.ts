@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { ContentKindType } from '@domain/recipes/contents/content-kind';
 import type { TranslationsType } from '@presentation/i18n';
 

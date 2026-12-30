@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { VersionVerdict } from '@domain/app-version/version-verdict';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { brandMarkSizes, controlSizes, fontWeights, spacing } from '@presentation/base/theme';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';

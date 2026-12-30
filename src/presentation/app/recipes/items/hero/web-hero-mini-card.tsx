@@ -9,7 +9,7 @@ import { spacing, radii, fontSizes, fontWeights, iconSizes, decorSizes, opacitie
 import { useTranslations } from '@presentation/i18n';
 import { HERO_OVERLAY_DEEP, HERO_OVERLAY_FADE } from '@presentation/app/recipes/model/hero/web-hero-constants';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { formatRating } from '@presentation/base/utils/format-rating';
 
 export interface WebHeroMiniCardProps {

@@ -1,4 +1,4 @@
-import { isRecord } from 'shared-kernel';
+import { isRecord } from '@shared-kernel/core';
 import { postureFromSegments } from '@infrastructure/display/posture-from-segments';
 import type { DisplayRect } from '@domain/display/display-rect';
 import type { WindowPosture } from '@domain/display/window-posture';

@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { InstagramRepositoryInterface } from '@domain/instagram/instagram-repository-interface';
 
 /** Reports that the recipe a DM carried was saved by the viewer who arrived through it. */

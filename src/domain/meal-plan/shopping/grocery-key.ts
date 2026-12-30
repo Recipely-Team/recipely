@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 const COMBINING_MARKS = /[̀-ͯ]/g;
 /** A letter of its own, not an i with a mark: decomposing leaves it alone. */

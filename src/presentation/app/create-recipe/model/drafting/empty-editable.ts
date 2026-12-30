@@ -2,7 +2,7 @@ import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';
 import { Difficulty } from '@domain/recipes/difficulty';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { EditableDefaults } from '@presentation/app/create-recipe/model/drafting/editable-defaults';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 /** A pristine editable model, for "start from a blank recipe". */
 export const emptyEditable = (): EditableRecipe => ({

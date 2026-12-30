@@ -1,4 +1,4 @@
-import { type Failure, Numbers, type Result } from 'shared-kernel';
+import { type Failure, Numbers, type Result } from '@shared-kernel/core';
 import type { Page } from '@domain/common/page';
 import { StoreStatus } from '@application/store/store-status';
 import { FIRST_PAGE } from '@domain/common/first-page';

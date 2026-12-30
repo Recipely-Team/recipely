@@ -1,6 +1,6 @@
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import { NetworkFailure, NotFoundFailure, ValidationFailure } from '@core/failure';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';

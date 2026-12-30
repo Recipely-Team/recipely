@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { CommentEntity } from '@domain/comments/comment-entity';
 import type { CommentRepositoryInterface } from '@domain/comments/comment-repository-interface';
 import { CommentBody } from '@domain/comments/comment-body';

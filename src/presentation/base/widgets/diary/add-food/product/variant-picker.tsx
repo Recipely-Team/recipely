@@ -7,7 +7,7 @@ import type { VariantOption } from '@presentation/base/widgets/diary/add-food/st
 import { formatPerHundred } from '@presentation/base/utils/diary/units/format-per-hundred';
 import { borderWidths, diarySizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface VariantPickerProps {
   variants: readonly VariantOption[];

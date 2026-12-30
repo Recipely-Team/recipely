@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';

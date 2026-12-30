@@ -10,7 +10,7 @@ import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-redu
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, opacities, radii } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 
 export interface AssistantFabProps {

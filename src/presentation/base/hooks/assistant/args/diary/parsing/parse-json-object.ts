@@ -1,4 +1,4 @@
-import { Chars, isRecord } from 'shared-kernel';
+import { Chars, isRecord } from '@shared-kernel/core';
 
 const OBJECT_START = Chars.openBrace;
 

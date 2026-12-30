@@ -17,7 +17,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { RecipelyLogo } from '@presentation/base/widgets/brand/recipely-logo';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontSizes, fontWeights, letterSpacings, targetSizes } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { OnboardingSlide } from '@presentation/app/onboarding/items/onboarding-slide';
 import { OnboardingDots } from '@presentation/app/onboarding/items/onboarding-dots';
 import { OnboardingActions } from '@presentation/app/onboarding/items/onboarding-actions';

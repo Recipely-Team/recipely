@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { BlockRepositoryInterface } from '@domain/blocks/block-repository-interface';
 
 /** Blocks (`true`) or unblocks (`false`) a user as the signed-in caller. */

@@ -3,7 +3,7 @@ import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealPlanWeek } from '@domain/meal-plan/week/meal-plan-week';
 import { StripDayButton } from '@presentation/app/diary/items/plan/strip-day-button';
 import { spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanDayStripProps {
   /** Null while the week loads or failed: the days still show, without counts. */

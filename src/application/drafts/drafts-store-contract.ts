@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { UpsertDraftStoreInput } from '@application/drafts/write/upsert-draft-store-input';

@@ -9,7 +9,7 @@ import { TabAppBarButton } from '@presentation/base/widgets/navigation/tab-app-b
 import { CountBadge } from '@presentation/base/widgets/text/count-badge';
 import { spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The notifications bell every tab app bar ends with: the bar's own round

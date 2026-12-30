@@ -4,7 +4,7 @@ import { WEB_CONTENT_MAX_WIDTH } from '@presentation/base/responsive/breakpoints
 import type { WebContentRouteType } from '@presentation/base/responsive/web-content-route';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ResponsiveContainerProps {
   children: ReactNode;

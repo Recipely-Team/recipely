@@ -1,5 +1,5 @@
 import type { CreatorSummaryEntity } from '@domain/creators/creator-summary-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { FIRST_PAGE } from '@domain/common/first-page';
 import type { Page } from '@domain/common/page';
 

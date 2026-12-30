@@ -1,4 +1,4 @@
-import { Chars, fail, isString, type Mapper, Numbers, ok, UrlSchemes } from 'shared-kernel';
+import { Chars, fail, isString, type Mapper, Numbers, ok, UrlSchemes } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { GameCatalogItem } from '@domain/games/game-catalog-item';

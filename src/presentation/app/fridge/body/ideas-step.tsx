@@ -13,7 +13,7 @@ import { IdeasEnd } from '@presentation/app/fridge/body/ideas-end';
 import { IdeasLoad, type IdeasLoadType } from '@presentation/app/fridge/model/ideas/ideas-load';
 import type { FridgeIdeasQuery } from '@presentation/app/fridge/model/ideas/fridge-ideas-query';
 import { hasActiveFilters } from '@presentation/app/fridge/model/filters/has-active-filters';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface IdeasStepProps {
   query: FridgeIdeasQuery;

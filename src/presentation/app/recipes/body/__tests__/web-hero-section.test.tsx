@@ -10,7 +10,7 @@
  */
 
 import { create } from 'zustand';
-import { isString, Numbers } from 'shared-kernel';
+import { isString, Numbers } from '@shared-kernel/core';
 import type { ReactTestInstance } from 'react-test-renderer';
 
 import { NetworkFailure } from '@core/failure/kinds/network-failure';

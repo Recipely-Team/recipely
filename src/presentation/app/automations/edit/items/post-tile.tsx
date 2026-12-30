@@ -4,7 +4,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { InstagramMedia } from '@domain/instagram/instagram-media';
 import { InstagramMediaType } from '@domain/instagram/instagram-media-type';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { RecipeImage } from '@presentation/base/widgets/media/recipe-image';

@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { FoodUnit } from '@domain/diary/foods/units/food-unit';
 import type { ServingUnitDto } from '@infrastructure/diary/foods/dtos/serving-unit-dto';
 

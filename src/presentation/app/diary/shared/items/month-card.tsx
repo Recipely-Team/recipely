@@ -13,7 +13,7 @@ import { formatMonthYear } from '@presentation/app/diary/shared/model/format-mon
 import { formatWeekdayShort } from '@presentation/app/diary/shared/model/format-weekday-short';
 import { monthGridCells } from '@presentation/app/diary/shared/model/month-grid-cells';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface MonthCardProps {
   month: CalendarMonth;

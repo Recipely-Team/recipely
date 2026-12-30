@@ -1,6 +1,6 @@
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
 import { ImportFileMimeType } from '@domain/recipes/import-file/import-file-mime-type';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 const TYPE_BY_EXTENSION: Record<string, string> = {
   jpg: ImportFileMimeType.Jpeg,

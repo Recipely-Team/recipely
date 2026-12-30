@@ -1,5 +1,5 @@
 import { createStore } from 'zustand/vanilla';
-import { isRecord } from 'shared-kernel';
+import { isRecord } from '@shared-kernel/core';
 import { DietProfile } from '@domain/diet/diet-profile';
 import { PreferenceSlot } from '@domain/storage/preference-slot';
 import { getPreferenceStore } from '@application/storage/get-preference-store';

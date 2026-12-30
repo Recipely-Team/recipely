@@ -4,7 +4,7 @@ jest.mock('expo-router', () => ({
 }));
 
 import { act } from 'react-test-renderer';
-import { fail, type Failure, ok } from 'shared-kernel';
+import { fail, type Failure, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { StoreStatus } from '@application/store/store-status';

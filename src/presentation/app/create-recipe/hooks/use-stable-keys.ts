@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { assignStableKeys } from '@presentation/app/create-recipe/model/drafting/assign-stable-keys';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const KEY_PREFIX = 'row-';
 

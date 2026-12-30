@@ -5,7 +5,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, borderWidths } from '@presentation/base/theme';
 import { PaywallMetrics } from '@presentation/app/premium/model/paywall-metrics';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanCardProps {
   name: string;

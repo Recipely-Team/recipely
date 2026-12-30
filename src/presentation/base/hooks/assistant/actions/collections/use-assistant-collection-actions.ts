@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { router, type Href } from 'expo-router';
-import { Chars, type Failure } from 'shared-kernel';
+import { Chars, type Failure } from '@shared-kernel/core';
 import { ConflictFailure } from '@core/failure';
 import { CollectionName } from '@domain/collections/collection-name';
 import type { CollectionEntity } from '@domain/collections/collection-entity';

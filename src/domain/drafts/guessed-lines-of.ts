@@ -1,5 +1,5 @@
 import type { DraftRecipeSnapshot } from '@domain/drafts/draft-recipe-snapshot';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const linesAt = (lines: readonly string[] | undefined, indexes: readonly number[]): string[] =>
   indexes.map((i) => lines?.[i]?.trim()).filter((line): line is string => line !== undefined && line.length > Numbers.zero);

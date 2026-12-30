@@ -2,7 +2,7 @@ import { SourcePlatform, type SourcePlatformType } from '@domain/recipes/provena
 import { BrandColors, type ThemeColors } from '@presentation/base/theme';
 import type { ImportLook } from '@presentation/app/import-recipe/model/import-look';
 import { appImportLook } from '@presentation/app/import-recipe/model/app-import-look';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const INSTAGRAM_GRADIENT = [
   BrandColors.instagramGradientStart,

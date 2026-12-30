@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import { CreatorPlatform } from '@domain/creators/creator-platform';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { RecipeImage } from '@presentation/base/widgets/media/recipe-image';

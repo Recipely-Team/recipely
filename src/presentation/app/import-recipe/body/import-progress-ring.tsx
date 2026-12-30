@@ -19,7 +19,7 @@ import {
   durations,
   BrandColors,
 } from '@presentation/base/theme';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { ProvenanceMark } from '@domain/recipes/provenance/provenance-mark';
 import { ProvenanceGlyph } from '@presentation/base/widgets/badges/provenance-glyph';
 import type { ImportLook } from '@presentation/app/import-recipe/model/import-look';

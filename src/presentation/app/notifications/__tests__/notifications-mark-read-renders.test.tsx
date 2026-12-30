@@ -45,7 +45,7 @@ import type { CountUnreadNotificationsUseCase } from '@application/notifications
 import type { MarkAllReadUseCase } from '@application/notifications/read/mark-all-read-use-case';
 import type { MarkOneReadUseCase } from '@application/notifications/read/mark-one-read-use-case';
 import type { ApplicationStores } from '@application/di/application-stores';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { NotificationEntity } from '@domain/notifications/notification-entity';
 import { pinDate } from '@presentation/base/test-support/clock/pin-date';
 

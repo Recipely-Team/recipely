@@ -9,7 +9,7 @@ import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { spacing } from '@presentation/base/theme';
 import { pluralCount, useTranslations } from '@presentation/i18n';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ListConstants } from '@presentation/base/constants';
 
 export interface RecipeSearchOverlayProps {

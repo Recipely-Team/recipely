@@ -3,7 +3,7 @@ import * as Notifications from 'expo-notifications';
 import type * as NotificationsType from 'expo-notifications';
 import { type Href, useRouter } from 'expo-router';
 import { isWeb } from '@infrastructure/constants/platform';
-import { isString, Numbers } from 'shared-kernel';
+import { isString, Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
 
 /**

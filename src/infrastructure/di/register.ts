@@ -1,6 +1,6 @@
 import { getLocales } from 'expo-localization';
 import { Image } from 'expo-image';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ShoppingListRepository } from '@infrastructure/shopping/shopping-list-repository';
 import { ShoppingOutboxRepository } from '@infrastructure/shopping/shopping-outbox-repository';
 import { MealPlanRepository } from '@infrastructure/meal-plan/meal-plan-repository';

@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { CollectionRepositoryInterface } from '@domain/collections/collection-repository-interface';
 
 /** Files a recipe in a collection (saving it too) or takes it out (it stays saved). */

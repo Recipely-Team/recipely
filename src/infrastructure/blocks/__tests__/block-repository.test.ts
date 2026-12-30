@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { BlockRepository } from '@infrastructure/blocks/block-repository';
 import type { BlockedPersonDto } from '@infrastructure/blocks/dtos/blocked-person-dto';
 import { withHttpVerbs } from '@infrastructure/network/http/__fixtures__/with-http-verbs';

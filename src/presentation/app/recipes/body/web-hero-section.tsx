@@ -11,7 +11,7 @@ import { spacing, radii, aspectRatios } from '@presentation/base/theme';
 import { WebAiBanner } from '@presentation/app/recipes/items/banners/web-ai-banner';
 import { aiPanelInRow, HeroFlex } from '@presentation/app/recipes/model/hero/hero-band-layout';
 import { HERO_MIN_RECIPES } from '@presentation/app/recipes/model/hero/hero-min-recipes';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Window width (px) below which the hero collapses to the featured card only. */
 const STACK_WIDTH = 700;

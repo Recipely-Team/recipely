@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** The mouth's scale at silence and at full voice; the drawn mouth is the fully open one. */
 const MOUTH = {

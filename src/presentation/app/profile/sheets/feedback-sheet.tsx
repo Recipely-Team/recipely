@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
-import { Chars, type Failure, Numbers } from 'shared-kernel';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';

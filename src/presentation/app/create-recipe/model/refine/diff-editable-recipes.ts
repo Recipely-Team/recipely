@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { RecipeChangeKind } from '@presentation/app/create-recipe/model/refine/recipe-change-kind';
 
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';

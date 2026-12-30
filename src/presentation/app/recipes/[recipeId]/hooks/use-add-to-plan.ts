@@ -8,7 +8,7 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants';
 import { useGuestGate } from '@presentation/base/hooks/auth/use-guest-gate';
 import type { AddToPlanRequest } from '@presentation/base/widgets/meal-plan/model/add-to-plan-request';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 import { useSignedInUserId } from '@presentation/base/hooks/auth/use-signed-in-user-id';
 

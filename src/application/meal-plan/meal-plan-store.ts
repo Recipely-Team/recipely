@@ -1,5 +1,5 @@
 import { createStore } from 'zustand/vanilla';
-import { Numbers, ok } from 'shared-kernel';
+import { Numbers, ok } from '@shared-kernel/core';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
 import type { MealPlanEntryEntity } from '@domain/meal-plan/meal-plan-entry-entity';

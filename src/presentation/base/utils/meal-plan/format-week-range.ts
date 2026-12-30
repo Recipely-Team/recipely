@@ -1,6 +1,6 @@
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { MealPlanLimits } from '@domain/meal-plan/meal-plan-limits';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const DAY_MONTH: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' };
 const LAST_DAY = MealPlanLimits.daysPerWeek - Numbers.one;

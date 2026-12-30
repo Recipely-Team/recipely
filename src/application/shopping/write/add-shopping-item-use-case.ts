@@ -1,4 +1,4 @@
-import { fail, type Failure, isBlank, type Result } from 'shared-kernel';
+import { fail, type Failure, isBlank, type Result } from '@shared-kernel/core';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { ShoppingAddResult } from '@domain/shopping/items/shopping-add-result';

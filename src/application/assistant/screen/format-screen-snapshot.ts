@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { ScreenSnapshot } from '@application/assistant/screen/screen-snapshot';
 
 /** Long enough for a full recipe page; a feed is cut rather than read for a minute. */

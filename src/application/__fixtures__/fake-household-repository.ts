@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import type { HouseholdEntity } from '@domain/households/household-entity';
 import type { HouseholdRepositoryInterface } from '@domain/households/household-repository-interface';
 

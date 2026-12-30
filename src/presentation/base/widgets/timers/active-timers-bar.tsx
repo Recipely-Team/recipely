@@ -14,7 +14,7 @@ import { timersBarStore } from '@presentation/base/timers/timers-bar-store';
 import { spacing, radii, fontWeights, iconSizes, controlSizes, borderWidths, zIndices, maxFontScales } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
 import { stepTimerPrefix } from '@presentation/base/timers/step-timer-prefix';
 

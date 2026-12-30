@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { PHOTO_NOTE_MAX_CHARS } from '@domain/common/photo-note';

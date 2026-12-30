@@ -12,7 +12,7 @@ import { InstructionCard } from '@presentation/app/recipes/[recipeId]/items/step
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, borderWidths, opacities } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { UnitSystemToggle } from '@presentation/app/recipes/[recipeId]/items/steps/unit-system-toggle';

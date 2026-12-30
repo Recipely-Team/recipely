@@ -1,5 +1,5 @@
 import type { MediaItem } from "@domain/recipes/media/media-item";
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { ImportJob } from '@domain/recipes/import/import-job';
 import type { RefinedRecipe } from '@domain/recipes/refine/refined-recipe';

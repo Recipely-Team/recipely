@@ -2,7 +2,7 @@ import type { RecipeFilters } from '@domain/recipes/list/recipe-filters';
 import { SORT_TO_FILTER } from '@presentation/app/recipes/model/sorting/recipe-sort';
 import type { SortKey } from '@presentation/app/recipes/model/sorting/sort-key';
 import type { UiFilters } from '@presentation/app/recipes/model/filtering/ui-filters';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The feed's request: the screen's filters, sort and query as the API takes them.

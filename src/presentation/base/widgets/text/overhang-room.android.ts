@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { Children, type ReactNode } from 'react';
 import { textOfChildren } from '@presentation/base/hooks/assistant/screen/text-of-children';
 

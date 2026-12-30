@@ -1,4 +1,4 @@
-import { Numbers, ok } from 'shared-kernel';
+import { Numbers, ok } from '@shared-kernel/core';
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';

@@ -1,5 +1,5 @@
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { foldForMatch } from '@presentation/base/hooks/assistant/args/resolving/fold-for-match';
 import type { ArgParse } from '@presentation/base/hooks/assistant/args/diary/arg-parse';
 import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/diary-arg-error';

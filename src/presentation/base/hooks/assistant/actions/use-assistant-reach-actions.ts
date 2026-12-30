@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { router, usePathname } from 'expo-router';
 import type { Href } from 'expo-router';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import type { AssistantActionType } from '@domain/assistant/actions/assistant-action-type';

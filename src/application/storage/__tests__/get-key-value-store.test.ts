@@ -8,7 +8,7 @@ import { TOKENS } from '@application/di/tokens';
 import { getKeyValueStore } from '@application/storage/get-key-value-store';
 import { noopKeyValueStore } from '@application/storage/noop-key-value-store';
 import { FakeKeyValueStore } from '@application/__fixtures__/fake-key-value-store';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 
 describe('getKeyValueStore', () => {
   beforeEach(() => {

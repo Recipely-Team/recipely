@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { TabType } from '@presentation/app/my-recipes/model/tab-type';

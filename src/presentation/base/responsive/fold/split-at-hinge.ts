@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { FoldOrientation } from '@domain/display/fold-orientation';
 import type { WindowPosture } from '@domain/display/window-posture';
 import type { FoldPanes } from '@presentation/base/responsive/fold/fold-panes';

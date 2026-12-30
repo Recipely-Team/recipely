@@ -2,7 +2,7 @@ import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';
 import { setDevFlag } from '@infrastructure/diagnostics/__fixtures__/set-dev-flag';
-import { FailureCodes } from 'shared-kernel';
+import { FailureCodes } from '@shared-kernel/core';
 import { SESSION_STORAGE_KEY, SIGNED_IN_MARKER_STORAGE_KEY } from '@infrastructure/constants/storage';
 
 const mockStore = new Map<string, string>();

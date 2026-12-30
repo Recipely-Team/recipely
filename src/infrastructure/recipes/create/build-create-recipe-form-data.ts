@@ -1,6 +1,6 @@
 import type { CreateRecipeInput } from '@domain/recipes/create/create-recipe-input';
 import { appendFilePart } from '@infrastructure/network/upload/append-file-part';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Builds the multipart `FormData` for `POST /recipes/with-media`.

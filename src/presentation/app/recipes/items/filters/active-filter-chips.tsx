@@ -9,7 +9,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, borderWidths, colorAlphas } from '@presentation/base/theme';
 import type { Difficulty } from '@domain/recipes/difficulty';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ActiveFilterChipsProps {
   filters: UiFilters;

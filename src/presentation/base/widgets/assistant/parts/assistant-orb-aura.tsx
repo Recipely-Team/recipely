@@ -4,7 +4,7 @@ import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant
 import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-reduce-motion';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, colorAlphas, opacities, radii } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Two rings and three points, each starting a fraction of a cycle after the last. */
 const PHASE = { start: 0, half: 0.5, third: 0.33, twoThirds: 0.66 } as const;

@@ -1,5 +1,5 @@
 import type { MediaItem } from '@domain/recipes/media/media-item';
-import { Patterns } from 'shared-kernel';
+import { Patterns } from '@shared-kernel/core';
 
 /**
  * True when the item is already served by a backend rather than sitting on the

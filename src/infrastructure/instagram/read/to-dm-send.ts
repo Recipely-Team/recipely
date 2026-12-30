@@ -1,4 +1,4 @@
-import { type Mapper, Numbers, ok } from 'shared-kernel';
+import { type Mapper, Numbers, ok } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { DmSendStatus } from '@domain/instagram/activity/dm-send-status';
 import { DmSendReason } from '@domain/instagram/activity/dm-send-reason';

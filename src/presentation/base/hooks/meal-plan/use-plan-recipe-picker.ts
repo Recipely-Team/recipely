@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { FoodSearchGroup } from '@domain/diary/foods/search/food-search-group';
 import type { RecipeHitGroupType } from '@domain/diary/foods/search/recipe-hit-group-type';
 import type { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';

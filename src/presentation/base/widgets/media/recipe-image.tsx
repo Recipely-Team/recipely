@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { isString, Numbers } from 'shared-kernel';
+import { isString, Numbers } from '@shared-kernel/core';
 import { Image } from 'expo-image';
 import { StyleSheet, View, type ImageStyle, type StyleProp } from 'react-native';
 import { RecipePlaceholder } from '@presentation/base/widgets/media/recipe-placeholder';

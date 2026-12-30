@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 /**
  * Gradient geometry for the web hero card overlay.
  *

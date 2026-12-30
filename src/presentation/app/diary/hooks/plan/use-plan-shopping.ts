@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { PlanShopping } from '@domain/meal-plan/shopping/plan-shopping';
 import type { PlanShoppingLine } from '@domain/meal-plan/shopping/plan-shopping-line';

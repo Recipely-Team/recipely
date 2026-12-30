@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, useWindowDimensions, type LayoutChangeEvent, type ViewStyle } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** How long the panel takes to travel in, and back out. */
 const PANEL_ENTER_MS = 260;

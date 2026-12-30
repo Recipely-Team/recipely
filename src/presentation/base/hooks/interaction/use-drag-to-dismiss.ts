@@ -3,7 +3,7 @@ import { useLatestRef } from '@presentation/base/hooks/lifecycle/use-latest-ref'
 import { Animated, PanResponder } from 'react-native';
 import { shouldDismissDrag } from '@presentation/base/utils/should-dismiss-drag';
 import type { UseDragToDismissResult } from '@presentation/base/hooks/interaction/use-drag-to-dismiss-result';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const SNAP_BACK_DURATION_MS = 200;
 

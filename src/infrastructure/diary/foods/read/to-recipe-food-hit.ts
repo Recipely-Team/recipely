@@ -1,4 +1,4 @@
-import { type Mapper, Numbers, ok } from 'shared-kernel';
+import { type Mapper, Numbers, ok } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
 import type { RecipeHitDto } from '@infrastructure/diary/foods/dtos/recipe-hit-dto';

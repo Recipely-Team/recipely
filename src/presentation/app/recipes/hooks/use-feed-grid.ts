@@ -1,6 +1,6 @@
 import { feedContentWidth } from '@presentation/app/recipes/model/feed-content-width';
 import { spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const RECIPE_CARD_MIN_WIDTH = 300;
 const GRID_GAP = spacing.lg2;

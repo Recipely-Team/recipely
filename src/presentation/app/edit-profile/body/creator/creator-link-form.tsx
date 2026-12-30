@@ -4,7 +4,7 @@ import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-te
 import { CreatorHandle } from '@domain/creators/creator-handle';
 import { CreatorHandleRules } from '@domain/creators/creator-handle-rules';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
 import { borderWidths, controlSizes, fontSizes, fontWeights, letterSpacings, lineHeights, radii, spacing } from '@presentation/base/theme';

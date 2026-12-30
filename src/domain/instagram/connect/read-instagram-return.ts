@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { InstagramReturnKind } from '@domain/instagram/connect/instagram-return-kind';
 import type { InstagramReturnType } from '@domain/instagram/connect/instagram-return';
 

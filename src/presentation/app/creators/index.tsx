@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { StoreStatus } from '@application/store/store-status';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsive-container';
 import { PageTitle } from '@presentation/base/widgets/head/page-title';

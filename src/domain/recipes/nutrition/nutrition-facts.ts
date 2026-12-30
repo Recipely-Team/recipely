@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { RecipeNutrition } from '@domain/recipes/recipe-nutrition';
 import { NutritionBasis, type NutritionBasisType } from '@domain/recipes/nutrition/nutrition-basis';
 import { NutritionMacro } from '@domain/recipes/nutrition/nutrition-macro';

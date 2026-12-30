@@ -1,4 +1,4 @@
-import { Entity, fail, isBlank, ok, type Result } from 'shared-kernel';
+import { Entity, fail, isBlank, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';

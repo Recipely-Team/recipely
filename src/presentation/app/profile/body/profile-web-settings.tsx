@@ -15,7 +15,7 @@ import { borderWidths, fontSizes, opacities, fontWeights, iconSizes, letterSpaci
 import { appVersion } from '@presentation/base/utils/app-version';
 import { PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '@infrastructure/constants/api/api-hosts';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ProfileWebSettingsProps {
   language: string;

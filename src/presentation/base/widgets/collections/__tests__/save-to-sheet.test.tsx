@@ -4,7 +4,7 @@
  */
 import { act, type ReactTestInstance } from 'react-test-renderer';
 import { create } from 'zustand';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import type { CollectionChoice } from '@domain/collections/collection-choice';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';

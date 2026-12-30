@@ -1,4 +1,4 @@
-import { isString } from 'shared-kernel';
+import { isString } from '@shared-kernel/core';
 import { PublishBlocker, type PublishBlockerType } from '@domain/recipes/publishing/publish-blocker';
 
 const KNOWN: ReadonlySet<string> = new Set(Object.values(PublishBlocker));

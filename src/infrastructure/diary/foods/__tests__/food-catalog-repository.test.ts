@@ -1,4 +1,4 @@
-import { fail, ok, type Result } from 'shared-kernel';
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { NotFoundFailure } from '@core/failure';
 import { FoodSearchGroup } from '@domain/diary/foods/search/food-search-group';
 import { RecentFoodKind } from '@domain/diary/foods/search/recent-food-kind';

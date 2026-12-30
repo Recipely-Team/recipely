@@ -1,4 +1,4 @@
-import { type Failure, type KeyValueStore, ok, type Result } from 'shared-kernel';
+import { type Failure, type KeyValueStore, ok, type Result } from '@shared-kernel/core';
 
 /**
  * In-memory test double for `KeyValueStore`. Backed by a `Map`, it round-trips

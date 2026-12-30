@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { avatarSizes, borderWidths, radii, spacing } from '@presentation/base/theme';
 import { ChefsSoonMetrics as M } from '@presentation/app/creators/model/chefs-soon-metrics';

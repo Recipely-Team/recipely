@@ -12,7 +12,7 @@ import {
   borderWidths,
   opacities,
 } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ImportStageListProps {
   /** Stages below this index are done; this one is in progress. */

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * How long the backend's calculator is given before the screen asks again.

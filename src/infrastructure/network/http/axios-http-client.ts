@@ -1,6 +1,6 @@
 import { create, type AxiosInstance, type AxiosRequestConfig } from 'axios';
 import { HttpHeader, HttpMediaType } from '@infrastructure/network/http/http-header';
-import { Chars, fail, type Failure, isString, Numbers, ok, type Result } from 'shared-kernel';
+import { Chars, fail, type Failure, isString, Numbers, ok, type Result } from '@shared-kernel/core';
 import { UnauthorizedFailure } from '@core/failure';
 import { failureFromResponse } from '@infrastructure/network/errors/failure-from-response';
 import { DEFAULT_REQUEST_TIMEOUT_MS } from '@infrastructure/constants/api/api-timeouts';

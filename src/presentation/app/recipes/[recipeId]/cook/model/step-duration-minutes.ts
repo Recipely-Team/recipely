@@ -1,4 +1,4 @@
-import { Chars, Numbers, TimeUnits } from 'shared-kernel';
+import { Chars, Numbers, TimeUnits } from '@shared-kernel/core';
 
 /** A number, optionally a range ("10-15", "10 to 15"): group 1 is its first value. */
 const AMOUNT = String.raw`(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|to|bis|ila|a|à)\s*\d+(?:[.,]\d+)?)?\s*`;

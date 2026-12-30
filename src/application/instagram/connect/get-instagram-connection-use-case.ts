@@ -1,4 +1,4 @@
-import { type Failure, ok, type Result } from 'shared-kernel';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import { InstagramConnection } from '@domain/instagram/connect/instagram-connection';
 import type { InstagramRepositoryInterface } from '@domain/instagram/instagram-repository-interface';
 

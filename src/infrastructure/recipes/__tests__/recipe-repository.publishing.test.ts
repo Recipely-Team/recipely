@@ -1,4 +1,4 @@
-import { ok, type Result } from 'shared-kernel';
+import { ok, type Result } from '@shared-kernel/core';
 import { RecipeRepository } from '@infrastructure/recipes/recipe-repository';
 import { withHttpVerbs } from '@infrastructure/network/http/__fixtures__/with-http-verbs';
 import type { RecordedRequest } from '@infrastructure/network/http/__fixtures__/recorded-request';

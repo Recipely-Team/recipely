@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { fractionValue } from '@domain/recipes/ingredients/quantity/vulgar-fractions';
 
 /**

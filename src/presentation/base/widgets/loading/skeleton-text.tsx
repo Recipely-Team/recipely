@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import type { ThemedTextVariant } from '@presentation/base/widgets/text/themed-text-variant';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { radii } from '@presentation/base/theme';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** A no-break space: one invisible character gives the line its real height. */
 const LINE_SPACER = Chars.noBreakSpace;

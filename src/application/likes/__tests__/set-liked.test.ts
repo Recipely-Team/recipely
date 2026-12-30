@@ -2,7 +2,7 @@ import { configureLikesStore } from '@application/likes/likes-store';
 import type { SetRecipeLikeUseCase } from '@application/likes/set-recipe-like-use-case';
 import type { LikedRecipesStore } from '@application/recipes/liked/liked-recipes-store-contract';
 import type { StoreApi } from 'zustand/vanilla';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 
 /**
  * "Beğen dedim beğenmedi", "beğenmekten vazgeçtim ama hâlâ beğendim gözüküyor",

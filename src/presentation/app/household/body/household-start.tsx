@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Chars, isBlank, Numbers } from 'shared-kernel';
+import { Chars, isBlank, Numbers } from '@shared-kernel/core';
 import { HouseholdCard } from '@presentation/app/household/items/household-card';
 import { HouseholdPrivateLine } from '@presentation/app/household/items/household-private-line';
 import { useTheme } from '@presentation/base/theme/context/use-theme';

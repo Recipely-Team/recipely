@@ -11,7 +11,7 @@ jest.mock('expo-router', () => ({
 jest.mock('@expo/vector-icons/Ionicons', () => () => null);
 
 import { act } from 'react-test-renderer';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { fakeShoppingRepository, shoppingItemOf, shoppingStoreOf } from '@application/shopping/__fixtures__/shopping-fixtures';
 import { fakeHouseholdRepository } from '@application/__fixtures__/fake-household-repository';
 import { householdStoreOf } from '@application/__fixtures__/household-store-of';

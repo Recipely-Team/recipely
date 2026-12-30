@@ -1,6 +1,6 @@
 import type { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';
 import { FIRST_PAGE } from '@domain/common/first-page';
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { Page } from '@domain/common/page';

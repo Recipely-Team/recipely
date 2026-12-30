@@ -1,5 +1,5 @@
 import { type InternalAxiosRequestConfig, AxiosHeaders } from 'axios';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { isFormData } from '@core/guards/type-guards';
 import { type HttpMethod, METHODS_WITH_BODY } from '@infrastructure/network/http/http-method';
 import { LogTag } from '@infrastructure/constants/log-tag';

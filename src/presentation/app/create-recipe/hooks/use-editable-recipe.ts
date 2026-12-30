@@ -6,7 +6,7 @@ import { NO_CREATE_RECIPE_FIELD_ERRORS } from '@presentation/app/create-recipe/m
 import type { CreateRecipeFieldErrors } from '@presentation/app/create-recipe/model/validation/create-recipe-field-errors';
 import type { CreateRecipeFieldKeyType } from '@presentation/app/create-recipe/model/validation/create-recipe-field-key';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * Owns the editable recipe form state (fields, ingredients, steps, media) plus

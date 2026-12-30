@@ -9,7 +9,7 @@ import { SearchBar } from '@presentation/base/widgets/inputs/search-bar';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, iconSizes, layoutSizes, zIndices } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { HomeHeaderAnimation } from '@presentation/app/recipes/model/home-header-animation';
 
 /** The title is half-way shrunk at the midpoint of the scroll, so the motion reads as continuous. */

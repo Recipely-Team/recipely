@@ -1,6 +1,6 @@
 import { G } from 'react-native-svg';
 import Animated, { useAnimatedProps } from 'react-native-reanimated';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { toMatrix } from '@presentation/base/widgets/chef/motion/matrix-animation';
 import { voiceMouth } from '@presentation/base/widgets/chef/motion/voice-mouth-animation';
 import type { ChefVoiceMouthProps } from '@presentation/base/widgets/chef/render/chef-voice-mouth-props';

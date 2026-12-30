@@ -1,4 +1,4 @@
-import { Numbers, type RequestMapper } from 'shared-kernel';
+import { Numbers, type RequestMapper } from '@shared-kernel/core';
 import { FridgeDiet } from '@domain/fridge/ideas/fridge-diet';
 import type { FridgeIdeasInput } from '@domain/fridge/ideas/fridge-ideas-input';
 import type { FridgeIdeasRequestDto } from '@infrastructure/fridge/dtos/fridge-ideas-request-dto';

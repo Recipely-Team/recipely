@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { isMissingPageError } from '@presentation/base/widgets/feedback/is-missing-page-error';
 
 const LAST_RELOAD_KEY = 'recipely.missing-page-reload';

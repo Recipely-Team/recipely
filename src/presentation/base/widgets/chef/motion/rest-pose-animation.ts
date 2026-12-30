@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { ChefKeyframe } from '@presentation/base/widgets/chef/motion/chef-keyframe';
 import { toMatrix } from '@presentation/base/widgets/chef/motion/matrix-animation';
 

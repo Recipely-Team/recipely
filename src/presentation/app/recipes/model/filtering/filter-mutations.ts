@@ -1,7 +1,7 @@
 import type { UiFilters } from '@presentation/app/recipes/model/filtering/ui-filters';
 import { ALL_CUISINES_KEY } from '@presentation/app/recipes/model/filtering/cuisine-filter';
 import type { Difficulty } from '@domain/recipes/difficulty';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Toggles a cuisine key in a filters set (adds if absent, removes if present). */
 export const toggleCuisine = (f: UiFilters, cuisine: string): UiFilters => ({

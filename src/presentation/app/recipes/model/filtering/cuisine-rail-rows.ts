@@ -1,6 +1,6 @@
 import { BREAKPOINTS } from '@presentation/base/responsive/breakpoints';
 import { avatarSizes, spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const MAX_ROWS_ROOMY = 3;
 const MAX_ROWS_TIGHT = 2;

@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 /**
  * The screen line's own punctuation and vocabulary.
  *

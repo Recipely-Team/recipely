@@ -1,5 +1,5 @@
 import { scale } from '@presentation/base/theme/tokens/scale';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Sizes and timings only the assistant's chrome reads.

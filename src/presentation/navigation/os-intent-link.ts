@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { isOsReachableAction } from '@domain/assistant/os/is-os-reachable-action';
 import { OsIntentId } from '@domain/assistant/os/os-intent-id';
 import type { OsIntentIdType } from '@domain/assistant/os/os-intent-id';

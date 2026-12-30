@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * A nutrition figure in the reader's locale — `4,5` in Turkish, `4.5` in

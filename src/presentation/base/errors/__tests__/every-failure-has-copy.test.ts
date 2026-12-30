@@ -1,4 +1,4 @@
-import { type FailureCode, FailureCodes } from 'shared-kernel';
+import { type FailureCode, FailureCodes } from '@shared-kernel/core';
 import { ErrorMessageKey } from '@core/failure/error-message-key';
 import { UnknownFailure } from '@core/failure';
 import { failureContent } from '@presentation/base/errors/failure-lookups';

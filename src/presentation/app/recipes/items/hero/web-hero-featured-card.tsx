@@ -17,7 +17,7 @@ import {
   HERO_OVERLAY_FADE,
 } from '@presentation/app/recipes/model/hero/web-hero-constants';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { HeroGradientConstants } from '@presentation/app/recipes/model/hero/hero-gradient-constants';
 import { formatRating } from '@presentation/base/utils/format-rating';
 import { useStores } from '@presentation/bootstrap/use-stores';

@@ -1,4 +1,4 @@
-import { type Mapper, ok } from 'shared-kernel';
+import { type Mapper, ok } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { HouseholdEntity } from '@domain/households/household-entity';
 import type { HouseholdResponseDto } from '@infrastructure/households/dtos/household-response-dto';

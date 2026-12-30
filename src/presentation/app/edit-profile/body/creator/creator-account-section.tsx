@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, fontSizes, lineHeights, radii, spacing } from '@presentation/base/theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';

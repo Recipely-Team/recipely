@@ -18,7 +18,7 @@ import {
   failureSeverity,
 } from '@presentation/base/errors/failure-lookups';
 import { useTranslations } from '@presentation/i18n';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import type { AssistantScrollableProps } from '@presentation/base/hooks/assistant/actions/assistant-scrollable-props';
 

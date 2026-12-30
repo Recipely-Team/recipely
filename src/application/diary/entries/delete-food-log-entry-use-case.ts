@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { FoodDiaryRepositoryInterface } from '@domain/diary/food-diary-repository-interface';
 
 /** Removes a logged entry. */

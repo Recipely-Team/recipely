@@ -1,4 +1,4 @@
-import { Entity, fail, isBlank, ok, type Result } from 'shared-kernel';
+import { Entity, fail, isBlank, ok, type Result } from '@shared-kernel/core';
 import type { UserEntityProps } from '@domain/auth/user-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { ValidationFailure } from '@core/failure';

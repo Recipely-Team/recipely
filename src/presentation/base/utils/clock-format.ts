@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 /**
  * How a clock reading is padded: `9:05`, never `9:5`.
  *

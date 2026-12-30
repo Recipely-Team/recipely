@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { creatorWebUrl } from '@infrastructure/constants/api/api-hosts';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { useTranslations } from '@presentation/i18n';

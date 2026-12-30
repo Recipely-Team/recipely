@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const BASE = 10;
 const STEPS = [1, 2, 5, 10] as const;

@@ -3,7 +3,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { useFocusEffect } from 'expo-router';
 import { StoreStatus } from '@application/store/store-status';
-import { Chars, type Failure } from 'shared-kernel';
+import { Chars, type Failure } from '@shared-kernel/core';
 import { CreatorClaims } from '@domain/creators/creator-claims';
 import { CreatorHandle } from '@domain/creators/creator-handle';
 import { CreatorPlatform, type CreatorPlatformType } from '@domain/creators/creator-platform';

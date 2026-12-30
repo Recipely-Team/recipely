@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { FoodSource } from '@domain/diary/foods/food-source';
 import { LoggableProduct } from '@domain/diary/foods/loggable-product';
 import { FoodDetail } from '@domain/diary/foods/product/food-detail';

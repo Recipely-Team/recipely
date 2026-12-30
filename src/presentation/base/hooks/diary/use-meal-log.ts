@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { MealCandidate } from '@domain/diary/meal/meal-candidate';
 import type { MealParseInputType } from '@domain/diary/meal/meal-parse-input';

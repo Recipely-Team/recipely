@@ -6,7 +6,7 @@ import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
 import type { RecipeFilters } from '@domain/recipes/list/recipe-filters';
 import type { RecipeListStore } from '@application/recipes/list/recipe-list-store-contract';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { RequestEpoch } from '@application/store/request-epoch';
 
 import type { ListRecipesUseCase } from '@application/recipes/list/list-recipes-use-case';

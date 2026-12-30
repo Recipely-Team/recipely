@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
 import { StoreStatus } from '@application/store/store-status';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { StatsRange } from '@domain/instagram/stats/stats-range';
 import { funnelRate } from '@domain/instagram/stats/funnel-rate';
 import { useStores } from '@presentation/bootstrap/use-stores';

@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { LikeRepositoryInterface } from '@domain/likes/like-repository-interface';
 
 /** Likes (`true`) or unlikes (`false`) a recipe on behalf of the current user. */

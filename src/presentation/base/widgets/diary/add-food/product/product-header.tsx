@@ -2,7 +2,7 @@ import { useToday } from '@presentation/base/hooks/lifecycle/use-today';
 import { StyleSheet, View } from 'react-native';
 import { type CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { LoggableProduct } from '@domain/diary/foods/loggable-product';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { FoodThumb } from '@presentation/base/widgets/diary/food-thumb';
 import { productThumbIcon } from '@presentation/base/widgets/diary/product-thumb-icon';
 import { RoundIconButton } from '@presentation/base/widgets/buttons/round-icon-button';

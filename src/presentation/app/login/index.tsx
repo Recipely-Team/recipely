@@ -13,7 +13,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { resolveRedirect } from '@presentation/navigation/resolve-redirect';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export const LoginScreen = (): React.JSX.Element => {
   const t = useTranslations();

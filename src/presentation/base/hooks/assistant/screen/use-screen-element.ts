@@ -1,6 +1,6 @@
 import { useContext, useEffect, useEffectEvent, useState } from 'react';
 import { NavigationContext } from 'expo-router/react-navigation';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { ScreenElementsContext } from '@presentation/base/hooks/assistant/screen/screen-elements-context';
 

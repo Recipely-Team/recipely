@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
 import type { FridgeIdea } from '@domain/fridge/ideas/fridge-idea';
 import type { FridgeMaxMinutesType } from '@domain/fridge/ideas/fridge-max-minutes';

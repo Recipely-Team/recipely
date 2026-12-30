@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useStore } from 'zustand';
 import { StoreStatus } from '@application/store/store-status';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { FoodPickList } from '@presentation/base/widgets/diary/add-food/pick/food-pick-list';
 import { CategoryChips } from '@presentation/base/widgets/diary/add-food/pick/category-chips';

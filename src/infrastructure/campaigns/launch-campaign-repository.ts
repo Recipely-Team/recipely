@@ -1,4 +1,4 @@
-import { type Failure, isList, isString, type KeyValueStore, Numbers, ok, type Result } from 'shared-kernel';
+import { type Failure, isList, isString, type KeyValueStore, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { LaunchCampaign } from '@domain/campaigns/launch-campaign';
 import type { LaunchCampaignRepositoryInterface } from '@domain/campaigns/launch-campaign-repository-interface';

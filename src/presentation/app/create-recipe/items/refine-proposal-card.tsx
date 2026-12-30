@@ -17,7 +17,7 @@ import {
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { RecipeChangeKind } from '@presentation/app/create-recipe/model/refine/recipe-change-kind';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 import type { RecipeChangeType } from '@presentation/app/create-recipe/model/refine/recipe-change';
 import type { RecipeChangeFieldKeyType } from '@presentation/app/create-recipe/model/refine/recipe-change-field-key';

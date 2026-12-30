@@ -6,7 +6,7 @@ import { useIsSignedIn } from '@presentation/base/hooks/auth/use-is-signed-in';
 import { useCookedPhotoDraft } from '@presentation/app/recipes/[recipeId]/hooks/cooked-photos/use-cooked-photo-draft';
 import { CookedPhotoDraftStatus } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-draft-status';
 import type { CookedPhotoOffer } from '@presentation/app/recipes/[recipeId]/cook/model/cooked-photo-offer';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 /**
  * "Show how it turned out", after the last step.

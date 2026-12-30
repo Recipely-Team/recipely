@@ -2,7 +2,7 @@ import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
 import type { ShoppingItemDraft } from '@domain/shopping/items/shopping-item-draft';
 import type { ShoppingRecipeRef } from '@domain/shopping/recipe/shopping-recipe-ref';
 import { ShoppingLimits } from '@domain/shopping/shopping-limits';
-import { Numbers, Radix } from 'shared-kernel';
+import { Numbers, Radix } from '@shared-kernel/core';
 
 const SCALE = Radix.decimal ** ShoppingLimits.quantityPlaces;
 

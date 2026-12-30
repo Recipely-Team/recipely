@@ -1,4 +1,4 @@
-import { flatMapResult, type Mapper } from 'shared-kernel';
+import { flatMapResult, type Mapper } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { CreatorClaim } from '@domain/creators/creator-claim';
 import type { CreatorClaimDto } from '@infrastructure/creators/dtos/creator-claim-dto';

@@ -1,4 +1,4 @@
-import { Chars, fail, isRecord, Numbers, ok, Radix, type Result } from 'shared-kernel';
+import { Chars, fail, isRecord, Numbers, ok, Radix, type Result } from '@shared-kernel/core';
 import { DiagnosticMessage, FailureField } from '@core/failure/diagnostic-message';
 import { ValidationFailure } from '@core/failure';
 import type { JwtClaims } from '@infrastructure/network/jwt/jwt-claims';

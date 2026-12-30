@@ -1,4 +1,4 @@
-import { fail, isString, type Mapper, ok, UrlSchemes } from 'shared-kernel';
+import { fail, isString, type Mapper, ok, UrlSchemes } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { VersionCheckStatus, type VersionCheckStatusType } from '@domain/app-version/version-check-status';

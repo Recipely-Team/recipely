@@ -2,7 +2,7 @@ import type { FirstPageCache } from '@infrastructure/network/paging/first-page-c
 import { FIRST_PAGE } from '@domain/common/first-page';
 import type { Page } from '@domain/common/page';
 import { toRecipePage } from '@infrastructure/recipes/to-recipe-page';
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { FavoritesRepositoryInterface } from '@domain/favorites/favorites-repository-interface';

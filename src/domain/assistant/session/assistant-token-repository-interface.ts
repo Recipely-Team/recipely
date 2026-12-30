@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { OsAssistantCredential } from '@domain/assistant/os/os-assistant-credential';
 import type { AssistantSessionGrantType } from '@domain/assistant/session/assistant-session-grant';
 import type { AssistantUsageReportType } from '@domain/assistant/session/assistant-usage-report';

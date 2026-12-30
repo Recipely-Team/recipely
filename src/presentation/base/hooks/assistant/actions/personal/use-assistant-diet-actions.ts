@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { dietProfileOf } from '@application/diet/diet-profile-of';
 import { dietStore } from '@application/diet/diet-store';
 import { AssistantModelNote } from '@application/assistant/actions/assistant-model-note';

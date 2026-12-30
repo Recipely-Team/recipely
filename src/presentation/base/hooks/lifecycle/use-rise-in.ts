@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { isWeb } from '@infrastructure/constants/platform';
 import { RISE_BEZIER } from '@presentation/base/widgets/launch-campaign/launch-campaign-geometry';
 

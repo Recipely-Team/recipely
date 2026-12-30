@@ -1,4 +1,4 @@
-import { type KeyValueStore, ok } from 'shared-kernel';
+import { type KeyValueStore, ok } from '@shared-kernel/core';
 
 /**
  * Null-object key-value store used only when no platform store is registered in

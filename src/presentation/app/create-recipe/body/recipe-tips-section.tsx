@@ -6,7 +6,7 @@ import { visibleRecipeTips } from '@presentation/base/widgets/tips/visible-recip
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, iconSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface RecipeTipsSectionProps {
   tips: readonly string[];

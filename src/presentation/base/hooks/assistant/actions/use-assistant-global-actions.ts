@@ -13,7 +13,7 @@ import { StoreStatus } from '@application/store/store-status';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
 import { useAssistantPressOnScreen } from '@presentation/base/hooks/assistant/actions/use-assistant-press-on-screen';
 import { useStores } from '@presentation/bootstrap/use-stores';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /**

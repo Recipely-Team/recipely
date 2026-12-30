@@ -1,4 +1,4 @@
-import { fail, isBlank, ok, type Result } from 'shared-kernel';
+import { fail, isBlank, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { parseAmount } from '@domain/recipes/ingredients/quantity/parse-amount';

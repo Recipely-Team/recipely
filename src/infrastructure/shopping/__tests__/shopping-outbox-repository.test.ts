@@ -1,4 +1,4 @@
-import { fail, type KeyValueStore, ok } from 'shared-kernel';
+import { fail, type KeyValueStore, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { ShoppingOutbox } from '@domain/shopping/outbox/shopping-outbox';
 import { ShoppingPendingWriteKind } from '@domain/shopping/outbox/shopping-pending-write-kind';

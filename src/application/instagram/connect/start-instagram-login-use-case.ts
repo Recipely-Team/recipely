@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { InstagramRepositoryInterface } from '@domain/instagram/instagram-repository-interface';
 
 /** The instagram.com login URL for this user; Instagram returns to `returnTo` (the app's own link). */

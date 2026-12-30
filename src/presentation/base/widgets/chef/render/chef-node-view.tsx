@@ -1,5 +1,5 @@
 import { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { SharedValue } from 'react-native-reanimated';
 import type { ChefNode } from '@presentation/base/widgets/chef/model/chef-node';
 import type { ChefKeyframe } from '@presentation/base/widgets/chef/motion/chef-keyframe';

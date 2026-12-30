@@ -4,7 +4,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { diarySizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { StatusMarker } from '@presentation/app/diary/shared/items/status-marker';
 import type { StatusMarkerKindType } from '@presentation/app/diary/shared/model/status-marker-kind';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface StatusStripProps {
   tone: DiaryTone;

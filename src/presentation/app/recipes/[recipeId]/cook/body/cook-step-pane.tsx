@@ -8,7 +8,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { borderWidths, controlSizes, fontWeights, iconSizes, lineHeightFor, lineHeights, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { CookStepTimer } from '@presentation/app/recipes/[recipeId]/cook/items/cook-step-timer';
 import { NoteCard } from '@presentation/app/recipes/[recipeId]/items/notes/note-card';
 import { StepIngredientsCard } from '@presentation/app/recipes/[recipeId]/cook/items/step-ingredients-card';

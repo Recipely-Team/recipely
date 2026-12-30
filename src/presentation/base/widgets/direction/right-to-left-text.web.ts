@@ -1,5 +1,5 @@
 import type { TextStyle } from 'react-native';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 /**
  * How text sits in a right-to-left page.

@@ -1,4 +1,4 @@
-import { Chars, fail, Numbers, ok, type Result, UrlSchemes, ValueObject } from 'shared-kernel';
+import { Chars, fail, Numbers, ok, type Result, UrlSchemes, ValueObject } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { SourcePlatform, type SourcePlatformType } from '@domain/recipes/provenance/source-platform';

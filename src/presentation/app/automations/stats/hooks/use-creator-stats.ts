@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { useStore } from 'zustand';
 import { type Href, useFocusEffect, useRouter } from 'expo-router';
 import { StoreStatus } from '@application/store/store-status';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { StatsRange } from '@domain/instagram/stats/stats-range';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useLayout } from '@presentation/base/responsive/use-layout';

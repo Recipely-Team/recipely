@@ -11,7 +11,7 @@ import { toRecipeFilters } from '@presentation/app/recipes/model/filtering/to-re
 import { useRefreshFailureToast } from '@presentation/app/recipes/hooks/use-refresh-failure-toast';
 import type { SortKey } from '@presentation/app/recipes/model/sorting/sort-key';
 import type { UiFilters } from '@presentation/app/recipes/model/filtering/ui-filters';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** What the feed is asking for right now. */
 interface FeedQuery {

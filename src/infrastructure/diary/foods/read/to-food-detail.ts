@@ -1,4 +1,4 @@
-import type { Mapper } from 'shared-kernel';
+import type { Mapper } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { FoodDetail } from '@domain/diary/foods/product/food-detail';
 import type { FoodVariant } from '@domain/diary/foods/product/food-variant';

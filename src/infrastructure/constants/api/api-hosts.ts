@@ -1,5 +1,5 @@
 import { IS_DEV_BUILD } from "@infrastructure/constants/app-variant";
-import { Chars, UrlSchemes } from 'shared-kernel';
+import { Chars, UrlSchemes } from '@shared-kernel/core';
 
 /**
  * Which backend the app talks to, and the URLs that sit outside `/api/v1`.

@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import { Animated, StyleSheet, View } from 'react-native';
 import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant-metrics';
 import { radii } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 
 /** Bars are shortest at the edges and tallest in the middle, as a share of full height. */

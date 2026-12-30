@@ -1,4 +1,4 @@
-import { Chars, fail, Numbers, ok, type Result, ValueObject } from 'shared-kernel';
+import { Chars, fail, Numbers, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { MeasureUnitType } from '@domain/recipes/ingredients/quantity/measure-unit';

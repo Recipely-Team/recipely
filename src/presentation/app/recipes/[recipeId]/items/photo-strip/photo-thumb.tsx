@@ -16,7 +16,7 @@ import {
 } from '@presentation/base/theme';
 import { fillPhotoPosition } from '@presentation/app/recipes/[recipeId]/model/photos/fill-photo-position';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** The selection ring sits this far outside the thumb: a gap in the page colour, then the ring. */
 const RING_OFFSET = borderWidths.medium * Numbers.two;

@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
 import type { FridgePhoto } from '@domain/fridge/scan/fridge-photo';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';

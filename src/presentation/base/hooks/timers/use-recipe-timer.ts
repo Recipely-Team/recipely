@@ -12,7 +12,7 @@ import { TimerTimeConstants } from '@presentation/base/timers/timer-time-constan
 import { useTimerTick } from '@presentation/base/hooks/timers/use-timer-tick';
 import type { UseRecipeTimerParams } from '@presentation/base/hooks/timers/use-recipe-timer-params';
 import type { RecipeTimerState } from '@presentation/base/hooks/timers/recipe-timer-state';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Drives a single persistent recipe timer: subscribes to the shared timer

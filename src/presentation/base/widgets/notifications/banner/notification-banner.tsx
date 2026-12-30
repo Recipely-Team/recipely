@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { avatarSizes, borderWidths, durations, layoutSizes, radii, spacing } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { isWeb } from '@infrastructure/constants/platform';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
 import { SCREEN_READER_DURATION_FACTOR } from '@presentation/base/feedback/toast-model';

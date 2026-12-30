@@ -3,7 +3,7 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { BrandColors, opacities } from '@presentation/base/theme';
 import { campaignSizes } from '@presentation/base/widgets/launch-campaign/launch-campaign-sizes';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 const CIRCUMFERENCE = Numbers.two * Math.PI * campaignSizes.ringRadius;

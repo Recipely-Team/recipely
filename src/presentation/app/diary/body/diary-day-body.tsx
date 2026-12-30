@@ -12,7 +12,7 @@ import { WelcomeCard } from '@presentation/app/diary/body/welcome-card';
 import { DaySkeleton } from '@presentation/app/diary/body/day-skeleton';
 import type { DiaryDayViewType } from '@presentation/app/diary/model/diary-day-view';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface DiaryDayBodyProps {
   view: DiaryDayViewType;

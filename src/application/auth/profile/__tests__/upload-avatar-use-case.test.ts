@@ -1,6 +1,6 @@
 import { FakeAuthRepository } from '@application/__fixtures__/fake-auth-repository';
 import { UploadAvatarUseCase } from '@application/auth/profile/upload-avatar-use-case';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure, UnauthorizedFailure } from '@core/failure';
 import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';

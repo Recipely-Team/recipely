@@ -10,7 +10,7 @@ import { mealLabel } from '@presentation/base/utils/diary/meal-label';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { borderWidths, fontSizes, fontWeights, iconSizes, mealPlanSizes, radii, spacing, controlSizes } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { ProposalRow } from '@presentation/app/diary/model/plan/proposal-row';
 
 export interface PlanProposalRowProps {

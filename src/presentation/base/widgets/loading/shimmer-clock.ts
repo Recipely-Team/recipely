@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { cancelAnimation, makeMutable, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
 import { durations } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** 0 → 1 across one sweep; every skeleton on screen reads the same value. */
 const clock = makeMutable(Numbers.zero);

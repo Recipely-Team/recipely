@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 /**
  * Folds a string so a spoken or typed name matches the text on screen.
  *

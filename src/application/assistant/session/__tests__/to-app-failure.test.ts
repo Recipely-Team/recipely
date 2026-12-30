@@ -1,6 +1,6 @@
 import { AssistantFailureCode } from '@live-assistant/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { FailureCodes } from 'shared-kernel';
+import { FailureCodes } from '@shared-kernel/core';
 import { toAppFailure } from '@application/assistant/session/to-app-failure';
 
 /**

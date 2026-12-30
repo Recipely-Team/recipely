@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { ConflictFailure, ErrorMessageKey, NetworkFailure } from '@core/failure';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { CollectionName } from '@domain/collections/collection-name';

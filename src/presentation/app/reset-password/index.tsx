@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { TextInputInstance } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Chars, isString, Numbers } from 'shared-kernel';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
 import { AuthHeroLayout } from '@presentation/base/widgets/layout/auth-hero-layout';
 import { ResetPasswordFormView } from '@presentation/app/reset-password/body/reset-password-form-view';
 import { ResetPasswordSuccessView } from '@presentation/app/reset-password/body/reset-password-success-view';

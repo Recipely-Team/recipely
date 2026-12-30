@@ -5,7 +5,7 @@ import { DirectionalIcon } from '@presentation/base/widgets/direction/directiona
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, controlSizes, borderWidths } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface FileOptionRowProps {
   icon: keyof typeof Ionicons.glyphMap;

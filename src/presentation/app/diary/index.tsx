@@ -28,7 +28,7 @@ import { DiaryModeSwitch } from '@presentation/app/diary/items/plan/diary-mode-s
 import { PlanView } from '@presentation/app/diary/body/plan/plan-view';
 import { DiaryMode } from '@presentation/app/diary/model/plan/diary-mode';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The Diary tab's Day view (design spec → Food Diary §4).

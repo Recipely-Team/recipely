@@ -19,7 +19,7 @@ import type { StoreApi } from 'zustand/vanilla';
 
 import { useState } from 'react';
 import { act } from 'react-test-renderer';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { ErrorMessageKey, UnknownFailure, ValidationFailure } from '@core/failure';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';

@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** `K7MP4QXR` → `K7MP-4QXR`: two groups are read aloud and typed more easily. The server ignores the dash. */
 export const formatInviteCode = (code: string): string => {

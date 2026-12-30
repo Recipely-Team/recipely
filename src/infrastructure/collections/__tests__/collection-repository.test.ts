@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { ConflictFailure, ErrorMessageKey } from '@core/failure';
 import { CollectionName } from '@domain/collections/collection-name';
 import { Difficulty } from '@domain/recipes/difficulty';

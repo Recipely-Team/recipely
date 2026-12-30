@@ -2,7 +2,7 @@ import { useTranslations } from '@presentation/i18n';
 import { Fragment } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { BrandColors, radii } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';

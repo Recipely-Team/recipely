@@ -1,7 +1,7 @@
 /** The creator-stats cards: the follower sparkline and its caption, the daily chart's scrubbing, and the quiet-range card. */
 import { act, type ReactTestInstance } from 'react-test-renderer';
 import { Circle, Line } from 'react-native-svg';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { StatsRange } from '@domain/instagram/stats/stats-range';
 import type { CreatorStats } from '@domain/instagram/stats/creator-stats';
 import { statsOf } from '@application/instagram/__fixtures__/instagram-fixtures';

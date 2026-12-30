@@ -6,7 +6,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
 import { useReportFailure } from '@presentation/base/errors/use-report-failure';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { StateView } from '@presentation/app/recipes/[recipeId]/items/state-view';
 import { StateViewStatus } from '@presentation/app/recipes/[recipeId]/model/state-view-status';
 import { CookTopBar } from '@presentation/app/recipes/[recipeId]/cook/body/cook-top-bar';

@@ -1,4 +1,4 @@
-import { Chars, Numbers, type RequestMapper } from 'shared-kernel';
+import { Chars, Numbers, type RequestMapper } from '@shared-kernel/core';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
 import type { RecipeFilters } from '@domain/recipes/list/recipe-filters';
 import type { RecipeListQueryDto } from '@infrastructure/recipes/dtos/recipe-list-query-dto';

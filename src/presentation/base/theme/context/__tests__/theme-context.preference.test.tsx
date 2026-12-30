@@ -10,7 +10,7 @@ jest.mock('@presentation/base/responsive/use-is-hydrated', () => ({ useIsHydrate
 
 import { act, create } from 'react-test-renderer';
 import { container } from '@core/di/container';
-import { fail } from 'shared-kernel';
+import { fail } from '@shared-kernel/core';
 import { NotFoundFailure } from '@core/failure';
 import { TOKENS } from '@application/di/tokens';
 import { FakeKeyValueStore } from '@application/__fixtures__/fake-key-value-store';

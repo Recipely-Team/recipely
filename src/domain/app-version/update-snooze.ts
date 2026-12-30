@@ -1,4 +1,4 @@
-import { TimeUnits, ValueObject } from 'shared-kernel';
+import { TimeUnits, ValueObject } from '@shared-kernel/core';
 
 const SNOOZE_DAYS = 3;
 

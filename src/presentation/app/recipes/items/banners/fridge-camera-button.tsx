@@ -9,7 +9,7 @@ import { useFridgeAvailability } from '@presentation/base/hooks/recipes/use-frid
 import { RoutePaths } from '@presentation/base/constants';
 import { borderWidths, fridgeSizes, iconSizes, opacities, radii } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The camera shortcut beside the phone's AI banner (design spec → Cook from

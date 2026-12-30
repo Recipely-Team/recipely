@@ -1,6 +1,6 @@
 import { act } from 'react-test-renderer';
 import { router } from 'expo-router';
-import { fail } from 'shared-kernel';
+import { fail } from '@shared-kernel/core';
 import { ConflictFailure, ErrorMessageKey } from '@core/failure';
 import { AssistantAction, type AssistantActionType } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';

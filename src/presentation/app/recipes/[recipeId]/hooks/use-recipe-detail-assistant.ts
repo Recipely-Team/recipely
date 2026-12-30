@@ -17,7 +17,7 @@ import type { AssistantScrollDirectionType } from '@presentation/base/hooks/assi
 import { moveScrollTo } from '@presentation/base/hooks/assistant/args/scrolling/move-scroll-to';
 import { scrollTargetFor } from '@presentation/base/hooks/assistant/args/scrolling/scroll-tuning';
 import { pauseTimer, resumeTimer, startTimer, stopTimer } from '@presentation/base/timers/timer-controls';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 interface RecipeDetailAssistant {
   unsavePending: boolean;

@@ -1,5 +1,5 @@
 import { ScreenElementKind as LibraryKind, ScreenRegistry } from '@live-assistant/core';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { matchScreenLabel } from '@domain/assistant/screen/match-screen-label';
 import { normalizeScreenLabel } from '@domain/assistant/screen/normalize-screen-label';

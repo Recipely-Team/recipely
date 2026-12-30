@@ -1,7 +1,7 @@
 import { Linking, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { CreatorTag } from '@domain/creators/creator-tag';
 import { creatorProfileUrl } from '@presentation/base/widgets/creators/creator-profile-url';
 import { useTheme } from '@presentation/base/theme/context/use-theme';

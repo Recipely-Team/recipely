@@ -1,4 +1,4 @@
-import { fail } from 'shared-kernel';
+import { fail } from '@shared-kernel/core';
 import { ErrorMessageKey, NotFoundFailure } from '@core/failure';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { loadedItems } from '@application/store/paging/loaded-items';

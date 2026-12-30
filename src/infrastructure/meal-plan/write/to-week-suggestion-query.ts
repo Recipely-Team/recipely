@@ -1,4 +1,4 @@
-import { Chars, type RequestMapper } from 'shared-kernel';
+import { Chars, type RequestMapper } from '@shared-kernel/core';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { WeekSuggestionQueryDto } from '@infrastructure/meal-plan/dtos/week-suggestion-query-dto';

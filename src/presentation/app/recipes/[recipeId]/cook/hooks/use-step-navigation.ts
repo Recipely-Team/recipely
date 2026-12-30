@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { StepNavigation } from '@presentation/app/recipes/[recipeId]/cook/model/step-navigation';
 
 /**

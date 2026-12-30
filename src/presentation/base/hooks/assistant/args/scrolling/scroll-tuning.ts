@@ -3,7 +3,7 @@ import {
   AssistantScrollDirection,
   type AssistantScrollDirectionType,
 } from '@presentation/base/hooks/assistant/args/scrolling/assistant-scroll-direction';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * How much of the viewport one assistant scroll step moves.

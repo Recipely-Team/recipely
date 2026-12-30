@@ -1,6 +1,6 @@
 import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repository';
 import { GenerateRecipeUseCase } from '@application/recipes/generate/generate-recipe-use-case';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { ErrorMessageKey, UnknownFailure, ValidationFailure } from '@core/failure';
 import { DietProfile } from '@domain/diet/diet-profile';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';

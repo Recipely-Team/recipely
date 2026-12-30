@@ -1,7 +1,7 @@
 import { RECIPE_CARD_MIN_WIDTH, GRID_GAP } from '@presentation/app/my-recipes/model/grid-metrics';
 import { WEB_CONTENT_MAX_WIDTH } from '@presentation/base/responsive/breakpoints';
 import { spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** How many recipe cards fit across: one on a phone, as many minimum-width cards as the capped width holds otherwise. */
 export const gridColumnsFor = (isExpanded: boolean, width: number): number => {

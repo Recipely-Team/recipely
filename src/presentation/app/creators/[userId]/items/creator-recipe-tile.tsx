@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { aspectRatios, borderWidths, fontSizes, fontWeights, opacities, radii, spacing } from '@presentation/base/theme';
 import { RecipeImage } from '@presentation/base/widgets/media/recipe-image';

@@ -1,7 +1,7 @@
 import { actionDetail } from '@application/assistant/session/assistant-transcript-lines';
 import { act } from 'react-test-renderer';
 import { create } from 'zustand';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';

@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { HouseholdState } from '@application/households/household-state';
 import type { SharedThingType } from '@application/households/shared-thing';
 import type { HouseholdMember } from '@domain/households/household-member';

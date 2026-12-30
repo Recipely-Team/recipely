@@ -6,7 +6,7 @@ import { SocialSignInButton } from '@presentation/app/login/items/social-sign-in
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontWeights, borderWidths, targetSizes, controlSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface SocialAuthSectionProps {
   disabled: boolean;

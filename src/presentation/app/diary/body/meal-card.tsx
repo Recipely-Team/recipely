@@ -20,7 +20,7 @@ import {
 import { MealEntryRow } from '@presentation/app/diary/items/meal-entry-row';
 import { EmptyMealButton } from '@presentation/app/diary/items/empty-meal-button';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface MealCardProps {
   group: MealGroup;

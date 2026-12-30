@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
 import { groceryKey } from '@domain/meal-plan/shopping/grocery-key';
 

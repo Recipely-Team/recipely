@@ -9,7 +9,7 @@ import type { Difficulty } from '@domain/recipes/difficulty';
 import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import type { CreateRecipeFieldErrors } from '@presentation/app/create-recipe/model/validation/create-recipe-field-errors';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { RecipeLimits } from '@domain/recipes/recipe-limits';
 
 const TIME_STEP = 5;

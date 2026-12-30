@@ -1,5 +1,5 @@
 import { StoreStatus } from '@application/store/store-status';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * True while a tab has nothing to show yet AND its answer is still coming.

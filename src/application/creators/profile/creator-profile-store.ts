@@ -1,7 +1,7 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { withBlocked } from '@domain/user-profile/with-blocked';
 import { withFollowing } from '@domain/user-profile/with-following';
 import { RequestEpoch } from '@application/store/request-epoch';

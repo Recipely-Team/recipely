@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { AppStateStatusValue } from '@infrastructure/constants/app-state-status';
 import { AssistantView } from '@application/assistant/session/assistant-view';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { OsIntentId } from '@domain/assistant/os/os-intent-id';
 import { isStaleInvocation } from '@domain/assistant/os/is-stale-invocation';
 import { InFlightInvocations } from '@domain/assistant/os/in-flight-invocations';

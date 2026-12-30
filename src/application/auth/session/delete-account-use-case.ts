@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { AccountRepositoryInterface } from '@domain/auth/account-repository-interface';
 
 /**

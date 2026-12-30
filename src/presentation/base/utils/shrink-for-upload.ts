@@ -3,7 +3,7 @@ import {
   MEDIA_UPLOAD_MAX_EDGE,
   MEDIA_UPLOAD_QUALITY,
 } from '@infrastructure/constants/media-upload';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** What the picker knows about a chosen photo, and all this needs. */
 interface PickedPhoto {

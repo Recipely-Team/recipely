@@ -1,7 +1,7 @@
 import { AxiosError, type AxiosResponse } from 'axios';
 import { EnvelopeDecryptError } from '@infrastructure/crypto/envelope-decrypt-error';
 import { mapAxiosError } from '@infrastructure/network/errors/map-axios-error';
-import { FailureCodes } from 'shared-kernel';
+import { FailureCodes } from '@shared-kernel/core';
 
 /**
  * React Native passes only axios's code and "Network Error" up from the native

@@ -1,7 +1,7 @@
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 import { useTranslations } from '@presentation/i18n';
-import { isBlank } from 'shared-kernel';
+import { isBlank } from '@shared-kernel/core';
 
 export interface NoResultsStateProps {
   /** The query the empty result answers — trimmed, as it was sent. */

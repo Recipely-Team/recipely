@@ -9,7 +9,7 @@ import { spacing, radii, fontSizes, fontWeights, lineHeights, lineHeightFor, let
 import { useTranslations, useLocale } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import type { ProfileStatsState } from '@presentation/app/profile/model/profile-stats-state';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { formatCompactCount } from '@presentation/base/utils/format-compact-count';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 

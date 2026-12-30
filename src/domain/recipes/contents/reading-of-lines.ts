@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
 import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
 import type { IngredientReading } from '@domain/recipes/contents/ingredient-reading';

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { DiaryDay } from '@domain/diary/day/diary-day';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { RoundIconButton } from '@presentation/base/widgets/buttons/round-icon-button';
 import { RoundIconButtonTone } from '@presentation/base/widgets/buttons/round-icon-button-tone';

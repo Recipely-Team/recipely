@@ -6,7 +6,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { fontWeights, durations } from '@presentation/base/theme';
 import { AVATAR_INITIALS_FONT_RATIO } from '@presentation/base/widgets/media/avatar-initials-font-ratio';
-import { Chars, isBlank, Numbers } from 'shared-kernel';
+import { Chars, isBlank, Numbers } from '@shared-kernel/core';
 
 export interface AvatarImageProps {
   uri?: string | undefined;

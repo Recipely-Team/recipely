@@ -6,7 +6,7 @@ import { triggeredAlarms } from '@presentation/base/timers/triggered-alarms';
 import { TimerTimeConstants } from '@presentation/base/timers/timer-time-constants';
 import { showWarningToast } from '@presentation/base/feedback/show-toast';
 import { t } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { timerWarnings } from '@domain/timers/timer-warnings';
 import type { TimerWarningAlert } from '@domain/timers/timer-warning-alert';
 import { ensurePushRegistration } from '@application/notifications/ensure-push-registration';

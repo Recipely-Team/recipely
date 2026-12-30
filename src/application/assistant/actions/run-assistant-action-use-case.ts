@@ -4,7 +4,7 @@ import type { AssistantActionRegistry } from '@application/assistant/actions/ass
 import type { AssistantActionType } from '@domain/assistant/actions/assistant-action-type';
 import { isAssistantAction } from '@domain/assistant/actions/is-assistant-action';
 import type { AssistantTextReply } from '@domain/assistant/session/assistant-text-reply';
-import { Chars, fail, type Failure, ok, type Result } from 'shared-kernel';
+import { Chars, fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { UnknownFailure } from '@core/failure/kinds/unknown-failure';
 

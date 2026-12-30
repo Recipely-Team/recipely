@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { StoreStatus } from '@application/store/store-status';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
 import { withName } from '@presentation/base/utils/with-name';

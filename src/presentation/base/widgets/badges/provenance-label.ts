@@ -1,6 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
 import { ProvenanceMark, type ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 type SourceMarkType = Exclude<ProvenanceMarkType, typeof ProvenanceMark.Ai | typeof ProvenanceMark.Curated>;
 

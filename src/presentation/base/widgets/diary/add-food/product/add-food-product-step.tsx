@@ -3,7 +3,7 @@ import { StoreStatus } from '@application/store/store-status';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { FoodUnit } from '@domain/diary/foods/units/food-unit';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { MealPicker } from '@presentation/base/widgets/diary/add-food/meal-picker';
 import { NutrientTotalBox } from '@presentation/base/widgets/diary/add-food/detail/nutrient-total-box';

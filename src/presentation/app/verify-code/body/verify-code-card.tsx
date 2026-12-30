@@ -15,7 +15,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, controlSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { computeRemaining, formatCountdown, SECOND_MS } from '@presentation/app/verify-code/model/countdown';
-import { Chars, Numbers, Patterns } from 'shared-kernel';
+import { Chars, Numbers, Patterns } from '@shared-kernel/core';
 
 const CODE_LENGTH = 6;
 

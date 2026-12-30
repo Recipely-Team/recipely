@@ -1,4 +1,4 @@
-import { Failure, FailureCodes } from 'shared-kernel';
+import { Failure, FailureCodes } from '@shared-kernel/core';
 
 /**
  * Catch-all failure for unexpected errors that do not map to a more specific

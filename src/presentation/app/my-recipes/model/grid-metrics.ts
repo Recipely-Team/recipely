@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { spacing } from '@presentation/base/theme';
 
 /** Minimum card width the web grid packs against before adding a column. */

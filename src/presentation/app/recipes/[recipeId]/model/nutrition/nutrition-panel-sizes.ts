@@ -1,5 +1,5 @@
 import { radii, scale } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const SWITCH_INSET = scale(3);
 

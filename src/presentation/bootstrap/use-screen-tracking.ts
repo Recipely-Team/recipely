@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { usePathname } from 'expo-router';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { AnalyticsScreen } from '@infrastructure/constants/analytics/analytics-screen';
 import { analyticsService } from '@infrastructure/firebase/analytics-service';
 import { RoutePaths } from '@presentation/base/constants';

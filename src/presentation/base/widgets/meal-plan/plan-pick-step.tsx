@@ -13,7 +13,7 @@ import { PlanPickRow } from '@presentation/base/widgets/meal-plan/plan-pick-row'
 import { failureContent } from '@presentation/base/errors/failure-lookups';
 import { diarySizes, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ListConstants } from '@presentation/base/constants';
 
 export interface PlanPickStepProps {

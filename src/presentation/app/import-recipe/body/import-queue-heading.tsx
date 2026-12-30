@@ -17,7 +17,7 @@ import {
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { ImportStatusPill } from '@presentation/app/import-recipe/items/import-status-pill';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { ImportLook } from '@presentation/app/import-recipe/model/import-look';
 
 export interface ImportQueueHeadingProps {

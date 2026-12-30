@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { type Href, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useStore } from 'zustand';
-import { type Failure, isNonEmptyString, Numbers } from 'shared-kernel';
+import { type Failure, isNonEmptyString, Numbers } from '@shared-kernel/core';
 import { loadedItems } from '@application/store/paging/loaded-items';
 import { StoreStatus } from '@application/store/store-status';
 import { useListSearch } from '@presentation/base/hooks/recipes/use-list-search';

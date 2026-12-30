@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { HouseholdEntity } from '@domain/households/household-entity';
 import type { HouseholdMember } from '@domain/households/household-member';
 import { HouseholdInviteCard } from '@presentation/app/household/body/household-invite-card';

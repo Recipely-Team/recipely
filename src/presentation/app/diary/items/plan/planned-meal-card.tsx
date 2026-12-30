@@ -11,7 +11,7 @@ import { MealAddedBy } from '@presentation/app/diary/items/plan/meal-added-by';
 import { EatenBadge } from '@presentation/app/diary/items/plan/eaten-badge';
 import { fontWeights, iconSizes, mealPlanSizes, opacities, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface PlannedMealCardProps {
   entry: MealPlanEntryEntity;

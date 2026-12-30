@@ -1,6 +1,6 @@
 import { FakeAuthRepository } from '@application/__fixtures__/fake-auth-repository';
 import { SignInUseCase } from '@application/auth/sign-in/sign-in-use-case';
-import { fail, FailureCodes, ok } from 'shared-kernel';
+import { fail, FailureCodes, ok } from '@shared-kernel/core';
 import { UnauthorizedFailure } from '@core/failure';
 import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';

@@ -1,4 +1,4 @@
-import { isString } from 'shared-kernel';
+import { isString } from '@shared-kernel/core';
 import type { ReactTestInstance } from 'react-test-renderer';
 
 /**

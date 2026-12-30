@@ -1,6 +1,6 @@
 import { useCallback, useReducer, useRef } from 'react';
 import { useLatestRef } from '@presentation/base/hooks/lifecycle/use-latest-ref';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
 import { toPhotoNote } from '@domain/common/photo-note';
 import { useStores } from '@presentation/bootstrap/use-stores';

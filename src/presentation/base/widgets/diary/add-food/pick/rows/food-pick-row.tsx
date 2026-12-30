@@ -6,7 +6,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { FoodThumb } from '@presentation/base/widgets/diary/food-thumb';
 import type { FoodThumbIconType } from '@presentation/base/widgets/diary/food-thumb-icon';
 import { DraftTag } from '@presentation/base/widgets/diary/add-food/pick/rows/draft-tag';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { borderWidths, controlSizes, diarySizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 
 export interface FoodPickRowProps {

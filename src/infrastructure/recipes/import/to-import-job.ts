@@ -1,4 +1,4 @@
-import { type Mapper, ok } from 'shared-kernel';
+import { type Mapper, ok } from '@shared-kernel/core';
 import type { ImportJob } from '@domain/recipes/import/import-job';
 import { ImportJobStatus, isImportJobStatus } from '@domain/recipes/import/import-job-status';
 import type { ImportJobDto } from '@infrastructure/recipes/dtos/import-job-dto';

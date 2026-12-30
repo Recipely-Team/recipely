@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useFrameCallback, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { ChefMotionPace } from '@presentation/base/widgets/chef/model/chef-motion-pace';
 

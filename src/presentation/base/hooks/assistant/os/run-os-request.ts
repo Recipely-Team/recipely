@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
 import { AssistantAction, type AssistantActionType } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';

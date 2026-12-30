@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { RefreshControl, StyleSheet, View } from 'react-native';
 import { ShoppingListSkeleton } from '@presentation/app/shopping-list/items/shopping-list-skeleton';
 import { FlashList } from '@shopify/flash-list';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { useTheme } from '@presentation/base/theme/context/use-theme';

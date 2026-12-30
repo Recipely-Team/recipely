@@ -1,6 +1,6 @@
 import { configureTrendingRecipesStore } from '@application/recipes/trending/trending-recipes-store';
 import type { ListTrendingRecipesUseCase } from '@application/recipes/trending/list-trending-recipes-use-case';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';

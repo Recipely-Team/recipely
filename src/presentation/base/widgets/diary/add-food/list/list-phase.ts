@@ -1,4 +1,4 @@
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import type { PickPhase } from '@presentation/base/widgets/diary/add-food/list/pick-phase';
 
 /** Which face the pick step's list area shows. */

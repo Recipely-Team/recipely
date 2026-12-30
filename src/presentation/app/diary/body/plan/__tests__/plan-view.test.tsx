@@ -8,7 +8,7 @@ jest.mock('expo-router', () => ({
 
 import { act } from 'react-test-renderer';
 import { Text } from 'react-native';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealPlanRepositoryInterface } from '@domain/meal-plan/meal-plan-repository-interface';

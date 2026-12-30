@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 const DEFAULT_AES_KEY_HEX =
   "0000000000000000000000000000000000000000000000000000000000000000";
 

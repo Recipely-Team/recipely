@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { TabIconFamily } from '@presentation/base/widgets/navigation/tab-icon-family';
 import type { TabIconType } from '@presentation/base/widgets/navigation/tab-icon-type';
 

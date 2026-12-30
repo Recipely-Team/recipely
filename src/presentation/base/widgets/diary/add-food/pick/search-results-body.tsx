@@ -14,7 +14,7 @@ import { phaseOfLists } from '@presentation/base/widgets/diary/add-food/list/pha
 import { nextListToLoad } from '@presentation/base/widgets/diary/add-food/list/next-list-to-load';
 import { PickPhase } from '@presentation/base/widgets/diary/add-food/list/pick-phase';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface SearchResultsBodyProps {
   /** The box's text as typed; empty on the Recipes tab, which lists the recipe groups unfiltered. */

@@ -1,4 +1,4 @@
-import type { RequestMapper } from 'shared-kernel';
+import type { RequestMapper } from '@shared-kernel/core';
 import type { DmRuleDraft } from '@domain/instagram/dm/dm-rule-draft';
 import type { DmRuleRequestDto } from '@infrastructure/instagram/write/dm-rule-request-dto';
 

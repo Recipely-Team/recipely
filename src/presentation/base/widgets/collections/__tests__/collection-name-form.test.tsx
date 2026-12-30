@@ -3,7 +3,7 @@
  * shows under the field and keeps the form; anything else is a toast; typing clears the error.
  */
 import { act, type ReactTestInstance } from 'react-test-renderer';
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import { ConflictFailure, ErrorMessageKey, UnknownFailure } from '@core/failure';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';

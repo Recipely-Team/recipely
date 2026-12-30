@@ -1,4 +1,4 @@
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import type { FridgeIdea } from '@domain/fridge/ideas/fridge-idea';
 import type { FridgeIngredient } from '@domain/fridge/scan/fridge-ingredient';
 import type { FridgePhoto } from '@domain/fridge/scan/fridge-photo';

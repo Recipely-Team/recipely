@@ -6,7 +6,7 @@ import { RoundIconButton } from '@presentation/base/widgets/buttons/round-icon-b
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const CLOSE = 'close';
 

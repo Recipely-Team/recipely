@@ -16,7 +16,7 @@ import { FormBanner } from '@presentation/base/widgets/feedback/form-banner';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTranslations } from '@presentation/i18n';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { HouseholdQuestionKind } from '@presentation/app/household/model/household-question-kind';
 
 export interface HouseholdBodyProps {

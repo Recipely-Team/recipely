@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { DietCheck } from '@domain/diet/diet-check';
 import { DietCheckStatus } from '@domain/diet/diet-check-status';
 

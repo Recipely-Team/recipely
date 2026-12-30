@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
 import { ImportFileBatch } from '@domain/recipes/import-file/import-file-batch';
 import type { FilePage } from '@presentation/app/import-recipe/model/file/file-page';

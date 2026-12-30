@@ -1,5 +1,5 @@
 import { createStore } from 'zustand/vanilla';
-import { type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { ShoppingAddResult } from '@domain/shopping/items/shopping-add-result';
 import { orderedShoppingItems } from '@domain/shopping/items/ordered-shopping-items';

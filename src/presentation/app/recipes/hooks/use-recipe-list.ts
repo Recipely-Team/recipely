@@ -23,7 +23,7 @@ import type { UseRecipeListResult } from '@presentation/app/recipes/model/use-re
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTranslations } from '@presentation/i18n';
 import type { Difficulty } from '@domain/recipes/difficulty';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { useSignedInUserId } from '@presentation/base/hooks/auth/use-signed-in-user-id';
 import { useFeedLoader } from '@presentation/app/recipes/hooks/use-feed-loader';
 import { useFeedSearch } from '@presentation/app/recipes/hooks/use-feed-search';

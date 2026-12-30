@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { CalendarMonth } from '@domain/diary/calendar/calendar-month';
 import { CalorieStatus } from '@domain/diary/nutrition/calorie-status';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useDiaryMonth } from '@presentation/app/diary/shared/hooks/use-diary-month';
 import type { DayLook } from '@presentation/app/diary/model/day-look';

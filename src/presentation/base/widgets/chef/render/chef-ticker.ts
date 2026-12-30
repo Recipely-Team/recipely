@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ChefMotionPace } from '@presentation/base/widgets/chef/model/chef-motion-pace';
 
 const listeners = new Set<() => void>();

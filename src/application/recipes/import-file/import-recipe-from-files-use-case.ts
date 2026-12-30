@@ -1,4 +1,4 @@
-import { fail, type Failure, type Result } from 'shared-kernel';
+import { fail, type Failure, type Result } from '@shared-kernel/core';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
 import { ImportFileBatch } from '@domain/recipes/import-file/import-file-batch';
 import type { FileImportReceipt } from '@domain/recipes/import-file/file-import-receipt';

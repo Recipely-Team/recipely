@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { ShoppingItemEntityProps } from '@domain/shopping/items/shopping-item-entity-props';
 import type { ShoppingListRepositoryInterface } from '@domain/shopping/shopping-list-repository-interface';

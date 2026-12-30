@@ -1,6 +1,6 @@
 import * as SecureStorage from 'expo-secure-store';
 import { createMMKV } from 'react-native-mmkv';
-import { type KeyValueStore, readFailed, Repository, type Result, writeFailed } from 'shared-kernel';
+import { type KeyValueStore, readFailed, Repository, type Result, writeFailed } from '@shared-kernel/core';
 
 const mmkv = createMMKV({ id: 'recipely' });
 

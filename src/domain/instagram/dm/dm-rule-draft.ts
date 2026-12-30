@@ -1,4 +1,4 @@
-import { fail, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, Numbers, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { DmRuleLimits } from '@domain/instagram/dm/dm-rule-limits';

@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { BodyProfileProps } from '@domain/diary/goals/body-profile-props';
 import { BodyUnits } from '@domain/diary/goals/body-units';
 import { parseDecimalInput } from '@presentation/base/utils/diary/parse-decimal-input';

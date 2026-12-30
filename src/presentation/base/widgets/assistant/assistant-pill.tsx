@@ -27,7 +27,7 @@ import { useKeyboardHeight } from '@presentation/base/hooks/interaction/use-keyb
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTabBarState } from '@presentation/navigation/use-tab-bar-state';
 import { controlSizes, spacing, zIndices } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The assistant's permanent handle, mounted once at the root.

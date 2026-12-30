@@ -4,7 +4,7 @@ import { HttpHeader } from '@infrastructure/network/http/http-header';
 import { APP_ATTEST_KEY_STORAGE_KEY } from '@infrastructure/constants/storage';
 import type { AppAttestorInterface } from '@infrastructure/integrity/app-attestor-interface';
 import type { AttestationRepository } from '@infrastructure/integrity/attestation-repository';
-import { hasKey, type SecureStore } from 'shared-kernel';
+import { hasKey, type SecureStore } from '@shared-kernel/core';
 
 /** The code `generateAssertionAsync` rejects with when the OS no longer holds the key. */
 const INVALID_KEY_ERROR = 'ERR_APP_INTEGRITY_INVALID_KEY';

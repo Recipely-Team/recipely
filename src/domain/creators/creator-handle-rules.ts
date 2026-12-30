@@ -1,5 +1,5 @@
 import { CreatorPlatform } from '@domain/creators/creator-platform';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 /**
  * The handle rules of docs/creator-tag-contract.md, named once.

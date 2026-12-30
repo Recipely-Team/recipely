@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { isIos } from '@infrastructure/constants/platform';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Speaks `message` to VoiceOver whenever it appears or changes.

@@ -2,7 +2,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import type { CreatorClaim } from '@domain/creators/creator-claim';
 import { CreatorStatus } from '@domain/creators/creator-status';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { fontSizes, fontWeights, lineHeights, spacing } from '@presentation/base/theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';

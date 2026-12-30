@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { aspectRatios, controlSizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { SkeletonText } from '@presentation/base/widgets/loading/skeleton-text';

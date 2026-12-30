@@ -1,5 +1,5 @@
 import type { UiFilters } from '@presentation/app/recipes/model/filtering/ui-filters';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** An empty {@link UiFilters} selection (nothing applied). */
 export const emptyFilters: UiFilters = {

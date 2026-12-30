@@ -8,7 +8,7 @@ import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/us
 import type { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 import { spacing, radii, fontWeights, iconSizes, borderWidths, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface FormBannerProps {
   message: string;

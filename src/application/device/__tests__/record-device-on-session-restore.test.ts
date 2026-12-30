@@ -1,6 +1,6 @@
 import type { RecordDeviceUseCase } from '@application/device/record-device-use-case';
 import { recordDeviceOnSessionRestore } from '@application/device/record-device-on-session-restore';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 
 const makeRecordDevice = (execute: jest.Mock): RecordDeviceUseCase =>

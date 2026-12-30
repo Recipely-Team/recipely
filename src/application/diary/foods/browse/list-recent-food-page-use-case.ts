@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import { PageSizes } from '@application/config/page-sizes';
 import type { Page } from '@domain/common/page';
 import type { RecentFoodType } from '@domain/diary/foods/search/recent-food';

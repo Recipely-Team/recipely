@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 /**
  * Shape of a JWT on the wire, as RFC 7519 defines it.
  *

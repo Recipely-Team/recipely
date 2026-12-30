@@ -1,4 +1,4 @@
-import { fail, type Mapper, Numbers, ok } from 'shared-kernel';
+import { fail, type Mapper, Numbers, ok } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { InstagramMediaType } from '@domain/instagram/instagram-media-type';

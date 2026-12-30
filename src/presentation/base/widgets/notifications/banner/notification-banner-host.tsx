@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'expo-router';
 import { useStore } from 'zustand';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
 import { RoutePaths } from '@presentation/base/constants';
 import { useStores } from '@presentation/bootstrap/use-stores';

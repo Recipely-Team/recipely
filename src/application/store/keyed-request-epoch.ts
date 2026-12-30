@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * **Keyed request epoch** — `RequestEpoch` per key: the newest request for one

@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { spacing, controlSizes, zIndices, layoutSizes } from '@presentation/base/theme';
 import { Toast } from '@presentation/base/feedback/toast';
 import { toastStore } from '@presentation/base/feedback/toast-store';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const MAX_WIDTH = layoutSizes.maxContentXl;
 

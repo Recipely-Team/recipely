@@ -13,7 +13,7 @@ import { useTranslations } from '@presentation/i18n';
 import type { ChatMessage } from '@domain/drafts/chat-message';
 import type { RefineProposal } from '@presentation/app/create-recipe/model/refine/refine-proposal';
 import { useKeyboardVisible } from '@presentation/app/create-recipe/hooks/use-keyboard-visible';
-import { Chars, isBlank, Numbers } from 'shared-kernel';
+import { Chars, isBlank, Numbers } from '@shared-kernel/core';
 
 export interface RefineDockProps {
   chatHistory: readonly ChatMessage[];

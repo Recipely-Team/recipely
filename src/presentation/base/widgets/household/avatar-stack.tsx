@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { HouseholdMember } from '@domain/households/household-member';
 import { avatarSizes, borderWidths, spacing } from '@presentation/base/theme';
 import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';

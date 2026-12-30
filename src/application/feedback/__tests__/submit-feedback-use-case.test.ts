@@ -1,5 +1,5 @@
 import { SubmitFeedbackUseCase } from '@application/feedback/submit-feedback-use-case';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure, NetworkFailure } from '@core/failure';
 import type { FeedbackRepositoryInterface } from '@domain/feedback/feedback-repository-interface';
 import type { FeedbackSubmission } from '@domain/feedback/feedback-submission';

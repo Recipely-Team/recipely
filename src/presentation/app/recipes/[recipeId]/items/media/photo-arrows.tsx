@@ -7,7 +7,7 @@ import { BrandColors } from '@presentation/base/theme/colors/palette/brand-color
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { controlSizes, durations, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PhotoArrowsProps {
   current: number;

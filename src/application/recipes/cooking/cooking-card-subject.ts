@@ -3,7 +3,7 @@ import type { TimerEntry } from '@application/timers/timer-entry';
 import type { CookingCard } from '@domain/cooking/cooking-card';
 import type { CookingCardTimer } from '@domain/cooking/cooking-card-timer';
 import { CookingCardTimerStatus } from '@domain/cooking/cooking-card-timer-status';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** What the card is about; the words, the colours and the link are the presentation's. */
 type CookingCardSubject = Pick<CookingCard, 'recipeId' | 'recipeName' | 'steps' | 'stepIndex' | 'timer' | 'timerEnds'>;

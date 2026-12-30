@@ -1,5 +1,5 @@
 import { numberedLines } from '@presentation/base/hooks/assistant/args/describing/numbered-lines';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 /** One item per line, so the model reads a list as a list rather than a sentence. */
 const LINE_BREAK = Chars.newline;

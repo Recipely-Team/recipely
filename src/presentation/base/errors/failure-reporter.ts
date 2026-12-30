@@ -1,4 +1,4 @@
-import { type FailureCode, FailureCodes } from 'shared-kernel';
+import { type FailureCode, FailureCodes } from '@shared-kernel/core';
 import type { Failure } from '@presentation/base/types';
 
 /** Crash sink, filled by the composition root. */

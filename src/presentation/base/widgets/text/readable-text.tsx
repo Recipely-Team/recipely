@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { Text, type TextProps } from 'react-native';
-import { Chars, isString, Numbers } from 'shared-kernel';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
 import { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { useScreenElement } from '@presentation/base/hooks/assistant/screen/use-screen-element';
 import { rightToLeftLine } from '@presentation/base/widgets/direction/right-to-left-line';

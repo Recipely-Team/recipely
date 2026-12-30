@@ -13,7 +13,7 @@ import { useTranslations } from '@presentation/i18n';
 import { ImportPasteSteps } from '@presentation/app/import-recipe/body/import-paste-steps';
 import { ImportPasteLead } from '@presentation/app/import-recipe/body/import-paste-lead';
 import { usePasteImportLink } from '@presentation/app/import-recipe/hooks/use-paste-import-link';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ImportPasteField } from '@presentation/app/import-recipe/body/import-paste-field';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 

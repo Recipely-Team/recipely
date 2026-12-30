@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { formatAmount } from '@domain/recipes/ingredients/quantity/format-amount';
 
 /** "2,5 kg", "3", "su bardağı" — a line's amount as it reads; empty when it has neither amount nor unit. */

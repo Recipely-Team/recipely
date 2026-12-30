@@ -1,4 +1,4 @@
-import { TimeUnits } from 'shared-kernel';
+import { TimeUnits } from '@shared-kernel/core';
 import type { RemindersChoiceType } from '@domain/notifications/reminders/reminders-choice';
 
 /** How long after the first open the question waits: it is asked on a return visit, never the first one. */

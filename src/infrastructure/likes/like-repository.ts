@@ -1,6 +1,6 @@
 import type { Page } from '@domain/common/page';
 import { toRecipePage } from '@infrastructure/recipes/to-recipe-page';
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
 import type { LikeRepositoryInterface } from '@domain/likes/like-repository-interface';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';

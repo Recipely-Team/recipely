@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { ScanTiming } from '@presentation/app/fridge/model/scan/scan-timing';
 
 /**

@@ -1,4 +1,4 @@
-import { type Failure, ok, type Result } from 'shared-kernel';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { SecureTokenStorage } from '@infrastructure/storage/secure-token-storage';
 import { signedInUser } from '@infrastructure/auth/session/signed-in-user';
 

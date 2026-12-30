@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { RoundIconButton } from '@presentation/base/widgets/buttons/round-icon-button';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { controlSizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 
 export interface MealLogBackRowProps {

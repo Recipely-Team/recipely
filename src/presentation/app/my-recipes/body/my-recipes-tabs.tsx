@@ -17,7 +17,7 @@ import {
   iconSizes,
   borderWidths,
 } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface MyRecipesTabsProps {
   tabs: readonly MyRecipesTab[];

@@ -1,4 +1,4 @@
-import { fail, ok, type Result } from 'shared-kernel';
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure, NotFoundFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import type { DmRuleEntity } from '@domain/instagram/dm/dm-rule-entity';

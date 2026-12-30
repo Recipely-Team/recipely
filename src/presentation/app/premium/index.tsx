@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, controlSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { PremiumProductIds } from '@application/subscriptions/premium-product-ids';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { PaywallPhase } from '@presentation/app/premium/model/paywall-phase';
 import { PaywallMetrics } from '@presentation/app/premium/model/paywall-metrics';
 import { usePaywall } from '@presentation/app/premium/hooks/use-paywall';

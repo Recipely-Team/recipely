@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { ShoppingOutbox } from '@domain/shopping/outbox/shopping-outbox';
 
 /** Keeps the shopping outbox on the device, so a queued change survives the app being closed. */

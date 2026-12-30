@@ -4,7 +4,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { PASSWORD_STRENGTH_SEGMENTS } from '@presentation/app/register/model/password-strength-segments';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PasswordStrengthMeterProps {
   strength: number;

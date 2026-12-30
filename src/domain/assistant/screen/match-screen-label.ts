@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { normalizeScreenLabel } from '@domain/assistant/screen/normalize-screen-label';
 
 /**

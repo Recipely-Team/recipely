@@ -1,6 +1,6 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { CancelledFailure } from '@core/failure';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import type { CollectionChoice } from '@domain/collections/collection-choice';

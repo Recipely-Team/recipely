@@ -7,7 +7,7 @@ import { useTwoPaneSplit } from '@presentation/base/responsive/fold/use-two-pane
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { spacing, radii, layoutSizes } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface HeroCardShellProps {
   /** The hero inside the left gradient pane of the split layout. */

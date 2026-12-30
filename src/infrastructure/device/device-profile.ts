@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 import { getLocales } from 'expo-localization';
-import { Chars, hasKey, isString, Numbers } from 'shared-kernel';
+import { Chars, hasKey, isString, Numbers } from '@shared-kernel/core';
 import type { DeviceProfileType } from '@infrastructure/device/device-profile-type';
 
 /** What a field says when the platform does not publish it. */

@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { InstagramConnectionStatus } from '@domain/instagram/connect/instagram-connection-status';
 import type { InstagramConnectionProps } from '@domain/instagram/connect/instagram-connection-props';
 

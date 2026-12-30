@@ -1,4 +1,4 @@
-import { Chars, Numbers, Patterns } from 'shared-kernel';
+import { Chars, Numbers, Patterns } from '@shared-kernel/core';
 import { HexColorConstants } from '@presentation/base/theme/colors/contrast/hex-color-constants';
 
 const parseHex = (hex: string): { r: number; g: number; b: number } => {

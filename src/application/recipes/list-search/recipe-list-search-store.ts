@@ -1,6 +1,6 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
-import { Chars, type Failure, type Result } from 'shared-kernel';
+import { Chars, type Failure, type Result } from '@shared-kernel/core';
 import type { Page } from '@domain/common/page';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { StoreStatus } from '@application/store/store-status';

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import { MealParseNote, type MealParseNoteType } from '@domain/diary/meal/meal-parse-note';
 import { useTheme } from '@presentation/base/theme/context/use-theme';

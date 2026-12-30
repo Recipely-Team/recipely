@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import type { HouseholdResponseDto } from '@infrastructure/households/dtos/household-response-dto';
 import { HouseholdRepository } from '@infrastructure/households/household-repository';

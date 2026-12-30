@@ -2,7 +2,7 @@ import { RecentFoodKind } from '@domain/diary/foods/search/recent-food-kind';
 import type { RecentFoodType } from '@domain/diary/foods/search/recent-food';
 import { nutrientsOf } from '@domain/diary/__fixtures__/nutrients-of';
 import { LoggableFood } from '@domain/diary/entry/loggable-food';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import type { FoodDetail } from '@domain/diary/foods/product/food-detail';

@@ -5,7 +5,7 @@ import { MediaType } from '@domain/recipes/media/media-type';
 import { isHostedMedia } from '@presentation/app/create-recipe/model/saving/is-hosted-media';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { emptyEditable } from '@presentation/app/create-recipe/model/drafting/empty-editable';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const isDifficulty = (value: string | undefined): value is Difficulty =>
   value === Difficulty.Easy || value === Difficulty.Medium || value === Difficulty.Hard;

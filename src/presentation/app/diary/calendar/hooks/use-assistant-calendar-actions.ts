@@ -4,7 +4,7 @@ import type { AssistantActionResultType } from '@domain/assistant/actions/assist
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { CalendarMonth } from '@domain/diary/calendar/calendar-month';
 import type { DiaryMonth } from '@domain/diary/month/diary-month';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
 import { useAssistantScreenContent } from '@presentation/base/hooks/assistant/use-assistant-screen-content';

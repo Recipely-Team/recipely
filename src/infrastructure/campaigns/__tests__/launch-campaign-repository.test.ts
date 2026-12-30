@@ -1,4 +1,4 @@
-import { fail, type KeyValueStore, ok } from 'shared-kernel';
+import { fail, type KeyValueStore, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { LAUNCH_CAMPAIGNS_SEEN_STORAGE_KEY, LAUNCH_CAMPAIGNS_STORAGE_KEY } from '@infrastructure/constants/storage';

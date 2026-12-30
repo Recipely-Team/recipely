@@ -7,7 +7,7 @@ import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontWeights, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface AssistantOrbMenuProps {
   items: readonly AssistantOrbMenuItem[];

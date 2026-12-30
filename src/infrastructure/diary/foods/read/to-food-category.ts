@@ -1,4 +1,4 @@
-import { type Mapper, ok } from 'shared-kernel';
+import { type Mapper, ok } from '@shared-kernel/core';
 import type { FoodCategory } from '@domain/diary/foods/food-category';
 import type { FoodCategoryDto } from '@infrastructure/diary/foods/dtos/food-category-dto';
 

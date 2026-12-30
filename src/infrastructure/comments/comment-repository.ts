@@ -1,4 +1,4 @@
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
 import { toPage } from '@infrastructure/network/paging/to-page';
 import { CommentEntity } from '@domain/comments/comment-entity';

@@ -2,7 +2,7 @@ import { Easing, type SharedValue, useAnimatedScrollHandler, useSharedValue, wit
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { hiddenHeaderOffset } from '@presentation/app/recipes/model/hidden-header-offset';
 import { durations, layoutSizes, spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Snap/timing config for the mobile collapsing header band (Material small-top-app-bar feel). */
 const HEADER_TIMING = { duration: durations.headerCollapse, easing: Easing.out(Easing.cubic) } as const;

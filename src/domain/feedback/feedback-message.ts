@@ -1,4 +1,4 @@
-import { mapResult, type Result, ValueObject } from 'shared-kernel';
+import { mapResult, type Result, ValueObject } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { ValidationFailure } from '@core/failure';
 import type { FeedbackSubmission } from '@domain/feedback/feedback-submission';

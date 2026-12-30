@@ -1,6 +1,6 @@
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { shoppingItemOf } from '@application/shopping/__fixtures__/shopping-fixtures';
 import type { ShoppingItemEdit } from '@application/shopping/write/shopping-item-edit';

@@ -8,7 +8,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, fontSizes, fontWeights, fridgeSizes, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
-import { Chars, isBlank } from 'shared-kernel';
+import { Chars, isBlank } from '@shared-kernel/core';
 
 export interface AddIngredientChipProps {
   /** Opens already as a field — "Type them instead" lands here. */

@@ -12,7 +12,7 @@ import { NotifLeading } from '@presentation/base/widgets/notifications/notif-lea
 import { notifActionText } from '@presentation/base/widgets/notifications/model/notif-action-text';
 import { notifSourceLine } from '@presentation/base/widgets/notifications/model/notif-source-line';
 import { CREATOR_SLOT } from '@presentation/base/widgets/notifications/model/creator-slot';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** `template` cut so `slot` stands alone: "New recipe from {creator}" → ["New recipe from ", "{creator}", ""]. */
 const splitAround = (template: string, slot: string): string[] => template.split(slot).flatMap((part, i) => (i === Numbers.zero ? [part] : [slot, part]));

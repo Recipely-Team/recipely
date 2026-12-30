@@ -1,4 +1,4 @@
-import { fail } from 'shared-kernel';
+import { fail } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import { FakePreferenceStore } from '@application/__fixtures__/fake-preference-store';
 import { dietProfileOf } from '@application/diet/diet-profile-of';

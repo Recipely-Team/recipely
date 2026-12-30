@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import { useRouter } from 'expo-router';
-import { FailureCodes } from 'shared-kernel';
+import { FailureCodes } from '@shared-kernel/core';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTranslations } from '@presentation/i18n';

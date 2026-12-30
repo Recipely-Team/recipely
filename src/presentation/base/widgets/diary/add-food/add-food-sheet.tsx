@@ -6,7 +6,7 @@ import { AddFoodProductStep } from '@presentation/base/widgets/diary/add-food/pr
 import { AddFoodFooter } from '@presentation/base/widgets/diary/add-food/add-food-footer';
 import type { AddFoodRequestType } from '@presentation/base/widgets/diary/add-food/request/add-food-request';
 import { AddFoodRequestKind } from '@presentation/base/widgets/diary/add-food/request/add-food-request-kind';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { diarySizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 

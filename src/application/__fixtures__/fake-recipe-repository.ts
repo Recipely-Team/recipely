@@ -1,7 +1,7 @@
 import type { FakeRecipeRepositoryConfig } from "@application/__fixtures__/fake-recipe-repository-config";
 import type { GenerateRecipeCall } from "@application/__fixtures__/generate-recipe-call";
 import type { RefineRecipeCall } from "@application/__fixtures__/refine-recipe-call";
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { MediaItem } from "@domain/recipes/media/media-item";
 import { MediaType } from "@domain/recipes/media/media-type";
 import { UnknownFailure } from '@core/failure';

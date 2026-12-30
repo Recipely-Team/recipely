@@ -1,5 +1,5 @@
 import type { TaxonomyItem } from '@domain/recipes/taxonomy/taxonomy-item';
-import { Chars, isList, isString, Numbers } from 'shared-kernel';
+import { Chars, isList, isString, Numbers } from '@shared-kernel/core';
 import type { TaxonomyItemDto } from '@infrastructure/recipes/taxonomy/dtos/taxonomy-item-dto';
 
 /**

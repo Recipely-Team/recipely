@@ -1,4 +1,4 @@
-import { fail, type Failure, ok, type Result, type SecureStore } from 'shared-kernel';
+import { fail, type Failure, ok, type Result, type SecureStore } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import { DevicePlatform } from '@domain/notifications/device-platform';
 import { StoredDeviceIdentity } from '@infrastructure/device/stored-device-identity';

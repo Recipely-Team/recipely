@@ -1,4 +1,4 @@
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { CancelledFailure, UnknownFailure } from '@core/failure';
 import type { SubscriptionStoreInterface } from '@domain/subscriptions/subscription-store-interface';
 import type { SubscriptionProduct } from '@domain/subscriptions/subscription-product';

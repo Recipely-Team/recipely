@@ -4,7 +4,7 @@ import type { AssistantSessionGrantType } from '@domain/assistant/session/assist
 import type { AssistantSessionResponseDto } from '@infrastructure/assistant/token/dtos/assistant-session-response-dto';
 import type { AssistantUsageReportType } from '@domain/assistant/session/assistant-usage-report';
 import type { AssistantTokenRepositoryInterface } from '@domain/assistant/session/assistant-token-repository-interface';
-import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { AssistantIntentTokenResponseDto } from '@infrastructure/assistant/token/dtos/assistant-intent-token-response-dto';
 import type { OsAssistantCredential } from '@domain/assistant/os/os-assistant-credential';

@@ -2,7 +2,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
 import { isImportJobPending } from '@domain/recipes/import/is-import-job-pending';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { EnqueueInstagramImportUseCase } from '@application/recipes/import/enqueue-instagram-import-use-case';
 import type { GetImportJobUseCase } from '@application/recipes/import/get-import-job-use-case';
 import type { ImportJobStore } from '@application/recipes/import/import-job-store-contract';

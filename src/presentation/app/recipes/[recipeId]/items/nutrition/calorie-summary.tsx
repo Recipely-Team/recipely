@@ -6,7 +6,7 @@ import { fontSizes, fontWeights, lineHeights, spacing } from '@presentation/base
 import { useLocale, useTranslations } from '@presentation/i18n';
 import type { NutritionReading } from '@domain/recipes/nutrition/nutrition-reading';
 import { NutritionBasis } from '@domain/recipes/nutrition/nutrition-basis';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { CalorieRing } from '@presentation/app/recipes/[recipeId]/items/nutrition/calorie-ring';
 import { calorieCaption } from '@presentation/app/recipes/[recipeId]/model/nutrition/calorie-caption';
 

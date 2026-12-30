@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { GroceryAisle, type GroceryAisleType } from '@domain/meal-plan/shopping/grocery-aisle';
 import { classifyGrocery } from '@domain/meal-plan/shopping/classify-grocery';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';

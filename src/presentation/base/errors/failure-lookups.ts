@@ -1,6 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
 import type { Failure } from '@presentation/base/types';
-import type { FailureKind } from 'shared-kernel';
+import type { FailureKind } from '@shared-kernel/core';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 import type { IoniconNameType } from '@presentation/base/errors/ionicon-name';
 import type { FailureContentKeyType } from '@presentation/base/errors/failure-content-key';

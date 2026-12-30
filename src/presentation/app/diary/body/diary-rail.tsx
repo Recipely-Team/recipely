@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { CalendarMonth } from '@domain/diary/calendar/calendar-month';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { diarySizes, spacing } from '@presentation/base/theme';
 import { MonthCard } from '@presentation/app/diary/shared/items/month-card';
 import { MonthStatsTiles } from '@presentation/app/diary/shared/items/month-stats-tiles';

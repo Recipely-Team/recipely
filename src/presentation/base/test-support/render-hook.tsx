@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import { act } from 'react-test-renderer';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 

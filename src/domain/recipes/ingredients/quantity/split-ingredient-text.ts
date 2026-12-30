@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { matchUnit } from '@domain/recipes/ingredients/quantity/match-unit';
 import { parseAmount } from '@domain/recipes/ingredients/quantity/parse-amount';
 import { Quantity } from '@domain/recipes/ingredients/quantity/quantity';

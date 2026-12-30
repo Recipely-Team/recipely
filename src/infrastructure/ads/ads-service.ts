@@ -2,7 +2,7 @@ import mobileAds, { AdsConsent, AdsConsentStatus } from 'react-native-google-mob
 import type { AdsServiceInterface } from '@domain/ads/ads-service-interface';
 import { recordCrash } from '@infrastructure/firebase/crashlytics-service';
 import { requestTrackingPermission } from '@infrastructure/ads/request-tracking-permission';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * How a single preparation attempt ended.

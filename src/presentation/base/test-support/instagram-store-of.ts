@@ -1,4 +1,4 @@
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import type { StoreApi } from 'zustand/vanilla';
 import type { InstagramStore } from '@application/instagram/instagram-store-contract';
 import { configureInstagramStore } from '@application/instagram/instagram-store';

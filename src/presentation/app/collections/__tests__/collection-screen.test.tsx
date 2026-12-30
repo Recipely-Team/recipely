@@ -4,7 +4,7 @@
  */
 import { act, type ReactTestInstance } from 'react-test-renderer';
 import { create } from 'zustand';
-import { type Failure, ok } from 'shared-kernel';
+import { type Failure, ok } from '@shared-kernel/core';
 import { ErrorMessageKey, NetworkFailure, NotFoundFailure, UnknownFailure } from '@core/failure';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';

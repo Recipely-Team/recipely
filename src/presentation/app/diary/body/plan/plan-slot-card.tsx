@@ -10,7 +10,7 @@ import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-n
 import { planMealLabel } from '@presentation/base/utils/meal-plan/plan-meal-label';
 import { borderWidths, fontSizes, fontWeights, iconSizes, mealPlanSizes, opacities, radii, shadows, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanSlotCardProps {
   meal: MealSlotType;

@@ -5,7 +5,7 @@ import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/us
 import { useDiaryTones } from '@presentation/base/theme/colors/tones/use-diary-tones';
 import { borderWidths, fontSizes, fontWeights, fridgeSizes, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface MissingChipsProps {
   missing: readonly string[];

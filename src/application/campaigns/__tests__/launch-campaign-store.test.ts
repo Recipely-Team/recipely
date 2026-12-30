@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { configureLaunchCampaignStore } from '@application/campaigns/launch-campaign-store';
 import { PickLaunchCampaignUseCase } from '@application/campaigns/pick-launch-campaign-use-case';

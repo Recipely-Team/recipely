@@ -1,6 +1,6 @@
 import type { ThemeColors } from '@presentation/base/theme';
 import type { ImportLook } from '@presentation/app/import-recipe/model/import-look';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const TWO_STOP_RING = [Numbers.zero, Numbers.one] as const;
 

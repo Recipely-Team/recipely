@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { HouseholdMember } from '@domain/households/household-member';
 import { HouseholdCard } from '@presentation/app/household/items/household-card';
 import { HouseholdPrivateLine } from '@presentation/app/household/items/household-private-line';

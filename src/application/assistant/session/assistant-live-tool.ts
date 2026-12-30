@@ -1,7 +1,7 @@
 import type { AssistantTool } from '@live-assistant/core';
 import { ApiLiveTool } from '@application/assistant/session/live-tool-contract';
 import type { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
-import { Chars, isNonEmptyString, isString } from 'shared-kernel';
+import { Chars, isNonEmptyString, isString } from '@shared-kernel/core';
 
 /**
  * The handler for the backend's single `runAction` tool.

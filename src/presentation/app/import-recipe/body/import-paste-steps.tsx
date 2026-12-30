@@ -9,7 +9,7 @@ import {
   borderWidths,
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const STEP_KEYS = ['pasteStep0', 'pasteStep1', 'pasteStep2'] as const;
 

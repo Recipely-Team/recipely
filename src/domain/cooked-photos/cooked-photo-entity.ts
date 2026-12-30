@@ -1,4 +1,4 @@
-import { Entity, fail, isBlank, ok, type Result } from 'shared-kernel';
+import { Entity, fail, isBlank, ok, type Result } from '@shared-kernel/core';
 import type { CookedPhotoEntityProps } from '@domain/cooked-photos/cooked-photo-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { ValidationFailure } from '@core/failure';

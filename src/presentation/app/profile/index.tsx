@@ -20,7 +20,7 @@ import { ProfilePremiumRow } from '@presentation/app/profile/body/profile-premiu
 import { ProfileWebCard } from '@presentation/app/profile/body/profile-web-card';
 import { useSignOutFlow } from '@presentation/app/profile/hooks/use-sign-out-flow';
 import { profileWebMetrics } from '@presentation/app/profile/model/profile-web-metrics';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useAssistantProfileScreenActions } from '@presentation/app/profile/hooks/use-assistant-profile-screen-actions';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';

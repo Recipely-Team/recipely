@@ -1,4 +1,4 @@
-import { isNonEmptyString, isRecord } from 'shared-kernel';
+import { isNonEmptyString, isRecord } from '@shared-kernel/core';
 import { ShoppingPendingWriteKind } from '@domain/shopping/outbox/shopping-pending-write-kind';
 import type { ShoppingPendingWriteType } from '@domain/shopping/outbox/shopping-pending-write';
 

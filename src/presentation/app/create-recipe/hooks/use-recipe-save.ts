@@ -6,7 +6,7 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 import { getLocale, useTranslations } from '@presentation/i18n';
 import { failureKeyMessage, failureToastMessage } from '@presentation/base/errors/failure-lookups';
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { buildCreateInput } from '@presentation/app/create-recipe/model/saving/build-recipe-input';

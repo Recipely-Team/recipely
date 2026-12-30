@@ -9,7 +9,7 @@ import { formatPlanWeekday } from '@presentation/base/utils/meal-plan/format-pla
 import { formatPlanDay } from '@presentation/base/utils/meal-plan/format-plan-day';
 import { borderWidths, controlSizes, fontSizes, fontWeights, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanDayPickerProps {
   /** The Monday of the week shown. */

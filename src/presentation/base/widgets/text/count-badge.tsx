@@ -3,7 +3,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { CountBadgeTone } from '@presentation/base/widgets/text/count-badge-tone';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, decorSizes, borderWidths, maxFontScales } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { countBadgeLabel } from '@presentation/base/widgets/text/count-badge-label';
 
 /**

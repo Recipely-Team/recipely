@@ -1,4 +1,4 @@
-import { isBlank, isString, type Mapper, ok } from 'shared-kernel';
+import { isBlank, isString, type Mapper, ok } from '@shared-kernel/core';
 import { FridgeConfidence } from '@domain/fridge/scan/fridge-confidence';
 import type { FridgeIngredient } from '@domain/fridge/scan/fridge-ingredient';
 import type { FridgeScanDto } from '@infrastructure/fridge/dtos/fridge-scan-dto';

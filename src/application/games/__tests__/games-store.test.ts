@@ -1,4 +1,4 @@
-import { type Failure, ok, type Result } from 'shared-kernel';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import { GamesAvailability } from '@application/games/games-availability';
 import { configureGamesStore } from '@application/games/games-store';

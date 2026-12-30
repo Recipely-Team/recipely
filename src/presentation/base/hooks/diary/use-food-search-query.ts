@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useDebouncedValue } from '@presentation/base/hooks/interaction/use-debounced-value';
 import { ADD_FOOD_SEARCH_DEBOUNCE_MS } from '@presentation/base/widgets/diary/add-food/list/search-debounce';

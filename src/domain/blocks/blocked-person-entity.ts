@@ -1,4 +1,4 @@
-import { Entity, fail, isBlank, ok, type Result } from 'shared-kernel';
+import { Entity, fail, isBlank, ok, type Result } from '@shared-kernel/core';
 import type { BlockedPersonEntityProps } from '@domain/blocks/blocked-person-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { ValidationFailure } from '@core/failure';

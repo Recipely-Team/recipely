@@ -1,5 +1,5 @@
 import type { AiUsageLimit } from '@domain/subscriptions/ai-usage-limit';
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 
 export interface AxiosHttpClientOptions {
   baseUrl: string;

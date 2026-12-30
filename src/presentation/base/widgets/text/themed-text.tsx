@@ -1,5 +1,5 @@
 import { StyleSheet, type TextProps, type TextStyle } from 'react-native';
-import { isString } from 'shared-kernel';
+import { isString } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/use-text-line-height';
 import { themedTextVariants } from '@presentation/base/widgets/text/themed-text-variants';

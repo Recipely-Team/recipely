@@ -12,7 +12,7 @@ import { MacroBars } from '@presentation/app/diary/items/macro-bars';
 import { StatusStrip } from '@presentation/app/diary/items/status-strip';
 import { statusMarkerFor } from '@presentation/app/diary/shared/model/status-marker-for';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface SummaryCardProps {
   day: DiaryDay;

@@ -1,4 +1,4 @@
-import { Chars, isRecord, type KeyValueStore, Numbers } from 'shared-kernel';
+import { Chars, isRecord, type KeyValueStore, Numbers } from '@shared-kernel/core';
 import type { SessionEndCounterInterface } from '@infrastructure/storage/session-end-counter-interface';
 import type { RecipeDto } from '@infrastructure/recipes/dtos/recipe-dto';
 

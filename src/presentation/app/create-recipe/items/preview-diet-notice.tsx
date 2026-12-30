@@ -2,7 +2,7 @@ import { readingOfLines } from '@domain/recipes/contents/reading-of-lines';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { DietNotice } from '@presentation/base/widgets/diet/diet-notice';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PreviewDietNoticeProps {
   recipe: EditableRecipe;

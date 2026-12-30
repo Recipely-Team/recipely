@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { ErrorMessageKey } from '@core/failure';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { failureContent } from '@presentation/base/errors/failure-lookups';

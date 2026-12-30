@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { CreatorPlatform, type CreatorPlatformType } from '@domain/creators/creator-platform';
 import { ProvenanceMark, type ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, BrandColors } from '@presentation/base/theme';
 import { ProvenanceGlyph } from '@presentation/base/widgets/badges/provenance-glyph';

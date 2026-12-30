@@ -28,7 +28,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import { act, type ReactTestRenderer } from 'react-test-renderer';
 import { useLocalSearchParams } from 'expo-router';
 import { create } from 'zustand';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { CommentEntity } from '@domain/comments/comment-entity';
 import type { CommentEntityProps } from '@domain/comments/comment-entity-props';

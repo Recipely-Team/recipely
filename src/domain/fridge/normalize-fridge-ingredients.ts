@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
 
 const WHITESPACE_RUN = /\s+/g;

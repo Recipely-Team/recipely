@@ -15,7 +15,7 @@ import { EditProfileHeader } from '@presentation/app/edit-profile/body/edit-prof
 import { EditProfileAvatar } from '@presentation/app/edit-profile/body/edit-profile-avatar';
 import { EditProfileForm } from '@presentation/app/edit-profile/body/edit-profile-form';
 import { CreatorAccountSection } from '@presentation/app/edit-profile/body/creator/creator-account-section';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 
 export const EditProfileScreen = (): React.JSX.Element => {

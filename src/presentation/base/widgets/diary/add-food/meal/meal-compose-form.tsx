@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { isBlank, Numbers } from 'shared-kernel';
+import { isBlank, Numbers } from '@shared-kernel/core';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';

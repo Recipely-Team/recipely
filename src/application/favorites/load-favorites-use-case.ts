@@ -1,5 +1,5 @@
 import type { Page } from '@domain/common/page';
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { FavoritesRepositoryInterface } from '@domain/favorites/favorites-repository-interface';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 

@@ -1,4 +1,4 @@
-import type { SecureStore } from 'shared-kernel';
+import type { SecureStore } from '@shared-kernel/core';
 import { kvStore } from '@infrastructure/storage/kv-store';
 
 /**

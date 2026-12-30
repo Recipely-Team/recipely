@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { TranslationsType } from '@presentation/i18n';
 import { HouseholdCopyToken } from '@presentation/base/utils/household/household-copy-token';
 

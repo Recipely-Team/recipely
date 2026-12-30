@@ -1,6 +1,6 @@
 import { Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { formatInviteCode } from '@domain/households/format-invite-code';
 import { householdInviteWebUrl } from '@infrastructure/constants/api/api-hosts';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';

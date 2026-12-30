@@ -1,4 +1,4 @@
-import { fail, type Failure, Numbers, type Result } from 'shared-kernel';
+import { fail, type Failure, Numbers, type Result } from '@shared-kernel/core';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';

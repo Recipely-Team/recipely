@@ -19,7 +19,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontWeights, targetSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { DISPLAY_NAME_MAX } from '@presentation/base/forms/display-name-limits';
-import { Chars, isBlank, Numbers } from 'shared-kernel';
+import { Chars, isBlank, Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
 import { Email } from '@domain/common/email';
 import { Password } from '@domain/auth/password';

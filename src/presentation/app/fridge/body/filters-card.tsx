@@ -12,7 +12,7 @@ import { ServingsStepper } from '@presentation/app/fridge/items/ingredients/serv
 import type { FridgeFilters } from '@presentation/app/fridge/model/filters/fridge-filters';
 import { MaxTimeKey } from '@presentation/app/fridge/model/filters/max-time-key';
 import { dietLabel } from '@presentation/app/fridge/model/filters/diet-label';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 export interface FiltersCardProps {
   filters: FridgeFilters;

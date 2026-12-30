@@ -1,7 +1,7 @@
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { DiaryDay } from '@domain/diary/day/diary-day';
 import { StoreStatus } from '@application/store/store-status';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { datePart } from '@presentation/app/diary/model/assistant/date-part';
 import type { DiaryDayViewType } from '@presentation/app/diary/model/diary-day-view';
 

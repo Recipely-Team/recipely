@@ -1,4 +1,4 @@
-import { fail, type Failure, type Result } from 'shared-kernel';
+import { fail, type Failure, type Result } from '@shared-kernel/core';
 import type { FeedbackRepositoryInterface } from '@domain/feedback/feedback-repository-interface';
 import type { FeedbackSubmission } from '@domain/feedback/feedback-submission';
 import { FeedbackMessage } from '@domain/feedback/feedback-message';

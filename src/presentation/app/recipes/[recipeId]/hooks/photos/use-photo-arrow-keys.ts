@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { KeyboardKey } from '@presentation/base/constants';
 import { isWeb } from '@infrastructure/constants/platform';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * ← and → step the recipe's photo viewer while it has keyboard focus.

@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { feedBannerUnitId } from '@infrastructure/constants/ads';
 import { useAdsReady } from '@presentation/base/hooks/ads/use-ads-ready';
 import { useLayout } from '@presentation/base/responsive/use-layout';

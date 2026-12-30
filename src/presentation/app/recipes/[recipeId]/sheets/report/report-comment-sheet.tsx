@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { CommentReportReason } from '@domain/comments/comment-report-reason';
 import type { useCommentReport } from '@presentation/app/recipes/[recipeId]/hooks/comments/use-comment-report';
 import { commentReportReasonLabel } from '@presentation/app/recipes/[recipeId]/model/comments/comment-report-reason-label';

@@ -9,7 +9,7 @@ import { aspectRatios, borderWidths, controlSizes, fontSizes, fontWeights, fridg
 import { useTranslations } from '@presentation/i18n';
 import { ScanSweep } from '@presentation/app/fridge/items/capture/scan-sweep';
 import { useScanPhotoCue } from '@presentation/app/fridge/hooks/use-scan-photo-cue';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface AnalysingStepProps {
   photos: readonly FridgePhoto[];

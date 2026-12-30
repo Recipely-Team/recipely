@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, Mask, Path, Rect } from 'react-native-svg';
 import type { CampaignArtType } from '@domain/campaigns/campaign-art';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { BrandColors} from '@presentation/base/theme';
 import { campaignSizes } from '@presentation/base/widgets/launch-campaign/launch-campaign-sizes';
 import { ART_LAYOUTS, ART_VIEW_BOX, CampaignArtFrame, CRESCENT_CUT as CUT, STAR_ARMS as STAR, type CampaignArtFrameType } from '@presentation/base/widgets/launch-campaign/launch-campaign-geometry';

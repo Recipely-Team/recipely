@@ -10,7 +10,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatPerServing } from '@presentation/base/utils/meal-plan/format-per-serving';
 import { fontSizes, fontWeights, iconSizes, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanPickRowProps {
   hit: RecipeFoodHit;

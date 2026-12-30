@@ -1,7 +1,7 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import { ErrorMessageKey } from '@core/failure';
 import type { PublishOutcome } from '@domain/recipes/publishing/publish-outcome';
 import type { RecipeDetailStore } from '@application/recipes/detail/recipe-detail-store-contract';

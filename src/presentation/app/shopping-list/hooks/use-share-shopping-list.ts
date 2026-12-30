@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { shoppingShareText } from '@presentation/app/shopping-list/model/shopping-share-text';

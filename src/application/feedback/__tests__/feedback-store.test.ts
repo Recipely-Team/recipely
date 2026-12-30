@@ -1,6 +1,6 @@
 import { configureFeedbackStore } from '@application/feedback/feedback-store';
 import type { SubmitFeedbackUseCase } from '@application/feedback/submit-feedback-use-case';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure, UnknownFailure } from '@core/failure';
 
 const INPUT = { subject: 'Bug report', message: 'Something is broken' };

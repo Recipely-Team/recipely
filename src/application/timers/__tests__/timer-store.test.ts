@@ -1,4 +1,4 @@
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 /**
  * Timer store unit tests.

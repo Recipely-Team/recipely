@@ -1,6 +1,6 @@
 import { act, type ReactTestInstance } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
 import { ScreenPressOutcome } from '@application/assistant/screen/screen-press-outcome';
 import { defaultChefLook } from '@domain/chef/default-chef-look';

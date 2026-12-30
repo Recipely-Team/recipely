@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import * as ImagePicker from 'expo-image-picker';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { FridgePhoto } from '@domain/fridge/scan/fridge-photo';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';

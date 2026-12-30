@@ -13,7 +13,7 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { FormBanner } from '@presentation/base/widgets/feedback/form-banner';
 import { authFormMessage } from '@presentation/base/errors/auth-form-message';
 import type { Failure } from '@presentation/base/types';
-import { Chars, FailureCodes, isBlank } from 'shared-kernel';
+import { Chars, FailureCodes, isBlank } from '@shared-kernel/core';
 import { SocialAuthSection } from '@presentation/app/login/body/social-auth-section';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontWeights, controlSizes } from '@presentation/base/theme';

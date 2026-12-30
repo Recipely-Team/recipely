@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import * as Clipboard from 'expo-clipboard';
 import { ImportLink } from '@domain/recipes/import/import-link';
-import { Chars, type Failure, Numbers } from 'shared-kernel';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 
 /** View model for the paste-a-link screen. */
 interface UsePasteImportLinkResult {

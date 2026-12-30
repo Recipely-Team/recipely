@@ -7,7 +7,7 @@ import { borderWidths, durations, iconSizes, spacing, targetSizes } from '@prese
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTranslations } from '@presentation/i18n';
 import { AnimationConstants } from '@presentation/base/constants';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface NotificationBannerCloseProps {
   /** The card or the stack is hovered or focused: the button fades in (its own focus counts too). */

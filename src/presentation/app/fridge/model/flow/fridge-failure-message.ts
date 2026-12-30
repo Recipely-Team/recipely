@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { type Failure, FailureCodes } from 'shared-kernel';
+import { type Failure, FailureCodes } from '@shared-kernel/core';
 import { failureContent } from '@presentation/base/errors/failure-lookups';
 
 /**

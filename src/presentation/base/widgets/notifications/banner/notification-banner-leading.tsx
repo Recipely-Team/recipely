@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { avatarSizes, borderWidths, decorSizes, iconSizes, spacing } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
 import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import { bannerBadge } from '@presentation/base/widgets/notifications/model/banner-badge';

@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { formatOneDecimal } from '@presentation/base/utils/diary/format-one-decimal';
 
 /** "1 serving" / "2.5 servings" on a planned meal. */

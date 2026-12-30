@@ -1,4 +1,4 @@
-import { ok, type Result } from 'shared-kernel';
+import { ok, type Result } from '@shared-kernel/core';
 import { StatsRange } from '@domain/instagram/stats/stats-range';
 import { withHttpVerbs } from '@infrastructure/network/http/__fixtures__/with-http-verbs';
 import { InstagramRepository } from '@infrastructure/instagram/instagram-repository';

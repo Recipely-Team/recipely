@@ -8,7 +8,7 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({
 }));
 
 import { act } from 'react-test-renderer';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NotFoundFailure, ErrorMessageKey } from '@core/failure';
 import { CreatorTagOutcome } from '@domain/instagram/connect/creator-tag-outcome';
 import type { ApplicationStores } from '@application/di/application-stores';

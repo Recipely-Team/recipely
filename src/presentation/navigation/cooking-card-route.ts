@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { cookingSessionStore } from '@application/recipes/cooking/cooking-session-store';
 import { RoutePaths } from '@presentation/base/constants';
 import { COOKING_CARD_PATH } from '@presentation/navigation/cooking-card-link';

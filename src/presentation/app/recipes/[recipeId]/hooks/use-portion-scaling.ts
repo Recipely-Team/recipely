@@ -7,7 +7,7 @@ import { UnitSystem, type UnitSystemType } from '@domain/recipes/ingredients/uni
 import type { PortionScaling } from '@presentation/app/recipes/[recipeId]/model/portions/portion-scaling';
 import { useTranslations } from '@presentation/i18n';
 import { useStores } from '@presentation/bootstrap/use-stores';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 const servingsOf = (count: number): RecipeServings | null => {
   const result = RecipeServings.create(count);

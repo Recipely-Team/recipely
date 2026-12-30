@@ -1,6 +1,6 @@
 import { isAndroid } from '@infrastructure/constants/platform';
 import { LogTag, LogMessage } from '@infrastructure/constants/log-tag';
-import { isNonEmptyString } from 'shared-kernel';
+import { isNonEmptyString } from '@shared-kernel/core';
 import { PermissionStatus } from 'expo-modules-core';
 import type * as NotificationsType from 'expo-notifications';
 import type { RegisterTokenFn } from '@infrastructure/notifications/register-token-fn';

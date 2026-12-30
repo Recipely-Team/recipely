@@ -7,7 +7,7 @@ import { useRecipeTimer } from '@presentation/base/hooks/timers/use-recipe-timer
 import { formatTimer } from '@presentation/base/utils/format-timer';
 import { spacing, radii, iconSizes, decorSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { cookTimerId } from '@presentation/app/recipes/[recipeId]/model/cook-timer-slot';
 
 export interface TimeCardProps {

@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { LocaleConstants } from '@application/i18n/locale-constants';
 
 /**

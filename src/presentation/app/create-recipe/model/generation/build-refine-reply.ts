@@ -5,7 +5,7 @@ import type { RefinedRecipe } from '@domain/recipes/refine/refined-recipe';
  * paragraph. Empty/whitespace-only strings count as absent; when no summary
  * arrived (older backend) the caller-provided i18n fallback takes its place.
  */
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export const buildRefineReply = (
   refined: Pick<RefinedRecipe, 'summary' | 'suggestion'>,

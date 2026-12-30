@@ -1,4 +1,4 @@
-import { Chars, isNonEmptyString, Numbers } from 'shared-kernel';
+import { Chars, isNonEmptyString, Numbers } from '@shared-kernel/core';
 import type { ArgParse } from '@presentation/base/hooks/assistant/args/diary/arg-parse';
 import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/diary-arg-error';
 import type { EntryTargetArgs } from '@presentation/base/hooks/assistant/args/diary/parsing/entry-target-args';

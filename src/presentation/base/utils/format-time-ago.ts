@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { Numbers, TimeUnits } from 'shared-kernel';
+import { Numbers, TimeUnits } from '@shared-kernel/core';
 
 /**
  * Formats a past date as a short relative "time ago" string in the active

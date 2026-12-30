@@ -1,6 +1,6 @@
 import { StoreStatus } from '@application/store/store-status';
 import type { PagedList } from '@application/store/paging/paged-list';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import type { PickRowEntryType } from '@presentation/base/widgets/diary/add-food/list/pick-row';
 import { PickRowType } from '@presentation/base/widgets/diary/add-food/list/pick-row-type';
 

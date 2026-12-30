@@ -7,7 +7,7 @@ import { WebShimmer } from '@presentation/base/widgets/loading/web-shimmer';
 import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-reduce-motion';
 import { useShimmerClock } from '@presentation/base/widgets/loading/shimmer-clock';
 import { shimmerBand } from '@presentation/base/widgets/loading/shimmer-band';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * A pixel count or a percentage — the two the shimmer can actually be given.

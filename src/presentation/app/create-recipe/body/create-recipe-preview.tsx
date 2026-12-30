@@ -7,7 +7,7 @@ import { CreateRecipeHeader } from '@presentation/app/create-recipe/body/create-
 import type { UseCreateRecipeResult } from '@presentation/app/create-recipe/model/use-create-recipe-result';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { controlSizes } from '@presentation/base/theme';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 
 export interface CreateRecipePreviewProps {

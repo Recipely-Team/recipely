@@ -1,4 +1,4 @@
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { CookedPhotoEntity } from '@domain/cooked-photos/cooked-photo-entity';
 import type { CookedPhotoReportReasonType } from '@domain/cooked-photos/cooked-photo-report-reason';

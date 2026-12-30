@@ -1,5 +1,5 @@
 import Head from 'expo-router/head';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { SiteMetadata } from '@presentation/base/constants/site-metadata';
 import type { PageTitleProps } from '@presentation/base/widgets/head/page-title-props';
 

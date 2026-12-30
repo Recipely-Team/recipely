@@ -4,7 +4,7 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, fontSizes, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanShopBarProps {
   /** Web: a footer row under the grid with the week's summary; phone: a bar fixed under the scroll. */

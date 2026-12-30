@@ -1,5 +1,5 @@
 import { createStore } from 'zustand/vanilla';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { Email } from '@domain/common/email';
 import { UserEntity } from '@domain/auth/user-entity';

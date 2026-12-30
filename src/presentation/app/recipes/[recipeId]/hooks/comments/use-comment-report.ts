@@ -6,7 +6,7 @@ import type { UseGuestGateResult } from '@presentation/base/hooks/auth/use-guest
 import { useSheetRequest } from '@presentation/base/hooks/interaction/use-sheet-request';
 import { withName } from '@presentation/base/utils/with-name';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Reporting a comment, or blocking its writer, from the one sheet a comment's

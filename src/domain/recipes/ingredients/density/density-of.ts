@@ -1,4 +1,4 @@
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { INGREDIENT_DENSITIES } from '@domain/recipes/ingredients/density/ingredient-density-catalogue';
 
 const LETTER = /\p{L}/u;

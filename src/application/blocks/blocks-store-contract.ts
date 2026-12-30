@@ -1,4 +1,4 @@
-import type { Failure } from 'shared-kernel';
+import type { Failure } from '@shared-kernel/core';
 import type { BlockedPersonEntity } from '@domain/blocks/blocked-person-entity';
 import type { PagedList } from '@application/store/paging/paged-list';
 

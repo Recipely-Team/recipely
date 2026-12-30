@@ -5,7 +5,7 @@ import { configureNotificationsStore } from '@application/notifications/notifica
 import type { MarkAllReadUseCase } from '@application/notifications/read/mark-all-read-use-case';
 import type { MarkOneReadUseCase } from '@application/notifications/read/mark-one-read-use-case';
 import { StoreStatus } from '@application/store/store-status';
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { NotificationEntity } from '@domain/notifications/notification-entity';
 

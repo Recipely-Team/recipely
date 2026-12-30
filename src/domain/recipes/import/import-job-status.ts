@@ -1,4 +1,4 @@
-import { isString } from 'shared-kernel';
+import { isString } from '@shared-kernel/core';
 
 /**
  * Where a queued Instagram import currently is.

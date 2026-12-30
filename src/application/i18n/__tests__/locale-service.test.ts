@@ -1,4 +1,4 @@
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import { LocaleService } from '@application/i18n/locale-service';
 import type { PreferenceStoreInterface } from '@domain/storage/preference-store-interface';

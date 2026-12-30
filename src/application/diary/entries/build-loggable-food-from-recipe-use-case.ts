@@ -1,4 +1,4 @@
-import type { Result } from 'shared-kernel';
+import type { Result } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { LoggableFood } from '@domain/diary/entry/loggable-food';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';

@@ -1,6 +1,6 @@
 import { getLocales } from 'expo-localization';
 import type { DeviceLocaleProviderInterface } from '@domain/i18n/device-locale-provider-interface';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * Reads the device's preferred language via `expo-localization`. The value is

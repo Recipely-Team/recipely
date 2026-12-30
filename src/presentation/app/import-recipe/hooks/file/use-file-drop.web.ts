@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { toImportFile } from '@presentation/app/import-recipe/model/file/to-import-file';
 
 /** The `DataTransfer` type a drag of files from the desktop carries. */

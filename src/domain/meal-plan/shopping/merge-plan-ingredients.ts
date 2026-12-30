@@ -1,4 +1,4 @@
-import { Chars, Numbers, Radix } from 'shared-kernel';
+import { Chars, Numbers, Radix } from '@shared-kernel/core';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { UnitSystem } from '@domain/recipes/ingredients/unit-system';
 import type { ShoppingItemDraft } from '@domain/shopping/items/shopping-item-draft';

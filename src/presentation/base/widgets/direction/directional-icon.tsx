@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useIsRightToLeft } from '@presentation/i18n/use-is-right-to-left';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export type DirectionalIconProps = ComponentProps<typeof Ionicons>;
 

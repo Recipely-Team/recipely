@@ -2,7 +2,7 @@
 jest.mock('@presentation/base/hooks/auth/use-signed-in-user-id', () => ({ useSignedInUserId: () => 'u1' }));
 
 import { createStore } from 'zustand/vanilla';
-import { fail, type Failure } from 'shared-kernel';
+import { fail, type Failure } from '@shared-kernel/core';
 import { ConflictFailure, ErrorMessageKey, NetworkFailure } from '@core/failure';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';

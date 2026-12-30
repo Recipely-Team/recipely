@@ -1,9 +1,9 @@
 /** The web has no keychain: its secret store is the plain one, behind the type that keeps secrets apart. */
-import { InMemoryKeyValueStore, ok } from 'shared-kernel';
+import { InMemoryKeyValueStore, ok } from '@shared-kernel/core';
 import { secureKvStore } from '@infrastructure/storage/secure-kv-store.web';
 
 jest.mock('@infrastructure/storage/kv-store', () => {
-  const kernel = jest.requireActual<typeof import('shared-kernel')>('shared-kernel');
+  const kernel = jest.requireActual<typeof import('@shared-kernel/core')>('@shared-kernel/core');
   return { kvStore: new kernel.InMemoryKeyValueStore() satisfies InMemoryKeyValueStore };
 });
 

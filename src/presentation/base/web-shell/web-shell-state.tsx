@@ -1,6 +1,6 @@
 import { createContext, useMemo, useState, type ReactNode } from 'react';
 import type { WebShellStateValue } from '@presentation/base/web-shell/web-shell-state-value';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 export const WebShellStateContext = createContext<WebShellStateValue>({
   searchQuery: Chars.empty,

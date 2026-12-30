@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { PanResponder, type GestureResponderHandlers } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useIsRightToLeft } from '@presentation/i18n/use-is-right-to-left';
 import { swipePageDirection } from '@presentation/base/hooks/interaction/swipe-page-direction';
 

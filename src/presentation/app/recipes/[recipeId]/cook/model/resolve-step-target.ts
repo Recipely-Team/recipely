@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { machineLower } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
 import { StepCursor } from '@presentation/base/hooks/assistant/args/resolving/step-cursor';
 

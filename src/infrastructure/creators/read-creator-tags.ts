@@ -1,4 +1,4 @@
-import { isList } from 'shared-kernel';
+import { isList } from '@shared-kernel/core';
 import type { CreatorTag } from '@domain/creators/creator-tag';
 import { orderCreatorTags } from '@domain/creators/order-creator-tags';
 import type { CreatorTagDto } from '@infrastructure/creators/dtos/creator-tag-dto';

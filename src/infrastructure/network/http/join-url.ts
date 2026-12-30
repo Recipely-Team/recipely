@@ -1,4 +1,4 @@
-import { Chars, Patterns } from 'shared-kernel';
+import { Chars, Patterns } from '@shared-kernel/core';
 
 /**
  * Resolves a request URL against a base.

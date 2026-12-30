@@ -1,4 +1,4 @@
-import type { Failure, Result } from 'shared-kernel';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { DeviceIdentity } from '@domain/device/device-identity';
 
 /** Port for the signed-in user's device list on the backend. */

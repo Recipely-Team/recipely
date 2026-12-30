@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { configureFavoritesStore } from '@application/favorites/favorites-store';
 import type { AddFavoriteUseCase } from '@application/favorites/add-favorite-use-case';

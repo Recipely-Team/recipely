@@ -1,6 +1,6 @@
 import { StoreStatus } from '@application/store/store-status';
 import type { FoodDetailState } from '@application/diary/foods/food-detail-state';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { FoodQuantity } from '@domain/diary/foods/units/food-quantity';
 import type { ProductChoiceType } from '@presentation/base/widgets/diary/add-food/state/product/product-choice';
 import { ProductChoiceKind } from '@presentation/base/widgets/diary/add-food/state/product/product-choice-kind';

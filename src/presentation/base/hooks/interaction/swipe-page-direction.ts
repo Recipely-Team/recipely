@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * The page a horizontal swipe of `dx` points asks for: +1 forward, -1 back.

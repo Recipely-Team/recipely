@@ -1,4 +1,4 @@
-import { Chars, Failure, FailureCodes, Numbers } from 'shared-kernel';
+import { Chars, Failure, FailureCodes, Numbers } from '@shared-kernel/core';
 import type { ValidationFieldError } from '@core/failure/validation-field-error';
 
 /**

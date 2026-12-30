@@ -1,4 +1,4 @@
-import { Chars, type Failure, type Result } from 'shared-kernel';
+import { Chars, type Failure, type Result } from '@shared-kernel/core';
 import type { AssistantMessengerInterface } from '@domain/assistant/session/assistant-messenger-interface';
 import type { AssistantTextReply } from '@domain/assistant/session/assistant-text-reply';
 

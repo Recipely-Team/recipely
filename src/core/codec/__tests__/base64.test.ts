@@ -1,5 +1,5 @@
 import { base64ToBytes, bytesToBase64 } from '@core/codec/base64';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 describe('base64', () => {
   const withoutGlobals = (run: () => void) => {

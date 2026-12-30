@@ -18,7 +18,7 @@ import {
 import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/use-text-line-height';
 import { useTranslations } from '@presentation/i18n';
 import type { IngredientGroup } from '@domain/recipes/ingredients/ingredient-group';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useStableKeys } from '@presentation/app/create-recipe/hooks/use-stable-keys';
 import { GroupDeleteConfirm } from '@presentation/app/create-recipe/items/group-delete-confirm';
 

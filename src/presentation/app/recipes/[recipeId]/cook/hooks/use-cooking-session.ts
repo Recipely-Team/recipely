@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import { cookingSessionStore } from '@application/recipes/cooking/cooking-session-store';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Tells the rest of the app which recipe is being cooked and at which step, and follows a step

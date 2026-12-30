@@ -16,7 +16,7 @@ import { resolveTargetName } from '@presentation/base/hooks/assistant/args/resol
 import { SortKey } from '@presentation/app/recipes/model/sorting/sort-key';
 import type { UiFilters } from '@presentation/app/recipes/model/filtering/ui-filters';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** The feed capability the assistant borrows, named where it is consumed. */
 interface AssistantFeedActionsDeps {

@@ -1,5 +1,5 @@
 import { recordCrash } from '@infrastructure/firebase/crashlytics-service';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Enough of the message to recognise it in a report; not enough to be a payload. */
 const REPORTED_LENGTH = 300;

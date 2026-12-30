@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import type { DiaryDay } from '@domain/diary/day/diary-day';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 
 /**

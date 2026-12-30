@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import * as ImagePicker from 'expo-image-picker';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { MealParseInputType } from '@domain/diary/meal/meal-parse-input';
 import { MealParseInputKind } from '@domain/diary/meal/meal-parse-input-kind';
 import { MEDIA_UPLOAD_MAX_EDGE } from '@infrastructure/constants/media-upload';

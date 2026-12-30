@@ -23,7 +23,7 @@ import { fillPhotoPosition } from '@presentation/app/recipes/[recipeId]/model/ph
 import { reportReasonLabel } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/report-reason-label';
 import { ReportSheet } from '@presentation/app/recipes/[recipeId]/sheets/report/report-sheet';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface CookedPhotoViewerProps {
   recipeId: string;

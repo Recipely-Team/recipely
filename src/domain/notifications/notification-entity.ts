@@ -1,4 +1,4 @@
-import { Entity, fail, Numbers, ok, type Result } from 'shared-kernel';
+import { Entity, fail, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { NotificationEntityProps } from '@domain/notifications/notification-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { NotificationTargetKind } from '@domain/notifications/notification-target-kind';

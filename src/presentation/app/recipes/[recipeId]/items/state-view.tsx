@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { DetailSkeleton } from '@presentation/app/recipes/[recipeId]/items/detail-skeleton';
 import type Ionicons from '@expo/vector-icons/Ionicons';
-import { FailureCodes } from 'shared-kernel';
+import { FailureCodes } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import { ErrorState } from '@presentation/base/widgets/feedback/error-state';
 import {

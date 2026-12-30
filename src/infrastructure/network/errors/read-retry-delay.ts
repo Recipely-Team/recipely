@@ -1,4 +1,4 @@
-import { type Failure, Numbers } from 'shared-kernel';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { TimeoutFailure } from '@core/failure';
 import {
   READ_RETRIES,

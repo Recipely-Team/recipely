@@ -16,7 +16,7 @@ import { controlSizes, fontSizes, fontWeights, lineHeights, opacities, radii, sh
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { useTranslations } from '@presentation/i18n';
 import { useLocale } from '@presentation/i18n/use-locale';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * **"Daily AI limit reached"** — the free plan's cap, from any screen

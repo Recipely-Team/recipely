@@ -6,7 +6,7 @@ jest.mock('@presentation/base/hooks/household/use-share-household-invite', () =>
 
 import { fakeHouseholdRepository } from '@application/__fixtures__/fake-household-repository';
 import { householdStoreOf } from '@application/__fixtures__/household-store-of';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import { AssistantAction, type AssistantActionType } from '@domain/assistant/actions/assistant-action-type';

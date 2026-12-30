@@ -11,7 +11,7 @@ import { useTranslations } from '@presentation/i18n';
 import { ArtCard } from '@presentation/app/onboarding/items/art-card';
 import { OnboardingReveal } from '@presentation/app/onboarding/items/onboarding-reveal';
 import type { HeroProps } from '@presentation/app/onboarding/model/hero-props';
-import { Chars, Numbers, TimeUnits } from 'shared-kernel';
+import { Chars, Numbers, TimeUnits } from '@shared-kernel/core';
 
 const REPLY_DELAY_MS = 380;
 const STEP_DELAY_MS = 560;

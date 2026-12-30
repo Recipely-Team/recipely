@@ -9,7 +9,7 @@ import { AddCookedPhotoTile } from '@presentation/app/recipes/[recipeId]/items/c
 import { CookedPhotoTile } from '@presentation/app/recipes/[recipeId]/items/cooked-photos/cooked-photo-tile';
 import { gridTileWidth } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/grid-tile-width';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface CookedPhotosGridProps {
   photos: readonly CookedPhotoEntity[];

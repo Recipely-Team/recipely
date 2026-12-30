@@ -9,7 +9,7 @@ import { borderWidths, controlSizes, spacing } from '@presentation/base/theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { WEB_CONTENT_MAX_WIDTH } from '@presentation/base/responsive/breakpoints';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface FridgeFooterProps {
   state: FridgeFlowState;

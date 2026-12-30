@@ -5,7 +5,7 @@ import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { failureToastMessage } from '@presentation/base/errors/failure-lookups';
 import type { UseGuestGateResult } from '@presentation/base/hooks/auth/use-guest-gate-result';
 import { useCommentRemoval } from '@presentation/app/recipes/[recipeId]/hooks/comments/use-comment-removal';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /** Whose recipe page, and the sign-in gate commenting goes through. */
 interface RecipeCommentsArgs {

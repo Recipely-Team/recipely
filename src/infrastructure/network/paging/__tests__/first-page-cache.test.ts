@@ -1,4 +1,4 @@
-import { fail, type KeyValueStore, ok } from 'shared-kernel';
+import { fail, type KeyValueStore, ok } from '@shared-kernel/core';
 import { NetworkFailure, UnauthorizedFailure } from '@core/failure';
 import { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';
 import type { PageDto } from '@infrastructure/network/paging/page-dto';

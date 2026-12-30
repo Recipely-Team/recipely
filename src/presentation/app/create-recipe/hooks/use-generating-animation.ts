@@ -9,7 +9,7 @@ import {
 } from 'react-native-reanimated';
 import type { AnimatedStyle } from 'react-native-reanimated';
 import { AnimationConstants } from '@presentation/base/constants';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 import type { ViewStyle } from 'react-native';
 

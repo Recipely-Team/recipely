@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Dimensions, Keyboard, type KeyboardEvent } from 'react-native';
 import { isIos, isWeb } from '@infrastructure/constants/platform';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * How much of the screen the software keyboard is covering right now.

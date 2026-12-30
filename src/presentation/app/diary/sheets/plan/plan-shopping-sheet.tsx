@@ -16,7 +16,7 @@ import { failureContent } from '@presentation/base/errors/failure-lookups';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 import { fontSizes, fontWeights, mealPlanSizes, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanShoppingSheetProps {
   visible: boolean;

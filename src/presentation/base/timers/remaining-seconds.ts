@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { TimerTimeConstants } from '@presentation/base/timers/timer-time-constants';
 
 /** Whole seconds left until `endTimeMs`, never negative. */

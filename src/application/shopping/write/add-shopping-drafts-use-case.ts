@@ -1,4 +1,4 @@
-import { type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { ShoppingAddResult } from '@domain/shopping/items/shopping-add-result';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { ShoppingItemDraft } from '@domain/shopping/items/shopping-item-draft';

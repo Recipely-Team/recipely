@@ -1,4 +1,4 @@
-import { Numbers, type RequestMapper } from 'shared-kernel';
+import { Numbers, type RequestMapper } from '@shared-kernel/core';
 import type { FoodSearchGroupType } from '@domain/diary/foods/search/food-search-group';
 import type { FoodSearchQueryDto } from '@infrastructure/diary/foods/write/food-search-query-dto';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';

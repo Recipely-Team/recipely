@@ -2,7 +2,7 @@ import { FakeAuthRepository } from '@application/__fixtures__/fake-auth-reposito
 import { RequestRegistrationUseCase } from '@application/auth/registration/request-registration-use-case';
 import { ResendRegistrationCodeUseCase } from '@application/auth/registration/resend-registration-code-use-case';
 import { VerifyRegistrationUseCase } from '@application/auth/registration/verify-registration-use-case';
-import { fail, FailureCodes } from 'shared-kernel';
+import { fail, FailureCodes } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 
 /** Records the address each registration call hands the repository. */

@@ -1,4 +1,4 @@
-import { type Failure, ok, type Result } from 'shared-kernel';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { Page } from '@domain/common/page';
 import type { CollectionChoice } from '@domain/collections/collection-choice';
 import type { CollectionEntity } from '@domain/collections/collection-entity';

@@ -6,7 +6,7 @@ import { FridgeProgress } from '@presentation/app/fridge/model/flow/fridge-progr
 import { controlSizes, fontSizes, fontWeights, fridgeSizes, radii, spacing } from '@presentation/base/theme';
 import { WEB_CONTENT_MAX_WIDTH } from '@presentation/base/responsive/breakpoints';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface FridgeHeaderProps {
   /** Which of the three steps this screen counts as (1–3). */

@@ -14,7 +14,7 @@ import { subscribeToTick } from '@presentation/base/timers/timer-tick';
 import { triggeredAlarms } from '@presentation/base/timers/triggered-alarms';
 import { remainingSecondsUntil } from '@presentation/base/timers/remaining-seconds';
 import type * as NotificationsType from 'expo-notifications';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const Notifications = require('expo-notifications') as typeof NotificationsType;

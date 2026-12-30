@@ -5,7 +5,7 @@ import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';
 import type { RecentFoodType } from '@domain/diary/foods/search/recent-food';
 import type { MealCandidate } from '@domain/diary/meal/meal-candidate';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { SegmentedTabs } from '@presentation/base/widgets/diary/segmented-tabs';
 import { FoodSearchField } from '@presentation/base/widgets/diary/add-food/pick/food-search-field';
 import { SearchResultsBody } from '@presentation/base/widgets/diary/add-food/pick/search-results-body';

@@ -5,7 +5,7 @@ jest.mock('@presentation/app/diary/hooks/use-assistant-meal-log-action', () => (
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';

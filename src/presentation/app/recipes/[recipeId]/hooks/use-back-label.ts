@@ -1,7 +1,7 @@
 import { useRootNavigationState } from 'expo-router';
 import { useTranslations } from '@presentation/i18n';
 import { RoutePaths } from '@presentation/base/constants';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Label for the recipe detail's back link, named after where back actually goes.

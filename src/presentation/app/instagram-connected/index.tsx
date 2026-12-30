@@ -16,7 +16,7 @@ import { PageTitle } from '@presentation/base/widgets/head/page-title';
 import { RoutePaths } from '@presentation/base/constants';
 import { fontSizes, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Where Instagram's login sends the user back (backend #374 → returnTo).

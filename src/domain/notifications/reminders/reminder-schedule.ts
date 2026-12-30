@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import type { ReminderSlot } from '@domain/notifications/reminders/reminder-slot';
 
 /** Days of absence that earn a reminder; the gaps widen so a lapsed user is not nagged. */

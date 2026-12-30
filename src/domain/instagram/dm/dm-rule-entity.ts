@@ -1,4 +1,4 @@
-import { Entity, fail, Numbers, ok, type Result } from 'shared-kernel';
+import { Entity, fail, Numbers, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { DmRuleMedia } from '@domain/instagram/dm/dm-rule-media';

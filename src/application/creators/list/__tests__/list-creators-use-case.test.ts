@@ -1,4 +1,4 @@
-import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import type { UserProfileEntity } from '@domain/user-profile/user-profile-entity';
 import type { ViewedUserProfile } from '@domain/user-profile/viewed-user-profile';

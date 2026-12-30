@@ -1,7 +1,7 @@
 import { useState } from 'react';
 // eslint-disable-next-line no-restricted-imports -- the one place the native Pressable is wrapped
 import { Pressable as NativePressable, type GestureResponderEvent, type NativeSyntheticEvent, type PressableProps as NativePressableProps, type TargetedEvent, type ViewInstance } from 'react-native';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { useScreenElement } from '@presentation/base/hooks/assistant/screen/use-screen-element';
 import { textOfChildren } from '@presentation/base/hooks/assistant/screen/text-of-children';

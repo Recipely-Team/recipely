@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useStore } from 'zustand';
-import { Chars, type Failure } from 'shared-kernel';
+import { Chars, type Failure } from '@shared-kernel/core';
 import { RecipeNoteText } from '@domain/recipes/notes/recipe-note-text';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { useTheme } from '@presentation/base/theme/context/use-theme';

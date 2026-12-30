@@ -1,5 +1,5 @@
 import type { AssistantIntentTokenResponseDto } from '@infrastructure/assistant/token/dtos/assistant-intent-token-response-dto';
-import { Chars, Numbers } from 'shared-kernel';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { OsAssistantCredential } from '@domain/assistant/os/os-assistant-credential';
 
 /**

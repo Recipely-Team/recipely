@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { AppState, StyleSheet } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { hostMessage, parseGameMessage } from '@presentation/app/games/play/model/game-kit-message';
 import type { GameFrameProps } from '@presentation/app/games/play/body/game-frame-props';
 

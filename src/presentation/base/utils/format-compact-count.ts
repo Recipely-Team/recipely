@@ -1,4 +1,4 @@
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * A count as a profile header prints it: "12,4 B" in Turkish, "12.4K" in

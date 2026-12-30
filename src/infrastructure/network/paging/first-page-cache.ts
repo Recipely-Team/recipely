@@ -1,4 +1,4 @@
-import { type Failure, isRecord, type KeyValueStore, Numbers, ok, type Result } from 'shared-kernel';
+import { type Failure, isRecord, type KeyValueStore, Numbers, ok, type Result } from '@shared-kernel/core';
 import type { SessionEndCounterInterface } from '@infrastructure/storage/session-end-counter-interface';
 import type { PageDto } from '@infrastructure/network/paging/page-dto';
 import { isUnreachableFailure } from '@infrastructure/network/errors/is-unreachable-failure';

@@ -1,6 +1,6 @@
 import * as Crypto from 'expo-crypto';
 import { digestStringAsync, CryptoDigestAlgorithm } from 'expo-crypto';
-import { Chars, Radix } from 'shared-kernel';
+import { Chars, Radix } from '@shared-kernel/core';
 
 /** Pad character for a single-digit hex byte. */
 const HEX_PAD = Chars.zeroDigit;

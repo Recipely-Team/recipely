@@ -17,7 +17,7 @@ jest.mock('@presentation/app/shopping-list/items/shopping-item-row', () => ({
 }));
 
 import { act } from 'react-test-renderer';
-import { ok } from 'shared-kernel';
+import { ok } from '@shared-kernel/core';
 import { fakeShoppingRepository, shoppingItemOf, shoppingStoreOf } from '@application/shopping/__fixtures__/shopping-fixtures';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent } from '@presentation/base/test-support/render-component';

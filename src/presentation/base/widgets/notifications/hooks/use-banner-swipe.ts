@@ -2,7 +2,7 @@
 'use no memo';
 import { useState } from 'react';
 import { Animated, PanResponder, type PanResponderInstance } from 'react-native';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 import { useLatestRef } from '@presentation/base/hooks/lifecycle/use-latest-ref';
 import { bannerSwipeDismisses } from '@presentation/base/widgets/notifications/model/banner-swipe-decision';
 

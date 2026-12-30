@@ -1,4 +1,4 @@
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 import { StyleSheet, View } from 'react-native';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { HorizontalList } from '@presentation/base/widgets/lists/horizontal-list';

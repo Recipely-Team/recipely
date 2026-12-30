@@ -8,7 +8,7 @@ import {
   TIMER_COMPLETE,
   DISMISS_ALARM_ACTION,
 } from '@domain/notifications/timer-notification-keys';
-import { isString, TimeUnits } from 'shared-kernel';
+import { isString, TimeUnits } from '@shared-kernel/core';
 import { TIMER_WARNING } from '@domain/timers/timer-warning-keys';
 import { ENGAGEMENT_REMINDER } from '@domain/notifications/reminders/reminder-notification-keys';
 import { replaceScheduledReminders } from '@infrastructure/notifications/replace-scheduled-reminders';

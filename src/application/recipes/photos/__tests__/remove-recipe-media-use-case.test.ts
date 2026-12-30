@@ -2,7 +2,7 @@ import { RemoveRecipeMediaUseCase } from '@application/recipes/photos/remove-rec
 import type { RemoveRecipePhotoUseCase } from '@application/recipes/photos/remove-recipe-photo-use-case';
 import type { RemoveRecipeCoverUseCase } from '@application/recipes/photos/remove-recipe-cover-use-case';
 import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';
-import { fail, ok } from 'shared-kernel';
+import { fail, ok } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
 import { MediaType } from '@domain/recipes/media/media-type';
 

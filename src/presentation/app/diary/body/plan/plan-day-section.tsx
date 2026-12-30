@@ -12,7 +12,7 @@ import { formatPlanDay } from '@presentation/base/utils/meal-plan/format-plan-da
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { borderWidths, fontSizes, fontWeights, mealPlanSizes, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { Numbers } from 'shared-kernel';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanDaySectionProps {
   week: MealPlanWeek;

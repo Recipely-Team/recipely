@@ -3,7 +3,7 @@ import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-na
 import { ProvenanceMark, type ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
 import { BrandColors } from '@presentation/base/theme';
 import { RecipelyLogo } from '@presentation/base/widgets/brand/recipely-logo';
-import { Chars } from 'shared-kernel';
+import { Chars } from '@shared-kernel/core';
 
 export interface ProvenanceGlyphProps {
   mark: ProvenanceMarkType;

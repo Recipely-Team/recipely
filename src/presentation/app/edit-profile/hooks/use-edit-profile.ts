@@ -14,7 +14,7 @@ import {
   EditProfileSaveOutcome,
   type EditProfileSaveOutcomeType,
 } from '@presentation/app/edit-profile/model/edit-profile-save-outcome';
-import { Chars, isBlank } from 'shared-kernel';
+import { Chars, isBlank } from '@shared-kernel/core';
 import { useSignedInUser } from '@presentation/base/hooks/auth/use-signed-in-user';
 
 /**

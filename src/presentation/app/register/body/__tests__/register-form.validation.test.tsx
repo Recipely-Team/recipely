@@ -3,7 +3,7 @@
  * shows a taken email as such, and moves between fields with the keyboard's Next.
  */
 import { act, type ReactTestInstance } from 'react-test-renderer';
-import { fail } from 'shared-kernel';
+import { fail } from '@shared-kernel/core';
 import { ConflictFailure, NetworkFailure } from '@core/failure';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
