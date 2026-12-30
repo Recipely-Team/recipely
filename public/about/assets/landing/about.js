@@ -50,10 +50,10 @@ function applyLang(l,save){
   $$('[data-i18n-html]').forEach(e=>e.innerHTML=S[e.dataset.i18nHtml]);
   $$('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',S[e.dataset.i18nAria]));
   $$('[data-i18n-alt]').forEach(e=>e.alt=S[e.dataset.i18nAlt]);
-  $$('img[data-shot]').forEach(e=>e.src=`/about/assets/landing/${l}/${e.dataset.shot}.jpg?v=3`);
+  $$('img[data-shot]').forEach(e=>e.src=`/about/assets/landing/${l}/${e.dataset.shot}.jpg?v=4`);
   document.title=S['meta.title'];const md=$('meta[name="description"]');if(md)md.content=S['meta.desc'];
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
-  applyTheme();renderFaq();renderImpFrom();renderRf();renderPub();renderNu();renderCk();
+  applyTheme();renderFaq();renderImpFrom();renderRf();renderAl();renderNu();renderCk();
   play(cur,true);
 }
 $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang,true)));
@@ -63,7 +63,7 @@ const RP=$('#rp'),log=$('.rp-log',RP),cardsEl=$('.rp-cards',RP),qEl=$('.rp-q',RP
 const RECIPES=[{k:'biryani',img:'photo-biryani.jpg',c:'c.ind',d:'d.med',t:75,ch:1},{k:'pizza',img:'photo-pizza.jpg',c:'c.ita',d:'d.easy',t:35},{k:'bowl',img:'photo-bowl.jpg',c:'c.med',d:'d.easy',t:25,ch:1},{k:'chicken',img:'photo-chicken.jpg',c:'c.tur',d:'d.med',t:90,ch:1}];
 let run=0,cur=0,st={q:'',f:false};
 function renderList(){
-  cardsEl.innerHTML=RECIPES.map(r=>`<div class="rp-card" data-k="${r.k}"><div class="ph" style="background-image:url(/about/assets/landing/${r.img}?v=3)"><span class="d">${S[r.d]}</span><span class="c">${S[r.c]}</span></div><div class="bd"><b>${S['r.'+r.k]}</b><span>${r.t} ${S['scr.min']}</span></div></div>`).join('');
+  cardsEl.innerHTML=RECIPES.map(r=>`<div class="rp-card" data-k="${r.k}"><div class="ph" style="background-image:url(/about/assets/landing/${r.img}?v=4)"><span class="d">${S[r.d]}</span><span class="c">${S[r.c]}</span></div><div class="bd"><b>${S['r.'+r.k]}</b><span>${r.t} ${S['scr.min']}</span></div></div>`).join('');
   applyList();
 }
 function applyList(){
@@ -76,7 +76,7 @@ function setSt(s){RP.dataset.st=s;$('.rp-stt',RP).textContent=S['a.'+s]}
 function msg(kind,text){const d=document.createElement('div');d.className='rp-m '+kind;d.textContent=text;log.appendChild(d);return d}
 function act(label,detail){const d=document.createElement('div');d.className='rp-a';d.innerHTML=ico('i-spark')+`<span>${S[label]}</span>`+(detail?`<em>· ${detail}</em>`:'');log.appendChild(d)}
 function recipeView(){
-  $('[data-v="recipe"]',RP).innerHTML=`<div class="rp-hero" style="background-image:url(/about/assets/landing/photo-pizza.jpg?v=3)"></div><div class="rp-h">${S['r.pizza']}</div><div class="rp-meta"><span>${S['c.ita']}</span><span>${S['d.easy']}</span><span>35 ${S['scr.min']}</span><span class="sv">${S['scr.saved']}</span></div><div class="rp-lab">${S['scr.ingredients']} · ${fmt(S['scr.serves'],{n:4})}</div><ul class="rp-ing">${S['pizza.ing'].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  $('[data-v="recipe"]',RP).innerHTML=`<div class="rp-hero" style="background-image:url(/about/assets/landing/photo-pizza.jpg?v=4)"></div><div class="rp-h">${S['r.pizza']}</div><div class="rp-meta"><span>${S['c.ita']}</span><span>${S['d.easy']}</span><span>35 ${S['scr.min']}</span><span class="sv">${S['scr.saved']}</span></div><div class="rp-lab">${S['scr.ingredients']} · ${fmt(S['scr.serves'],{n:4})}</div><ul class="rp-ing">${S['pizza.ing'].map(x=>`<li>${x}</li>`).join('')}</ul>`;
 }
 function draftView(){
   $('[data-v="draft"]',RP).innerHTML=`<div class="rp-dhead"><b>${S['scr.create']}</b><span class="rp-badge">${S['scr.draft']}</span></div><div class="rp-field"><small>${S['scr.name']}</small><div class="rp-dn"></div></div><div class="rp-lab">${S['scr.ingredients']}</div><ul class="rp-ing rp-di"></ul>`;
@@ -119,7 +119,7 @@ function renderImpFrom(){
   impGo.textContent=S[impState==='done'?'imp.again':'imp.btn'];
   if(impState!=='done'){impOut.innerHTML='';return}
   const s=SRC[impSrc],from=impSrc==='web'?fmt(S['imp.from.web'],{host:esc(impHost)}):S['imp.from.'+impSrc];
-  impOut.innerHTML=`<div class="imp-res"><div class="ph" role="img" aria-label="${S['alt.bowl']}" style="background-image:url(/about/assets/landing/photo-bowl.jpg?v=3)"><span>${ico('i-lock')}${S['imp.private']}</span></div><div class="bd"><h3>${S['imp.recipe']}</h3><div class="tags"><span>${S['c.med']}</span><span>${S['d.easy']}</span><span>30 ${S['scr.min']}</span><span>${S['imp.ing']}</span></div><div class="prov"><i style="background:${s.bg}">${ico(s.ico)}</i><span>${from}</span><span class="o">${S['imp.orig']}${ico('i-ext')}</span></div></div></div>`;
+  impOut.innerHTML=`<div class="imp-res"><div class="ph" role="img" aria-label="${S['alt.bowl']}" style="background-image:url(/about/assets/landing/photo-bowl.jpg?v=4)"><span>${ico('i-lock')}${S['imp.private']}</span></div><div class="bd"><h3>${S['imp.recipe']}</h3><div class="tags"><span>${S['c.med']}</span><span>${S['d.easy']}</span><span>30 ${S['scr.min']}</span><span>${S['imp.ing']}</span></div><div class="prov"><i style="background:${s.bg}">${ico(s.ico)}</i><span>${from}</span><span class="o">${S['imp.orig']}${ico('i-ext')}</span></div></div></div>`;
 }
 $$('.src-b',imp).forEach(b=>b.addEventListener('click',()=>{$$('.src-b',imp).forEach(x=>x.setAttribute('aria-pressed',x===b));impUrl.value=SRC[b.dataset.src].url;resetImp()}));
 impUrl.addEventListener('input',()=>{$$('.src-b',imp).forEach(x=>x.setAttribute('aria-pressed',detect(impUrl.value)===x.dataset.src));if(impState==='done')resetImp()});
@@ -170,26 +170,27 @@ rf.addEventListener('click',e=>{
 });
 $('#rfReset').addEventListener('click',()=>{rfS={veg:0,six:0,pan:0};rfP=null;rfFlash=[];renderRf()});
 
-/* ── publish mini-demo ── */
-let published=false;
-function renderPub(){
-  const tx=$('#pub .tx');
-  tx.innerHTML=`<b>${S['r.pizza']}</b><span class="pill ${published?'pb':'pv'}">${ico(published?'i-check':'i-lock')}<span>${S[published?'cb.published':'cb.private']}</span></span><small>${S[published?'cb.live':'cb.only']}</small>`;
-  const b=$('#pubBtn');b.textContent=S[published?'cb.reset':'cb.publish'];b.className='btn btn-sm '+(published?'btn-g':'btn-p');
+/* ── allergies: the app's own findings and swaps for this recipe (src/domain/diet) ── */
+const AL={milk:1,gluten:0,celery:0},al=$('#al');
+function renderAl(){
+  const on=Object.keys(AL).filter(k=>AL[k]),hits=S['al.items'].filter(x=>x.k&&AL[x.k]);
+  $$('[data-al]',al).forEach(b=>b.setAttribute('aria-pressed',!!AL[b.dataset.al]));
+  const w=$('.al-w',al);w.className='al-w'+(on.length?'':' ok');
+  w.innerHTML=on.length?`<h4>${fmt(S['al.you'],{x:on.map(k=>S['al.'+k].toLocaleLowerCase(lang)).join(', ')})}</h4>`+hits.map(x=>`<p><b>${x.q} ${x.n} (${S['al.'+x.k].toLocaleLowerCase(lang)})</b>${S['al.tryy']} ${x.s}</p>`).join(''):`<p>${S['al.none']}</p>`;
+  $('.al-l',al).innerHTML=S['al.items'].map(x=>`<li class="${x.k&&AL[x.k]?'hit':''}"><span><b>${x.q}</b>${x.n}</span></li>`).join('');
 }
-$('#pubBtn').addEventListener('click',()=>{published=!published;renderPub()});
+al.addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(b){AL[b.dataset.al]=AL[b.dataset.al]?0:1;renderAl()}});
 
 /* ── nutrition ── */
-const NU={en:{g:{kcal:143,m:[[6.7,13],[18,7],[4.8,7],[1,3]]},s:{kcal:300,m:[[14.1,28],[37.8,14],[10.1,14],[2.1,7]]}},
-          tr:{g:{kcal:72,m:[[4,8],[10,4],[2,3],[2.8,10]]},s:{kcal:180,m:[[10,20],[26,9],[5,7],[7,23]]}}};
+const NU={g:{kcal:123,m:[[4.9,10],[10.1,4],[7.1,9],[1.4,5]]},s:{kcal:518,m:[[20.6,41],[42.7,16],[29.8,38],[6,21]]}};
 const MC=['var(--primary)','#F59E0B','#EF4444','#10B981'],MK=['nu.p','nu.c','nu.f','nu.fi'];
-let basis='g';
+let basis='s';
 function renderNu(){
-  const d=NU[lang][basis],nu=$('#nu');
+  const d=NU[basis],nu=$('#nu');
   $('.nu-kcal',nu).textContent=d.kcal;
   $('.nu-per',nu).textContent=S[basis==='g'?'nu.per100':'nu.perServ'];
   $('.nu-line',nu).textContent=S[basis==='g'?'nu.line100':'nu.lineServ'];
-  $('.ring',nu).style.setProperty('--p',Math.min(1,d.kcal/2000*4).toFixed(3));
+  $('.ring',nu).style.setProperty('--p',Math.min(1,d.kcal/2000).toFixed(3));
   $('.macros',nu).innerHTML=d.m.map(([v,dv],i)=>`<div class="mac" style="--mc:${MC[i]}"><b>${num(v)}<i>g</i></b><span>${S[MK[i]]}</span><u><s style="width:${Math.min(100,dv*2.5)}%"></s></u><small>${fmt(S['nu.dv'],{n:dv})}</small></div>`).join('');
   $$('.nseg button',nu).forEach(b=>{const on=b.dataset.basis===basis;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
 }
@@ -198,7 +199,7 @@ seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){basis=
 seg.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();basis=basis==='g'?'s':'g';renderNu();$(`[data-basis="${basis}"]`,seg).focus()}});
 
 /* ── cooking + timers ── */
-const DUR=[60,480,720,1200],T={},ck=$('#ck');let step=0,notifT=0;
+const DUR=[1200,0,300,1200,0,0,1500],T={},ck=$('#ck');let step=2,notifT=0;
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function chipHtml(i){const t=T[i],now=Date.now();
   if(t&&t.done)return{c:'tchip fin',h:ico('i-check')+S['ck.done']};
@@ -209,6 +210,7 @@ function renderCk(){
   $('.ck-of',ck).textContent=fmt(S['ck.stepOf'],{n:step+1,m:n});
   $('.ck-pr s',ck).style.width=((step+1)/n*100)+'%';
   $('.ck-n',ck).textContent=step+1;$('.ck-t',ck).textContent=S['ck.steps'][step];
+  const am=S['ck.am'][step];$('.ck-am',ck).hidden=!am.length;$('.ck-am ul',ck).innerHTML=am.map(([q,n])=>`<li><b>${q}</b>${n}</li>`).join('');$('.tchip',ck).hidden=!DUR[step];
   $('#ckBack').disabled=step===0;$('#ckNext').disabled=step===n-1;
   tickCk();
 }

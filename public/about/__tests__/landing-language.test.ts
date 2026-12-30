@@ -121,3 +121,28 @@ describe('landing page first-load language', () => {
     expect(shots.every((src) => src?.startsWith('/about/assets/landing/tr/'))).toBe(true);
   });
 });
+
+describe('landing page allergy demo', () => {
+  beforeEach(() => jest.useFakeTimers());
+
+  afterEach(() => {
+    jest.clearAllTimers();
+    jest.useRealTimers();
+  });
+
+  it('points out only what the visitor avoids, and nothing once every choice is off', () => {
+    runLanding(['en-US']);
+    const warning = (): string => document.querySelector('.al-w')?.textContent ?? '';
+    const toggle = (key: string): void => document.querySelector<HTMLButtonElement>(`[data-al="${key}"]`)?.click();
+
+    expect(warning()).toContain('50 g butter (milk)');
+    expect(warning()).not.toContain('flour');
+
+    toggle('gluten');
+    expect(warning()).toContain('rice flour');
+
+    toggle('milk');
+    toggle('gluten');
+    expect(warning()).toBe('Pick something you avoid to see it pointed out here.');
+  });
+});
