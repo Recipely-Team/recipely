@@ -13,7 +13,7 @@ describe('SkeletonLoader on the web', () => {
     const { root } = renderComponent(<SkeletonLoader width="100%" height={24} />);
 
     expect(blockOf(root)).toMatchObject({ width: '100%', height: 24, borderRadius: radii.md });
-    expect(String(blockOf(root)['background'])).toContain('linear-gradient');
+    expect(String(blockOf(root)['backgroundImage'])).toContain('linear-gradient');
   });
 
   it('lets a caller round it differently and add its own style', () => {

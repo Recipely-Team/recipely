@@ -107,6 +107,7 @@ export const WebRecipeCard = ({
             <RecipeImage
               uri={recipe.image}
               focus={recipe.imageFocus}
+              hasLoadingShimmer
               style={styles.image}
               accessibilityLabel={recipe.name}
               placeholderLabel={t.recipes.noPhoto}

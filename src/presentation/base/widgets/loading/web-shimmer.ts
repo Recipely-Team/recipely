@@ -14,7 +14,10 @@ const KEYFRAMES = `@keyframes ${KEYFRAMES_ID}{0%{background-position:200% 0}100%
  *   / `keyframesCss`), so a prerendered skeleton moves before the bundle runs.
  * - **`ensureKeyframes`** finds that tag and does nothing; it injects one only
  *   where the shell did not (dev server pages); a no-op outside a browser.
- * - **`style`** is the gradient sweep for one placeholder block.
+ * - **`style`** is the gradient sweep for one placeholder block. It names the
+ *   gradient `backgroundImage`, never the `background` shorthand (the return type
+ *   refuses it): a theme change rewrites only what changed, and the shorthand
+ *   resets `backgroundSize`, which froze the sweep for every non-default theme.
  */
 export const WebShimmer = {
   keyframesId: KEYFRAMES_ID,
@@ -27,8 +30,8 @@ export const WebShimmer = {
     style.textContent = KEYFRAMES;
     document.head.appendChild(style);
   },
-  style: (base: string, highlight: string): CSSProperties => ({
-    background: `linear-gradient(90deg, ${base} 25%, ${highlight} 50%, ${base} 75%)`,
+  style: (base: string, highlight: string): Omit<CSSProperties, 'background'> => ({
+    backgroundImage: `linear-gradient(90deg, ${base} 25%, ${highlight} 50%, ${base} 75%)`,
     backgroundSize: '200% 100%',
     animation: `${KEYFRAMES_ID} ${String(durations.shimmer / TimeConstants.millisecondsPerSecond)}s linear infinite`,
   }),
