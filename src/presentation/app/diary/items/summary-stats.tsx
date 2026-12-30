@@ -5,7 +5,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { diarySizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface SummaryStatsProps {
   day: DiaryDay;
@@ -18,7 +18,7 @@ export const SummaryStats = ({ day }: SummaryStatsProps): React.JSX.Element => {
   const locale = useLocale();
   const strings = t.diary;
   const kcal = t.nutrition.kcal;
-  const isOver = day.overCalories > ValueConstants.zero;
+  const isOver = day.overCalories > Numbers.zero;
   const line = (label: string, value: number, isStrong: boolean): React.JSX.Element => (
     <View style={styles.line} accessible>
       <SizedText size={isStrong ? fontSizes.caption : fontSizes.small} weight={isStrong ? fontWeights.bold : undefined} muted={!isStrong}>
@@ -40,7 +40,7 @@ export const SummaryStats = ({ day }: SummaryStatsProps): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  column: { flex: ValueConstants.one, minWidth: diarySizes.summaryStatsMinWidth, gap: spacing.xs2 },
+  column: { flex: Numbers.one, minWidth: diarySizes.summaryStatsMinWidth, gap: spacing.xs2 },
   line: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: spacing.sm },
   divider: { height: StyleSheet.hairlineWidth },
 });

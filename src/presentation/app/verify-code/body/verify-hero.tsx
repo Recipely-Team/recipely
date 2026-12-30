@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, avatarSizes, mediaSizes, layoutSizes, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface VerifyHeroProps {
   isLandscapeShell: boolean;
@@ -31,7 +31,7 @@ export const VerifyHero = ({ isLandscapeShell, email, isLinkMode }: VerifyHeroPr
         <ThemedText variant="body" style={[styles.heroSubtitle, { color: colors.onOverlay }]}>
           {t.verify.subtitle}
         </ThemedText>
-        {email.length > ValueConstants.zero ? (
+        {email.length > Numbers.zero ? (
           <ThemedText variant="body" style={[styles.heroEmail, { color: colors.onOverlay }]}>
             {email}
           </ThemedText>

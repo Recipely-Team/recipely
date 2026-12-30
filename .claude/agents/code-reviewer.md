@@ -73,7 +73,7 @@ skills carry the regression discipline (`bug-fix`) and which `docs/architecture.
 
 7d. **Ports & aggregates (CLAUDE.md §17, §20) — BLOCKING.** Any NEW direct `@infrastructure` import
    outside the sanctioned exceptions — a port interface + DI is the only path; proposing a `KNOWN_DEBT`
-   entry is not an alternative. Any new `extends BaseEntity` class without a corresponding row in the
+   entry is not an alternative. Any new `extends Entity` class without a corresponding row in the
    Aggregates table in `docs/architecture.md`; cross-aggregate object references (must be by id).
 
 8. **Tests.** Flag tests that mock the thing under test, snapshot tests for logic, or `try/catch` in test bodies.

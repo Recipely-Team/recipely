@@ -1,6 +1,6 @@
 import { RoutePaths } from '@presentation/base/constants';
-import { isString } from '@core/guards/type-guards';
-import { CharConstants, RegexConstants, ValueConstants } from '@core/constants';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
+import { AppPatterns } from '@core/constants';
 
 /**
  * Resolves the post-login redirect target from the `redirect` search param.
@@ -17,10 +17,10 @@ import { CharConstants, RegexConstants, ValueConstants } from '@core/constants';
 export const resolveRedirect = (redirect: string | string[] | undefined): string => {
   if (
     isString(redirect) &&
-    redirect.startsWith(CharConstants.slash) &&
+    redirect.startsWith(Chars.slash) &&
     !redirect.startsWith('//') &&
-    !RegexConstants.unsafeRedirectChar.test(redirect) &&
-    !RegexConstants.encodedSlash.test(redirect.split(RegexConstants.queryOrFragmentStart, ValueConstants.one)[ValueConstants.zero] ?? CharConstants.empty) &&
+    !AppPatterns.unsafeRedirectChar.test(redirect) &&
+    !AppPatterns.encodedSlash.test(redirect.split(AppPatterns.queryOrFragmentStart, Numbers.one)[Numbers.zero] ?? Chars.empty) &&
     redirect !== RoutePaths.login &&
     !redirect.startsWith(`${RoutePaths.login}?`)
   ) {

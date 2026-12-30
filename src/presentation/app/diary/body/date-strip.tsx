@@ -10,7 +10,7 @@ import { DayCell } from '@presentation/app/diary/items/day-cell';
 import { formatLongDate } from '@presentation/app/diary/model/format-long-date';
 import { useHorizontalSwipe } from '@presentation/base/hooks/interaction/use-horizontal-swipe';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 import type { DayLook } from '@presentation/app/diary/model/day-look';
 
@@ -40,7 +40,7 @@ export const DateStrip = ({ selected, today, canPageNext, dayLook, onSelect, onP
   return (
     <View style={styles.stack}>
       <View style={styles.header}>
-        <SizedText size={fontSizes.body} weight={fontWeights.bold} style={styles.date} numberOfLines={ValueConstants.two}>
+        <SizedText size={fontSizes.body} weight={fontWeights.bold} style={styles.date} numberOfLines={Numbers.two}>
           {formatLongDate(selected, locale)}
         </SizedText>
         {isToday ? (
@@ -60,11 +60,11 @@ export const DateStrip = ({ selected, today, canPageNext, dayLook, onSelect, onP
             </SizedText>
           </Pressable>
         )}
-        <RoundIconButton icon="chevron-back" accessibilityLabel={strings.previousWeek} onPress={() => onPage(ValueConstants.minusOne)} size={controlSizes.iconBtn} />
+        <RoundIconButton icon="chevron-back" accessibilityLabel={strings.previousWeek} onPress={() => onPage(Numbers.minusOne)} size={controlSizes.iconBtn} />
         <RoundIconButton
           icon="chevron-forward"
           accessibilityLabel={strings.nextWeek}
-          onPress={() => onPage(ValueConstants.one)}
+          onPress={() => onPage(Numbers.one)}
           size={controlSizes.iconBtn}
           disabled={!canPageNext}
         />
@@ -93,7 +93,7 @@ export const DateStrip = ({ selected, today, canPageNext, dayLook, onSelect, onP
 const styles = StyleSheet.create({
   stack: { gap: spacing.md },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  date: { flex: ValueConstants.one },
+  date: { flex: Numbers.one },
   todayPill: {
     minHeight: diarySizes.todayPill,
     paddingHorizontal: spacing.sm2,

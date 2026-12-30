@@ -1,11 +1,10 @@
+import { type Mapper, Numbers } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
-import type { Mapper } from '@core/mapper/mapper';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { RecipeDto } from '@infrastructure/recipes/dtos/recipe-dto';
 import type { RecipeListItemDto } from '@infrastructure/recipes/dtos/recipe-list-item-dto';
-import { ValueConstants } from '@core/constants';
 import { MediaType } from '@domain/recipes/media/media-type';
 import { toRecipeOrigin } from '@domain/recipes/provenance/to-recipe-origin';
 import { toSourcePlatform } from '@domain/recipes/provenance/to-source-platform';
@@ -63,9 +62,9 @@ const withSources = (
 export const toRecipe: Mapper<RecipeDto, RecipeEntity, ValidationFailure> = (dto) => {
   const imageFocus = toFocalPoint(dto.imageFocus);
   const media: MediaItem[] =
-    dto.media && dto.media.length > ValueConstants.zero
+    dto.media && dto.media.length > Numbers.zero
       ? dto.media.map((m) => ({ id: m.id, type: m.type, url: m.url, ...withFocus(toFocalPoint(m.focus)) }))
-      : dto.image.trim().length > ValueConstants.zero
+      : dto.image.trim().length > Numbers.zero
         ? [{ type: MediaType.Image, url: dto.image, ...withFocus(imageFocus) }]
         : [];
 
@@ -80,7 +79,7 @@ export const toRecipe: Mapper<RecipeDto, RecipeEntity, ValidationFailure> = (dto
     prepTimeMinutes: dto.prepTimeMinutes,
     cookTimeMinutes: dto.cookTimeMinutes,
     servings: dto.servings ?? RecipeLimits.servingsMin,
-    caloriesPerServing: dto.caloriesPerServing ?? ValueConstants.zero,
+    caloriesPerServing: dto.caloriesPerServing ?? Numbers.zero,
     nutrition: dto.nutrition,
     image: dto.image,
     ...(imageFocus !== undefined ? { imageFocus } : {}),
@@ -93,8 +92,8 @@ export const toRecipe: Mapper<RecipeDto, RecipeEntity, ValidationFailure> = (dto
     ...(dto.stepIngredients?.length === dto.instructions.length ? { stepIngredients: dto.stepIngredients } : {}),
     ...toIngredientContents(dto.contents),
     ownerId: dto.ownerId,
-    likeCount: dto.likeCount ?? ValueConstants.zero,
-    viewCount: dto.viewCount ?? ValueConstants.zero,
+    likeCount: dto.likeCount ?? Numbers.zero,
+    viewCount: dto.viewCount ?? Numbers.zero,
     origin: toRecipeOrigin(dto.origin),
     sourcePlatform: toSourcePlatform(dto.sourcePlatform),
     // Older servers omit aiWritten: derive it from origin.
@@ -104,7 +103,7 @@ export const toRecipe: Mapper<RecipeDto, RecipeEntity, ValidationFailure> = (dto
     isPublished: isPublishedOf(dto.isPublished, dto.moderationStatus),
     moderationStatus: dto.moderationStatus,
     ...optionalBlockers(dto.publishBlockers),
-    commentCount: dto.commentCount ?? ValueConstants.zero,
+    commentCount: dto.commentCount ?? Numbers.zero,
   });
 };
 
@@ -129,15 +128,15 @@ export const toRecipeSummary: Mapper<RecipeListItemDto, RecipeSummaryEntity, Val
     rating: dto.rating,
     isPublished: isPublishedOf(dto.isPublished, dto.moderationStatus),
     moderationStatus: dto.moderationStatus,
-    likeCount: dto.likeCount ?? ValueConstants.zero,
+    likeCount: dto.likeCount ?? Numbers.zero,
     likedByMe: dto.likedByMe ?? false,
-    commentCount: dto.commentCount ?? ValueConstants.zero,
-    viewCount: dto.viewCount ?? ValueConstants.zero,
+    commentCount: dto.commentCount ?? Numbers.zero,
+    viewCount: dto.viewCount ?? Numbers.zero,
     // No origin from an older row reads as User.
     origin: toRecipeOrigin(dto.origin),
     sourcePlatform: toSourcePlatform(dto.sourcePlatform),
     aiWritten: dto.aiWritten ?? dto.origin !== RecipeOrigin.User,
-    photoCount: dto.mediaCount ?? ValueConstants.zero,
-    caloriesPerServing: dto.caloriesPerServing ?? ValueConstants.zero,
+    photoCount: dto.mediaCount ?? Numbers.zero,
+    caloriesPerServing: dto.caloriesPerServing ?? Numbers.zero,
   });
 };

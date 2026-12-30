@@ -3,7 +3,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { CreatorPlatform } from '@domain/creators/creator-platform';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { InstagramConnection } from '@domain/instagram/connect/instagram-connection';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -41,13 +41,13 @@ export const InstagramConnectedRow = (props: InstagramConnectedRowProps): React.
   const success = useSeveritySurfaces()[SeverityType.Success];
   const locale = useLocale();
   const copy = t.instagram;
-  const expiry = connection.tokenExpiresAt?.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }) ?? CharConstants.emDash;
+  const expiry = connection.tokenExpiresAt?.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }) ?? Chars.emDash;
   return (
     <View role="status" accessibilityLiveRegion="polite" style={styles.row}>
       <View style={styles.head}>
         <CreatorPlatformMark platform={CreatorPlatform.Instagram} size={creatorMarkGeometry.row} />
         <View style={styles.names}>
-          <SizedText size={fontSizes.body} weight={fontWeights.bold} numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.body} weight={fontWeights.bold} numberOfLines={Numbers.one}>
             {connection.displayHandle}
           </SizedText>
           <View style={styles.verified}>
@@ -82,7 +82,7 @@ export const InstagramConnectedRow = (props: InstagramConnectedRowProps): React.
             <SizedText size={fontSizes.medium} weight={fontWeights.bold}>
               {copy.automations}
             </SizedText>
-            <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+            <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
               {copy.automationsSub}
             </SizedText>
           </View>
@@ -97,7 +97,7 @@ export const InstagramConnectedRow = (props: InstagramConnectedRowProps): React.
 const styles = StyleSheet.create({
   row: { padding: spacing.lg, gap: spacing.md },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  names: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  names: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
   verified: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   pill: {
     minHeight: AutomationMetrics.statusPill,

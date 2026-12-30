@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import * as ImagePicker from 'expo-image-picker';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { MealParseInputType } from '@domain/diary/meal/meal-parse-input';
 import { MealParseInputKind } from '@domain/diary/meal/meal-parse-input-kind';
 import { MEDIA_UPLOAD_MAX_EDGE } from '@infrastructure/constants/media-upload';
@@ -33,7 +33,7 @@ export const useMealPhotoPick = (locale: string): ((note: string | null) => Prom
     const perm = isCamera ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) return { photo: null, denied: true };
     const result = isCamera ? await ImagePicker.launchCameraAsync(PICKER_OPTIONS) : await ImagePicker.launchImageLibraryAsync(PICKER_OPTIONS);
-    const asset = result.canceled ? undefined : result.assets[ValueConstants.zero];
+    const asset = result.canceled ? undefined : result.assets[Numbers.zero];
     if (asset === undefined) return { photo: null, denied: false };
     const uri = await shrinkForUpload({ uri: asset.uri, width: asset.width, height: asset.height }, MEDIA_UPLOAD_MAX_EDGE);
     const { fileName, mimeType } = uploadFileMeta(uri, MEAL_FILE_PREFIX, String(Date.now()));

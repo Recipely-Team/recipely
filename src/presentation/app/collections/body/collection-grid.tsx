@@ -1,7 +1,6 @@
 import { RefreshControl, ScrollView, StyleSheet } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
-import { ValueConstants } from '@core/constants';
-import type { Failure } from '@core/failure';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { ListConstants } from '@presentation/base/constants';
 import { failureContent, failureIcon, failureSeverity } from '@presentation/base/errors/failure-lookups';
@@ -42,7 +41,7 @@ export const CollectionGrid = (props: CollectionGridProps): React.JSX.Element =>
   const refreshControl = <RefreshControl refreshing={false} onRefresh={props.onRefresh} tintColor={colors.textMuted} colors={[colors.primary]} />;
 
   // A failed header read shows here too, with Retry, so a dropped connection never reads as "gone".
-  if (loadFailure !== null && recipes.length === ValueConstants.zero) {
+  if (loadFailure !== null && recipes.length === Numbers.zero) {
     const content = failureContent(t, loadFailure);
     return (
       <ErrorState
@@ -55,7 +54,7 @@ export const CollectionGrid = (props: CollectionGridProps): React.JSX.Element =>
       />
     );
   }
-  if (recipes.length === ValueConstants.zero) {
+  if (recipes.length === Numbers.zero) {
     return (
       <ScrollView {...props.scrollable} style={styles.list} contentContainerStyle={styles.grow} refreshControl={refreshControl}>
         {isLoadingFirst ? <FeedFooter isLoadingMore failure={null} onRetry={props.onRefresh} /> : (props.noMatches ?? <CollectionEmpty onBrowse={props.onBrowse} />)}
@@ -81,8 +80,8 @@ export const CollectionGrid = (props: CollectionGridProps): React.JSX.Element =>
 };
 
 const styles = StyleSheet.create({
-  list: { flex: ValueConstants.one },
-  grow: { flexGrow: ValueConstants.one },
+  list: { flex: Numbers.one },
+  grow: { flexGrow: Numbers.one },
   // Cells pad `sm` all round; this brings the outer edge to `lg`.
   content: { paddingHorizontal: spacing.sm, paddingBottom: spacing.xxl },
 });

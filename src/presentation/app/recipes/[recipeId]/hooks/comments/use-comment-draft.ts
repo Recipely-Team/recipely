@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
-import { CharConstants } from '@core/constants';
-import { isBlank } from '@core/guards/type-guards';
+import { Chars, isBlank } from '@shared-kernel/core';
 import type { UseCommentDraftResult } from '@presentation/app/recipes/[recipeId]/model/comments/use-comment-draft-result';
 
 /**
@@ -16,9 +15,9 @@ import type { UseCommentDraftResult } from '@presentation/app/recipes/[recipeId]
 export const useCommentDraft = (
   onAddComment: (text: string, onPosted: () => void) => void,
 ): UseCommentDraftResult => {
-  const [draft, setDraft] = useState(CharConstants.empty);
+  const [draft, setDraft] = useState(Chars.empty);
   const onSubmit = useCallback(
-    () => onAddComment(draft, () => setDraft(CharConstants.empty)),
+    () => onAddComment(draft, () => setDraft(Chars.empty)),
     [onAddComment, draft],
   );
   return { draft, onChangeDraft: setDraft, isEmpty: isBlank(draft), onSubmit };

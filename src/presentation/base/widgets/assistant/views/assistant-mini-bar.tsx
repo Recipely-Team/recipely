@@ -13,7 +13,7 @@ import { assistantStatusLabel } from '@presentation/base/widgets/assistant/assis
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontWeights, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 
 export interface AssistantMiniBarProps {
@@ -141,8 +141,8 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
     alignItems: 'center',
     justifyContent: 'center',
-    flexShrink: ValueConstants.zero,
+    flexShrink: Numbers.zero,
   },
-  status: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  status: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
   statusLabel: { fontWeight: fontWeights.bold },
 });

@@ -1,14 +1,11 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
 import { toPage } from '@infrastructure/network/paging/to-page';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 import { CommentEntity } from '@domain/comments/comment-entity';
 import type { CommentRepositoryInterface } from '@domain/comments/comment-repository-interface';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { CommentDto } from '@infrastructure/comments/dtos/comment-dto';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
-import { ValueConstants } from '@core/constants';
 import type { CommentReportReasonType } from '@domain/comments/comment-report-reason';
 import type { ReportCommentRequestDto } from '@infrastructure/comments/dtos/report-comment-request-dto';
 import type { AddCommentRequestDto } from '@infrastructure/comments/dtos/add-comment-request-dto';
@@ -87,6 +84,6 @@ function mapDtoToComment(dto: CommentDto): Result<CommentEntity, Failure> {
     createdAt: new Date(dto.createdAt),
     authorDisplayName: dto.authorDisplayName,
     authorPhotoUrl: dto.authorPhotoUrl,
-    likeCount: dto.likeCount ?? ValueConstants.zero,
+    likeCount: dto.likeCount ?? Numbers.zero,
   });
 }

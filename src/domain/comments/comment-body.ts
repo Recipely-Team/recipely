@@ -1,7 +1,5 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { mapResult } from '@core/result/result-helpers';
+import { mapResult, type Result, ValueObject } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
 import { RequiredText } from '@domain/common/required-text';
 
@@ -14,7 +12,7 @@ const BODY_FIELD = 'body';
  * - **Validated before the request:** `AddCommentUseCase` builds one, so a blank body
  *   fails locally with the same `ValidationFailure` `CommentEntity.create` would raise.
  */
-export class CommentBody extends BaseValueObject<string> {
+export class CommentBody extends ValueObject<string> {
   private constructor(value: string) {
     super(value);
   }

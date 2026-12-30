@@ -1,13 +1,13 @@
 import { G } from 'react-native-svg';
 import Animated, { useAnimatedProps } from 'react-native-reanimated';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { sampleTrack } from '@presentation/base/widgets/chef/motion/sample-track-animation';
 import { toMatrix } from '@presentation/base/widgets/chef/motion/matrix-animation';
 import { restPose } from '@presentation/base/widgets/chef/motion/rest-pose-animation';
 import type { ChefMotionGroupProps } from '@presentation/base/widgets/chef/render/chef-motion-group-props';
 
 const AnimatedG = Animated.createAnimatedComponent(G);
-const ORIGIN_ZERO = [ValueConstants.zero, ValueConstants.zero] as const;
+const ORIGIN_ZERO = [Numbers.zero, Numbers.zero] as const;
 
 /**
  * A group of the chef that follows one animation track (iOS and Android).

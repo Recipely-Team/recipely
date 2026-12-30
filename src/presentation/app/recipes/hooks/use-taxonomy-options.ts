@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { CUISINE_KEY_VALUES } from '@domain/recipes/taxonomy/cuisine-key';
 import { RECIPE_CATEGORY_VALUES } from '@domain/recipes/taxonomy/recipe-category';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 
 /** The cuisine/category keys to offer as selectable filter/strip options. */
@@ -29,9 +29,9 @@ export const useTaxonomyOptions = (): TaxonomyOptions => {
     const isReady = status === StoreStatus.Ready;
     return {
       cuisineKeys:
-        isReady && cuisines.length > ValueConstants.zero ? cuisines.map((c) => c.key) : CUISINE_KEY_VALUES,
+        isReady && cuisines.length > Numbers.zero ? cuisines.map((c) => c.key) : CUISINE_KEY_VALUES,
       categoryKeys:
-        isReady && categories.length > ValueConstants.zero ? categories.map((c) => c.key) : RECIPE_CATEGORY_VALUES,
+        isReady && categories.length > Numbers.zero ? categories.map((c) => c.key) : RECIPE_CATEGORY_VALUES,
     };
   }, [status, cuisines, categories]);
 };

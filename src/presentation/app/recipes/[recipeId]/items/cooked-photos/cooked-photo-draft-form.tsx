@@ -9,7 +9,7 @@ import { CookedPhotoDraftStatus } from '@presentation/app/recipes/[recipeId]/mod
 import { cookedPhotoSizes } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-sizes';
 import type { CookedPhotoDraft } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-draft';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface CookedPhotoDraftFormProps {
   draft: CookedPhotoDraft;
@@ -69,9 +69,9 @@ const styles = StyleSheet.create({
   },
   band: {
     position: 'absolute',
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
-    bottom: ValueConstants.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
+    bottom: Numbers.zero,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     padding: spacing.md,
   },
   bandText: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
   },
   note: {
     textAlign: 'center',

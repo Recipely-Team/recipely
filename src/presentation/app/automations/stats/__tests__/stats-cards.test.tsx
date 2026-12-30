@@ -1,7 +1,7 @@
 /** The creator-stats cards: the follower sparkline and its caption, the daily chart's scrubbing, and the quiet-range card. */
 import { act, type ReactTestInstance } from 'react-test-renderer';
 import { Circle, Line } from 'react-native-svg';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { StatsRange } from '@domain/instagram/stats/stats-range';
 import type { CreatorStats } from '@domain/instagram/stats/creator-stats';
 import { statsOf } from '@application/instagram/__fixtures__/instagram-fixtures';
@@ -42,7 +42,7 @@ describe('FollowersCard', () => {
   it('shows a loss with a minus sign and no plus', () => {
     const { root } = renderComponent(<FollowersCard stats={followers({ change: -15 })} wide={false} />);
 
-    expect(textContent(root)).toContain(`${CharConstants.minus}15`);
+    expect(textContent(root)).toContain(`${Chars.minus}15`);
   });
 
   it('shows a flat range as a bare zero', () => {
@@ -355,7 +355,7 @@ describe('PostRow', () => {
     const { root } = renderComponent(<PostRow post={postOf(1, { sent: 0, opened: 0 })} wide={false} onPress={jest.fn()} />);
 
     const label = root.findAll((node) => node.props['accessibilityRole'] === 'button')[0]?.props['accessibilityLabel'] as string;
-    expect(label).toContain(`${t().creatorStats.colRate} ${CharConstants.emDash}`);
+    expect(label).toContain(`${t().creatorStats.colRate} ${Chars.emDash}`);
   });
 
   it('shows the open rate of the DMs it sent, in the wide table as well', () => {

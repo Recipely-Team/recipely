@@ -7,7 +7,7 @@ import { Email } from '@domain/common/email';
 import { UserEntity } from '@domain/auth/user-entity';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import { useUnreadNotificationsSync } from '@presentation/base/hooks/sync/use-unread-notifications-sync';
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 import { container } from '@core/di/container';
 import { TOKENS } from '@application/di/tokens';
 import { FakeNotificationService } from '@application/__fixtures__/fake-notification-service';

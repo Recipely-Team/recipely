@@ -4,25 +4,22 @@
  * The first page of a query is kept; a timeout or a dropped connection on the
  * same query answers from it. An answer the API gave (an error status) never does.
  */
+import { fail, type Failure, type KeyValueStore, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure, NotFoundFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 import { RecipeRepository } from '@infrastructure/recipes/recipe-repository';
 import { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';
 import { FEED_FIRST_PAGE_STORAGE_KEY } from '@infrastructure/constants/storage';
 import { withHttpVerbs } from '@infrastructure/network/http/__fixtures__/with-http-verbs';
 
-const memoryStore = (): KeyValueStoreInterface => {
+const memoryStore = (): KeyValueStore => {
   const values = new Map<string, string>();
   return {
-    getItem: async (key) => ok(values.get(key) ?? null),
-    setItem: async (key, value) => {
+    read: async (key) => ok(values.get(key) ?? null),
+    write: async (key, value) => {
       values.set(key, value);
       return ok(undefined);
     },
-    removeItem: async (key) => {
+    remove: async (key) => {
       values.delete(key);
       return ok(undefined);
     },

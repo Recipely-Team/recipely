@@ -11,7 +11,7 @@ import { formatTimeAgo } from '@presentation/base/utils/format-time-ago';
 import { pluralCount, useLocale, useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { MediaType } from '@domain/recipes/media/media-type';
 
@@ -43,7 +43,7 @@ const DraftCardComponent = ({ draft, onOpen, onDelete }: DraftCardProps): React.
       onPress={() => onOpen(draft.id)}
       style={[styles.root, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }, shadows.sm]}
       accessibilityRole="button"
-      accessibilityLabel={name !== undefined && name.length > ValueConstants.zero ? name : t.drafts.untitled}
+      accessibilityLabel={name !== undefined && name.length > Numbers.zero ? name : t.drafts.untitled}
     >
       <View style={[styles.thumb, { backgroundColor: colors.skeleton }]}>
         <RecipeImage accessibilityLabel={null} uri={cover?.url} style={styles.thumbImage} placeholderCompact />
@@ -55,8 +55,8 @@ const DraftCardComponent = ({ draft, onOpen, onDelete }: DraftCardProps): React.
             {upperCase(t.drafts.title)}
           </ThemedText>
         </View>
-        <ThemedText variant="body" style={styles.name} numberOfLines={ValueConstants.one}>
-          {name !== undefined && name.length > ValueConstants.zero ? name : t.drafts.untitled}
+        <ThemedText variant="body" style={styles.name} numberOfLines={Numbers.one}>
+          {name !== undefined && name.length > Numbers.zero ? name : t.drafts.untitled}
         </ThemedText>
         <ThemedText variant="caption" muted>
           {pluralCount(t.drafts.itemsCount, ingredientCount)} · {formatTimeAgo(t, draft.updatedAt)}
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     resizeMode: 'cover',
   },
   body: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     gap: spacing.xxs,
   },
   badge: {

@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const PERCENT = 100;
 
@@ -7,4 +7,4 @@ const PERCENT = 100;
  * the previous period had nothing, where any growth would be infinite.
  */
 export const periodDelta = (current: number, previous: number): number | null =>
-  previous <= ValueConstants.zero ? null : Math.round(((current - previous) / previous) * PERCENT);
+  previous <= Numbers.zero ? null : Math.round(((current - previous) / previous) * PERCENT);

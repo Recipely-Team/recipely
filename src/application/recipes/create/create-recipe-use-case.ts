@@ -1,7 +1,6 @@
-import type { Result } from '@core/result/result';
-import { UnknownFailure, type Failure } from '@core/failure';
+import { fail, type Failure, type Result } from '@shared-kernel/core';
+import { UnknownFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { fail } from '@core/result/result-helpers';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repository-interface';
 import type { CreateRecipeInput } from '@domain/recipes/create/create-recipe-input';

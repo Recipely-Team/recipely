@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { LikeCommentUseCase } from '@application/comments/like/like-comment-use-case';
 import type { UnlikeCommentUseCase } from '@application/comments/like/unlike-comment-use-case';
 

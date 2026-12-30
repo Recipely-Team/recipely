@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { UserProfileEntity } from '@domain/user-profile/user-profile-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, fontSizes, fontWeights, lineHeights, spacing } from '@presentation/base/theme';
 import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
@@ -18,8 +18,8 @@ export interface CreatorProfileHeroProps {
 /** The ring and the page-coloured gap inside it, each this wide. */
 const BAND = borderWidths.medium;
 /** The prototype's 135° sweep: start colour top-left, end colour bottom-right. */
-const RING_START = { x: ValueConstants.zero, y: ValueConstants.zero };
-const RING_END = { x: ValueConstants.one, y: ValueConstants.one };
+const RING_START = { x: Numbers.zero, y: Numbers.zero };
+const RING_END = { x: Numbers.one, y: Numbers.one };
 
 /**
  * The top of a creator's page: the avatar in the app's gradient ring (104 on a
@@ -34,8 +34,8 @@ const RING_END = { x: ValueConstants.one, y: ValueConstants.one };
 export const CreatorProfileHero = ({ profile, expanded }: CreatorProfileHeroProps): React.JSX.Element => {
   const colors = useTheme().colors;
   const outer = expanded ? CreatorProfileMetrics.avatarExpanded : CreatorProfileMetrics.avatar;
-  const gap = outer - BAND * ValueConstants.two;
-  const photo = gap - BAND * ValueConstants.two;
+  const gap = outer - BAND * Numbers.two;
+  const photo = gap - BAND * Numbers.two;
 
   return (
     <View style={styles.hero}>
@@ -43,9 +43,9 @@ export const CreatorProfileHero = ({ profile, expanded }: CreatorProfileHeroProp
         colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
         start={RING_START}
         end={RING_END}
-        style={[styles.centre, { width: outer, height: outer, borderRadius: outer / ValueConstants.two }]}
+        style={[styles.centre, { width: outer, height: outer, borderRadius: outer / Numbers.two }]}
       >
-        <View style={[styles.centre, { width: gap, height: gap, borderRadius: gap / ValueConstants.two, backgroundColor: colors.background }]}>
+        <View style={[styles.centre, { width: gap, height: gap, borderRadius: gap / Numbers.two, backgroundColor: colors.background }]}>
           <AvatarImage uri={profile.photoUrl ?? undefined} name={profile.displayName} size={photo} />
         </View>
       </LinearGradient>
@@ -64,7 +64,7 @@ export const CreatorProfileHero = ({ profile, expanded }: CreatorProfileHeroProp
           ))}
         </View>
       ) : null}
-      {profile.bio !== null && profile.bio.trim().length > ValueConstants.zero ? (
+      {profile.bio !== null && profile.bio.trim().length > Numbers.zero ? (
         <SizedText size={fontSizes.medium} ratio={lineHeights.normal} color={colors.text} style={[styles.centred, styles.bio]}>
           {profile.bio}
         </SizedText>

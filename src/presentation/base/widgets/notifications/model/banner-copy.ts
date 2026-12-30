@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import { NotifKind } from '@presentation/base/widgets/notifications/model/notif-kind';
 import { notifActionText } from '@presentation/base/widgets/notifications/model/notif-action-text';
@@ -27,9 +27,9 @@ export const bannerCopy = (t: TranslationsType, item: NotifItem): BannerCopy => 
     case NotifKind.CreatorRecipe:
     case NotifKind.AiDone:
     case NotifKind.ImportDone:
-      return { title: action, body: item.recipeName ?? CharConstants.empty, commentText: undefined };
+      return { title: action, body: item.recipeName ?? Chars.empty, commentText: undefined };
     case NotifKind.ImportFailed:
-      return { title: action, body: notifSourceLine(t, item) ?? CharConstants.empty, commentText: undefined };
+      return { title: action, body: notifSourceLine(t, item) ?? Chars.empty, commentText: undefined };
     case NotifKind.Comment:
       return { title: item.actor, body: action, commentText: item.body };
     default:

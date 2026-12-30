@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { avatarSizes, borderWidths, radii, spacing } from '@presentation/base/theme';
 import { ChefsSoonMetrics as M } from '@presentation/app/creators/model/chefs-soon-metrics';
@@ -24,7 +24,7 @@ export const GhostCreatorGrid = (): React.JSX.Element => {
             {M.ghostBarHeights.map((height, index) => (
               <View
                 key={index}
-                style={[{ height, width: M.ghostBarWidths[index], borderRadius: height / ValueConstants.two, backgroundColor: colors.skeleton }]}
+                style={[{ height, width: M.ghostBarWidths[index], borderRadius: height / Numbers.two, backgroundColor: colors.skeleton }]}
               />
             ))}
           </View>
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   },
   card: {
     flexBasis: '45%',
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     alignItems: 'center',
     gap: spacing.sm,
     borderRadius: radii.xl,
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: avatarSizes.creatorCard,
     height: avatarSizes.creatorCard,
-    borderRadius: avatarSizes.creatorCard / ValueConstants.two,
+    borderRadius: avatarSizes.creatorCard / Numbers.two,
     marginBottom: spacing.xs,
   },
 });

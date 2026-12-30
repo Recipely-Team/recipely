@@ -1,8 +1,8 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { ChefMotionPace } from '@presentation/base/widgets/chef/model/chef-motion-pace';
 
 const listeners = new Set<() => void>();
-let now: number = ValueConstants.zero;
+let now: number = Numbers.zero;
 let start: number | null = null;
 let last = Number.NEGATIVE_INFINITY;
 let handle: number | null = null;
@@ -32,7 +32,7 @@ export const chefTicker = {
     if (handle === null) handle = requestAnimationFrame(tick);
     return () => {
       listeners.delete(listener);
-      if (listeners.size === ValueConstants.zero && handle !== null) {
+      if (listeners.size === Numbers.zero && handle !== null) {
         cancelAnimationFrame(handle);
         handle = null;
       }

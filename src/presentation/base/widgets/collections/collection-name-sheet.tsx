@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
 import { CollectionNameForm } from '@presentation/base/widgets/collections/collection-name-form';
 

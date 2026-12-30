@@ -28,7 +28,7 @@ describe('Email.create', () => {
 
     expect(r.ok).toBe(false);
     if (!r.ok) {
-      expect(r.failure.code).toBe('validation');
+      expect(r.failure.code.value).toBe('validation');
       expect(r.failure.field).toBe('email');
     }
   });

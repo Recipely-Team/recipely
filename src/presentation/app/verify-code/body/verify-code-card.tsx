@@ -15,7 +15,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, controlSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { computeRemaining, formatCountdown, SECOND_MS } from '@presentation/app/verify-code/model/countdown';
-import { CharConstants, RegexConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers, Patterns } from '@shared-kernel/core';
 
 const CODE_LENGTH = 6;
 
@@ -46,7 +46,7 @@ export const VerifyCodeCard = ({ email, initialExpiresAt }: VerifyCodeCardProps)
   const verifyRegistration = useStore(authStore, (s) => s.verifyRegistration);
   const resendRegistrationCode = useStore(authStore, (s) => s.resendRegistrationCode);
 
-  const [code, setCode] = useState(CharConstants.empty);
+  const [code, setCode] = useState(Chars.empty);
   const [isFocused, setFocused] = useState(false);
   const [localError, setLocalError] = useState<string | undefined>(undefined);
   const [isResending, setResending] = useState(false);
@@ -59,12 +59,12 @@ export const VerifyCodeCard = ({ email, initialExpiresAt }: VerifyCodeCardProps)
   const { remaining } = countdown;
 
   useEffect(() => {
-    if (expiresAt.length === ValueConstants.zero) return;
+    if (expiresAt.length === Numbers.zero) return;
     const id = setInterval(() => setCountdown({ expiresAt, remaining: computeRemaining(expiresAt) }), SECOND_MS);
     return () => clearInterval(id);
   }, [expiresAt]);
 
-  const isCodeValid = code.length === CODE_LENGTH && RegexConstants.digitsOnly.test(code);
+  const isCodeValid = code.length === CODE_LENGTH && Patterns.digitsOnly.test(code);
   const errorMessage = localError;
 
   const handleVerify = useCallback(async () => {
@@ -81,17 +81,17 @@ export const VerifyCodeCard = ({ email, initialExpiresAt }: VerifyCodeCardProps)
         authFormMessage(t, failure, {
           unauthorized: t.verify.invalidCode,
           validation: t.verify.invalidCode,
-          not_found: t.verify.invalidCode,
+          notFound: t.verify.invalidCode,
         }),
       );
     }
   }, [isLoading, isCodeValid, verifyRegistration, email, code, t]);
 
   // Resend is locked until the current code expires.
-  const canResend = remaining <= ValueConstants.zero && !isResending;
+  const canResend = remaining <= Numbers.zero && !isResending;
 
   const handleResend = useCallback(async () => {
-    if (remaining > ValueConstants.zero || isResending) return;
+    if (remaining > Numbers.zero || isResending) return;
     setResending(true);
     setResent(false);
     setLocalError(undefined);
@@ -119,7 +119,7 @@ export const VerifyCodeCard = ({ email, initialExpiresAt }: VerifyCodeCardProps)
         placeholder={t.verify.codePlaceholder}
         placeholderTextColor={colors.textMuted}
         value={code}
-        onChangeText={(v) => setCode(v.replace(/\D/g, CharConstants.empty).slice(ValueConstants.zero, CODE_LENGTH))}
+        onChangeText={(v) => setCode(v.replace(/\D/g, Chars.empty).slice(Numbers.zero, CODE_LENGTH))}
         keyboardType="number-pad"
         textContentType="oneTimeCode"
         autoComplete="sms-otp"
@@ -153,7 +153,7 @@ export const VerifyCodeCard = ({ email, initialExpiresAt }: VerifyCodeCardProps)
       </View>
 
       <View style={styles.expiryRow}>
-        {remaining > ValueConstants.zero ? (
+        {remaining > Numbers.zero ? (
           <ThemedText variant="caption" muted>
             {t.verify.expiresIn} {formatCountdown(remaining)}
           </ThemedText>

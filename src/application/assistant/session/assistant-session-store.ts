@@ -29,7 +29,7 @@ import { AssistantGrantStatus } from '@domain/assistant/session/assistant-grant-
 import type { AssistantTokenRepositoryInterface } from '@domain/assistant/session/assistant-token-repository-interface';
 import type { LiveSessionCredentials } from '@domain/assistant/session/live-session-credentials';
 import { ChatRole } from '@domain/drafts/chat-role';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 interface AssistantSessionStoreDeps {
   session: AssistantSession<LiveSessionCredentials>;
@@ -85,12 +85,12 @@ export const configureAssistantSessionStore = (
 ): StoreApi<AssistantSessionStore> => {
   const { tokens, registry, askAssistant, runAction } = deps;
   const meter = new AssistantLevelMeter();
-  let languageCode = CharConstants.empty;
+  let languageCode = Chars.empty;
   let overlay: AssistantStatusType | null = null;
   /** Why the last start was refused; read only while the session is `Unavailable`. */
   let denied: AssistantDenialReasonType | null = null;
   const extras = new AssistantTranscriptExtras();
-  let typedEpoch = ValueConstants.zero;
+  let typedEpoch = Numbers.zero;
   let typedQueue: Promise<void> = Promise.resolve();
   let seenError: AssistantFailure | null = null;
   let seenEntries: readonly TranscriptEntry[] | null = null;
@@ -110,7 +110,7 @@ export const configureAssistantSessionStore = (
       },
       onFlush: () => {
         meter.reset();
-        set({ level: ValueConstants.zero });
+        set({ level: Numbers.zero });
       },
     });
 
@@ -149,7 +149,7 @@ export const configureAssistantSessionStore = (
       }
       if (state.status === SessionStatus.Idle || state.isMuted) {
         meter.reset();
-        patch.level = ValueConstants.zero;
+        patch.level = Numbers.zero;
       }
       const hasEnded = previousStatus !== SessionStatus.Idle && state.status === SessionStatus.Idle;
       previousStatus = state.status;
@@ -204,7 +204,7 @@ export const configureAssistantSessionStore = (
         }
 
         set({ error: null });
-        if (answered.value.reply !== CharConstants.empty) {
+        if (answered.value.reply !== Chars.empty) {
           addExtra({ kind: AssistantTranscriptLineKind.Speech, speaker: ChatRole.Assistant, text: answered.value.reply });
         }
         if (answered.value.action !== undefined) {
@@ -219,12 +219,12 @@ export const configureAssistantSessionStore = (
     return {
       session: { status: AssistantStatus.Idle },
       view: AssistantView.Closed,
-      level: ValueConstants.zero,
+      level: Numbers.zero,
       isMuted: false,
       transcript: [],
-      remainingSeconds: ValueConstants.zero,
+      remainingSeconds: Numbers.zero,
       isUnlimited: false,
-      tokensUsed: ValueConstants.zero,
+      tokensUsed: Numbers.zero,
       error: null,
 
       setView: (view) => set({ view }),
@@ -233,13 +233,13 @@ export const configureAssistantSessionStore = (
         controller.toggleMute();
         // The waveform goes with the mute: a bar moving over a muted microphone says audio is going out.
         meter.reset();
-        set({ level: ValueConstants.zero });
+        set({ level: Numbers.zero });
       },
 
       startVoice: async (locale: string) => {
         // Not "is it idle": a refused session leaves Unavailable, and the next press must start.
         if (assistantIsLive(get().session.status)) return;
-        typedEpoch += ValueConstants.one;
+        typedEpoch += Numbers.one;
         overlay = null;
         languageCode = locale;
         denied = null;
@@ -253,7 +253,7 @@ export const configureAssistantSessionStore = (
             overlay = AssistantStatus.Unavailable;
             const { deniedReason, ...budget } = denial;
             if (deniedReason !== undefined) denied = deniedReason;
-            if (Object.keys(budget).length > ValueConstants.zero) set(budget);
+            if (Object.keys(budget).length > Numbers.zero) set(budget);
           }
           sync();
           return;
@@ -268,7 +268,7 @@ export const configureAssistantSessionStore = (
       },
 
       sendText: (text: string, locale: string) => {
-        if (text === CharConstants.empty) return;
+        if (text === Chars.empty) return;
         // Only a live session carries text; anything else (Connecting included) uses HTTP.
         if (controller.sendText(text)) return;
         askOverHttp(text, locale);
@@ -277,7 +277,7 @@ export const configureAssistantSessionStore = (
       clearError: () => set({ error: null }),
 
       reset: () => {
-        typedEpoch += ValueConstants.one;
+        typedEpoch += Numbers.one;
         overlay = null;
         denied = null;
         extras.clear();
@@ -286,13 +286,13 @@ export const configureAssistantSessionStore = (
         meter.reset();
         set({
           transcript: [],
-          remainingSeconds: ValueConstants.zero,
+          remainingSeconds: Numbers.zero,
           isUnlimited: false,
-          tokensUsed: ValueConstants.zero,
+          tokensUsed: Numbers.zero,
           error: null,
           session: { status: AssistantStatus.Idle },
           view: AssistantView.Closed,
-          level: ValueConstants.zero,
+          level: Numbers.zero,
           isMuted: false,
         });
       },

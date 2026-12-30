@@ -1,7 +1,7 @@
 import { Linking, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { CreatorTag } from '@domain/creators/creator-tag';
 import { creatorProfileUrl } from '@presentation/base/widgets/creators/creator-profile-url';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -57,7 +57,7 @@ export const CreatorTagChip = ({ tag }: CreatorTagChipProps): React.JSX.Element 
       ]}
     >
       <CreatorPlatformMark platform={tag.platform} size={creatorMarkGeometry.chip} />
-      <SizedText size={fontSizes.caption} weight={fontWeights.semibold} numberOfLines={ValueConstants.one} style={styles.handle}>
+      <SizedText size={fontSizes.caption} weight={fontWeights.semibold} numberOfLines={Numbers.one} style={styles.handle}>
         {tag.displayHandle}
       </SizedText>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -81,6 +81,6 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   handle: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
   },
 });

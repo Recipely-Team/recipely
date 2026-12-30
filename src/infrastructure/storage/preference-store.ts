@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
+import type { Failure, KeyValueStore, Result } from '@shared-kernel/core';
 import type { PreferenceStoreInterface } from '@domain/storage/preference-store-interface';
 import { PreferenceSlot, type PreferenceSlotType } from '@domain/storage/preference-slot';
 import {
@@ -30,16 +28,16 @@ const KEY_BY_SLOT: Record<PreferenceSlotType, string> = {
  * **Preference store adapter** — {@link PreferenceStoreInterface} over the platform key-value store.
  *
  * @remarks
- * - **Platforms:** wraps `KeyValueStoreInterface`, whose `kv-store` pair already splits native/web.
+ * - **Platforms:** wraps `KeyValueStore`, whose `kv-store` pair already splits native/web.
  */
 export class PreferenceStore implements PreferenceStoreInterface {
-  constructor(private readonly kv: KeyValueStoreInterface) {}
+  constructor(private readonly kv: KeyValueStore) {}
 
   get(slot: PreferenceSlotType): Promise<Result<string | null, Failure>> {
-    return this.kv.getItem(KEY_BY_SLOT[slot]);
+    return this.kv.read(KEY_BY_SLOT[slot]);
   }
 
   set(slot: PreferenceSlotType, value: string): Promise<Result<void, Failure>> {
-    return this.kv.setItem(KEY_BY_SLOT[slot], value);
+    return this.kv.write(KEY_BY_SLOT[slot], value);
   }
 }

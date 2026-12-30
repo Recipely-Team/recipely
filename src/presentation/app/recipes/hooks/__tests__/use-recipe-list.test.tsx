@@ -44,10 +44,8 @@ import type { ListRecipesUseCase } from '@application/recipes/list/list-recipes-
 import type { AuthStore } from '@application/auth/auth-store-contract';
 import type { NotificationsStore } from '@application/notifications/notifications-store-contract';
 import type { SavedRecipesStore } from '@application/recipes/saved/saved-recipes-store-contract';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 import { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';

@@ -5,7 +5,7 @@ import { RecipelyLogo } from '@presentation/base/widgets/brand/recipely-logo';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontSizes, fontWeights, letterSpacings, opacities } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const WASH_OPACITY = opacities.scrimSubtle;
 const TEXTURE_OPACITY = opacities.disabledFaint;
@@ -45,8 +45,8 @@ export const RecipePlaceholder = ({
     <View style={[styles.root, { backgroundColor: colors.skeleton }, style]}>
       <LinearGradient
         colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-        start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-        end={{ x: ValueConstants.one, y: ValueConstants.one }}
+        start={{ x: Numbers.zero, y: Numbers.zero }}
+        end={{ x: Numbers.one, y: Numbers.one }}
         style={[StyleSheet.absoluteFill, styles.wash]}
       />
       <Svg style={[StyleSheet.absoluteFill, styles.texture]} width="100%" height="100%">
@@ -58,12 +58,12 @@ export const RecipePlaceholder = ({
             patternUnits="userSpaceOnUse"
             patternTransform="rotate(45)"
           >
-            <Line x1={ValueConstants.zero} y1={ValueConstants.zero} x2={ValueConstants.zero} y2={TEXTURE_GAP} stroke={colors.cardBorder} strokeWidth={1} />
+            <Line x1={Numbers.zero} y1={Numbers.zero} x2={Numbers.zero} y2={TEXTURE_GAP} stroke={colors.cardBorder} strokeWidth={1} />
           </Pattern>
         </Defs>
         <Rect width="100%" height="100%" fill="url(#rcpDiag)" />
       </Svg>
-      <View style={[styles.motif, { gap: compact ? ValueConstants.zero : spacing.xs }]}>
+      <View style={[styles.motif, { gap: compact ? Numbers.zero : spacing.xs }]}>
         <RecipelyLogo size={size} monochrome mono={colors.primary} />
         {!compact && label ? (
           <ThemedText variant="caption" style={[styles.label, { color: colors.primary }]}>

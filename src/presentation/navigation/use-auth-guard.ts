@@ -4,8 +4,7 @@ import { StoreStatus } from '@application/store/store-status';
 import { type Href, useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants';
-import { isString } from '@core/guards/type-guards';
-import { ValueConstants } from '@core/constants';
+import { isString, Numbers } from '@shared-kernel/core';
 
 /**
  * Routes reachable without an authenticated session. Every other path is gated
@@ -76,10 +75,10 @@ const isPublicPath = (pathname: string): boolean =>
 const withParams = (pathname: string, params: Record<string, unknown>): string => {
   const search = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
-    if (isString(value) && value.length > ValueConstants.zero) search.append(key, value);
+    if (isString(value) && value.length > Numbers.zero) search.append(key, value);
   }
   const query = search.toString();
-  return query.length > ValueConstants.zero ? `${pathname}?${query}` : pathname;
+  return query.length > Numbers.zero ? `${pathname}?${query}` : pathname;
 };
 
 /**

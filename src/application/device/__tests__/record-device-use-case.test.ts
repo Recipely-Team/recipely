@@ -1,7 +1,5 @@
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure, UnknownFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 import { DevicePlatform } from '@domain/notifications/device-platform';
 import type { DeviceIdentity } from '@domain/device/device-identity';
 import type { DeviceRepositoryInterface } from '@domain/device/device-repository-interface';

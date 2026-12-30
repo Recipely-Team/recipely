@@ -4,7 +4,7 @@ import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-te
 import { CreatorHandle } from '@domain/creators/creator-handle';
 import { CreatorHandleRules } from '@domain/creators/creator-handle-rules';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
 import { borderWidths, controlSizes, fontSizes, fontWeights, letterSpacings, lineHeights, radii, spacing } from '@presentation/base/theme';
@@ -74,7 +74,7 @@ export const CreatorLinkForm = (props: CreatorLinkFormProps): React.JSX.Element 
             autoComplete="off"
             returnKeyType="send"
             maxLength={Max + CreatorHandleRules.Prefix.length}
-            placeholder={CharConstants.empty}
+            placeholder={Chars.empty}
             style={[styles.text, { color: colors.text }]}
           />
         </View>
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.thin,
   },
   text: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontSize: fontSizes.body,
     paddingVertical: spacing.sm,
   },
@@ -139,6 +139,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   submit: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

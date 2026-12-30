@@ -1,8 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import { DmRuleLimits } from '@domain/instagram/dm/dm-rule-limits';
 import { DmMessageToken } from '@domain/instagram/dm/dm-message-token';
 import type { DmKeywords } from '@domain/instagram/dm/dm-keywords';
@@ -42,12 +40,12 @@ export class DmRuleDraft {
   }
 
   static isDmTextValid(text: string): boolean {
-    return text.trim().length > ValueConstants.zero && text.length <= DmRuleLimits.DmTextMax && text.includes(DmMessageToken.Link);
+    return text.trim().length > Numbers.zero && text.length <= DmRuleLimits.DmTextMax && text.includes(DmMessageToken.Link);
   }
 
   /** Off (null) is valid; on, it needs 1–300 characters. */
   static isPublicReplyValid(text: string | null): boolean {
-    return text === null || (text.trim().length > ValueConstants.zero && text.length <= DmRuleLimits.PublicReplyMax);
+    return text === null || (text.trim().length > Numbers.zero && text.length <= DmRuleLimits.PublicReplyMax);
   }
 
   static validate(input: DmRuleInput): Result<DmRuleDraft, ValidationFailure> {

@@ -1,9 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, isString, type Mapper, ok, UrlSchemes } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Mapper } from '@core/mapper/mapper';
-import { isString } from '@core/guards/type-guards';
-import { UrlConstants } from '@core/constants';
 import { VersionCheckStatus, type VersionCheckStatusType } from '@domain/app-version/version-check-status';
 import { UpdateRequiredReason, type UpdateRequiredReasonType } from '@domain/app-version/update-required-reason';
 import type { VersionVerdict } from '@domain/app-version/version-verdict';
@@ -32,6 +29,6 @@ export const toVersionVerdict: Mapper<AppVersionResponseDto, VersionVerdict, Val
     reason: REASONS.includes(dto.reason) ? (dto.reason as UpdateRequiredReasonType) : null,
     latestVersion: stringOrNull(dto.latestVersion),
     minimumVersion: stringOrNull(dto.minimumVersion),
-    storeUrl: storeUrl?.startsWith(UrlConstants.httpsScheme) === true ? storeUrl : null,
+    storeUrl: storeUrl?.startsWith(UrlSchemes.https) === true ? storeUrl : null,
   });
 };

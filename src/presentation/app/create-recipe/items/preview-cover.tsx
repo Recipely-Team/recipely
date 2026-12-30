@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { isBlank } from '@core/guards/type-guards';
+import { isBlank } from '@shared-kernel/core';
 import { MediaType } from '@domain/recipes/media/media-type';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { useTheme } from '@presentation/base/theme/context/use-theme';

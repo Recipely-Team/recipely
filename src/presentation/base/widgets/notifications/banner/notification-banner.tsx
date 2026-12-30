@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { avatarSizes, borderWidths, durations, layoutSizes, radii, spacing } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { isWeb } from '@infrastructure/constants/platform';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
 import { SCREEN_READER_DURATION_FACTOR } from '@presentation/base/feedback/toast-model';
@@ -64,7 +64,7 @@ export const NotificationBanner = ({ notification, placement, isStackHovered, on
   const item = toNotifItem(notification);
   const copy = bannerCopy(t, item);
   const time = formatTimeAgo(t, notification.createdAt);
-  const label = [copy.title, copy.body, copy.commentText, time].filter(Boolean).join(CharConstants.space);
+  const label = [copy.title, copy.body, copy.commentText, time].filter(Boolean).join(Chars.space);
   useAnnounce(t.notifications.bannerAnnounce.replace('{title}', copy.title).replace('{body}', copy.body));
 
   const leave = (): void => motion.exit(() => onDismiss(notification.id));
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: spacing.md,
     padding: spacing.md,
-    minHeight: avatarSizes.md + spacing.md * ValueConstants.two,
+    minHeight: avatarSizes.md + spacing.md * Numbers.two,
     borderRadius: radii.xl,
     borderWidth: borderWidths.hairline,
   },

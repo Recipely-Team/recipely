@@ -10,7 +10,7 @@ import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-n
 import { planMealLabel } from '@presentation/base/utils/meal-plan/plan-meal-label';
 import { borderWidths, fontSizes, fontWeights, iconSizes, mealPlanSizes, opacities, radii, shadows, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface PlanSlotCardProps {
   meal: MealSlotType;
@@ -35,7 +35,7 @@ export const PlanSlotCard = ({ meal, entries, kcal, canAdd, onAdd, onOpen, onSte
   const locale = useLocale();
   const strings = t.mealPlan;
   const label = planMealLabel(t, meal);
-  const isEmpty = entries.length === ValueConstants.zero;
+  const isEmpty = entries.length === Numbers.zero;
   return (
     <View style={[styles.card, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }]}>
       <View style={styles.header}>
@@ -89,7 +89,7 @@ export const PlanSlotCard = ({ meal, entries, kcal, canAdd, onAdd, onOpen, onSte
             <PlannedMealRow
               key={entry.id}
               entry={entry}
-              first={index === ValueConstants.zero}
+              first={index === Numbers.zero}
               onOpen={() => onOpen(entry)}
               onStep={(direction) => onStep(entry, direction)}
               onOptions={() => onOptions(entry)}
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   card: { ...shadows.sm, borderRadius: radii.xl, borderWidth: borderWidths.hairline, paddingTop: spacing.md, paddingBottom: spacing.sm, gap: spacing.sm },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.lg },
   kcal: { fontVariant: ['tabular-nums'] },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
   addChip: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -1,5 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Mapper } from '@core/mapper/mapper';
+import { type Mapper, ok } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { PlannedRecipe } from '@domain/meal-plan/planned-recipe';

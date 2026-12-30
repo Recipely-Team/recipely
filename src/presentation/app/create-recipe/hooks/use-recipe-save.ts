@@ -6,7 +6,8 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 import { getLocale, useTranslations } from '@presentation/i18n';
 import { failureKeyMessage, failureToastMessage } from '@presentation/base/errors/failure-lookups';
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';
-import { ValidationFailure, type Failure } from '@core/failure';
+import { type Failure, Numbers } from '@shared-kernel/core';
+import { ValidationFailure } from '@core/failure';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { buildCreateInput } from '@presentation/app/create-recipe/model/saving/build-recipe-input';
 import { buildEditInput } from '@presentation/app/create-recipe/model/saving/build-edit-input';
@@ -14,7 +15,6 @@ import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { usePublishRecipe } from '@presentation/base/hooks/recipes/use-publish-recipe';
 import { mapFieldErrorsToInputs, NO_CREATE_RECIPE_FIELD_ERRORS } from '@presentation/app/create-recipe/model/validation/map-field-errors-to-inputs';
 import type { CreateRecipeFieldErrors } from '@presentation/app/create-recipe/model/validation/create-recipe-field-errors';
-import { ValueConstants } from '@core/constants';
 import { RoutePaths } from '@presentation/base/constants';
 
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
@@ -92,9 +92,9 @@ export const useRecipeSave = ({
   };
 
   const hasRequiredText = (): boolean => {
-    const isNameEmpty = recipe.name.trim().length === ValueConstants.zero;
+    const isNameEmpty = recipe.name.trim().length === Numbers.zero;
     // A recipe of group headings only has no ingredients.
-    const areIngredientsEmpty = IngredientList.of(recipe.ingredients).filledCount === ValueConstants.zero;
+    const areIngredientsEmpty = IngredientList.of(recipe.ingredients).filledCount === Numbers.zero;
     if (isNameEmpty || areIngredientsEmpty) {
       const fields: CreateRecipeFieldErrors['fields'] = {};
       if (isNameEmpty) fields.name = t.createRecipe.nameRequired;

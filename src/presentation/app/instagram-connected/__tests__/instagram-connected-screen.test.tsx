@@ -9,7 +9,7 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jes
 
 import { act } from 'react-test-renderer';
 import { create } from 'zustand';
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import { CreatorTagOutcome } from '@domain/instagram/connect/creator-tag-outcome';
 import { connectionOf } from '@application/instagram/__fixtures__/instagram-fixtures';

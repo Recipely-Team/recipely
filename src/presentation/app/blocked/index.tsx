@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import { loadedItems } from '@application/store/paging/loaded-items';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -46,7 +46,7 @@ export const BlockedPeopleScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  screen: { flex: ValueConstants.one },
+  screen: { flex: Numbers.one },
 });
 
 export default BlockedPeopleScreen;

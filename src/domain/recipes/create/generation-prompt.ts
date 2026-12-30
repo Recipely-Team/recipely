@@ -1,7 +1,5 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { mapResult } from '@core/result/result-helpers';
+import { mapResult, type Result, ValueObject } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { RequiredText } from '@domain/common/required-text';
 
@@ -12,7 +10,7 @@ import { RequiredText } from '@domain/common/required-text';
  * - **Same key as the backend:** a blank prompt fails as `errors.validation.prompt_required`,
  *   the key the backend raises for the same rule, so presentation resolves one piece of copy.
  */
-export class GenerationPrompt extends BaseValueObject<string> {
+export class GenerationPrompt extends ValueObject<string> {
   private constructor(value: string) {
     super(value);
   }

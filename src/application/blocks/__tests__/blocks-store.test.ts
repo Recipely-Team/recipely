@@ -1,5 +1,5 @@
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { loadedItems } from '@application/store/paging/loaded-items';
 import { StoreStatus } from '@application/store/store-status';
 import { blocksStoreOf } from '@application/__fixtures__/blocks-store-of';

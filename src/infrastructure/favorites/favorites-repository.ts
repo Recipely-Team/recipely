@@ -2,10 +2,8 @@ import type { FirstPageCache } from '@infrastructure/network/paging/first-page-c
 import { FIRST_PAGE } from '@domain/common/first-page';
 import type { Page } from '@domain/common/page';
 import { toRecipePage } from '@infrastructure/recipes/to-recipe-page';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { FavoritesRepositoryInterface } from '@domain/favorites/favorites-repository-interface';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
@@ -13,7 +11,6 @@ import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity'
 import { FAVORITES_PAGE_SIZE } from '@infrastructure/constants/api/api-paging';
 import type { PageDto } from '@infrastructure/network/paging/page-dto';
 import type { RecipeListItemDto } from '@infrastructure/recipes/dtos/recipe-list-item-dto';
-import { ValueConstants } from '@core/constants';
 
 /**
  * Implements `FavoritesRepositoryInterface` against the Recipely backend. Persists
@@ -34,7 +31,7 @@ export class FavoritesRepository implements FavoritesRepositoryInterface {
       return fail(result.failure);
     }
 
-    return ok(void ValueConstants.zero);
+    return ok(void Numbers.zero);
   }
 
   async removeFavorite(recipeId: string): Promise<Result<void, Failure>> {
@@ -44,7 +41,7 @@ export class FavoritesRepository implements FavoritesRepositoryInterface {
       return fail(result.failure);
     }
 
-    return ok(void ValueConstants.zero);
+    return ok(void Numbers.zero);
   }
 
   async listFavorites(page?: number, search?: string): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {

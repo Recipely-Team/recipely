@@ -5,9 +5,8 @@
  * one forever (CLAUDE.md rule 23d).
  */
 
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { RecipeListItemDto } from '@infrastructure/recipes/dtos/recipe-list-item-dto';
 import { LikeRepository } from '@infrastructure/likes/like-repository';

@@ -1,5 +1,5 @@
 import { act } from 'react-test-renderer';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { UserProfileEntity } from '@domain/user-profile/user-profile-entity';

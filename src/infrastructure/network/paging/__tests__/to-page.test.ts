@@ -1,4 +1,4 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { toPage } from '@infrastructure/network/paging/to-page';
 

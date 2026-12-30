@@ -1,6 +1,5 @@
-import { CancelledFailure, type Failure, NetworkFailure, UnauthorizedFailure, ValidationFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
+import { CancelledFailure, NetworkFailure, UnauthorizedFailure, ValidationFailure } from '@core/failure';
 import { AuthRepository } from '@infrastructure/auth/auth-repository';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { FixedDeviceIdentity } from '@infrastructure/device/__fixtures__/fixed-device-identity';

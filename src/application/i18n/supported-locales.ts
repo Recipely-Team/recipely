@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { LocaleConstants } from '@application/i18n/locale-constants';
 
 /**
@@ -25,7 +25,7 @@ export const DEFAULT_LOCALE = LocaleConstants.en;
  */
 export const toSupportedLocale = (locale: string | null | undefined): string => {
   const languageCode =
-    (locale ?? CharConstants.empty).trim().toLowerCase().split(CharConstants.dash)[ValueConstants.zero] ??
-    CharConstants.empty;
+    (locale ?? Chars.empty).trim().toLowerCase().split(Chars.dash)[Numbers.zero] ??
+    Chars.empty;
   return SUPPORTED_LOCALES.includes(languageCode) ? languageCode : DEFAULT_LOCALE;
 };

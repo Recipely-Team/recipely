@@ -2,9 +2,8 @@ import { fakeHouseholdRepository } from '@application/__fixtures__/fake-househol
 import { householdOfPeople } from '@domain/households/__fixtures__/household-of-people';
 import { householdStoreOf } from '@application/__fixtures__/household-store-of';
 import { householdOf } from '@application/households/household-of';
-import { NetworkFailure, type Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
+import { NetworkFailure } from '@core/failure';
 import type { HouseholdEntity } from '@domain/households/household-entity';
 
 const two = householdOfPeople(['Cook', 'Ada']);

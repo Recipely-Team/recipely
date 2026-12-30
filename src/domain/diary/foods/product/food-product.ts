@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { FoodSource } from '@domain/diary/foods/food-source';
 import { LoggableProduct } from '@domain/diary/foods/loggable-product';
 import { FoodDetail } from '@domain/diary/foods/product/food-detail';
@@ -20,7 +20,7 @@ export class FoodProduct {
   /** Stable across pages: the variant, else the barcode, else the food. */
   get key(): string {
     return [this.props.source, this.props.foodVariantId ?? this.props.offBarcode ?? this.props.foodId ?? this.props.name].join(
-      CharConstants.colon,
+      Chars.colon,
     );
   }
 

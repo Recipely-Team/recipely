@@ -17,7 +17,7 @@ import type { AssistantScrollDirectionType } from '@presentation/base/hooks/assi
 import { moveScrollTo } from '@presentation/base/hooks/assistant/args/scrolling/move-scroll-to';
 import { scrollTargetFor } from '@presentation/base/hooks/assistant/args/scrolling/scroll-tuning';
 import { pauseTimer, resumeTimer, startTimer, stopTimer } from '@presentation/base/timers/timer-controls';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 interface RecipeDetailAssistant {
   unsavePending: boolean;
@@ -48,7 +48,7 @@ export const useRecipeDetailAssistant = (
   scrollViewRef: RefObject<ScrollViewInstance | null>,
 ): RecipeDetailAssistant => {
   const [isUnsavePending, setUnsavePending] = useState(false);
-  const scrollOffset = useRef(ValueConstants.zero);
+  const scrollOffset = useRef(Numbers.zero);
   const scrollDetail = useCallback(
     (direction: AssistantScrollDirectionType): boolean =>
       moveScrollTo(
@@ -62,8 +62,8 @@ export const useRecipeDetailAssistant = (
   const note = useRecipeNote(vm.recipeId);
   const diet = useDietProfile();
   const timerId = cookTimerId(vm.recipeId);
-  const recipeName = vm.recipe?.name ?? CharConstants.empty;
-  const cookMinutes = vm.recipe?.cookTimeMinutes ?? ValueConstants.zero;
+  const recipeName = vm.recipe?.name ?? Chars.empty;
+  const cookMinutes = vm.recipe?.cookTimeMinutes ?? Numbers.zero;
   const startCookTimer = useCallback(
     () => void startTimer(timerId, vm.recipeId, recipeName, cookMinutes),
     [timerId, vm.recipeId, recipeName, cookMinutes],

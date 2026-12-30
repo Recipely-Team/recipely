@@ -1,6 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import type { RecipeListItemDto } from '@infrastructure/recipes/dtos/recipe-list-item-dto';
 import { toRecipeSummary } from '@infrastructure/recipes/recipe-mapper';

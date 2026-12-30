@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { RegistrationChallenge } from '@domain/auth/registration-challenge';
 import type { AuthRepositoryInterface } from '@domain/auth/auth-repository-interface';
 import { Email } from '@domain/common/email';

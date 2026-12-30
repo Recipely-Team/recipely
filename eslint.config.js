@@ -1,6 +1,7 @@
 // https://docs.expo.dev/guides/using-eslint/
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
+const { default: sharedKernel } = require('@shared-kernel/eslint-plugin');
 const oneDeclarationPerFile = require('./eslint-rules/one-declaration-per-file');
 
 // Expo inlines EXPO_PUBLIC_* variables only when read with a dot (`process.env.EXPO_PUBLIC_X`); a
@@ -68,11 +69,18 @@ module.exports = defineConfig([
     },
   },
   {
+    // What every app shares comes from shared-kernel: no second copy of its characters, types or failure codes.
+    // Something a second app could use is added there, not here.
+    ...sharedKernel.configs.recommended,
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    ignores: ['**/__tests__/**', '**/__fixtures__/**', '**/__mocks__/**', 'src/presentation/i18n/locales/**'],
+  },
+  {
     // Rule 5: a number in code is a named value. Literals live only where values
     // are DEFINED — theme tokens, constants modules, a page's model/, and files
     // that are themselves a named table (*-metrics, *-sizes, *-geometry,
     // *-limits, *-constants, *-defaults, *-animation). Everywhere else reads
-    // ValueConstants (zero / one / two / three / minusOne / percent) or a name.
+    // Numbers of shared-kernel (zero / one / two / three / minusOne / hundred) or a name.
     files: ['src/**/*.ts', 'src/**/*.tsx'],
     ignores: [
       '**/__tests__/**',

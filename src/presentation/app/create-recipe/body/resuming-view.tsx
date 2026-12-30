@@ -13,7 +13,7 @@ import {
   borderWidths,
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ResumingViewProps {
   hasTopNavigation: boolean;
@@ -82,7 +82,7 @@ export const ResumingView = ({ hasTopNavigation, topInset, onClose }: ResumingVi
         </View>
 
         <View style={styles.rows}>
-          {ROW_WIDTHS.slice(ValueConstants.zero, ROW_COUNT).map((width) => (
+          {ROW_WIDTHS.slice(Numbers.zero, ROW_COUNT).map((width) => (
             <SkeletonLoader key={width} width={width} height={ROW_HEIGHT} borderRadius={radii.sm} />
           ))}
         </View>
@@ -93,7 +93,7 @@ export const ResumingView = ({ hasTopNavigation, topInset, onClose }: ResumingVi
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   header: {
     flexDirection: 'row',

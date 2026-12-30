@@ -4,8 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import type { Href } from 'expo-router';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants';
-import { isString } from '@core/guards/type-guards';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
 import { usePortionScaling } from '@presentation/app/recipes/[recipeId]/hooks/use-portion-scaling';
 import { useRecipeNote } from '@presentation/app/recipes/[recipeId]/hooks/notes/use-recipe-note';
 import { useCookRecipe } from '@presentation/app/recipes/[recipeId]/cook/hooks/use-cook-recipe';
@@ -38,7 +37,7 @@ const NONE: readonly never[] = [];
 export const useCookMode = (): UseCookModeResult => {
   const router = useRouter();
   const params = useLocalSearchParams<{ recipeId: string; step?: string }>();
-  const recipeId = isString(params.recipeId) ? params.recipeId : CharConstants.empty;
+  const recipeId = isString(params.recipeId) ? params.recipeId : Chars.empty;
   const { stepProgressStore, recipeDetailStore } = useStores();
   const state = useCookRecipe(recipeId);
   const recipe = state.status === CookRecipeStatus.Ready || state.status === CookRecipeStatus.Empty ? state.recipe : null;
@@ -52,7 +51,7 @@ export const useCookMode = (): UseCookModeResult => {
   const [isIngredientsOpen, setIngredientsOpen] = useState(false);
 
   const usesByStep = (recipe?.ingredientsByStep() ?? NONE).map((uses) => uses.flatMap((at) => portions.ingredients[at] ?? []));
-  const currentStep = steps[navigation.index] ?? CharConstants.empty;
+  const currentStep = steps[navigation.index] ?? Chars.empty;
 
   const onExit = useCallback(() => {
     if (router.canGoBack()) router.back();
@@ -63,20 +62,20 @@ export const useCookMode = (): UseCookModeResult => {
   const { finish } = photoOffer;
 
   const onNext = useCallback(() => {
-    if (steps.length === ValueConstants.zero) return;
+    if (steps.length === Numbers.zero) return;
     setStepDone(recipeId, navigation.index, true);
     if (navigation.isLast) finish();
     else navigation.next();
   }, [steps.length, setStepDone, recipeId, navigation, finish]);
 
-  useCookingSession(recipeId, recipe?.name ?? CharConstants.empty, steps, navigation.index, (moved) => {
-    for (let passed = navigation.index; passed < moved; passed += ValueConstants.one) setStepDone(recipeId, passed, true);
+  useCookingSession(recipeId, recipe?.name ?? Chars.empty, steps, navigation.index, (moved) => {
+    for (let passed = navigation.index; passed < moved; passed += Numbers.one) setStepDone(recipeId, passed, true);
     navigation.goTo(moved);
   });
 
   const onSwipe = useCallback(
     (direction: number) => {
-      if (direction > ValueConstants.zero) navigation.next();
+      if (direction > Numbers.zero) navigation.next();
       else navigation.previous();
     },
     [navigation],
@@ -85,7 +84,7 @@ export const useCookMode = (): UseCookModeResult => {
   return {
     recipeId,
     state,
-    recipeName: recipe?.name ?? CharConstants.empty,
+    recipeName: recipe?.name ?? Chars.empty,
     steps,
     ingredients: portions.ingredients,
     navigation,
@@ -93,7 +92,7 @@ export const useCookMode = (): UseCookModeResult => {
     currentStep,
     note: useRecipeNote(recipeId),
     usesByStep,
-    stepMinutes: currentStep.length > ValueConstants.zero ? stepDurationMinutes(currentStep) : null,
+    stepMinutes: currentStep.length > Numbers.zero ? stepDurationMinutes(currentStep) : null,
     onToggleStep: useCallback((index: number) => toggleStep(recipeId, index), [toggleStep, recipeId]),
     onNext,
     onPrevious: navigation.previous,

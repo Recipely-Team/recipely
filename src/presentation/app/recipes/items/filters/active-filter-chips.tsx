@@ -9,7 +9,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, borderWidths, colorAlphas } from '@presentation/base/theme';
 import type { Difficulty } from '@domain/recipes/difficulty';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ActiveFilterChipsProps {
   filters: UiFilters;
@@ -38,9 +38,9 @@ export const ActiveFilterChips = ({
   const nonCuisineFilterCount =
     filters.categories.length +
     filters.difficulties.length +
-    (filters.maxTime > ValueConstants.zero ? ValueConstants.one : ValueConstants.zero);
+    (filters.maxTime > Numbers.zero ? Numbers.one : Numbers.zero);
 
-  if (nonCuisineFilterCount === ValueConstants.zero) return null;
+  if (nonCuisineFilterCount === Numbers.zero) return null;
 
   return (
     <ScrollView
@@ -76,7 +76,7 @@ export const ActiveFilterChips = ({
           <Ionicons name="close-circle" size={iconSizes.sm} color={colors.primary} />
         </Pressable>
       ))}
-      {filters.maxTime > ValueConstants.zero ? (
+      {filters.maxTime > Numbers.zero ? (
         <Pressable
           onPress={onRemoveMaxTime}
           style={[styles.activeChip, { backgroundColor: colors.primary + colorAlphas.faint, borderColor: colors.primary + colorAlphas.soft }]}

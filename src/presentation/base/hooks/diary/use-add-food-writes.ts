@@ -2,8 +2,7 @@ import { useCallback, useState } from 'react';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { NewFoodLogEntry } from '@domain/diary/entry/new-food-log-entry';
 import type { FoodLogEntryChanges } from '@domain/diary/entry/food-log-entry-changes';
-import type { Failure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { toastStore } from '@presentation/base/feedback/toast-store';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
@@ -76,7 +75,7 @@ export const useAddFoodWrites = (
       }
       setSubmitting(false);
       const count = String(saved.filter(Boolean).length);
-      const meal = entries[ValueConstants.zero]?.meal;
+      const meal = entries[Numbers.zero]?.meal;
       if (failure === null && meal !== undefined) {
         onClose();
         const message = t.diary.mealLogAdded.replace('{n}', count).replace('{meal}', mealLabel(t, meal));

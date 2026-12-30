@@ -1,5 +1,5 @@
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { FeatureFlagRepository } from '@infrastructure/flags/feature-flag-repository';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';

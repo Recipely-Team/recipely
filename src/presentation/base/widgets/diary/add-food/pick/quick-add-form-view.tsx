@@ -9,7 +9,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { fontSizes, fontWeights, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface QuickAddFormViewProps {
   initialMeal: MealSlotType;
@@ -64,7 +64,7 @@ export const QuickAddFormView = ({ initialMeal, initialName, isSubmitting, onSub
       <MealPicker value={form.meal} onChange={form.setMeal} />
       <View style={styles.submit}>
         <PrimaryButton
-          label={strings.addToDiaryKcal.replace('{k}', formatWholeNumber(food?.perServing.calories ?? ValueConstants.zero, locale))}
+          label={strings.addToDiaryKcal.replace('{k}', formatWholeNumber(food?.perServing.calories ?? Numbers.zero, locale))}
           onPress={() => {
             if (food !== null) onSubmit(food, form.meal);
           }}
@@ -79,6 +79,6 @@ export const QuickAddFormView = ({ initialMeal, initialName, isSubmitting, onSub
 const styles = StyleSheet.create({
   stack: { gap: spacing.sm, paddingTop: spacing.md },
   macroRow: { flexDirection: 'row', gap: spacing.sm },
-  macro: { flex: ValueConstants.one, gap: spacing.xs },
+  macro: { flex: Numbers.one, gap: spacing.xs },
   submit: { marginTop: spacing.sm },
 });

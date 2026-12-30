@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -31,7 +31,7 @@ export const CollectionHeader = ({ collection, onBack, onMore }: CollectionHeade
   const titleBlock = (
     <View style={styles.titleBlock}>
       <SizedText size={hasTopNavigation ? fontSizes.title : fontSizes.display} weight={fontWeights.heavy} accessibilityRole="header">
-        {collection?.name ?? CharConstants.empty}
+        {collection?.name ?? Chars.empty}
       </SizedText>
       {collection === null ? null : (
         <SizedText size={fontSizes.medium} color={colors.textSubtle}>
@@ -64,5 +64,5 @@ const styles = StyleSheet.create({
   pad: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm, gap: spacing.md },
   bar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   webRow: { flexDirection: 'row', alignItems: 'center', paddingTop: spacing.lg },
-  titleBlock: { flex: ValueConstants.one, gap: spacing.xxs },
+  titleBlock: { flex: Numbers.one, gap: spacing.xxs },
 });

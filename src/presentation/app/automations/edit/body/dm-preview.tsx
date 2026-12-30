@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { ReadableText } from '@presentation/base/widgets/text/readable-text';
 import { CreatorPlatform } from '@domain/creators/creator-platform';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { RecipeImage } from '@presentation/base/widgets/media/recipe-image';
@@ -60,10 +60,10 @@ export const DmPreview = ({ handle, dmText, recipeName, recipeImage, publicReply
             <RecipeImage accessibilityLabel={null} uri={recipeImage} placeholderCompact style={StyleSheet.absoluteFill} />
           </View>
           <View style={styles.recipeText}>
-            <SizedText size={fontSizes.caption} weight={fontWeights.bold} numberOfLines={ValueConstants.two}>
+            <SizedText size={fontSizes.caption} weight={fontWeights.bold} numberOfLines={Numbers.two}>
               {recipeName}
             </SizedText>
-            <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+            <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
               {copy.previewLink}
             </SizedText>
           </View>
@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
   },
   link: { textDecorationLine: 'underline' },
   recipe: { alignSelf: 'flex-end', width: AutomationMetrics.previewCardWidth, borderRadius: radii.lg, borderWidth: borderWidths.hairline, overflow: 'hidden' },
-  recipeImage: { aspectRatio: ValueConstants.two },
+  recipeImage: { aspectRatio: Numbers.two },
   recipeText: { padding: spacing.sm, gap: spacing.xxs },
   reply: { borderTopWidth: borderWidths.hairline, borderStyle: 'dashed', paddingTop: spacing.sm, gap: spacing.xxs },
 });

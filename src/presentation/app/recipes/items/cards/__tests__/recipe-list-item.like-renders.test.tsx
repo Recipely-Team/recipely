@@ -29,7 +29,7 @@ import { configureLikesStore } from '@application/likes/likes-store';
 import type { SetRecipeLikeUseCase } from '@application/likes/set-recipe-like-use-case';
 import type { LikedRecipesStore } from '@application/recipes/liked/liked-recipes-store-contract';
 import type { ApplicationStores } from '@application/di/application-stores';
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 import { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';

@@ -1,12 +1,10 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { LogTag, DECRYPT_FAILED_LOG } from '@infrastructure/constants/log-tag';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { HttpStatus , isSuccessStatus } from '@infrastructure/network/http/http-status';
 import { HttpMethod } from '@infrastructure/network/http/http-method';
 import { HttpHeader, HttpMediaType } from '@infrastructure/network/http/http-header';
-import type { Result } from '@core/result/result';
-import { type Failure, NetworkFailure, TimeoutFailure, ValidationFailure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { NetworkFailure, TimeoutFailure, ValidationFailure } from '@core/failure';
 import { MULTIPART_UPLOAD_TIMEOUT_MS } from '@infrastructure/constants/api/api-timeouts';
 import { decryptEnvelope } from '@infrastructure/crypto/aes-envelope';
 import { failureFromResponse } from '@infrastructure/network/errors/failure-from-response';
@@ -102,7 +100,7 @@ export const uploadMultipart = async <T>(
         console.log(`${LogTag.multipartResponse} network error ${fullUrl} (status=${xhr.status}, body="${xhr.responseText}")`);
       }
       // Connection-level failure (status 0 = no response).
-      resolve(fail(new NetworkFailure(DiagnosticMessage.network.uploadFailed(xhr.status || ValueConstants.zero))));
+      resolve(fail(new NetworkFailure(DiagnosticMessage.network.uploadFailed(xhr.status || Numbers.zero))));
     };
 
     xhr.ontimeout = (): void => {

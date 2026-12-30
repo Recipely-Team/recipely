@@ -4,7 +4,7 @@ import { ReportCommentSheet, type ReportCommentSheetProps } from '@presentation/
 import { FeedbackDialog } from '@presentation/base/widgets/dialogs/feedback-dialog';
 import { SignInPromptSheet } from '@presentation/base/widgets/sheets/sign-in-prompt-sheet';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 
 export interface RecipeDetailSheetsProps {
@@ -77,7 +77,7 @@ export const RecipeDetailSheets = (props: RecipeDetailSheetsProps): React.JSX.El
     <FeedbackDialog
       visible={props.photoError !== null}
       title={t.recipes.addPhoto}
-      message={props.photoError ?? CharConstants.empty}
+      message={props.photoError ?? Chars.empty}
       primaryLabel={t.common.ok}
       onPrimary={props.onDismissPhotoError}
       onClose={props.onDismissPhotoError}

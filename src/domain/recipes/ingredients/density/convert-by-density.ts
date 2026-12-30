@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { Quantity } from '@domain/recipes/ingredients/quantity/quantity';
 import { MeasureDimension } from '@domain/recipes/ingredients/quantity/measure-dimension';
 import { MeasureUnit, type MeasureUnitType } from '@domain/recipes/ingredients/quantity/measure-unit';
@@ -18,7 +18,7 @@ const KITCHEN_PARTS = { quarters: 4, thirds: 3 } as const;
 const snap = (value: number, step: number): number => Math.max(step, Math.round(value / step) * step);
 
 const kitchenFraction = (value: number): number =>
-  Object.values(KITCHEN_PARTS).map((parts) => snap(value, ValueConstants.one / parts)).reduce((best, next) => (Math.abs(next - value) < Math.abs(best - value) ? next : best));
+  Object.values(KITCHEN_PARTS).map((parts) => snap(value, Numbers.one / parts)).reduce((best, next) => (Math.abs(next - value) < Math.abs(best - value) ? next : best));
 
 const roundEstimate = (value: number, unit: MeasureUnitType): number => {
   if (unit === MeasureUnit.Gram) return snap(value, GRAM_STEPS.find(({ from }) => value >= from)?.step ?? KILOGRAM_STEP);
@@ -51,7 +51,7 @@ export const convertByDensity = (quantity: Quantity, system: UnitSystemType, gra
   const isWeighing = system === UnitSystem.Metric && from.dimension === MeasureDimension.Volume;
   const isPouring = system === UnitSystem.Imperial && from.dimension === MeasureDimension.Mass;
   if (!isWeighing && !isPouring) return quantity.inSystem(system);
-  const perUnit = from.base * (isWeighing ? gramsPerMillilitre : ValueConstants.one / gramsPerMillilitre);
+  const perUnit = from.base * (isWeighing ? gramsPerMillilitre : Numbers.one / gramsPerMillilitre);
   const { upTo } = quantity;
   const inBase = Quantity.create(quantity.amount * perUnit, isWeighing ? MeasureUnit.Gram : MeasureUnit.Millilitre, upTo === null ? null : upTo * perUnit);
   return inBase.ok ? rounded(inBase.value.inSystem(system)) : quantity.inSystem(system);

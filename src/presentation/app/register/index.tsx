@@ -14,7 +14,7 @@ import { RegisterHero } from '@presentation/app/register/body/register-hero';
 import { RegisterForm } from '@presentation/app/register/body/register-form';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, iconSizes, controlSizes, decorSizes, borderWidths, zIndices } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
 import { enterApp } from '@presentation/navigation/enter-app';
 import { useTranslations } from '@presentation/i18n';
@@ -43,8 +43,8 @@ export const RegisterScreen = (): React.JSX.Element => {
         <>
           <LinearGradient
             colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-            start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-            end={{ x: ValueConstants.one, y: ValueConstants.one }}
+            start={{ x: Numbers.zero, y: Numbers.zero }}
+            end={{ x: Numbers.one, y: Numbers.one }}
             style={styles.gradient}
           />
           <Pressable
@@ -68,9 +68,9 @@ export const RegisterScreen = (): React.JSX.Element => {
 const styles = StyleSheet.create({
   gradient: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
+    top: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
     height: decorSizes.gradientHeight,
     borderBottomStartRadius: radii.xxxl,
     borderBottomEndRadius: radii.xxxl,

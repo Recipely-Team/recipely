@@ -13,7 +13,7 @@ import { PlanPickRow } from '@presentation/base/widgets/meal-plan/plan-pick-row'
 import { failureContent } from '@presentation/base/errors/failure-lookups';
 import { diarySizes, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { ListConstants } from '@presentation/base/constants';
 
 export interface PlanPickStepProps {
@@ -48,7 +48,7 @@ export const PlanPickStep = ({ onChoose }: PlanPickStepProps): React.JSX.Element
     if (recipes.status === StoreStatus.Error) {
       return <PickMessage title={failureContent(t, recipes.failure).title} hint={null} action={{ label: strings.tryAgain, icon: 'refresh', onPress: picker.retry }} />;
     }
-    if (recipes.items.length === ValueConstants.zero) return <PickMessage title={emptyCopy(t, picker.tab, picker.query)} hint={null} action={null} />;
+    if (recipes.items.length === Numbers.zero) return <PickMessage title={emptyCopy(t, picker.tab, picker.query)} hint={null} action={null} />;
     return (
       <FlatList
         // Explicit: FlatList clips by default on Android, which crashes Fabric (rule R).
@@ -60,7 +60,7 @@ export const PlanPickStep = ({ onChoose }: PlanPickStepProps): React.JSX.Element
         renderItem={({ item }) => <PlanPickRow hit={item} onPress={onChoose} />}
         onEndReached={recipes.hasMore ? picker.loadMore : undefined}
         keyboardShouldPersistTaps="handled"
-        initialNumToRender={diarySizes.pickSkeletonRows * ValueConstants.two}
+        initialNumToRender={diarySizes.pickSkeletonRows * Numbers.two}
       />
     );
   };
@@ -77,6 +77,6 @@ export const PlanPickStep = ({ onChoose }: PlanPickStepProps): React.JSX.Element
 };
 
 const styles = StyleSheet.create({
-  root: { flexShrink: ValueConstants.one, gap: spacing.md, minHeight: diarySizes.pickBodyMinHeight },
-  list: { flexShrink: ValueConstants.one },
+  root: { flexShrink: Numbers.one, gap: spacing.md, minHeight: diarySizes.pickBodyMinHeight },
+  list: { flexShrink: Numbers.one },
 });

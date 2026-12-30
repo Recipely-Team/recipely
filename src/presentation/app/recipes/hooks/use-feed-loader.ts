@@ -11,7 +11,7 @@ import { toRecipeFilters } from '@presentation/app/recipes/model/filtering/to-re
 import { useRefreshFailureToast } from '@presentation/app/recipes/hooks/use-refresh-failure-toast';
 import type { SortKey } from '@presentation/app/recipes/model/sorting/sort-key';
 import type { UiFilters } from '@presentation/app/recipes/model/filtering/ui-filters';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** What the feed is asking for right now. */
 interface FeedQuery {
@@ -69,11 +69,11 @@ export const useFeedLoader = ({ filters, sortBy, debouncedSearch }: FeedQuery) =
     if (state.status === StoreStatus.Idle) void load(toRecipeFilters(filters, sortBy, debouncedSearch));
   }, [state.status, load, filters, sortBy, debouncedSearch]);
 
-  const [pendingReloads, setPendingReloads] = useState(ValueConstants.zero);
+  const [pendingReloads, setPendingReloads] = useState(Numbers.zero);
   const reload = useCallback(
     async (next: RecipeFilters): Promise<void> => {
-      setPendingReloads((n) => n + ValueConstants.one);
-      await load(next).finally(() => setPendingReloads((n) => n - ValueConstants.one));
+      setPendingReloads((n) => n + Numbers.one);
+      await load(next).finally(() => setPendingReloads((n) => n - Numbers.one));
     },
     [load],
   );
@@ -138,5 +138,5 @@ export const useFeedLoader = ({ filters, sortBy, debouncedSearch }: FeedQuery) =
 
   useRefreshFailureToast(state.status === StoreStatus.Loaded ? state.refreshFailure : undefined);
 
-  return { state, load, reload, loadMore, onRefresh, isPullRefreshing, isReloading: pendingReloads > ValueConstants.zero };
+  return { state, load, reload, loadMore, onRefresh, isPullRefreshing, isReloading: pendingReloads > Numbers.zero };
 };

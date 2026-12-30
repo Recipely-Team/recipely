@@ -67,8 +67,8 @@
  *      Security nor sets usesCleartextTraffic (CLAUDE.md §24).
  *   AU. No Intl API Hermes lacks (PluralRules, RelativeTimeFormat, ListFormat,
  *      Segmenter, DisplayNames, Locale, DurationFormat) outside tests (§24).
- *   AV. No bare separator or character literal ('@', ', ', '\n', '', …) where
- *      CharConstants names it (§5).
+ *   AV. (moved) A bare separator or character literal is refused by ESLint's
+ *      `shared-kernel/use-kernel-chars`, which every app on the kernel shares.
  *   AW. No `useStore(authStore, (s) => s.state)` in presentation — select what is used
  *      (useSignedInUserId / useIsSignedIn / useSignedInUser, or s.state.status).
  *   AX. Every state a store can be in is a named type in a `states/` folder;
@@ -242,14 +242,14 @@ for (const file of files) {
   }
 
   // --- G: entity naming (CLAUDE.md §21) -------------------------------------
-  // A class extending BaseEntity must be named `*Entity` and live in a
+  // A class extending Entity must be named `*Entity` and live in a
   // `*-entity.ts` file, so entities are recognizable by name and file alike.
-  const entityRe = /export\s+(?:default\s+)?(?:abstract\s+)?class\s+([A-Za-z0-9_]+)\s+extends\s+BaseEntity\b/g;
+  const entityRe = /export\s+(?:default\s+)?(?:abstract\s+)?class\s+([A-Za-z0-9_]+)\s+extends\s+Entity\b/g;
   for (const m of src.matchAll(entityRe)) {
     const name = m[1];
     const base = path.basename(file).replace(/\.tsx?$/, '');
     if (!name.endsWith('Entity')) {
-      errors.push(`${file}: '${name}' extends BaseEntity but is not named '*Entity' (CLAUDE.md §21)`);
+      errors.push(`${file}: '${name}' extends Entity but is not named '*Entity' (CLAUDE.md §21)`);
     }
     if (!base.endsWith('-entity')) {
       errors.push(`${file}: entity '${name}' must live in a '*-entity.ts' file (CLAUDE.md §21)`);
@@ -924,6 +924,7 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
 //   - a status literal outside the one file that defines the vocabulary;
 //   - a `Failure` built from a sentence typed at the call site instead of the
 //     `DiagnosticMessage` catalogue;
+//   - a bare `new Failure(`, which no `instanceof NotFoundFailure` branch would see;
 //   - a hand-written `typeof x === 'object'`, whose companion `x !== null` is the
 //     half a reader skims past — `typeof null` is 'object'.
 {
@@ -939,10 +940,13 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
       errors.push(`${file}: status literal '${m[1]}' — use StoreStatus (CLAUDE.md §5)`);
     }
     for (const m of src.matchAll(/typeof \w[\w.]* === '(string|object)'/g)) {
-      errors.push(`${file}: ${m[0]} — use the guards in @core/guards/type-guards (CLAUDE.md §5)`);
+      errors.push(`${file}: ${m[0]} — use the type guards of shared-kernel (CLAUDE.md §5)`);
     }
     for (const m of src.matchAll(/new (\w*Failure)\(\s*['"`]([^'"`]{4,})/g)) {
       errors.push(`${file}: ${m[1]} built from an inline message "${m[2].slice(0, 32)}…" — add it to DiagnosticMessage (CLAUDE.md §5)`);
+    }
+    if (!file.includes('core/failure/kinds/') && /\bnew Failure\(|\bFailure\.fromHttpStatus\(/.test(src)) {
+      errors.push(`${file}: a bare Failure — build a kind from core/failure/kinds, or every instanceof check misses it (CLAUDE.md §5)`);
     }
   }
 }
@@ -1617,7 +1621,7 @@ function openingTag(src, at) {
     /-tuning\.ts$/.test(rel);
 
   // 0 and 1 are structural rather than designed — `flex: 1`, `opacity: 1`,
-  // `zIndex: 0`. Rule 5 routes those to ValueConstants, which is a separate
+  // `zIndex: 0`. Rule 5 routes those to Numbers, which is a separate
   // (and much noisier) argument than the one this rule is making.
   const STRUCTURAL = new Set(['0', '1', '-1']);
 
@@ -1663,80 +1667,6 @@ function openingTag(src, at) {
   };
 
   if (fs.existsSync(PRESENTATION)) walk(PRESENTATION);
-}
-
-// --- AV: no bare separator literal where CharConstants names it (CLAUDE.md §5) --
-// `email.split('@')`, `join(', ')`, `{' '}`, `padStart(2, '0')` and four copies
-// of `const AT = '@'` had crept in beside a CharConstants that already named
-// most of them. The values below are read from char-constants.ts itself, so a
-// character added there is enforced everywhere at once.
-//
-// A tokenizer, not a regex: `['92%', '78%']` holds the text `', '` between two
-// literals, which a regex reads as a separator. Template literals are skipped
-// whole (their text is the template), as are comments. A `| ''` union is a
-// type, not a value.
-{
-  const charSource = fs.readFileSync(path.join(SRC, 'core/constants/char-constants.ts'), 'utf8');
-  const NAMED = new Map();
-  for (const m of charSource.matchAll(/^\s*(\w+):\s*'((?:\\.|[^'\\])*)'\s+as string,/gm)) {
-    NAMED.set(JSON.parse(`"${m[2].replace(/"/g, '\\"').replace(/\\u2212/g, '\u2212')}"`), m[1]);
-  }
-  // A digit is data far more often than a pad character (SVG offsets, stored flags).
-  NAMED.delete('0');
-
-  /** Every quoted literal in `src` with what precedes it, skipping comments and templates. */
-  const literals = function* (src) {
-    let i = 0;
-    while (i < src.length) {
-      const c = src[i];
-      if (c === '/' && src[i + 1] === '/') { i = src.indexOf('\n', i); if (i < 0) return; continue; }
-      if (c === '/' && src[i + 1] === '*') { i = src.indexOf('*/', i + 2); if (i < 0) return; i += 2; continue; }
-      if (c === '`') {
-        let depth = 0;
-        for (i += 1; i < src.length; i += 1) {
-          if (src[i] === '\\') { i += 1; continue; }
-          if (src[i] === '$' && src[i + 1] === '{') { depth += 1; i += 1; continue; }
-          if (src[i] === '}' && depth > 0) { depth -= 1; continue; }
-          if (src[i] === '`' && depth === 0) break;
-        }
-        i += 1;
-        continue;
-      }
-      if (c === "'" || c === '"') {
-        const start = i;
-        let raw = '';
-        for (i += 1; i < src.length && src[i] !== c && src[i] !== '\n'; i += 1) {
-          if (src[i] === '\\') { raw += src[i] + src[i + 1]; i += 1; continue; }
-          raw += src[i];
-        }
-        i += 1;
-        yield { raw, before: src.slice(Math.max(0, start - 3), start), at: start };
-        continue;
-      }
-      i += 1;
-    }
-  };
-
-  const decode = (raw) => { try { return JSON.parse(`"${raw.replace(/"/g, '\\"')}"`); } catch { return raw; } };
-
-  for (const file of files) {
-    if (isTest(file) || file.startsWith('core/constants/') || file.startsWith('presentation/i18n/locales/')) continue;
-    if (/__fixtures__|__mocks__/.test(file)) continue;
-    const src = fs.readFileSync(path.join(SRC, file), 'utf8');
-    if (/^import /m.test(src) === false && !/\.(ts|tsx)$/.test(file)) continue;
-    const found = new Set();
-    for (const { raw, before, at } of literals(src)) {
-      const value = decode(raw);
-      if (!NAMED.has(value)) continue;
-      if (/\|\s*$/.test(before)) continue;
-      const lineStart = src.lastIndexOf('\n', at) + 1;
-      if (/^\s*import\b/.test(src.slice(lineStart, at))) continue;
-      found.add(`'${raw}' → CharConstants.${NAMED.get(value)}`);
-    }
-    if (found.size > 0) {
-      errors.push(`${file}: bare character literal(s) — ${[...found].slice(0, 3).join(', ')} (CLAUDE.md §5)`);
-    }
-  }
 }
 
 // --- AW: no subscription to the whole auth state (CLAUDE.md §8) --------------
@@ -1996,7 +1926,7 @@ function openingTag(src, at) {
 // too broad (an eye icon in a password field matched); the pin to the bottom
 // edge is what names the defect.
 {
-  const PINNED_TO_BOTTOM = /bottom:\s*(?:ValueConstants\.zero|0)\b/;
+  const PINNED_TO_BOTTOM = /bottom:\s*(?:Numbers\.zero|0)\b/;
   const ABSOLUTE = /position:\s*'absolute'/;
   const TAKES_TYPING = /\bTextInput\b|\bAutoGrowTextInput\b/;
   const READS_KEYBOARD = /KeyboardAvoider|useKeyboardHeight|useKeyboardVisible/;

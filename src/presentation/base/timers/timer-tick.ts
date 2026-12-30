@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { TimerTimeConstants } from '@presentation/base/timers/timer-time-constants';
 
 type TickListener = () => void;
@@ -43,7 +43,7 @@ export const subscribeToTick = (listener: TickListener): (() => void) => {
 
   return () => {
     listeners.delete(listener);
-    if (listeners.size === ValueConstants.zero && handle !== null) {
+    if (listeners.size === Numbers.zero && handle !== null) {
       clearInterval(handle);
       handle = null;
     }

@@ -16,7 +16,7 @@ import { FormBanner } from '@presentation/base/widgets/feedback/form-banner';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { HouseholdQuestionKind } from '@presentation/app/household/model/household-question-kind';
 
 export interface HouseholdBodyProps {
@@ -49,7 +49,7 @@ export const HouseholdBody = ({ vm }: HouseholdBodyProps): React.JSX.Element => 
     const taken = t.errors.householdTaken;
     return (
       <>
-        {invite.isOpen ? <FormBanner message={[taken.title, taken.body].join(CharConstants.newline)} severity={SeverityType.Neutral} onDismiss={invite.close} /> : null}
+        {invite.isOpen ? <FormBanner message={[taken.title, taken.body].join(Chars.newline)} severity={SeverityType.Neutral} onDismiss={invite.close} /> : null}
         <HouseholdHome
           household={household}
           viewerId={viewerId}

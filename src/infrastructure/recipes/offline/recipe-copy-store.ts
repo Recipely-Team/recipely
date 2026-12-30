@@ -1,13 +1,11 @@
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isObject } from '@core/guards/type-guards';
+import { Chars, isRecord, type KeyValueStore, Numbers } from '@shared-kernel/core';
 import type { SessionEndCounterInterface } from '@infrastructure/storage/session-end-counter-interface';
 import type { RecipeDto } from '@infrastructure/recipes/dtos/recipe-dto';
 
 /** A recipe as it was sent, and the language it was sent in. */
 type RecipeCopy = RecipeDto & { readonly keptIn?: string };
 
-const isCopy = (copy: unknown): copy is RecipeCopy => isObject(copy) && typeof copy['id'] === 'string';
+const isCopy = (copy: unknown): copy is RecipeCopy => isRecord(copy) && typeof copy['id'] === 'string';
 
 /** About 4 KB a recipe: the whole slot stays under half a megabyte. */
 const MAX_COPIES = 100;
@@ -31,11 +29,11 @@ export class RecipeCopyStore {
   private queue: Promise<void> = Promise.resolve();
 
   constructor(
-    private readonly store: KeyValueStoreInterface,
+    private readonly store: KeyValueStore,
     private readonly storageKey: string,
-    private readonly sessions: SessionEndCounterInterface = { endedSessions: () => ValueConstants.zero },
+    private readonly sessions: SessionEndCounterInterface = { endedSessions: () => Numbers.zero },
     /** The language requests ask in now; take it before asking, like `sameSession`. */
-    readonly language: () => string = () => CharConstants.empty,
+    readonly language: () => string = () => Chars.empty,
   ) {}
 
   /** Take it before asking for a recipe; it answers false once that session has ended. */
@@ -76,13 +74,13 @@ export class RecipeCopyStore {
   private change(next: (copies: readonly RecipeCopy[]) => readonly RecipeCopy[], isSession: () => boolean = this.sameSession()): Promise<void> {
     this.queue = this.queue.then(async () => {
       const changed = next(await this.read());
-      if (isSession()) await this.store.setItem(this.storageKey, JSON.stringify(changed));
+      if (isSession()) await this.store.write(this.storageKey, JSON.stringify(changed));
     });
     return this.queue;
   }
 
   private async read(): Promise<readonly RecipeCopy[]> {
-    const read = await this.store.getItem(this.storageKey);
+    const read = await this.store.read(this.storageKey);
     if (!read.ok || read.value === null) return [];
     try {
       const stored: unknown = JSON.parse(read.value);

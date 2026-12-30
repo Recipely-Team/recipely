@@ -1,18 +1,15 @@
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, isBlank, ok, type Result } from '@shared-kernel/core';
 import type { CommentEntityProps } from '@domain/comments/comment-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
 import { ViewerReaction } from '@domain/common/viewer-reaction';
-import { isBlank } from '@core/guards/type-guards';
 
 
 /**
  * Domain entity representing a user comment on a recipe. Validates that `id`,
  * `body`, `authorId`, and `recipeId` are all non-empty before construction.
  */
-export class CommentEntity extends BaseEntity<CommentEntityProps> {
+export class CommentEntity extends Entity<CommentEntityProps> {
   private constructor(props: CommentEntityProps) {
     super(props);
   }

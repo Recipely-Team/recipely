@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from '@shared-kernel/core';
 import type { SubscriptionPurchase } from '@domain/subscriptions/subscription-purchase';
 import type { VerifySubscriptionRequestDto } from '@infrastructure/subscriptions/dtos/verify-subscription-request-dto';
 

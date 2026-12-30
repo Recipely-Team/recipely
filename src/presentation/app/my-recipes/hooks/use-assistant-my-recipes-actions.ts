@@ -8,7 +8,7 @@ import { draftName } from '@presentation/app/my-recipes/model/draft-name';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { TabType } from '@presentation/app/my-recipes/model/tab-type';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /** What this screen lends the assistant, named where it is consumed. */
@@ -69,7 +69,7 @@ export const useAssistantMyRecipesActions = (deps: AssistantMyRecipesActionsDeps
     AssistantAction.SwitchTab,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const wanted = machineLower(arg ?? CharConstants.empty);
+        const wanted = machineLower(arg ?? Chars.empty);
         const match = Object.values(TabType).find((value) => value === wanted);
         if (match === undefined) return { ok: false, error: AssistantActionError.UnknownTab };
 

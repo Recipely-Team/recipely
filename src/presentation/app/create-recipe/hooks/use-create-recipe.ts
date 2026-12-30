@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { isString } from '@core/guards/type-guards';
+import { isString } from '@shared-kernel/core';
 import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Crypto from 'expo-crypto';

@@ -1,4 +1,4 @@
-import { isString } from '@core/guards/type-guards';
+import { isString } from '@shared-kernel/core';
 import type { CreatorClaim } from '@domain/creators/creator-claim';
 import type { CreatorClaimDto } from '@infrastructure/creators/dtos/creator-claim-dto';
 import { toCreatorClaim } from '@infrastructure/creators/to-creator-claim';

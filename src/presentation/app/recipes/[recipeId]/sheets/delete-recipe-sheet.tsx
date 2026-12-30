@@ -5,7 +5,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { spacing, radii, fontSizes, fontWeights, lineHeightFor, controlSizes, opacities } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface DeleteRecipeSheetProps {
   visible: boolean;
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
   },
   deleteSheetBtn: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: controlSizes.buttonSm,
     borderRadius: radii.lg,
     alignItems: 'center',

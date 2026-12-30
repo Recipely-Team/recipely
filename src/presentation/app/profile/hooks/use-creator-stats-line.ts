@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { StatsRange } from '@domain/instagram/stats/stats-range';
 import { funnelRate } from '@domain/instagram/stats/funnel-rate';
 import { useStores } from '@presentation/bootstrap/use-stores';
@@ -23,7 +23,7 @@ export const useCreatorStatsLine = (): string | null => {
     void creatorStatsStore.getState().load(StatsRange.Month);
   }, [creatorStatsStore]);
 
-  if (state?.status !== StoreStatus.Loaded || state.stats.posts.length === ValueConstants.zero) return null;
+  if (state?.status !== StoreStatus.Loaded || state.stats.posts.length === Numbers.zero) return null;
   const { sent, opened } = state.stats.totals;
   return t
     .creatorStats.profileSub.replace('{s}', formatWholeNumber(sent, locale))

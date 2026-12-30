@@ -1,7 +1,6 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
-import { ValueConstants } from '@core/constants';
-import type { Failure } from '@core/failure';
+import { type Failure, Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import { RequestEpoch } from '@application/store/request-epoch';
 import { PagedListLoader } from '@application/store/paging/paged-list-loader';
@@ -41,13 +40,13 @@ export const configureBlocksStore = (deps: BlocksStoreDeps): StoreApi<BlocksStor
       if (!isCurrent()) return null;
       if (!isBlocked) loader.removeItem(userId);
       deps.onChanged(userId, isBlocked);
-      set((state) => ({ changes: state.changes + ValueConstants.one }));
+      set((state) => ({ changes: state.changes + Numbers.one }));
       return null;
     };
 
     return {
       people: { status: StoreStatus.Idle },
-      changes: ValueConstants.zero,
+      changes: Numbers.zero,
       load: async () => {
         await loader.refresh((page) => deps.list.execute(page));
       },

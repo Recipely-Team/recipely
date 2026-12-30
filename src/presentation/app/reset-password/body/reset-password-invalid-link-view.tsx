@@ -5,7 +5,7 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontWeights, iconSizes, decorSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 interface ResetPasswordInvalidLinkViewProps {
   onBack: () => void;
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   successCircle: {
     width: decorSizes.statusCircle,
     height: decorSizes.statusCircle,
-    borderRadius: decorSizes.statusCircle / ValueConstants.two,
+    borderRadius: decorSizes.statusCircle / Numbers.two,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',

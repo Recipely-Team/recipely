@@ -1,6 +1,4 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { CreatorStatus } from '@domain/creators/creator-status';
@@ -27,7 +25,7 @@ const isClaimStatus = (raw: string): raw is CreatorStatus => CLAIM_STATUSES.has(
  * - **There is no `none` claim.** Status `none` is the absence of a claim, so
  *   the user holds `null` instead and `create` refuses `none`.
  */
-export class CreatorClaim extends BaseValueObject<CreatorClaimValue> {
+export class CreatorClaim extends ValueObject<CreatorClaimValue> {
   private constructor(value: CreatorClaimValue) {
     super(value);
   }
@@ -40,31 +38,31 @@ export class CreatorClaim extends BaseValueObject<CreatorClaimValue> {
   }
 
   get tag(): CreatorTag {
-    return this._value.tag;
+    return this.value.tag;
   }
 
   get status(): CreatorStatus {
-    return this._value.status;
+    return this.value.status;
   }
 
   get isPending(): boolean {
-    return this._value.status === CreatorStatus.Pending;
+    return this.value.status === CreatorStatus.Pending;
   }
 
   get isApproved(): boolean {
-    return this._value.status === CreatorStatus.Approved;
+    return this.value.status === CreatorStatus.Approved;
   }
 
   get isRejected(): boolean {
-    return this._value.status === CreatorStatus.Rejected;
+    return this.value.status === CreatorStatus.Rejected;
   }
 
   /** The tag, while an admin has approved it — what the badge shows; `null` under review or refused. */
   get approvedTag(): CreatorTag | null {
-    return this.isApproved ? this._value.tag : null;
+    return this.isApproved ? this.value.tag : null;
   }
 
-  override equals(other: BaseValueObject<CreatorClaimValue>): boolean {
-    return this._value.status === other.value.status && this._value.tag.equals(other.value.tag);
+  override equals(other: ValueObject<CreatorClaimValue>): boolean {
+    return this.value.status === other.value.status && this.value.tag.equals(other.value.tag);
   }
 }

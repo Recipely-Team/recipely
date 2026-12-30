@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * **Keyed request epoch** — `RequestEpoch` per key: the newest request for one
@@ -11,11 +11,11 @@ import { ValueConstants } from '@core/constants';
  *   of them (sign-out).
  */
 export class KeyedRequestEpoch<K = string> {
-  private counter = ValueConstants.zero;
+  private counter = Numbers.zero;
   private readonly latest = new Map<K, number>();
 
   start(key: K): () => boolean {
-    this.counter += ValueConstants.one;
+    this.counter += Numbers.one;
     const mine = this.counter;
     this.latest.set(key, mine);
     return () => this.latest.get(key) === mine;

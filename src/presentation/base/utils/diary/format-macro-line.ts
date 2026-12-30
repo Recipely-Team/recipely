@@ -1,6 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
 import type { Nutrients } from '@domain/diary/nutrition/nutrients';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 
 /**
@@ -17,7 +17,7 @@ export const formatMacroLine = (t: TranslationsType, nutrients: Nutrients, local
     [strings.macroFatShort, nutrients.fat],
   ];
   return parts
-    .filter((part): part is [string, number] => part[ValueConstants.one] !== null)
+    .filter((part): part is [string, number] => part[Numbers.one] !== null)
     .map(([label, grams]) => strings.macroPart.replace('{l}', label).replace('{n}', formatWholeNumber(grams, locale)))
-    .join(CharConstants.middotSpaced);
+    .join(Chars.middotSpaced);
 };

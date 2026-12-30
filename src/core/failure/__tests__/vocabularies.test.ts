@@ -1,4 +1,3 @@
-import { FailureCode } from '@core/failure/failure-code';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 
 /**
@@ -15,14 +14,6 @@ const leaves = (node: unknown, path: string[] = []): [string, unknown][] =>
   typeof node === 'object' && node !== null
     ? Object.entries(node).flatMap(([k, v]) => leaves(v, [...path, k]))
     : [[path.join('.'), node]];
-
-describe('FailureCode', () => {
-  it('has no two members sharing a value', () => {
-    const values = Object.values(FailureCode);
-
-    expect(new Set(values).size).toBe(values.length);
-  });
-});
 
 describe('DiagnosticMessage', () => {
   const entries = leaves(DiagnosticMessage);

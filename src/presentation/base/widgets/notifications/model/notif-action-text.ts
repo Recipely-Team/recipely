@@ -1,5 +1,5 @@
 import type { TranslationsType } from '@presentation/i18n';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { creatorPlatformName } from '@presentation/base/widgets/creators/creator-platform-name';
 import { CREATOR_SLOT } from '@presentation/base/widgets/notifications/model/creator-slot';
 import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
@@ -12,7 +12,7 @@ const creatorLine = (t: TranslationsType, template: string, n: NotifItem): strin
   // A platform this build cannot name: the row still says something, never blank.
   n.creator === undefined ? t.notifications.genericLabel : template.replace(PLATFORM_SLOT, creatorPlatformName(t, n.creator.platform));
 
-const withRecipe = (label: string, n: NotifItem): string => `${label} ${n.recipeName ?? CharConstants.empty}`;
+const withRecipe = (label: string, n: NotifItem): string => `${label} ${n.recipeName ?? Chars.empty}`;
 
 /**
  * The sentence a notification says after its sender, in the catalogue's word order.

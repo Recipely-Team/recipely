@@ -5,7 +5,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, controlSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface GroupDeleteConfirmProps {
   /** `true` keeps the group's ingredients as ungrouped lines; `false` deletes them with it. */
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   choiceBody: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   choiceLabel: {
     fontWeight: fontWeights.semibold,

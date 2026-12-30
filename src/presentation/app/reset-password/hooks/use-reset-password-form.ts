@@ -4,8 +4,7 @@ import { Password } from '@domain/auth/password';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { authFormMessage } from '@presentation/base/errors/auth-form-message';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants } from '@core/constants';
-import { FailureCode } from '@core/failure';
+import { Chars, FailureKind } from '@shared-kernel/core';
 
 /**
  * The reset-password form: the two fields, the rules they must pass, and the
@@ -21,8 +20,8 @@ export function useResetPasswordForm(token: string) {
   const t = useTranslations();
   const { authStore } = useStores();
   const resetPassword = useStore(authStore, (s) => s.resetPassword);
-  const [newPassword, setNewPassword] = useState(CharConstants.empty);
-  const [confirmPassword, setConfirmPassword] = useState(CharConstants.empty);
+  const [newPassword, setNewPassword] = useState(Chars.empty);
+  const [confirmPassword, setConfirmPassword] = useState(Chars.empty);
   const [isLoading, setLoading] = useState(false);
   const [hasSucceeded, setSucceeded] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
@@ -46,8 +45,8 @@ export function useResetPasswordForm(token: string) {
     }
     setError(
       authFormMessage(t, failure, {
-        [FailureCode.NotFound]: t.resetPassword.invalidOrExpired,
-        [FailureCode.Validation]: t.resetPassword.invalidOrExpired,
+        [FailureKind.notFound]: t.resetPassword.invalidOrExpired,
+        [FailureKind.validation]: t.resetPassword.invalidOrExpired,
       }),
     );
   }, [newPassword, confirmPassword, resetPassword, token, t]);

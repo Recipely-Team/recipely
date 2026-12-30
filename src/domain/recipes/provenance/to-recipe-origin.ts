@@ -1,4 +1,4 @@
-import { isString } from '@core/guards/type-guards';
+import { isString } from '@shared-kernel/core';
 import { RecipeOrigin, type RecipeOriginType } from '@domain/recipes/provenance/recipe-origin';
 
 const KNOWN: ReadonlySet<string> = new Set(Object.values(RecipeOrigin));

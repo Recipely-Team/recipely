@@ -1,6 +1,6 @@
 import { useContext, useEffect, useEffectEvent, useState } from 'react';
 import { NavigationContext } from 'expo-router/react-navigation';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { ScreenElementsContext } from '@presentation/base/hooks/assistant/screen/screen-elements-context';
 
@@ -11,8 +11,8 @@ interface ScreenElementView {
 }
 
 /** Render order across the app — React renders parents first, top to bottom, which is reading order. */
-let rendered = ValueConstants.zero;
-const nextRenderOrder = (): number => (rendered += ValueConstants.one);
+let rendered = Numbers.zero;
+const nextRenderOrder = (): number => (rendered += Numbers.one);
 
 /**
  * Puts the calling text or control on the assistant's view of the screen.

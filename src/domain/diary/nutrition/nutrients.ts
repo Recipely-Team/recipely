@@ -1,9 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
-import { BaseValueObject } from '@core/value-object/base-value-object';
 import type { NutrientValues } from '@domain/diary/nutrition/nutrient-values';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import { AtwaterFactors } from '@domain/diary/nutrition/atwater-factors';
@@ -28,7 +25,7 @@ const scaleNullable = (value: number | null, factor: number): number | null =>
  *   are exact sums (design spec §3); rounding is a display concern.
  * - **Equality is by every field**, overriding the base's reference check.
  */
-export class Nutrients extends BaseValueObject<NutrientValues> {
+export class Nutrients extends ValueObject<NutrientValues> {
   private constructor(values: NutrientValues) {
     super(values);
   }
@@ -36,7 +33,7 @@ export class Nutrients extends BaseValueObject<NutrientValues> {
   static create(values: NutrientValues): Result<Nutrients, ValidationFailure> {
     for (const field of FIELDS) {
       const value = values[field];
-      if (value !== null && (!Number.isFinite(value) || value < ValueConstants.zero)) {
+      if (value !== null && (!Number.isFinite(value) || value < Numbers.zero)) {
         return fail(new ValidationFailure(DiagnosticMessage.diary.nutrientInvalid(field), field, ErrorMessageKey.diaryNutrientInvalid));
       }
     }
@@ -44,7 +41,7 @@ export class Nutrients extends BaseValueObject<NutrientValues> {
   }
 
   static zero(): Nutrients {
-    return new Nutrients({ calories: ValueConstants.zero, protein: null, carbs: null, fat: null, fiber: null });
+    return new Nutrients({ calories: Numbers.zero, protein: null, carbs: null, fat: null, fiber: null });
   }
 
   /** Σ of every item, ignoring nulls; an empty list is zero kcal and no macros. */
@@ -53,23 +50,23 @@ export class Nutrients extends BaseValueObject<NutrientValues> {
   }
 
   get calories(): number {
-    return this._value.calories;
+    return this.value.calories;
   }
 
   get protein(): number | null {
-    return this._value.protein;
+    return this.value.protein;
   }
 
   get carbs(): number | null {
-    return this._value.carbs;
+    return this.value.carbs;
   }
 
   get fat(): number | null {
-    return this._value.fat;
+    return this.value.fat;
   }
 
   get fiber(): number | null {
-    return this._value.fiber;
+    return this.value.fiber;
   }
 
   /** Whether any of protein, carbs or fat is known — the UI's "calories only" test. */
@@ -93,9 +90,9 @@ export class Nutrients extends BaseValueObject<NutrientValues> {
   /** Kcal the known macros account for, at 4 / 4 / 9 kcal per gram. */
   get macroCalories(): number {
     return (
-      (this.protein ?? ValueConstants.zero) * AtwaterFactors[NutritionMacro.Protein] +
-      (this.carbs ?? ValueConstants.zero) * AtwaterFactors[NutritionMacro.Carbs] +
-      (this.fat ?? ValueConstants.zero) * AtwaterFactors[NutritionMacro.Fat]
+      (this.protein ?? Numbers.zero) * AtwaterFactors[NutritionMacro.Protein] +
+      (this.carbs ?? Numbers.zero) * AtwaterFactors[NutritionMacro.Carbs] +
+      (this.fat ?? Numbers.zero) * AtwaterFactors[NutritionMacro.Fat]
     );
   }
 
@@ -121,6 +118,6 @@ export class Nutrients extends BaseValueObject<NutrientValues> {
   }
 
   override equals(other: Nutrients): boolean {
-    return FIELDS.every((field) => this._value[field] === other.value[field]);
+    return FIELDS.every((field) => this.value[field] === other.value[field]);
   }
 }

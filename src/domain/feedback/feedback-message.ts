@@ -1,7 +1,5 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { mapResult } from '@core/result/result-helpers';
+import { mapResult, type Result, ValueObject } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
 import type { FeedbackSubmission } from '@domain/feedback/feedback-submission';
 import { RequiredText } from '@domain/common/required-text';
@@ -17,7 +15,7 @@ const MESSAGE_FIELD = 'message';
  * - **`submission` is wire-ready**, so the backend never receives surrounding whitespace.
  * - **Equal when both fields are**, not only the message `value`.
  */
-export class FeedbackMessage extends BaseValueObject<string> {
+export class FeedbackMessage extends ValueObject<string> {
   private constructor(
     message: string,
     private readonly subject: string,

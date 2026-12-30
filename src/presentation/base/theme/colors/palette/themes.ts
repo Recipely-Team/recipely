@@ -3,7 +3,7 @@ import type { ThemeColors } from '@presentation/base/theme/colors/palette/theme-
 import type { ThemeDefinition } from '@presentation/base/theme/context/theme-definition';
 import type { VariantSemantics } from '@presentation/base/theme/colors/surfaces/variant-semantics';
 import type { Palette } from '@presentation/base/theme/colors/palette/palette';
-import { CharConstants, RadixConstants, RegexConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers, Patterns, Radix } from '@shared-kernel/core';
 import { ThemeVariant } from '@presentation/base/theme/context/theme-variant';
 import { contrastRatio } from '@presentation/base/theme/colors/contrast/contrast';
 
@@ -14,21 +14,21 @@ const B_START = 5;
 /** Largest value one 8-bit colour channel can hold. */
 const CHANNEL_MAX = 255;
 /** Pad character for a single-digit hex byte. */
-const HEX_PAD = CharConstants.zeroDigit;
+const HEX_PAD = Chars.zeroDigit;
 
 const parseRgb = (hex: string): [number, number, number] => {
-  if (!RegexConstants.hexColor6.test(hex)) {
+  if (!Patterns.opaqueHexColor.test(hex)) {
     throw new Error(`themes.ts mixHex requires #RRGGBB, got: ${hex}`);
   }
   // Skips the leading '#', then two hex chars per channel.
   return [R_START, G_START, B_START].map((at) =>
-    parseInt(hex.slice(at, at + RadixConstants.hexCharsPerByte), RadixConstants.hex),
+    parseInt(hex.slice(at, at + Radix.hexCharsPerByte), Radix.hex),
   ) as [number, number, number];
 };
 
 const toHex2 = (n: number): string => {
-  const clamped = Math.max(ValueConstants.zero, Math.min(CHANNEL_MAX, Math.round(n)));
-  return clamped.toString(RadixConstants.hex).padStart(RadixConstants.hexCharsPerByte, HEX_PAD);
+  const clamped = Math.max(Numbers.zero, Math.min(CHANNEL_MAX, Math.round(n)));
+  return clamped.toString(Radix.hex).padStart(Radix.hexCharsPerByte, HEX_PAD);
 };
 
 const mixHex = (a: string, b: string, t: number): string => {
@@ -48,7 +48,7 @@ const TEXT_SUBTLE_STEP = 0.05;
  * the ceiling, which every palette's contrast test already holds at AA.
  */
 const readableMuted = (palette: Palette, surface: string): string => {
-  for (let share = ValueConstants.zero; share < ValueConstants.one; share += TEXT_SUBTLE_STEP) {
+  for (let share = Numbers.zero; share < Numbers.one; share += TEXT_SUBTLE_STEP) {
     const candidate = mixHex(palette.textMuted, palette.text, share);
     if (
       contrastRatio(candidate, palette.background) >= TEXT_SUBTLE_MIN_CONTRAST &&

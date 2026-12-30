@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 3035 source files.
+[architecture.md](architecture.md). 3019 source files.
 
 ## Layers
 
@@ -59,7 +59,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `notifications/` — reminders _(23)_
 - `recipes/` — contents, create, edit, import, import-file, ingredients, list, media, notes, nutrition, provenance, publishing, refine, steps, taxonomy _(87)_
 - `shopping/` — items, outbox, recipe _(18)_
-- `storage/` _(4)_
+- `storage/` _(2)_
 - `subscriptions/` _(9)_
 - `timers/` _(4)_
 - `user-profile/` _(6)_
@@ -142,21 +142,17 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `notifications/` — dtos _(13)_
 - `recipes/` — contents, create, dtos, edit, import, import-file, media, notes, offline, publishing, refine, taxonomy _(37)_
 - `shopping/` — dtos _(13)_
-- `storage/` _(10)_
+- `storage/` _(9)_
 - `subscriptions/` — dtos _(9)_
 - `user-profile/` _(4)_
 
 ## `src/core/` — building blocks only
 
 - `codec/` _(1)_
-- `constants/` _(7)_
+- `constants/` _(2)_
 - `di/` _(1)_
-- `entity/` _(1)_
-- `failure/` — kinds _(17)_
+- `failure/` — kinds _(15)_
 - `guards/` _(1)_
-- `mapper/` _(2)_
-- `result/` _(2)_
-- `value-object/` _(1)_
 
 No app catalogues here: the DI token list is `application/di/tokens.ts`, the
 locale list `application/i18n/locale-constants.ts`.
@@ -209,4 +205,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: db3d86fbe8861f90 -->
+<!-- fingerprint: d54f588e10abeb4a -->

@@ -1,4 +1,4 @@
-import type { Mapper } from '@core/mapper/mapper';
+import type { Mapper } from '@shared-kernel/core';
 import type { ValidationFailure } from '@core/failure';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { Servings } from '@domain/diary/entry/servings';

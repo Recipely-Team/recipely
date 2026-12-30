@@ -1,7 +1,7 @@
 import type { RegistrationChallenge } from '@domain/auth/registration-challenge';
 import { DEFAULT_CODE_TTL_SECONDS } from '@infrastructure/constants/api/api-hosts';
 import type { RegistrationChallengeDto } from '@infrastructure/auth/registration/registration-challenge-dto';
-import { TimeConstants } from '@core/constants';
+import { TimeUnits } from '@shared-kernel/core';
 
 /**
  * Maps a registration challenge DTO to its domain value. Prefers the backend's
@@ -14,7 +14,7 @@ export const toChallenge = (
 ): RegistrationChallenge => {
   const expiresInSeconds = dto.expiresInSeconds ?? DEFAULT_CODE_TTL_SECONDS;
   const expiresAt =
-    dto.expiresAt ?? new Date(Date.now() + expiresInSeconds * TimeConstants.millisecondsPerSecond).toISOString();
+    dto.expiresAt ?? new Date(Date.now() + expiresInSeconds * TimeUnits.millisecondsPerSecond).toISOString();
   return {
     email: dto.email ?? email,
     expiresInSeconds,

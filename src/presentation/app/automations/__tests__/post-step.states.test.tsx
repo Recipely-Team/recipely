@@ -1,6 +1,6 @@
 import { act } from 'react-test-renderer';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import type { InstagramRepositoryInterface } from '@domain/instagram/instagram-repository-interface';
 import type { InstagramMedia } from '@domain/instagram/instagram-media';
 import { configureAutomationsStore } from '@application/instagram/automations-store';

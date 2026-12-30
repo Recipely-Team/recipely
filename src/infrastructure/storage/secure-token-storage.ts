@@ -1,9 +1,7 @@
-import { fail, ok } from '@core/result/result-helpers';
-import { ValueConstants } from '@core/constants';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { LogTag } from '@infrastructure/constants/log-tag';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
-import { type Failure, UnknownFailure, ValidationFailure } from '@core/failure';
+import { UnknownFailure, ValidationFailure } from '@core/failure';
 import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';
@@ -55,7 +53,7 @@ export class SecureTokenStorage {
   /** `undefined` until the first read or write; `null` once known to be signed out. */
   private cached: AuthSessionEntity | null | undefined = undefined;
 
-  private sessionsEnded: number = ValueConstants.zero;
+  private sessionsEnded: number = Numbers.zero;
 
   constructor(private readonly persistTokens: boolean = true) {}
 
@@ -76,7 +74,7 @@ export class SecureTokenStorage {
           ...optional('creatorTags', toStoredClaims(session.user.creatorClaims)),
         },
       };
-      await secureKvStore.setItem(SESSION_STORAGE_KEY, JSON.stringify(payload));
+      await secureKvStore.write(SESSION_STORAGE_KEY, JSON.stringify(payload));
       return ok(undefined);
     } catch (error: unknown) {
       if (__DEV__) {
@@ -93,8 +91,8 @@ export class SecureTokenStorage {
     this.cached = loaded.value;
     if (!this.persistTokens && loaded.value !== null) {
       // An older web build left tokens in localStorage: keep them in memory only.
-      await secureKvStore.removeItem(SESSION_STORAGE_KEY);
-      await secureKvStore.removeItem(LEGACY_SESSION_STORAGE_KEY);
+      await secureKvStore.remove(SESSION_STORAGE_KEY);
+      await secureKvStore.remove(LEGACY_SESSION_STORAGE_KEY);
       await this.markSignedIn();
     }
     return ok(loaded.value);
@@ -102,14 +100,14 @@ export class SecureTokenStorage {
 
   /** Web: whether this browser has a sign-in the refresh cookie may restore. */
   async hasSignedInMarker(): Promise<boolean> {
-    const read = await secureKvStore.getItem(SIGNED_IN_MARKER_STORAGE_KEY);
+    const read = await secureKvStore.read(SIGNED_IN_MARKER_STORAGE_KEY);
     return read.ok && read.value === SIGNED_IN_MARKER;
   }
 
   private async readStoredSession(): Promise<Result<AuthSessionEntity | null, Failure>> {
     let raw: string | null;
     try {
-      const read = await secureKvStore.getItem(SESSION_STORAGE_KEY);
+      const read = await secureKvStore.read(SESSION_STORAGE_KEY);
       raw = read.ok ? read.value : null;
       if (raw === null) {
         raw = await this.migrateLegacySession();
@@ -164,13 +162,13 @@ export class SecureTokenStorage {
   }
 
   async clear(): Promise<Result<void, Failure>> {
-    this.sessionsEnded += ValueConstants.one;
+    this.sessionsEnded += Numbers.one;
     this.cached = null;
     try {
-      await secureKvStore.removeItem(SESSION_STORAGE_KEY);
-      await secureKvStore.removeItem(LEGACY_SESSION_STORAGE_KEY);
-      await secureKvStore.removeItem(SIGNED_IN_MARKER_STORAGE_KEY);
-      for (const key of USER_SCOPED_STORAGE_KEYS) await kvStore.removeItem(key);
+      await secureKvStore.remove(SESSION_STORAGE_KEY);
+      await secureKvStore.remove(LEGACY_SESSION_STORAGE_KEY);
+      await secureKvStore.remove(SIGNED_IN_MARKER_STORAGE_KEY);
+      for (const key of USER_SCOPED_STORAGE_KEYS) await kvStore.remove(key);
       return ok(undefined);
     } catch (error: unknown) {
       return fail(new UnknownFailure(DiagnosticMessage.storage.clearFailed, error));
@@ -178,7 +176,7 @@ export class SecureTokenStorage {
   }
 
   private async markSignedIn(): Promise<Result<void, Failure>> {
-    const written = await secureKvStore.setItem(SIGNED_IN_MARKER_STORAGE_KEY, SIGNED_IN_MARKER);
+    const written = await secureKvStore.write(SIGNED_IN_MARKER_STORAGE_KEY, SIGNED_IN_MARKER);
     return written.ok ? ok(undefined) : fail(new UnknownFailure(DiagnosticMessage.storage.persistFailed, written.failure));
   }
 
@@ -187,12 +185,12 @@ export class SecureTokenStorage {
    * it, or `null` when there is nothing to move.
    */
   private async migrateLegacySession(): Promise<string | null> {
-    const legacy = await secureKvStore.getItem(LEGACY_SESSION_STORAGE_KEY);
+    const legacy = await secureKvStore.read(LEGACY_SESSION_STORAGE_KEY);
     if (!legacy.ok || legacy.value === null) {
       return null;
     }
-    await secureKvStore.setItem(SESSION_STORAGE_KEY, legacy.value);
-    await secureKvStore.removeItem(LEGACY_SESSION_STORAGE_KEY);
+    await secureKvStore.write(SESSION_STORAGE_KEY, legacy.value);
+    await secureKvStore.remove(LEGACY_SESSION_STORAGE_KEY);
     return legacy.value;
   }
 }

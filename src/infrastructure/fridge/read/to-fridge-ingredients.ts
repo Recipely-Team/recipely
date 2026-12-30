@@ -1,6 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Mapper } from '@core/mapper/mapper';
-import { isBlank, isString } from '@core/guards/type-guards';
+import { isBlank, isString, type Mapper, ok } from '@shared-kernel/core';
 import { FridgeConfidence } from '@domain/fridge/scan/fridge-confidence';
 import type { FridgeIngredient } from '@domain/fridge/scan/fridge-ingredient';
 import type { FridgeScanDto } from '@infrastructure/fridge/dtos/fridge-scan-dto';

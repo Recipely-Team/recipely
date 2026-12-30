@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { stepTimerPrefix } from '@presentation/base/timers/step-timer-prefix';
 
 /**
@@ -8,4 +8,4 @@ import { stepTimerPrefix } from '@presentation/base/timers/step-timer-prefix';
  * the two start one timer, never two.
  */
 export const stepTimerId = (recipeId: string, stepIndex: number, minutes: number): string =>
-  `${stepTimerPrefix(recipeId)}${String(stepIndex + ValueConstants.one)}:${String(minutes)}min`;
+  `${stepTimerPrefix(recipeId)}${String(stepIndex + Numbers.one)}:${String(minutes)}min`;

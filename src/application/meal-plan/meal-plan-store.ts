@@ -1,6 +1,5 @@
 import { createStore } from 'zustand/vanilla';
-import { ValueConstants } from '@core/constants';
-import { ok } from '@core/result/result-helpers';
+import { Numbers, ok } from '@shared-kernel/core';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
 import type { MealPlanEntryEntity } from '@domain/meal-plan/meal-plan-entry-entity';
@@ -62,13 +61,13 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
   const edits = new KeyedRequestEpoch();
   const session = new RequestEpoch();
   let flag: Promise<boolean> | null = null;
-  let writing = ValueConstants.zero;
+  let writing = Numbers.zero;
   let lastWrite: Promise<unknown> = Promise.resolve();
   /** Counts a write the week already shows, so `follow` does not read over it. */
   const writes = <T>(request: Promise<T>): Promise<T> => {
-    writing += ValueConstants.one;
+    writing += Numbers.one;
     const done = request.finally(() => {
-      writing -= ValueConstants.one;
+      writing -= Numbers.one;
     });
     lastWrite = Promise.allSettled([lastWrite, done]);
     return done;
@@ -125,7 +124,7 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
         void load(day);
       },
       load,
-      follow: async () => writing === ValueConstants.zero && weekOf(get().weekStart) !== null && (await read(get().weekStart)),
+      follow: async () => writing === Numbers.zero && weekOf(get().weekStart) !== null && (await read(get().weekStart)),
       reread: async () => {
         const seen = Object.values(get().weeks).map((state) => (state.status === StoreStatus.Loaded ? state.week.start : get().weekStart));
         // A write still on its way is not in the server's answer yet; reading now would undo it on screen.

@@ -1,5 +1,5 @@
+import { fail, ok } from '@shared-kernel/core';
 import { ErrorMessageKey, NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { ListShoppingItemsUseCase } from '@application/shopping/read/list-shopping-items-use-case';
 import { AddShoppingItemUseCase } from '@application/shopping/write/add-shopping-item-use-case';
 import { AddRecipeIngredientsUseCase } from '@application/shopping/write/add-recipe-ingredients-use-case';

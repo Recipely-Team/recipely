@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
@@ -47,10 +47,10 @@ export const NoteCard = ({ text, onEdit }: NoteCardProps): React.JSX.Element => 
 const styles = StyleSheet.create({
   card: { padding: spacing.md, gap: spacing.sm, borderRadius: radii.lg, borderWidth: borderWidths.hairline },
   header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md },
-  titles: { flexShrink: ValueConstants.one },
+  titles: { flexShrink: Numbers.one },
   title: { fontWeight: fontWeights.bold },
   private: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  privateText: { flexShrink: ValueConstants.one },
+  privateText: { flexShrink: Numbers.one },
   edit: { minHeight: controlSizes.touchTarget, justifyContent: 'center' },
   editLabel: { fontWeight: fontWeights.semibold },
 });

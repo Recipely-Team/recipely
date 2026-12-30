@@ -7,7 +7,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatWeekRange } from '@presentation/base/utils/meal-plan/format-week-range';
 import { borderWidths, controlSizes, fontSizes, fontWeights, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface PlanWeekBarProps {
   weekStart: CalendarDate;
@@ -65,20 +65,20 @@ export const PlanWeekBar = ({ weekStart, isCurrentWeek, summary, wide, onPage, o
       <View style={styles.row}>
         <View style={styles.grow}>{range}</View>
         {chip}
-        {arrow('chevron-back', ValueConstants.minusOne, strings.previousWeek)}
-        {arrow('chevron-forward', ValueConstants.one, strings.nextWeek)}
+        {arrow('chevron-back', Numbers.minusOne, strings.previousWeek)}
+        {arrow('chevron-forward', Numbers.one, strings.nextWeek)}
         {menu}
       </View>
     );
   }
   return (
     <View style={[styles.card, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }]}>
-      {arrow('chevron-back', ValueConstants.minusOne, strings.previousWeek)}
+      {arrow('chevron-back', Numbers.minusOne, strings.previousWeek)}
       {range}
-      {arrow('chevron-forward', ValueConstants.one, strings.nextWeek)}
+      {arrow('chevron-forward', Numbers.one, strings.nextWeek)}
       {chip}
-      <SizedText size={fontSizes.caption} color={colors.textMuted} style={styles.summary} numberOfLines={ValueConstants.one}>
-        {summary ?? CharConstants.empty}
+      <SizedText size={fontSizes.caption} color={colors.textMuted} style={styles.summary} numberOfLines={Numbers.one}>
+        {summary ?? Chars.empty}
       </SizedText>
       {menu}
     </View>
@@ -87,7 +87,7 @@ export const PlanWeekBar = ({ weekStart, isCurrentWeek, summary, wide, onPage, o
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -105,5 +105,5 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
     justifyContent: 'center',
   },
-  summary: { flex: ValueConstants.one, textAlign: 'end' },
+  summary: { flex: Numbers.one, textAlign: 'end' },
 });

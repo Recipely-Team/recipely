@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from '@shared-kernel/core';
 import type { PageQueryDto } from '@infrastructure/network/paging/page-query-dto';
 import { FIRST_PAGE } from '@domain/common/first-page';
 

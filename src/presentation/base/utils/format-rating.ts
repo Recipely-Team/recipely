@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * A star rating as one decimal place — `4.5`, never `4.4999999999999996`.
@@ -8,4 +8,4 @@ import { ValueConstants } from '@core/constants';
  * chances for the feed card and the detail header to disagree about the same
  * recipe. `1` is also exactly the kind of bare literal rule 5 asks to name.
  */
-export const formatRating = (rating: number): string => rating.toFixed(ValueConstants.one);
+export const formatRating = (rating: number): string => rating.toFixed(Numbers.one);

@@ -6,7 +6,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { RecipelyLogo } from '@presentation/base/widgets/brand/recipely-logo';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, lineHeights, lineHeightFor, letterSpacings, iconSizes, layoutSizes, opacities, controlSizes, targetSizes } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { OnboardingHero } from '@presentation/app/onboarding/items/onboarding-hero';
@@ -34,17 +34,17 @@ export const OnboardingWeb = ({ slides, actions }: OnboardingWebProps): React.JS
   const t = useTranslations();
   const colors = useTheme().colors;
   const { width } = useWindowDimensions();
-  const [index, setIndex] = useState(ValueConstants.zero);
+  const [index, setIndex] = useState(Numbers.zero);
   const isStacked = width < TWO_COL_MIN;
 
   const slide = slides[index];
-  const isAtStart = index === ValueConstants.zero;
-  const isAtEnd = index === slides.length - ValueConstants.one;
+  const isAtStart = index === Numbers.zero;
+  const isAtEnd = index === slides.length - Numbers.one;
   const move = useCallback(
-    (delta: number): void => setIndex((i) => Math.min(slides.length - ValueConstants.one, Math.max(ValueConstants.zero, i + delta))),
+    (delta: number): void => setIndex((i) => Math.min(slides.length - Numbers.one, Math.max(Numbers.zero, i + delta))),
     [slides.length],
   );
-  const autoplay = useOnboardingAutoplay(index, slides.length, useCallback(() => move(ValueConstants.one), [move]));
+  const autoplay = useOnboardingAutoplay(index, slides.length, useCallback(() => move(Numbers.one), [move]));
   const step = (delta: number): void => {
     autoplay.stop();
     move(delta);
@@ -125,7 +125,7 @@ export const OnboardingWeb = ({ slides, actions }: OnboardingWebProps): React.JS
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: spacing.xxl,
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     alignItems: 'stretch',
   },
   copyCol: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     maxWidth: COLUMN_MAX,
     gap: spacing.lg,
   },
@@ -209,14 +209,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   heroCol: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     height: HERO_MAX_HEIGHT,
   },
   heroColStacked: {
     height: HERO_MAX_HEIGHT,
-    flex: ValueConstants.zero,
+    flex: Numbers.zero,
   },
   hero: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

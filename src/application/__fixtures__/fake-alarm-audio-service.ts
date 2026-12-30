@@ -1,5 +1,5 @@
 import type { AlarmAudioServiceInterface } from '@domain/audio/alarm-audio-service-interface';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Recording test double for `AlarmAudioServiceInterface`. It plays no audio but tracks
@@ -8,8 +8,8 @@ import { ValueConstants } from '@core/constants';
  * audio subsystem.
  */
 export class FakeAlarmAudioService implements AlarmAudioServiceInterface {
-  startCount = ValueConstants.zero;
-  stopCount = ValueConstants.zero;
+  startCount = Numbers.zero;
+  stopCount = Numbers.zero;
   isPlaying = false;
 
   start(): Promise<void> {

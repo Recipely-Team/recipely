@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { GamesAvailability } from '@application/games/games-availability';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -32,7 +32,7 @@ export const ProfileGamesRow = (): React.JSX.Element | null => {
         <SizedText size={fontSizes.medium} weight={fontWeights.bold}>
           {t.games.rowTitle}
         </SizedText>
-        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
           {t.games.rowSubtitle}
         </SizedText>
       </View>
@@ -55,5 +55,5 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   icon: { width: controlSizes.iconBtn, height: controlSizes.iconBtn, borderRadius: radii.md, alignItems: 'center', justifyContent: 'center' },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  text: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
 });

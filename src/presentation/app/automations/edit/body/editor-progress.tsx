@@ -1,6 +1,6 @@
 import { useTranslations } from '@presentation/i18n';
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { AutomationMetrics } from '@presentation/base/widgets/instagram/automation-metrics';
 import { radii, spacing } from '@presentation/base/theme';
@@ -16,7 +16,7 @@ export const EditorProgress = ({ step }: EditorProgressProps): React.JSX.Element
   const t = useTranslations();
   const colors = useTheme().colors;
   return (
-    <View style={styles.row} accessibilityRole="progressbar" accessibilityValue={{ now: step + ValueConstants.one, max: editorStepLabels(t).length }}>
+    <View style={styles.row} accessibilityRole="progressbar" accessibilityValue={{ now: step + Numbers.one, max: editorStepLabels(t).length }}>
       {editorStepLabels(t).map((label, index) => (
         <View key={label} style={[styles.segment, { backgroundColor: index <= step ? colors.primary : colors.border }]} />
       ))}
@@ -26,5 +26,5 @@ export const EditorProgress = ({ step }: EditorProgressProps): React.JSX.Element
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.xs, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
-  segment: { flex: ValueConstants.one, height: AutomationMetrics.progress, borderRadius: radii.round },
+  segment: { flex: Numbers.one, height: AutomationMetrics.progress, borderRadius: radii.round },
 });

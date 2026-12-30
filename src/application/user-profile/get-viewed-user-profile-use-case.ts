@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { ViewedUserProfile } from '@domain/user-profile/viewed-user-profile';
 import type { UserProfileRepositoryInterface } from '@domain/user-profile/user-profile-repository-interface';
 import type { GetUserProfileInput } from '@application/user-profile/get-user-profile-input';

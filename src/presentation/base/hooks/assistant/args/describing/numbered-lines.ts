@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** What a numbered list says when it has nothing in it. */
 const NOTHING = 'none';
@@ -15,8 +15,8 @@ const NOTHING = 'none';
  *   reading resolves to the row that was read out fourth.
  */
 export const numberedLines = (lines: readonly string[]): string => {
-  if (lines.length === ValueConstants.zero) return NOTHING;
+  if (lines.length === Numbers.zero) return NOTHING;
   return lines
-    .map((line, index) => `${index + ValueConstants.one}) ${line}`)
-    .join(CharConstants.space);
+    .map((line, index) => `${index + Numbers.one}) ${line}`)
+    .join(Chars.space);
 };

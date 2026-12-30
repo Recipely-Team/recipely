@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 /**
  * Shape of a JWT on the wire, as RFC 7519 defines it.
  *
@@ -10,7 +10,7 @@ import { CharConstants } from '@core/constants';
 export const JwtFormat = {
   /** header.payload.signature */
   segmentCount: 3,
-  separator: CharConstants.dot,
+  separator: Chars.dot,
   /** Index of the claims segment. */
   payloadIndex: 1,
 } as const;
@@ -23,9 +23,9 @@ export const Base64Url = {
   /** base64url -> base64: `-` becomes `+`, `_` becomes `/`. */
   minusToPlus: /-/g,
   underscoreToSlash: /_/g,
-  plus: CharConstants.plus,
-  slash: CharConstants.slash,
+  plus: Chars.plus,
+  slash: Chars.slash,
   /** base64 is decoded in four-character blocks, padded with `=`. */
   blockSize: 4,
-  padding: CharConstants.equals,
+  padding: Chars.equals,
 } as const;

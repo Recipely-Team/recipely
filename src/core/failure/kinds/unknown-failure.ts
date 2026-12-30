@@ -1,5 +1,4 @@
-import { Failure } from '@core/failure/failure';
-import { FailureCode } from '@core/failure/failure-code';
+import { Failure, FailureCodes } from '@shared-kernel/core';
 
 /**
  * Catch-all failure for unexpected errors that do not map to a more specific
@@ -7,12 +6,11 @@ import { FailureCode } from '@core/failure/failure-code';
  * never be shown directly to the user.
  */
 export class UnknownFailure extends Failure {
-  readonly code = FailureCode.Unknown;
   constructor(
-    readonly message: string = 'Unknown error',
-    readonly cause?: unknown,
+    message: string = 'Unknown error',
+    cause?: unknown,
     messageKey?: string,
   ) {
-    super(messageKey);
+    super(FailureCodes.unexpected, { message, cause, messageKey });
   }
 }

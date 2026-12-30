@@ -1,6 +1,5 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import { type Failure, UnauthorizedFailure } from '@core/failure';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
+import { UnauthorizedFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { optional } from '@core/guards/type-guards';
 import type { RefreshSessionRequestDto } from '@infrastructure/auth/dtos/refresh-session-request-dto';

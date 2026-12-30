@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** The longest note a user may add to photos sent to the AI (specs/photo-note-rn-spec.md). */
 export const PHOTO_NOTE_MAX_CHARS = 300;
@@ -10,5 +10,5 @@ export const PHOTO_NOTE_MAX_CHARS = 300;
  */
 export const toPhotoNote = (raw: string): string | null => {
   const note = raw.trim();
-  return note.length === ValueConstants.zero ? null : note.slice(ValueConstants.zero, PHOTO_NOTE_MAX_CHARS);
+  return note.length === Numbers.zero ? null : note.slice(Numbers.zero, PHOTO_NOTE_MAX_CHARS);
 };

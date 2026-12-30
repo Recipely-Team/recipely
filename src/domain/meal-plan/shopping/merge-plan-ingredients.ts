@@ -1,4 +1,4 @@
-import { CharConstants, RadixConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers, Radix } from '@shared-kernel/core';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { UnitSystem } from '@domain/recipes/ingredients/unit-system';
 import type { ShoppingItemDraft } from '@domain/shopping/items/shopping-item-draft';
@@ -20,13 +20,13 @@ interface Building {
   recipeIds: Set<string>;
 }
 
-const SCALE = RadixConstants.decimal ** ShoppingLimits.quantityPlaces;
+const SCALE = Radix.decimal ** ShoppingLimits.quantityPlaces;
 const AISLE_ORDER: readonly GroceryAisleType[] = Object.values(GroceryAisle);
 
 const factorOf = (recipe: PlannedRecipeIngredients): number =>
-  recipe.recipeServings > ValueConstants.zero ? recipe.plannedServings / recipe.recipeServings : ValueConstants.one;
+  recipe.recipeServings > Numbers.zero ? recipe.plannedServings / recipe.recipeServings : Numbers.one;
 
-const sameUnit = (a: ShoppingItemDraft, b: ShoppingItemDraft): boolean => groceryKey(a.unit ?? CharConstants.empty) === groceryKey(b.unit ?? CharConstants.empty);
+const sameUnit = (a: ShoppingItemDraft, b: ShoppingItemDraft): boolean => groceryKey(a.unit ?? Chars.empty) === groceryKey(b.unit ?? Chars.empty);
 
 /** Two amounts of one unit: summed; an unknown amount ("some salt") never erases a known one. */
 const summed = (a: number | null, b: number | null): number | null =>
@@ -46,7 +46,7 @@ const finished = ({ key, label, drafts, aisle, isStaple, sources, recipeIds }: B
   aisle,
   isStaple,
   sources,
-  drafts: recipeIds.size > ValueConstants.one ? drafts.map((draft) => ({ ...draft, recipeId: null, recipeName: null })) : drafts,
+  drafts: recipeIds.size > Numbers.one ? drafts.map((draft) => ({ ...draft, recipeId: null, recipeName: null })) : drafts,
 });
 
 /**

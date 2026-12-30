@@ -21,7 +21,7 @@ import {
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTranslations } from '@presentation/i18n';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { CARD_HOVER_LIFT } from '@presentation/base/widgets/cards/card-hover-lift';
 import { RECIPE_CARD_TAG_LIMIT } from '@presentation/base/widgets/cards/recipe-card-tag-limit';
 import type { ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
@@ -76,14 +76,14 @@ export interface RecipeCardProps {
  */
 export const RecipeCard = ({
   name, image, imageFocus, cuisine, difficulty, rating, tags = [],
-  likeCount = ValueConstants.zero, likedByMe = false,
-  onPress, onLike, hoverEffect = false, provenance = [], ownerStatus, photoCount = ValueConstants.zero, onEditPhotos,
+  likeCount = Numbers.zero, likedByMe = false,
+  onPress, onLike, hoverEffect = false, provenance = [], ownerStatus, photoCount = Numbers.zero, onEditPhotos,
 }: RecipeCardProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const scale = useSharedValue(ValueConstants.one);
-  const opacity = useSharedValue(ValueConstants.one);
-  const heartScale = useSharedValue(ValueConstants.one);
+  const scale = useSharedValue(Numbers.one);
+  const opacity = useSharedValue(Numbers.one);
+  const heartScale = useSharedValue(Numbers.one);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.get() }],
@@ -98,7 +98,7 @@ export const RecipeCard = ({
             scale.set(withTiming(CARD_HOVER_LIFT, { duration: durations.hover }));
           },
           onMouseLeave: () => {
-            scale.set(withTiming(ValueConstants.one, { duration: durations.hover }));
+            scale.set(withTiming(Numbers.one, { duration: durations.hover }));
           },
         }
       : {};
@@ -109,7 +109,7 @@ export const RecipeCard = ({
 
   const handleLike = () => {
     heartScale.set(withSpring(HEART_POP.scale, { damping: HEART_POP.damping }, () => {
-      heartScale.set(withSpring(ValueConstants.one));
+      heartScale.set(withSpring(Numbers.one));
     }));
     onLike?.();
   };
@@ -124,7 +124,7 @@ export const RecipeCard = ({
         opacity.set(withTiming(opacities.pressedFaint, { duration: PRESS_IN_MS }));
       }}
       onPressOut={() => {
-        scale.set(withTiming(ValueConstants.one, { duration: PRESS_OUT_MS }));
+        scale.set(withTiming(Numbers.one, { duration: PRESS_OUT_MS }));
         opacity.set(withTiming(opacities.full, { duration: PRESS_OUT_MS }));
       }}
       style={[
@@ -143,12 +143,12 @@ export const RecipeCard = ({
         {...(ownerStatus !== undefined ? { ownerStatus } : {})}
       />
       <View style={styles.info}>
-        <ThemedText variant="subtitle" numberOfLines={ValueConstants.one}>{name}</ThemedText>
+        <ThemedText variant="subtitle" numberOfLines={Numbers.one}>{name}</ThemedText>
         <View style={styles.bottomRow}>
           <View style={styles.tagsRow}>
-            {tags.length > ValueConstants.zero
+            {tags.length > Numbers.zero
               ? tags
-                  .slice(ValueConstants.zero, RECIPE_CARD_TAG_LIMIT)
+                  .slice(Numbers.zero, RECIPE_CARD_TAG_LIMIT)
                   .map((tag) => (
                   <View key={tag} style={[styles.tag, { backgroundColor: colors.chipBackground }]}>
                     <ThemedText variant="caption" style={{ color: colors.chipText }}>{tag}</ThemedText>
@@ -172,7 +172,7 @@ export const RecipeCard = ({
                     size={iconSizes.md}
                     color={likedByMe ? colors.likeActive : colors.textMuted}
                   />
-                  {likeCount > ValueConstants.zero ? (
+                  {likeCount > Numbers.zero ? (
                     <ThemedText variant="caption" muted style={styles.likeCount}>
                       {likeCount}
                     </ThemedText>
@@ -204,9 +204,9 @@ const styles = StyleSheet.create({
   // The cover's own box, laid over it; see the doc block for why it is not inside.
   coverOverlay: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
+    top: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
     aspectRatio: aspectRatios.heroWide,
   },
   coverCorner: {
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
   tagsRow: {
     flexDirection: 'row',
     gap: spacing.xs,
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   tag: {
     borderRadius: radii.round,

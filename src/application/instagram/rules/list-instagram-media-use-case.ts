@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { ok } from '@core/result/result-helpers';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import { PageSizes } from '@application/config/page-sizes';
 import type { Page } from '@domain/common/page';
 import type { InstagramMedia } from '@domain/instagram/instagram-media';

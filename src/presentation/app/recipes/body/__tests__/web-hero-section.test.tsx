@@ -10,8 +10,7 @@
  */
 
 import { create } from 'zustand';
-import { isString } from '@core/guards/type-guards';
-import { ValueConstants } from '@core/constants';
+import { isString, Numbers } from '@shared-kernel/core';
 import type { ReactTestInstance } from 'react-test-renderer';
 
 import { NetworkFailure } from '@core/failure/kinds/network-failure';
@@ -138,7 +137,7 @@ const instancesIn = (children: (ReactTestInstance | string)[]): ReactTestInstanc
  */
 const slotWidths = (root: ReactTestInstance): unknown[] => {
   const row = root.find((node: ReactTestInstance) => node.props['testID'] === WEB_HERO_ROW_TEST_ID);
-  const host = instancesIn(row.children)[ValueConstants.zero];
+  const host = instancesIn(row.children)[Numbers.zero];
   return instancesIn(host!.children).map((slot: ReactTestInstance) => {
     const style = flatStyle(slot.props['style']) as unknown as Record<string, unknown>;
     return { flexGrow: style['flexGrow'], flexBasis: style['flexBasis'], maxWidth: style['maxWidth'] };

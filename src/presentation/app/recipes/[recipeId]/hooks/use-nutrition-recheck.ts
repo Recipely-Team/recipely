@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * How long the backend's calculator is given before the screen asks again.
@@ -43,7 +43,7 @@ export const useNutritionRecheck = (
   const [answeredFor, setAnsweredFor] = useState<string | null>(null);
   /** The recipe this hook has already spent its one recheck on. */
   const rechecked = useRef<string | null>(null);
-  const isMissing = recipeId.length > ValueConstants.zero && !hasNutrition;
+  const isMissing = recipeId.length > Numbers.zero && !hasNutrition;
 
   useEffect(() => {
     if (!isMissing || rechecked.current === recipeId) return;

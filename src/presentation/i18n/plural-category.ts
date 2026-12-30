@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /** One CLDR plural category — the key `pluralCount` reads from a locale's forms. */
 type PluralCategory = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
@@ -15,7 +15,7 @@ const CLDR = {
   arMany: { low: 11, high: 99 },
 } as const;
 
-const { zero, one, two } = ValueConstants;
+const { zero, one, two } = Numbers;
 
 const within = (value: number, range: { low: number; high: number }): boolean =>
   value >= range.low && value <= range.high;
@@ -72,4 +72,4 @@ const RULES: Readonly<Record<string, (n: number) => PluralCategory>> = {
  *   integer rules for the 14 app languages, held equal to Node's ICU by the test.
  */
 export const pluralCategory = (locale: string, n: number): PluralCategory =>
-  (RULES[locale.split(CharConstants.dash)[zero] ?? locale] ?? (() => 'other'))(n);
+  (RULES[locale.split(Chars.dash)[zero] ?? locale] ?? (() => 'other'))(n);

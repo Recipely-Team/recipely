@@ -1,4 +1,4 @@
-import { isString } from '@core/guards/type-guards';
+import { isString } from '@shared-kernel/core';
 import type { CreatorTag } from '@domain/creators/creator-tag';
 import type { CreatorTagDto } from '@infrastructure/creators/dtos/creator-tag-dto';
 import { toCreatorTag } from '@infrastructure/creators/to-creator-tag';

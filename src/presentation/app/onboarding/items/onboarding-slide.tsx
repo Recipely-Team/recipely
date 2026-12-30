@@ -5,7 +5,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, lineHeights, lineHeightFor, letterSpacings, layoutSizes } from '@presentation/base/theme';
 import { OnboardingHero } from '@presentation/app/onboarding/items/onboarding-hero';
 import type { OnboardingSlide as OnboardingSlideModel } from '@presentation/app/onboarding/model/onboarding-slide';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface OnboardingSlideProps {
   slide: OnboardingSlideModel;
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg2,
   },
   hero: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   copy: {
     paddingTop: spacing.lg2,

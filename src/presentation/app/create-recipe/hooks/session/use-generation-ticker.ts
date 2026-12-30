@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PhaseType } from '@presentation/app/create-recipe/model/phase-type';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const GEN_STEP_COUNT = 5;
 const GEN_STEP_INTERVAL_MS = 620;
@@ -15,16 +15,16 @@ const GEN_STEP_INTERVAL_MS = 620;
  *   enters the phase, so a second generate never opens on the old step.
  */
 export const useGenerationTicker = (phase: PhaseType): number => {
-  const [ticker, setTicker] = useState({ phase, step: ValueConstants.zero });
-  if (ticker.phase !== phase) setTicker({ phase, step: ValueConstants.zero });
+  const [ticker, setTicker] = useState({ phase, step: Numbers.zero });
+  if (ticker.phase !== phase) setTicker({ phase, step: Numbers.zero });
 
   useEffect(() => {
     if (phase !== PhaseType.Generating) return;
     const id = setInterval(() => {
-      setTicker((current) => ({ ...current, step: Math.min(GEN_STEP_COUNT - ValueConstants.one, current.step + ValueConstants.one) }));
+      setTicker((current) => ({ ...current, step: Math.min(GEN_STEP_COUNT - Numbers.one, current.step + Numbers.one) }));
     }, GEN_STEP_INTERVAL_MS);
     return () => clearInterval(id);
   }, [phase]);
 
-  return ticker.phase === phase ? ticker.step : ValueConstants.zero;
+  return ticker.phase === phase ? ticker.step : Numbers.zero;
 };

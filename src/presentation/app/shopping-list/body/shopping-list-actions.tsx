@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, fontSizes, fontWeights, opacities, radii, spacing } from '@presentation/base/theme';
@@ -17,7 +17,7 @@ export interface ShoppingListActionsProps {
 export const ShoppingListActions = ({ checkedCount, itemCount, onAsk }: ShoppingListActionsProps): React.JSX.Element | null => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  if (itemCount === ValueConstants.zero) return null;
+  if (itemCount === Numbers.zero) return null;
   const copy = t.shopping;
   const pill = (label: string, confirm: ShoppingConfirmType, color: string): React.JSX.Element => (
     <Pressable
@@ -35,7 +35,7 @@ export const ShoppingListActions = ({ checkedCount, itemCount, onAsk }: Shopping
   );
   return (
     <View style={styles.row}>
-      {checkedCount > ValueConstants.zero ? pill(copy.clearCompleted, ShoppingConfirm.ClearChecked, colors.text) : null}
+      {checkedCount > Numbers.zero ? pill(copy.clearCompleted, ShoppingConfirm.ClearChecked, colors.text) : null}
       {pill(copy.clearAll, ShoppingConfirm.ClearAll, colors.danger)}
     </View>
   );

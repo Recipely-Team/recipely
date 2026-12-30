@@ -19,7 +19,7 @@ import {
   durations,
   BrandColors,
 } from '@presentation/base/theme';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { ProvenanceMark } from '@domain/recipes/provenance/provenance-mark';
 import { ProvenanceGlyph } from '@presentation/base/widgets/badges/provenance-glyph';
 import type { ImportLook } from '@presentation/app/import-recipe/model/import-look';
@@ -36,10 +36,10 @@ export interface ImportProgressRingProps {
 }
 
 const RING_SIZE = 152;
-const RING_CENTER = RING_SIZE / ValueConstants.two;
+const RING_CENTER = RING_SIZE / Numbers.two;
 const RING_RADIUS = 62;
 const RING_STROKE = 6;
-const RING_CIRCUMFERENCE = ValueConstants.two * Math.PI * RING_RADIUS;
+const RING_CIRCUMFERENCE = Numbers.two * Math.PI * RING_RADIUS;
 const DISH_INSET = 18;
 const RIM_WIDTH = 3;
 const CHECK_BADGE = 38;
@@ -52,8 +52,8 @@ const BLOOM_MAX_SCALE = 1.04;
 /** The globe inside a web import's dish, as the prototype draws it. */
 const WEB_MARK = 44;
 
-const GRADIENT_START = { x: ValueConstants.zero, y: ValueConstants.one };
-const GRADIENT_END = { x: ValueConstants.one, y: ValueConstants.zero };
+const GRADIENT_START = { x: Numbers.zero, y: Numbers.one };
+const GRADIENT_END = { x: Numbers.one, y: Numbers.zero };
 
 /**
  * The waiting showpiece: a ring in the source platform's colours wound around the dish.
@@ -73,13 +73,13 @@ const GRADIENT_END = { x: ValueConstants.one, y: ValueConstants.zero };
  */
 export const ImportProgressRing = ({ progress, done, look, dish }: ImportProgressRingProps): React.JSX.Element => {
   const colors = useTheme().colors;
-  const ringId = `import-ring-${useId().replace(/[^a-zA-Z0-9]/g, CharConstants.empty)}`;
-  const bloom = useSharedValue(ValueConstants.zero);
+  const ringId = `import-ring-${useId().replace(/[^a-zA-Z0-9]/g, Chars.empty)}`;
+  const bloom = useSharedValue(Numbers.zero);
 
   useEffect(() => {
     bloom.set(withRepeat(
-      withTiming(ValueConstants.one, { duration: durations.pulse, easing: Easing.inOut(Easing.ease) }),
-      -ValueConstants.one,
+      withTiming(Numbers.one, { duration: durations.pulse, easing: Easing.inOut(Easing.ease) }),
+      -Numbers.one,
       true,
     ));
   }, [bloom]);
@@ -103,7 +103,7 @@ export const ImportProgressRing = ({ progress, done, look, dish }: ImportProgres
         <Defs>
           <SvgGradient id={ringId} x1="0" y1="1" x2="1" y2="0">
             {look.gradient.map((color, i) => (
-              <Stop key={`${color}-${i}`} offset={look.ringStops[i] ?? ValueConstants.one} stopColor={color} />
+              <Stop key={`${color}-${i}`} offset={look.ringStops[i] ?? Numbers.one} stopColor={color} />
             ))}
           </SvgGradient>
         </Defs>
@@ -124,7 +124,7 @@ export const ImportProgressRing = ({ progress, done, look, dish }: ImportProgres
           strokeLinecap="round"
           fill="none"
           strokeDasharray={RING_CIRCUMFERENCE}
-          strokeDashoffset={RING_CIRCUMFERENCE * (ValueConstants.one - progress)}
+          strokeDashoffset={RING_CIRCUMFERENCE * (Numbers.one - progress)}
           transform={`rotate(-90 ${RING_CENTER} ${RING_CENTER})`}
         />
       </Svg>
@@ -181,12 +181,12 @@ const styles = StyleSheet.create({
     opacity: opacities.scrimStrong,
   },
   bloomFill: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   ring: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    start: ValueConstants.zero,
+    top: Numbers.zero,
+    start: Numbers.zero,
   },
   rim: {
     position: 'absolute',
@@ -198,20 +198,20 @@ const styles = StyleSheet.create({
     padding: RIM_WIDTH,
   },
   dish: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderRadius: RING_SIZE,
     overflow: 'hidden',
     borderWidth: borderWidths.thin,
   },
   dishFill: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
   },
   check: {
     position: 'absolute',
-    end: ValueConstants.zero,
-    bottom: ValueConstants.zero,
+    end: Numbers.zero,
+    bottom: Numbers.zero,
     width: CHECK_BADGE,
     height: CHECK_BADGE,
     borderRadius: radii.round,

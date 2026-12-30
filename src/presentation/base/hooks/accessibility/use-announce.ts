@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { isIos } from '@infrastructure/constants/platform';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Speaks `message` to VoiceOver whenever it appears or changes.
@@ -14,7 +14,7 @@ import { ValueConstants } from '@core/constants';
  */
 export const useAnnounce = (message: string | undefined): void => {
   useEffect(() => {
-    if (!isIos() || message === undefined || message.length === ValueConstants.zero) return;
+    if (!isIos() || message === undefined || message.length === Numbers.zero) return;
     AccessibilityInfo.announceForAccessibility(message);
   }, [message]);
 };

@@ -1,7 +1,6 @@
 import { act } from 'react-test-renderer';
-import { fail, ok } from '@core/result/result-helpers';
-import { ErrorMessageKey, NetworkFailure, RateLimitFailure, type Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
+import { ErrorMessageKey, NetworkFailure, RateLimitFailure } from '@core/failure';
 import type { MealParseResult } from '@domain/diary/meal/meal-parse-result';
 import { MealSlot } from '@domain/diary/meal-slot';
 import type { MealCandidate } from '@domain/diary/meal/meal-candidate';

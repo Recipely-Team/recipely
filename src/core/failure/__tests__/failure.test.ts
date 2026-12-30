@@ -1,19 +1,13 @@
-import {
-  Failure,
-  NetworkFailure,
-  NotFoundFailure,
-  UnauthorizedFailure,
-  UnknownFailure,
-  ValidationFailure,
-} from '@core/failure';
+import { type Failure, FailureCodes } from '@shared-kernel/core';
+import { NetworkFailure, NotFoundFailure, UnauthorizedFailure, UnknownFailure, ValidationFailure } from '@core/failure';
 
 describe('Failure subclasses', () => {
   it('each carries its own discriminator code', () => {
-    expect(new NetworkFailure().code).toBe('network');
-    expect(new UnauthorizedFailure().code).toBe('unauthorized');
-    expect(new NotFoundFailure().code).toBe('not_found');
-    expect(new ValidationFailure('m').code).toBe('validation');
-    expect(new UnknownFailure().code).toBe('unknown');
+    expect(new NetworkFailure().code).toBe(FailureCodes.network);
+    expect(new UnauthorizedFailure().code).toBe(FailureCodes.unauthorized);
+    expect(new NotFoundFailure().code).toBe(FailureCodes.notFound);
+    expect(new ValidationFailure('m').code).toBe(FailureCodes.validation);
+    expect(new UnknownFailure().code).toBe(FailureCodes.unexpected);
   });
 
   it('ValidationFailure preserves optional field', () => {
@@ -33,15 +27,15 @@ describe('Failure subclasses', () => {
   it('discriminated union narrows on code', () => {
     const describeFailure = (f: Failure): string => {
       switch (f.code) {
-        case 'network':
+        case FailureCodes.network:
           return 'net';
-        case 'unauthorized':
+        case FailureCodes.unauthorized:
           return 'auth';
-        case 'not_found':
+        case FailureCodes.notFound:
           return '404';
-        case 'validation':
+        case FailureCodes.validation:
           return 'val';
-        case 'unknown':
+        case FailureCodes.unexpected:
           return 'unk';
         default:
           return 'other';

@@ -6,7 +6,7 @@
 import { inputValueOf } from '@presentation/base/test-support/input-value-of';
 import { useState } from 'react';
 import { act } from 'react-test-renderer';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { configureFoodSearchStore } from '@application/diary/foods/food-search-store';
 import { SearchFoodsUseCase } from '@application/diary/foods/search/search-foods-use-case';

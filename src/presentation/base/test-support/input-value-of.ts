@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { ReactTestInstance } from 'react-test-renderer';
 
 /**
@@ -12,7 +12,7 @@ export const inputValueOf = (root: ReactTestInstance, label: string): string => 
   const node = root.findAll(
     (candidate: ReactTestInstance) =>
       (candidate.props['accessibilityLabel'] === label || candidate.props['placeholder'] === label) && typeof candidate.props['value'] === 'string',
-  )[ValueConstants.zero];
+  )[Numbers.zero];
   if (node === undefined) throw new Error(`no input labelled ${label}`);
   return node.props['value'] as string;
 };

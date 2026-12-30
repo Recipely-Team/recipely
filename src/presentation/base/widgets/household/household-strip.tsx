@@ -3,7 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useRouter } from 'expo-router';
 import { useStore } from 'zustand';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { StoreStatus } from '@application/store/store-status';
 import { householdOf } from '@application/households/household-of';
 import { SharedThing, type SharedThingType } from '@application/households/shared-thing';
@@ -42,7 +42,7 @@ export const HouseholdStrip = ({ of }: HouseholdStripProps): React.JSX.Element |
   useFollowHousehold(of);
 
   const others = householdOf(state)?.others(userId) ?? [];
-  const isShared = others.length > ValueConstants.zero;
+  const isShared = others.length > Numbers.zero;
   if (state.status !== StoreStatus.Loaded || (!isShared && of === SharedThing.Plan)) return null;
 
   const names = nameList(t, others.map((person) => person.displayName));
@@ -79,5 +79,5 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
   },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero },
+  text: { flex: Numbers.one, minWidth: Numbers.zero },
 });

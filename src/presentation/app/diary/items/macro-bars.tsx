@@ -5,7 +5,7 @@ import { useDiaryTones } from '@presentation/base/theme/colors/tones/use-diary-t
 import { diarySizes, spacing } from '@presentation/base/theme';
 import { MacroBar } from '@presentation/app/diary/items/macro-bar';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { NutritionMacro } from '@domain/recipes/nutrition/nutrition-macro';
 
 export interface MacroBarsProps {
@@ -51,5 +51,5 @@ export const MacroBars = ({ day, stacked }: MacroBarsProps): React.JSX.Element =
 const styles = StyleSheet.create({
   stack: { gap: spacing.md },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: diarySizes.macroGapRow, columnGap: diarySizes.macroGapColumn },
-  cell: { flexGrow: ValueConstants.one, flexBasis: TWO_UP_BASIS },
+  cell: { flexGrow: Numbers.one, flexBasis: TWO_UP_BASIS },
 });

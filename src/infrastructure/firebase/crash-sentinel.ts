@@ -37,9 +37,9 @@ export const CrashSentinel = {
    */
   async consumePreviousSession(): Promise<string | null> {
     if (isWeb()) return null;
-    const stored = await kvStore.getItem(CRASH_SENTINEL_STORAGE_KEY);
+    const stored = await kvStore.read(CRASH_SENTINEL_STORAGE_KEY);
     if (!stored.ok || stored.value === null) return null;
-    await kvStore.removeItem(CRASH_SENTINEL_STORAGE_KEY);
+    await kvStore.remove(CRASH_SENTINEL_STORAGE_KEY);
     return stored.value;
   },
 
@@ -53,7 +53,7 @@ export const CrashSentinel = {
   async arm(): Promise<void> {
     if (isWeb()) return;
     isArmed = true;
-    await kvStore.setItem(CRASH_SENTINEL_STORAGE_KEY, lastStep);
+    await kvStore.write(CRASH_SENTINEL_STORAGE_KEY, lastStep);
   },
 
   /**
@@ -64,14 +64,14 @@ export const CrashSentinel = {
   async noteStep(step: string): Promise<void> {
     lastStep = step;
     if (isWeb() || !isArmed) return;
-    await kvStore.setItem(CRASH_SENTINEL_STORAGE_KEY, step);
+    await kvStore.write(CRASH_SENTINEL_STORAGE_KEY, step);
   },
 
   /** The user left on purpose: this session owes no explanation. */
   async disarm(): Promise<void> {
     if (isWeb()) return;
     isArmed = false;
-    await kvStore.removeItem(CRASH_SENTINEL_STORAGE_KEY);
+    await kvStore.remove(CRASH_SENTINEL_STORAGE_KEY);
   },
 };
 

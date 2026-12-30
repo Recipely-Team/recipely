@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
@@ -40,12 +40,12 @@ export const HouseholdScreen = (): React.JSX.Element => {
 
   useAssistantScreenContent(() =>
     isJoinAsked
-      ? `invite to the household of ${invite.people?.[ValueConstants.zero]?.displayName ?? CharConstants.empty}, waiting for a yes`
-      : `household=${household?.members.map((person) => person.displayName).join(CharConstants.commaSpace) ?? 'none'}`,
+      ? `invite to the household of ${invite.people?.[Numbers.zero]?.displayName ?? Chars.empty}, waiting for a yes`
+      : `household=${household?.members.map((person) => person.displayName).join(Chars.commaSpace) ?? 'none'}`,
   );
   useAssistantScreenReading(() =>
     isJoinAsked
-      ? [t.household.joinQ.replace(HouseholdCopyToken.name, () => invite.people?.[ValueConstants.zero]?.displayName ?? CharConstants.empty), t.household.joinBody].join(CharConstants.newline)
+      ? [t.household.joinQ.replace(HouseholdCopyToken.name, () => invite.people?.[Numbers.zero]?.displayName ?? Chars.empty), t.household.joinBody].join(Chars.newline)
       : listReading(t.household.title, household?.members.map((person) => person.displayName) ?? [], vm.listState),
   );
   useAssistantAction(AssistantAction.LeaveHousehold, (): Promise<AssistantActionResultType> => {
@@ -80,7 +80,7 @@ export const HouseholdScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  screen: { flex: ValueConstants.one },
+  screen: { flex: Numbers.one },
   content: { paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.md },
 });
 

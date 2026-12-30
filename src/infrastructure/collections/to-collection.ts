@@ -1,5 +1,4 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { ok } from '@core/result/result-helpers';
+import { type Mapper, ok } from '@shared-kernel/core';
 import { CollectionName } from '@domain/collections/collection-name';
 import { CollectionEntity } from '@domain/collections/collection-entity';
 import type { CollectionChoice } from '@domain/collections/collection-choice';

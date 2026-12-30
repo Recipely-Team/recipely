@@ -3,9 +3,8 @@ import * as Notifications from 'expo-notifications';
 import type * as NotificationsType from 'expo-notifications';
 import { type Href, useRouter } from 'expo-router';
 import { isWeb } from '@infrastructure/constants/platform';
-import { isString } from '@core/guards/type-guards';
+import { isString, Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
-import { ValueConstants } from '@core/constants';
 
 /**
  * Keys the backend puts in the FCM data payload. Mirrors
@@ -23,7 +22,7 @@ const TIMER_TYPE_PREFIX = 'timer';
 
 const readString = (data: Record<string, unknown> | undefined, key: string): string | null => {
   const value = data?.[key];
-  return isString(value) && value.length > ValueConstants.zero ? value : null;
+  return isString(value) && value.length > Numbers.zero ? value : null;
 };
 
 /**

@@ -7,7 +7,7 @@ import { durations, opacities } from '@presentation/base/theme';
 import { isPortraitPhoto } from '@presentation/app/recipes/[recipeId]/model/photos/is-portrait-photo';
 import { photoViewerSizes } from '@presentation/app/recipes/[recipeId]/model/photos/photo-viewer-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { toContentPosition } from '@presentation/base/widgets/media/to-content-position';
 import type { FocalPoint } from '@domain/recipes/media/focal-point';
 
@@ -51,12 +51,12 @@ const SmartPhotoComponent = ({ url, accessibilityLabel, focus }: SmartPhotoProps
 
   const onLayout = (event: LayoutChangeEvent): void => {
     const { width, height } = event.nativeEvent.layout;
-    if (height > ValueConstants.zero) setFrameRatio(width / height);
+    if (height > Numbers.zero) setFrameRatio(width / height);
   };
 
   const onLoad = (event: ImageLoadEventData): void => {
     const { width, height } = event.source;
-    if (height > ValueConstants.zero) setDecoded({ url, ratio: width / height, failed: false });
+    if (height > Numbers.zero) setDecoded({ url, ratio: width / height, failed: false });
   };
 
   return (
@@ -98,10 +98,10 @@ const SmartPhotoComponent = ({ url, accessibilityLabel, focus }: SmartPhotoProps
 const styles = StyleSheet.create({
   frame: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
-    bottom: ValueConstants.zero,
+    top: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
+    bottom: Numbers.zero,
     overflow: 'hidden',
   },
   blurred: {

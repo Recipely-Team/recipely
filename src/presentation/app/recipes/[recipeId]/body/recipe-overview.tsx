@@ -19,7 +19,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, avatarSizes, borderWidths, shadows, targetSizes } from '@presentation/base/theme';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { formatRating } from '@presentation/base/utils/format-rating';
 import { ProvenanceNote } from '@presentation/base/widgets/badges/provenance-note';
 import type { GalleryOwnerControls } from '@presentation/app/recipes/[recipeId]/model/gallery-owner-controls';
@@ -65,7 +65,7 @@ const RecipeOverviewComponent = ({
       <ThemedText variant="title">{recipe.name}</ThemedText>
 
       <View style={styles.captionRow}>
-        {recipe.cuisine.length > ValueConstants.zero ? (
+        {recipe.cuisine.length > Numbers.zero ? (
           <View style={styles.captionItem}>
             <Ionicons name="globe-outline" size={iconSizes.md} color={colors.textMuted} />
             <ThemedText style={[styles.captionText, { color: colors.textMuted }]}>
@@ -73,7 +73,7 @@ const RecipeOverviewComponent = ({
             </ThemedText>
           </View>
         ) : null}
-        {recipe.rating > ValueConstants.zero ? (
+        {recipe.rating > Numbers.zero ? (
           <View style={styles.captionItem}>
             <Ionicons name="star" size={iconSizes.md} color={colors.starFilled} />
             <ThemedText style={[styles.captionRating, { color: colors.text }]}>
@@ -99,7 +99,7 @@ const RecipeOverviewComponent = ({
             {String(likeCount)}
           </ThemedText>
         </Pressable>
-        {recipe.viewCount > ValueConstants.zero ? (
+        {recipe.viewCount > Numbers.zero ? (
           <View style={styles.statItem}>
             <Ionicons name="eye-outline" size={iconSizes.md} color={colors.textMuted} />
             <ThemedText style={[styles.statText, { color: colors.textMuted }]}>
@@ -107,7 +107,7 @@ const RecipeOverviewComponent = ({
             </ThemedText>
           </View>
         ) : null}
-        {commentTotal > ValueConstants.zero ? (
+        {commentTotal > Numbers.zero ? (
           <View style={styles.statItem}>
             <Ionicons name="chatbubble-outline" size={iconSizes.md} color={colors.textMuted} />
             <ThemedText style={[styles.statText, { color: colors.textMuted }]}>
@@ -174,7 +174,7 @@ const RecipeOverviewComponent = ({
       <AddToDiaryButton recipe={recipe} inCard={false} />
       <AddToPlanButton recipe={recipe} inCard={false} />
 
-      {recipe.tags.length > ValueConstants.zero ? (
+      {recipe.tags.length > Numbers.zero ? (
         <View style={styles.tagsRow}>
           {recipe.tags.map((tag) => (
             <View key={tag} style={[styles.tag, { backgroundColor: colors.chipBackground }]}>
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.lg,
   },
   authorSkeletonText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     gap: spacing.xs2,
   },
   tagsRow: {

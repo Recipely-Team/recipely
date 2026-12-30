@@ -3,7 +3,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ImportQueueStatsProps {
   isWeb: boolean;
@@ -69,12 +69,12 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   site: {
-    flex: ValueConstants.two,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.two,
+    minWidth: Numbers.zero,
   },
   estimate: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
   },
   key: {
     fontWeight: fontWeights.semibold,

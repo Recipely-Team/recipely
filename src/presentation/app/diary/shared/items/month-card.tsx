@@ -13,7 +13,7 @@ import { formatMonthYear } from '@presentation/app/diary/shared/model/format-mon
 import { formatWeekdayShort } from '@presentation/app/diary/shared/model/format-weekday-short';
 import { monthGridCells } from '@presentation/app/diary/shared/model/month-grid-cells';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface MonthCardProps {
   month: CalendarMonth;
@@ -72,7 +72,7 @@ export const MonthCard = ({ month, diaryMonth, selected, today, cellHeight, cell
                   key={date.value}
                   date={date}
                   status={diaryMonth?.statusFor(date) ?? CalorieStatus.None}
-                  calories={diaryMonth?.caloriesOn(date) ?? ValueConstants.zero}
+                  calories={diaryMonth?.caloriesOn(date) ?? Numbers.zero}
                   isToday={date.equals(today)}
                   isSelected={date.equals(selected)}
                   isFuture={date.isAfter(today)}
@@ -97,8 +97,8 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  title: { flex: ValueConstants.one },
+  title: { flex: Numbers.one },
   row: { flexDirection: 'row' },
-  weekday: { flex: ValueConstants.one, textAlign: 'center' },
-  blank: { flex: ValueConstants.one },
+  weekday: { flex: Numbers.one, textAlign: 'center' },
+  blank: { flex: Numbers.one },
 });

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** The day last read; the same object until the date actually changes, as useSyncExternalStore requires. */
 let today = CalendarDate.today();
@@ -17,12 +17,12 @@ const readToday = (): CalendarDate => {
  * Any fixed day works; what matters is that both sides agree.
  */
 const PRERENDER_YEAR = 2000;
-const PRERENDER_DAY = CalendarDate.of(PRERENDER_YEAR, ValueConstants.one, ValueConstants.one);
+const PRERENDER_DAY = CalendarDate.of(PRERENDER_YEAR, Numbers.one, Numbers.one);
 const readPrerenderDay = (): CalendarDate => PRERENDER_DAY;
 
 /** Milliseconds from `now` to the next local midnight. */
 const untilMidnight = (now: Date): number => {
-  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ValueConstants.one);
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + Numbers.one);
   return midnight.getTime() - now.getTime();
 };
 

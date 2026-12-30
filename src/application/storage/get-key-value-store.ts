@@ -1,6 +1,6 @@
+import type { KeyValueStore } from '@shared-kernel/core';
 import { container } from '@core/di/container';
 import { TOKENS } from '@application/di/tokens';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 import { noopKeyValueStore } from '@application/storage/noop-key-value-store';
 
 /**
@@ -8,7 +8,7 @@ import { noopKeyValueStore } from '@application/storage/noop-key-value-store';
  * an inert no-op store when none is registered (DI-less unit test mounts). This
  * keeps presentation/application code off a concrete `@infrastructure` import.
  */
-export const getKeyValueStore = (): KeyValueStoreInterface =>
+export const getKeyValueStore = (): KeyValueStore =>
   container.has(TOKENS.KeyValueStore)
-    ? container.resolve<KeyValueStoreInterface>(TOKENS.KeyValueStore)
+    ? container.resolve<KeyValueStore>(TOKENS.KeyValueStore)
     : noopKeyValueStore;

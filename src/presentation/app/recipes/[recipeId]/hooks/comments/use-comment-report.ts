@@ -6,7 +6,7 @@ import type { UseGuestGateResult } from '@presentation/base/hooks/auth/use-guest
 import { useSheetRequest } from '@presentation/base/hooks/interaction/use-sheet-request';
 import { withName } from '@presentation/base/utils/with-name';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Reporting a comment, or blocking its writer, from the one sheet a comment's
@@ -22,7 +22,7 @@ export const useCommentReport = (recipeId: string, requestGate: UseGuestGateResu
   const { commentsStore, blocksStore } = useStores();
   const [target, setTarget] = useState<CommentEntity | null>(null);
   const [isOpen, setOpen] = useState(false);
-  const [opening, setOpening] = useState<number>(ValueConstants.zero);
+  const [opening, setOpening] = useState<number>(Numbers.zero);
   const { isBusy, error, clearError, run } = useSheetRequest(() => setOpen(false));
 
   return {
@@ -35,7 +35,7 @@ export const useCommentReport = (recipeId: string, requestGate: UseGuestGateResu
       requestGate(() => {
         clearError();
         setTarget(comment);
-        setOpening((n) => n + ValueConstants.one);
+        setOpening((n) => n + Numbers.one);
         setOpen(true);
       }, t.blocks.signInToReport),
     close: (): void => {

@@ -6,7 +6,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, lineHeightFor, iconSizes, controlSizes, borderWidths, BrandColors, targetSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '@infrastructure/constants/api/api-hosts';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface TermsAgreementProps {
   agree: boolean;
@@ -37,7 +37,7 @@ export const TermsAgreement = ({ agree, onToggle }: TermsAgreementProps): React.
         {agree ? <Ionicons name="checkmark" size={iconSizes.sm} color={colors.primaryText} /> : null}
       </View>
       <ThemedText variant="caption" muted style={styles.termsText}>
-        {t.register.agreeText}{CharConstants.space}
+        {t.register.agreeText}{Chars.space}
         <ThemedText
           variant="caption"
           style={[styles.linkWeight, { color: colors.primary }]}
@@ -47,8 +47,8 @@ export const TermsAgreement = ({ agree, onToggle }: TermsAgreementProps): React.
         >
           {t.register.terms}
         </ThemedText>
-        {CharConstants.space}
-        {t.register.and}{CharConstants.space}
+        {Chars.space}
+        {t.register.and}{Chars.space}
         <ThemedText
           variant="caption"
           style={[styles.linkWeight, { color: colors.primary }]}
@@ -78,10 +78,10 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.medium,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: ValueConstants.one,
+    marginTop: Numbers.one,
   },
   termsText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     lineHeight: lineHeightFor(fontSizes.caption),
   },
   linkWeight: {

@@ -1,6 +1,4 @@
-import type { Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
-import { ok } from '@core/result/result-helpers';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { HouseholdEntity } from '@domain/households/household-entity';
 import type { HouseholdMember } from '@domain/households/household-member';
 import type { HouseholdPulse } from '@domain/households/household-pulse';

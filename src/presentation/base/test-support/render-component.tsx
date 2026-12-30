@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { isString } from '@core/guards/type-guards';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppThemeProvider } from '@presentation/base/theme/context/theme-context';
@@ -17,7 +17,6 @@ import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import { createStore as createVanillaStore } from 'zustand/vanilla';
 import type { ApplicationStores } from '@application/di/application-stores';
 import type { RenderResult } from '@presentation/base/test-support/render-result';
-import { CharConstants, ValueConstants } from '@core/constants';
 
 /**
  * Every tree this harness mounted, unmounted after each test — the way
@@ -35,7 +34,7 @@ const mounted: ReactTestRenderer[] = [];
 if (typeof afterEach === 'function') {
   afterEach(async () => {
     await act(async () => undefined);
-    for (const renderer of mounted.splice(ValueConstants.zero)) act(() => renderer.unmount());
+    for (const renderer of mounted.splice(Numbers.zero)) act(() => renderer.unmount());
   });
 }
 
@@ -47,12 +46,12 @@ const TEST_FRAME_HEIGHT = 640;
 /** Fixed safe-area metrics so layout-dependent components render deterministically. */
 const SAFE_AREA_METRICS = {
   frame: {
-    x: ValueConstants.zero,
-    y: ValueConstants.zero,
+    x: Numbers.zero,
+    y: Numbers.zero,
     width: TEST_FRAME_WIDTH,
     height: TEST_FRAME_HEIGHT,
   },
-  insets: { top: ValueConstants.zero, left: ValueConstants.zero, right: ValueConstants.zero, bottom: ValueConstants.zero },
+  insets: { top: Numbers.zero, left: Numbers.zero, right: Numbers.zero, bottom: Numbers.zero },
 } as const;
 
 /**
@@ -117,9 +116,9 @@ export const textContent = (root: ReactTestInstance): string[] =>
   root
     .findAllByType('Text')
     .map((node: ReactTestInstance) =>
-      node.children.filter((child): child is string => isString(child)).join(CharConstants.empty),
+      node.children.filter((child): child is string => isString(child)).join(Chars.empty),
     )
-    .filter((text: string) => text.length > ValueConstants.zero);
+    .filter((text: string) => text.length > Numbers.zero);
 
 /** The single instance whose `accessibilityRole` matches, e.g. a pressable button. */
 export const byRole = (root: ReactTestInstance, role: string): ReactTestInstance =>
@@ -137,14 +136,14 @@ const isOutermostLabelled = (node: ReactTestInstance, label: string, handler: st
 };
 
 /** Presses the `nth` control labelled `label` (accessibility label or `label` prop); throws when absent. */
-export const pressByLabel = (root: ReactTestInstance, label: string, nth: number = ValueConstants.zero): void => {
+export const pressByLabel = (root: ReactTestInstance, label: string, nth: number = Numbers.zero): void => {
   const node = root.findAll((candidate: ReactTestInstance) => isOutermostLabelled(candidate, label, 'onPress'))[nth];
   if (node === undefined) throw new Error(`no pressable labelled ${label} (#${nth})`);
   act(() => (node.props['onPress'] as () => void)());
 };
 
 /** Types `text` into the `nth` input whose accessibility label or placeholder is `label`. */
-export const typeIntoLabel = (root: ReactTestInstance, label: string, text: string, nth: number = ValueConstants.zero): void => {
+export const typeIntoLabel = (root: ReactTestInstance, label: string, text: string, nth: number = Numbers.zero): void => {
   const node = root.findAll((candidate: ReactTestInstance) => isOutermostLabelled(candidate, label, 'onChangeText'))[nth];
   if (node === undefined) throw new Error(`no input labelled ${label} (#${nth})`);
   act(() => (node.props['onChangeText'] as (value: string) => void)(text));
@@ -169,7 +168,7 @@ export const resolvePressStyles = (root: ReactTestInstance, state: { pressed?: b
     .map((node: ReactTestInstance) => (node.props['style'] as (s: typeof state) => unknown)(state));
 
 /** Presses the control whose visible text is `text`: the nearest pressable ancestor of that `<Text>`. */
-export const pressByText = (root: ReactTestInstance, text: string, nth: number = ValueConstants.zero): void => {
+export const pressByText = (root: ReactTestInstance, text: string, nth: number = Numbers.zero): void => {
   const label = root
     .findAllByType('Text')
     .filter((node: ReactTestInstance) => node.children.some((child) => child === text))[nth];

@@ -19,7 +19,7 @@ import {
   spacing,
 } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 
 export interface AssistantSheetProps {
@@ -69,13 +69,13 @@ export const AssistantSheet = ({
 }: AssistantSheetProps): React.JSX.Element => {
   const t = useTranslations();
   const { colors } = useTheme();
-  const [draft, setDraft] = useState(CharConstants.empty);
-  const isReady = draft.trim() !== CharConstants.empty;
+  const [draft, setDraft] = useState(Chars.empty);
+  const isReady = draft.trim() !== Chars.empty;
 
   const submit = (): void => {
     if (!isReady) return;
     onSend(draft.trim());
-    setDraft(CharConstants.empty);
+    setDraft(Chars.empty);
   };
 
   return (
@@ -153,8 +153,8 @@ export const AssistantSheet = ({
 const styles = StyleSheet.create({
   sheet: {
     position: 'absolute',
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
     borderTopStartRadius: radii.xxl,
     borderTopEndRadius: radii.xxl,
     borderTopWidth: borderWidths.hairline,
@@ -167,14 +167,14 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.sm,
   },
   notice: { paddingHorizontal: spacing.md, paddingBottom: spacing.xs },
-  transcript: { flex: ValueConstants.one, minHeight: ValueConstants.zero, paddingHorizontal: spacing.md },
+  transcript: { flex: Numbers.one, minHeight: Numbers.zero, paddingHorizontal: spacing.md },
   composer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     gap: spacing.sm,
     padding: spacing.md,
   },
-  input: { flex: ValueConstants.one },
+  input: { flex: Numbers.one },
   // Pinned: a circle, not a text box.
   send: {
     width: controlSizes.searchBar,
@@ -183,6 +183,6 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
     alignItems: 'center',
     justifyContent: 'center',
-    flexShrink: ValueConstants.zero,
+    flexShrink: Numbers.zero,
   },
 });

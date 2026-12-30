@@ -7,7 +7,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, avatarSizes, borderWidths, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { FridgeCameraButton } from '@presentation/app/recipes/items/banners/fridge-camera-button';
 
 export interface AiBannerCardProps {
@@ -28,8 +28,8 @@ export const AiBannerCard = ({ onPress }: AiBannerCardProps): React.JSX.Element 
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t.recipes.aiPromo} style={styles.banner}>
         <LinearGradient
           colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-          start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-          end={{ x: ValueConstants.one, y: ValueConstants.one }}
+          start={{ x: Numbers.zero, y: Numbers.zero }}
+          end={{ x: Numbers.one, y: Numbers.one }}
           style={[styles.card, { borderColor: colors.primary }]}
         >
           <View pointerEvents="none" style={styles.decor}>
@@ -40,7 +40,7 @@ export const AiBannerCard = ({ onPress }: AiBannerCardProps): React.JSX.Element 
             <Ionicons name="sparkles" size={iconSizes.md} color={colors.onOverlay} />
           </View>
 
-          <ThemedText variant="body" numberOfLines={ValueConstants.two} style={[styles.title, { color: colors.onOverlay }]}>
+          <ThemedText variant="body" numberOfLines={Numbers.two} style={[styles.title, { color: colors.onOverlay }]}>
             {t.recipes.aiPromo}
           </ThemedText>
 
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     marginHorizontal: spacing.lg,
     marginBottom: spacing.md,
   },
-  banner: { flex: ValueConstants.one },
+  banner: { flex: Numbers.one },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontWeight: fontWeights.bold,
     fontSize: fontSizes.medium,
   },

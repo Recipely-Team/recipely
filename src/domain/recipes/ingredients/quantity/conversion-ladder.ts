@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { MeasureDimension, type MeasureDimensionType } from '@domain/recipes/ingredients/quantity/measure-dimension';
 import { MeasureUnit, type MeasureUnitType } from '@domain/recipes/ingredients/quantity/measure-unit';
 import { MEASURE_UNITS } from '@domain/recipes/ingredients/quantity/measure-unit-catalogue';
@@ -14,9 +14,9 @@ import { UnitSystem, type UnitSystemType } from '@domain/recipes/ingredients/uni
  *   then tablespoons, then teaspoons; ounces below a pound.
  * - **No rung for a count unit or for `Original`**: the caller keeps the unit.
  */
-const rung = (unit: MeasureUnitType, share: number = ValueConstants.one): { unit: MeasureUnitType; from: number } => ({
+const rung = (unit: MeasureUnitType, share: number = Numbers.one): { unit: MeasureUnitType; from: number } => ({
   unit,
-  from: (MEASURE_UNITS[unit].base ?? ValueConstants.zero) * share,
+  from: (MEASURE_UNITS[unit].base ?? Numbers.zero) * share,
 });
 
 /** A cup is the unit from a quarter cup up. */
@@ -41,5 +41,5 @@ export const conversionTarget = (
 ): MeasureUnitType | null => {
   const ladder = LADDERS[system][dimension];
   if (ladder === undefined) return null;
-  return (ladder.find((step) => baseAmount >= step.from) ?? ladder.at(ValueConstants.minusOne))?.unit ?? null;
+  return (ladder.find((step) => baseAmount >= step.from) ?? ladder.at(Numbers.minusOne))?.unit ?? null;
 };

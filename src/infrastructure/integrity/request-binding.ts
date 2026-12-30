@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * The string an attestation is bound to: verb, path and the request's own id.
@@ -11,6 +11,6 @@ import { CharConstants, ValueConstants } from '@core/constants';
  * - **The path is the route, not the URL**: no host, no query string.
  */
 export const requestBinding = (method: string, url: string, requestId: string): string => {
-  const path = url.split(CharConstants.questionMark)[ValueConstants.zero] ?? CharConstants.empty;
-  return `${method.toUpperCase()}${CharConstants.space}${path}${CharConstants.newline}${requestId}`;
+  const path = url.split(Chars.questionMark)[Numbers.zero] ?? Chars.empty;
+  return `${method.toUpperCase()}${Chars.space}${path}${Chars.newline}${requestId}`;
 };

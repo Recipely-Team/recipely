@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { FoodSearchGroup } from '@domain/diary/foods/search/food-search-group';
 import type { RecipeHitGroupType } from '@domain/diary/foods/search/recipe-hit-group-type';
 import type { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
@@ -32,16 +32,16 @@ export const usePlanRecipePicker = (): PlanRecipePicker => {
   const { mealPlanStore } = useStores();
   const recipes = useStore(mealPlanStore, (s) => s.recipes);
   const [tab, setTab] = useState<RecipeHitGroupType>(FoodSearchGroup.Saved);
-  const [query, setQuery] = useState(CharConstants.empty);
+  const [query, setQuery] = useState(Chars.empty);
 
   const isSearch = tab === FoodSearchGroup.Recipes;
   const search = useCallback(
-    () => void mealPlanStore.getState().searchRecipes(isSearch ? query.trim() : CharConstants.empty, tab),
+    () => void mealPlanStore.getState().searchRecipes(isSearch ? query.trim() : Chars.empty, tab),
     [isSearch, mealPlanStore, query, tab],
   );
 
   useEffect(() => {
-    const handle = setTimeout(search, isSearch ? ADD_FOOD_SEARCH_DEBOUNCE_MS : ValueConstants.zero);
+    const handle = setTimeout(search, isSearch ? ADD_FOOD_SEARCH_DEBOUNCE_MS : Numbers.zero);
     return () => clearTimeout(handle);
   }, [isSearch, search]);
 

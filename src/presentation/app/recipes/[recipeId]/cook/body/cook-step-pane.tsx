@@ -8,7 +8,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { borderWidths, controlSizes, fontWeights, iconSizes, lineHeightFor, lineHeights, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { CookStepTimer } from '@presentation/app/recipes/[recipeId]/cook/items/cook-step-timer';
 import { NoteCard } from '@presentation/app/recipes/[recipeId]/items/notes/note-card';
 import { StepIngredientsCard } from '@presentation/app/recipes/[recipeId]/cook/items/step-ingredients-card';
@@ -49,10 +49,10 @@ export const CookStepPane = (props: CookStepPaneProps): React.JSX.Element => {
   const scrollable = useAssistantScrollable();
   const swipe = useHorizontalSwipe(onSwipe, cookModeSizes.swipeThreshold);
   const otherTimers = useRunningStepTimers(recipeId, steps, index);
-  const step = steps[index] ?? CharConstants.empty;
+  const step = steps[index] ?? Chars.empty;
   const labelOf = (at: number): string =>
     t
-      .cookMode.stepOf.replace(CookCopyToken.step, String(at + ValueConstants.one))
+      .cookMode.stepOf.replace(CookCopyToken.step, String(at + Numbers.one))
       .replace(CookCopyToken.total, String(steps.length));
   const stepLabel = labelOf(index);
 
@@ -107,7 +107,7 @@ export const CookStepPane = (props: CookStepPaneProps): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   pane: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     gap: spacing.lg,
   },
   header: {
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.semibold,
   },
   scroll: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   scrollContent: {
     gap: spacing.xl,

@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { NutritionGoalValues } from '@domain/diary/nutrition/nutrition-goal-values';
 import type { ArgParse } from '@presentation/base/hooks/assistant/args/diary/arg-parse';
 import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/diary-arg-error';
@@ -21,7 +21,7 @@ const FIELDS = [
  * go through `NutritionGoals.create`.
  */
 export const parseGoalsArg = (arg: string | undefined): ArgParse<Partial<NutritionGoalValues>> => {
-  const json = parseJsonObject(arg ?? CharConstants.empty);
+  const json = parseJsonObject(arg ?? Chars.empty);
   if (json === undefined || json === null) return { ok: false, error: DiaryArgError.InvalidJson };
   const changes: Partial<Record<keyof NutritionGoalValues, number>> = {};
   for (const [from, to] of FIELDS) {
@@ -30,6 +30,6 @@ export const parseGoalsArg = (arg: string | undefined): ArgParse<Partial<Nutriti
     if (Number.isNaN(value)) return { ok: false, error: `${DiaryArgError.InvalidNumber}:${from}` };
     changes[to] = value;
   }
-  if (Object.keys(changes).length === ValueConstants.zero) return { ok: false, error: DiaryArgError.NothingToSet };
+  if (Object.keys(changes).length === Numbers.zero) return { ok: false, error: DiaryArgError.NothingToSet };
   return { ok: true, value: changes };
 };

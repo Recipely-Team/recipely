@@ -35,7 +35,7 @@ import { navigationTheme } from '@presentation/navigation/navigation-theme';
 import { useWindowBackground } from '@presentation/navigation/use-window-background';
 import { useIconFonts } from '@presentation/navigation/use-icon-fonts';
 import { alarmStore } from '@application/timers/alarm-store';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { usePortraitByDefault } from '@presentation/base/hooks/lifecycle/use-portrait-by-default';
 import { RoutePaths } from '@presentation/base/constants';
 import { AiLimitDialog } from '@presentation/base/widgets/dialogs/ai-limit-dialog';
@@ -50,7 +50,7 @@ import { AiLimitDialog } from '@presentation/base/widgets/dialogs/ai-limit-dialo
  * over the dismissed one's.
  */
 const AlarmOverlay = (): React.JSX.Element | null => {
-  const alarm = useStore(alarmStore, (s) => s.alarms[ValueConstants.zero]);
+  const alarm = useStore(alarmStore, (s) => s.alarms[Numbers.zero]);
   if (alarm === undefined) return null;
   return (
     // zIndex must exceed ActiveTimersBar (100) so the alarm sits on top.
@@ -228,7 +228,7 @@ const RootStack = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
 });
 
 export const RootLayout = (): React.JSX.Element => {

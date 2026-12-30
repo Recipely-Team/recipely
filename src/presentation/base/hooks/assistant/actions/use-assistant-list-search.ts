@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
@@ -22,15 +22,15 @@ export const useAssistantListSearch = (listId: string | null, onChangeText: (tex
     AssistantAction.SearchHere,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const words = (arg ?? CharConstants.empty).trim();
+        const words = (arg ?? Chars.empty).trim();
         onChangeText(words);
-        if (listId === null || words === CharConstants.empty) return { ok: true };
+        if (listId === null || words === Chars.empty) return { ok: true };
         await recipeListSearchStore.getState().search(listId, words);
         const { results } = recipeListSearchStore.getState();
         if (results.status === StoreStatus.Error) return { ok: false, error: AssistantActionError.NotReady };
         if (results.status !== StoreStatus.Loaded) return { ok: true };
         const found = results.total;
-        return found === ValueConstants.zero
+        return found === Numbers.zero
           ? { ok: true, n: { found }, summary: AssistantModelNote.searchFoundNothing(words) }
           : { ok: true, n: { found } };
       },

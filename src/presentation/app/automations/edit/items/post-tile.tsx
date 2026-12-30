@@ -4,7 +4,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { InstagramMedia } from '@domain/instagram/instagram-media';
 import { InstagramMediaType } from '@domain/instagram/instagram-media-type';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { RecipeImage } from '@presentation/base/widgets/media/recipe-image';
@@ -60,7 +60,7 @@ const PostTileComponent = ({ media, selected, hasRule, onPress }: PostTileProps)
       ) : null}
       {hasRule ? (
         <View style={[styles.tag, { backgroundColor: colors.chipBackground }]}>
-          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.chipText} numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.chipText} numberOfLines={Numbers.one}>
             {t.instagram.hasRule}
           </SizedText>
         </View>
@@ -70,7 +70,7 @@ const PostTileComponent = ({ media, selected, hasRule, onPress }: PostTileProps)
 };
 
 const styles = StyleSheet.create({
-  tile: { flex: ValueConstants.one, aspectRatio: ValueConstants.one, borderRadius: radii.lg, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  tile: { flex: Numbers.one, aspectRatio: Numbers.one, borderRadius: radii.lg, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   ring: { borderWidth: AutomationMetrics.postSelectedRing, borderRadius: radii.lg },
   check: {
     position: 'absolute',

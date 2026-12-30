@@ -3,7 +3,7 @@
  * behind the AI limit); a subscriber is welcomed rather than sold to.
  */
 import { createStore } from 'zustand/vanilla';
-import { ok } from '@core/result/result-helpers';
+import { ok } from '@shared-kernel/core';
 import type { PremiumStore } from '@application/subscriptions/premium-store-contract';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';

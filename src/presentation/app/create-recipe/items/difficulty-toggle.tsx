@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, controlSizes, borderWidths, BrandColors } from '@presentation/base/theme';
 import { DIFFICULTY_VALUES, type Difficulty } from '@domain/recipes/difficulty';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface DifficultyToggleProps {
   value: Difficulty;
@@ -32,7 +32,7 @@ export const DifficultyToggle = ({
             style={[
               styles.segment,
               {
-                borderStartWidth: index > ValueConstants.zero ? ValueConstants.one : ValueConstants.zero,
+                borderStartWidth: index > Numbers.zero ? Numbers.one : Numbers.zero,
                 borderStartColor: colors.border,
                 backgroundColor: isActive ? colors.primary : BrandColors.transparent,
               },

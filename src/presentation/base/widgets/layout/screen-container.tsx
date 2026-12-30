@@ -10,7 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ScreenContainerProps {
   children: ReactNode;
@@ -61,10 +61,10 @@ export const ScreenContainer = ({
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   flex: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   scroll: {
     flexGrow: 1,

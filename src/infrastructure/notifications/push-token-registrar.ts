@@ -1,6 +1,6 @@
 import { isAndroid } from '@infrastructure/constants/platform';
 import { LogTag, LogMessage } from '@infrastructure/constants/log-tag';
-import { isNonEmptyString } from '@core/guards/type-guards';
+import { isNonEmptyString } from '@shared-kernel/core';
 import { PermissionStatus } from 'expo-modules-core';
 import type * as NotificationsType from 'expo-notifications';
 import type { RegisterTokenFn } from '@infrastructure/notifications/register-token-fn';
@@ -43,7 +43,7 @@ export const registerPushToken = async (register: RegisterTokenFn): Promise<void
 
     const result = await register(token.data, DevicePlatform.Android);
     if (!result.ok && __DEV__) {
-      console.warn(`${LogTag.pushTokenRegistrar} ${LogMessage.deviceTokenRejected}`, result.failure.code);
+      console.warn(`${LogTag.pushTokenRegistrar} ${LogMessage.deviceTokenRejected}`, result.failure.code.value);
     }
   } catch (err) {
     // Expo Go or a device without push support — the polled badge still works.

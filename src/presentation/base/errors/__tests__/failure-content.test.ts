@@ -1,14 +1,6 @@
 import { t } from '@presentation/i18n';
-import {
-  ErrorMessageKey,
-  type Failure,
-  NetworkFailure,
-  NotFoundFailure,
-  RateLimitFailure,
-  ServerFailure,
-  UnauthorizedFailure,
-  ValidationFailure,
-} from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
+import { ErrorMessageKey, NetworkFailure, NotFoundFailure, RateLimitFailure, ServerFailure, UnauthorizedFailure, ValidationFailure } from '@core/failure';
 import {
   failureContent,
   failureIcon,
@@ -122,8 +114,8 @@ describe('failure-content resolver', () => {
     expect(failureSeverity(new ValidationFailure('x'))).toBe('danger');
   });
 
-  it('falls back to the unknown copy for an unrecognized code', () => {
-    const weird = { code: 'totally_new', message: 'boom' } as unknown as Failure;
+  it('falls back to the unknown copy for an unrecognized kind', () => {
+    const weird = { kind: 'totally_new', message: 'boom' } as unknown as Failure;
     expect(failureContent(t(), weird)).toEqual({
       title: en.errors.unknown.title,
       body: en.errors.unknown.body,
@@ -133,7 +125,7 @@ describe('failure-content resolver', () => {
 
   it('always resolves an icon name', () => {
     expect(failureIcon(new ValidationFailure('x')).length).toBeGreaterThan(0);
-    expect(failureIcon({ code: 'totally_new', message: 'x' } as unknown as Failure).length).toBeGreaterThan(0);
+    expect(failureIcon({ kind: 'totally_new', message: 'x' } as unknown as Failure).length).toBeGreaterThan(0);
   });
 });
 

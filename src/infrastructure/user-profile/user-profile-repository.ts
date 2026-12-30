@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { ok } from '@core/result/result-helpers';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { UserProfileEntity } from '@domain/user-profile/user-profile-entity';
 import type { UserProfileRepositoryInterface } from '@domain/user-profile/user-profile-repository-interface';
 import type { ViewedUserProfile } from '@domain/user-profile/viewed-user-profile';

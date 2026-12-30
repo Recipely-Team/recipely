@@ -1,7 +1,7 @@
 import { FakeAuthRepository } from '@application/__fixtures__/fake-auth-repository';
 import { RequestPasswordResetUseCase } from '@application/auth/password-reset/request-password-reset-use-case';
-import { FailureCode, NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, FailureCodes, ok } from '@shared-kernel/core';
+import { NetworkFailure } from '@core/failure';
 
 describe('RequestPasswordResetUseCase', () => {
   it('returns ok(undefined) when the repository resolves successfully', async () => {
@@ -70,7 +70,7 @@ describe('RequestPasswordResetUseCase', () => {
     const result = await new RequestPasswordResetUseCase(repo).execute('not-an-email');
 
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.failure.code).toBe(FailureCode.Validation);
+    if (!result.ok) expect(result.failure.code).toBe(FailureCodes.validation);
     expect(calls).toEqual([]);
   });
 });

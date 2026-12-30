@@ -1,6 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import type { RecipelyUserDto } from '@infrastructure/auth/dtos/recipely-user-dto';
 import { toUser } from '@infrastructure/auth/user-info-mapper';

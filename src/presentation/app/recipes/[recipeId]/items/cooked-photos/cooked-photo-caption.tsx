@@ -6,7 +6,7 @@ import { avatarSizes, borderWidths, BrandColors, controlSizes, fontSizes, fontWe
 import { formatTimeAgo } from '@presentation/base/utils/format-time-ago';
 import { cookedPhotoSizes } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { CookedPhotoEntity } from '@domain/cooked-photos/cooked-photo-entity';
 
 export interface CookedPhotoCaptionProps {
@@ -53,8 +53,8 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
   },
   text: {
-    flexGrow: ValueConstants.one,
-    flexShrink: ValueConstants.one,
+    flexGrow: Numbers.one,
+    flexShrink: Numbers.one,
     flexBasis: cookedPhotoSizes.tileWidth,
   },
   action: {

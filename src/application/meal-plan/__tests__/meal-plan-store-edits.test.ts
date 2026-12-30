@@ -1,6 +1,5 @@
-import { type Failure, NetworkFailure } from '@core/failure';
-import type { Result } from '@core/result/result';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
+import { NetworkFailure } from '@core/failure';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { MealSlot } from '@domain/diary/meal-slot';
 import { Servings } from '@domain/diary/entry/servings';

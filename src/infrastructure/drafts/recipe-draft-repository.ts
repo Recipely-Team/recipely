@@ -1,8 +1,7 @@
-import { ok } from '@core/result/result-helpers';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
 import { toPage } from '@infrastructure/network/paging/to-page';
-import type { Result } from '@core/result/result';
-import { type Failure, NotFoundFailure } from '@core/failure';
+import { NotFoundFailure } from '@core/failure';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
 import type { RecipeDraftRepositoryInterface } from '@domain/drafts/recipe-draft-repository-interface';
 import type { UpsertDraftInput } from '@domain/drafts/upsert-draft-input';

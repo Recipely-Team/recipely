@@ -5,7 +5,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/use-text-line-height';
 import { spacing, radii, fontSizes, lineHeights, iconSizes, borderWidths } from '@presentation/base/theme';
 import { visibleRecipeTips } from '@presentation/base/widgets/tips/visible-recipe-tips';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface RecipeTipsCardProps {
   tips: readonly string[];
@@ -29,7 +29,7 @@ export const RecipeTipsCard = ({ tips }: RecipeTipsCardProps): React.JSX.Element
   const lineHeight = useTextLineHeight(fontSizes.body, lineHeights.relaxed);
   const visible = visibleRecipeTips(tips);
 
-  if (visible.length === ValueConstants.zero) return null;
+  if (visible.length === Numbers.zero) return null;
 
   return (
     <View
@@ -42,7 +42,7 @@ export const RecipeTipsCard = ({ tips }: RecipeTipsCardProps): React.JSX.Element
           accessibilityRole="listitem"
           style={[
             styles.row,
-            i > ValueConstants.zero ? { borderTopWidth: borderWidths.hairline, borderTopColor: colors.border } : null,
+            i > Numbers.zero ? { borderTopWidth: borderWidths.hairline, borderTopColor: colors.border } : null,
           ]}
         >
           <View
@@ -79,6 +79,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   text: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

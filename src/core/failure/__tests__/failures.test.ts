@@ -1,29 +1,17 @@
-import {
-  CancelledFailure,
-  ConflictFailure,
-  ForbiddenFailure,
-  NetworkFailure,
-  NotFoundFailure,
-  RateLimitFailure,
-  ServerFailure,
-  TimeoutFailure,
-  UnauthorizedFailure,
-  UnknownFailure,
-  ValidationFailure,
-} from '@core/failure';
+import { CancelledFailure, ConflictFailure, ForbiddenFailure, NetworkFailure, NotFoundFailure, RateLimitFailure, ServerFailure, TimeoutFailure, UnauthorizedFailure, UnknownFailure, ValidationFailure } from '@core/failure';
 
 describe('Failure hierarchy — stable codes', () => {
   it('each subtype exposes its stable machine code', () => {
-    expect(new NetworkFailure().code).toBe('network');
-    expect(new TimeoutFailure().code).toBe('timeout');
-    expect(new UnauthorizedFailure().code).toBe('unauthorized');
-    expect(new ForbiddenFailure().code).toBe('forbidden');
-    expect(new NotFoundFailure().code).toBe('not_found');
-    expect(new ValidationFailure('x').code).toBe('validation');
-    expect(new ConflictFailure().code).toBe('conflict');
-    expect(new RateLimitFailure().code).toBe('rate_limit');
-    expect(new ServerFailure().code).toBe('server');
-    expect(new UnknownFailure().code).toBe('unknown');
+    expect(new NetworkFailure().code.value).toBe('network');
+    expect(new TimeoutFailure().code.value).toBe('timeout');
+    expect(new UnauthorizedFailure().code.value).toBe('unauthorized');
+    expect(new ForbiddenFailure().code.value).toBe('forbidden');
+    expect(new NotFoundFailure().code.value).toBe('not_found');
+    expect(new ValidationFailure('x').code.value).toBe('validation');
+    expect(new ConflictFailure().code.value).toBe('conflict');
+    expect(new RateLimitFailure().code.value).toBe('too_many_requests');
+    expect(new ServerFailure().code.value).toBe('server');
+    expect(new UnknownFailure().code.value).toBe('unexpected');
   });
 
   it('carries optional structured detail', () => {
@@ -127,7 +115,7 @@ describe('CancelledFailure', () => {
   it('says the user cancelled, carries the cancelled code and no server message key', () => {
     const failure = new CancelledFailure();
 
-    expect([failure.code, failure.message, failure.messageKey]).toEqual(['cancelled', 'Cancelled by the user', undefined]);
+    expect([failure.code.value, failure.message, failure.messageKey]).toEqual(['cancelled', 'Cancelled by the user', undefined]);
   });
 
   it('keeps a message it was given', () => {

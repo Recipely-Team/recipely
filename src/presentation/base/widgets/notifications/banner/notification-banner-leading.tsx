@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { avatarSizes, borderWidths, decorSizes, iconSizes, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
 import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import { bannerBadge } from '@presentation/base/widgets/notifications/model/banner-badge';
@@ -36,14 +36,14 @@ export const NotificationBannerLeading = ({ item }: NotificationBannerLeadingPro
 };
 
 const styles = StyleSheet.create({
-  avatar: { flexShrink: ValueConstants.zero },
+  avatar: { flexShrink: Numbers.zero },
   badge: {
     position: 'absolute',
     end: -spacing.xs,
     bottom: -spacing.xs,
     width: decorSizes.notifBadge,
     height: decorSizes.notifBadge,
-    borderRadius: decorSizes.notifBadge / ValueConstants.two,
+    borderRadius: decorSizes.notifBadge / Numbers.two,
     borderWidth: borderWidths.medium,
     alignItems: 'center',
     justifyContent: 'center',

@@ -2,7 +2,7 @@ import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';
 import { setDevFlag } from '@infrastructure/diagnostics/__fixtures__/set-dev-flag';
-import { FailureCode } from '@core/failure';
+import { FailureCodes } from '@shared-kernel/core';
 import { SESSION_STORAGE_KEY, SIGNED_IN_MARKER_STORAGE_KEY } from '@infrastructure/constants/storage';
 
 const mockStore = new Map<string, string>();
@@ -10,18 +10,18 @@ const mockBehaviour = { getThrows: false, setThrows: false, removeThrows: false,
 
 jest.mock('@infrastructure/storage/secure-kv-store', () => ({
   secureKvStore: {
-    getItem: async (key: string) => {
+    read: async (key: string) => {
       if (mockBehaviour.getThrows) throw new Error('keychain locked');
       if (mockBehaviour.getFails) return { ok: false, failure: new Error('x') };
       return { ok: true, value: mockStore.get(key) ?? null };
     },
-    setItem: async (key: string, value: string) => {
+    write: async (key: string, value: string) => {
       if (mockBehaviour.setThrows) throw new Error('disk full');
       if (mockBehaviour.setFails) return { ok: false, failure: new Error('x') };
       mockStore.set(key, value);
       return { ok: true, value: undefined };
     },
-    removeItem: async (key: string) => {
+    remove: async (key: string) => {
       if (mockBehaviour.removeThrows) throw new Error('cannot delete');
       mockStore.delete(key);
       return { ok: true, value: undefined };
@@ -67,7 +67,7 @@ describe('SecureTokenStorage failures', () => {
     const saved = await storage.saveSession(sessionOf());
     const loaded = await storage.loadSession();
 
-    expect(!saved.ok && saved.failure.code).toBe(FailureCode.Unknown);
+    expect(!saved.ok && saved.failure.code).toBe(FailureCodes.unexpected);
     expect(loaded.ok && loaded.value?.id).toBe('u1');
   });
 
@@ -102,7 +102,7 @@ describe('SecureTokenStorage failures', () => {
 
     const result = await new SecureTokenStorage(true).loadSession();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Validation);
+    expect(!result.ok && result.failure.code).toBe(FailureCodes.validation);
   });
 
   it.each([

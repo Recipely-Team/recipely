@@ -7,7 +7,7 @@ import { ImportFileMimeType } from '@domain/recipes/import-file/import-file-mime
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';
 import type { PickImportFilesCallback } from '@presentation/app/import-recipe/model/file/pick-import-files';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { PhotoPickFeedback } from '@presentation/base/feedback/photo-pick-feedback';
 
 // No `quality`: `shrinkForUpload` owns the one re-encode.
@@ -26,7 +26,7 @@ const pickImportFiles = async (source: PickSource): Promise<ImportFile[]> => {
   try {
     if (source === PickSource.File) {
       const doc = await DocumentPicker.getDocumentAsync({ type: ImportFileMimeType.Pdf, copyToCacheDirectory: true, multiple: false });
-      const asset = doc.canceled ? undefined : doc.assets[ValueConstants.zero];
+      const asset = doc.canceled ? undefined : doc.assets[Numbers.zero];
       if (asset === undefined) return [];
       return [{ uri: asset.uri, fileName: asset.name, mimeType: ImportFileMimeType.Pdf, sizeBytes: asset.size ?? null }];
     }

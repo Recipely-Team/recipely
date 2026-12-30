@@ -6,7 +6,7 @@
 import { act } from 'react-test-renderer';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure/kinds/network-failure';
 import { configureNotificationsStore } from '@application/notifications/notifications-store';
 import type { ListNotificationsUseCase } from '@application/notifications/list/list-notifications-use-case';

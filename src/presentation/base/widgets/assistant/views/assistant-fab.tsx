@@ -10,7 +10,7 @@ import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-redu
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, opacities, radii } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 
 export interface AssistantFabProps {
@@ -40,7 +40,7 @@ export const AssistantFab = ({ status, onOpen }: AssistantFabProps): React.JSX.E
   const t = useTranslations();
   const { colors } = useTheme();
   const shouldReduceMotion = useReduceMotion();
-  const [ring] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [ring] = useState(() => new Animated.Value(Numbers.zero));
   // The status the button has settled in; a new status moves again until it settles too.
   const [restedStatus, setRestedStatus] = useState<AssistantStatusType | null>(null);
   const isResting = restedStatus === status;
@@ -53,12 +53,12 @@ export const AssistantFab = ({ status, onOpen }: AssistantFabProps): React.JSX.E
 
   useEffect(() => {
     if (shouldReduceMotion || !isIdle) {
-      ring.setValue(ValueConstants.zero);
+      ring.setValue(Numbers.zero);
       return;
     }
     const loop = Animated.loop(
       Animated.timing(ring, {
-        toValue: ValueConstants.one,
+        toValue: Numbers.one,
         duration: assistantMetrics.ringDurationMs,
         easing: Easing.out(Easing.ease),
         useNativeDriver: true,
@@ -83,14 +83,14 @@ export const AssistantFab = ({ status, onOpen }: AssistantFabProps): React.JSX.E
           {
             borderColor: colors.primary,
             opacity: ring.interpolate({
-              inputRange: [ValueConstants.zero, ValueConstants.one],
-              outputRange: [opacities.scrimStrong, ValueConstants.zero],
+              inputRange: [Numbers.zero, Numbers.one],
+              outputRange: [opacities.scrimStrong, Numbers.zero],
             }),
             transform: [
               {
                 scale: ring.interpolate({
-                  inputRange: [ValueConstants.zero, ValueConstants.one],
-                  outputRange: [ValueConstants.one, assistantMetrics.ringScale],
+                  inputRange: [Numbers.zero, Numbers.one],
+                  outputRange: [Numbers.one, assistantMetrics.ringScale],
                 }),
               },
             ],

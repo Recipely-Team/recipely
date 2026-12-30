@@ -1,6 +1,6 @@
 import { StyleSheet, View, type KeyboardTypeOptions } from 'react-native';
 import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
 import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button';
@@ -70,5 +70,5 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   pair: { flexDirection: 'row', gap: spacing.md },
-  half: { flex: ValueConstants.one },
+  half: { flex: Numbers.one },
 });

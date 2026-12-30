@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -51,7 +51,7 @@ export const GameCard = ({ name, kind, blurb, play, cover, onPress }: GameCardPr
 };
 
 const styles = StyleSheet.create({
-  card: { flex: ValueConstants.one, borderRadius: radii.xl, borderWidth: borderWidths.hairline, overflow: 'hidden' },
+  card: { flex: Numbers.one, borderRadius: radii.xl, borderWidth: borderWidths.hairline, overflow: 'hidden' },
   art: { width: '100%', aspectRatio: M.artAspect },
   body: { padding: spacing.lg, gap: spacing.xs },
   play: { flexDirection: 'row', alignSelf: 'flex-start', alignItems: 'center', gap: spacing.xs, minHeight: controlSizes.button, paddingHorizontal: spacing.xl, borderRadius: radii.round, marginTop: spacing.sm },

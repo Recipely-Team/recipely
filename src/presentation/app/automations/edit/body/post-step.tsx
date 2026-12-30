@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 import { FeedFooter } from '@presentation/base/widgets/lists/feed-footer';
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -92,7 +92,7 @@ export const PostStep = ({ handle, selected, onSelect, scrollable }: PostStepPro
 };
 
 const styles = StyleSheet.create({
-  list: { flex: ValueConstants.one },
+  list: { flex: Numbers.one },
   gap: { gap: spacing.xs2 },
   header: { gap: spacing.xs, paddingBottom: spacing.md },
 });

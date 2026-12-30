@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Dimensions, Keyboard, type KeyboardEvent } from 'react-native';
 import { isIos, isWeb } from '@infrastructure/constants/platform';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * How much of the screen the software keyboard is covering right now.
@@ -31,11 +31,11 @@ import { ValueConstants } from '@core/constants';
 const keyboardOverlap = (event: KeyboardEvent): number => {
   const { screenY, height } = event.endCoordinates;
   const fromTop = Dimensions.get('window').height - screenY;
-  return fromTop > ValueConstants.zero ? Math.max(fromTop, height) : height;
+  return fromTop > Numbers.zero ? Math.max(fromTop, height) : height;
 };
 
 export const useKeyboardHeight = (): number => {
-  const [keyboardHeight, setKeyboardHeight] = useState(ValueConstants.zero);
+  const [keyboardHeight, setKeyboardHeight] = useState(Numbers.zero);
 
   useEffect(() => {
     if (isWeb()) return;
@@ -46,7 +46,7 @@ export const useKeyboardHeight = (): number => {
       setKeyboardHeight(keyboardOverlap(event));
     });
     const hideSub = Keyboard.addListener(hideEvent, () => {
-      setKeyboardHeight(ValueConstants.zero);
+      setKeyboardHeight(Numbers.zero);
     });
 
     return () => {

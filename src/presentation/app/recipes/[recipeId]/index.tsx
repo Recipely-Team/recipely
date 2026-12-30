@@ -24,7 +24,7 @@ import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsiv
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
 import { useTranslations } from '@presentation/i18n';
 
@@ -121,7 +121,7 @@ export const RecipeDetailScreen = (): React.JSX.Element => {
             <RecipeFloatingActions
               insetsTop={insets.top}
               recipeId={vm.recipeId}
-              canCook={vm.recipe.instructions.length > ValueConstants.zero}
+              canCook={vm.recipe.instructions.length > Numbers.zero}
               liked={vm.liked}
               isSaved={vm.isSaved}
               saveDisabled={vm.saveDisabled}
@@ -150,10 +150,10 @@ export const RecipeDetailScreen = (): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   scroll: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
   },
 });
 

@@ -1,5 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isNonEmptyString } from '@core/guards/type-guards';
+import { Chars, isNonEmptyString, Numbers } from '@shared-kernel/core';
 import type { ArgParse } from '@presentation/base/hooks/assistant/args/diary/arg-parse';
 import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/diary-arg-error';
 import type { EntryTargetArgs } from '@presentation/base/hooks/assistant/args/diary/parsing/entry-target-args';
@@ -9,10 +8,10 @@ import { readNumber } from '@presentation/base/hooks/assistant/args/diary/parsin
 
 /** `removeFood` / `changeFood`'s arg: `{ name, meal?, servings?, toMeal? }` or a plain name. */
 export const parseEntryTargetArg = (arg: string | undefined): ArgParse<EntryTargetArgs> => {
-  const raw = (arg ?? CharConstants.empty).trim();
+  const raw = (arg ?? Chars.empty).trim();
   const json = parseJsonObject(raw);
   if (json === undefined) {
-    return raw.length === ValueConstants.zero
+    return raw.length === Numbers.zero
       ? { ok: false, error: DiaryArgError.MissingName }
       : { ok: true, value: { name: raw, meal: null, servings: null, toMeal: null } };
   }

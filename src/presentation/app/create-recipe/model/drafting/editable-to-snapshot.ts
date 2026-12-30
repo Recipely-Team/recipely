@@ -4,7 +4,7 @@ import { MediaType } from '@domain/recipes/media/media-type';
 import { isHostedMedia } from '@presentation/app/create-recipe/model/saving/is-hosted-media';
 import { cleanLines } from '@presentation/app/create-recipe/model/saving/clean-lines';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { guessedLinesOf } from '@domain/drafts/guessed-lines-of';
 
 /**
@@ -55,16 +55,16 @@ export const editableToSnapshot = (
   const media = recipe.media
     .filter((m) => m.type === MediaType.Image && isHostedMedia(m))
     .map((m) => ({ type: m.type, url: m.url }));
-  const cover = media[ValueConstants.zero]?.url ?? carried?.image;
-  const ingredients = recipe.ingredients.map((s) => s.trim()).filter((s) => s.length > ValueConstants.zero);
-  const instructions = recipe.instructions.map((s) => s.trim()).filter((s) => s.length > ValueConstants.zero);
+  const cover = media[Numbers.zero]?.url ?? carried?.image;
+  const ingredients = recipe.ingredients.map((s) => s.trim()).filter((s) => s.length > Numbers.zero);
+  const instructions = recipe.instructions.map((s) => s.trim()).filter((s) => s.length > Numbers.zero);
   const tips = cleanLines(recipe.tips);
   const stepIngredients = recipe.stepMap === null ? null : realignStepIngredients(recipe.stepMap, ingredients, instructions);
   const guessed = carried?.importReading !== undefined || carried?.guessedLines !== undefined ? guessedLinesOf(carried) : null;
 
   return {
     name: recipe.name,
-    cuisine: recipe.cuisine ?? CharConstants.empty,
+    cuisine: recipe.cuisine ?? Chars.empty,
     difficulty: recipe.difficulty,
     prepTimeMinutes: recipe.prepTimeMinutes,
     cookTimeMinutes: recipe.cookTimeMinutes,
@@ -76,7 +76,7 @@ export const editableToSnapshot = (
     ...(cover !== undefined ? { image: cover } : {}),
     ...(carried?.tags !== undefined ? { tags: carried.tags } : {}),
     ...(carried?.mealType !== undefined ? { mealType: carried.mealType } : {}),
-    ...(tips.length > ValueConstants.zero ? { tips } : {}),
+    ...(tips.length > Numbers.zero ? { tips } : {}),
     ...(stepIngredients !== null ? { stepIngredients } : {}),
     ...(carried?.nutrition !== undefined ? { nutrition: carried.nutrition } : {}),
     // The guessed lines still unedited, so a resumed draft keeps the right chips.

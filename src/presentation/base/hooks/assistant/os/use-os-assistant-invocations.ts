@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { AppStateStatusValue } from '@infrastructure/constants/app-state-status';
 import { AssistantView } from '@application/assistant/session/assistant-view';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { OsIntentId } from '@domain/assistant/os/os-intent-id';
 import { isStaleInvocation } from '@domain/assistant/os/is-stale-invocation';
 import { InFlightInvocations } from '@domain/assistant/os/in-flight-invocations';
@@ -87,8 +87,8 @@ export const useOsAssistantInvocations = (): void => {
       if (request.id === OsIntentId.AskRecipely) {
         const { setView, sendText } = assistantSessionStore.getState();
         setView(AssistantView.Open);
-        const question = request.arg ?? CharConstants.empty;
-        if (question.length > ValueConstants.zero) sendText(question, locale);
+        const question = request.arg ?? Chars.empty;
+        if (question.length > Numbers.zero) sendText(question, locale);
       }
     },
     [assistantSessionStore, locale, registry],

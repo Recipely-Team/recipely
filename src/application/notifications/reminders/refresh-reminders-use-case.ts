@@ -1,4 +1,4 @@
-import { CharConstants, TimeConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers, TimeUnits } from '@shared-kernel/core';
 import type { NotificationServiceInterface } from '@domain/notifications/notification-service-interface';
 import type { PreferenceStoreInterface } from '@domain/storage/preference-store-interface';
 import type { ReminderCopy } from '@domain/notifications/reminders/reminder-copy';
@@ -41,15 +41,15 @@ export class RefreshRemindersUseCase {
 
   private async replace(copies: readonly ReminderCopy[], nowMs: number): Promise<void> {
     const hasOptedIn = (await readRemindersChoice(this.prefs)) === RemindersChoice.On;
-    if (!hasOptedIn || copies.length === ValueConstants.zero || !(await this.notifications.hasPermission())) {
+    if (!hasOptedIn || copies.length === Numbers.zero || !(await this.notifications.hasPermission())) {
       await this.notifications.replaceReminders([]);
       return;
     }
-    const offset = Math.floor(nowMs / TimeConstants.millisecondsPerDay) % copies.length;
+    const offset = Math.floor(nowMs / TimeUnits.millisecondsPerDay) % copies.length;
     const reminders = reminderSchedule(nowMs).map((slot, i): ReminderNotification => {
       const variant = (offset + i) % copies.length;
       const copy = copies[variant];
-      return { ...slot, title: copy?.title ?? CharConstants.empty, body: copy?.body ?? CharConstants.empty, variant };
+      return { ...slot, title: copy?.title ?? Chars.empty, body: copy?.body ?? Chars.empty, variant };
     });
     await this.notifications.replaceReminders(reminders);
   }

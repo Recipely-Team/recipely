@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { ShoppingOutbox } from '@domain/shopping/outbox/shopping-outbox';
 import { ShoppingPendingWriteKind } from '@domain/shopping/outbox/shopping-pending-write-kind';
@@ -12,12 +12,12 @@ export const applyPendingShoppingWrites = (
   items: readonly ShoppingItemEntity[],
   outbox: ShoppingOutbox,
 ): { readonly items: readonly ShoppingItemEntity[]; readonly removed: number } => {
-  let removed = ValueConstants.zero;
+  let removed = Numbers.zero;
   const next = items.flatMap((item) => {
     const pending = outbox.writes.find((write) => write.itemId === item.id);
     if (pending === undefined) return [item];
     if (pending.kind === ShoppingPendingWriteKind.Delete) {
-      removed += ValueConstants.one;
+      removed += Numbers.one;
       return [];
     }
     return [item.withChecked(pending.isChecked)];

@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { HouseholdEntity } from '@domain/households/household-entity';
 import type { HouseholdMember } from '@domain/households/household-member';
 import { HouseholdInviteCard } from '@presentation/app/household/body/household-invite-card';
@@ -39,7 +39,7 @@ export const HouseholdHome = ({ household, viewerId, isPending, onShare, onRenew
               person={person}
               isViewer={isViewer}
               isStarter={household.isStarter(person.userId)}
-              isFirst={index === ValueConstants.zero}
+              isFirst={index === Numbers.zero}
               onRemove={canRemove && !isViewer ? () => onRemove(person) : undefined}
             />
           );

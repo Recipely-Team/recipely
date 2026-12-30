@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useDebouncedValue } from '@presentation/base/hooks/interaction/use-debounced-value';
 import { ADD_FOOD_SEARCH_DEBOUNCE_MS } from '@presentation/base/widgets/diary/add-food/list/search-debounce';
@@ -16,7 +16,7 @@ export const useFoodSearchQuery = (query: string): void => {
   const trimmed = query.trim();
   const debounced = useDebouncedValue(trimmed, ADD_FOOD_SEARCH_DEBOUNCE_MS);
   // Until the debounce has caught up, an earlier query ("a" while "ab" is typed) is not sent.
-  const effective = trimmed.length === ValueConstants.zero ? CharConstants.empty : debounced === trimmed ? trimmed : null;
+  const effective = trimmed.length === Numbers.zero ? Chars.empty : debounced === trimmed ? trimmed : null;
   useEffect(() => {
     if (effective !== null) void foodSearchStore.getState().search(effective);
   }, [effective, foodSearchStore]);

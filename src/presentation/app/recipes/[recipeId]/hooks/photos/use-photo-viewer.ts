@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 interface PhotoViewerPosition {
   /** The photo in view — always inside the list that is actually there. */
@@ -19,7 +19,7 @@ interface PhotoViewerPosition {
  *   than having to hunt for it at the end of the strip.
  */
 export const usePhotoViewer = (count: number): PhotoViewerPosition => {
-  const [active, setActive] = useState(ValueConstants.zero);
+  const [active, setActive] = useState(Numbers.zero);
   const seen = useRef(count);
 
   useEffect(() => {
@@ -29,11 +29,11 @@ export const usePhotoViewer = (count: number): PhotoViewerPosition => {
 
   const goTo = useCallback(
     (index: number): void => {
-      if (index >= ValueConstants.zero && index < count) setActive(index);
+      if (index >= Numbers.zero && index < count) setActive(index);
     },
     [count],
   );
 
-  const current = Math.min(active, Math.max(count - ValueConstants.one, ValueConstants.zero));
+  const current = Math.min(active, Math.max(count - Numbers.one, Numbers.zero));
   return { current, goTo };
 };

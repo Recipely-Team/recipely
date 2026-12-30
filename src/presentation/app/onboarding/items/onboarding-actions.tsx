@@ -5,7 +5,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { borderWidths, controlSizes, fontSizes, fontWeights, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface OnboardingActionsProps {
   web?: boolean;
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
   },
-  signIn: { flex: ValueConstants.one },
+  signIn: { flex: Numbers.one },
   create: { flex: CREATE_GROW },
   signInWeb: { minWidth: SIGN_IN_WEB_MIN },
   createWeb: { minWidth: CREATE_WEB_MIN },

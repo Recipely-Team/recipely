@@ -1,7 +1,6 @@
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStorage from 'expo-secure-store';
 import { createMMKV } from 'react-native-mmkv';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
-import { toStorageResult } from '@infrastructure/storage/to-storage-result';
+import { type KeyValueStore, readFailed, Repository, type Result, writeFailed } from '@shared-kernel/core';
 
 const mmkv = createMMKV({ id: 'recipely' });
 
@@ -17,22 +16,30 @@ const mmkv = createMMKV({ id: 'recipely' });
  *   every earlier version kept it, copied over and deleted there — so an update keeps the
  *   language, onboarding and caches, and each key moves once.
  */
-export const kvStore: KeyValueStoreInterface = {
-  getItem: (key: string) =>
-    toStorageResult(async () => {
+class MmkvStore extends Repository implements KeyValueStore {
+  read(key: string): Promise<Result<string | null>> {
+    return this.guard(async () => {
       const held = mmkv.getString(key);
       if (held !== undefined) return held;
-      const legacy = await SecureStore.getItemAsync(key);
+      const legacy = await SecureStorage.getItemAsync(key);
       if (legacy === null) return null;
       mmkv.set(key, legacy);
-      await SecureStore.deleteItemAsync(key);
+      await SecureStorage.deleteItemAsync(key);
       return legacy;
-    }),
-  setItem: (key: string, value: string) => toStorageResult(async () => mmkv.set(key, value)),
-  removeItem: (key: string) =>
-    toStorageResult(async () => {
+    }, readFailed);
+  }
+
+  write(key: string, value: string): Promise<Result<void>> {
+    return this.guard(async () => mmkv.set(key, value), writeFailed);
+  }
+
+  remove(key: string): Promise<Result<void>> {
+    return this.guard(async () => {
       mmkv.remove(key);
       // A key not read since the update still sits in SecureStore; removing it here keeps it from coming back.
-      await SecureStore.deleteItemAsync(key);
-    }),
-};
+      await SecureStorage.deleteItemAsync(key);
+    }, writeFailed);
+  }
+}
+
+export const kvStore: KeyValueStore = new MmkvStore();

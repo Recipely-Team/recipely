@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from '@shared-kernel/core';
 import type { NewMealPlanEntry } from '@domain/meal-plan/week/new-meal-plan-entry';
 import { toMealSlotWire } from '@infrastructure/diary/write/to-meal-slot-wire';
 import type { CreateMealPlanEntryRequestDto } from '@infrastructure/meal-plan/dtos/create-meal-plan-entry-request-dto';

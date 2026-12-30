@@ -4,12 +4,9 @@ import type { AssistantActionRegistry } from '@application/assistant/actions/ass
 import type { AssistantActionType } from '@domain/assistant/actions/assistant-action-type';
 import { isAssistantAction } from '@domain/assistant/actions/is-assistant-action';
 import type { AssistantTextReply } from '@domain/assistant/session/assistant-text-reply';
-import { CharConstants } from '@core/constants';
+import { Chars, fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Failure } from '@core/failure/failure';
 import { UnknownFailure } from '@core/failure/kinds/unknown-failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 
 /** The transcript line an action that ran leaves behind. */
 interface ActionLine {
@@ -33,7 +30,7 @@ export class RunAssistantActionUseCase {
   async execute(action: NonNullable<AssistantTextReply['action']>): Promise<Result<ActionLine | null, Failure>> {
     const result = await this.registry.run(action.name, action.arg);
     if (!result.ok) {
-      return fail(new UnknownFailure(DiagnosticMessage.assistant.actionFailed(result.error ?? CharConstants.empty)));
+      return fail(new UnknownFailure(DiagnosticMessage.assistant.actionFailed(result.error ?? Chars.empty)));
     }
     if (!isAssistantAction(action.name)) return ok(null);
     const detail = actionDetail(action.arg, { ...result });

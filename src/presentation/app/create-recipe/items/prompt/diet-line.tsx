@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { Diet } from '@domain/diet/diet';
 import { kindList } from '@presentation/base/diet/kind-list';
 import { useDietProfile } from '@presentation/base/hooks/diet/use-diet-profile';
@@ -22,7 +22,7 @@ export const DietLine = ({ isLeftOut, onToggle }: DietLineProps): React.JSX.Elem
   if (profile.isEmpty()) return null;
   const parts = [
     ...(profile.diet === Diet.None ? [] : [t.diet.diets[profile.diet]]),
-    ...(profile.avoids.length === ValueConstants.zero ? [] : [`${t.diet.avoid}${CharConstants.colonSpace}${kindList(t, profile.avoids)}`]),
+    ...(profile.avoids.length === Numbers.zero ? [] : [`${t.diet.avoid}${Chars.colonSpace}${kindList(t, profile.avoids)}`]),
   ];
 
   return (
@@ -32,7 +32,7 @@ export const DietLine = ({ isLeftOut, onToggle }: DietLineProps): React.JSX.Elem
           {isLeftOut ? t.diet.title : t.diet.withRequest}
         </ThemedText>
         <ThemedText variant="body" muted={isLeftOut} style={[styles.summary, isLeftOut ? styles.leftOut : null]}>
-          {parts.join(CharConstants.middotSpaced)}
+          {parts.join(Chars.middotSpaced)}
         </ThemedText>
       </View>
       <Pressable onPress={onToggle} accessibilityRole="button" style={({ pressed }) => [styles.toggle, { opacity: pressed ? opacities.pressed : opacities.full }]}>
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
   },
-  words: { flexGrow: ValueConstants.one, flexShrink: ValueConstants.one, flexBasis: WORDS_MIN_WIDTH },
+  words: { flexGrow: Numbers.one, flexShrink: Numbers.one, flexBasis: WORDS_MIN_WIDTH },
   summary: { fontWeight: fontWeights.semibold },
   leftOut: { textDecorationLine: 'line-through' },
   toggle: { minHeight: controlSizes.touchTarget, justifyContent: 'center' },

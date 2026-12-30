@@ -1,9 +1,6 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { Chars, fail, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage, FailureField } from '@core/failure/diagnostic-message';
-import { CharConstants } from '@core/constants';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';
 import { toCreatorPlatform } from '@domain/creators/to-creator-platform';
 import { CreatorHandle } from '@domain/creators/creator-handle';
@@ -25,7 +22,7 @@ interface CreatorTagValue {
  *   which an object value never satisfies. `instagram/ada` and `tiktok/ada`
  *   are different accounts.
  */
-export class CreatorTag extends BaseValueObject<CreatorTagValue> {
+export class CreatorTag extends ValueObject<CreatorTagValue> {
   private constructor(value: CreatorTagValue) {
     super(value);
   }
@@ -43,28 +40,28 @@ export class CreatorTag extends BaseValueObject<CreatorTagValue> {
   }
 
   get platform(): CreatorPlatformType {
-    return this._value.platform;
+    return this.value.platform;
   }
 
   /** The normalised handle, without `@`. */
   get handle(): string {
-    return this._value.handle.value;
+    return this.value.handle.value;
   }
 
   /** `@handle`, for the badge and the profile header. */
   get displayHandle(): string {
-    return this._value.handle.display;
+    return this.value.handle.display;
   }
 
-  override equals(other: BaseValueObject<CreatorTagValue>): boolean {
+  override equals(other: ValueObject<CreatorTagValue>): boolean {
     return (
-      this._value.platform === other.value.platform &&
-      this._value.handle.equals(other.value.handle)
+      this.value.platform === other.value.platform &&
+      this.value.handle.equals(other.value.handle)
     );
   }
 
   override toString(): string {
-    return `${this._value.platform}${CharConstants.colon}${this._value.handle.value}`;
+    return `${this.value.platform}${Chars.colon}${this.value.handle.value}`;
   }
 
 }

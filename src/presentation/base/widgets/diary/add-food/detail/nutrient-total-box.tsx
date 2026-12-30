@@ -5,7 +5,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { diarySizes, fontSizes, fontWeights, lineHeights, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface NutrientTotalBoxProps {
   /** For the whole amount on the stepper, not one serving. */
@@ -43,9 +43,9 @@ export const NutrientTotalBox = ({ nutrients }: NutrientTotalBoxProps): React.JS
           {macros.map((macro) => (
             <View key={macro.key} style={styles.macro}>
               <SizedText size={fontSizes.body} weight={fontWeights.bold}>
-                {macro.value === null ? CharConstants.emDash : `${formatWholeNumber(macro.value, locale)} ${strings.g}`}
+                {macro.value === null ? Chars.emDash : `${formatWholeNumber(macro.value, locale)} ${strings.g}`}
               </SizedText>
-              <SizedText size={fontSizes.small} muted numberOfLines={ValueConstants.one}>
+              <SizedText size={fontSizes.small} muted numberOfLines={Numbers.one}>
                 {macro.label}
               </SizedText>
             </View>
@@ -69,5 +69,5 @@ const styles = StyleSheet.create({
   },
   kcalRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.xs },
   macros: { flexDirection: 'row', gap: spacing.sm },
-  macro: { flex: ValueConstants.one, gap: spacing.xxs },
+  macro: { flex: Numbers.one, gap: spacing.xxs },
 });

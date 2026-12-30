@@ -7,15 +7,15 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface FileReadButtonProps {
   disabled: boolean;
   onPress: () => void;
 }
 
-const GRADIENT_START = { x: ValueConstants.zero, y: ValueConstants.zero };
-const GRADIENT_END = { x: ValueConstants.one, y: ValueConstants.one };
+const GRADIENT_START = { x: Numbers.zero, y: Numbers.zero };
+const GRADIENT_END = { x: Numbers.one, y: Numbers.one };
 
 /** "Read recipe" — the AI call to action, in the same gradient as the create screen's Generate. */
 export const FileReadButton = ({ disabled, onPress }: FileReadButtonProps): React.JSX.Element => {
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   inner: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

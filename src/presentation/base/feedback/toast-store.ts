@@ -1,9 +1,9 @@
-import { ValueConstants } from "@core/constants";
+import { Numbers } from '@shared-kernel/core';
 import { MAX_VISIBLE_TOASTS } from "@presentation/base/feedback/toast-model";
 import type { ToastStore } from "@presentation/base/feedback/toast-store-contract";
 import { create } from "zustand";
 
-let counter = ValueConstants.zero;
+let counter = Numbers.zero;
 const nextId = (): string => {
   counter++;
   return `toast-${Date.now()}-${counter}`;

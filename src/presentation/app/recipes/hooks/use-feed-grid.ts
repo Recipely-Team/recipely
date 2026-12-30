@@ -1,6 +1,6 @@
 import { feedContentWidth } from '@presentation/app/recipes/model/feed-content-width';
 import { spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const RECIPE_CARD_MIN_WIDTH = 300;
 const GRID_GAP = spacing.lg2;
@@ -17,8 +17,8 @@ const GRID_GAP = spacing.lg2;
 export const useFeedGrid = (isExpanded: boolean, width: number): { gridColumns: number; gridCellMaxWidth: number } => {
   const available = feedContentWidth(width);
   const gridColumns = isExpanded
-    ? Math.max(ValueConstants.one, Math.floor((available + GRID_GAP) / (RECIPE_CARD_MIN_WIDTH + GRID_GAP)))
-    : ValueConstants.one;
-  const gridCellMaxWidth = (available - GRID_GAP * (gridColumns - ValueConstants.one)) / gridColumns;
+    ? Math.max(Numbers.one, Math.floor((available + GRID_GAP) / (RECIPE_CARD_MIN_WIDTH + GRID_GAP)))
+    : Numbers.one;
+  const gridCellMaxWidth = (available - GRID_GAP * (gridColumns - Numbers.one)) / gridColumns;
   return { gridColumns, gridCellMaxWidth };
 };

@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
 
 /**

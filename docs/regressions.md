@@ -266,7 +266,7 @@ inconsistent.
 as "none", but the TypeScript DTO type is only a claim about the wire: a `creator`
 without `handle` reached `CreatorHandle.normalize(undefined)` and threw inside `toUser`
 (sign-in) and `loadSession` (cold start). *Guard:* both readers check each field with
-`isString` from `@core/guards/type-guards` before calling the domain; the malformed
+`isString` from `shared-kernel` before calling the domain; the malformed
 cases in `creator-mappers.test.ts` and `session-creator-claim.test.ts`. **A DTO type
 is not a check** — a reader that promises leniency narrows the shape itself.
 
@@ -2659,7 +2659,7 @@ the box you can hit, not the glyph you can see.**
   *Guard:* `check:structure` rule AN fails when a target lacks any of them.
 - **`/login?redirect=` accepted `/\evil.com`**: the check refused `//` but browsers
   normalise a backslash to a slash, and an encoded `%2F` / `%5C` or a control
-  character slipped past too. *Now:* `RegexConstants.unsafeRedirectChar` / `encodedSlash` (path only) reject them;
+  character slipped past too. *Now:* `AppPatterns.unsafeRedirectChar` / `encodedSlash` (path only) reject them;
   pinned by `resolve-redirect.test.ts` (a query may still carry an encoded slash).
 
 *The class:* **a check on a URL string must see it the way the browser will: decode

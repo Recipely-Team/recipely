@@ -3,7 +3,7 @@ import { useLatestRef } from '@presentation/base/hooks/lifecycle/use-latest-ref'
 import { Animated, PanResponder } from 'react-native';
 import { shouldDismissDrag } from '@presentation/base/utils/should-dismiss-drag';
 import type { UseDragToDismissResult } from '@presentation/base/hooks/interaction/use-drag-to-dismiss-result';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 const SNAP_BACK_DURATION_MS = 200;
 
@@ -23,16 +23,16 @@ const SNAP_BACK_DURATION_MS = 200;
 export const useDragToDismiss = (onClose: () => void, isVisible: boolean): UseDragToDismissResult => {
   // Not compiled: create() stores its callbacks, which the compiler reads as a ref access in render.
   'use no memo';
-  const [translateY] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [translateY] = useState(() => new Animated.Value(Numbers.zero));
   const onCloseRef = useLatestRef(onClose);
 
   useEffect(() => {
-    if (isVisible) translateY.setValue(ValueConstants.zero);
+    if (isVisible) translateY.setValue(Numbers.zero);
   }, [isVisible, translateY]);
 
   const snapBack = (): void => {
     Animated.timing(translateY, {
-      toValue: ValueConstants.zero,
+      toValue: Numbers.zero,
       duration: SNAP_BACK_DURATION_MS,
       // JS driver: the PanResponder sets this value from JS mid-drag, which a native-driven value refuses.
       useNativeDriver: false,
@@ -48,7 +48,7 @@ export const useDragToDismiss = (onClose: () => void, isVisible: boolean): UseDr
           translateY.stopAnimation();
         },
         onPanResponderMove: (_event, gestureState) => {
-          translateY.setValue(Math.max(ValueConstants.zero, gestureState.dy));
+          translateY.setValue(Math.max(Numbers.zero, gestureState.dy));
         },
         onPanResponderRelease: (_event, gestureState) => {
           if (shouldDismissDrag(gestureState)) {

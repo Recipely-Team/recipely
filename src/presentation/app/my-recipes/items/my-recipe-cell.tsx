@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { RecipeCard } from '@presentation/base/widgets/cards/recipe-card';
 import { WebRecipeListItem } from '@presentation/base/widgets/cards/web-recipe-list-item';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTranslations } from '@presentation/i18n';
 import { useTaxonomyLabel } from '@presentation/base/taxonomy/use-taxonomy-label';
 import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
@@ -39,7 +39,7 @@ const MyRecipeCellComponent = ({
   const t = useTranslations();
   const { cuisineLabel } = useTaxonomyLabel();
   return (
-    <View style={gridColumns > ValueConstants.one ? styles.gridCell : null}>
+    <View style={gridColumns > Numbers.one ? styles.gridCell : null}>
       {isExpanded ? (
         <WebRecipeListItem recipe={recipe} onOpen={onOpen} onToggleSave={onToggleSave} ownedByMe={ownedByMe} />
       ) : (
@@ -63,7 +63,7 @@ export const MyRecipeCell = memo(MyRecipeCellComponent);
 
 const styles = StyleSheet.create({
   gridCell: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     paddingHorizontal: GRID_CELL_INSET,
     paddingBottom: GRID_GAP,
   },

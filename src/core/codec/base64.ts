@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 /**
  * Byte ⇄ base64 conversion for the AES envelope every `/api/v1` request is
@@ -19,8 +19,8 @@ const CHUNK_BYTES = 8192;
 export function bytesToBase64(bytes: Uint8Array): string {
   if (typeof globalThis.btoa !== 'function') return Buffer.from(bytes).toString('base64');
 
-  let binary = CharConstants.empty;
-  for (let at = ValueConstants.zero; at < bytes.length; at += CHUNK_BYTES) {
+  let binary = Chars.empty;
+  for (let at = Numbers.zero; at < bytes.length; at += CHUNK_BYTES) {
     binary += String.fromCharCode(...bytes.subarray(at, at + CHUNK_BYTES));
   }
   return globalThis.btoa(binary);
@@ -31,6 +31,6 @@ export function base64ToBytes(base64: string): Uint8Array {
 
   const binary = globalThis.atob(base64);
   const out = new Uint8Array(binary.length);
-  for (let i = ValueConstants.zero; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+  for (let i = Numbers.zero; i < binary.length; i++) out[i] = binary.charCodeAt(i);
   return out;
 }

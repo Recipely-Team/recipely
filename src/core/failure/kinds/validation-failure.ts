@@ -1,7 +1,5 @@
-import { Failure } from '@core/failure/failure';
-import { FailureCode } from '@core/failure/failure-code';
+import { Chars, Failure, FailureCodes, Numbers } from '@shared-kernel/core';
 import type { ValidationFieldError } from '@core/failure/validation-field-error';
-import { CharConstants, ValueConstants } from '@core/constants';
 
 /**
  * Failure produced when user-supplied input does not pass domain or API
@@ -20,31 +18,24 @@ import { CharConstants, ValueConstants } from '@core/constants';
  * vs. `errors.ai.prompt_rejected` vs. `errors.ai.invalid_response`.
  */
 export class ValidationFailure extends Failure {
-  readonly code = FailureCode.Validation;
   constructor(
-    readonly message: string,
-    readonly field?: string,
+    message: string,
+    field?: string,
     messageKey?: string,
   ) {
-    super(messageKey);
+    super(FailureCodes.validation, { message, field, messageKey });
   }
 
-  /**
-   * Splits `message` into structured per-field entries. Segments are
-   * separated by `'; '`; within a segment, the first `': '` (if present)
-   * separates the field name from its message — otherwise the whole segment
-   * is treated as a fieldless message. Purely additive: `message`/`field`
-   * keep working unchanged for existing callers.
-   */
+  /** Splits `message` back into one entry per field: `'; '` between fields, `': '` between a field and its text. */
   fieldErrors(): ValidationFieldError[] {
-    return this.message.split(CharConstants.semicolonSpace).map((segment) => {
-      const separatorIndex = segment.indexOf(CharConstants.colonSpace);
-      if (separatorIndex === ValueConstants.minusOne) {
+    return this.message.split(Chars.semicolonSpace).map((segment) => {
+      const separatorIndex = segment.indexOf(Chars.colonSpace);
+      if (separatorIndex === Numbers.minusOne) {
         return { message: segment };
       }
       return {
-        field: segment.slice(ValueConstants.zero, separatorIndex),
-        message: segment.slice(separatorIndex + ValueConstants.two),
+        field: segment.slice(Numbers.zero, separatorIndex),
+        message: segment.slice(separatorIndex + Numbers.two),
       };
     });
   }

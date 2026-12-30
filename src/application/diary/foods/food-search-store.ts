@@ -1,8 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
-import { ok } from '@core/result/result-helpers';
+import { Numbers, ok } from '@shared-kernel/core';
 import { FoodSearchGroup } from '@domain/diary/foods/search/food-search-group';
 import type { RecipeHitGroupType } from '@domain/diary/foods/search/recipe-hit-group-type';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';
@@ -60,7 +59,7 @@ export const configureFoodSearchStore = (deps: FoodSearchStoreDeps): StoreApi<Fo
 
     const run = async (query: string): Promise<void> => {
       set({ query });
-      if (query.length === ValueConstants.zero) {
+      if (query.length === Numbers.zero) {
         loaders.products.reset();
         await Promise.all(recipeGroups.map((group) => loaders[group].load(recipePages(query, group))));
         return;

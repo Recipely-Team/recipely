@@ -1,5 +1,5 @@
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { foldForMatch } from '@presentation/base/hooks/assistant/args/resolving/fold-for-match';
 import type { ArgParse } from '@presentation/base/hooks/assistant/args/diary/arg-parse';
 import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/diary-arg-error';
@@ -15,7 +15,7 @@ const YESTERDAY = 'yesterday';
 export const resolveDiaryDate = (arg: string, today: CalendarDate): ArgParse<CalendarDate> => {
   const word = foldForMatch(arg);
   if (word === TODAY) return { ok: true, value: today };
-  if (word === YESTERDAY) return { ok: true, value: today.addDays(ValueConstants.minusOne) };
+  if (word === YESTERDAY) return { ok: true, value: today.addDays(Numbers.minusOne) };
   const date = CalendarDate.create(arg.trim());
   if (!date.ok) return { ok: false, error: DiaryArgError.InvalidDate };
   if (date.value.isAfter(today)) return { ok: false, error: DiaryArgError.FutureDate };

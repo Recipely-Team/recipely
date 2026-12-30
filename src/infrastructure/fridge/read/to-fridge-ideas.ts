@@ -1,5 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Mapper } from '@core/mapper/mapper';
+import { type Mapper, ok } from '@shared-kernel/core';
 import type { FridgeIdea } from '@domain/fridge/ideas/fridge-idea';
 import type { FridgeIdeasDto } from '@infrastructure/fridge/dtos/fridge-ideas-dto';
 import { toFridgeIdea } from '@infrastructure/fridge/read/to-fridge-idea';

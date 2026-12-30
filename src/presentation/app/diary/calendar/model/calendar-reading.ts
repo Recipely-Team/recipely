@@ -1,7 +1,7 @@
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { CalendarMonth } from '@domain/diary/calendar/calendar-month';
 import type { DiaryMonth } from '@domain/diary/month/diary-month';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { datePart } from '@presentation/app/diary/model/assistant/date-part';
 import { formatMonthYear } from '@presentation/app/diary/shared/model/format-month-year';
 
@@ -23,14 +23,14 @@ export const calendarReading = (
     datePart('selected', selected, locale),
     `month=${month.value} (${formatMonthYear(month, locale)})`,
   ];
-  if (diaryMonth === undefined) return [...head, 'month: loading'].join(CharConstants.newline);
+  if (diaryMonth === undefined) return [...head, 'month: loading'].join(Chars.newline);
   const logged = month.days().filter((date) => diaryMonth.isLogged(date));
   const stats = diaryMonth.stats(today);
   return [
     ...head,
-    logged.length === ValueConstants.zero
+    logged.length === Numbers.zero
       ? 'logged days: none'
-      : `logged days: ${logged.map((date) => `${date.value} ${Math.round(diaryMonth.caloriesOn(date))} kcal ${diaryMonth.statusFor(date)}`).join(CharConstants.commaSpace)}`,
+      : `logged days: ${logged.map((date) => `${date.value} ${Math.round(diaryMonth.caloriesOn(date))} kcal ${diaryMonth.statusFor(date)}`).join(Chars.commaSpace)}`,
     `stats: daily average ${stats.dailyAverage === null ? 'none yet' : `${Math.round(stats.dailyAverage)} kcal`}, days on target ${stats.daysOnTarget}/${stats.daysLogged}, streak ${stats.streak} days`,
-  ].join(CharConstants.newline);
+  ].join(Chars.newline);
 };

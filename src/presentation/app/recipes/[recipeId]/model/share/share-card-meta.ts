@@ -1,6 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
 import { getLocale } from '@presentation/i18n/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { ShareCardLayout } from '@presentation/app/recipes/[recipeId]/model/share/share-card-layout';
 
 const MINUTES_PER_HOUR = 60;
@@ -9,8 +9,8 @@ const MINUTES_PER_HOUR = 60;
 const duration = (t: TranslationsType, minutes: number): string => {
   const hours = Math.floor(minutes / MINUTES_PER_HOUR);
   const rest = minutes % MINUTES_PER_HOUR;
-  if (hours === ValueConstants.zero) return t.recipes.heroTotalMin.replace('{n}', String(rest));
-  if (rest === ValueConstants.zero) return t.recipes.shareCardHours.replace('{h}', String(hours));
+  if (hours === Numbers.zero) return t.recipes.heroTotalMin.replace('{n}', String(rest));
+  if (rest === Numbers.zero) return t.recipes.shareCardHours.replace('{h}', String(hours));
   return t.recipes.shareCardHoursMinutes.replace('{h}', String(hours)).replace('{m}', String(rest));
 };
 
@@ -21,12 +21,12 @@ const duration = (t: TranslationsType, minutes: number): string => {
 export const shareCardMeta = (t: TranslationsType, cuisine: string | undefined, totalMinutes: number, servings: number): string => {
   const parts = [
     cuisine,
-    totalMinutes > ValueConstants.zero ? duration(t, totalMinutes) : undefined,
-    servings > ValueConstants.zero
-      ? servings === ValueConstants.one
+    totalMinutes > Numbers.zero ? duration(t, totalMinutes) : undefined,
+    servings > Numbers.zero
+      ? servings === Numbers.one
         ? t.diary.servingsOne
         : t.diary.servingsOther.replace('{n}', String(servings))
       : undefined,
-  ].filter((part): part is string => part !== undefined && part.length > ValueConstants.zero);
+  ].filter((part): part is string => part !== undefined && part.length > Numbers.zero);
   return parts.join(ShareCardLayout.separator).toLocaleUpperCase(getLocale());
 };

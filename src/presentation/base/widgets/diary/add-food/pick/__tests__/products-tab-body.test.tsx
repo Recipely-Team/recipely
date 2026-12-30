@@ -1,6 +1,6 @@
 /** The Products tab: shelves as chips, the selected shelf's products, and the loading, empty and failed faces. */
 import { act } from 'react-test-renderer';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { configureFoodCatalogStore } from '@application/diary/foods/food-catalog-store';
 import { ListFoodCategoriesUseCase } from '@application/diary/foods/browse/list-food-categories-use-case';

@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
-import { CharConstants } from '@core/constants';
-import { isBlank } from '@core/guards/type-guards';
+import { Chars, isBlank } from '@shared-kernel/core';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
@@ -18,7 +17,7 @@ export const useAssistantMealLogAction = (openMealLog: (text: string) => void): 
     AssistantAction.LogMeal,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const text = (arg ?? CharConstants.empty).trim();
+        const text = (arg ?? Chars.empty).trim();
         if (isBlank(text)) return { ok: false, error: AssistantActionError.Empty };
         openMealLog(text);
         return { ok: true, summary: 'meal list opened on screen; nothing logged yet — ask the user to check the items and tap Add to diary' };

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
-import type { Failure } from '@core/failure';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
 import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button';
 import { WebFeedbackForm } from '@presentation/app/profile/sheets/web-feedback-form';
@@ -8,7 +8,6 @@ import { WebFeedbackSuccess } from '@presentation/app/profile/sheets/web-feedbac
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { layoutSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
 
 export interface WebFeedbackModalProps {
   visible: boolean;
@@ -26,14 +25,14 @@ export const WebFeedbackModal = ({ visible, onClose }: WebFeedbackModalProps): R
   const submit = useStore(feedbackStore, (s) => s.submit);
   const isSubmitting = useStore(feedbackStore, (s) => s.isSubmitting);
 
-  const [subject, setSubject] = useState(CharConstants.empty);
-  const [message, setMessage] = useState(CharConstants.empty);
+  const [subject, setSubject] = useState(Chars.empty);
+  const [message, setMessage] = useState(Chars.empty);
   const [wasSent, setSent] = useState(false);
   // This sheet's own failure; another submitter's never shows here.
   const [error, setError] = useState<Failure | null>(null);
 
   // The UI requires a subject although the domain allows none.
-  const canSend = subject.trim().length > ValueConstants.zero && message.trim().length > ValueConstants.zero;
+  const canSend = subject.trim().length > Numbers.zero && message.trim().length > Numbers.zero;
 
   const handleSend = async (): Promise<void> => {
     const failure = await submit({ subject, message });
@@ -43,8 +42,8 @@ export const WebFeedbackModal = ({ visible, onClose }: WebFeedbackModalProps): R
 
   const handleClose = (): void => {
     setError(null);
-    setSubject(CharConstants.empty);
-    setMessage(CharConstants.empty);
+    setSubject(Chars.empty);
+    setMessage(Chars.empty);
     setSent(false);
     onClose();
   };

@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { cancelAnimation, makeMutable, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
 import { durations } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** 0 → 1 across one sweep; every skeleton on screen reads the same value. */
-const clock = makeMutable(ValueConstants.zero);
-let runningFor = ValueConstants.zero;
+const clock = makeMutable(Numbers.zero);
+let runningFor = Numbers.zero;
 
 /**
  * The one clock every skeleton shimmer reads.
@@ -21,14 +21,14 @@ let runningFor = ValueConstants.zero;
 export const useShimmerClock = (isMoving: boolean): SharedValue<number> => {
   useEffect(() => {
     if (!isMoving) return undefined;
-    runningFor += ValueConstants.one;
-    if (runningFor === ValueConstants.one) {
-      clock.set(ValueConstants.zero);
-      clock.set(withRepeat(withTiming(ValueConstants.one, { duration: durations.shimmer }), ValueConstants.minusOne, false));
+    runningFor += Numbers.one;
+    if (runningFor === Numbers.one) {
+      clock.set(Numbers.zero);
+      clock.set(withRepeat(withTiming(Numbers.one, { duration: durations.shimmer }), Numbers.minusOne, false));
     }
     return () => {
-      runningFor -= ValueConstants.one;
-      if (runningFor === ValueConstants.zero) cancelAnimation(clock);
+      runningFor -= Numbers.one;
+      if (runningFor === Numbers.zero) cancelAnimation(clock);
     };
   }, [isMoving]);
   return clock;

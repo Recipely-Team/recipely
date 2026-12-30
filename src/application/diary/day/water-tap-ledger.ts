@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * Per-date bookkeeping for optimistic water taps: the last count the server
@@ -16,11 +16,11 @@ export class WaterTapLedger {
   private readonly confirmedByDate = new Map<string, number>();
   private readonly latestTapByDate = new Map<string, number>();
   /** Global, never reset per date, so a tap still in flight can never share a number with a newer one. */
-  private lastTap = ValueConstants.zero;
+  private lastTap = Numbers.zero;
 
   /** Registers a tap and returns its sequence number for `isLatest`. */
   begin(date: string): number {
-    this.lastTap += ValueConstants.one;
+    this.lastTap += Numbers.one;
     this.latestTapByDate.set(date, this.lastTap);
     return this.lastTap;
   }

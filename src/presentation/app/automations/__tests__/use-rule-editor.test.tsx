@@ -12,7 +12,7 @@ jest.mock('expo-router', () => ({
 jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jest.fn(), showSuccessToast: jest.fn() }));
 
 import { act } from 'react-test-renderer';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { configureAutomationsStore } from '@application/instagram/automations-store';
 import { ListDmRulesUseCase } from '@application/instagram/rules/list-dm-rules-use-case';
 import { GetDmRuleUseCase } from '@application/instagram/rules/get-dm-rule-use-case';

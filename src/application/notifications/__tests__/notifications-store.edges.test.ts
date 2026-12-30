@@ -5,9 +5,8 @@ import { configureNotificationsStore } from '@application/notifications/notifica
 import type { MarkAllReadUseCase } from '@application/notifications/read/mark-all-read-use-case';
 import type { MarkOneReadUseCase } from '@application/notifications/read/mark-one-read-use-case';
 import { StoreStatus } from '@application/store/store-status';
-import { NetworkFailure, type Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
+import { NetworkFailure } from '@core/failure';
 import { NotificationEntity } from '@domain/notifications/notification-entity';
 
 const notification = (id: string, read: boolean): NotificationEntity => {

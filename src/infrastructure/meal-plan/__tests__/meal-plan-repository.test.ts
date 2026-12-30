@@ -1,5 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { ok, type Result } from '@shared-kernel/core';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { MealSlot } from '@domain/diary/meal-slot';
 import { Servings } from '@domain/diary/entry/servings';

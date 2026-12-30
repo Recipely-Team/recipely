@@ -2,7 +2,7 @@
 'use no memo';
 import { useState } from 'react';
 import { Animated, PanResponder, type PanResponderInstance } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useLatestRef } from '@presentation/base/hooks/lifecycle/use-latest-ref';
 import { bannerSwipeDismisses } from '@presentation/base/widgets/notifications/model/banner-swipe-decision';
 
@@ -24,8 +24,8 @@ interface BannerSwipe {
  * runs its own exit. The press itself is left to the card's `Pressable`, so a tap still opens it.
  */
 export const useBannerSwipe = (width: number, onDismiss: () => void): BannerSwipe => {
-  const [x] = useState(() => new Animated.Value(ValueConstants.zero));
-  const [y] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [x] = useState(() => new Animated.Value(Numbers.zero));
+  const [y] = useState(() => new Animated.Value(Numbers.zero));
   const [isDragging, setIsDragging] = useState(false);
   const latest = useLatestRef({ width, onDismiss });
 
@@ -33,8 +33,8 @@ export const useBannerSwipe = (width: number, onDismiss: () => void): BannerSwip
     const settle = (): void => {
       setIsDragging(false);
       Animated.parallel([
-        Animated.spring(x, { toValue: ValueConstants.zero, useNativeDriver: true }),
-        Animated.spring(y, { toValue: ValueConstants.zero, useNativeDriver: true }),
+        Animated.spring(x, { toValue: Numbers.zero, useNativeDriver: true }),
+        Animated.spring(y, { toValue: Numbers.zero, useNativeDriver: true }),
       ]).start();
     };
     return PanResponder.create({
@@ -42,7 +42,7 @@ export const useBannerSwipe = (width: number, onDismiss: () => void): BannerSwip
       onPanResponderGrant: () => setIsDragging(true),
       onPanResponderMove: (_e, g) => {
         x.setValue(g.dx);
-        y.setValue(Math.min(ValueConstants.zero, g.dy));
+        y.setValue(Math.min(Numbers.zero, g.dy));
       },
       onPanResponderRelease: (_e, g) => {
         if (bannerSwipeDismisses(g, latest.current.width)) {

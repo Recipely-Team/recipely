@@ -8,9 +8,9 @@ import { ArtCard } from '@presentation/app/onboarding/items/art-card';
 import { ArtChip } from '@presentation/app/onboarding/items/art-chip';
 import { OnboardingReveal } from '@presentation/app/onboarding/items/onboarding-reveal';
 import type { HeroProps } from '@presentation/app/onboarding/model/hero-props';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
-const SOURCE_SEPARATOR = CharConstants.middotSpaced;
+const SOURCE_SEPARATOR = Chars.middotSpaced;
 const CHIP_STEP_MS = 60;
 const LINK_DELAY_MS = 260;
 const RECIPE_DELAY_MS = 420;
@@ -31,12 +31,12 @@ export const HeroImport = ({ active = true }: HeroProps): React.JSX.Element => {
     <View style={styles.root}>
       <View style={styles.chips}>
         {a.sources.split(SOURCE_SEPARATOR).map((source, i) => (
-          <ArtChip key={source} label={source} active={active} delay={i * CHIP_STEP_MS} strong={i === ValueConstants.zero} />
+          <ArtChip key={source} label={source} active={active} delay={i * CHIP_STEP_MS} strong={i === Numbers.zero} />
         ))}
       </View>
       <ArtCard active={active} delay={LINK_DELAY_MS} style={styles.link}>
         <Ionicons name="link-outline" size={iconSizes.sm} color={colors.textMuted} />
-        <SizedText size={fontSizes.caption} color={colors.textMuted} style={styles.grow} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.caption} color={colors.textMuted} style={styles.grow} numberOfLines={Numbers.one}>
           {SAMPLE_LINK}
         </SizedText>
         <Ionicons name="checkmark-circle" size={iconSizes.md} color={colors.success} />
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   link: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.sm },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
   line: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, borderBottomWidth: borderWidths.hairline, paddingBottom: spacing.xs },
   bullet: { width: spacing.xs, height: spacing.xs, borderRadius: radii.round },
 });

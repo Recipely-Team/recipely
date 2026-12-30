@@ -1,6 +1,6 @@
 import { ImportSource } from '@presentation/base/constants/import-source';
 import { EditProfileSection } from '@presentation/base/constants/edit-profile-section';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 
 /**
  * Every in-app expo-router navigation target in one place, so route strings
@@ -10,7 +10,7 @@ import { CharConstants } from '@core/constants';
  */
 export const RoutePaths = {
   /** The app root — the launch gate that sends a visitor to onboarding or the feed. */
-  root: CharConstants.slash,
+  root: Chars.slash,
   onboarding: '/onboarding',
   login: '/login',
   register: '/register',

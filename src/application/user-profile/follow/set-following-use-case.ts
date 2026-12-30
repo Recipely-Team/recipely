@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { UserProfileRepositoryInterface } from '@domain/user-profile/user-profile-repository-interface';
 
 /** Follows (`true`) or stops following (`false`) a user as the signed-in caller (`POST` / `DELETE /users/:id/follow`). */

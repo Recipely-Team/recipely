@@ -7,7 +7,7 @@ import { borderWidths, fontSizes, fontWeights, opacities, radii, spacing } from 
 import { formatTimeAgo } from '@presentation/base/utils/format-time-ago';
 import { cookedPhotoSizes } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { CookedPhotoEntity } from '@domain/cooked-photos/cooked-photo-entity';
 
 export interface CookedPhotoTileProps {
@@ -36,10 +36,10 @@ export const CookedPhotoTile = ({ photo, isOwn, width, onPress }: CookedPhotoTil
         placeholderCompact
         style={[styles.photo, { borderColor: colors.cardBorder, backgroundColor: colors.skeleton }]}
       />
-      <SizedText size={fontSizes.caption} weight={fontWeights.semibold} numberOfLines={ValueConstants.one} style={styles.name}>
+      <SizedText size={fontSizes.caption} weight={fontWeights.semibold} numberOfLines={Numbers.one} style={styles.name}>
         {name}
       </SizedText>
-      <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={ValueConstants.one}>
+      <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={Numbers.one}>
         {formatTimeAgo(t, photo.createdAt)}
       </SizedText>
     </Pressable>

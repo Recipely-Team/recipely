@@ -5,7 +5,7 @@ import type { AssistantActionResultType } from '@domain/assistant/actions/assist
 import type { DiaryDay } from '@domain/diary/day/diary-day';
 import type { FoodLogEntryEntity } from '@domain/diary/food-log-entry-entity';
 import { Servings } from '@domain/diary/entry/servings';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
 import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/diary-arg-error';
@@ -24,11 +24,11 @@ const findTarget = (day: DiaryDay | null, parsed: ArgParse<EntryTargetArgs>): Ta
   if (day === null) return { ok: false, result: { ok: false, error: AssistantActionError.NotReady } };
   const matches = matchEntries(day.entries, parsed.value.name, parsed.value.meal);
   const [only] = matches;
-  if (matches.length === ValueConstants.one && only !== undefined) return { ok: true, entry: only, args: parsed.value };
+  if (matches.length === Numbers.one && only !== undefined) return { ok: true, entry: only, args: parsed.value };
   // Several: name them so the model asks "which one?". None: name the day's entries so it can retry with the right word.
-  return matches.length > ValueConstants.one
+  return matches.length > Numbers.one
     ? { ok: false, result: { ok: false, error: DiaryArgError.AmbiguousEntry, summary: entryListLine(matches) } }
-    : { ok: false, result: { ok: false, error: AssistantActionError.NotFound, summary: day.entries.length === ValueConstants.zero ? 'no entries on this day' : entryListLine(day.entries) } };
+    : { ok: false, result: { ok: false, error: AssistantActionError.NotFound, summary: day.entries.length === Numbers.zero ? 'no entries on this day' : entryListLine(day.entries) } };
 };
 
 /**

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { VersionVerdict } from '@domain/app-version/version-verdict';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { brandMarkSizes, controlSizes, fontWeights, spacing } from '@presentation/base/theme';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
@@ -33,7 +33,7 @@ export const UpdateAvailableSheet = ({ verdict, onDismiss }: UpdateAvailableShee
       <View style={styles.content}>
         <AppMark size={brandMarkSizes.default} />
         <ThemedText variant="body" style={[styles.body, { color: colors.textSubtle }]}>
-          {t.appVersion.soft.body.replace('{latest}', verdict.latestVersion ?? CharConstants.empty)}
+          {t.appVersion.soft.body.replace('{latest}', verdict.latestVersion ?? Chars.empty)}
         </ThemedText>
         <View style={styles.actions}>
           <PrimaryButton label={t.appVersion.soft.update} onPress={() => openStore(verdict.storeUrl)} />

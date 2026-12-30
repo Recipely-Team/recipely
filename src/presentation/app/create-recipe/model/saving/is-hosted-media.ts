@@ -1,5 +1,5 @@
 import type { MediaItem } from '@domain/recipes/media/media-item';
-import { RegexConstants } from '@core/constants';
+import { Patterns } from '@shared-kernel/core';
 
 /**
  * True when the item is already served by a backend rather than sitting on the
@@ -13,4 +13,4 @@ import { RegexConstants } from '@core/constants';
  * server already has.
  */
 export const isHostedMedia = (item: MediaItem): boolean =>
-  RegexConstants.absoluteHttpUrl.test(item.url);
+  Patterns.httpUrl.test(item.url);

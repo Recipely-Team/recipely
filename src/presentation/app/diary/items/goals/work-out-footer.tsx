@@ -5,7 +5,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { controlSizes, fontSizes, fontWeights, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface WorkOutFooterProps {
   onBack: () => void;
@@ -37,13 +37,13 @@ export const WorkOutFooter = ({ onBack, onFinish }: WorkOutFooterProps): React.J
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.md },
   back: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: controlSizes.button,
     borderRadius: radii.lg,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
   },
-  finish: { flex: ValueConstants.two },
+  finish: { flex: Numbers.two },
   label: { textAlign: 'center' },
 });

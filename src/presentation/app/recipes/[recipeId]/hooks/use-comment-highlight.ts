@@ -1,5 +1,4 @@
-import { ValueConstants } from "@core/constants";
-import { isString } from "@core/guards/type-guards";
+import { isString, Numbers } from '@shared-kernel/core';
 import type { CommentNodeType } from "@presentation/app/recipes/[recipeId]/model/comments/comment-node";
 import type { UseCommentHighlightResult } from "@presentation/app/recipes/[recipeId]/model/comments/use-comment-highlight-result";
 import { spacing } from "@presentation/base/theme";
@@ -76,7 +75,7 @@ export const useCommentHighlight = ({
 }: UseCommentHighlightArgs): UseCommentHighlightResult => {
   const params = useLocalSearchParams<{ commentId?: string }>();
   const targetId =
-    isString(params.commentId) && params.commentId.length > ValueConstants.zero
+    isString(params.commentId) && params.commentId.length > Numbers.zero
       ? params.commentId
       : null;
 
@@ -87,31 +86,31 @@ export const useCommentHighlight = ({
     targetId !== null && flashed?.targetId === targetId && flashed.recipeId === recipeId ? targetId : null;
   const nodeRef = useRef<CommentNodeType | null>(null);
   // Bumped when the target card mounts, so the scroll effect re-runs with a node.
-  const [nodeVersion, setNodeVersion] = useState(ValueConstants.zero);
-  const attemptsRef = useRef(ValueConstants.zero);
-  const lastCountRef = useRef(ValueConstants.minusOne);
+  const [nodeVersion, setNodeVersion] = useState(Numbers.zero);
+  const attemptsRef = useRef(Numbers.zero);
+  const lastCountRef = useRef(Numbers.minusOne);
   const flashedRef = useRef(false);
   const scrollDoneRef = useRef(false);
-  const scrollAttemptsRef = useRef(ValueConstants.zero);
+  const scrollAttemptsRef = useRef(Numbers.zero);
   const lastYRef = useRef<number | null>(null);
 
   const registerTargetNode = useCallback((node: CommentNodeType | null): void => {
     nodeRef.current = node;
-    if (node !== null) setNodeVersion((v) => v + ValueConstants.one);
+    if (node !== null) setNodeVersion((v) => v + Numbers.one);
   }, []);
 
   useEffect(() => {
     flashedRef.current = false;
     scrollDoneRef.current = false;
-    scrollAttemptsRef.current = ValueConstants.zero;
+    scrollAttemptsRef.current = Numbers.zero;
     lastYRef.current = null;
-    attemptsRef.current = ValueConstants.zero;
+    attemptsRef.current = Numbers.zero;
     lastCountRef.current = -1;
   }, [targetId, recipeId]);
 
   // Paging: walk forward until the target lands in `items` or the walk is spent.
   useEffect(() => {
-    if (targetId === null || recipeId.length === ValueConstants.zero) return;
+    if (targetId === null || recipeId.length === Numbers.zero) return;
     if (commentState === undefined) return;
     if (commentState.isLoading || commentState.isLoadingMore) return;
     if (commentState.items.some((c) => c.comment.id === targetId)) return;
@@ -157,7 +156,7 @@ export const useCommentHighlight = ({
           scrollDoneRef.current = true;
         }
         scrollViewRef.current?.scrollTo({
-          y: Math.max(ValueConstants.zero, y - SCROLL_OFFSET),
+          y: Math.max(Numbers.zero, y - SCROLL_OFFSET),
           animated: false,
         });
       },

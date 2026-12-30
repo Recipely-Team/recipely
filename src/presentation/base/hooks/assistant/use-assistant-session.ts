@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useStore } from 'zustand';
-import type { Failure } from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
 import type { AssistantDenialReasonType } from '@domain/assistant/session/assistant-denial-reason';
 import { AssistantStatus, type AssistantStatusType } from '@application/assistant/session/assistant-status';
 import { assistantIsLive } from '@application/assistant/session/assistant-is-live';

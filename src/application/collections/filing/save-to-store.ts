@@ -1,10 +1,7 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
-import { ValueConstants } from '@core/constants';
+import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { CancelledFailure } from '@core/failure';
-import type { Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
-import { fail, ok } from '@core/result/result-helpers';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import type { CollectionChoice } from '@domain/collections/collection-choice';
 import { CollectionName } from '@domain/collections/collection-name';
@@ -60,11 +57,11 @@ export const configureSaveToStore = (deps: SaveToStoreDeps): StoreApi<SaveToStor
     };
 
     const findOnLaterPages = async (recipeId: string, lastPage: number, name: CollectionName): Promise<Result<CollectionChoice | undefined, Failure>> => {
-      for (let page = lastPage + ValueConstants.one; ; page += ValueConstants.one) {
+      for (let page = lastPage + Numbers.one; ; page += Numbers.one) {
         const read = await deps.choices.execute(recipeId, page);
         if (!read.ok) return read;
         const found = read.value.items.find((item) => item.collection.isNamed(name));
-        if (found !== undefined || !read.value.hasMore || read.value.items.length === ValueConstants.zero) return ok(found);
+        if (found !== undefined || !read.value.hasMore || read.value.items.length === Numbers.zero) return ok(found);
       }
     };
     const fileFoundLater = async (recipeId: string, choice: CollectionChoice): Promise<Result<FiledByName, Failure>> => {
@@ -86,7 +83,7 @@ export const configureSaveToStore = (deps: SaveToStoreDeps): StoreApi<SaveToStor
         await start(recipeId, false);
         const choices = get().choices;
         // A failed read is not "no collections": the sheet opens on its error and Retry.
-        const hasAny = choices.status === StoreStatus.Error || (choices.status === StoreStatus.Loaded && choices.total > ValueConstants.zero);
+        const hasAny = choices.status === StoreStatus.Error || (choices.status === StoreStatus.Loaded && choices.total > Numbers.zero);
         if (get().recipeId === recipeId) set({ isOpen: hasAny });
         return hasAny;
       },
@@ -103,7 +100,7 @@ export const configureSaveToStore = (deps: SaveToStoreDeps): StoreApi<SaveToStor
         setPending(collectionId, false);
         if (!result.ok) return result.failure;
         if (!isCurrent()) return null;
-        const delta = shouldFile ? ValueConstants.one : -ValueConstants.one;
+        const delta = shouldFile ? Numbers.one : -Numbers.one;
         if (get().recipeId === recipeId) loader.upsertItem({ collection: choice.collection.withCountChangedBy(delta), holdsRecipe: shouldFile });
         deps.onFiled(recipeId, collectionId, shouldFile);
         return null;
@@ -121,7 +118,7 @@ export const configureSaveToStore = (deps: SaveToStoreDeps): StoreApi<SaveToStor
           return filed;
         }
         if (get().recipeId === recipeId) {
-          loader.upsertItem({ collection: created.value.withCountChangedBy(ValueConstants.one), holdsRecipe: true }, ListPosition.Start);
+          loader.upsertItem({ collection: created.value.withCountChangedBy(Numbers.one), holdsRecipe: true }, ListPosition.Start);
         }
         deps.onFiled(recipeId, created.value.id, true);
         return ok(created.value);

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { CreatorPlatform, type CreatorPlatformType } from '@domain/creators/creator-platform';
 import { ProvenanceMark, type ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, BrandColors } from '@presentation/base/theme';
 import { ProvenanceGlyph } from '@presentation/base/widgets/badges/provenance-glyph';
@@ -36,8 +36,8 @@ const GLYPH_FOR: Record<CreatorPlatformType, ProvenanceMarkType> = {
  */
 export const CreatorPlatformMark = ({ platform, size, haloColor }: CreatorPlatformMarkProps): React.JSX.Element => {
   const colors = useTheme().colors;
-  const halo = haloColor === undefined ? ValueConstants.zero : borderWidths.medium;
-  const outer = size + halo * ValueConstants.two;
+  const halo = haloColor === undefined ? Numbers.zero : borderWidths.medium;
+  const outer = size + halo * Numbers.two;
 
   return (
     <View
@@ -45,7 +45,7 @@ export const CreatorPlatformMark = ({ platform, size, haloColor }: CreatorPlatfo
       importantForAccessibility="no-hide-descendants"
       style={[
         styles.centre,
-        { width: outer, height: outer, borderRadius: outer / ValueConstants.two, borderWidth: halo },
+        { width: outer, height: outer, borderRadius: outer / Numbers.two, borderWidth: halo },
         haloColor === undefined ? null : { borderColor: haloColor, backgroundColor: haloColor },
       ]}
     >
@@ -53,7 +53,7 @@ export const CreatorPlatformMark = ({ platform, size, haloColor }: CreatorPlatfo
         style={[
           styles.centre,
           styles.face,
-          { width: size, height: size, borderRadius: size / ValueConstants.two, borderColor: colors.cardBorder },
+          { width: size, height: size, borderRadius: size / Numbers.two, borderColor: colors.cardBorder },
         ]}
       >
         <ProvenanceGlyph mark={GLYPH_FOR[platform]} size={Math.round(size * creatorMarkGeometry.glyphShare)} />

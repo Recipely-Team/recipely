@@ -14,7 +14,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, decorSizes, layoutSizes, borderWidths, zIndices, opacities, durations, maxFontScales } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { countBadgeLabel } from '@presentation/base/widgets/text/count-badge-label';
 
 /** Scroll distance past the resting header over which the FAB collapses to a circle. */
@@ -45,11 +45,11 @@ export const FilterSortFab = ({
   const t = useTranslations();
   const colors = useTheme().colors;
   // The widest layout seen: a web font loading after the first layout widens the label.
-  const [extendedWidth, setExtendedWidth] = useState(ValueConstants.zero);
-  const [labelWidth, setLabelWidth] = useState(ValueConstants.zero);
+  const [extendedWidth, setExtendedWidth] = useState(Numbers.zero);
+  const [labelWidth, setLabelWidth] = useState(Numbers.zero);
 
   const label = t.recipes.filtersAndSort;
-  const accessibilityLabel = activeCount > ValueConstants.zero ? `${label}, ${activeCount}` : label;
+  const accessibilityLabel = activeCount > Numbers.zero ? `${label}, ${activeCount}` : label;
   const badgeText = countBadgeLabel(activeCount);
 
   const onMeasure = (e: LayoutChangeEvent): void => {
@@ -70,7 +70,7 @@ export const FilterSortFab = ({
   const [morphStart] = morphRange;
   const containerStyle = useAnimatedStyle(() => {
     // At rest the button takes its natural width, so a late font can still widen it.
-    if (reduceMotion || extendedWidth === ValueConstants.zero || scrollY.get() <= morphStart) return {};
+    if (reduceMotion || extendedWidth === Numbers.zero || scrollY.get() <= morphStart) return {};
     const width = interpolate(
       scrollY.get(),
       morphRange,
@@ -81,10 +81,10 @@ export const FilterSortFab = ({
   });
 
   const labelStyle = useAnimatedStyle(() => {
-    if (reduceMotion || labelWidth === ValueConstants.zero || scrollY.get() <= morphStart) {
-      return { opacity: ValueConstants.one, marginStart: spacing.xs2 };
+    if (reduceMotion || labelWidth === Numbers.zero || scrollY.get() <= morphStart) {
+      return { opacity: Numbers.one, marginStart: spacing.xs2 };
     }
-    const progress = interpolate(scrollY.get(), morphRange, [ValueConstants.one, ValueConstants.zero], Extrapolation.CLAMP);
+    const progress = interpolate(scrollY.get(), morphRange, [Numbers.one, Numbers.zero], Extrapolation.CLAMP);
     return {
       opacity: progress,
       width: labelWidth * progress,
@@ -118,7 +118,7 @@ export const FilterSortFab = ({
         <Animated.View style={[styles.labelWrapper, labelStyle]}>
           <ThemedText
             variant="caption"
-            numberOfLines={ValueConstants.one}
+            numberOfLines={Numbers.one}
             onLayout={onMeasureLabel}
             style={[styles.label, { color: colors.primaryText }]}
           >
@@ -127,9 +127,9 @@ export const FilterSortFab = ({
         </Animated.View>
       </Pressable>
 
-      {activeCount > ValueConstants.zero ? (
+      {activeCount > Numbers.zero ? (
         <View style={[styles.badge, { backgroundColor: colors.danger, borderColor: colors.background }]}>
-          <ThemedText style={[styles.badgeText, { color: colors.onDanger }]} numberOfLines={ValueConstants.one} maxFontSizeMultiplier={maxFontScales.badge}>
+          <ThemedText style={[styles.badgeText, { color: colors.onDanger }]} numberOfLines={Numbers.one} maxFontSizeMultiplier={maxFontScales.badge}>
             {badgeText}
           </ThemedText>
         </View>
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
     overflow: 'visible',
   },
   pressable: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

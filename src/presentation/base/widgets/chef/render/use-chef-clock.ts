@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { useFrameCallback, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { ChefMotionPace } from '@presentation/base/widgets/chef/model/chef-motion-pace';
 
@@ -12,7 +12,7 @@ import { ChefMotionPace } from '@presentation/base/widgets/chef/model/chef-motio
  *   animated group of the chef, and the assistant's chef never leaves the screen.
  */
 export const useChefClock = (): SharedValue<number> => {
-  const clock = useSharedValue<number>(ValueConstants.zero);
+  const clock = useSharedValue<number>(Numbers.zero);
   const frameMs = ChefMotionPace.frameMs;
   useFrameCallback((frame) => {
     const now = frame.timeSinceFirstFrame;

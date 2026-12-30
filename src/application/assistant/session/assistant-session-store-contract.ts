@@ -1,7 +1,7 @@
 import type { AssistantTranscriptLineType } from '@application/assistant/session/assistant-transcript-line';
 import type { AssistantSessionState } from '@application/assistant/session/assistant-session-state';
 import type { AssistantViewType } from '@application/assistant/session/assistant-view';
-import type { Failure } from '@core/failure';
+import type { Failure } from '@shared-kernel/core';
 
 export interface AssistantSessionStore {
   /** The voice session as one named state; only `AssistantUnavailable` carries a refusal reason. */

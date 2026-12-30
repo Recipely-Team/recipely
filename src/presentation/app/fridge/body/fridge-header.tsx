@@ -6,7 +6,7 @@ import { FridgeProgress } from '@presentation/app/fridge/model/flow/fridge-progr
 import { controlSizes, fontSizes, fontWeights, fridgeSizes, radii, spacing } from '@presentation/base/theme';
 import { WEB_CONTENT_MAX_WIDTH } from '@presentation/base/responsive/breakpoints';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface FridgeHeaderProps {
   /** Which of the three steps this screen counts as (1–3). */
@@ -65,8 +65,8 @@ const styles = StyleSheet.create({
   /** The header lines up with the flow's reading column on a wide window. */
   column: { gap: spacing.sm, width: '100%', maxWidth: WEB_CONTENT_MAX_WIDTH.fridge, alignSelf: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  title: { flex: ValueConstants.one, textAlign: 'center' },
+  title: { flex: Numbers.one, textAlign: 'center' },
   counter: { minWidth: controlSizes.iconBtn, textAlign: 'end' },
   progress: { flexDirection: 'row', gap: spacing.xs },
-  segment: { flex: ValueConstants.one, height: fridgeSizes.progressSegment, borderRadius: radii.xs },
+  segment: { flex: Numbers.one, height: fridgeSizes.progressSegment, borderRadius: radii.xs },
 });

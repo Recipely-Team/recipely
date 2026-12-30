@@ -1,5 +1,5 @@
+import { fail, ok } from '@shared-kernel/core';
 import { ConflictFailure, ErrorMessageKey } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { CollectionName } from '@domain/collections/collection-name';
 import { Difficulty } from '@domain/recipes/difficulty';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';

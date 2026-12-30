@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { mapResult } from '@core/result/result-helpers';
+import { type Failure, mapResult, type Result } from '@shared-kernel/core';
 import type { NotificationRepositoryInterface } from '@domain/notifications/notification-repository-interface';
 import { FIRST_PAGE } from '@domain/common/first-page';
 import { PageSizes } from '@application/config/page-sizes';

@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * **Claim-write queue** — orders the creator-claim calls of one session store.
@@ -14,15 +14,15 @@ import { ValueConstants } from '@core/constants';
  *   none started while it ran: otherwise it read the claim from before a change.
  */
 export class ClaimWriteQueue {
-  private writes = ValueConstants.zero;
-  private inFlight = ValueConstants.zero;
+  private writes = Numbers.zero;
+  private inFlight = Numbers.zero;
   private tail: Promise<void> = Promise.resolve();
 
   write<T>(call: () => Promise<T>): Promise<T> {
-    this.writes += ValueConstants.one;
-    this.inFlight += ValueConstants.one;
+    this.writes += Numbers.one;
+    this.inFlight += Numbers.one;
     const run = this.tail.then(call).finally(() => {
-      this.inFlight -= ValueConstants.one;
+      this.inFlight -= Numbers.one;
     });
     this.tail = run.then(
       () => undefined,
@@ -33,7 +33,7 @@ export class ClaimWriteQueue {
 
   refresh<T>(call: (isCurrent: () => boolean) => Promise<T>): Promise<T> {
     const startedAfter = this.writes;
-    const hasStartedIdle = this.inFlight === ValueConstants.zero;
+    const hasStartedIdle = this.inFlight === Numbers.zero;
     return call(() => hasStartedIdle && this.writes === startedAfter);
   }
 }

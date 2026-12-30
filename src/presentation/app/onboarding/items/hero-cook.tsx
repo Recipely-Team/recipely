@@ -11,7 +11,7 @@ import { useTranslations } from '@presentation/i18n';
 import { ArtCard } from '@presentation/app/onboarding/items/art-card';
 import { OnboardingReveal } from '@presentation/app/onboarding/items/onboarding-reveal';
 import type { HeroProps } from '@presentation/app/onboarding/model/hero-props';
-import { CharConstants, TimeConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers, TimeUnits } from '@shared-kernel/core';
 
 const REPLY_DELAY_MS = 380;
 const STEP_DELAY_MS = 560;
@@ -27,7 +27,7 @@ const ORB_SIZE = 56;
 /** The timer the art counts down from, in seconds: 24:58. */
 const TIMER_START_S = 1498;
 const ART_WIDTH = 270;
-const pad = (n: number): string => String(n).padStart(ValueConstants.two, CharConstants.zeroDigit);
+const pad = (n: number): string => String(n).padStart(Numbers.two, Chars.zeroDigit);
 
 /** Slide 2, "Cook hands-free": a spoken "next step", the assistant's reply, the step, a live timer. */
 export const HeroCook = ({ active = true }: HeroProps): React.JSX.Element => {
@@ -44,15 +44,15 @@ export const HeroCook = ({ active = true }: HeroProps): React.JSX.Element => {
   useEffect(() => {
     if (!isRunning) return;
     const id = setInterval(
-      () => setTimer((current) => ({ ...current, left: Math.max(ValueConstants.zero, current.left - ValueConstants.one) })),
-      TimeConstants.millisecondsPerSecond,
+      () => setTimer((current) => ({ ...current, left: Math.max(Numbers.zero, current.left - Numbers.one) })),
+      TimeUnits.millisecondsPerSecond,
     );
     return () => clearInterval(id);
   }, [isRunning]);
 
   return (
     <View style={styles.root}>
-      <OnboardingReveal active={active} delay={ValueConstants.zero} style={[styles.bubble, styles.said, { backgroundColor: colors.primary }]}>
+      <OnboardingReveal active={active} delay={Numbers.zero} style={[styles.bubble, styles.said, { backgroundColor: colors.primary }]}>
         <SizedText size={fontSizes.caption} weight={fontWeights.semibold} color={colors.primaryText}>{a.said}</SizedText>
       </OnboardingReveal>
       <OnboardingReveal active={active} delay={REPLY_DELAY_MS} style={[styles.bubble, { backgroundColor: colors.chipBackground }]}>
@@ -71,7 +71,7 @@ export const HeroCook = ({ active = true }: HeroProps): React.JSX.Element => {
           <View>
             <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted}>{upperCase(a.timerLabel)}</SizedText>
             <SizedText size={fontSizes.subheading} weight={fontWeights.heavy} style={styles.digits}>
-              {`${pad(Math.floor(left / TimeConstants.secondsPerMinute))}:${pad(left % TimeConstants.secondsPerMinute)}`}
+              {`${pad(Math.floor(left / TimeUnits.secondsPerMinute))}:${pad(left % TimeUnits.secondsPerMinute)}`}
             </SizedText>
           </View>
         </ArtCard>
@@ -82,7 +82,7 @@ export const HeroCook = ({ active = true }: HeroProps): React.JSX.Element => {
 
 /** Five bars breathing out of phase: the assistant listening. Static with reduced motion. */
 const Waveform = ({ color, running }: { color: string; running: boolean }): React.JSX.Element => {
-  const [bars] = useState(() => Array.from({ length: BAR_COUNT }, () => new Animated.Value(ValueConstants.one)));
+  const [bars] = useState(() => Array.from({ length: BAR_COUNT }, () => new Animated.Value(Numbers.one)));
   useEffect(() => {
     if (!running) return;
     const loops = bars.map((bar, i) =>
@@ -90,7 +90,7 @@ const Waveform = ({ color, running }: { color: string; running: boolean }): Reac
         Animated.sequence([
           Animated.delay(i * BAR_PHASE_MS),
           Animated.timing(bar, { toValue: BAR_MIN_SCALE, duration: BAR_HALF_MS, easing: Easing.inOut(Easing.sin), useNativeDriver: !isWeb() }),
-          Animated.timing(bar, { toValue: ValueConstants.one, duration: BAR_HALF_MS, easing: Easing.inOut(Easing.sin), useNativeDriver: !isWeb() }),
+          Animated.timing(bar, { toValue: Numbers.one, duration: BAR_HALF_MS, easing: Easing.inOut(Easing.sin), useNativeDriver: !isWeb() }),
         ]),
       ),
     );
@@ -112,8 +112,8 @@ const styles = StyleSheet.create({
   said: { alignSelf: 'flex-end' },
   bottomRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   orb: { width: ORB_SIZE, height: ORB_SIZE, borderRadius: radii.round, alignItems: 'center', justifyContent: 'center' },
-  timer: { flex: ValueConstants.one, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  timer: { flex: Numbers.one, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   digits: { fontVariant: ['tabular-nums'] },
-  wave: { flexDirection: 'row', alignItems: 'center', gap: BAR_WIDTH / ValueConstants.two },
+  wave: { flexDirection: 'row', alignItems: 'center', gap: BAR_WIDTH / Numbers.two },
   bar: { width: BAR_WIDTH, height: BAR_HEIGHT, borderRadius: BAR_WIDTH },
 });

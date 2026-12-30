@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { StoreStatus } from "@application/store/store-status";
-import { ValueConstants } from "@core/constants";
+import { Numbers } from '@shared-kernel/core';
 import { useTheme } from "@presentation/base/theme/context/use-theme";
 import { useAssistantScrollable } from "@presentation/base/hooks/assistant/actions/use-assistant-scrollable";
 import { SizedText } from "@presentation/base/widgets/text/sized-text";
@@ -63,7 +63,7 @@ export const AutomationsScreen = (): React.JSX.Element => {
             backgroundColor: colors.primary,
             opacity: vm.isPaused
               ? AutomationMetrics.disabledOpacity
-              : ValueConstants.one,
+              : Numbers.one,
           },
         ]}
       >
@@ -179,9 +179,9 @@ export const AutomationsScreen = (): React.JSX.Element => {
 export default AutomationsScreen;
 
 const styles = StyleSheet.create({
-  screen: { flex: ValueConstants.one },
+  screen: { flex: Numbers.one },
   content: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     width: "100%",
     maxWidth: AutomationMetrics.pageMaxWidth,
     alignSelf: "center",

@@ -9,7 +9,7 @@ import { recipeReading } from '@presentation/base/hooks/assistant/args/describin
 import { SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
 import { rowAt } from '@presentation/base/hooks/assistant/args/resolving/row-at';
 import { startTimer } from '@presentation/base/timers/timer-controls';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { stepTimerId } from '@presentation/base/timers/step-timer-id';
 import { useAssistantRecipeNote } from '@presentation/app/recipes/[recipeId]/hooks/notes/use-assistant-recipe-note';
 import { resolveStepTarget } from '@presentation/app/recipes/[recipeId]/cook/model/resolve-step-target';
@@ -40,25 +40,25 @@ export const useCookModeAssistant = (vm: UseCookModeResult): void => {
   const ingredients = useMemo(() => spokenIngredientLines(vm.ingredients), [vm.ingredients]);
   const { usesByStep } = vm;
   const usesNow = usesByStep[navigation.index] ?? [];
-  const isReady = steps.length > ValueConstants.zero;
+  const isReady = steps.length > Numbers.zero;
 
   useAssistantRecipeNote(recipeId);
 
   useAssistantScreenContent(() =>
     [
       `cooking=${recipeName}`,
-      `step=${String(navigation.index + ValueConstants.one)}`,
+      `step=${String(navigation.index + Numbers.one)}`,
       `steps=${String(steps.length)}`,
       `done=${String(completedSteps.filter(Boolean).length)}`,
-      `stepTimerMin=${stepMinutes === null ? CharConstants.empty : String(stepMinutes)}`,
+      `stepTimerMin=${stepMinutes === null ? Chars.empty : String(stepMinutes)}`,
     ].join(SCREEN_PART_SEPARATOR),
   );
 
   useAssistantScreenReading(() =>
     recipeReading(recipeName, ingredients, steps, [
-      `on screen: step ${String(navigation.index + ValueConstants.one)}: ${vm.currentStep}`,
+      `on screen: step ${String(navigation.index + Numbers.one)}: ${vm.currentStep}`,
       ...(vm.note === null ? [] : [`my note: ${vm.note}`]),
-      ...(usesNow.length > ValueConstants.zero ? [`this step adds: ${usesNow.join(CharConstants.commaSpace)}`] : []),
+      ...(usesNow.length > Numbers.zero ? [`this step adds: ${usesNow.join(Chars.commaSpace)}`] : []),
     ]),
   );
 
@@ -70,11 +70,11 @@ export const useCookModeAssistant = (vm: UseCookModeResult): void => {
         const step = target === null ? undefined : steps[target];
         if (target === null || step === undefined) return { ok: false, error: AssistantActionError.NoSuchStep };
 
-        if (target === navigation.index + ValueConstants.one) vm.onNext();
+        if (target === navigation.index + Numbers.one) vm.onNext();
         else navigation.goTo(target);
         const adds = usesByStep[target] ?? [];
-        const summary = adds.length > ValueConstants.zero ? { summary: `adds: ${adds.join(CharConstants.commaSpace)}` } : {};
-        return { ok: true, title: step, ...summary, n: { step: target + ValueConstants.one, of: steps.length } };
+        const summary = adds.length > Numbers.zero ? { summary: `adds: ${adds.join(Chars.commaSpace)}` } : {};
+        return { ok: true, title: step, ...summary, n: { step: target + Numbers.one, of: steps.length } };
       },
       [navigation, steps, vm, usesByStep],
     ),
@@ -94,8 +94,8 @@ export const useCookModeAssistant = (vm: UseCookModeResult): void => {
   useAssistantAction(
     AssistantAction.ReadIngredients,
     useCallback(async (): Promise<AssistantActionResultType> => {
-      if (ingredients.length === ValueConstants.zero) return { ok: false, error: AssistantActionError.NoIngredients };
-      return { ok: true, summary: ingredients.join(CharConstants.commaSpace), n: { ingredients: ingredients.length } };
+      if (ingredients.length === Numbers.zero) return { ok: false, error: AssistantActionError.NoIngredients };
+      return { ok: true, summary: ingredients.join(Chars.commaSpace), n: { ingredients: ingredients.length } };
     }, [ingredients]),
     isReady,
   );
@@ -108,7 +108,7 @@ export const useCookModeAssistant = (vm: UseCookModeResult): void => {
         if (index === null) return { ok: false, error: AssistantActionError.NotFound };
         vm.onToggleStep(index);
         const wasDone = completedSteps[index] === true;
-        const done = completedSteps.filter(Boolean).length + (wasDone ? ValueConstants.minusOne : ValueConstants.one);
+        const done = completedSteps.filter(Boolean).length + (wasDone ? Numbers.minusOne : Numbers.one);
         return { ok: true, n: { step: steps.length, done } };
       },
       [navigation.index, steps, vm, completedSteps],

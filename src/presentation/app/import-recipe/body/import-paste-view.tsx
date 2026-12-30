@@ -13,7 +13,7 @@ import { useTranslations } from '@presentation/i18n';
 import { ImportPasteSteps } from '@presentation/app/import-recipe/body/import-paste-steps';
 import { ImportPasteLead } from '@presentation/app/import-recipe/body/import-paste-lead';
 import { usePasteImportLink } from '@presentation/app/import-recipe/hooks/use-paste-import-link';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { ImportPasteField } from '@presentation/app/import-recipe/body/import-paste-field';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 
@@ -145,7 +145,7 @@ export const ImportPasteView = ({ onSubmit, onCancel }: ImportPasteViewProps): R
 
 const styles = StyleSheet.create({
   content: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     paddingHorizontal: spacing.lg2,
     paddingTop: spacing.lg,
     paddingBottom: spacing.xxl,
@@ -174,18 +174,18 @@ const styles = StyleSheet.create({
     paddingStart: spacing.xxs,
   },
   fieldError: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
     fontWeight: fontWeights.medium,
   },
   banner: {
     marginTop: spacing.sm2,
   },
   noteText: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
     textAlign: 'center',
   },
   recognised: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
   },
   footer: {
     marginTop: 'auto',

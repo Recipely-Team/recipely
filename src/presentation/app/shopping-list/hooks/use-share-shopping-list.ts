@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { shoppingShareText } from '@presentation/app/shopping-list/model/shopping-share-text';
@@ -21,7 +21,7 @@ import { useTranslations } from '@presentation/i18n';
 export const useShareShoppingList = (items: readonly ShoppingItemEntity[]): (() => boolean) => {
   const t = useTranslations();
   return useCallback((): boolean => {
-    if (items.length === ValueConstants.zero) return false;
+    if (items.length === Numbers.zero) return false;
     const copy = t.shopping;
     const sections = shoppingSections(items, { aisles: t.mealPlan.aisles, completed: copy.completed });
     const message = shoppingShareText(sections, {

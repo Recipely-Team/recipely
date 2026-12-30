@@ -1,20 +1,20 @@
 import type { TranslationsType } from '@presentation/i18n';
 import { SourcePlatform, type SourcePlatformType } from '@domain/recipes/provenance/source-platform';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import type { ImportSource } from '@presentation/base/widgets/notifications/model/import-source';
 
 /** The `{handle}` slot the provenance copy leaves for the account name. */
 const HANDLE_SLOT = '{handle}';
 /** Instagram and TikTok accounts are written the way those platforms write them. */
-const AT = CharConstants.at;
+const AT = Chars.at;
 
 const WORDS: Record<SourcePlatformType, { named: (t: TranslationsType) => string; bare: (t: TranslationsType) => string; prefix: string }> = {
   [SourcePlatform.Instagram]: { named: (t) => t.recipes.originInstagramDetailLabel, bare: (t) => t.recipes.originInstagramA11y, prefix: AT },
   [SourcePlatform.TikTok]: { named: (t) => t.recipes.originTiktokDetailLabel, bare: (t) => t.recipes.originTiktokA11y, prefix: AT },
-  [SourcePlatform.Facebook]: { named: (t) => t.recipes.originFacebookDetailLabel, bare: (t) => t.recipes.originFacebookA11y, prefix: CharConstants.empty },
-  [SourcePlatform.YouTube]: { named: (t) => t.recipes.originYoutubeDetailLabel, bare: (t) => t.recipes.originYoutubeA11y, prefix: CharConstants.empty },
-  [SourcePlatform.Pinterest]: { named: (t) => t.recipes.originPinterestDetailLabel, bare: (t) => t.recipes.originPinterestA11y, prefix: CharConstants.empty },
-  [SourcePlatform.Web]: { named: (t) => t.recipes.originWebDetailLabel, bare: (t) => t.recipes.originWebA11y, prefix: CharConstants.empty },
+  [SourcePlatform.Facebook]: { named: (t) => t.recipes.originFacebookDetailLabel, bare: (t) => t.recipes.originFacebookA11y, prefix: Chars.empty },
+  [SourcePlatform.YouTube]: { named: (t) => t.recipes.originYoutubeDetailLabel, bare: (t) => t.recipes.originYoutubeA11y, prefix: Chars.empty },
+  [SourcePlatform.Pinterest]: { named: (t) => t.recipes.originPinterestDetailLabel, bare: (t) => t.recipes.originPinterestA11y, prefix: Chars.empty },
+  [SourcePlatform.Web]: { named: (t) => t.recipes.originWebDetailLabel, bare: (t) => t.recipes.originWebA11y, prefix: Chars.empty },
 };
 
 /**

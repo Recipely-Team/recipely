@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { MediaType } from '@domain/recipes/media/media-type';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { askPickSource } from '@presentation/base/utils/ask-pick-source';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';
@@ -50,7 +50,7 @@ const pickPhotos = async (
     const shrunk = await Promise.all(
       accepted.map((a) => shrinkForUpload({ uri: a.uri, width: a.width, height: a.height })),
     );
-    if (shrunk.length > ValueConstants.zero) {
+    if (shrunk.length > Numbers.zero) {
       onAdd(shrunk.map((url) => ({ type: MediaType.Image, url })));
     }
   } catch {

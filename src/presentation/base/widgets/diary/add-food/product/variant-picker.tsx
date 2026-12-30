@@ -7,7 +7,7 @@ import type { VariantOption } from '@presentation/base/widgets/diary/add-food/st
 import { formatPerHundred } from '@presentation/base/utils/diary/units/format-per-hundred';
 import { borderWidths, diarySizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface VariantPickerProps {
   variants: readonly VariantOption[];
@@ -29,8 +29,8 @@ export const VariantPicker = ({ variants, selected, baseUnit, onSelect }: Varian
     return (
       <SegmentedTabs
         options={variants.map((variant) => ({ key: variant.key, label: variant.name }))}
-        value={variants[selected]?.key ?? variants[ValueConstants.zero]?.key ?? String(selected)}
-        onChange={(key) => onSelect(Math.max(ValueConstants.zero, variants.findIndex((variant) => variant.key === key)))}
+        value={variants[selected]?.key ?? variants[Numbers.zero]?.key ?? String(selected)}
+        onChange={(key) => onSelect(Math.max(Numbers.zero, variants.findIndex((variant) => variant.key === key)))}
       />
     );
   }
@@ -44,7 +44,7 @@ export const VariantPicker = ({ variants, selected, baseUnit, onSelect }: Varian
             onPress={() => onSelect(index)}
             accessibilityRole="radio"
             accessibilityState={{ checked: isSelected }}
-            style={[styles.row, index > ValueConstants.zero ? { borderTopColor: colors.cardBorder, borderTopWidth: borderWidths.hairline } : null]}
+            style={[styles.row, index > Numbers.zero ? { borderTopColor: colors.cardBorder, borderTopWidth: borderWidths.hairline } : null]}
           >
             <View style={[styles.ring, { borderColor: isSelected ? colors.primary : colors.border }]}>
               {isSelected ? <View style={[styles.dot, { backgroundColor: colors.primary }]} /> : null}
@@ -80,5 +80,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   dot: { width: diarySizes.radioDot, height: diarySizes.radioDot, borderRadius: radii.round },
-  name: { flex: ValueConstants.one },
+  name: { flex: Numbers.one },
 });

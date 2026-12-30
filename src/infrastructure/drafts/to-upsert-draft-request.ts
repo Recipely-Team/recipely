@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from '@shared-kernel/core';
 import type { UpsertDraftInput } from '@domain/drafts/upsert-draft-input';
 import type { UpsertDraftRequestDto } from '@infrastructure/drafts/dtos/upsert-draft-request-dto';
 

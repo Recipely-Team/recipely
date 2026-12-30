@@ -4,7 +4,7 @@ import { avatarSizes, borderWidths, radii, spacing, targetSizes } from '@present
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { SkeletonText } from '@presentation/base/widgets/loading/skeleton-text';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** Cards shown while the thread loads. */
 const CARDS = 3;
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
   list: { gap: spacing.sm },
   card: { borderRadius: radii.lg, borderWidth: borderWidths.hairline, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, gap: spacing.xs },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  headerText: { flex: ValueConstants.one, gap: spacing.xxs },
+  headerText: { flex: Numbers.one, gap: spacing.xxs },
   indented: { marginStart: AVATAR_SIZE + spacing.sm },
   footer: { minHeight: targetSizes.min },
 });

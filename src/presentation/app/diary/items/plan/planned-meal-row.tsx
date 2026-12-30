@@ -14,7 +14,7 @@ import { MealAddedBy } from '@presentation/app/diary/items/plan/meal-added-by';
 import { EatenBadge } from '@presentation/app/diary/items/plan/eaten-badge';
 import { borderWidths, fontSizes, fontWeights, iconSizes, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface PlannedMealRowProps {
   entry: MealPlanEntryEntity;
@@ -49,7 +49,7 @@ export const PlannedMealRow = ({ entry, onOpen, onStep, onOptions, first }: Plan
         {entry.eaten ? <EatenBadge /> : null}
       </Pressable>
       <View style={styles.body}>
-        <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} numberOfLines={ValueConstants.two} onPress={onOpen}>
+        <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} numberOfLines={Numbers.two} onPress={onOpen}>
           {recipe.name}
         </SizedText>
         <MealAddedBy entry={entry} />
@@ -79,7 +79,7 @@ export const PlannedMealRow = ({ entry, onOpen, onStep, onOptions, first }: Plan
           <Ionicons name="ellipsis-horizontal" size={iconSizes.lg} color={colors.textMuted} />
         </Pressable>
         <SizedText size={fontSizes.medium} weight={fontWeights.bold}>
-          {kcal === null ? CharConstants.emDash : formatWholeNumber(kcal, locale)}
+          {kcal === null ? Chars.emDash : formatWholeNumber(kcal, locale)}
           <SizedText size={mealPlanSizes.kcalUnit} color={colors.textMuted}>{` ${strings.kcal}`}</SizedText>
         </SizedText>
       </View>
@@ -90,7 +90,7 @@ export const PlannedMealRow = ({ entry, onOpen, onStep, onOptions, first }: Plan
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm, paddingStart: spacing.lg, paddingEnd: spacing.xs },
   open: { borderRadius: mealPlanSizes.plannedThumbRadius },
-  body: { flex: ValueConstants.one, gap: spacing.xs },
+  body: { flex: Numbers.one, gap: spacing.xs },
   eatenLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   tag: {
     flexDirection: 'row',

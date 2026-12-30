@@ -6,7 +6,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { borderWidths, controlSizes, fontSizes, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 
 export interface FoodSearchFieldProps {
   value: string;
@@ -39,9 +39,9 @@ export const FoodSearchField = ({ value, onChangeText, placeholder }: FoodSearch
         returnKeyType="search"
         style={[styles.input, { color: colors.text }]}
       />
-      {value.length === ValueConstants.zero ? null : (
+      {value.length === Numbers.zero ? null : (
         <Pressable
-          onPress={() => onChangeText(CharConstants.empty)}
+          onPress={() => onChangeText(Chars.empty)}
           accessibilityRole="button"
           accessibilityLabel={t.common.clear}
           style={styles.clear}
@@ -64,6 +64,6 @@ const styles = StyleSheet.create({
     paddingStart: spacing.md,
     gap: spacing.sm,
   },
-  input: { flex: ValueConstants.one, fontSize: fontSizes.body, paddingVertical: spacing.sm },
+  input: { flex: Numbers.one, fontSize: fontSizes.body, paddingVertical: spacing.sm },
   clear: { width: controlSizes.iconBtn, height: controlSizes.iconBtn, alignItems: 'center', justifyContent: 'center' },
 });

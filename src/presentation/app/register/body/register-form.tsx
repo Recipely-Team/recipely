@@ -19,11 +19,10 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontWeights, targetSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { DISPLAY_NAME_MAX } from '@presentation/base/forms/display-name-limits';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, isBlank, Numbers } from '@shared-kernel/core';
 import { RoutePaths } from '@presentation/base/constants';
 import { Email } from '@domain/common/email';
 import { Password } from '@domain/auth/password';
-import { isBlank } from '@core/guards/type-guards';
 
 /**
  * Register form fields (name / email / password / confirm / terms) with inline
@@ -48,10 +47,10 @@ export const RegisterForm = (): React.JSX.Element => {
   const isLoading = useStore(authStore, (s) => s.state.status === StoreStatus.Loading);
   const register = useStore(authStore, (s) => s.register);
 
-  const [name, setName] = useState(CharConstants.empty);
-  const [email, setEmail] = useState(CharConstants.empty);
-  const [password, setPassword] = useState(CharConstants.empty);
-  const [confirm, setConfirm] = useState(CharConstants.empty);
+  const [name, setName] = useState(Chars.empty);
+  const [email, setEmail] = useState(Chars.empty);
+  const [password, setPassword] = useState(Chars.empty);
+  const [confirm, setConfirm] = useState(Chars.empty);
   const [hasAgreed, setAgree] = useState(false);
   const [localError, setLocalError] = useState<string | undefined>(undefined);
 
@@ -60,7 +59,7 @@ export const RegisterForm = (): React.JSX.Element => {
   const confirmRef = useRef<TextInputInstance>(null);
 
   const isEmailValid = Email.create(email).ok;
-  const doPasswordsMatch = password.length > ValueConstants.zero && password === confirm;
+  const doPasswordsMatch = password.length > Numbers.zero && password === confirm;
   const strength = useMemo(() => Password.strengthOf(password), [password]);
 
   const handleRegister = useCallback(async () => {
@@ -125,7 +124,7 @@ export const RegisterForm = (): React.JSX.Element => {
         onChangeText={setEmail}
         keyboardType="email-address"
         returnKeyType="next"
-        valid={email.length > ValueConstants.zero ? isEmailValid : undefined}
+        valid={email.length > Numbers.zero ? isEmailValid : undefined}
         onSubmitEditing={() => passwordRef.current?.focus()}
         containerStyle={styles.fieldSpacing}
       />
@@ -143,7 +142,7 @@ export const RegisterForm = (): React.JSX.Element => {
         containerStyle={styles.passwordSpacing}
       />
 
-      {password.length > ValueConstants.zero ? <PasswordStrengthMeter strength={strength} /> : null}
+      {password.length > Numbers.zero ? <PasswordStrengthMeter strength={strength} /> : null}
 
       <AuthTextField
         ref={confirmRef}
@@ -154,7 +153,7 @@ export const RegisterForm = (): React.JSX.Element => {
         onChangeText={setConfirm}
         password
         returnKeyType="done"
-        valid={confirm.length > ValueConstants.zero ? doPasswordsMatch : undefined}
+        valid={confirm.length > Numbers.zero ? doPasswordsMatch : undefined}
         onSubmitEditing={() => { void handleRegister(); }}
         containerStyle={styles.fieldSpacing}
       />

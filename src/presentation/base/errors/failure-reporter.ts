@@ -1,4 +1,4 @@
-import { FailureCode } from '@core/failure';
+import { type FailureCode, FailureCodes } from '@shared-kernel/core';
 import type { Failure } from '@presentation/base/types';
 
 /** Crash sink, filled by the composition root. */
@@ -25,13 +25,18 @@ type TrailSink = (message: string) => void;
  * analytics answers "how often does this happen, and to whom" — and a spike in
  * handled `network` failures is a real signal that belongs on the second one.
  */
-const REPORTED_CODES: ReadonlySet<string> = new Set([FailureCode.Unknown, FailureCode.Server]);
+const REPORTED_CODES: ReadonlySet<FailureCode> = new Set([
+  FailureCodes.unexpected,
+  FailureCodes.server,
+  FailureCodes.storageRead,
+  FailureCodes.storageWrite,
+]);
 
 /** Stands in for anything that looked like it identified a person or a place. */
 const REDACTED = '[redacted]';
 
 /**
- * Local on purpose, not `RegexConstants`.
+ * Local on purpose, not `Patterns`.
  *
  * Those are anchored (`^https?://`, `^…@…$`) because they answer "is this whole
  * string a URL / an email". Redaction asks a different question — "is there one
@@ -129,7 +134,7 @@ export const FailureReporter = {
     // Remember every code: handled failures are reported too.
     last = `${context}: ${failure.code}: ${redact(failure.message)}`;
     try {
-      events?.(failure.code, context);
+      events?.(failure.code.value, context);
     } catch {
       // no-op
     }

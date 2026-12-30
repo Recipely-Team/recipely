@@ -1,7 +1,7 @@
 /** The wardrobe by window and text size, leaving it, and a failed save. */
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure/kinds/network-failure';
 import { defaultChefLook } from '@domain/chef/default-chef-look';
 import type { ChefStore } from '@application/chef/chef-store-contract';

@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { isString } from '@core/guards/type-guards';
+import { isString, Numbers } from '@shared-kernel/core';
 import { Image } from 'expo-image';
 import { StyleSheet, View, type ImageStyle, type StyleProp } from 'react-native';
 import { RecipePlaceholder } from '@presentation/base/widgets/media/recipe-placeholder';
-import { ValueConstants } from '@core/constants';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { durations } from '@presentation/base/theme';
 import { toContentPosition } from '@presentation/base/widgets/media/to-content-position';
@@ -71,7 +70,7 @@ export const RecipeImage = ({
   const [loadedUri, setLoadedUri] = useState<string | null>(null);
   const hasFailed = failedUri !== null && failedUri === uri;
 
-  const hasImage = isString(uri) && uri.trim().length > ValueConstants.zero;
+  const hasImage = isString(uri) && uri.trim().length > Numbers.zero;
 
   if (!hasImage || hasFailed) {
     return <RecipePlaceholder label={placeholderLabel} compact={placeholderCompact} />;
@@ -99,7 +98,7 @@ export const RecipeImage = ({
     <>
       {loadedUri === uri ? null : (
         <View style={StyleSheet.absoluteFill} testID={RECIPE_IMAGE_SHIMMER_TEST_ID}>
-          <SkeletonLoader width="100%" height="100%" borderRadius={ValueConstants.zero} />
+          <SkeletonLoader width="100%" height="100%" borderRadius={Numbers.zero} />
         </View>
       )}
       {photo}

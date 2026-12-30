@@ -8,8 +8,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, fontSizes, fontWeights, fridgeSizes, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
-import { CharConstants } from '@core/constants';
-import { isBlank } from '@core/guards/type-guards';
+import { Chars, isBlank } from '@shared-kernel/core';
 
 export interface AddIngredientChipProps {
   /** Opens already as a field — "Type them instead" lands here. */
@@ -30,17 +29,17 @@ export const AddIngredientChip = ({ startOpen, dense, onAdd }: AddIngredientChip
   const colors = useTheme().colors;
   const copy = t.fridge;
   const [isOpen, setOpen] = useState(startOpen);
-  const [text, setText] = useState(CharConstants.empty);
+  const [text, setText] = useState(Chars.empty);
   const minHeight = dense ? fridgeSizes.chipExpanded : fridgeSizes.chip;
 
   const close = (): void => {
-    setText(CharConstants.empty);
+    setText(Chars.empty);
     setOpen(false);
   };
   const submit = (): void => {
     if (isBlank(text)) return close();
     onAdd(text);
-    setText(CharConstants.empty);
+    setText(Chars.empty);
   };
   const onKeyPress = (event: TextInputKeyPressEvent): void => {
     if (event.nativeEvent.key === ESCAPE_KEY) close();

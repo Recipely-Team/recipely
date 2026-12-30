@@ -2,8 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { useRouter } from 'expo-router';
 import { StoreStatus } from '@application/store/store-status';
-import type { Failure } from '@core/failure';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, type Failure, Numbers } from '@shared-kernel/core';
 import { toPhotoNote } from '@domain/common/photo-note';
 import { useAssistantPhotoNote } from '@presentation/base/hooks/assistant/actions/use-assistant-photo-note';
 import { useStores } from '@presentation/bootstrap/use-stores';
@@ -78,23 +77,23 @@ export const useFileImport = (): UseFileImportResult => {
   const pick = usePickImportFiles();
   const isDragging = useFileDrop(pages.add);
   const [selected, setSelected] = useState<number | null>(null);
-  const [note, setNote] = useState<string>(CharConstants.empty);
+  const [note, setNote] = useState<string>(Chars.empty);
   useAssistantPhotoNote(setNote);
   // Tagged with whether a read is running: a new read starts its stages from the first.
-  const [stage, setStage] = useState({ isReading: false, ticks: ValueConstants.zero });
+  const [stage, setStage] = useState({ isReading: false, ticks: Numbers.zero });
 
   const isReading = state.status === StoreStatus.Loading;
   const draftId = state.status === StoreStatus.Loaded ? state.receipt.draftId : null;
 
   useEffect(() => () => fileImportStore.getState().clear(), [fileImportStore]);
 
-  if (stage.isReading !== isReading) setStage({ isReading, ticks: ValueConstants.zero });
-  const ticks = stage.isReading === isReading ? stage.ticks : ValueConstants.zero;
+  if (stage.isReading !== isReading) setStage({ isReading, ticks: Numbers.zero });
+  const ticks = stage.isReading === isReading ? stage.ticks : Numbers.zero;
 
   useEffect(() => {
     if (!isReading) return;
     const tick = setInterval(
-      () => setStage((current) => ({ ...current, ticks: current.ticks + ValueConstants.one })),
+      () => setStage((current) => ({ ...current, ticks: current.ticks + Numbers.one })),
       FILE_STAGE_TICK_MS,
     );
     return () => clearInterval(tick);
@@ -109,7 +108,7 @@ export const useFileImport = (): UseFileImportResult => {
   const onPick = useCallback(
     (source: PickSource): void => {
       void pick(source).then((files) => {
-        if (files.length > ValueConstants.zero) add(files);
+        if (files.length > Numbers.zero) add(files);
       });
     },
     [pick, add],
@@ -131,7 +130,7 @@ export const useFileImport = (): UseFileImportResult => {
 
   const onMove = useCallback(
     (from: number, to: number): void => {
-      if (to < ValueConstants.zero || to >= pages.pages.length) return;
+      if (to < Numbers.zero || to >= pages.pages.length) return;
       move(from, to);
       setSelected(to);
     },
@@ -139,7 +138,7 @@ export const useFileImport = (): UseFileImportResult => {
   );
 
   const onSubmit = useCallback((): void => {
-    if (pages.pages.length === ValueConstants.zero) return;
+    if (pages.pages.length === Numbers.zero) return;
     void fileImportStore.getState().importFiles(pages.pages.map((page) => page.file), toPhotoNote(note));
   }, [fileImportStore, pages.pages, note]);
 
@@ -151,7 +150,7 @@ export const useFileImport = (): UseFileImportResult => {
   }, [fileImportStore, goBackOrHome]);
 
   const isDone = draftId !== null;
-  const creeping = Math.min(STAGE_COUNT - ValueConstants.two, ticks);
+  const creeping = Math.min(STAGE_COUNT - Numbers.two, ticks);
   return {
     pages: pages.pages,
     pickFailure: pages.failure,

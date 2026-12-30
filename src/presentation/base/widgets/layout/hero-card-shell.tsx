@@ -7,7 +7,7 @@ import { useTwoPaneSplit } from '@presentation/base/responsive/fold/use-two-pane
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { spacing, radii, layoutSizes } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface HeroCardShellProps {
   /** The hero inside the left gradient pane of the split layout. */
@@ -51,8 +51,8 @@ export const HeroCardShell = ({
         {isSplit ? (
           <LinearGradient
             colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-            start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-            end={{ x: ValueConstants.one, y: ValueConstants.one }}
+            start={{ x: Numbers.zero, y: Numbers.zero }}
+            end={{ x: Numbers.one, y: Numbers.one }}
             style={[styles.splitHero, split.firstPaneStyle]}
           >
             {splitHero}
@@ -82,17 +82,17 @@ export const HeroCardShell = ({
 };
 
 const styles = StyleSheet.create({
-  flex: { flex: ValueConstants.one },
-  scrollContent: { flexGrow: ValueConstants.one },
+  flex: { flex: Numbers.one },
+  scrollContent: { flexGrow: Numbers.one },
   splitRoot: { flexDirection: 'row' },
   splitHero: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.xxl,
   },
   splitFormContent: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: spacing.xxxl,

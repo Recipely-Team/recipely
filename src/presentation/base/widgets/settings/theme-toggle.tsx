@@ -4,7 +4,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, controlSizes } from '@presentation/base/theme';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { ThemePreference } from '@presentation/base/theme/context/theme-preference';
 
 export interface ThemeToggleProps {
@@ -40,7 +40,7 @@ export const ThemeToggle = ({ value, onChange }: ThemeToggleProps): React.JSX.El
           >
             <ThemedText
               variant="caption"
-              numberOfLines={ValueConstants.one}
+              numberOfLines={Numbers.one}
               style={[
                 styles.segmentLabel,
                 { color: isActive ? colors.primaryText : colors.textMuted },
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     gap: spacing.xxs,
   },
   segment: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.round,

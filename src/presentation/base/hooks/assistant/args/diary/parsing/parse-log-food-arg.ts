@@ -1,5 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isString } from '@core/guards/type-guards';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
 import type { ArgParse } from '@presentation/base/hooks/assistant/args/diary/arg-parse';
 import { DiaryArgError } from '@presentation/base/hooks/assistant/args/diary/diary-arg-error';
 import type { LogFoodArgs } from '@presentation/base/hooks/assistant/args/diary/parsing/log-food-args';
@@ -11,8 +10,8 @@ const NO_ARGS: LogFoodArgs = { name: null, meal: null, servings: null, date: nul
 
 /** A name from the model; blank counts as absent so the caller falls back to the open recipe. */
 const nameOf = (value: unknown): string | null => {
-  const name = isString(value) ? value.trim() : CharConstants.empty;
-  return name.length > ValueConstants.zero ? name : null;
+  const name = isString(value) ? value.trim() : Chars.empty;
+  return name.length > Numbers.zero ? name : null;
 };
 
 /** A macro the model may leave out; unreadable counts as absent rather than failing the whole call. */
@@ -26,8 +25,8 @@ const macro = (value: unknown): number | null => {
  * name. Empty is allowed and means "the open recipe" where there is one.
  */
 export const parseLogFoodArg = (arg: string | undefined): ArgParse<LogFoodArgs> => {
-  const raw = (arg ?? CharConstants.empty).trim();
-  if (raw.length === ValueConstants.zero) return { ok: true, value: NO_ARGS };
+  const raw = (arg ?? Chars.empty).trim();
+  if (raw.length === Numbers.zero) return { ok: true, value: NO_ARGS };
   const json = parseJsonObject(raw);
   if (json === undefined) return { ok: true, value: { ...NO_ARGS, name: raw } };
   if (json === null) return { ok: false, error: DiaryArgError.InvalidJson };

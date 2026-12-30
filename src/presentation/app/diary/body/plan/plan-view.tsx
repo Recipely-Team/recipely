@@ -33,7 +33,7 @@ import { PlanSheetKind } from '@presentation/app/diary/model/plan/plan-sheet-kin
 import type { PlanView as PlanViewState } from '@presentation/app/diary/model/plan/plan-view';
 import { spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { usePlanMyWeek } from '@presentation/app/diary/hooks/plan/use-plan-my-week';
 import { PlanMyWeekButton } from '@presentation/app/diary/body/plan/plan-my-week-button';
 import { PlanMyWeekSheet } from '@presentation/app/diary/sheets/plan/plan-my-week-sheet';
@@ -132,7 +132,7 @@ export const PlanView = (props: PlanViewProps): React.JSX.Element => {
               ) : null}
               {week !== null && week.isEmpty ? (
                 <PlanEmptyWeek
-                  todayIndex={todayIndex === ValueConstants.minusOne ? null : todayIndex}
+                  todayIndex={todayIndex === Numbers.minusOne ? null : todayIndex}
                   onAdd={() => sheets.openAdd(firstOpenDay, null)}
                   onCopyLastWeek={weekActions.copyLastWeek}
                 />
@@ -181,7 +181,7 @@ export const PlanView = (props: PlanViewProps): React.JSX.Element => {
       <ConfirmSheet
         visible={sheets.sheet.kind === PlanSheetKind.ClearWeek}
         title={strings.clearTitle}
-        message={isShared ? [strings.clearBody, t.household.clearBody].join(CharConstants.space) : strings.clearBody}
+        message={isShared ? [strings.clearBody, t.household.clearBody].join(Chars.space) : strings.clearBody}
         confirmLabel={strings.clearWeek}
         destructive
         onConfirm={() => {
@@ -204,7 +204,7 @@ export const PlanView = (props: PlanViewProps): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   stack: { gap: spacing.md },
   wideStack: { paddingTop: spacing.md },
 });

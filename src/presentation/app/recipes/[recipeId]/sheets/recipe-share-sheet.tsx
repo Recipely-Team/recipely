@@ -9,7 +9,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, mediaSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface RecipeShareSheetProps {
   visible: boolean;
@@ -97,13 +97,13 @@ export const RecipeShareSheet = ({
         <View style={styles.previewText}>
           <ThemedText
             variant="body"
-            numberOfLines={ValueConstants.one}
+            numberOfLines={Numbers.one}
             style={styles.previewName}
           >
             {recipeName}
           </ThemedText>
           {cuisine !== undefined ? (
-            <ThemedText variant="caption" muted numberOfLines={ValueConstants.one}>
+            <ThemedText variant="caption" muted numberOfLines={Numbers.one}>
               {cuisine}
             </ThemedText>
           ) : null}
@@ -133,7 +133,7 @@ export const RecipeShareSheet = ({
           ]}
         >
           <Ionicons name="link-outline" size={iconSizes.md} color={colors.textMuted} />
-          <ThemedText variant="caption" muted numberOfLines={ValueConstants.one} style={styles.linkText}>
+          <ThemedText variant="caption" muted numberOfLines={Numbers.one} style={styles.linkText}>
             {url}
           </ThemedText>
         </View>
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
   },
   previewText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     gap: spacing.xs,
   },
   previewName: {
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   linkPill: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   linkText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   copyBtn: {
     flexDirection: 'row',

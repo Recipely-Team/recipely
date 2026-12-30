@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import type { ReactNode } from 'react';
 
 export interface CalorieRingProps {
@@ -28,15 +28,15 @@ const START_ROTATION = '-90';
  */
 export const CalorieRing = ({ progress, color, size, stroke, children }: CalorieRingProps): React.JSX.Element => {
   const colors = useTheme().colors;
-  const center = size / ValueConstants.two;
-  const radius = (size - stroke) / ValueConstants.two;
-  const circumference = ValueConstants.two * Math.PI * radius;
-  const shown = Math.min(ValueConstants.one, Math.max(ValueConstants.zero, progress));
+  const center = size / Numbers.two;
+  const radius = (size - stroke) / Numbers.two;
+  const circumference = Numbers.two * Math.PI * radius;
+  const shown = Math.min(Numbers.one, Math.max(Numbers.zero, progress));
   return (
     <View style={[styles.root, { width: size, height: size }]}>
       <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
         <Circle cx={center} cy={center} r={radius} stroke={colors.skeleton} strokeWidth={stroke} fill="none" />
-        {shown > ValueConstants.zero ? (
+        {shown > Numbers.zero ? (
           <Circle
             cx={center}
             cy={center}
@@ -46,7 +46,7 @@ export const CalorieRing = ({ progress, color, size, stroke, children }: Calorie
             fill="none"
             strokeLinecap="round"
             strokeDasharray={`${circumference} ${circumference}`}
-            strokeDashoffset={circumference * (ValueConstants.one - shown)}
+            strokeDashoffset={circumference * (Numbers.one - shown)}
             rotation={START_ROTATION}
             origin={`${center}, ${center}`}
           />

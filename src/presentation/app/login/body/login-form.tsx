@@ -13,16 +13,14 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { FormBanner } from '@presentation/base/widgets/feedback/form-banner';
 import { authFormMessage } from '@presentation/base/errors/auth-form-message';
 import type { Failure } from '@presentation/base/types';
-import { FailureCode } from '@core/failure';
+import { Chars, FailureCodes, isBlank } from '@shared-kernel/core';
 import { SocialAuthSection } from '@presentation/app/login/body/social-auth-section';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontWeights, controlSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants } from '@core/constants';
 import { RoutePaths } from '@presentation/base/constants';
 import { enterApp } from '@presentation/navigation/enter-app';
 import { resolveRedirect } from '@presentation/navigation/resolve-redirect';
-import { isBlank } from '@core/guards/type-guards';
 
 /**
  * Login form (email / password) with inline error, forgot-password link, submit,
@@ -46,8 +44,8 @@ export const LoginForm = (): React.JSX.Element => {
   const signInWithGoogle = useStore(authStore, (s) => s.signInWithGoogle);
   const signInWithApple = useStore(authStore, (s) => s.signInWithApple);
 
-  const [email, setEmail] = useState(CharConstants.empty);
-  const [password, setPassword] = useState(CharConstants.empty);
+  const [email, setEmail] = useState(Chars.empty);
+  const [password, setPassword] = useState(Chars.empty);
   // Page-scoped error: dies with the screen.
   const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined);
 
@@ -59,7 +57,7 @@ export const LoginForm = (): React.JSX.Element => {
       setErrorMessage(undefined);
       const failure = await signInWith();
       // Every refusal but a cancel is reported: the provider's code is the only diagnosis.
-      if (failure && failure.code !== FailureCode.Cancelled) {
+      if (failure && failure.code !== FailureCodes.cancelled) {
         FailureReporter.reportDiagnostic(failure, LOGIN_SOCIAL_CONTEXT);
         setErrorMessage(authFormMessage(t, failure, {}));
       }
@@ -77,7 +75,7 @@ export const LoginForm = (): React.JSX.Element => {
     FailureReporter.trail(LOGIN_SUBMIT_TRAIL);
     const failure = await signIn(email, password);
     // "You're offline" on an online phone: send what the transport said.
-    if (failure?.code === FailureCode.Network) FailureReporter.reportDiagnostic(failure, LOGIN_EMAIL_CONTEXT);
+    if (failure?.code === FailureCodes.network) FailureReporter.reportDiagnostic(failure, LOGIN_EMAIL_CONTEXT);
     if (failure) {
       setErrorMessage(
         authFormMessage(t, failure, {

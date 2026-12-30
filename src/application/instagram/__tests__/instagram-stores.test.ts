@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from '@shared-kernel/core';
 import { NetworkFailure, NotFoundFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { StoreStatus } from '@application/store/store-status';
 import type { DmRuleEntity } from '@domain/instagram/dm/dm-rule-entity';
 import { CreatorTagOutcome } from '@domain/instagram/connect/creator-tag-outcome';

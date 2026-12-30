@@ -2,8 +2,8 @@ import { FakeAuthRepository } from '@application/__fixtures__/fake-auth-reposito
 import { RequestRegistrationUseCase } from '@application/auth/registration/request-registration-use-case';
 import { ResendRegistrationCodeUseCase } from '@application/auth/registration/resend-registration-code-use-case';
 import { VerifyRegistrationUseCase } from '@application/auth/registration/verify-registration-use-case';
-import { FailureCode, UnknownFailure } from '@core/failure';
-import { fail } from '@core/result/result-helpers';
+import { fail, FailureCodes } from '@shared-kernel/core';
+import { UnknownFailure } from '@core/failure';
 
 /** Records the address each registration call hands the repository. */
 class RecordingRepository extends FakeAuthRepository {
@@ -46,7 +46,7 @@ describe.each(calls)('%s e-mail handling', (_name, run) => {
     const result = await run(repo, 'not-an-email');
 
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.failure.code).toBe(FailureCode.Validation);
+    if (!result.ok) expect(result.failure.code).toBe(FailureCodes.validation);
     expect(repo.emails).toEqual([]);
   });
 });

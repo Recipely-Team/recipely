@@ -6,8 +6,8 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jes
 
 import { act } from 'react-test-renderer';
 import { router } from 'expo-router';
+import { fail } from '@shared-kernel/core';
 import { ConflictFailure, ErrorMessageKey, NetworkFailure } from '@core/failure';
-import { fail } from '@core/result/result-helpers';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { configureCollectionsStore } from '@application/collections/list/collections-store';

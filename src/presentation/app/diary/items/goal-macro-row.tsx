@@ -4,7 +4,7 @@ import { SuffixField } from '@presentation/base/widgets/diary/suffix-field';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { controlSizes, diarySizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface GoalMacroRowProps {
   label: string;
@@ -46,6 +46,6 @@ const styles = StyleSheet.create({
     paddingStart: spacing.lg,
     paddingEnd: spacing.xs2,
   },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
   field: { width: diarySizes.goalInputWidth },
 });

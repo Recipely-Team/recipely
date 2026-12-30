@@ -1,7 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { ok } from '@core/result/result-helpers';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
+import { type Failure, type KeyValueStore, ok, type Result } from '@shared-kernel/core';
 import { ShoppingOutbox } from '@domain/shopping/outbox/shopping-outbox';
 import type { ShoppingOutboxRepositoryInterface } from '@domain/shopping/outbox/shopping-outbox-repository-interface';
 import { SHOPPING_OUTBOX_STORAGE_KEY } from '@infrastructure/constants/storage';
@@ -18,17 +15,17 @@ const parseJson = (raw: string | null): unknown => {
 
 /** Implements `ShoppingOutboxRepositoryInterface` as one JSON list in the key-value store. */
 export class ShoppingOutboxRepository implements ShoppingOutboxRepositoryInterface {
-  constructor(private readonly kv: KeyValueStoreInterface) {}
+  constructor(private readonly kv: KeyValueStore) {}
 
   async load(): Promise<Result<ShoppingOutbox, Failure>> {
-    const stored = await this.kv.getItem(SHOPPING_OUTBOX_STORAGE_KEY);
+    const stored = await this.kv.read(SHOPPING_OUTBOX_STORAGE_KEY);
     if (!stored.ok) return stored;
     return ok(ShoppingOutbox.of(toShoppingPendingWrites(parseJson(stored.value))));
   }
 
   save(outbox: ShoppingOutbox): Promise<Result<void, Failure>> {
     return outbox.isEmpty()
-      ? this.kv.removeItem(SHOPPING_OUTBOX_STORAGE_KEY)
-      : this.kv.setItem(SHOPPING_OUTBOX_STORAGE_KEY, JSON.stringify(outbox.writes));
+      ? this.kv.remove(SHOPPING_OUTBOX_STORAGE_KEY)
+      : this.kv.write(SHOPPING_OUTBOX_STORAGE_KEY, JSON.stringify(outbox.writes));
   }
 }

@@ -1,9 +1,6 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
+import { Chars, fail, Numbers, ok, Patterns, type Result, ValueObject } from '@shared-kernel/core';
 import { DiagnosticMessage, FailureField } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
-import { CharConstants, RegexConstants, ValueConstants } from '@core/constants';
 
 interface ImageCreditValue {
   readonly author: string;
@@ -23,7 +20,7 @@ interface ImageCreditValue {
  *   no credit at all — the cover then simply shows none.
  * - **The licence is the server's own spelling** (`CC-BY-4.0`), shown as is.
  */
-export class ImageCredit extends BaseValueObject<ImageCreditValue> {
+export class ImageCredit extends ValueObject<ImageCreditValue> {
   private constructor(value: ImageCreditValue) {
     super(value);
   }
@@ -31,9 +28,9 @@ export class ImageCredit extends BaseValueObject<ImageCreditValue> {
   static create(author: string, license: string, url: string): Result<ImageCredit, ValidationFailure> {
     const value = { author: author.trim(), license: license.trim(), url: url.trim() };
     if (
-      value.author.length === ValueConstants.zero ||
-      value.license.length === ValueConstants.zero ||
-      !RegexConstants.absoluteHttpUrl.test(value.url)
+      value.author.length === Numbers.zero ||
+      value.license.length === Numbers.zero ||
+      !Patterns.httpUrl.test(value.url)
     ) {
       return fail(new ValidationFailure(DiagnosticMessage.entity.recipe.imageCreditIncomplete, FailureField.imageCredit));
     }
@@ -41,26 +38,26 @@ export class ImageCredit extends BaseValueObject<ImageCreditValue> {
   }
 
   get author(): string {
-    return this._value.author;
+    return this.value.author;
   }
 
   get license(): string {
-    return this._value.license;
+    return this.value.license;
   }
 
   get url(): string {
-    return this._value.url;
+    return this.value.url;
   }
 
-  override equals(other: BaseValueObject<ImageCreditValue>): boolean {
+  override equals(other: ValueObject<ImageCreditValue>): boolean {
     return (
-      this._value.author === other.value.author &&
-      this._value.license === other.value.license &&
-      this._value.url === other.value.url
+      this.value.author === other.value.author &&
+      this.value.license === other.value.license &&
+      this.value.url === other.value.url
     );
   }
 
   override toString(): string {
-    return [this._value.author, this._value.license].join(CharConstants.space);
+    return [this.value.author, this.value.license].join(Chars.space);
   }
 }

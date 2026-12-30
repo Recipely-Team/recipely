@@ -1,13 +1,9 @@
-import { BaseEntity } from '@core/entity/base-entity';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { Entity, fail, isBlank, Numbers, ok, type Result } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import type { CreatorTag } from '@domain/creators/creator-tag';
 import type { CreatorSummaryEntityProps } from '@domain/creators/creator-summary-entity-props';
 import { hasOnePerPlatform } from '@domain/creators/has-one-per-platform';
-import { isBlank } from '@core/guards/type-guards';
 
 /**
  * One card of the Chefs tab: an approved creator with at least one published
@@ -21,7 +17,7 @@ import { isBlank } from '@core/guards/type-guards';
  *   that there is a tag — a listed creator without one would be nobody's account —
  *   and at most one per platform.
  */
-export class CreatorSummaryEntity extends BaseEntity<CreatorSummaryEntityProps> {
+export class CreatorSummaryEntity extends Entity<CreatorSummaryEntityProps> {
   private constructor(props: CreatorSummaryEntityProps) {
     super(props);
   }
@@ -33,7 +29,7 @@ export class CreatorSummaryEntity extends BaseEntity<CreatorSummaryEntityProps> 
     if (isBlank(props.displayName)) {
       return fail(new ValidationFailure(DiagnosticMessage.entity.creatorSummary.displayNameRequired, 'displayName'));
     }
-    if (props.creatorTags.length === ValueConstants.zero) {
+    if (props.creatorTags.length === Numbers.zero) {
       return fail(new ValidationFailure(DiagnosticMessage.creator.tagsRequired, 'creatorTags'));
     }
     if (!hasOnePerPlatform(props.creatorTags)) {

@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
 import { groceryKey } from '@domain/meal-plan/shopping/grocery-key';
 
@@ -42,9 +42,9 @@ const includesAll = (inStep: readonly string[], wanted: readonly string[]): bool
 export const guessStepIngredients = (ingredients: readonly string[], instructions: readonly string[]): number[][] => {
   const lines = ingredients.flatMap((raw, index) => {
     const line = IngredientLine.of(raw);
-    const name = line.isIngredient ? line.name.replace(NOTE, CharConstants.empty) : CharConstants.empty;
+    const name = line.isIngredient ? line.name.replace(NOTE, Chars.empty) : Chars.empty;
     const words = wordsOf(name);
-    return words.length === ValueConstants.zero ? [] : [{ index, name, words, head: words.slice(ValueConstants.minusOne) }];
+    return words.length === Numbers.zero ? [] : [{ index, name, words, head: words.slice(Numbers.minusOne) }];
   });
   const isHeadLast = !lines.some(({ words }) => words.some((word) => JOINERS.has(word)));
   const steps = instructions.map((text) => ({ key: groceryKey(text), words: wordsOf(text), adds: [] as number[] }));

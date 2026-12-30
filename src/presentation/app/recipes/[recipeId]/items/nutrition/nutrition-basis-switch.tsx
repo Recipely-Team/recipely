@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from '@presentation/i18n';
 import { NutritionBasis, type NutritionBasisType } from '@domain/recipes/nutrition/nutrition-basis';
 import { formatNutritionNumber } from '@presentation/app/recipes/[recipeId]/model/nutrition/format-nutrition-number';
 import { nutritionPanelSizes } from '@presentation/app/recipes/[recipeId]/model/nutrition/nutrition-panel-sizes';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface NutritionBasisSwitchProps {
   /** Whole grams in one serving; names the serving option. */
@@ -91,8 +91,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  fixed: { flexGrow: ValueConstants.zero, flexShrink: ValueConstants.zero },
-  grow: { flexGrow: ValueConstants.one, flexShrink: ValueConstants.one },
+  fixed: { flexGrow: Numbers.zero, flexShrink: Numbers.zero },
+  grow: { flexGrow: Numbers.one, flexShrink: Numbers.one },
   on: shadows.sm,
   label: {
     fontSize: fontSizes.caption,

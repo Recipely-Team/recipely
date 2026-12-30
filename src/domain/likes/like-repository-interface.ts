@@ -1,6 +1,5 @@
 import type { Page } from '@domain/common/page';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 
 /** Repository port for recipe likes: toggling one, and listing the user's own. */

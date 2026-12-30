@@ -8,7 +8,7 @@ import { AddFoodDetailStep, type AddFoodDetailStepProps } from '@presentation/ba
 import { NutrientTotalBox } from '@presentation/base/widgets/diary/add-food/detail/nutrient-total-box';
 import { isLabelDisabled, pressByLabel, pressByText, renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { mealLabel } from '@presentation/base/utils/diary/meal-label';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { t } from '@presentation/i18n';
 import { pinDate } from '@presentation/base/test-support/clock/pin-date';
 
@@ -38,7 +38,7 @@ describe('AddFoodDetailStep', () => {
 
     const texts = textContent(root);
     expect(texts).toContain('Menemen');
-    expect(texts.some((text) => text.includes('300') && text.includes(CharConstants.middotSpaced))).toBe(true);
+    expect(texts.some((text) => text.includes('300') && text.includes(Chars.middotSpaced))).toBe(true);
   });
 
   it('scales the total by the servings on the stepper', () => {
@@ -119,7 +119,7 @@ describe('NutrientTotalBox', () => {
   it('shows an em dash, never a zero, for a macro the food never reported', () => {
     const { root } = renderComponent(<NutrientTotalBox nutrients={nutrientsOf({ calories: 200, protein: 8 })} />);
 
-    expect(textContent(root)).toContain(CharConstants.emDash);
+    expect(textContent(root)).toContain(Chars.emDash);
     expect(textContent(root)).not.toContain(`0 ${t().nutrition.g}`);
   });
 

@@ -1,11 +1,10 @@
 import { attestKeyAsync, generateAssertionAsync, generateKeyAsync, isSupported } from '@expo/app-integrity';
 import { DevicePlatform } from '@domain/notifications/device-platform';
-import type { SecureKeyValueStoreInterface } from '@domain/storage/secure-key-value-store-interface';
 import { HttpHeader } from '@infrastructure/network/http/http-header';
 import { APP_ATTEST_KEY_STORAGE_KEY } from '@infrastructure/constants/storage';
 import type { AppAttestorInterface } from '@infrastructure/integrity/app-attestor-interface';
 import type { AttestationRepository } from '@infrastructure/integrity/attestation-repository';
-import { hasKey } from '@core/guards/type-guards';
+import { hasKey, type SecureStore } from '@shared-kernel/core';
 
 /** The code `generateAssertionAsync` rejects with when the OS no longer holds the key. */
 const INVALID_KEY_ERROR = 'ERR_APP_INTEGRITY_INVALID_KEY';
@@ -29,7 +28,7 @@ export class AppAttestAttestor implements AppAttestorInterface {
   private keyId: Promise<string | null> | null = null;
 
   constructor(
-    private readonly store: SecureKeyValueStoreInterface,
+    private readonly store: SecureStore,
     private readonly repository: AttestationRepository,
   ) {}
 
@@ -59,7 +58,7 @@ export class AppAttestAttestor implements AppAttestorInterface {
   }
 
   private async loadOrRegister(): Promise<string | null> {
-    const stored = await this.store.getItem(APP_ATTEST_KEY_STORAGE_KEY);
+    const stored = await this.store.read(APP_ATTEST_KEY_STORAGE_KEY);
     if (!stored.ok) return null;
     if (stored.value !== null) return stored.value;
     return this.register();
@@ -73,7 +72,7 @@ export class AppAttestAttestor implements AppAttestorInterface {
       const attestation = await attestKeyAsync(keyId, challenge.value);
       const registered = await this.repository.registerAppleKey({ keyId, attestation, challenge: challenge.value });
       if (!registered.ok) return null;
-      const saved = await this.store.setItem(APP_ATTEST_KEY_STORAGE_KEY, keyId);
+      const saved = await this.store.write(APP_ATTEST_KEY_STORAGE_KEY, keyId);
       return saved.ok ? keyId : null;
     } catch {
       return null;
@@ -84,7 +83,7 @@ export class AppAttestAttestor implements AppAttestorInterface {
   private async forgetKey(lost: string): Promise<void> {
     if (this.keyId !== null && (await this.keyId) !== lost) return;
     this.keyId = null;
-    const stored = await this.store.getItem(APP_ATTEST_KEY_STORAGE_KEY);
-    if (stored.ok && stored.value === lost) await this.store.removeItem(APP_ATTEST_KEY_STORAGE_KEY);
+    const stored = await this.store.read(APP_ATTEST_KEY_STORAGE_KEY);
+    if (stored.ok && stored.value === lost) await this.store.remove(APP_ATTEST_KEY_STORAGE_KEY);
   }
 }

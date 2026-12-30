@@ -1,9 +1,6 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result, ValueObject } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import { RecipeLimits } from '@domain/recipes/recipe-limits';
 
 /**
@@ -16,7 +13,7 @@ import { RecipeLimits } from '@domain/recipes/recipe-limits';
  *   cannot be stepped further up. (Not the diary `Servings`, which steps in halves.)
  * - **`factorFrom(base)`** is what every ingredient amount is multiplied by.
  */
-export class RecipeServings extends BaseValueObject<number> {
+export class RecipeServings extends ValueObject<number> {
   private constructor(count: number) {
     super(count);
   }
@@ -29,22 +26,22 @@ export class RecipeServings extends BaseValueObject<number> {
   }
 
   get canIncrement(): boolean {
-    return this._value < RecipeLimits.servingsMax;
+    return this.value < RecipeLimits.servingsMax;
   }
 
   get canDecrement(): boolean {
-    return this._value > RecipeLimits.servingsMin;
+    return this.value > RecipeLimits.servingsMin;
   }
 
   increment(): RecipeServings {
-    return this.canIncrement ? new RecipeServings(this._value + ValueConstants.one) : this;
+    return this.canIncrement ? new RecipeServings(this.value + Numbers.one) : this;
   }
 
   decrement(): RecipeServings {
-    return this.canDecrement ? new RecipeServings(this._value - ValueConstants.one) : this;
+    return this.canDecrement ? new RecipeServings(this.value - Numbers.one) : this;
   }
 
   factorFrom(base: RecipeServings): number {
-    return this._value / base.value;
+    return this.value / base.value;
   }
 }

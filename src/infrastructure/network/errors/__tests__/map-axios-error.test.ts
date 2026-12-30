@@ -1,7 +1,7 @@
 import { AxiosError, type AxiosResponse } from 'axios';
 import { EnvelopeDecryptError } from '@infrastructure/crypto/envelope-decrypt-error';
 import { mapAxiosError } from '@infrastructure/network/errors/map-axios-error';
-import { FailureCode } from '@core/failure';
+import { FailureCodes } from '@shared-kernel/core';
 
 /**
  * React Native passes only axios's code and "Network Error" up from the native
@@ -14,7 +14,7 @@ describe('mapAxiosError — a request that got no response', () => {
 
     const failure = mapAxiosError(error);
 
-    expect(failure.code).toBe(FailureCode.Network);
+    expect(failure.code).toBe(FailureCodes.network);
     expect(failure.message).toBe('ERR_NETWORK: Network Error');
   });
 });
@@ -23,23 +23,23 @@ describe('mapAxiosError — every other way a request ends', () => {
   it('reports a bad envelope as a validation failure', () => {
     const failure = mapAxiosError(new EnvelopeDecryptError('wrong key'));
 
-    expect(failure.code).toBe(FailureCode.Validation);
+    expect(failure.code).toBe(FailureCodes.validation);
     expect(failure.message).toContain('wrong key');
   });
 
   it('reports a thing that is not an axios error as unknown', () => {
-    expect(mapAxiosError('boom').code).toBe(FailureCode.Unknown);
-    expect(mapAxiosError(undefined).code).toBe(FailureCode.Unknown);
+    expect(mapAxiosError('boom').code).toBe(FailureCodes.unexpected);
+    expect(mapAxiosError(undefined).code).toBe(FailureCodes.unexpected);
   });
 
   it.each(['ECONNABORTED', 'ETIMEDOUT'])('reports %s as a timeout', (code) => {
-    expect(mapAxiosError(new AxiosError('slow', code)).code).toBe(FailureCode.Timeout);
+    expect(mapAxiosError(new AxiosError('slow', code)).code).toBe(FailureCodes.timeout);
   });
 
   it('maps a response status through the server error body', () => {
     const response = { status: 404, data: { error: { code: 'not_found', message: 'gone' } } } as AxiosResponse;
 
-    expect(mapAxiosError(new AxiosError('x', 'ERR_BAD_REQUEST', undefined, {}, response)).code).toBe(FailureCode.NotFound);
+    expect(mapAxiosError(new AxiosError('x', 'ERR_BAD_REQUEST', undefined, {}, response)).code).toBe(FailureCodes.notFound);
   });
 
   it('reports a request that failed before it was sent as unknown, keeping the cause', () => {
@@ -47,7 +47,7 @@ describe('mapAxiosError — every other way a request ends', () => {
 
     const failure = mapAxiosError(error);
 
-    expect(failure.code).toBe(FailureCode.Unknown);
+    expect(failure.code).toBe(FailureCodes.unexpected);
     expect(failure.message).toBe('bad config');
   });
 });

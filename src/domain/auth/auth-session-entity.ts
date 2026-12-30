@@ -1,11 +1,8 @@
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, isBlank, ok, type Result } from '@shared-kernel/core';
 import type { AuthSessionEntityProps } from '@domain/auth/auth-session-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
 import { type UserEntity } from '@domain/auth/user-entity';
-import { isBlank } from '@core/guards/type-guards';
 
 
 /**
@@ -13,7 +10,7 @@ import { isBlank } from '@core/guards/type-guards';
  * access token, its expiry, and the associated `UserEntity`. Validates that `id`,
  * `accessToken`, and `expiresAt` are well-formed before construction.
  */
-export class AuthSessionEntity extends BaseEntity<AuthSessionEntityProps> {
+export class AuthSessionEntity extends Entity<AuthSessionEntityProps> {
   private constructor(props: AuthSessionEntityProps) {
     super(props);
   }

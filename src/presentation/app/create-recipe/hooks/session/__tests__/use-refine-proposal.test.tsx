@@ -14,8 +14,8 @@
 import { useState } from 'react';
 import { act } from 'react-test-renderer';
 import type { StoreApi } from 'zustand/vanilla';
+import { fail, ok } from '@shared-kernel/core';
 import { UnknownFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { ChatRole } from '@domain/drafts/chat-role';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';

@@ -23,7 +23,7 @@ export const timersBarStore = createStore<TimersBarStore>((set, get) => ({
   hydrate: async () => {
     let stored: string | null = null;
     try {
-      const read = await getKeyValueStore().getItem(TIMERS_BAR_COLLAPSED_STORAGE_KEY);
+      const read = await getKeyValueStore().read(TIMERS_BAR_COLLAPSED_STORAGE_KEY);
       stored = read.ok ? read.value : null;
     } catch {
       return;
@@ -38,8 +38,8 @@ export const timersBarStore = createStore<TimersBarStore>((set, get) => ({
     try {
       const store = getKeyValueStore();
       await (isCollapsed
-        ? store.setItem(TIMERS_BAR_COLLAPSED_STORAGE_KEY, COLLAPSED)
-        : store.removeItem(TIMERS_BAR_COLLAPSED_STORAGE_KEY));
+        ? store.write(TIMERS_BAR_COLLAPSED_STORAGE_KEY, COLLAPSED)
+        : store.remove(TIMERS_BAR_COLLAPSED_STORAGE_KEY));
     } catch {
       // Best-effort persistence: the bar is already collapsed on screen.
     }

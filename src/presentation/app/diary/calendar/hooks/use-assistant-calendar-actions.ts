@@ -4,7 +4,7 @@ import type { AssistantActionResultType } from '@domain/assistant/actions/assist
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { CalendarMonth } from '@domain/diary/calendar/calendar-month';
 import type { DiaryMonth } from '@domain/diary/month/diary-month';
-import { CharConstants } from '@core/constants';
+import { Chars } from '@shared-kernel/core';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
 import { useAssistantScreenContent } from '@presentation/base/hooks/assistant/use-assistant-screen-content';
@@ -41,7 +41,7 @@ export const useAssistantCalendarActions = ({ month, diaryMonth, selected, today
     AssistantAction.SelectDate,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const date = resolveDiaryDate(arg ?? CharConstants.empty, CalendarDate.today());
+        const date = resolveDiaryDate(arg ?? Chars.empty, CalendarDate.today());
         if (!date.ok) return { ok: false, error: date.error };
         void diaryStore.getState().selectDate(date.value);
         showMonth(CalendarMonth.of(date.value));

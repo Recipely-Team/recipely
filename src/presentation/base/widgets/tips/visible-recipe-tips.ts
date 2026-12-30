@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /** The most tips one recipe shows; the AI writes two to five. */
 const MAX_VISIBLE_TIPS = 5;
@@ -12,4 +12,4 @@ const MAX_VISIBLE_TIPS = 5;
  * - **An empty result means no section at all** — no heading, no card.
  */
 export const visibleRecipeTips = (tips: readonly string[]): readonly string[] =>
-  tips.filter((tip) => tip.trim().length > ValueConstants.zero).slice(ValueConstants.zero, MAX_VISIBLE_TIPS);
+  tips.filter((tip) => tip.trim().length > Numbers.zero).slice(Numbers.zero, MAX_VISIBLE_TIPS);

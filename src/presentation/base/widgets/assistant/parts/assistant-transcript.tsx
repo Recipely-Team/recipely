@@ -9,7 +9,7 @@ import { radii, spacing } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { ListConstants } from '@presentation/base/constants';
 
 export interface AssistantTranscriptProps {
@@ -40,7 +40,7 @@ export const AssistantTranscript = ({ lines }: AssistantTranscriptProps): React.
     list.current?.scrollToEnd({ animated: true });
   }, []);
 
-  if (lines.length === ValueConstants.zero) {
+  if (lines.length === Numbers.zero) {
     return (
       <View style={styles.emptyRow}>
         <View style={[styles.empty, shadows.md, { backgroundColor: colors.cardBackground }]}>
@@ -76,7 +76,7 @@ export const AssistantTranscript = ({ lines }: AssistantTranscriptProps): React.
 
 const styles = StyleSheet.create({
   // flexGrow 0, or the list fills the overlay and swallows taps meant for the screen.
-  list: { flexGrow: ValueConstants.zero },
+  list: { flexGrow: Numbers.zero },
   content: { gap: spacing.sm, paddingVertical: spacing.sm },
   emptyRow: { alignItems: 'center' },
   // Own background: it floats over arbitrary content.

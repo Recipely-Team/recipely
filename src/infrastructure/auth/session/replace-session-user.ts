@@ -1,7 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, ok, type Result } from '@shared-kernel/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
-import { type Failure, UnauthorizedFailure } from '@core/failure';
+import { UnauthorizedFailure } from '@core/failure';
 import type { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import type { UserEntity } from '@domain/auth/user-entity';
 import type { SecureTokenStorage } from '@infrastructure/storage/secure-token-storage';

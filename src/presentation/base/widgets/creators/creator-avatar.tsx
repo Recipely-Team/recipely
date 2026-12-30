@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { borderWidths, spacing } from '@presentation/base/theme';
 import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
 import { CreatorPlatformMark } from '@presentation/base/widgets/creators/creator-platform-mark';
@@ -36,9 +36,9 @@ export const CreatorAvatar = ({ name, photoUrl, platforms, size, markSize, groun
   const t = useTranslations();
   const [primary] = platforms;
   // Pulls the second seal over the primary until their centres are `shift` apart.
-  const overlap = Math.round(markSize * creatorMarkGeometry.overlapShare) - markSize - borderWidths.medium * ValueConstants.two;
+  const overlap = Math.round(markSize * creatorMarkGeometry.overlapShare) - markSize - borderWidths.medium * Numbers.two;
   const label =
-    platforms.length > ValueConstants.one || primary === undefined
+    platforms.length > Numbers.one || primary === undefined
       ? t.creators.verifiedOnBoth
       : t.creators.verifiedOn.replace('{platform}', creatorPlatformName(t, primary));
 
@@ -49,7 +49,7 @@ export const CreatorAvatar = ({ name, photoUrl, platforms, size, markSize, groun
         <View accessible accessibilityRole="image" accessibilityLabel={label} style={styles.marks}>
           {/* Drawn back to front: the second account first, so the primary paints over it. */}
           {[...platforms].reverse().map((platform, index, all) => (
-            <View key={platform} style={index === all.length - ValueConstants.one ? null : { marginEnd: overlap }}>
+            <View key={platform} style={index === all.length - Numbers.one ? null : { marginEnd: overlap }}>
               <CreatorPlatformMark platform={platform} size={markSize} haloColor={groundColor} />
             </View>
           ))}
@@ -65,6 +65,6 @@ const styles = StyleSheet.create({
     end: MARK_OFFSET,
     bottom: MARK_OFFSET,
     flexDirection: 'row',
-    zIndex: ValueConstants.one,
+    zIndex: Numbers.one,
   },
 });

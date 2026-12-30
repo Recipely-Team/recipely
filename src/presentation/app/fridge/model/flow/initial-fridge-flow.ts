@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from '@shared-kernel/core';
 import type { FridgeFlowState } from '@presentation/app/fridge/model/flow/fridge-flow-state';
 import { FridgeStep } from '@presentation/app/fridge/model/flow/fridge-step';
 import { IngredientSource } from '@presentation/app/fridge/model/flow/ingredient-source';
@@ -7,10 +7,10 @@ import { DEFAULT_FRIDGE_FILTERS } from '@presentation/app/fridge/model/filters/d
 /** A fresh flow: no photos, no chips, default filters, on the capture step. */
 export const initialFridgeFlow = (): FridgeFlowState => ({
   photos: [],
-  note: CharConstants.empty,
+  note: Chars.empty,
   chips: [],
   source: IngredientSource.Scan,
   filters: DEFAULT_FRIDGE_FILTERS,
-  nextKey: ValueConstants.zero,
+  nextKey: Numbers.zero,
   view: { step: FridgeStep.Capture, failure: null },
 });

@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from '@shared-kernel/core';
 import type { ShoppingAddResult } from '@domain/shopping/items/shopping-add-result';
 import type { ShoppingRecipeRef } from '@domain/shopping/recipe/shopping-recipe-ref';
 import { shoppingDraftsFromRecipe } from '@domain/shopping/recipe/shopping-drafts-from-recipe';

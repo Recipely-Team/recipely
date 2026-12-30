@@ -1,8 +1,6 @@
 import { configureRecipeDetailStore } from '@application/recipes/detail/recipe-detail-store';
 import { StoreStatus } from '@application/store/store-status';
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { RecipeDetail } from '@domain/recipes/recipe-detail';
 import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repository-interface';
 import type { AddRecipePhotoUseCase } from '@application/recipes/photos/add-recipe-photo-use-case';

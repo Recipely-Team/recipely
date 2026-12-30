@@ -3,7 +3,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { CountBadgeTone } from '@presentation/base/widgets/text/count-badge-tone';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, decorSizes, borderWidths, maxFontScales } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 import { countBadgeLabel } from '@presentation/base/widgets/text/count-badge-label';
 
 /**
@@ -52,7 +52,7 @@ export const CountBadge = ({
   style,
 }: CountBadgeProps): React.JSX.Element | null => {
   const colors = useTheme().colors;
-  if (count <= ValueConstants.zero) return null;
+  if (count <= Numbers.zero) return null;
 
   const isAlert = tone === CountBadgeTone.Alert;
   const isToDo = tone === CountBadgeTone.ToDo;
@@ -67,7 +67,7 @@ export const CountBadge = ({
           backgroundColor: fill,
           borderColor: colors.background,
           // Alert and to-do badges sit on a button's corner and need the cut-out ring.
-          borderWidth: isAlert || isToDo ? borderWidths.medium : ValueConstants.zero,
+          borderWidth: isAlert || isToDo ? borderWidths.medium : Numbers.zero,
         },
         style,
       ]}
@@ -75,7 +75,7 @@ export const CountBadge = ({
       <ThemedText
         style={[styles.badgeText, { color: ink }]}
         maxFontSizeMultiplier={maxFontScales.badge}
-        numberOfLines={ValueConstants.one}
+        numberOfLines={Numbers.one}
       >
         {countBadgeLabel(count, tone)}
       </ThemedText>

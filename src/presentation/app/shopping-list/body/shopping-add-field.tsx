@@ -2,8 +2,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { isBlank } from '@core/guards/type-guards';
-import { ValueConstants } from '@core/constants';
+import { isBlank, Numbers } from '@shared-kernel/core';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontSizes, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
@@ -60,7 +59,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
   },
-  input: { flex: ValueConstants.one, fontSize: fontSizes.body, paddingVertical: spacing.sm },
+  input: { flex: Numbers.one, fontSize: fontSizes.body, paddingVertical: spacing.sm },
   add: {
     width: controlSizes.iconBtn,
     height: controlSizes.iconBtn,

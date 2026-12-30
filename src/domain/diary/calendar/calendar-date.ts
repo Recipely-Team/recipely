@@ -1,19 +1,16 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { Chars, fail, Numbers, ok, type Result, TimeUnits, ValueObject } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { CharConstants, TimeConstants, ValueConstants } from '@core/constants';
-import { BaseValueObject } from '@core/value-object/base-value-object';
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const YEAR_WIDTH = 4;
 const PART_WIDTH = 2;
-const PAD = CharConstants.zeroDigit;
+const PAD = Chars.zeroDigit;
 const DAYS_PER_WEEK = 7;
 /** `getUTCDay()` counts from Sunday; the diary's week starts on Monday. */
 const SUNDAY_TO_MONDAY_SHIFT = 6;
 const MS_PER_DAY =
-  TimeConstants.hoursPerDay * TimeConstants.minutesPerHour * TimeConstants.secondsPerMinute * TimeConstants.millisecondsPerSecond;
+  TimeUnits.hoursPerDay * TimeUnits.minutesPerHour * TimeUnits.secondsPerMinute * TimeUnits.millisecondsPerSecond;
 
 const pad = (n: number, width: number): string => String(n).padStart(width, PAD);
 
@@ -21,9 +18,9 @@ const format = (utcMs: number): string => {
   const d = new Date(utcMs);
   return [
     pad(d.getUTCFullYear(), YEAR_WIDTH),
-    pad(d.getUTCMonth() + ValueConstants.one, PART_WIDTH),
+    pad(d.getUTCMonth() + Numbers.one, PART_WIDTH),
     pad(d.getUTCDate(), PART_WIDTH),
-  ].join(CharConstants.dash);
+  ].join(Chars.dash);
 };
 
 /**
@@ -38,14 +35,14 @@ const format = (utcMs: number): string => {
  * - **Weeks start on Monday** (design spec §4); `weekday` is 0 = Monday.
  * - **String order is date order**, which is what `compare` relies on.
  */
-export class CalendarDate extends BaseValueObject<string> {
+export class CalendarDate extends ValueObject<string> {
   private constructor(private readonly utcMs: number) {
     super(format(utcMs));
   }
 
   static create(raw: string): Result<CalendarDate, ValidationFailure> {
     const match = ISO_DATE.exec(raw);
-    const date = match === null ? null : CalendarDate.of(Number(match[ValueConstants.one]), Number(match[ValueConstants.two]), Number(match[ValueConstants.three]));
+    const date = match === null ? null : CalendarDate.of(Number(match[Numbers.one]), Number(match[Numbers.two]), Number(match[Numbers.three]));
     if (date === null || date.value !== raw) {
       return fail(new ValidationFailure(DiagnosticMessage.diary.dateInvalid(raw), 'date'));
     }
@@ -54,11 +51,11 @@ export class CalendarDate extends BaseValueObject<string> {
 
   /** Month is 1-based. Out-of-range parts roll over (`of(2026, 13, 1)` is 2027-01-01). */
   static of(year: number, month: number, day: number): CalendarDate {
-    return new CalendarDate(Date.UTC(year, month - ValueConstants.one, day));
+    return new CalendarDate(Date.UTC(year, month - Numbers.one, day));
   }
 
   static fromLocalDate(date: Date): CalendarDate {
-    return CalendarDate.of(date.getFullYear(), date.getMonth() + ValueConstants.one, date.getDate());
+    return CalendarDate.of(date.getFullYear(), date.getMonth() + Numbers.one, date.getDate());
   }
 
   static today(now: Date = new Date()): CalendarDate {
@@ -71,7 +68,7 @@ export class CalendarDate extends BaseValueObject<string> {
 
   /** 1-based. */
   get month(): number {
-    return new Date(this.utcMs).getUTCMonth() + ValueConstants.one;
+    return new Date(this.utcMs).getUTCMonth() + Numbers.one;
   }
 
   get day(): number {
@@ -117,6 +114,6 @@ export class CalendarDate extends BaseValueObject<string> {
 
   /** Local midnight of this day — for `Intl` formatting, never for arithmetic. */
   toLocalDate(): Date {
-    return new Date(this.year, this.month - ValueConstants.one, this.day);
+    return new Date(this.year, this.month - Numbers.one, this.day);
   }
 }

@@ -1,5 +1,4 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Mapper, ok } from '@shared-kernel/core';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { MealSlot, type MealSlotType } from '@domain/diary/meal-slot';

@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * A count as a profile header prints it: "12,4 B" in Turkish, "12.4K" in
@@ -7,7 +7,7 @@ import { ValueConstants } from '@core/constants';
  */
 export const formatCompactCount = (value: number, locale: string): string => {
   try {
-    return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: ValueConstants.one }).format(value);
+    return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: Numbers.one }).format(value);
   } catch {
     return value.toLocaleString(locale);
   }

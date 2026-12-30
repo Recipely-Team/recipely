@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { KeyboardKey } from '@presentation/base/constants';
 import { isWeb } from '@infrastructure/constants/platform';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 /**
  * ← and → step the recipe's photo viewer while it has keyboard focus.
@@ -15,10 +15,10 @@ export const usePhotoArrowKeys = (isEnabled: boolean, onStep: (delta: number) =>
     const onKeyDown = (event: KeyboardEvent): void => {
       if (event.key === KeyboardKey.arrowLeft) {
         event.preventDefault();
-        onStep(-ValueConstants.one);
+        onStep(-Numbers.one);
       } else if (event.key === KeyboardKey.arrowRight) {
         event.preventDefault();
-        onStep(ValueConstants.one);
+        onStep(Numbers.one);
       }
     };
     document.addEventListener('keydown', onKeyDown);

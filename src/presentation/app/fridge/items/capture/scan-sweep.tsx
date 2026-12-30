@@ -4,7 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { colorAlphas, durations } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface ScanSweepProps {
   /** The tile's height; the band travels from above it to below it. */
@@ -22,11 +22,11 @@ export const ScanSweep = ({ height }: ScanSweepProps): React.JSX.Element => {
   const colors = useTheme().colors;
   const shouldReduceMotion = useReducedMotion();
   const band = height * BAND_SHARE;
-  const progress = useSharedValue(ValueConstants.zero);
+  const progress = useSharedValue(Numbers.zero);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
-    progress.set(withRepeat(withTiming(ValueConstants.one, { duration: durations.pulse, easing: Easing.linear }), ValueConstants.minusOne));
+    progress.set(withRepeat(withTiming(Numbers.one, { duration: durations.pulse, easing: Easing.linear }), Numbers.minusOne));
     return () => cancelAnimation(progress);
   }, [progress, shouldReduceMotion]);
 
@@ -45,8 +45,8 @@ export const ScanSweep = ({ height }: ScanSweepProps): React.JSX.Element => {
 const styles = StyleSheet.create({
   band: {
     position: 'absolute',
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
-    top: ValueConstants.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
+    top: Numbers.zero,
   },
 });

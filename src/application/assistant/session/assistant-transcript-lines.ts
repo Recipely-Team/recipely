@@ -4,8 +4,7 @@ import { ApiLiveTool } from '@application/assistant/session/live-tool-contract';
 import type { AssistantTranscriptLineType } from '@application/assistant/session/assistant-transcript-line';
 import { AssistantTranscriptLineKind } from '@application/assistant/session/assistant-transcript-line-kind';
 import { isAssistantAction } from '@domain/assistant/actions/is-assistant-action';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isString } from '@core/guards/type-guards';
+import { Chars, isString, Numbers } from '@shared-kernel/core';
 
 /** Longer than a phrase is not a chip: it wraps, and the transcript stops being scannable. */
 const MAX_DETAIL_CHARS = 40;
@@ -16,7 +15,7 @@ const STRUCTURED_DETAIL = /[{}[\]<>]/;
 export function actionDetail(arg: unknown, response: Readonly<Record<string, unknown>> | undefined): string | undefined {
   const title = response?.['title'];
   const candidate = isString(title) ? title : isString(arg) ? arg : undefined;
-  if (candidate === undefined || candidate === CharConstants.empty) return undefined;
+  if (candidate === undefined || candidate === Chars.empty) return undefined;
   if (candidate.length > MAX_DETAIL_CHARS || STRUCTURED_DETAIL.test(candidate)) return undefined;
   return candidate;
 }
@@ -60,18 +59,18 @@ export function toTranscriptLines(
   const lines: AssistantTranscriptLineType[] = [];
   let next = 0;
   const flushExtras = (upTo: number): void => {
-    while (next < extras.length && (extras[next]?.after ?? ValueConstants.zero) <= upTo) {
+    while (next < extras.length && (extras[next]?.after ?? Numbers.zero) <= upTo) {
       const extra = extras[next];
       if (extra !== undefined) lines.push(extra.line);
-      next += ValueConstants.one;
+      next += Numbers.one;
     }
   };
 
-  flushExtras(ValueConstants.zero);
+  flushExtras(Numbers.zero);
   entries.forEach((entry, index) => {
     const line = toLine(entry);
     if (line !== null) lines.push(line);
-    flushExtras(index + ValueConstants.one);
+    flushExtras(index + Numbers.one);
   });
   flushExtras(Number.POSITIVE_INFINITY);
   return lines;

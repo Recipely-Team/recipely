@@ -8,7 +8,7 @@ import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/us
 import type { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 import { spacing, radii, fontWeights, iconSizes, borderWidths, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from '@shared-kernel/core';
 
 export interface FormBannerProps {
   message: string;
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   message: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontWeight: fontWeights.semibold,
   },
   dismiss: {

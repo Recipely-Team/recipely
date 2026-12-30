@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from '@shared-kernel/core';
 import { NetworkFailure } from '@core/failure';
 import { configureFavoritesStore } from '@application/favorites/favorites-store';
 import type { AddFavoriteUseCase } from '@application/favorites/add-favorite-use-case';
@@ -83,7 +83,7 @@ describe('favoritesStore when the request throws', () => {
 
     const failure = await s.store.getState().addFavorite('r1');
 
-    expect(failure).toMatchObject({ code: 'unknown', message });
+    expect(failure).toMatchObject({ kind: 'unexpected', message });
     expect(s.addLocal).not.toHaveBeenCalled();
   });
 });
