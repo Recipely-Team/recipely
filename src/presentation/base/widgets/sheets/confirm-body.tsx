@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, lineHeightFor, controlSizes, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface ConfirmBodyProps {
   message: string;
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   button: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: controlSizes.button,
     borderRadius: radii.lg,
     alignItems: 'center',

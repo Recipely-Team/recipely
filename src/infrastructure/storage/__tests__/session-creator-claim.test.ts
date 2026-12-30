@@ -16,12 +16,12 @@ const mockStore = new Map<string, string>();
 
 jest.mock('@infrastructure/storage/secure-kv-store', () => ({
   secureKvStore: {
-    getItem: (key: string) => Promise.resolve({ ok: true, value: mockStore.get(key) ?? null }),
-    setItem: (key: string, value: string) => {
+    read: (key: string) => Promise.resolve({ ok: true, value: mockStore.get(key) ?? null }),
+    write: (key: string, value: string) => {
       mockStore.set(key, value);
       return Promise.resolve({ ok: true, value: undefined });
     },
-    removeItem: (key: string) => {
+    remove: (key: string) => {
       mockStore.delete(key);
       return Promise.resolve({ ok: true, value: undefined });
     },

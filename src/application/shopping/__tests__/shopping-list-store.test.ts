@@ -1,8 +1,7 @@
-import { ConflictFailure, type Failure, NetworkFailure, ValidationFailure } from '@core/failure';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { ConflictFailure, NetworkFailure, ValidationFailure } from '@core/failure';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { ShoppingAddResult } from '@domain/shopping/items/shopping-add-result';
-import { fail, ok } from '@core/result/result-helpers';
 import { StoreStatus } from '@application/store/store-status';
 import { loadedItems } from '@application/store/paging/loaded-items';
 import { fakeShoppingRepository, shoppingItemOf, shoppingStoreOf } from '@application/shopping/__fixtures__/shopping-fixtures';

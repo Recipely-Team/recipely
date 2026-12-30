@@ -1,13 +1,4 @@
-import {
-  ConflictFailure,
-  ForbiddenFailure,
-  NotFoundFailure,
-  RateLimitFailure,
-  ServerFailure,
-  UnauthorizedFailure,
-  UnknownFailure,
-  ValidationFailure,
-} from '@core/failure';
+import { ConflictFailure, ForbiddenFailure, NotFoundFailure, RateLimitFailure, ServerFailure, UnauthorizedFailure, UnknownFailure, ValidationFailure } from '@core/failure';
 import { failureFromResponse } from '@infrastructure/network/errors/failure-from-response';
 
 const withCode = (code: string, message = 'msg', field?: string): unknown => ({

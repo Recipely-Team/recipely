@@ -1,5 +1,5 @@
 import Head from 'expo-router/head';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { SiteMetadata } from '@presentation/base/constants/site-metadata';
 import type { PageTitleProps } from '@presentation/base/widgets/head/page-title-props';
 
@@ -31,10 +31,10 @@ import type { PageTitleProps } from '@presentation/base/widgets/head/page-title-
  *   nothing to call itself, and `" · Recipely"` is worse than the site's own
  *   name — so a blank falls back rather than being decorated.
  */
-export const PageTitle = ({ subject = CharConstants.empty }: PageTitleProps): React.JSX.Element => {
+export const PageTitle = ({ subject = Chars.empty }: PageTitleProps): React.JSX.Element => {
   const trimmed = subject.trim();
   const title =
-    trimmed === CharConstants.empty
+    trimmed === Chars.empty
       ? SiteMetadata.title
       : `${trimmed}${SiteMetadata.titleSuffix}`;
 

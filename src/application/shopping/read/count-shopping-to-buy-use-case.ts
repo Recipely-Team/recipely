@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { ShoppingListRepositoryInterface } from '@domain/shopping/shopping-list-repository-interface';
 
 /** How many shopping-list lines are still to buy — the number on the cart badge. */

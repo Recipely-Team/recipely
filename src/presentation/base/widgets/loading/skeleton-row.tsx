@@ -2,7 +2,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { SkeletonText, type SkeletonTextProps } from '@presentation/base/widgets/loading/skeleton-text';
 import { radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface SkeletonRowProps {
   /** The round avatar or icon at the start, by its real size; none when absent. */
@@ -31,5 +31,5 @@ export const SkeletonRow = ({ leading, lines, style }: SkeletonRowProps): React.
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  lines: { flex: ValueConstants.one, gap: spacing.xxs },
+  lines: { flex: Numbers.one, gap: spacing.xxs },
 });

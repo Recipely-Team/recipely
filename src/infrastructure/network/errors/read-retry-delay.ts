@@ -1,5 +1,5 @@
-import { type Failure, TimeoutFailure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers } from 'shared-kernel';
+import { TimeoutFailure } from '@core/failure';
 import {
   READ_RETRIES,
   READ_RETRY_BASE_MS,
@@ -28,6 +28,6 @@ export const readRetryDelayMs = (failure: Failure, attempt: number, random: () =
   if (!isRetryableReadFailure(failure)) return null;
   const limit = failure instanceof TimeoutFailure ? READ_TIMEOUT_RETRIES : READ_RETRIES;
   if (attempt >= limit) return null;
-  const half = Math.min(READ_RETRY_CAP_MS, READ_RETRY_BASE_MS * ValueConstants.two ** attempt) / ValueConstants.two;
+  const half = Math.min(READ_RETRY_CAP_MS, READ_RETRY_BASE_MS * Numbers.two ** attempt) / Numbers.two;
   return half + random() * half;
 };

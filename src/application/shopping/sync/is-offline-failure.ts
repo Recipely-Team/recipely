@@ -1,4 +1,4 @@
-import { type Failure, FailureCode } from '@core/failure';
+import { type Failure, FailureCodes } from 'shared-kernel';
 
 /**
  * The API was never reached — the request timed out or the connection dropped — so the change
@@ -6,4 +6,4 @@ import { type Failure, FailureCode } from '@core/failure';
  * 5xx) is its decision, not a reason to queue.
  */
 export const isOfflineFailure = (failure: Failure): boolean =>
-  failure.code === FailureCode.Network || failure.code === FailureCode.Timeout;
+  failure.code === FailureCodes.network || failure.code === FailureCodes.timeout;

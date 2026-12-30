@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type RefObject } from 'react';
 import { useStore } from 'zustand';
-import { isString } from '@core/guards/type-guards';
+import { Chars, isString, Numbers } from 'shared-kernel';
 import { StoreStatus } from '@application/store/store-status';
 import type { ScrollViewInstance } from 'react-native';
 import { type Href, useLocalSearchParams, usePathname, useRouter } from 'expo-router';
@@ -21,7 +21,6 @@ import { useTranslations } from '@presentation/i18n';
 import type { Failure } from '@presentation/base/types';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import type { MediaItem } from '@domain/recipes/media/media-item';
-import { CharConstants, ValueConstants } from '@core/constants';
 import { RoutePaths } from '@presentation/base/constants';
 import { durations } from '@presentation/base/theme';
 import { useSignedInUser } from '@presentation/base/hooks/auth/use-signed-in-user';
@@ -30,7 +29,7 @@ import { useOfferCollections } from '@presentation/base/hooks/recipes/use-offer-
 /** No step ticked yet: one shared empty list, so the selector result stays stable. */
 const NO_STEPS_DONE: readonly boolean[] = [];
 const NO_MEDIA: readonly MediaItem[] = [];
-const NO_INGREDIENT_TICKS: { forCount: number; checked: readonly boolean[] } = { forCount: ValueConstants.zero, checked: NO_STEPS_DONE };
+const NO_INGREDIENT_TICKS: { forCount: number; checked: readonly boolean[] } = { forCount: Numbers.zero, checked: NO_STEPS_DONE };
 
 /**
  * Orchestrates the recipe-detail screen: resolves the recipe (local or network),
@@ -60,7 +59,7 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
   const goBackOrHome = useGoBackOrHome();
   const pathname = usePathname();
   const params = useLocalSearchParams<{ recipeId: string }>();
-  const recipeId = isString(params.recipeId) ? params.recipeId : CharConstants.empty;
+  const recipeId = isString(params.recipeId) ? params.recipeId : Chars.empty;
 
   const { recipeDetailStore, savedRecipesStore, recipeAuthoringStore, favoritesStore, commentsStore, likesStore, userProfileStore, stepProgressStore, dmArrivalStore } = useStores();
   useDmArrival(recipeId);
@@ -163,12 +162,12 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
   const isLocal = localRecipe !== undefined;
   const recipeState =
     localRecipe !== undefined
-      ? ({ status: StoreStatus.Loaded, recipe: localRecipe, likedByMe: false, fetchedAt: ValueConstants.zero })
+      ? ({ status: StoreStatus.Loaded, recipe: localRecipe, likedByMe: false, fetchedAt: Numbers.zero })
       : networkState;
 
   // The like and the private note belong to the reader, so a session restored after a page reload reads it again.
   useEffect(() => {
-    if (!isLocal && recipeId.length > ValueConstants.zero) void load(recipeId);
+    if (!isLocal && recipeId.length > Numbers.zero) void load(recipeId);
   }, [isLocal, recipeId, load, userId]);
 
   useEffect(() => {
@@ -187,12 +186,12 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
     }
   }, [syncLikeCount, isSyncLikedByMe, syncFetchedAt, recipeId, likesStore]);
 
-  const ingredientCount = recipeState?.status === StoreStatus.Loaded ? recipeState.recipe.ingredients.length : ValueConstants.zero;
+  const ingredientCount = recipeState?.status === StoreStatus.Loaded ? recipeState.recipe.ingredients.length : Numbers.zero;
 
   const checkedIngredients = ingredientTicks.forCount === ingredientCount ? ingredientTicks.checked : NO_STEPS_DONE;
 
   const onRetry = (): void => {
-    if (recipeId.length > ValueConstants.zero) {
+    if (recipeId.length > Numbers.zero) {
       void load(recipeId);
     }
   };
@@ -220,10 +219,10 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
   const canShare = recipe?.isShareable ?? false;
   // heroPhotos() builds a new array on every call; one per recipe keeps the photo viewer memoised.
   const media: readonly MediaItem[] = useMemo(() => recipe?.heroPhotos() ?? NO_MEDIA, [recipe]);
-  const firstImageUrl = media[ValueConstants.zero]?.url ?? CharConstants.empty;
-  const cuisineName = recipe !== null ? cuisineLabel(recipe.cuisine).name : CharConstants.empty;
+  const firstImageUrl = media[Numbers.zero]?.url ?? Chars.empty;
+  const cuisineName = recipe !== null ? cuisineLabel(recipe.cuisine).name : Chars.empty;
   const isLiked = likeState?.likedByMe ?? (current.status === StoreStatus.Loaded && current.likedByMe);
-  const likeCount = likeState?.likeCount ?? recipe?.likeCount ?? ValueConstants.zero;
+  const likeCount = likeState?.likeCount ?? recipe?.likeCount ?? Numbers.zero;
 
   // Ask the calculator once more before calling nutrition absent.
   const isNutritionCalculating = useNutritionRecheck(

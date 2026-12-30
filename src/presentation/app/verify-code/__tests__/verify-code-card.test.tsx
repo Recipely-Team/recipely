@@ -3,8 +3,8 @@
  * failures shown as a banner instead of a thrown error.
  */
 import { act } from 'react-test-renderer';
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure, UnauthorizedFailure } from '@core/failure';
-import { ok, fail } from '@core/result/result-helpers';
 import { isLabelDisabled, pressByLabel, renderComponent, textContent, typeIntoLabel } from '@presentation/base/test-support/render-component';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import { VerifyCodeCard } from '@presentation/app/verify-code/body/verify-code-card';

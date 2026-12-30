@@ -1,8 +1,6 @@
-import type { Result } from '@core/result/result';
-import { fail } from '@core/result/result-helpers';
-import { ErrorMessageKey, ValidationFailure, type Failure } from '@core/failure';
+import { fail, type Failure, Numbers, type Result } from 'shared-kernel';
+import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
 import type { FridgeRepositoryInterface } from '@domain/fridge/fridge-repository-interface';
 import type { FridgeIngredient } from '@domain/fridge/scan/fridge-ingredient';
@@ -23,7 +21,7 @@ export class ScanFridgeUseCase {
   constructor(private readonly repo: FridgeRepositoryInterface) {}
 
   execute(input: FridgeScanInput): Promise<Result<readonly FridgeIngredient[], Failure>> {
-    if (input.photos.length === ValueConstants.zero) {
+    if (input.photos.length === Numbers.zero) {
       return Promise.resolve(fail(new ValidationFailure(DiagnosticMessage.fridge.noPhotos, 'photos', ErrorMessageKey.fridgeNoPhotos)));
     }
     if (input.photos.length > FridgeLimits.photosMax) {

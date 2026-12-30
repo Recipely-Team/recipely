@@ -12,7 +12,7 @@ import { TimerTimeConstants } from '@presentation/base/timers/timer-time-constan
 import { useTimerTick } from '@presentation/base/hooks/timers/use-timer-tick';
 import type { UseRecipeTimerParams } from '@presentation/base/hooks/timers/use-recipe-timer-params';
 import type { RecipeTimerState } from '@presentation/base/hooks/timers/recipe-timer-state';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * Drives a single persistent recipe timer: subscribes to the shared timer
@@ -38,8 +38,8 @@ export const useRecipeTimer = ({
 
   const isActive = entry !== undefined;
   const isPaused = entry?.isPaused ?? false;
-  const endTimeMs = entry?.endTimeMs ?? ValueConstants.zero;
-  const remainingMsOnPause = entry?.remainingMsOnPause ?? ValueConstants.zero;
+  const endTimeMs = entry?.endTimeMs ?? Numbers.zero;
+  const remainingMsOnPause = entry?.remainingMsOnPause ?? Numbers.zero;
 
   const isRunning = isActive && !isPaused;
   // Reading the clock in render is intentional: an expired timer must render finished.
@@ -52,7 +52,7 @@ export const useRecipeTimer = ({
     : isPaused
       ? secondsFromMs(remainingMsOnPause)
       : hasExpired
-        ? ValueConstants.zero
+        ? Numbers.zero
         : remainingSecondsUntil(endTimeMs, nowMs);
 
   const start = useCallback(
@@ -66,7 +66,7 @@ export const useRecipeTimer = ({
   return {
     isActive,
     isPaused,
-    isDone: isActive && remainingSeconds === ValueConstants.zero,
+    isDone: isActive && remainingSeconds === Numbers.zero,
     remainingSeconds,
     start,
     stop,

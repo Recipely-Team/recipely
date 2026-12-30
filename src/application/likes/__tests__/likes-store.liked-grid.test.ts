@@ -14,10 +14,8 @@ import type { SetRecipeLikeUseCase } from '@application/likes/set-recipe-like-us
 import type { LoadLikedRecipesUseCase } from '@application/likes/load-liked-recipes-use-case';
 import type { StoreApi } from 'zustand/vanilla';
 import type { LikedRecipesStore } from '@application/recipes/liked/liked-recipes-store-contract';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 import { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';

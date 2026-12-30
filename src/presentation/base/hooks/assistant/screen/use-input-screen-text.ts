@@ -1,5 +1,4 @@
-import { isString } from '@core/guards/type-guards';
-import { CharConstants } from '@core/constants';
+import { Chars, isString } from 'shared-kernel';
 import { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { useScreenElement } from '@presentation/base/hooks/assistant/screen/use-screen-element';
 
@@ -30,6 +29,6 @@ interface InputScreenText {
  */
 export const useInputScreenText = ({ value, isHidden = false, isSecure = false }: InputScreenText): void => {
   useScreenElement(ScreenElementKind.Text, () => ({
-    label: isHidden || isSecure || !isString(value) ? CharConstants.empty : value,
+    label: isHidden || isSecure || !isString(value) ? Chars.empty : value,
   }));
 };

@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import type { MealParseInputType } from '@domain/diary/meal/meal-parse-input';
 import type { MealParseNoteType } from '@domain/diary/meal/meal-parse-note';
 import type { MealLogPhase } from '@presentation/base/widgets/diary/add-food/meal/state/meal-log-phase';

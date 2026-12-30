@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withDelay, withRepeat, with
 import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-reduce-motion';
 import { borderWidths, shadows } from '@presentation/base/theme';
@@ -18,12 +18,12 @@ const GRADIENT_END = { x: 1, y: 1 };
 /** One floating food chip; bobs up and back forever unless the device asks for less motion. */
 const FloatingChip = ({ spot, still }: { spot: ChipSpotType; still: boolean }): React.JSX.Element => {
   const colors = useTheme().colors;
-  const lift = useSharedValue(ValueConstants.zero);
+  const lift = useSharedValue(Numbers.zero);
   useEffect(() => {
     if (still) return;
     lift.set(withDelay(
       spot.delay,
-      withRepeat(withTiming(-M.bobDistance, { duration: M.bobMs / ValueConstants.two, easing: Easing.inOut(Easing.sin) }), -ValueConstants.one, true),
+      withRepeat(withTiming(-M.bobDistance, { duration: M.bobMs / Numbers.two, easing: Easing.inOut(Easing.sin) }), -Numbers.one, true),
     ));
   }, [lift, spot.delay, still]);
   const bob = useAnimatedStyle(() => ({ transform: [{ translateY: lift.get() }] }));
@@ -75,14 +75,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  outer: { width: M.haloOuter, height: M.haloOuter, borderRadius: M.haloOuter / ValueConstants.two },
-  inner: { width: M.haloInner, height: M.haloInner, borderRadius: M.haloInner / ValueConstants.two },
-  core: { width: M.core, height: M.core, borderRadius: M.core / ValueConstants.two },
+  outer: { width: M.haloOuter, height: M.haloOuter, borderRadius: M.haloOuter / Numbers.two },
+  inner: { width: M.haloInner, height: M.haloInner, borderRadius: M.haloInner / Numbers.two },
+  core: { width: M.core, height: M.core, borderRadius: M.core / Numbers.two },
   chip: {
     position: 'absolute',
     width: M.chip,
     height: M.chip,
-    borderRadius: M.chip / ValueConstants.two,
+    borderRadius: M.chip / Numbers.two,
     borderWidth: borderWidths.hairline,
     alignItems: 'center',
     justifyContent: 'center',

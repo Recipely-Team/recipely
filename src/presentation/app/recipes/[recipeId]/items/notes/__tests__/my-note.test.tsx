@@ -4,8 +4,8 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: (fa
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
+import { fail } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail } from '@core/result/result-helpers';
 import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repository';
 import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';
 import { recipeNoteStoreOf } from '@application/__fixtures__/recipe-note-store-of';

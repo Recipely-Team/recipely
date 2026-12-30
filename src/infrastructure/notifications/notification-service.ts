@@ -8,8 +8,7 @@ import {
   TIMER_COMPLETE,
   DISMISS_ALARM_ACTION,
 } from '@domain/notifications/timer-notification-keys';
-import { TimeConstants } from '@core/constants';
-import { isString } from '@core/guards/type-guards';
+import { isString, TimeUnits } from 'shared-kernel';
 import { TIMER_WARNING } from '@domain/timers/timer-warning-keys';
 import { ENGAGEMENT_REMINDER } from '@domain/notifications/reminders/reminder-notification-keys';
 import { replaceScheduledReminders } from '@infrastructure/notifications/replace-scheduled-reminders';
@@ -205,7 +204,7 @@ export class NotificationService implements NotificationServiceInterface {
   ): Promise<string | null> {
     const delaySeconds = Math.max(
       MIN_NOTIFICATION_DELAY_SECONDS,
-      Math.round((fireAtMs - Date.now()) / TimeConstants.millisecondsPerSecond),
+      Math.round((fireAtMs - Date.now()) / TimeUnits.millisecondsPerSecond),
     );
     try {
       return await Notifications.scheduleNotificationAsync({

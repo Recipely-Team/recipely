@@ -9,7 +9,7 @@ import { AddCookedPhotoTile } from '@presentation/app/recipes/[recipeId]/items/c
 import { CookedPhotoTile } from '@presentation/app/recipes/[recipeId]/items/cooked-photos/cooked-photo-tile';
 import { gridTileWidth } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/grid-tile-width';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface CookedPhotosGridProps {
   photos: readonly CookedPhotoEntity[];
@@ -25,12 +25,12 @@ export interface CookedPhotosGridProps {
 export const CookedPhotosGrid = (props: CookedPhotosGridProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const [rowWidth, setRowWidth] = useState(ValueConstants.zero);
+  const [rowWidth, setRowWidth] = useState(Numbers.zero);
   const tileWidth = gridTileWidth(rowWidth);
 
   return (
     <View onLayout={(event) => setRowWidth(event.nativeEvent.layout.width)} style={styles.root}>
-      {rowWidth > ValueConstants.zero ? (
+      {rowWidth > Numbers.zero ? (
         <View style={styles.grid}>
           <AddCookedPhotoTile width={tileWidth} onPress={props.onAdd} />
           {props.photos.map((photo, index) => (

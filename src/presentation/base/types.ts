@@ -1,1 +1,1 @@
-export type { Failure } from '@core/failure';
+export type { Failure } from 'shared-kernel';

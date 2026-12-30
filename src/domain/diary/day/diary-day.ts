@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { FoodLogEntryEntity } from '@domain/diary/food-log-entry-entity';
 import { MealSlot, type MealSlotType } from '@domain/diary/meal-slot';
@@ -33,7 +33,7 @@ export class DiaryDay {
   }
 
   static empty(date: CalendarDate, goals: NutritionGoals): DiaryDay {
-    return new DiaryDay({ date, entries: [], waterGlasses: ValueConstants.zero, goals });
+    return new DiaryDay({ date, entries: [], waterGlasses: Numbers.zero, goals });
   }
 
   get date(): CalendarDate {
@@ -49,7 +49,7 @@ export class DiaryDay {
   }
 
   get hasEntries(): boolean {
-    return this.props.entries.length > ValueConstants.zero;
+    return this.props.entries.length > Numbers.zero;
   }
 
   totals(): Nutrients {
@@ -62,14 +62,14 @@ export class DiaryDay {
   }
 
   get overCalories(): number {
-    return Math.max(ValueConstants.zero, -this.remainingCalories);
+    return Math.max(Numbers.zero, -this.remainingCalories);
   }
 
   /** Share of the calorie goal eaten, 0..1 for the ring; 0 when no goal is set (never NaN or Infinity). */
   get calorieProgress(): number {
     const goal = this.props.goals.calories;
-    if (goal <= ValueConstants.zero) return ValueConstants.zero;
-    return Math.min(ValueConstants.one, Math.max(ValueConstants.zero, this.totals().calories / goal));
+    if (goal <= Numbers.zero) return Numbers.zero;
+    return Math.min(Numbers.one, Math.max(Numbers.zero, this.totals().calories / goal));
   }
 
   get calorieStatus(): CalorieStatusType {
@@ -125,11 +125,11 @@ export class DiaryDay {
     if (this.props.entries.some((existing) => existing.id === entry.id)) return this;
     const rank = order.indexOf(entry.id);
     const before =
-      rank === ValueConstants.minusOne
-        ? ValueConstants.minusOne
+      rank === Numbers.minusOne
+        ? Numbers.minusOne
         : this.props.entries.findIndex((existing) => order.indexOf(existing.id) > rank);
     const entries = [...this.props.entries];
-    entries.splice(before === ValueConstants.minusOne ? entries.length : before, ValueConstants.zero, entry);
+    entries.splice(before === Numbers.minusOne ? entries.length : before, Numbers.zero, entry);
     return new DiaryDay({ ...this.props, entries });
   }
 

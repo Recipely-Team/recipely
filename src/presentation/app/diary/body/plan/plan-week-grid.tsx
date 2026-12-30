@@ -13,7 +13,7 @@ import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-n
 import { planMealLabel } from '@presentation/base/utils/meal-plan/plan-meal-label';
 import { borderWidths, fontSizes, fontWeights, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface PlanWeekGridProps {
   week: MealPlanWeek;
@@ -75,7 +75,7 @@ export const PlanWeekGrid = ({ week, today, goal, onAdd, onOpen, onStep, onOptio
                 <SizedText size={mealPlanSizes.gridDate} weight={fontWeights.heavy}>
                   {String(date.day)}
                 </SizedText>
-                <SizedText size={fontSizes.small} color={colors.textMuted} numberOfLines={ValueConstants.one}>
+                <SizedText size={fontSizes.small} color={colors.textMuted} numberOfLines={Numbers.one}>
                   {`${formatWholeNumber(planned, locale)} / ${formatWholeNumber(goal, locale)}`}
                 </SizedText>
                 <KcalBar planned={planned} goal={goal} height={mealPlanSizes.kcalBar} />
@@ -93,7 +93,7 @@ export const PlanWeekGrid = ({ week, today, goal, onAdd, onOpen, onStep, onOptio
             {days.map((date) => {
               const entries = week.entriesOn(date, meal);
               const canAdd = week.canPlanOn(date, today) && !week.isDayFull(date);
-              const isEmpty = entries.length === ValueConstants.zero;
+              const isEmpty = entries.length === Numbers.zero;
               return (
                 <View key={date.value} style={[styles.cell, { backgroundColor: colors.surface, opacity: week.canPlanOn(date, today) ? opacities.full : opacities.disabledFaint }]}>
                   {entries.map((entry) => (
@@ -132,12 +132,12 @@ export const PlanWeekGrid = ({ week, today, goal, onAdd, onOpen, onStep, onOptio
 };
 
 const styles = StyleSheet.create({
-  scroll: { flexGrow: ValueConstants.one },
-  grid: { flex: ValueConstants.one, minWidth: mealPlanSizes.gridMinWidth, gap: mealPlanSizes.gridGap },
+  scroll: { flexGrow: Numbers.one },
+  grid: { flex: Numbers.one, minWidth: mealPlanSizes.gridMinWidth, gap: mealPlanSizes.gridGap },
   row: { flexDirection: 'row', gap: mealPlanSizes.gridGap },
   headColumn: { width: mealPlanSizes.gridHeadColumn, justifyContent: 'center' },
   dayHead: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minWidth: mealPlanSizes.gridColumnMin,
     borderRadius: radii.lg,
     paddingTop: spacing.sm,
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   upper: { textTransform: 'uppercase' },
   todayPill: { paddingHorizontal: spacing.xs2, borderRadius: radii.round },
   cell: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minWidth: mealPlanSizes.gridColumnMin,
     minHeight: mealPlanSizes.gridCellMin,
     borderRadius: radii.lg,
@@ -165,5 +165,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  addFill: { flex: ValueConstants.one },
+  addFill: { flex: Numbers.one },
 });

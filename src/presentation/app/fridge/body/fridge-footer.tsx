@@ -9,7 +9,7 @@ import { borderWidths, controlSizes, spacing } from '@presentation/base/theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { WEB_CONTENT_MAX_WIDTH } from '@presentation/base/responsive/breakpoints';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface FridgeFooterProps {
   state: FridgeFlowState;
@@ -41,13 +41,13 @@ export const FridgeFooter = ({ state, onFindIngredients, onCancel, onShowIdeas }
         label={hasFailed ? strings.tryAgain : strings.findIngredients}
         icon={hasFailed ? 'refresh' : 'scan-outline'}
         onPress={onFindIngredients}
-        disabled={state.photos.length === ValueConstants.zero}
+        disabled={state.photos.length === Numbers.zero}
       />
     );
   } else if (view.step === FridgeStep.Analysing) {
     action = <GhostButton label={strings.cancel} onPress={onCancel} />;
   } else if (view.step === FridgeStep.Ingredients) {
-    const isEmpty = state.chips.length === ValueConstants.zero;
+    const isEmpty = state.chips.length === Numbers.zero;
     action = <GradientCta label={isEmpty ? strings.addAtLeastOne : strings.showIdeas} icon="sparkles" onPress={onShowIdeas} disabled={isEmpty} />;
   }
   if (action === null) return null;

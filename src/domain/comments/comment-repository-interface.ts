@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { CommentEntity } from '@domain/comments/comment-entity';
 import type { Page } from '@domain/common/page';
 import type { CommentReportReasonType } from '@domain/comments/comment-report-reason';

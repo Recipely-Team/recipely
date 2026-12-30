@@ -1,5 +1,5 @@
+import { fail } from 'shared-kernel';
 import { UnknownFailure } from '@core/failure';
-import { fail } from '@core/result/result-helpers';
 import { FakePreferenceStore } from '@application/__fixtures__/fake-preference-store';
 import { dietProfileOf } from '@application/diet/diet-profile-of';
 import type { dietStore as DietStoreModule } from '@application/diet/diet-store';

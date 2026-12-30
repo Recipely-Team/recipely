@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { Page } from '@domain/common/page';
 import type { FoodCategory } from '@domain/diary/foods/food-category';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';

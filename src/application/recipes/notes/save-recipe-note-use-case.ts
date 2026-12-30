@@ -1,5 +1,4 @@
-import type { Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
+import type { Failure, Result } from 'shared-kernel';
 import { RecipeNoteText } from '@domain/recipes/notes/recipe-note-text';
 import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repository-interface';
 

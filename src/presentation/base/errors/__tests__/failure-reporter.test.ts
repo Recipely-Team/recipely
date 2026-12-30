@@ -32,7 +32,7 @@ describe('FailureReporter', () => {
     FailureReporter.report(new ValidationFailure('bad email'), 'RegisterScreen');
     FailureReporter.report(new UnknownFailure('boom'), 'FeedScreen');
 
-    expect(events.map((e) => e.code)).toEqual(['network', 'validation', 'unknown']);
+    expect(events.map((e) => e.code)).toEqual(['network', 'validation', 'unexpected']);
     expect(events[0]!.context).toBe('FeedScreen');
   });
 

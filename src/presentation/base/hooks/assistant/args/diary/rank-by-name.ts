@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { foldForMatch } from '@presentation/base/hooks/assistant/args/resolving/fold-for-match';
 
 const WORD = /\s+/;
@@ -11,8 +11,8 @@ const scoreOf = (name: string, needle: string): number => {
   if (folded === needle) return Score.Exact;
   if (folded.startsWith(needle)) return Score.Prefix;
   if (folded.includes(needle)) return Score.Contains;
-  const words = needle.split(WORD).filter((word) => word.length > ValueConstants.zero);
-  return words.length > ValueConstants.one && words.every((word) => folded.includes(word)) ? Score.AllWords : Score.None;
+  const words = needle.split(WORD).filter((word) => word.length > Numbers.zero);
+  return words.length > Numbers.one && words.every((word) => folded.includes(word)) ? Score.AllWords : Score.None;
 };
 
 /**
@@ -24,8 +24,8 @@ const scoreOf = (name: string, needle: string): number => {
  */
 export const rankByName = <T>(items: readonly T[], nameOf: (item: T) => string, query: string): T[] => {
   const needle = foldForMatch(query);
-  if (needle.length === ValueConstants.zero) return [];
+  if (needle.length === Numbers.zero) return [];
   const scored = items.map((item) => ({ item, score: scoreOf(nameOf(item), needle) }));
-  const best = Math.max(ValueConstants.zero, ...scored.map((s) => s.score));
-  return best === ValueConstants.zero ? [] : scored.filter((s) => s.score === best).map((s) => s.item);
+  const best = Math.max(Numbers.zero, ...scored.map((s) => s.score));
+  return best === Numbers.zero ? [] : scored.filter((s) => s.score === best).map((s) => s.item);
 };

@@ -4,7 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { controlSizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface FridgePrimaryButtonProps {
   label: string;
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   grow: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   pressed: {
     opacity: opacities.pressedSubtle,

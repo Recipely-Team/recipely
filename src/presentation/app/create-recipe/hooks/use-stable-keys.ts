@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { assignStableKeys } from '@presentation/app/create-recipe/model/drafting/assign-stable-keys';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const KEY_PREFIX = 'row-';
 
@@ -13,9 +13,9 @@ interface Keyed {
 
 /** Re-keys `values` against `previous`, issuing new keys after the last one handed out. */
 const rekey = (previous: Keyed | null, values: readonly string[]): Keyed => {
-  let issued = previous?.issued ?? ValueConstants.zero;
+  let issued = previous?.issued ?? Numbers.zero;
   const newKey = (): string => {
-    issued += ValueConstants.one;
+    issued += Numbers.one;
     return `${KEY_PREFIX}${String(issued)}`;
   };
   const keys =

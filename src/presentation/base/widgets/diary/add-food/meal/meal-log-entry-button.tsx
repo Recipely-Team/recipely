@@ -5,7 +5,7 @@ import { DirectionalIcon } from '@presentation/base/widgets/direction/directiona
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, diarySizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTranslations } from '@presentation/i18n';
 
 export interface MealLogEntryButtonProps {
@@ -62,5 +62,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
 });

@@ -1,5 +1,5 @@
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * True while a tab has nothing to show yet AND its answer is still coming.
@@ -13,5 +13,5 @@ import { ValueConstants } from '@core/constants';
  *   loaded states carry different payloads — can share one predicate.
  */
 export const isFirstLoad = (status: StoreStatus, itemCount: number): boolean =>
-  itemCount === ValueConstants.zero &&
+  itemCount === Numbers.zero &&
   (status === StoreStatus.Idle || status === StoreStatus.Loading);

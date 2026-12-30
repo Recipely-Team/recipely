@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import type { DiaryDay } from '@domain/diary/day/diary-day';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 
 /**
@@ -27,5 +27,5 @@ export const useFirstDay = (day: DiaryDay | null): boolean => {
     }, [diaryStore]),
   );
 
-  return isChecked && !hasRecentFailed && recentCount === ValueConstants.zero && day !== null && !day.hasEntries;
+  return isChecked && !hasRecentFailed && recentCount === Numbers.zero && day !== null && !day.hasEntries;
 };

@@ -15,7 +15,7 @@ import { EditProfileHeader } from '@presentation/app/edit-profile/body/edit-prof
 import { EditProfileAvatar } from '@presentation/app/edit-profile/body/edit-profile-avatar';
 import { EditProfileForm } from '@presentation/app/edit-profile/body/edit-profile-form';
 import { CreatorAccountSection } from '@presentation/app/edit-profile/body/creator/creator-account-section';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 
 export const EditProfileScreen = (): React.JSX.Element => {
@@ -91,7 +91,7 @@ export const EditProfileScreen = (): React.JSX.Element => {
         severity={SeverityType.Danger}
         visible={vm.errorDialog !== null}
         title={t.errors.genericTitle}
-        message={vm.errorDialog ?? CharConstants.empty}
+        message={vm.errorDialog ?? Chars.empty}
         primaryLabel={t.common.ok}
         onPrimary={vm.onCloseErrorDialog}
         onClose={vm.onCloseErrorDialog}
@@ -101,8 +101,8 @@ export const EditProfileScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
-  flex: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
+  flex: { flex: Numbers.one },
 });
 
 export default EditProfileScreen;

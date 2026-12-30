@@ -6,7 +6,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
 import { useReportFailure } from '@presentation/base/errors/use-report-failure';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { StateView } from '@presentation/app/recipes/[recipeId]/items/state-view';
 import { StateViewStatus } from '@presentation/app/recipes/[recipeId]/model/state-view-status';
 import { CookTopBar } from '@presentation/app/recipes/[recipeId]/cook/body/cook-top-bar';
@@ -58,13 +58,13 @@ export const CookModeScreen = (): React.JSX.Element => {
 
   return (
     <View style={[styles.root, padding, { backgroundColor: colors.background }]}>
-      <PageTitle subject={vm.recipeName.length > ValueConstants.zero ? vm.recipeName : undefined} />
+      <PageTitle subject={vm.recipeName.length > Numbers.zero ? vm.recipeName : undefined} />
       <View style={styles.column}>
         <CookTopBar
           recipeName={vm.recipeName}
           onExit={vm.onExit}
           onOpenIngredients={vm.openIngredients}
-          hasIngredients={vm.ingredients.length > ValueConstants.zero}
+          hasIngredients={vm.ingredients.length > Numbers.zero}
         />
         <StateView
           status={VIEW_STATUS[state.status]}
@@ -112,18 +112,18 @@ export default CookModeScreen;
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     paddingHorizontal: spacing.lg,
   },
   column: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     width: '100%',
     maxWidth: cookModeSizes.columnMaxWidth,
     alignSelf: 'center',
     gap: spacing.lg,
   },
   body: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     gap: spacing.xl,
   },
 });

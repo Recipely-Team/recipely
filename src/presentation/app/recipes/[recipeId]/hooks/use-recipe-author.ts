@@ -3,13 +3,13 @@ import { StoreStatus } from '@application/store/store-status';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import type { RecipeAuthorState } from '@presentation/app/recipes/[recipeId]/model/author/recipe-author-state';
 import type { RecipeAuthorInput } from '@presentation/app/recipes/[recipeId]/model/author/recipe-author-input';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { ResolvedAuthor } from '@presentation/app/recipes/[recipeId]/model/author/resolved-author';
 
 /** The Kitchen's name is copy, read by the card at render time so it follows the language. */
 const KITCHEN_AUTHOR: ResolvedAuthor = {
-  authorName: CharConstants.empty,
-  recipeCount: ValueConstants.zero,
+  authorName: Chars.empty,
+  recipeCount: Numbers.zero,
   isOwner: false,
   isKitchen: true,
 };
@@ -36,7 +36,7 @@ export const useRecipeAuthor = ({
   // Tagged with the author it answers for, so a different author reads as loading until fetched.
   const [fetched, setFetched] = useState<{ ownerId: string; state: RecipeAuthorState } | null>(null);
   const lookupId =
-    isKitchen || owner !== null || isOwner || ownerId === null || ownerId.length === ValueConstants.zero ? null : ownerId;
+    isKitchen || owner !== null || isOwner || ownerId === null || ownerId.length === Numbers.zero ? null : ownerId;
 
   useEffect(() => {
     if (lookupId === null) return;

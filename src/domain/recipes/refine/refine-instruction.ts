@@ -1,7 +1,5 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { mapResult } from '@core/result/result-helpers';
+import { mapResult, type Result, ValueObject } from 'shared-kernel';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { RequiredText } from '@domain/common/required-text';
 
@@ -14,7 +12,7 @@ import { RequiredText } from '@domain/common/required-text';
  *   `errors.ai.refine_instruction_required` — with a recipe on screen the user must be told
  *   what to CHANGE, not what to cook.
  */
-export class RefineInstruction extends BaseValueObject<string> {
+export class RefineInstruction extends ValueObject<string> {
   private constructor(value: string) {
     super(value);
   }

@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontSizes, fontWeights, letterSpacings, borderWidths } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface IngredientGroupHeadingProps {
   label: string;
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   rule: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     height: borderWidths.hairline,
   },
 });

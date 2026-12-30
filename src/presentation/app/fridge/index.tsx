@@ -25,7 +25,7 @@ import { FridgeProgress } from '@presentation/app/fridge/model/flow/fridge-progr
 import { spacing } from '@presentation/base/theme';
 import { WEB_CONTENT_MAX_WIDTH } from '@presentation/base/responsive/breakpoints';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * Cook from my fridge (design spec → Cook from my fridge): photos →
@@ -58,7 +58,7 @@ export const FridgeScreen = (): React.JSX.Element => {
   const maxWidth = view.step === FridgeStep.Ideas && isExpanded ? WEB_CONTENT_MAX_WIDTH.fridgeIdeas : WEB_CONTENT_MAX_WIDTH.fridge;
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: hasTopNavigation ? ValueConstants.zero : insets.top }]}>
+    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: hasTopNavigation ? Numbers.zero : insets.top }]}>
       <PageTitle subject={strings.title} />
       <FridgeHeader step={FridgeProgress.numberOf(view.step)} isClose={isClose} onBack={onBack} />
       <KeyboardAvoider style={styles.root}>
@@ -135,7 +135,7 @@ export const FridgeScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   content: { paddingTop: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl },
   column: { width: '100%', alignSelf: 'center' },
 });

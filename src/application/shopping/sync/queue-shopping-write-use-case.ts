@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { ShoppingOutbox } from '@domain/shopping/outbox/shopping-outbox';
 import type { ShoppingPendingWriteType } from '@domain/shopping/outbox/shopping-pending-write';
 import type { ShoppingOutboxRepositoryInterface } from '@domain/shopping/outbox/shopping-outbox-repository-interface';

@@ -1,5 +1,5 @@
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import { PremiumProductIds } from '@application/subscriptions/premium-product-ids';
 import type { SubscriptionProduct } from '@domain/subscriptions/subscription-product';
@@ -38,14 +38,14 @@ export const usePaywallAssistant = ({ phase, plans, selected, select, purchase, 
   const isReady = phase === PaywallPhase.Ready;
 
   useAssistantScreenReading(() => {
-    const prices = plans.map((plan) => `${plan.id}=${plan.displayPrice}`).join(CharConstants.comma);
+    const prices = plans.map((plan) => `${plan.id}=${plan.displayPrice}`).join(Chars.comma);
     return `screen=premium phase=${phase} selected=${selected} plans=${prices}`;
   });
 
   useAssistantAction(
     AssistantAction.ChoosePlan,
     async (arg) => {
-      const productId = PLAN_BY_WORD[(arg ?? CharConstants.empty).trim().toLowerCase()];
+      const productId = PLAN_BY_WORD[(arg ?? Chars.empty).trim().toLowerCase()];
       if (productId === undefined) return { ok: false, error: AssistantActionError.UnknownPlan };
       select(productId);
       return { ok: true, summary: `Selected ${productId}.` };

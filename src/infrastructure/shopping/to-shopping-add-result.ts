@@ -1,5 +1,4 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { ok } from '@core/result/result-helpers';
+import { type Mapper, ok } from 'shared-kernel';
 import type { ShoppingAddResult } from '@domain/shopping/items/shopping-add-result';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { ShoppingAddResponseDto } from '@infrastructure/shopping/dtos/shopping-add-response-dto';

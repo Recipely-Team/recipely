@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { VULGAR_FRACTIONS, fractionValue } from '@domain/recipes/ingredients/quantity/vulgar-fractions';
 
 /**
@@ -14,10 +14,10 @@ import { VULGAR_FRACTIONS, fractionValue } from '@domain/recipes/ingredients/qua
  * - **Nothing invented**: a zero, an infinite or an unreadable amount is
  *   `null`, and the line then renders exactly as written.
  */
-const GLYPH = `[${Object.keys(VULGAR_FRACTIONS).join(CharConstants.empty)}]`;
+const GLYPH = `[${Object.keys(VULGAR_FRACTIONS).join(Chars.empty)}]`;
 
-const num = (text: string | undefined): number => Number((text ?? CharConstants.empty).replace(CharConstants.comma, CharConstants.dot));
-const frac = (text: string | undefined): number => fractionValue(text ?? CharConstants.empty);
+const num = (text: string | undefined): number => Number((text ?? Chars.empty).replace(Chars.comma, Chars.dot));
+const frac = (text: string | undefined): number => fractionValue(text ?? Chars.empty);
 
 const PATTERNS: readonly { re: RegExp; read: (m: RegExpMatchArray) => number }[] = [
   { re: /^(\d+)\s+(\d+\/\d+)/, read: ([, whole, part]) => num(whole) + frac(part) },
@@ -37,7 +37,7 @@ const readOne = (text: string): { value: number; length: number } | null => {
     const match = text.match(re);
     if (match === null) continue;
     const value = read(match);
-    return Number.isFinite(value) && value > ValueConstants.zero ? { value, length: match[ValueConstants.zero]?.length ?? ValueConstants.zero } : null;
+    return Number.isFinite(value) && value > Numbers.zero ? { value, length: match[Numbers.zero]?.length ?? Numbers.zero } : null;
   }
   return null;
 };
@@ -45,7 +45,7 @@ const readOne = (text: string): { value: number; length: number } | null => {
 export const parseAmount = (text: string): { amount: number; upTo: number | null; length: number } | null => {
   const first = readOne(text);
   if (first === null) return null;
-  const dash = text.slice(first.length).match(RANGE_DASH)?.[ValueConstants.zero];
+  const dash = text.slice(first.length).match(RANGE_DASH)?.[Numbers.zero];
   const second = dash === undefined ? null : readOne(text.slice(first.length + dash.length));
   if (dash === undefined || second === null || second.value <= first.value) {
     return { amount: first.value, upTo: null, length: first.length };

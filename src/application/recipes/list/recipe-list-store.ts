@@ -6,7 +6,7 @@ import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
 import type { RecipeFilters } from '@domain/recipes/list/recipe-filters';
 import type { RecipeListStore } from '@application/recipes/list/recipe-list-store-contract';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { RequestEpoch } from '@application/store/request-epoch';
 
 import type { ListRecipesUseCase } from '@application/recipes/list/list-recipes-use-case';
@@ -53,7 +53,7 @@ export const configureRecipeListStore = (deps: RecipeListStoreDeps): StoreApi<Re
       const loaded: RecipeListLoaded = {
         status: StoreStatus.Loaded,
         recipes: [...result.value.items],
-        query: filters?.search ?? CharConstants.empty,
+        query: filters?.search ?? Chars.empty,
         page: result.value.page,
         hasMore: result.value.hasMore,
         total: result.value.total,
@@ -79,7 +79,7 @@ export const configureRecipeListStore = (deps: RecipeListStoreDeps): StoreApi<Re
       if (current.status !== StoreStatus.Loaded || !current.hasMore || current.isLoadingMore === true) return;
 
       const isCurrent = isLatestLoad;
-      const nextPage = current.page + ValueConstants.one;
+      const nextPage = current.page + Numbers.one;
       set({ state: { ...current, isLoadingMore: true } });
 
       const result = await deps.listRecipes.execute({ ...filters, page: nextPage });

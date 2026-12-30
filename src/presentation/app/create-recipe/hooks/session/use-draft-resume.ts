@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import { useRouter } from 'expo-router';
-import { FailureCode } from '@core/failure/failure-code';
+import { FailureCodes } from 'shared-kernel';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTranslations } from '@presentation/i18n';
@@ -62,7 +62,7 @@ export const useDraftResume = (draftId: string | undefined, handlers: DraftResum
           return;
         }
         FailureReporter.trail(ImportTrail.draftFetchFailed);
-        if (result.failure.code === FailureCode.NotFound) {
+        if (result.failure.code === FailureCodes.notFound) {
           draftGone();
           return;
         }

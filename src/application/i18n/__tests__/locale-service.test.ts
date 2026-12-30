@@ -1,7 +1,5 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
 import { UnknownFailure } from '@core/failure';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 import { LocaleService } from '@application/i18n/locale-service';
 import type { PreferenceStoreInterface } from '@domain/storage/preference-store-interface';
 import { PreferenceSlot } from '@domain/storage/preference-slot';

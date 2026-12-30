@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontSizes, fridgeSizes, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** An idea card's shape while ideas load — tile, title and meta lines, the meter, a chip row. */
 export const IdeaSkeletonCard = (): React.JSX.Element => {
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   lines: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     gap: spacing.xs2,
   },
 });

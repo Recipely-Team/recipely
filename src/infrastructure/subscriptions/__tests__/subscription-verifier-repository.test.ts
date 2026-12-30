@@ -1,5 +1,5 @@
+import { ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { ok } from '@core/result/result-helpers';
 import { DevicePlatform } from '@domain/notifications/device-platform';
 import { SubscriptionVerifierRepository } from '@infrastructure/subscriptions/subscription-verifier-repository';
 import { failingHttp } from '@infrastructure/network/http/__fixtures__/failing-http';

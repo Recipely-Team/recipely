@@ -12,7 +12,7 @@ import { MacroBars } from '@presentation/app/diary/items/macro-bars';
 import { StatusStrip } from '@presentation/app/diary/items/status-strip';
 import { statusMarkerFor } from '@presentation/app/diary/shared/model/status-marker-for';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface SummaryCardProps {
   day: DiaryDay;
@@ -38,7 +38,7 @@ export const SummaryCard = ({ day, wide }: SummaryCardProps): React.JSX.Element 
   const status = day.calorieStatus;
   const tone = status === CalorieStatus.None ? null : tones[status];
   const marker = statusMarkerFor(status);
-  const isOver = day.overCalories > ValueConstants.zero;
+  const isOver = day.overCalories > Numbers.zero;
   const isPastGoal = status === CalorieStatus.Over || status === CalorieStatus.Far;
   const figure = isOver ? `+${formatWholeNumber(day.overCalories, locale)}` : formatWholeNumber(day.remainingCalories, locale);
   const strip =
@@ -50,7 +50,7 @@ export const SummaryCard = ({ day, wide }: SummaryCardProps): React.JSX.Element 
 
   const ring = (
     <CalorieRing
-      progress={isPastGoal ? ValueConstants.one : day.calorieProgress}
+      progress={isPastGoal ? Numbers.one : day.calorieProgress}
       color={isPastGoal && tone !== null ? tone.solid : colors.primary}
       size={wide ? diarySizes.ringWeb : diarySizes.ringMobile}
       stroke={wide ? diarySizes.ringStrokeWeb : diarySizes.ringStrokeMobile}
@@ -98,5 +98,5 @@ const styles = StyleSheet.create({
   },
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, flexWrap: 'wrap' },
   centre: { alignItems: 'center' },
-  wideBars: { flex: ValueConstants.one, minWidth: diarySizes.summaryStatsMinWidth },
+  wideBars: { flex: Numbers.one, minWidth: diarySizes.summaryStatsMinWidth },
 });

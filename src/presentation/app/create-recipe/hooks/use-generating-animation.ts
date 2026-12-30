@@ -9,7 +9,7 @@ import {
 } from 'react-native-reanimated';
 import type { AnimatedStyle } from 'react-native-reanimated';
 import { AnimationConstants } from '@presentation/base/constants';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 import type { ViewStyle } from 'react-native';
 
@@ -43,8 +43,8 @@ const INFINITE_REPEAT = -1;
  * what guarantees they never drift apart over a long generation.
  */
 export const useGeneratingAnimation = (): GeneratingAnimationResult => {
-  const spin = useSharedValue(ValueConstants.zero);
-  const breathe = useSharedValue(ValueConstants.zero);
+  const spin = useSharedValue(Numbers.zero);
+  const breathe = useSharedValue(Numbers.zero);
 
   useEffect(() => {
     spin.set(withRepeat(
@@ -60,7 +60,7 @@ export const useGeneratingAnimation = (): GeneratingAnimationResult => {
           duration: BREATHE_DURATION_MS,
           easing: Easing.inOut(Easing.ease),
         }),
-        withTiming(ValueConstants.zero, {
+        withTiming(Numbers.zero, {
           duration: BREATHE_DURATION_MS,
           easing: Easing.inOut(Easing.ease),
         }),

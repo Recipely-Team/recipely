@@ -4,7 +4,7 @@ import { toAppFailure } from '@application/assistant/session/to-app-failure';
 import type { AssistantSessionStore } from '@application/assistant/session/assistant-session-store-contract';
 import { AssistantDenialReason } from '@domain/assistant/session/assistant-denial-reason';
 import type { AssistantDenialReasonType } from '@domain/assistant/session/assistant-denial-reason';
-import { Failure } from '@core/failure/failure';
+import { Failure } from 'shared-kernel';
 
 /** A Denied grant, thrown out of `getConnection` so it comes back as the failure's `cause`. */
 class GrantRefusal {

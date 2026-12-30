@@ -17,7 +17,7 @@ import {
   HERO_OVERLAY_FADE,
 } from '@presentation/app/recipes/model/hero/web-hero-constants';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { HeroGradientConstants } from '@presentation/app/recipes/model/hero/hero-gradient-constants';
 import { formatRating } from '@presentation/base/utils/format-rating';
 import { useStores } from '@presentation/bootstrap/use-stores';
@@ -132,26 +132,26 @@ const styles = StyleSheet.create({
   },
   image: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
-    bottom: ValueConstants.zero,
+    top: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
+    bottom: Numbers.zero,
     width: '100%',
     height: '100%',
     resizeMode: 'cover',
   },
   gradient: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
-    bottom: ValueConstants.zero,
+    top: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
+    bottom: Numbers.zero,
   },
   content: {
     position: 'absolute',
-    bottom: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
+    bottom: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
     padding: spacing.xxxl,
     gap: spacing.md,
   },
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.heavy,
     lineHeight: lineHeightFor(fontSizes.hero, lineHeights.solid),
     letterSpacing: letterSpacings.ultraTight,
-    textShadowOffset: { width: ValueConstants.zero, height: ValueConstants.two },
+    textShadowOffset: { width: Numbers.zero, height: Numbers.two },
     textShadowRadius: spacing.sm,
   },
   metaRow: {

@@ -1,9 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result, ValueObject } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
-import { BaseValueObject } from '@core/value-object/base-value-object';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 
 const ISO_MONTH = /^(\d{4})-(\d{2})$/;
@@ -19,14 +16,14 @@ const MONTH_KEY_LENGTH = 7;
  * - **`days()` is the month's dates only.** Leading blanks for a Monday-first
  *   grid are `firstDay.weekday` cells — a layout concern, left to the screen.
  */
-export class CalendarMonth extends BaseValueObject<string> {
+export class CalendarMonth extends ValueObject<string> {
   private constructor(private readonly first: CalendarDate) {
-    super(first.value.slice(ValueConstants.zero, MONTH_KEY_LENGTH));
+    super(first.value.slice(Numbers.zero, MONTH_KEY_LENGTH));
   }
 
   static create(raw: string): Result<CalendarMonth, ValidationFailure> {
     const match = ISO_MONTH.exec(raw);
-    const month = match === null ? null : CalendarMonth.of(CalendarDate.of(Number(match[ValueConstants.one]), Number(match[ValueConstants.two]), ValueConstants.one));
+    const month = match === null ? null : CalendarMonth.of(CalendarDate.of(Number(match[Numbers.one]), Number(match[Numbers.two]), Numbers.one));
     if (month === null || month.value !== raw) {
       return fail(new ValidationFailure(DiagnosticMessage.diary.monthInvalid(raw), 'month'));
     }
@@ -35,7 +32,7 @@ export class CalendarMonth extends BaseValueObject<string> {
 
   /** The month a date falls in. */
   static of(date: CalendarDate): CalendarMonth {
-    return new CalendarMonth(CalendarDate.of(date.year, date.month, ValueConstants.one));
+    return new CalendarMonth(CalendarDate.of(date.year, date.month, Numbers.one));
   }
 
   get year(): number {
@@ -52,7 +49,7 @@ export class CalendarMonth extends BaseValueObject<string> {
   }
 
   lastDay(): CalendarDate {
-    return this.addMonths(ValueConstants.one).firstDay.addDays(ValueConstants.minusOne);
+    return this.addMonths(Numbers.one).firstDay.addDays(Numbers.minusOne);
   }
 
   get dayCount(): number {
@@ -68,7 +65,7 @@ export class CalendarMonth extends BaseValueObject<string> {
   }
 
   addMonths(months: number): CalendarMonth {
-    return new CalendarMonth(CalendarDate.of(this.year, this.month + months, ValueConstants.one));
+    return new CalendarMonth(CalendarDate.of(this.year, this.month + months, Numbers.one));
   }
 
   isBefore(other: CalendarMonth): boolean {

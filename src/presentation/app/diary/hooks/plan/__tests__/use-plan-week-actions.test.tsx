@@ -3,8 +3,8 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jes
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { mealPlanEntryOf } from '@domain/meal-plan/__fixtures__/meal-plan-entry-of';

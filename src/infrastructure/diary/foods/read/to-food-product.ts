@@ -1,5 +1,4 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { ok } from '@core/result/result-helpers';
+import { type Mapper, ok } from 'shared-kernel';
 import type { ValidationFailure } from '@core/failure';
 import { FoodProduct } from '@domain/diary/foods/product/food-product';
 import type { FoodProductDto } from '@infrastructure/diary/foods/dtos/food-product-dto';

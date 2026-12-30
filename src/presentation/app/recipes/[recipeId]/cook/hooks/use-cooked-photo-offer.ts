@@ -6,7 +6,7 @@ import { useIsSignedIn } from '@presentation/base/hooks/auth/use-is-signed-in';
 import { useCookedPhotoDraft } from '@presentation/app/recipes/[recipeId]/hooks/cooked-photos/use-cooked-photo-draft';
 import { CookedPhotoDraftStatus } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-draft-status';
 import type { CookedPhotoOffer } from '@presentation/app/recipes/[recipeId]/cook/model/cooked-photo-offer';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 /**
  * "Show how it turned out", after the last step.
@@ -32,7 +32,7 @@ export const useCookedPhotoOffer = (recipe: RecipeEntity | null, onExit: () => v
     setOpen(false);
     onExit();
   }, [onExit]);
-  const photo = useCookedPhotoDraft(recipe?.id ?? CharConstants.empty, leave);
+  const photo = useCookedPhotoDraft(recipe?.id ?? Chars.empty, leave);
 
   return {
     isOpen,

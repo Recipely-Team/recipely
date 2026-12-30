@@ -1,7 +1,7 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useStore } from 'zustand';
 import { StoreStatus } from '@application/store/store-status';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -38,10 +38,10 @@ export const AutomationEditScreen = (): React.JSX.Element => {
   const vm = useRuleEditor();
   const scrollable = useAssistantScrollable();
   const { instagramStore } = useStores();
-  const handle = useStore(instagramStore, (s) => (s.connection.status === StoreStatus.Loaded ? s.connection.connection.displayHandle : CharConstants.empty));
+  const handle = useStore(instagramStore, (s) => (s.connection.status === StoreStatus.Loaded ? s.connection.connection.displayHandle : Chars.empty));
   const copy = t.instagram;
   const title = vm.isEdit ? copy.editAutomation : copy.newAutomation;
-  const subtitle = copy.stepOf.replace('{n}', String(vm.step + ValueConstants.one)).replace('{s}', editorStepLabels(t)[vm.step] ?? CharConstants.empty);
+  const subtitle = copy.stepOf.replace('{n}', String(vm.step + Numbers.one)).replace('{s}', editorStepLabels(t)[vm.step] ?? Chars.empty);
 
   const step = (): React.JSX.Element => {
     switch (vm.step) {
@@ -125,8 +125,8 @@ export const AutomationEditScreen = (): React.JSX.Element => {
 export default AutomationEditScreen;
 
 const styles = StyleSheet.create({
-  screen: { flex: ValueConstants.one },
-  body: { flex: ValueConstants.one, width: '100%', maxWidth: AutomationMetrics.pageMaxWidth, alignSelf: 'center', padding: spacing.lg },
+  screen: { flex: Numbers.one },
+  body: { flex: Numbers.one, width: '100%', maxWidth: AutomationMetrics.pageMaxWidth, alignSelf: 'center', padding: spacing.lg },
   row: { flexDirection: 'row', gap: spacing.xl },
-  step: { flex: ValueConstants.one },
+  step: { flex: Numbers.one },
 });

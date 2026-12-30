@@ -3,7 +3,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useRouter } from 'expo-router';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { AutomationMetrics } from '@presentation/base/widgets/instagram/automation-metrics';
@@ -36,7 +36,7 @@ export const CreatorStatsRow = (): React.JSX.Element | null => {
           <SizedText size={fontSizes.medium} weight={fontWeights.bold}>
             {t.creatorStats.profileTitle}
           </SizedText>
-          <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
             {line}
           </SizedText>
         </View>
@@ -50,5 +50,5 @@ const styles = StyleSheet.create({
   divider: { height: borderWidths.hairline },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: AutomationMetrics.recipeRow - spacing.xs, paddingHorizontal: spacing.lg },
   mark: { width: AutomationMetrics.connectMark, textAlign: 'center' },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  text: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
 });

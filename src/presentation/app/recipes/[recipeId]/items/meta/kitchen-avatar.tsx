@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, BrandColors } from '@presentation/base/theme';
 import { RecipelyLogo } from '@presentation/base/widgets/brand/recipely-logo';
@@ -24,7 +24,7 @@ export const KitchenAvatar = ({ size }: KitchenAvatarProps): React.JSX.Element =
       importantForAccessibility="no-hide-descendants"
       style={[
         styles.face,
-        { width: size, height: size, borderRadius: size / ValueConstants.two, borderColor: colors.cardBorder },
+        { width: size, height: size, borderRadius: size / Numbers.two, borderColor: colors.cardBorder },
       ]}
     >
       <RecipelyLogo size={Math.round(size * LOGO_SHARE)} />

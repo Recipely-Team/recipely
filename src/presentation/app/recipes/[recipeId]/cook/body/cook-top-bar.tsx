@@ -7,7 +7,7 @@ import { RoundIconButtonTone } from '@presentation/base/widgets/buttons/round-ic
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface CookTopBarProps {
   recipeName: string;
@@ -31,7 +31,7 @@ export const CookTopBar = ({ recipeName, onExit, onOpenIngredients, hasIngredien
         size={controlSizes.pageCloseBtn}
         tone={RoundIconButtonTone.Outlined}
       />
-      <ThemedText variant="subtitle" numberOfLines={ValueConstants.one} style={[styles.title, { color: colors.text }]}>
+      <ThemedText variant="subtitle" numberOfLines={Numbers.one} style={[styles.title, { color: colors.text }]}>
         {recipeName}
       </ThemedText>
       {hasIngredients ? (
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   title: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontWeight: fontWeights.bold,
   },
   pill: {

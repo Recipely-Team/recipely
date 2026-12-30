@@ -1,6 +1,5 @@
+import { ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { ShoppingListRepository } from '@infrastructure/shopping/shopping-list-repository';
 import { failingHttp } from '@infrastructure/network/http/__fixtures__/failing-http';
 import { withHttpVerbs } from '@infrastructure/network/http/__fixtures__/with-http-verbs';

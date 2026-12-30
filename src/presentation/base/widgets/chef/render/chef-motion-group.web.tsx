@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from 'react';
 import { G } from 'react-native-svg';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { sampleTrack } from '@presentation/base/widgets/chef/motion/sample-track-animation';
 import { poseTransform, restPose } from '@presentation/base/widgets/chef/motion/rest-pose-animation';
 import { chefTicker } from '@presentation/base/widgets/chef/render/chef-ticker';
 import type { ChefMotionGroupProps } from '@presentation/base/widgets/chef/render/chef-motion-group-props';
 
-const STILL = (): number => ValueConstants.zero;
+const STILL = (): number => Numbers.zero;
 const NEVER = (): (() => void) => () => undefined;
 
 /**

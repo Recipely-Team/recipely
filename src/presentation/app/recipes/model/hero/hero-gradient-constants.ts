@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 /**
  * Gradient geometry for the web hero card overlay.
  *
@@ -11,7 +11,7 @@ import { ValueConstants } from '@core/constants';
  */
 export const HeroGradientConstants = {
   // Tuple-typed: LinearGradient's `locations` requires at least two stops.
-  locations: [ValueConstants.zero, 0.45, 0.8, ValueConstants.one] as readonly [number, number, ...number[]],
+  locations: [Numbers.zero, 0.45, 0.8, Numbers.one] as readonly [number, number, ...number[]],
   /** Bottom-left origin. */
   start: { x: 0.15, y: 1 } as const,
   /** Top-right terminus. */

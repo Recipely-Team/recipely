@@ -1,6 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
 import { ProvenanceMark, type ProvenanceMarkType } from '@domain/recipes/provenance/provenance-mark';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 type SourceMarkType = Exclude<ProvenanceMarkType, typeof ProvenanceMark.Ai | typeof ProvenanceMark.Curated>;
 
@@ -27,6 +27,6 @@ export const provenanceLabel = (t: TranslationsType, marks: readonly ProvenanceM
     (mark): mark is SourceMarkType => mark !== ProvenanceMark.Ai && mark !== ProvenanceMark.Curated,
   );
   const base = platform === undefined ? null : PLATFORM_A11Y[platform](t);
-  if (base === null) return isByModel ? t.recipes.originAiA11y : CharConstants.empty;
+  if (base === null) return isByModel ? t.recipes.originAiA11y : Chars.empty;
   return isByModel ? `${base}${t.recipes.originEditedByAiSuffix}` : base;
 };

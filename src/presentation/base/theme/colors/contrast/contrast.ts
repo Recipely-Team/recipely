@@ -1,15 +1,15 @@
-import { CharConstants, RegexConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers, Patterns } from 'shared-kernel';
 import { HexColorConstants } from '@presentation/base/theme/colors/contrast/hex-color-constants';
 
 const parseHex = (hex: string): { r: number; g: number; b: number } => {
-  if (!RegexConstants.hexColor.test(hex)) {
+  if (!Patterns.hexColor.test(hex)) {
     throw new Error(`Invalid hex color: ${hex}`);
   }
-  const body = hex.slice(ValueConstants.one);
+  const body = hex.slice(Numbers.one);
   const expanded =
     body.length === HexColorConstants.shorthandLength
-      ? body.split(CharConstants.empty).map((c) => c + c).join(CharConstants.empty)
-      : body.slice(ValueConstants.zero, HexColorConstants.fullLength);
+      ? body.split(Chars.empty).map((c) => c + c).join(Chars.empty)
+      : body.slice(Numbers.zero, HexColorConstants.fullLength);
   return {
     r: parseInt(expanded.slice(...HexColorConstants.redRange), HexColorConstants.radix),
     g: parseInt(expanded.slice(...HexColorConstants.greenRange), HexColorConstants.radix),

@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { feedBannerUnitId } from '@infrastructure/constants/ads';
 import { useAdsReady } from '@presentation/base/hooks/ads/use-ads-ready';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -38,7 +38,7 @@ interface UseFeedRowsArgs {
 export const useFeedRows = ({ recipes, isReloading, gridColumns }: UseFeedRowsArgs) => {
   const isAdsReady = useAdsReady();
   const { width } = useLayout();
-  const shouldInterleaveAds = isAdsReady && gridColumns === ValueConstants.one;
+  const shouldInterleaveAds = isAdsReady && gridColumns === Numbers.one;
 
   const rows = useMemo(
     () => buildFeedRows(isReloading ? [] : recipes, shouldInterleaveAds),

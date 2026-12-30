@@ -1,8 +1,5 @@
 import { createStore } from 'zustand/vanilla';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { ok } from '@core/result/result-helpers';
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers, ok, type Result } from 'shared-kernel';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { ShoppingAddResult } from '@domain/shopping/items/shopping-add-result';
 import { orderedShoppingItems } from '@domain/shopping/items/ordered-shopping-items';
@@ -59,8 +56,8 @@ type Items = readonly ShoppingItemEntity[];
  */
 const placed = (items: Items, touched: Items, hasMore: boolean): Items => {
   const ids = new Set(touched.map((item) => item.id));
-  const last = items[items.length - ValueConstants.one];
-  const kept = !hasMore ? touched : last === undefined ? [] : touched.filter((item) => compareShoppingItems(item, last) <= ValueConstants.zero);
+  const last = items[items.length - Numbers.one];
+  const kept = !hasMore ? touched : last === undefined ? [] : touched.filter((item) => compareShoppingItems(item, last) <= Numbers.zero);
   return orderedShoppingItems([...items.filter((item) => !ids.has(item.id)), ...kept]);
 };
 
@@ -98,12 +95,12 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
   const session = new RequestEpoch();
   const toBuyReads = new RequestEpoch();
   let flushing: Promise<void> | null = null;
-  let writing = ValueConstants.zero;
+  let writing = Numbers.zero;
   /** Counts a change on its way to the server, so `follow` does not read over it. */
   const writes = <T>(request: Promise<T>): Promise<T> => {
-    writing += ValueConstants.one;
+    writing += Numbers.one;
     return request.finally(() => {
-      writing -= ValueConstants.one;
+      writing -= Numbers.one;
     });
   };
 
@@ -161,7 +158,7 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
       },
       follow: async () => {
         const isSession = session.current();
-        const wasRead = await loader.reread(() => writing === ValueConstants.zero && isSession());
+        const wasRead = await loader.reread(() => writing === Numbers.zero && isSession());
         if (wasRead) {
           void loadToBuy();
           await withPending(isSession);
@@ -173,8 +170,8 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
           const isSession = session.current();
           const report = await deps.flushOutbox.execute();
           if (!report.ok || !isSession()) return;
-          if (report.value.refused > ValueConstants.zero) await loader.refresh(fetchPage);
-          if (report.value.sent + report.value.refused > ValueConstants.zero) void loadToBuy();
+          if (report.value.refused > Numbers.zero) await loader.refresh(fetchPage);
+          if (report.value.sent + report.value.refused > Numbers.zero) void loadToBuy();
         })().finally(() => {
           flushing = null;
         });
@@ -185,7 +182,7 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
       addDrafts: async (drafts) => { const isSession = session.current(); return added(await writes(deps.addDrafts.execute(drafts)), isSession); },
 
       setChecked: async (item, isChecked) => {
-        const tick = (ticks.get(item.id) ?? ValueConstants.zero) + ValueConstants.one;
+        const tick = (ticks.get(item.id) ?? Numbers.zero) + Numbers.one;
         ticks.set(item.id, tick);
         const isSession = session.current();
         const wasShown = hasItem(get().list, item.id);
@@ -222,7 +219,7 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
         }
         if (result.ok) void get().syncPending();
         // Back only if this session's list still lacks it: a refresh may already have brought it back.
-        if (!result.ok && wasShown && isCurrent() && !hasItem(get().list, item.id)) place([item], ValueConstants.one);
+        if (!result.ok && wasShown && isCurrent() && !hasItem(get().list, item.id)) place([item], Numbers.one);
         return synced(result);
       },
 
@@ -234,7 +231,7 @@ export const configureShoppingListStore = (deps: ShoppingListStoreDeps): StoreAp
 
       clearAll: async () => {
         const result = await writes(deps.clearAll.execute());
-        if (result.ok) set((s) => ({ list: s.list.status === StoreStatus.Loaded ? { ...s.list, items: [], total: ValueConstants.zero, hasMore: false } : s.list }));
+        if (result.ok) set((s) => ({ list: s.list.status === StoreStatus.Loaded ? { ...s.list, items: [], total: Numbers.zero, hasMore: false } : s.list }));
         return synced(result);
       },
 

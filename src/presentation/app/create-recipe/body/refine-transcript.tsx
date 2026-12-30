@@ -9,7 +9,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, lineHeightFor, iconSizes, controlSizes, decorSizes, layoutSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { ChatMessage } from '@domain/drafts/chat-message';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface RefineTranscriptProps {
   chatHistory: readonly ChatMessage[];
@@ -28,8 +28,8 @@ export const RefineTranscript = ({ chatHistory, refining, onClose }: RefineTrans
       <View style={styles.transcriptHeader}>
         <LinearGradient
           colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-          start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-          end={{ x: ValueConstants.one, y: ValueConstants.one }}
+          start={{ x: Numbers.zero, y: Numbers.zero }}
+          end={{ x: Numbers.one, y: Numbers.one }}
           style={styles.assistantBadge}
         >
           <Ionicons name="sparkles" size={iconSizes.md} color={colors.primaryText} />
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   transcriptHeaderText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   assistantName: {
     fontSize: fontSizes.caption,

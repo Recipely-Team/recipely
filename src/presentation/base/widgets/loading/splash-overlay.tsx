@@ -9,7 +9,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { durations, spacing, fontSizes, fontWeights, letterSpacings, zIndices, opacities, BrandColors, radii } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const VISIBLE_MS = durations.brandSplash;
 const FADE_MS = durations.brandSplashFade;
@@ -42,12 +42,12 @@ export const SplashOverlay = (): React.JSX.Element | null => {
   const colors = useTheme().colors;
   const [isVisible, setVisible] = useState(!isWeb());
   const [isLeaving, setLeaving] = useState(false);
-  const [opacity] = useState(() => new Animated.Value(ValueConstants.one));
+  const [opacity] = useState(() => new Animated.Value(Numbers.one));
 
   const dismiss = useCallback((): void => {
     setLeaving(true);
     Animated.timing(opacity, {
-      toValue: ValueConstants.zero,
+      toValue: Numbers.zero,
       duration: FADE_MS,
       easing: Easing.out(Easing.quad),
       useNativeDriver: !isWeb(),
@@ -79,8 +79,8 @@ export const SplashOverlay = (): React.JSX.Element | null => {
       >
         <LinearGradient
           colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-          start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-          end={{ x: ValueConstants.one, y: ValueConstants.one }}
+          start={{ x: Numbers.zero, y: Numbers.zero }}
+          end={{ x: Numbers.one, y: Numbers.one }}
           style={styles.fill}
         >
           <View style={styles.center}>
@@ -112,10 +112,10 @@ const styles = StyleSheet.create({
     zIndex: zIndices.splash,
   },
   fill: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   center: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.lg,

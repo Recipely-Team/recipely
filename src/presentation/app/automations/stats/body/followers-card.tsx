@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { CreatorStats } from '@domain/instagram/stats/creator-stats';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
@@ -33,24 +33,24 @@ export const FollowersCard = ({ stats, wide }: FollowersCardProps): React.JSX.El
   const surfaces = useSeveritySurfaces();
   const locale = useLocale();
   const copy = t.creatorStats;
-  const [width, setWidth] = useState<number>(ValueConstants.zero);
+  const [width, setWidth] = useState<number>(Numbers.zero);
   const height = wide ? StatsMetrics.sparkHeightWide : StatsMetrics.sparkHeight;
   const { current, change, trackingSince, points } = stats.followers;
   const doesStartInside = trackingSince !== null && trackingSince > stats.from;
 
   const slots = stats.daily.map((d) => d.day);
-  const span = Math.max(ValueConstants.one, slots.length - ValueConstants.one);
+  const span = Math.max(Numbers.one, slots.length - Numbers.one);
   const values = points.map((p) => p.followers);
   const lo = Math.min(...values);
   const hi = Math.max(...values);
-  const xOf = (day: string): number => PAD + ((width - PAD * EDGES) * Math.max(ValueConstants.zero, slots.indexOf(day))) / span;
-  const yOf = (v: number): number => (hi === lo ? height / HALF : PAD + (height - PAD * EDGES) * (ValueConstants.one - (v - lo) / (hi - lo)));
-  const line = points.map((p, i) => `${i === ValueConstants.zero ? 'M' : 'L'}${xOf(p.day).toFixed(ValueConstants.one)} ${yOf(p.followers).toFixed(ValueConstants.one)}`).join(CharConstants.space);
-  const first = points[ValueConstants.zero];
-  const lastPoint = points[points.length - ValueConstants.one];
-  const area = first !== undefined && lastPoint !== undefined ? `${line} L${xOf(lastPoint.day).toFixed(ValueConstants.one)} ${height} L${xOf(first.day).toFixed(ValueConstants.one)} ${height} Z` : CharConstants.empty;
-  const changeColor = change !== null && change < ValueConstants.zero ? surfaces.danger.text : surfaces.success.text;
-  const sign = change !== null && change > ValueConstants.zero ? CharConstants.plus : change !== null && change < ValueConstants.zero ? CharConstants.minus : CharConstants.empty;
+  const xOf = (day: string): number => PAD + ((width - PAD * EDGES) * Math.max(Numbers.zero, slots.indexOf(day))) / span;
+  const yOf = (v: number): number => (hi === lo ? height / HALF : PAD + (height - PAD * EDGES) * (Numbers.one - (v - lo) / (hi - lo)));
+  const line = points.map((p, i) => `${i === Numbers.zero ? 'M' : 'L'}${xOf(p.day).toFixed(Numbers.one)} ${yOf(p.followers).toFixed(Numbers.one)}`).join(Chars.space);
+  const first = points[Numbers.zero];
+  const lastPoint = points[points.length - Numbers.one];
+  const area = first !== undefined && lastPoint !== undefined ? `${line} L${xOf(lastPoint.day).toFixed(Numbers.one)} ${height} L${xOf(first.day).toFixed(Numbers.one)} ${height} Z` : Chars.empty;
+  const changeColor = change !== null && change < Numbers.zero ? surfaces.danger.text : surfaces.success.text;
+  const sign = change !== null && change > Numbers.zero ? Chars.plus : change !== null && change < Numbers.zero ? Chars.minus : Chars.empty;
 
   return (
     <View style={[styles.card, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }]}>
@@ -59,7 +59,7 @@ export const FollowersCard = ({ stats, wide }: FollowersCardProps): React.JSX.El
       </SizedText>
       <View style={styles.figures}>
         <SizedText size={fontSizes.largeTitle} weight={fontWeights.heavy} style={styles.tabular}>
-          {current === null ? CharConstants.emDash : formatWholeNumber(current, locale)}
+          {current === null ? Chars.emDash : formatWholeNumber(current, locale)}
         </SizedText>
         {change !== null ? (
           <SizedText size={fontSizes.medium} weight={fontWeights.bold} color={changeColor}>
@@ -73,7 +73,7 @@ export const FollowersCard = ({ stats, wide }: FollowersCardProps): React.JSX.El
         ) : null}
       </View>
       <View style={{ height }} onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        {width > ValueConstants.zero && first !== undefined ? (
+        {width > Numbers.zero && first !== undefined ? (
           <Svg width={width} height={height}>
             {doesStartInside ? (
               <Line x1={PAD} x2={xOf(first.day)} y1={yOf(first.followers)} y2={yOf(first.followers)} stroke={colors.textMuted} strokeWidth={borderWidths.thin} strokeDasharray={StatsMetrics.dashArray} />

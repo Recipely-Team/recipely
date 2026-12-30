@@ -12,8 +12,8 @@ import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repo
 import type { FakeRecipeRepositoryConfig } from '@application/__fixtures__/fake-recipe-repository-config';
 import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';
 import { StoreStatus } from '@application/store/store-status';
+import { fail, ok } from 'shared-kernel';
 import { ConflictFailure, ErrorMessageKey } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { OwnerStatus } from '@domain/recipes/publishing/owner-status';
 
 const RECIPE_ID = 'recipe-1';

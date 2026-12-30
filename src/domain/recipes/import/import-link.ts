@@ -1,9 +1,6 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
+import { Chars, fail, Numbers, ok, type Result, UrlSchemes, ValueObject } from 'shared-kernel';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
-import { CharConstants, UrlConstants, ValueConstants } from '@core/constants';
 import { SourcePlatform, type SourcePlatformType } from '@domain/recipes/provenance/source-platform';
 
 const INSTAGRAM_HOSTS: readonly string[] = ['instagram.com', 'instagr.am'];
@@ -50,7 +47,7 @@ const IPV4_LITERAL = /^\d{1,3}(?:\.\d{1,3}){3}$/;
 const TRAILING_SLASH = /\/+$/;
 /** How much of a web page's path the confirmation line shows before it trails off. */
 const SHORT_FORM_MAX = 48;
-const ELLIPSIS = CharConstants.ellipsis;
+const ELLIPSIS = Chars.ellipsis;
 
 /**
  * A link an import can run against: an Instagram post, a TikTok, Facebook or
@@ -80,7 +77,7 @@ const ELLIPSIS = CharConstants.ellipsis;
  * - **The scheme is optional on the way in.** People paste `instagram.com/reel/x`
  *   as often as the full URL.
  */
-export class ImportLink extends BaseValueObject<string> {
+export class ImportLink extends ValueObject<string> {
   private constructor(
     raw: string,
     readonly platform: SourcePlatformType,
@@ -98,20 +95,20 @@ export class ImportLink extends BaseValueObject<string> {
 
   static create(raw: string): Result<ImportLink, ValidationFailure> {
     const trimmed = raw.trim();
-    if (trimmed.length === ValueConstants.zero) {
+    if (trimmed.length === Numbers.zero) {
       return fail(new ValidationFailure(DiagnosticMessage.recipeImport.urlRequired, undefined, ErrorMessageKey.importInvalidUrl));
     }
 
     let url: URL;
     try {
-      url = new URL(HTTP_PREFIX.test(trimmed) ? trimmed : `${UrlConstants.httpsScheme}${trimmed}`);
+      url = new URL(HTTP_PREFIX.test(trimmed) ? trimmed : `${UrlSchemes.https}${trimmed}`);
     } catch {
       return fail(ImportLink.invalid(trimmed));
     }
     if (!WEB_PROTOCOLS.includes(url.protocol)) return fail(ImportLink.invalid(trimmed));
 
     const fullHost = url.hostname.toLowerCase();
-    const host = fullHost.replace(LEADING_SUBDOMAIN, CharConstants.empty);
+    const host = fullHost.replace(LEADING_SUBDOMAIN, Chars.empty);
     const path = url.pathname;
 
     if (INSTAGRAM_HOSTS.includes(host)) {
@@ -121,14 +118,14 @@ export class ImportLink extends BaseValueObject<string> {
       return ok(new ImportLink(`https://www.instagram.com/${kind}/${code}/`, SourcePlatform.Instagram, 'instagram.com', `instagram.com/${kind}/${code}`));
     }
     if (TIKTOK_SHORT_HOSTS.includes(fullHost) || (TIKTOK_HOSTS.includes(host) && TIKTOK_VIDEO.test(path))) {
-      const short = `${host}${path.replace(TRAILING_SLASH, CharConstants.empty)}`;
+      const short = `${host}${path.replace(TRAILING_SLASH, Chars.empty)}`;
       return ok(new ImportLink(url.toString(), SourcePlatform.TikTok, 'tiktok.com', short));
     }
     // A profile is on tiktok.com and has no single video behind it.
     if (TIKTOK_HOSTS.includes(host)) return fail(ImportLink.invalid(trimmed));
     if (FACEBOOK_HOSTS.includes(fullHost) || fullHost === FACEBOOK_SHORT_HOST) {
       const isVideo = fullHost === FACEBOOK_SHORT_HOST
-        ? path.replace(TRAILING_SLASH, CharConstants.empty).length > ValueConstants.one
+        ? path.replace(TRAILING_SLASH, Chars.empty).length > Numbers.one
         : FACEBOOK_VIDEO.test(path) && (!path.startsWith('/watch') || url.searchParams.has(WATCH_PARAM));
       if (!isVideo) return fail(ImportLink.invalid(trimmed));
       return ok(new ImportLink(url.toString(), SourcePlatform.Facebook, host, ImportLink.shorten(`${host}${path}`)));
@@ -140,7 +137,7 @@ export class ImportLink extends BaseValueObject<string> {
     }
     if (fullHost === PINTEREST_SHORT_HOST || ImportLink.isPinterestHost(fullHost)) {
       const isPin = fullHost === PINTEREST_SHORT_HOST
-        ? path.replace(TRAILING_SLASH, CharConstants.empty).length > ValueConstants.one
+        ? path.replace(TRAILING_SLASH, Chars.empty).length > Numbers.one
         : PINTEREST_PIN.test(path);
       if (!isPin) return fail(ImportLink.invalid(trimmed));
       return ok(new ImportLink(url.toString(), SourcePlatform.Pinterest, fullHost === PINTEREST_SHORT_HOST ? fullHost : 'pinterest.com', ImportLink.shorten(`${host}${path}`)));
@@ -150,8 +147,8 @@ export class ImportLink extends BaseValueObject<string> {
       return fail(ImportLink.unsupported(trimmed));
     }
 
-    const isAddressLiteral = IPV4_LITERAL.test(fullHost) || fullHost.includes(CharConstants.colon) || fullHost.startsWith(CharConstants.openBracket);
-    if (isAddressLiteral || !fullHost.includes(CharConstants.dot) || url.username !== CharConstants.empty) {
+    const isAddressLiteral = IPV4_LITERAL.test(fullHost) || fullHost.includes(Chars.colon) || fullHost.startsWith(Chars.openBracket);
+    if (isAddressLiteral || !fullHost.includes(Chars.dot) || url.username !== Chars.empty) {
       return fail(ImportLink.invalid(trimmed));
     }
     return ok(new ImportLink(url.toString(), SourcePlatform.Web, host, ImportLink.shorten(`${host}${path}`)));
@@ -168,22 +165,22 @@ export class ImportLink extends BaseValueObject<string> {
   }
 
   private static shorten(page: string): string {
-    const bare = page.replace(TRAILING_SLASH, CharConstants.empty);
-    return bare.length > SHORT_FORM_MAX ? `${bare.slice(ValueConstants.zero, SHORT_FORM_MAX)}${ELLIPSIS}` : bare;
+    const bare = page.replace(TRAILING_SLASH, Chars.empty);
+    return bare.length > SHORT_FORM_MAX ? `${bare.slice(Numbers.zero, SHORT_FORM_MAX)}${ELLIPSIS}` : bare;
   }
 
   private static isPinterestHost(fullHost: string): boolean {
-    return PINTEREST_DOMAINS.includes(fullHost) || PINTEREST_DOMAINS.includes(fullHost.replace(ONE_LABEL, CharConstants.empty));
+    return PINTEREST_DOMAINS.includes(fullHost) || PINTEREST_DOMAINS.includes(fullHost.replace(ONE_LABEL, Chars.empty));
   }
 
   /** The id a YouTube link names — the same forms the backend reads — or `null` for a channel or a playlist. */
   private static youTubeVideoId(url: URL, fullHost: string): string | null {
     const path = url.pathname;
     const candidate = fullHost === YOUTUBE_SHORT_HOST
-      ? path.slice(ValueConstants.one).replace(TRAILING_SLASH, CharConstants.empty)
+      ? path.slice(Numbers.one).replace(TRAILING_SLASH, Chars.empty)
       : YOUTUBE_WATCH_PATH.test(path)
         ? url.searchParams.get(WATCH_PARAM)
-        : YOUTUBE_PATH_VIDEO.exec(path)?.[ValueConstants.one];
+        : YOUTUBE_PATH_VIDEO.exec(path)?.[Numbers.one];
     return candidate !== null && candidate !== undefined && YOUTUBE_ID.test(candidate) ? candidate : null;
   }
 

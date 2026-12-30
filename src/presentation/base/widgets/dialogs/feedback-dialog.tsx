@@ -6,7 +6,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
 import { spacing, radii, fontSizes, fontWeights, lineHeightFor, iconSizes, controlSizes, decorSizes, layoutSizes, borderWidths, opacities, zIndices } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 
 const SEVERITY_ICON = {
@@ -135,7 +135,7 @@ export const FeedbackDialog = ({
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.lg,
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   action: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: controlSizes.button,
     borderRadius: radii.lg,
     alignItems: 'center',

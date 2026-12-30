@@ -9,7 +9,7 @@ import { TabAppBarButton } from '@presentation/base/widgets/navigation/tab-app-b
 import { CountBadge } from '@presentation/base/widgets/text/count-badge';
 import { spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * The notifications bell every tab app bar ends with: the bar's own round
@@ -27,7 +27,7 @@ export const NotificationsBellButton = (): React.JSX.Element => {
   const gate = useGuestRouteGate();
   const { notificationsStore } = useStores();
   const unreadCount = useStore(notificationsStore, (s) => s.unreadCount);
-  const hasUnread = unreadCount > ValueConstants.zero;
+  const hasUnread = unreadCount > Numbers.zero;
   return (
     <View>
       <TabAppBarButton

@@ -1,5 +1,4 @@
-import { Failure } from '@core/failure/failure';
-import { FailureCode } from '@core/failure/failure-code';
+import { Failure, FailureCodes } from 'shared-kernel';
 
 /**
  * Failure produced when a request was sent but the server did not respond
@@ -12,8 +11,9 @@ import { FailureCode } from '@core/failure/failure-code';
  * design.
  */
 export class TimeoutFailure extends Failure {
-  readonly code = FailureCode.Timeout;
-  constructor(readonly message: string = 'Request timed out') {
-    super();
+  constructor(
+    message: string = 'Request timed out',
+  ) {
+    super(FailureCodes.timeout, { message });
   }
 }

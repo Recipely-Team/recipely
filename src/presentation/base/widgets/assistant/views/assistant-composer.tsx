@@ -16,9 +16,8 @@ import {
   radii,
   spacing,
 } from '@presentation/base/theme';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, isBlank, Numbers } from 'shared-kernel';
 import { useTranslations } from '@presentation/i18n';
-import { isBlank } from '@core/guards/type-guards';
 
 export interface AssistantComposerProps {
   onSend: (text: string) => void;
@@ -40,13 +39,13 @@ export interface AssistantComposerProps {
 export const AssistantComposer = ({ onSend, onSwitchToVoice }: AssistantComposerProps): React.JSX.Element => {
   const t = useTranslations();
   const { colors } = useTheme();
-  const [draft, setDraft] = useState(CharConstants.empty);
+  const [draft, setDraft] = useState(Chars.empty);
   const isReady = !isBlank(draft);
 
   const submit = (): void => {
     if (!isReady) return;
     onSend(draft.trim());
-    setDraft(CharConstants.empty);
+    setDraft(Chars.empty);
   };
 
   return (
@@ -131,7 +130,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.round,
     alignItems: 'center',
     justifyContent: 'center',
-    flexShrink: ValueConstants.zero,
+    flexShrink: Numbers.zero,
   },
-  input: { flex: ValueConstants.one },
+  input: { flex: Numbers.one },
 });

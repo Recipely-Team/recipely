@@ -1,25 +1,16 @@
-/* eslint-disable import/first -- jest.mock() must be hoisted above imports */
-// The native project resolves `kv-store` to the native file; the web pair is bound explicitly here.
-jest.mock('@infrastructure/storage/kv-store', () => jest.requireActual('@infrastructure/storage/kv-store.web'));
-
+/** The web has no keychain: its secret store is the plain one, behind the type that keeps secrets apart. */
+import { InMemoryKeyValueStore, ok } from 'shared-kernel';
 import { secureKvStore } from '@infrastructure/storage/secure-kv-store.web';
 
-describe('secureKvStore on the web', () => {
-  afterEach(() => {
-    Reflect.deleteProperty(globalThis, 'localStorage');
-  });
+jest.mock('@infrastructure/storage/kv-store', () => {
+  const kernel = jest.requireActual<typeof import('shared-kernel')>('shared-kernel');
+  return { kvStore: new kernel.InMemoryKeyValueStore() satisfies InMemoryKeyValueStore };
+});
 
-  it('flags itself as a store that keeps secrets, so callers can refuse to put tokens in it', () => {
-    expect(secureKvStore.isSecretStore).toBe(true);
-  });
-
-  it('answers a failure, not a throw, when the browser blocks storage (private mode)', async () => {
-    (globalThis as { localStorage?: unknown }).localStorage = {
-      getItem: () => {
-        throw new Error('SecurityError');
-      },
-    };
-
-    expect((await secureKvStore.getItem('k')).ok).toBe(false);
-  });
+it('keeps, reads and forgets through the web store', async () => {
+  expect(secureKvStore.isSecure).toBe(true);
+  await secureKvStore.write('device', 'abc');
+  expect(await secureKvStore.read('device')).toEqual(ok('abc'));
+  await secureKvStore.remove('device');
+  expect(await secureKvStore.read('device')).toEqual(ok(null));
 });

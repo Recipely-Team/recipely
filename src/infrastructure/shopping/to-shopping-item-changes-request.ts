@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from 'shared-kernel';
 import type { ShoppingItemChanges } from '@domain/shopping/items/shopping-item-changes';
 import type { ShoppingItemChangesRequestDto } from '@infrastructure/shopping/dtos/shopping-item-changes-request-dto';
 

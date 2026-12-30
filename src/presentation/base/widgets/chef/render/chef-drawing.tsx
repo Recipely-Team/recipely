@@ -1,3 +1,4 @@
+import { Chars } from 'shared-kernel';
 import { useId } from 'react';
 import { View } from 'react-native';
 import Svg from 'react-native-svg';
@@ -30,7 +31,7 @@ export interface ChefDrawingProps {
  *   assistant is doing; the chef only shows it.
  */
 export const ChefDrawing = ({ size, mood, look, frame, clock, voice = null }: ChefDrawingProps): React.JSX.Element => {
-  const prefix = `chef${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const prefix = `chef${useId().replace(/[^a-zA-Z0-9]/g, Chars.empty)}`;
   const scene = chefScene(look, mood);
   const motion = chefMotion(mood);
   const isBust = frame === ChefFrame.Bust;

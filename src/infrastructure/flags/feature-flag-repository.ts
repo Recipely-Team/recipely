@@ -1,7 +1,4 @@
-import { ok, fail } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { isObject } from '@core/guards/type-guards';
+import { fail, type Failure, isRecord, ok, type Result } from 'shared-kernel';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { FeatureFlagRepositoryInterface } from '@domain/flags/feature-flag-repository-interface';
 import type { FeatureFlagsResponseDto } from '@infrastructure/flags/feature-flags-dto';
@@ -21,7 +18,7 @@ export class FeatureFlagRepository implements FeatureFlagRepositoryInterface {
     const result = await this.http.get<FeatureFlagsResponseDto>(ApiRoutes.flags);
     if (!result.ok) return fail(result.failure);
     const flags = result.value.flags;
-    if (!isObject(flags)) return ok({});
+    if (!isRecord(flags)) return ok({});
     const overrides: Record<string, boolean> = {};
     for (const [key, value] of Object.entries(flags)) {
       if (typeof value === 'boolean') overrides[key] = value;

@@ -9,8 +9,8 @@ import { configureRecipeAuthoringStore } from "@application/recipes/create/recip
 import type { MyRecipesStore } from "@application/recipes/my-recipes/my-recipes-store-contract";
 import type { RefineRecipeUseCase } from "@application/recipes/refine/refine-recipe-use-case";
 import type { StoreApi } from 'zustand/vanilla';
-import { UnknownFailure } from "@core/failure";
-import { fail, ok } from "@core/result/result-helpers";
+import { fail, ok } from 'shared-kernel';
+import { UnknownFailure } from '@core/failure';
 import type { CreateRecipeInput } from "@domain/recipes/create/create-recipe-input";
 import { Difficulty } from "@domain/recipes/difficulty";
 import { RecipeEntity } from "@domain/recipes/recipe-entity";

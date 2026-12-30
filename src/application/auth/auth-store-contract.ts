@@ -1,5 +1,4 @@
-import type { Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
+import type { Failure, Result } from 'shared-kernel';
 import type { RegistrationChallenge } from '@domain/auth/registration-challenge';
 import type { AuthStatusType } from '@application/auth/auth-status';
 import type { RequestCreatorTagInput } from '@application/creators/claim/request-creator-tag-input';

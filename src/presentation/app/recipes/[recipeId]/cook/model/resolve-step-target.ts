@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { machineLower } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
 import { StepCursor } from '@presentation/base/hooks/assistant/args/resolving/step-cursor';
 
@@ -14,11 +14,11 @@ export const resolveStepTarget = (arg: string | undefined, index: number, count:
   const asked = machineLower(arg ?? StepCursor.Next);
   const target =
     asked === StepCursor.Next
-      ? index + ValueConstants.one
+      ? index + Numbers.one
       : asked === StepCursor.Previous
-        ? index - ValueConstants.one
+        ? index - Numbers.one
         : asked === StepCursor.Current
           ? index
-          : Number.parseInt(asked, 10) - ValueConstants.one;
-  return Number.isInteger(target) && target >= ValueConstants.zero && target < count ? target : null;
+          : Number.parseInt(asked, 10) - Numbers.one;
+  return Number.isInteger(target) && target >= Numbers.zero && target < count ? target : null;
 };

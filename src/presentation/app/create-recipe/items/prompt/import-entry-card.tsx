@@ -19,7 +19,7 @@ import {
   borderWidths,
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface ImportEntryCardProps {
   onPress: () => void;
@@ -91,8 +91,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   body: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
     gap: spacing.xxs,
   },
   title: {

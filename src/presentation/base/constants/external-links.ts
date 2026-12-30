@@ -1,4 +1,4 @@
-import { CharConstants, UrlConstants } from '@core/constants';
+import { Chars, UrlSchemes } from 'shared-kernel';
 
 /**
  * Addresses outside the app.
@@ -10,12 +10,12 @@ import { CharConstants, UrlConstants } from '@core/constants';
  *   quietly forks when a second screen needs the same link.
  * - **Share links encode what they carry**; callers pass plain text.
  */
-export const instagramProfileUrl = (handle: string): string => `${UrlConstants.httpsScheme}instagram.com/${handle}`;
+export const instagramProfileUrl = (handle: string): string => `${UrlSchemes.https}instagram.com/${handle}`;
 
-export const tiktokProfileUrl = (handle: string): string => `${UrlConstants.httpsScheme}www.tiktok.com/${CharConstants.at}${handle}`;
+export const tiktokProfileUrl = (handle: string): string => `${UrlSchemes.https}www.tiktok.com/${Chars.at}${handle}`;
 
 /** WhatsApp's own chat picker on phones, WhatsApp Web elsewhere. */
-export const whatsappShareUrl = (text: string): string => `${UrlConstants.httpsScheme}wa.me/?text=${encodeURIComponent(text)}`;
+export const whatsappShareUrl = (text: string): string => `${UrlSchemes.https}wa.me/?text=${encodeURIComponent(text)}`;
 
 export const smsShareUrl = (body: string): string => `sms:?body=${encodeURIComponent(body)}`;
 

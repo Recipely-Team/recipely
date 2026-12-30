@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * A nutrition figure in the reader's locale — `4,5` in Turkish, `4.5` in
@@ -6,4 +6,4 @@ import { ValueConstants } from '@core/constants';
  * spells it.
  */
 export const formatNutritionNumber = (value: number, locale: string): string =>
-  value.toLocaleString(locale, { maximumFractionDigits: ValueConstants.one });
+  value.toLocaleString(locale, { maximumFractionDigits: Numbers.one });

@@ -1,4 +1,4 @@
-import { isString } from '@core/guards/type-guards';
+import { isString } from 'shared-kernel';
 
 /** A field the model sent as a number or a numeric string; `undefined` when absent, `NaN` when unreadable. */
 export const readNumber = (value: unknown): number | undefined => {

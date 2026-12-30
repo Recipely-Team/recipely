@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { StatsPost } from '@domain/instagram/stats/stats-post';
 import { funnelRate } from '@domain/instagram/stats/funnel-rate';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -26,9 +26,9 @@ export const PostRow = ({ post, wide, onPress }: PostRowProps): React.JSX.Elemen
   const colors = useTheme().colors;
   const locale = useLocale();
   const copy = t.creatorStats;
-  const rate = post.sent > ValueConstants.zero ? `${funnelRate(post.opened, post.sent)}%` : CharConstants.emDash;
+  const rate = post.sent > Numbers.zero ? `${funnelRate(post.opened, post.sent)}%` : Chars.emDash;
   const n = (value: number): string => formatWholeNumber(value, locale);
-  const label = `${post.keywords.join(CharConstants.commaSpace)} · ${copy.rowMeta.replace('{s}', n(post.sent)).replace('{o}', n(post.opened)).replace('{v}', n(post.saved))} · ${copy.colRate} ${rate}`;
+  const label = `${post.keywords.join(Chars.commaSpace)} · ${copy.rowMeta.replace('{s}', n(post.sent)).replace('{o}', n(post.opened)).replace('{v}', n(post.saved))} · ${copy.colRate} ${rate}`;
 
   return (
     <Pressable
@@ -80,7 +80,7 @@ export const PostRow = ({ post, wide, onPress }: PostRowProps): React.JSX.Elemen
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, minHeight: StatsMetrics.postRow, paddingVertical: spacing.md, borderTopWidth: StyleSheet.hairlineWidth },
-  grow: { flex: ValueConstants.one, minWidth: ValueConstants.zero },
+  grow: { flex: Numbers.one, minWidth: Numbers.zero },
   stack: { gap: spacing.xs },
   number: { textAlign: 'end', fontVariant: ['tabular-nums'] },
   tabular: { fontVariant: ['tabular-nums'] },

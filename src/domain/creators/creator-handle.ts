@@ -1,7 +1,4 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { CharConstants } from '@core/constants';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { Chars, fail, ok, type Result, ValueObject } from 'shared-kernel';
 import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage, FailureField } from '@core/failure/diagnostic-message';
 import { CreatorHandleRules } from '@domain/creators/creator-handle-rules';
@@ -20,7 +17,7 @@ import type { CreatorPlatformType } from '@domain/creators/creator-platform';
  *   one refused after.
  * - **`value` has no `@`**; `display` adds it back for the screen.
  */
-export class CreatorHandle extends BaseValueObject<string> {
+export class CreatorHandle extends ValueObject<string> {
   private constructor(value: string) {
     super(value);
   }
@@ -53,7 +50,7 @@ export class CreatorHandle extends BaseValueObject<string> {
    * leading `@` — the field draws its own `@`. Case is left for `normalize`.
    */
   static sanitizeInput(raw: string): string {
-    const typed = raw.split(CharConstants.space).join(CharConstants.empty);
+    const typed = raw.split(Chars.space).join(Chars.empty);
     return typed.startsWith(CreatorHandleRules.Prefix) ? typed.slice(CreatorHandleRules.Prefix.length) : typed;
   }
 
@@ -64,7 +61,7 @@ export class CreatorHandle extends BaseValueObject<string> {
 
   /** `@handle`, the way both platforms print an account. */
   get display(): string {
-    return `${CreatorHandleRules.Prefix}${this._value}`;
+    return `${CreatorHandleRules.Prefix}${this.value}`;
   }
 
   private static isValid(handle: string, platform: CreatorPlatformType): boolean {

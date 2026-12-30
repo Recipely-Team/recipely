@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { creatorMarkGeometry } from '@presentation/base/widgets/creators/creator-mark-geometry';
 import { useTranslations } from '@presentation/i18n';
@@ -24,7 +24,7 @@ export const CreatorBadge = ({ size }: CreatorBadgeProps): React.JSX.Element => 
       accessibilityLabel={t.creators.approvedBadge}
       style={[
         styles.disc,
-        { width: size, height: size, borderRadius: size / ValueConstants.two, backgroundColor: colors.primary },
+        { width: size, height: size, borderRadius: size / Numbers.two, backgroundColor: colors.primary },
       ]}
     >
       <Ionicons name="checkmark-sharp" size={Math.round(size * creatorMarkGeometry.badgeCheckShare)} color={colors.primaryText} />

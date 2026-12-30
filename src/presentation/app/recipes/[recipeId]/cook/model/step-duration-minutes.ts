@@ -1,4 +1,4 @@
-import { CharConstants , TimeConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers, TimeUnits } from 'shared-kernel';
 
 /** A number, optionally a range ("10-15", "10 to 15"): group 1 is its first value. */
 const AMOUNT = String.raw`(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|to|bis|ila|a|à)\s*\d+(?:[.,]\d+)?)?\s*`;
@@ -29,11 +29,11 @@ const DURATION = new RegExp(
  */
 export const stepDurationMinutes = (step: string): number | null => {
   const match = DURATION.exec(step);
-  const amount = match?.[ValueConstants.one];
+  const amount = match?.[Numbers.one];
   if (match === null || amount === undefined) return null;
 
-  const value = Number.parseFloat(amount.replace(CharConstants.comma, CharConstants.dot));
+  const value = Number.parseFloat(amount.replace(Chars.comma, Chars.dot));
   const isHours = match.groups?.['latinHour'] !== undefined || match.groups?.['gluedHour'] !== undefined;
-  const minutes = Math.round(isHours ? value * TimeConstants.minutesPerHour : value);
-  return minutes > ValueConstants.zero ? minutes : null;
+  const minutes = Math.round(isHours ? value * TimeUnits.minutesPerHour : value);
+  return minutes > Numbers.zero ? minutes : null;
 };

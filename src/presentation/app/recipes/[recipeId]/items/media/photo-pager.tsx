@@ -5,7 +5,7 @@ import { SmartPhoto } from '@presentation/app/recipes/[recipeId]/items/media/sma
 import { fillPhotoPosition } from '@presentation/app/recipes/[recipeId]/model/photos/fill-photo-position';
 import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { photoKey } from '@presentation/app/recipes/[recipeId]/model/photos/photo-key';
 
@@ -68,14 +68,14 @@ export const PhotoPager = ({ media, width, height, current, onSwipe, renderPhoto
   }, [width]);
 
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>): void => {
-    if (width <= ValueConstants.zero) return;
+    if (width <= Numbers.zero) return;
     const index = Math.round(event.nativeEvent.contentOffset.x / width);
     shown.current = index;
     if (target.current !== null) {
       if (index === target.current) target.current = null;
       return;
     }
-    if (index !== current && index >= ValueConstants.zero && index < total) {
+    if (index !== current && index >= Numbers.zero && index < total) {
       swiped.current = true;
       onSwipe(index);
     }
@@ -104,10 +104,10 @@ export const PhotoPager = ({ media, width, height, current, onSwipe, renderPhoto
       initialScrollIndex={current}
       horizontal
       pagingEnabled
-      scrollEnabled={total > ValueConstants.one}
+      scrollEnabled={total > Numbers.one}
       initialNumToRender={EAGER_PHOTOS}
       maxToRenderPerBatch={EAGER_PHOTOS}
-      windowSize={EAGER_PHOTOS + ValueConstants.one}
+      windowSize={EAGER_PHOTOS + Numbers.one}
       showsHorizontalScrollIndicator={false}
       onScroll={onScroll}
       onScrollBeginDrag={() => {

@@ -1,8 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import { LoggableProduct } from '@domain/diary/foods/loggable-product';
 import type { FoodVariant } from '@domain/diary/foods/product/food-variant';
 import { foodDisplayName } from '@domain/diary/foods/product/food-display-name';
@@ -40,7 +38,7 @@ export class FoodDetail {
   /** The variant a list row pointed at, or the first when it is not (or no longer) there. */
   variantIndexOf(foodVariantId: string | null): number {
     const index = this.props.variants.findIndex((variant) => variant.foodVariantId === foodVariantId);
-    return index < ValueConstants.zero ? ValueConstants.zero : index;
+    return index < Numbers.zero ? Numbers.zero : index;
   }
 
   productAt(index: number): LoggableProduct {

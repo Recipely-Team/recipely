@@ -3,7 +3,8 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jes
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { NetworkFailure, type Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
+import { NetworkFailure } from '@core/failure';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';

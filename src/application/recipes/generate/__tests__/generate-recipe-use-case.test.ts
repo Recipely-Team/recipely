@@ -1,7 +1,7 @@
 import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repository';
 import { GenerateRecipeUseCase } from '@application/recipes/generate/generate-recipe-use-case';
+import { fail, ok } from 'shared-kernel';
 import { ErrorMessageKey, UnknownFailure, ValidationFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { DietProfile } from '@domain/diet/diet-profile';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
@@ -54,7 +54,7 @@ describe('GenerateRecipeUseCase.execute', () => {
     if (!r.ok) {
       expect(r.failure).toBeInstanceOf(ValidationFailure);
       expect((r.failure as ValidationFailure).messageKey).toBe(ErrorMessageKey.promptRequired);
-      expect((r.failure as ValidationFailure).code).toBe('validation');
+      expect((r.failure as ValidationFailure).code.value).toBe('validation');
     }
     expect(repo.generateCallCount).toBe(0);
   });

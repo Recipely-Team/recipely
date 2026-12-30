@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, Mask, Path, Rect } from 'react-native-svg';
 import type { CampaignArtType } from '@domain/campaigns/campaign-art';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { BrandColors} from '@presentation/base/theme';
 import { campaignSizes } from '@presentation/base/widgets/launch-campaign/launch-campaign-sizes';
 import { ART_LAYOUTS, ART_VIEW_BOX, CampaignArtFrame, CRESCENT_CUT as CUT, STAR_ARMS as STAR, type CampaignArtFrameType } from '@presentation/base/widgets/launch-campaign/launch-campaign-geometry';
@@ -14,7 +14,7 @@ const starPath = (x: number, y: number, size: number): string => {
   return [
     `M${x} ${y - long}`, `L${x + short} ${y - short}`, `L${x + long} ${y}`, `L${x + short} ${y + short}`,
     `L${x} ${y + long}`, `L${x - short} ${y + short}`, `L${x - long} ${y}`, `L${x - short} ${y - short}`, 'Z',
-  ].join(CharConstants.space);
+  ].join(Chars.space);
 };
 
 export interface CampaignArtLayerProps {
@@ -26,7 +26,7 @@ export interface CampaignArtLayerProps {
 export const CampaignArtLayer = ({ art, frame }: CampaignArtLayerProps): React.JSX.Element => {
   const layout = ART_LAYOUTS[art][frame];
   const crescent = layout.crescent;
-  const [crescentX, crescentY, crescentR] = crescent ?? [ValueConstants.zero, ValueConstants.zero, ValueConstants.zero];
+  const [crescentX, crescentY, crescentR] = crescent ?? [Numbers.zero, Numbers.zero, Numbers.zero];
   return (
     <View style={[StyleSheet.absoluteFill, styles.column]} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
     <Svg style={frame === CampaignArtFrame.Splash ? styles.splash : StyleSheet.absoluteFill} viewBox={ART_VIEW_BOX[frame]} preserveAspectRatio="xMidYMid slice">

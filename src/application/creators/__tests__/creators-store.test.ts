@@ -1,6 +1,5 @@
-import { NetworkFailure, type Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { NetworkFailure } from '@core/failure';
 import { StoreStatus } from '@application/store/store-status';
 import { configureCreatorsStore } from '@application/creators/creators-store';
 import type { ListCreatorsUseCase } from '@application/creators/list/list-creators-use-case';

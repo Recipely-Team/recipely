@@ -4,7 +4,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { diarySizes, fontSizes, fontWeights, lineHeights, radii, spacing } from '@presentation/base/theme';
 import type { SegmentOption } from '@presentation/base/widgets/diary/segment-option';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface SegmentedTabsProps<K extends string> {
   options: readonly SegmentOption<K>[];
@@ -36,7 +36,7 @@ export const SegmentedTabs = <K extends string>({ options, value, onChange }: Se
               size={fontSizes.caption}
               weight={fontWeights.bold}
               color={isSelected ? colors.primaryText : colors.textMuted}
-              numberOfLines={ValueConstants.two}
+              numberOfLines={Numbers.two}
               ratio={lineHeights.tight}
               style={styles.label}
             >
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     gap: spacing.xxs,
   },
   segment: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: diarySizes.segmentHeight - spacing.xs,
     borderRadius: radii.md,
     alignItems: 'center',

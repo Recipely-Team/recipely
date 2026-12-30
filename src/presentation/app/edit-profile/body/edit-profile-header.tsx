@@ -5,11 +5,11 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 
 /** Grows the 36 pt round button to the 44 pt minimum touch target. */
-const TARGET_SLOP = (controlSizes.touchTarget - controlSizes.iconBtn) / ValueConstants.two;
+const TARGET_SLOP = (controlSizes.touchTarget - controlSizes.iconBtn) / Numbers.two;
 export interface EditProfileHeaderProps {
   topInset: number;
   saveEnabled: boolean;
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   headerTitle: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontWeight: fontWeights.bold,
   },
   saveBtn: {

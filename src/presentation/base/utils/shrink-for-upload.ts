@@ -3,7 +3,7 @@ import {
   MEDIA_UPLOAD_MAX_EDGE,
   MEDIA_UPLOAD_QUALITY,
 } from '@infrastructure/constants/media-upload';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** What the picker knows about a chosen photo, and all this needs. */
 interface PickedPhoto {
@@ -42,12 +42,12 @@ export const shrinkForUpload = async (
 ): Promise<string> => {
   const longestEdge = Math.max(photo.width, photo.height);
   const isWide = photo.width >= photo.height;
-  const scale = longestEdge > maxEdge ? maxEdge / longestEdge : ValueConstants.one;
+  const scale = longestEdge > maxEdge ? maxEdge / longestEdge : Numbers.one;
 
   try {
     const result = await manipulateAsync(
       photo.uri,
-      scale < ValueConstants.one
+      scale < Numbers.one
         ? [
             {
               resize: isWide ? { width: maxEdge } : { height: maxEdge },

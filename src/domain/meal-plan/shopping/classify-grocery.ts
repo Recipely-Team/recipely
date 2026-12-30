@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { GroceryAisle, type GroceryAisleType } from '@domain/meal-plan/shopping/grocery-aisle';
 import { GroceryKeywords } from '@domain/meal-plan/shopping/grocery-keywords';
 import { groceryKey } from '@domain/meal-plan/shopping/grocery-key';
@@ -19,10 +19,10 @@ const STAPLES = normalized(GroceryKeywords.staples);
 const SKIPPED = normalized(GroceryKeywords.skipped);
 
 /** The keyword starts a word of `key` — "et" is meat in "et suyu", not in "beet". */
-const startsAWord = (key: string, word: string): boolean => key.startsWith(word) || key.includes(`${CharConstants.space}${word}`);
+const startsAWord = (key: string, word: string): boolean => key.startsWith(word) || key.includes(`${Chars.space}${word}`);
 
 const aisleOf = (key: string): GroceryAisleType => {
-  let best: { aisle: GroceryAisleType; length: number } = { aisle: GroceryAisle.Pantry, length: ValueConstants.zero };
+  let best: { aisle: GroceryAisleType; length: number } = { aisle: GroceryAisle.Pantry, length: Numbers.zero };
   for (const [aisle, words] of AISLE_WORDS) {
     for (const word of words) {
       if (word.length > best.length && startsAWord(key, word)) best = { aisle, length: word.length };
@@ -39,7 +39,7 @@ export const classifyGrocery = (name: string): GroceryClass => {
   const key = groceryKey(name);
   return {
     aisle: aisleOf(key),
-    isStaple: STAPLES.some((word) => key === word || key.startsWith(`${word}${CharConstants.space}`)),
-    isSkipped: SKIPPED.some((word) => key === word || key.endsWith(`${CharConstants.space}${word}`)),
+    isStaple: STAPLES.some((word) => key === word || key.startsWith(`${word}${Chars.space}`)),
+    isSkipped: SKIPPED.some((word) => key === word || key.endsWith(`${Chars.space}${word}`)),
   };
 };

@@ -13,7 +13,7 @@ import {
   controlSizes,
   borderWidths,
 } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface EditableItemsSectionProps {
   icon: React.ComponentProps<typeof Ionicons>['name'];
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   actionGrow: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   addBtn: {
     flexDirection: 'row',

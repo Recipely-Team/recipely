@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import type { HouseholdResponseDto } from '@infrastructure/households/dtos/household-response-dto';
 import { HouseholdRepository } from '@infrastructure/households/household-repository';
 import { withHttpVerbs } from '@infrastructure/network/http/__fixtures__/with-http-verbs';

@@ -2,7 +2,7 @@ import { ListState } from '@presentation/base/hooks/assistant/args/describing/li
 import { useStore } from 'zustand';
 import { rowAt } from '@presentation/base/hooks/assistant/args/resolving/row-at';
 import { useCallback } from 'react';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
@@ -182,7 +182,7 @@ export const useAssistantRecipeActions = (deps: AssistantRecipeActionsDeps): voi
     AssistantAction.StartTimer,
     useCallback(async (): Promise<AssistantActionResultType> => {
       // The recipe's own cook timer: the one the screen shows and can stop.
-      if (cookTimeMinutes <= ValueConstants.zero) return { ok: false, error: AssistantActionError.NoCookTime };
+      if (cookTimeMinutes <= Numbers.zero) return { ok: false, error: AssistantActionError.NoCookTime };
       onStartCookTimer();
       return { ok: true, title: recipeName, n: { min: cookTimeMinutes } };
     }, [cookTimeMinutes, onStartCookTimer, recipeName]),
@@ -191,7 +191,7 @@ export const useAssistantRecipeActions = (deps: AssistantRecipeActionsDeps): voi
   useAssistantAction(
     AssistantAction.AddComment,
     async (arg?: string): Promise<AssistantActionResultType> => {
-      if (arg === undefined || arg === CharConstants.empty) return { ok: false, error: AssistantActionError.Empty };
+      if (arg === undefined || arg === Chars.empty) return { ok: false, error: AssistantActionError.Empty };
       // The text goes with the call; the field would still hold the previous render's value.
       onPostComment(arg);
       return { ok: true, title: recipeName };
@@ -209,7 +209,7 @@ export const useAssistantRecipeActions = (deps: AssistantRecipeActionsDeps): voi
         ok: true,
         n: {
           ing: ingredients.length,
-          checked: checkedIngredients.filter(Boolean).length + (checkedIngredients[index] === true ? ValueConstants.minusOne : ValueConstants.one),
+          checked: checkedIngredients.filter(Boolean).length + (checkedIngredients[index] === true ? Numbers.minusOne : Numbers.one),
         },
       };
     },
@@ -225,7 +225,7 @@ export const useAssistantRecipeActions = (deps: AssistantRecipeActionsDeps): voi
         ok: true,
         n: {
           step: instructions.length,
-          done: completedSteps.filter(Boolean).length + (completedSteps[index] === true ? ValueConstants.minusOne : ValueConstants.one),
+          done: completedSteps.filter(Boolean).length + (completedSteps[index] === true ? Numbers.minusOne : Numbers.one),
         },
       };
     },

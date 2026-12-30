@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
-import { ValueConstants } from '@core/constants';
-import { isString } from '@core/guards/type-guards';
+import { isString, Numbers } from 'shared-kernel';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
@@ -115,7 +114,7 @@ export const useAssistantLogFood = ({ openRecipeFood, defaultDate, onLogged, sig
         const now = new Date();
         const date = args.date === null ? { ok: true as const, value: defaultDate() } : resolveDiaryDate(args.date, CalendarDate.today(now));
         if (!date.ok) return { ok: false, error: date.error };
-        const servings = Servings.create(args.servings ?? ValueConstants.one);
+        const servings = Servings.create(args.servings ?? Numbers.one);
         if (!servings.ok) return { ok: false, error: DiaryArgError.InvalidServings };
         const food = await resolveFood(args);
         if (isString(food)) return { ok: false, error: food };

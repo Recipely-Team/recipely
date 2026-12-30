@@ -9,7 +9,7 @@ import { spacing, radii, fontSizes, fontWeights, lineHeights, lineHeightFor, let
 import { useTranslations, useLocale } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import type { ProfileStatsState } from '@presentation/app/profile/model/profile-stats-state';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { formatCompactCount } from '@presentation/base/utils/format-compact-count';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 
@@ -48,7 +48,7 @@ export const ProfileStats = ({ stats, isGrid = false }: ProfileStatsProps): Reac
     : [styles.statsRow, { backgroundColor: colors.surface, borderColor: colors.cardBorder }];
   const cellStyle = (idx: number, count: number) => [
     isGrid ? [styles.statTile, { backgroundColor: colors.surface }] : styles.statCell,
-    !isGrid && idx < count - ValueConstants.one ? [styles.statDivider, { borderEndColor: colors.border }] : null,
+    !isGrid && idx < count - Numbers.one ? [styles.statDivider, { borderEndColor: colors.border }] : null,
   ];
 
   if (stats.status === StoreStatus.Loading) {
@@ -158,19 +158,19 @@ const styles = StyleSheet.create({
   },
   statTile: {
     flexBasis: '45%',
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     alignItems: 'center',
     gap: spacing.xs,
     paddingVertical: spacing.md,
     borderRadius: radii.lg,
   },
   statCell: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     gap: spacing.xs,
   },
   statDivider: {
-    borderEndWidth: ValueConstants.one,
+    borderEndWidth: Numbers.one,
   },
   statValue: {
     fontWeight: fontWeights.heavy,

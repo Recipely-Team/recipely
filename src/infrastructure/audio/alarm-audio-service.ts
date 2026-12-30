@@ -9,7 +9,7 @@ import {
   type AudioSource,
   type AudioStatus,
 } from 'expo-audio';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { AlarmAudioServiceInterface } from '@domain/audio/alarm-audio-service-interface';
 import { ALARM_SOUND_ASSET } from '@infrastructure/constants/assets';
 
@@ -70,13 +70,13 @@ export class AlarmAudioService implements AlarmAudioServiceInterface {
    * it owns a player, so a dismiss landing inside that gap used to leave the
    * player created afterwards ringing with nothing left to stop it.
    */
-  private generation = ValueConstants.zero;
+  private generation = Numbers.zero;
 
   async start(): Promise<void> {
     if (isWeb()) return;
     if (this.player !== null) return;
 
-    this.generation += ValueConstants.one;
+    this.generation += Numbers.one;
     const generation = this.generation;
 
     // Session setup and playback fail separately; a session failure must never skip playback.
@@ -98,18 +98,18 @@ export class AlarmAudioService implements AlarmAudioServiceInterface {
     try {
       const player = createAudioPlayer(ALARM_SOURCE);
       player.loop = true;
-      player.volume = ValueConstants.one;
+      player.volume = Numbers.one;
       player.play();
 
       // Re-issue play once loaded: an early play() on iOS is silent.
-      let attempts = ValueConstants.zero;
+      let attempts = Numbers.zero;
       this.statusSubscription = player.addListener(
         'playbackStatusUpdate',
         (status: AudioStatus) => {
           if (generation !== this.generation) return;
           if (!status.isLoaded || status.playing) return;
           if (attempts >= MAX_PLAY_ATTEMPTS) return;
-          attempts += ValueConstants.one;
+          attempts += Numbers.one;
           player.play();
         },
       );
@@ -121,7 +121,7 @@ export class AlarmAudioService implements AlarmAudioServiceInterface {
   }
 
   async stop(): Promise<void> {
-    this.generation += ValueConstants.one;
+    this.generation += Numbers.one;
     this.statusSubscription?.remove();
     this.statusSubscription = null;
 

@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { shoppingSections } from '@presentation/app/shopping-list/model/shopping-sections';
 import { shoppingAmountText } from '@domain/shopping/items/shopping-amount-text';
@@ -24,11 +24,11 @@ interface ShoppingShareWords {
 export const shoppingShareText = (sections: ReturnType<typeof shoppingSections>, words: ShoppingShareWords): string => {
   const line = (item: ShoppingItemEntity): string => {
     const amount = shoppingAmountText(item.quantity, item.unit, words.decimalMark);
-    const text = amount.length > ValueConstants.zero ? `${amount}${CharConstants.space}${item.label}` : item.label;
-    return `${item.checked ? TICKED_BOX : OPEN_BOX}${CharConstants.space}${text}`;
+    const text = amount.length > Numbers.zero ? `${amount}${Chars.space}${item.label}` : item.label;
+    return `${item.checked ? TICKED_BOX : OPEN_BOX}${Chars.space}${text}`;
   };
   return [
     words.title,
-    ...sections.flatMap(({ title, lines }) => [CharConstants.empty, title, ...lines.map(line)]),
-  ].join(CharConstants.newline);
+    ...sections.flatMap(({ title, lines }) => [Chars.empty, title, ...lines.map(line)]),
+  ].join(Chars.newline);
 };

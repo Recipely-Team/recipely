@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, radii, spacing } from '@presentation/base/theme';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   tick: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
@@ -53,6 +53,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     paddingStart: spacing.md,
   },
-  text: { flex: ValueConstants.one },
+  text: { flex: Numbers.one },
   button: { width: controlSizes.touchTarget, height: controlSizes.touchTarget },
 });

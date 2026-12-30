@@ -9,7 +9,7 @@ jest.mock('expo-router', () => ({
 }));
 
 import { act } from 'react-test-renderer';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import { StatsRange } from '@domain/instagram/stats/stats-range';
 import { configureCreatorStatsStore } from '@application/instagram/stats/creator-stats-store';
 import { GetCreatorStatsUseCase } from '@application/instagram/stats/get-creator-stats-use-case';

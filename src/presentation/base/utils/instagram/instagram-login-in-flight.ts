@@ -1,6 +1,6 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
-let open = ValueConstants.zero;
+let open = Numbers.zero;
 
 /**
  * Whether this app instance has an Instagram login open right now — so the
@@ -11,12 +11,12 @@ let open = ValueConstants.zero;
  */
 export const InstagramLoginInFlight = {
   begin: (): void => {
-    open += ValueConstants.one;
+    open += Numbers.one;
   },
   end: (): void => {
-    open = Math.max(ValueConstants.zero, open - ValueConstants.one);
+    open = Math.max(Numbers.zero, open - Numbers.one);
   },
   get isOpen(): boolean {
-    return open > ValueConstants.zero;
+    return open > Numbers.zero;
   },
 };

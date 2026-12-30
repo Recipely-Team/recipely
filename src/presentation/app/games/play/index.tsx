@@ -6,7 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -55,7 +55,7 @@ export const GamePlayScreen = (): React.JSX.Element => {
     if (!hasCatalog) void loadCatalog();
   }, [hasCatalog, loadCatalog]);
   const entry = hasCatalog ? (catalog.games.find((g) => g.id === game) ?? null) : null;
-  const [reloadKey, setReloadKey] = useState(ValueConstants.zero);
+  const [reloadKey, setReloadKey] = useState(Numbers.zero);
   const [loadPhase, setPhase] = useState<'loading' | 'playing' | 'failed'>('loading');
   const isUnknown = catalog.status === GamesCatalogStatus.Failed || (hasCatalog && entry === null);
   const phase = isUnknown ? 'failed' : loadPhase;
@@ -63,7 +63,7 @@ export const GamePlayScreen = (): React.JSX.Element => {
   const launchUrl = useGameLaunchUrl(entry?.id ?? null, entry?.url ?? null);
   useGameLoadTimeout(launchUrl !== null && phase === 'loading', reloadKey, M.loadTimeoutMs, () => setPhase('failed'));
   const close = (): void => (router.canGoBack() ? router.back() : router.replace(RoutePaths.games));
-  const launch = { kitVersion: 1, gameId: entry?.id ?? CharConstants.empty, locale, chef: look, player: { name: user?.displayName ?? null }, settings: { sound: true, haptics: true } };
+  const launch = { kitVersion: 1, gameId: entry?.id ?? Chars.empty, locale, chef: look, player: { name: user?.displayName ?? null }, settings: { sound: true, haptics: true } };
   const onMessage = (m: GameToHost): void => {
     if (m.type === 'ready') setPhase('playing');
     else if (m.type === 'exit') close();
@@ -79,7 +79,7 @@ export const GamePlayScreen = (): React.JSX.Element => {
   const retry = (): void => {
     if (isUnknown) void loadCatalog();
     setPhase('loading');
-    setReloadKey((k) => k + ValueConstants.one);
+    setReloadKey((k) => k + Numbers.one);
   };
 
   return (
@@ -125,7 +125,7 @@ export const GamePlayScreen = (): React.JSX.Element => {
 export default GamePlayScreen;
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   cover: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.xl },
   center: { textAlign: 'center' },
   retry: { minHeight: controlSizes.button, paddingHorizontal: spacing.xl, borderRadius: radii.lg, alignItems: 'center', justifyContent: 'center' },

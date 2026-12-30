@@ -5,7 +5,7 @@ import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/us
 import { useDiaryTones } from '@presentation/base/theme/colors/tones/use-diary-tones';
 import { borderWidths, fontSizes, fontWeights, fridgeSizes, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface MissingChipsProps {
   missing: readonly string[];
@@ -21,7 +21,7 @@ export const MissingChips = ({ missing }: MissingChipsProps): React.JSX.Element 
   const on = useDiaryTones().on;
   const copy = t.fridge;
 
-  if (missing.length === ValueConstants.zero) {
+  if (missing.length === Numbers.zero) {
     return (
       <View style={[styles.pill, styles.everything, { backgroundColor: on.bg }]}>
         <Ionicons name="checkmark-circle" size={iconSizes.sm} color={on.fg} />

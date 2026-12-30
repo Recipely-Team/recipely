@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { StatsPost } from '@domain/instagram/stats/stats-post';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -35,21 +35,21 @@ export const PostsSection = ({ posts, wide, onOpen }: PostsSectionProps): React.
       </SizedText>
       {wide ? (
         <View style={styles.head}>
-          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={ValueConstants.one} style={[styles.caps, { width: StatsMetrics.postColumn }]}>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={Numbers.one} style={[styles.caps, { width: StatsMetrics.postColumn }]}>
             {copy.colPost.toUpperCase()}
           </SizedText>
-          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={ValueConstants.one} style={[styles.caps, styles.grow]}>
+          <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={Numbers.one} style={[styles.caps, styles.grow]}>
             {copy.colKeywords.toUpperCase()}
           </SizedText>
           {columns.map((c) => (
-            <SizedText key={c.key} size={fontSizes.small} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={ValueConstants.one} style={[styles.caps, styles.right, { width: c.width }]}>
+            <SizedText key={c.key} size={fontSizes.small} weight={fontWeights.bold} color={colors.textSubtle} numberOfLines={Numbers.one} style={[styles.caps, styles.right, { width: c.width }]}>
               {c.label.toUpperCase()}
             </SizedText>
           ))}
           <View style={styles.chevronSpace} />
         </View>
       ) : null}
-      {posts.slice(ValueConstants.zero, shown).map((post) => (
+      {posts.slice(Numbers.zero, shown).map((post) => (
         <PostRow key={post.ruleId} post={post} wide={wide} onPress={onOpen} />
       ))}
       {posts.length > shown ? (
@@ -70,7 +70,7 @@ export const PostsSection = ({ posts, wide, onOpen }: PostsSectionProps): React.
 const styles = StyleSheet.create({
   card: { padding: spacing.lg, gap: spacing.sm, borderRadius: radii.xl, borderWidth: borderWidths.hairline },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, paddingTop: spacing.sm },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
   right: { textAlign: 'end' },
   caps: { letterSpacing: letterSpacings.wide },
   chevronSpace: { width: spacing.lg2 },

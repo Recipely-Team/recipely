@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { DmKeywords } from '@domain/instagram/dm/dm-keywords';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
@@ -25,7 +25,7 @@ export interface KeywordsStepProps {
   onRemove: (word: string) => void;
 }
 
-const SEPARATOR = CharConstants.comma;
+const SEPARATOR = Chars.comma;
 
 /**
  * Step 2 (spec §3): the trigger words — typed (Enter or a comma adds),
@@ -38,8 +38,8 @@ export const KeywordsStep = ({ keywords, input, error, onInput, onAdd, onRemove,
   const surfaces = useSeveritySurfaces();
   const locale = useLocale();
   const copy = t.instagram;
-  const [comment, setComment] = useState(CharConstants.empty);
-  const match = comment.trim().length === ValueConstants.zero ? undefined : keywords.matchIn(comment, locale);
+  const [comment, setComment] = useState(Chars.empty);
+  const match = comment.trim().length === Numbers.zero ? undefined : keywords.matchIn(comment, locale);
   const look = match === null ? surfaces[SeverityType.Neutral] : surfaces[SeverityType.Success];
   const field = [styles.input, { color: colors.text, backgroundColor: colors.inputBackground, borderColor: colors.inputBorder }];
 
@@ -54,7 +54,7 @@ export const KeywordsStep = ({ keywords, input, error, onInput, onAdd, onRemove,
       <View style={styles.addRow}>
         <ReadableTextInput
           value={input}
-          onChangeText={(text) => (text.endsWith(SEPARATOR) ? onAdd(text.slice(ValueConstants.zero, -SEPARATOR.length)) : onInput(text))}
+          onChangeText={(text) => (text.endsWith(SEPARATOR) ? onAdd(text.slice(Numbers.zero, -SEPARATOR.length)) : onInput(text))}
           onSubmitEditing={() => onAdd(input)}
           placeholder={copy.keywordPlaceholder}
           placeholderTextColor={colors.textMuted}
@@ -117,7 +117,7 @@ export const KeywordsStep = ({ keywords, input, error, onInput, onAdd, onRemove,
 const styles = StyleSheet.create({
   stack: { gap: spacing.md, paddingBottom: spacing.xl },
   addRow: { flexDirection: 'row', gap: spacing.sm },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
   input: { minHeight: AutomationMetrics.connectButton, borderRadius: radii.lg, borderWidth: borderWidths.hairline, paddingHorizontal: spacing.md, fontSize: fontSizes.body },
   add: { minHeight: AutomationMetrics.connectButton, paddingHorizontal: spacing.lg, borderRadius: radii.lg, justifyContent: 'center' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },

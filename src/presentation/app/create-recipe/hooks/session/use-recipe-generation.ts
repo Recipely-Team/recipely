@@ -7,6 +7,7 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTranslations } from '@presentation/i18n';
 import { showDangerToast, showErrorToast } from '@presentation/base/feedback/show-toast';
 import { failureKeyMessage, failureToastMessage } from '@presentation/base/errors/failure-lookups';
+import { Chars, Numbers } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { useRequestDiet } from '@presentation/app/create-recipe/hooks/session/use-request-diet';
 import { useDraftAutosave } from '@presentation/app/create-recipe/hooks/session/use-draft-autosave';
@@ -22,7 +23,6 @@ import { useRefineProposal } from '@presentation/app/create-recipe/hooks/session
 import type { ChatMessage } from '@domain/drafts/chat-message';
 import type { DraftRecipeSnapshot } from '@domain/drafts/draft-recipe-snapshot';
 import { PhaseType } from '@presentation/app/create-recipe/model/phase-type';
-import { CharConstants, ValueConstants } from '@core/constants';
 import { RoutePaths } from '@presentation/base/constants';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { importReviewOf } from '@presentation/app/create-recipe/model/review/import-review-of';
@@ -80,14 +80,14 @@ export const useRecipeGeneration = ({
 
   // A draft opens in Resuming: it is fetched asynchronously.
   const [phase, setPhase] = useState<PhaseType>(draftId === undefined && editRecipeId === undefined ? PhaseType.Prompt : PhaseType.Resuming);
-  const [prompt, setPrompt] = useState(CharConstants.empty);
+  const [prompt, setPrompt] = useState(Chars.empty);
   const [generateError, setGenerateError] = useState<string | null>(null);
-  const [originalPrompt, setOriginalPrompt] = useState(CharConstants.empty);
+  const [originalPrompt, setOriginalPrompt] = useState(Chars.empty);
 
   // The assistant generates via ?prompt=; a ?draftId= being resumed wins.
   const startedFromParam = useRef(false);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
-  const [chatInput, setChatInput] = useState(CharConstants.empty);
+  const [chatInput, setChatInput] = useState(Chars.empty);
   const [isChatExpanded, setChatExpanded] = useState(false);
   /**
    * The draft exactly as this screen adopted it, or null for one started here.
@@ -169,9 +169,9 @@ export const useRecipeGeneration = ({
     readDiet,
   });
 
-  const generation = useRef<number>(ValueConstants.zero);
+  const generation = useRef<number>(Numbers.zero);
   const onCancelGenerate = useCallback((): void => {
-    generation.current += ValueConstants.one;
+    generation.current += Numbers.one;
     recipeAuthoringStore.getState().resetGenerateState();
     setPhase(PhaseType.Prompt);
   }, [recipeAuthoringStore]);
@@ -179,11 +179,11 @@ export const useRecipeGeneration = ({
   const runGenerate = useCallback(
     async (text: string): Promise<void> => {
       const trimmed = text.trim();
-      if (trimmed.length === ValueConstants.zero) return;
+      if (trimmed.length === Numbers.zero) return;
       setOriginalPrompt(trimmed);
       setGenerateError(null);
       setPhase(PhaseType.Generating);
-      generation.current += ValueConstants.one;
+      generation.current += Numbers.one;
       const mine = generation.current;
       await recipeAuthoringStore.getState().generateRecipe(trimmed, await readDiet());
       // Cancelled while waiting: the answer is dropped, the prompt screen stays.
@@ -218,7 +218,7 @@ export const useRecipeGeneration = ({
 
   // Any prompt edit clears the stale error.
   useEffect(() => {
-    if (promptParam === undefined || promptParam === CharConstants.empty) return;
+    if (promptParam === undefined || promptParam === Chars.empty) return;
     if (draftId !== undefined || editRecipeId !== undefined || startedFromParam.current) return;
     startedFromParam.current = true;
     setPrompt(promptParam);
@@ -230,13 +230,13 @@ export const useRecipeGeneration = ({
     setGenerateError(null);
   };
   const onAppendChip = (chip: string): void => {
-    setPrompt((p) => (p.trim().length === ValueConstants.zero ? chip : `${p}, ${chip.toLowerCase()}`));
+    setPrompt((p) => (p.trim().length === Numbers.zero ? chip : `${p}, ${chip.toLowerCase()}`));
     setGenerateError(null);
   };
   const onStartBlank = (): void => {
     setRecipe(emptyEditable());
     setChatHistory([]);
-    setOriginalPrompt(CharConstants.empty);
+    setOriginalPrompt(Chars.empty);
     setPhase(PhaseType.Preview);
   };
   const onResumeDraft = (): void => {
@@ -284,7 +284,7 @@ export const useRecipeGeneration = ({
     chatExpanded: isChatExpanded,
     onExpandChat: () => setChatExpanded(true),
     onCollapseChat: () => setChatExpanded(false),
-    canRegenerate: originalPrompt.length > ValueConstants.zero,
+    canRegenerate: originalPrompt.length > Numbers.zero,
     onRegenerate: () => void runGenerate(originalPrompt),
     proposal,
     onSubmitRefine,

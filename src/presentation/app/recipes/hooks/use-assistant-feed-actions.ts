@@ -16,7 +16,7 @@ import { resolveTargetName } from '@presentation/base/hooks/assistant/args/resol
 import { SortKey } from '@presentation/app/recipes/model/sorting/sort-key';
 import type { UiFilters } from '@presentation/app/recipes/model/filtering/ui-filters';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 /** The feed capability the assistant borrows, named where it is consumed. */
 interface AssistantFeedActionsDeps {
@@ -104,14 +104,14 @@ export const useAssistantFeedActions = (deps: AssistantFeedActionsDeps): void =>
             if (key === null) return { ok: false, error: taxonomyError(cuisineOptions, CUISINE) };
             if (filters.cuisines.includes(key)) return { ok: true, n: filterCounts(filters) };
             onToggleCuisineQuick(key);
-            return { ok: true, n: filterCounts(filters, CUISINE, ValueConstants.one) };
+            return { ok: true, n: filterCounts(filters, CUISINE, Numbers.one) };
           }
           case CATEGORY: {
             const key = resolveTaxonomyKey(categoryOptions, parsed.value);
             if (key === null) return { ok: false, error: taxonomyError(categoryOptions, CATEGORY) };
             if (filters.categories.includes(key)) return { ok: true, n: filterCounts(filters) };
             onToggleCategory(key);
-            return { ok: true, n: filterCounts(filters, CATEGORY, ValueConstants.one) };
+            return { ok: true, n: filterCounts(filters, CATEGORY, Numbers.one) };
           }
           case DIFFICULTY: {
             const difficulty = asDifficulty(t, parsed.value);
@@ -147,13 +147,13 @@ export const useAssistantFeedActions = (deps: AssistantFeedActionsDeps): void =>
             if (!filters.cuisines.includes(key)) return { ok: false, error: AssistantActionError.NotApplied };
             // Same path as tapping the chip off.
             onToggleCuisineQuick(key);
-            return { ok: true, n: filterCounts(filters, CUISINE, ValueConstants.minusOne) };
+            return { ok: true, n: filterCounts(filters, CUISINE, Numbers.minusOne) };
           }
           case CATEGORY: {
             const key = resolveTaxonomyKey(categoryOptions, parsed.value);
             if (key === null) return { ok: false, error: taxonomyError(categoryOptions, CATEGORY) };
             onRemoveCategory(key);
-            return { ok: true, n: filterCounts(filters, CATEGORY, ValueConstants.minusOne) };
+            return { ok: true, n: filterCounts(filters, CATEGORY, Numbers.minusOne) };
           }
           case DIFFICULTY: {
             const difficulty = asDifficulty(t, parsed.value);
@@ -181,7 +181,7 @@ export const useAssistantFeedActions = (deps: AssistantFeedActionsDeps): void =>
     useCallback(async (): Promise<AssistantActionResultType> => {
       // Unconditional and clears the query too (a stale count would skip it).
       onClearAllFilters();
-      return { ok: true, n: { filters: ValueConstants.zero } };
+      return { ok: true, n: { filters: Numbers.zero } };
     }, [onClearAllFilters]),
   );
 
@@ -189,7 +189,7 @@ export const useAssistantFeedActions = (deps: AssistantFeedActionsDeps): void =>
     AssistantAction.Sort,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const key = asSortKey(t, arg ?? CharConstants.empty);
+        const key = asSortKey(t, arg ?? Chars.empty);
         if (key === null) return { ok: false, error: AssistantActionError.UnknownSort };
         onChangeSort(key);
         return { ok: true };
@@ -243,7 +243,7 @@ function asSortKey(t: TranslationsType, value: string): SortKey | null {
     (Object.values(SortKey) as SortKey[]).map((key) => ({ key, name: labels[key] })),
     value,
   );
-  return (Object.values(SortKey) as string[]).includes(matched ?? CharConstants.empty)
+  return (Object.values(SortKey) as string[]).includes(matched ?? Chars.empty)
     ? (matched as SortKey)
     : null;
 }
@@ -256,7 +256,7 @@ function asSortKey(t: TranslationsType, value: string): SortKey | null {
  * the state it had a moment ago, and it would say "two cuisines" having just
  * added the third.
  */
-function filterCounts(filters: UiFilters, axis?: string, delta = ValueConstants.zero): Record<string, number> {
+function filterCounts(filters: UiFilters, axis?: string, delta = Numbers.zero): Record<string, number> {
   const counts: Record<string, number> = {
     cuisine: filters.cuisines.length,
     category: filters.categories.length,
@@ -274,7 +274,7 @@ function filterCounts(filters: UiFilters, axis?: string, delta = ValueConstants.
  * tell the user something untrue.
  */
 function taxonomyError(options: readonly TaxonomyItem[], kind: string): string {
-  return options.length === ValueConstants.zero
+  return options.length === Numbers.zero
     ? AssistantActionError.NotReady
     : `unknown_${kind}`;
 }

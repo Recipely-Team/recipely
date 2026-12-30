@@ -1,6 +1,6 @@
 import { RefreshControl, ScrollView, StyleSheet } from 'react-native';
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useState } from 'react';
 import { spacing } from '@presentation/base/theme';
 import { BREAKPOINTS, WEB_CONTENT_MAX_WIDTH } from '@presentation/base/responsive/breakpoints';
@@ -34,7 +34,7 @@ export const WebRecipeFeed = ({ vm }: WebRecipeFeedProps): React.JSX.Element => 
   const { width } = useLayout();
   const [isAllCuisinesOpen, setAllCuisinesOpen] = useState(false);
   const isRecipesLoaded =
-    vm.state.status === StoreStatus.Loaded && !vm.isReloadingResults && vm.recipes.length > ValueConstants.zero;
+    vm.state.status === StoreStatus.Loaded && !vm.isReloadingResults && vm.recipes.length > Numbers.zero;
   // The rail's label is the first thing to go when the row runs out of width.
   const shouldShowRailTitle = width >= BREAKPOINTS.desktop;
 
@@ -89,7 +89,7 @@ export const WebRecipeFeed = ({ vm }: WebRecipeFeedProps): React.JSX.Element => 
       onChangeSort={vm.onChangeSort}
       onOpenFilter={vm.onOpenFilter}
       activeFilterCount={vm.activeFilterCount}
-      activeDifficulty={vm.filters.difficulties[ValueConstants.zero] ?? null}
+      activeDifficulty={vm.filters.difficulties[Numbers.zero] ?? null}
       onDifficultyChange={vm.onDifficultyChange}
       gridColumns={vm.gridColumns}
       gridCellMaxWidth={vm.gridCellMaxWidth}
@@ -110,7 +110,7 @@ export const WebRecipeFeed = ({ vm }: WebRecipeFeedProps): React.JSX.Element => 
 
 const styles = StyleSheet.create({
   list: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   // One content column for hero, rail and grid.
   webContent: {

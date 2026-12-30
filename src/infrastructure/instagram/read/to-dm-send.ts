@@ -1,7 +1,5 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { ok } from '@core/result/result-helpers';
+import { type Mapper, Numbers, ok } from 'shared-kernel';
 import type { ValidationFailure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
 import { DmSendStatus } from '@domain/instagram/activity/dm-send-status';
 import { DmSendReason } from '@domain/instagram/activity/dm-send-reason';
 import type { DmSend } from '@domain/instagram/activity/dm-send';
@@ -24,6 +22,6 @@ export const toDmSend: Mapper<DmSendDto, DmSend, ValidationFailure> = (dto) => {
     status: status.value,
     reason: reason === null ? null : reason.ok ? reason.value : DmSendReason.UpstreamError,
     publicReplied: dto.publicReplied,
-    createdAt: readDate(dto.createdAt) ?? new Date(ValueConstants.zero),
+    createdAt: readDate(dto.createdAt) ?? new Date(Numbers.zero),
   });
 };

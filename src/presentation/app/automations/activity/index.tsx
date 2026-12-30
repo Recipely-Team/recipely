@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { FeedFooter } from '@presentation/base/widgets/lists/feed-footer';
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { ListConstants } from '@presentation/base/constants/list-constants';
@@ -102,8 +102,8 @@ export const AutomationActivityScreen = (): React.JSX.Element => {
 export default AutomationActivityScreen;
 
 const styles = StyleSheet.create({
-  screen: { flex: ValueConstants.one },
-  content: { flex: ValueConstants.one, width: '100%', maxWidth: AutomationMetrics.pageMaxWidth, alignSelf: 'center' },
+  screen: { flex: Numbers.one },
+  content: { flex: Numbers.one, width: '100%', maxWidth: AutomationMetrics.pageMaxWidth, alignSelf: 'center' },
   list: { padding: spacing.lg, paddingBottom: spacing.xxl },
   spinner: { marginTop: spacing.xl },
   empty: { textAlign: 'center', paddingVertical: spacing.xl },

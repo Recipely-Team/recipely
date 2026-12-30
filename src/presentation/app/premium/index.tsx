@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, controlSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { PremiumProductIds } from '@application/subscriptions/premium-product-ids';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { PaywallPhase } from '@presentation/app/premium/model/paywall-phase';
 import { PaywallMetrics } from '@presentation/app/premium/model/paywall-metrics';
 import { usePaywall } from '@presentation/app/premium/hooks/use-paywall';
@@ -77,7 +77,7 @@ export const PremiumScreen = (): React.JSX.Element => {
               <View style={styles.plans} accessibilityRole="radiogroup">
                 {plans.map((plan) => {
                   const price = priceOf(plan.id);
-                  const shown = price === null ? CharConstants.empty : plan.period.replace('{price}', price);
+                  const shown = price === null ? Chars.empty : plan.period.replace('{price}', price);
                   return (
                     <PlanCard
                       key={plan.id}
@@ -89,7 +89,7 @@ export const PremiumScreen = (): React.JSX.Element => {
                       accessibilityLabel={[
                         t.premium.a11yPlan.replace('{plan}', plan.name).replace('{price}', shown),
                         ...(plan.bestValue === null ? [] : [t.premium.a11yBestValue]),
-                      ].join(CharConstants.commaSpace)}
+                      ].join(Chars.commaSpace)}
                       onPress={() => paywall.select(plan.id)}
                     />
                   );

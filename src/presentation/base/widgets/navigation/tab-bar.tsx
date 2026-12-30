@@ -8,7 +8,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTranslations } from '@presentation/i18n';
 import type { TabBarKey } from '@presentation/base/widgets/navigation/tab-bar-key';
 import type { TabItem } from '@presentation/base/widgets/navigation/tab-item';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { TabIcon } from '@presentation/base/widgets/navigation/tab-icon';
 import { TabIconFamily } from '@presentation/base/widgets/navigation/tab-icon-family';
 
@@ -76,7 +76,7 @@ export const TabBar = ({ active, onChange }: TabBarProps): React.JSX.Element | n
             <TabIcon icon={tab.icon} active={isActive} size={iconSizes.xxl} color={tint} />
             <ThemedText
               variant="caption"
-              numberOfLines={ValueConstants.one}
+              numberOfLines={Numbers.one}
               adjustsFontSizeToFit
               minimumFontScale={maxFontScales.tabLabelFloor}
               style={[
@@ -102,9 +102,9 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
   },
   tab: {
-    flex: ValueConstants.one,
-    flexBasis: ValueConstants.zero,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    flexBasis: Numbers.zero,
+    minWidth: Numbers.zero,
     paddingHorizontal: spacing.xxs,
     alignItems: 'center',
     justifyContent: 'center',

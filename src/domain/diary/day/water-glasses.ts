@@ -1,8 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, ok, type Result, ValueObject } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { BaseValueObject } from '@core/value-object/base-value-object';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 
 /**
@@ -14,7 +12,7 @@ import { DiaryLimits } from '@domain/diary/diary-limits';
  *   request is spent on it; a value read back from the server is clamped so
  *   the card always draws.
  */
-export class WaterGlasses extends BaseValueObject<number> {
+export class WaterGlasses extends ValueObject<number> {
   private constructor(value: number) {
     super(value);
   }
@@ -31,14 +29,14 @@ export class WaterGlasses extends BaseValueObject<number> {
   }
 
   get litres(): number {
-    return (this._value * DiaryLimits.WaterGlassMilliliters) / DiaryLimits.MillilitersPerLiter;
+    return (this.value * DiaryLimits.WaterGlassMilliliters) / DiaryLimits.MillilitersPerLiter;
   }
 
   get canAdd(): boolean {
-    return this._value < DiaryLimits.WaterGlassesMax;
+    return this.value < DiaryLimits.WaterGlassesMax;
   }
 
   get canRemove(): boolean {
-    return this._value > DiaryLimits.WaterGlassesMin;
+    return this.value > DiaryLimits.WaterGlassesMin;
   }
 }

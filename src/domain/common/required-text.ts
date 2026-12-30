@@ -1,8 +1,5 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, isBlank, ok, type Result, ValueObject } from 'shared-kernel';
 import type { ValidationFailure } from '@core/failure';
-import { isBlank } from '@core/guards/type-guards';
 
 /**
  * **Required text** — a piece of text that must say something: a prompt, a comment body,
@@ -15,7 +12,7 @@ import { isBlank } from '@core/guards/type-guards';
  *   a blank input means, so each field reports its own `DiagnosticMessage` and field name
  *   (named value objects can be thin factories over this one).
  */
-export class RequiredText extends BaseValueObject<string> {
+export class RequiredText extends ValueObject<string> {
   private constructor(value: string) {
     super(value);
   }

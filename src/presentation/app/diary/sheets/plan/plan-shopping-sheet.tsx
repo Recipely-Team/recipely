@@ -16,7 +16,7 @@ import { failureContent } from '@presentation/base/errors/failure-lookups';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 import { fontSizes, fontWeights, mealPlanSizes, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface PlanShoppingSheetProps {
   visible: boolean;
@@ -40,7 +40,7 @@ export const PlanShoppingSheet = ({ visible, week, onClose }: PlanShoppingSheetP
   const shop = usePlanShopping(visible, week.start, onClose);
   const lines = shop.lines ?? NO_LINES;
   const count = lines.filter((line) => shop.selected.has(line.key)).length;
-  const isAllSelected = lines.length > ValueConstants.zero && count === lines.length;
+  const isAllSelected = lines.length > Numbers.zero && count === lines.length;
 
   return (
     <BottomSheet
@@ -48,10 +48,10 @@ export const PlanShoppingSheet = ({ visible, week, onClose }: PlanShoppingSheetP
       title={strings.shopTitle}
       onClose={onClose}
       dialogMaxWidth={mealPlanSizes.shopDialogMaxWidth}
-      rightAction={lines.length === ValueConstants.zero ? undefined : { label: isAllSelected ? strings.clearAll : strings.selectAll, onPress: isAllSelected ? shop.clearAll : shop.selectAll }}
+      rightAction={lines.length === Numbers.zero ? undefined : { label: isAllSelected ? strings.clearAll : strings.selectAll, onPress: isAllSelected ? shop.clearAll : shop.selectAll }}
       footer={
-        shop.lines === null || lines.length === ValueConstants.zero ? undefined : (
-          <PrimaryButton label={strings.addItems.replace('{n}', String(count))} onPress={() => void shop.submit()} loading={shop.isSubmitting} disabled={count === ValueConstants.zero} />
+        shop.lines === null || lines.length === Numbers.zero ? undefined : (
+          <PrimaryButton label={strings.addItems.replace('{n}', String(count))} onPress={() => void shop.submit()} loading={shop.isSubmitting} disabled={count === Numbers.zero} />
         )
       }
     >
@@ -73,7 +73,7 @@ export const PlanShoppingSheet = ({ visible, week, onClose }: PlanShoppingSheetP
               <SkeletonLoader key={index} width="100%" height={mealPlanSizes.shopRowMin} borderRadius={radii.md} />
             ))}
           </View>
-        ) : lines.length === ValueConstants.zero ? (
+        ) : lines.length === Numbers.zero ? (
           <SizedText size={fontSizes.medium} color={colors.textMuted}>
             {strings.shopEmpty}
           </SizedText>
@@ -82,7 +82,7 @@ export const PlanShoppingSheet = ({ visible, week, onClose }: PlanShoppingSheetP
           <PlanPeopleStepper people={shop.people} onChange={shop.setPeople} />
           {Object.values(GroceryAisle).map((aisle) => {
             const group = lines.filter((line) => line.aisle === aisle);
-            if (group.length === ValueConstants.zero) return null;
+            if (group.length === Numbers.zero) return null;
             return (
               <View key={aisle}>
                 <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted} style={styles.aisle} accessibilityRole="header">

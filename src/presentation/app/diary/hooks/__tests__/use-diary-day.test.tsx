@@ -14,7 +14,8 @@ jest.mock('@presentation/base/errors/use-report-failure', () => ({ useReportFail
 
 import { act } from 'react-test-renderer';
 import { create } from 'zustand';
-import { NetworkFailure, type Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
+import { NetworkFailure } from '@core/failure';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { DiaryDay } from '@domain/diary/day/diary-day';
 import { NutritionGoals } from '@domain/diary/nutrition/nutrition-goals';

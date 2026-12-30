@@ -1,9 +1,7 @@
 import type { FakeRecipeDraftRepositoryConfig } from "@application/__fixtures__/fake-recipe-draft-repository-config";
 import type { ListDraftsCall } from "@application/__fixtures__/list-drafts-call";
-import { ValueConstants } from "@core/constants";
-import { type Failure, UnknownFailure } from "@core/failure";
-import type { Result } from "@core/result/result";
-import { fail, ok } from "@core/result/result-helpers";
+import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
+import { UnknownFailure } from '@core/failure';
 import type { RecipeDraft } from "@domain/drafts/recipe-draft";
 import type { RecipeDraftRepositoryInterface } from "@domain/drafts/recipe-draft-repository-interface";
 import type { UpsertDraftInput } from "@domain/drafts/upsert-draft-input";
@@ -16,14 +14,14 @@ import type { Page } from '@domain/common/page';
  */
 export class FakeRecipeDraftRepository implements RecipeDraftRepositoryInterface {
   lastListCall: ListDraftsCall | null = null;
-  listCallCount = ValueConstants.zero;
-  getLatestCallCount = ValueConstants.zero;
+  listCallCount = Numbers.zero;
+  getLatestCallCount = Numbers.zero;
   lastGetDraftId: string | null = null;
-  getDraftCallCount = ValueConstants.zero;
+  getDraftCallCount = Numbers.zero;
   lastUpsertInput: UpsertDraftInput | null = null;
-  upsertCallCount = ValueConstants.zero;
+  upsertCallCount = Numbers.zero;
   lastDeleteId: string | null = null;
-  deleteCallCount = ValueConstants.zero;
+  deleteCallCount = Numbers.zero;
 
   constructor(private readonly config: FakeRecipeDraftRepositoryConfig = {}) {}
 

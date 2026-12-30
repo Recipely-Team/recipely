@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from 'react';
 import { getTickNowMs, subscribeToTick } from '@presentation/base/timers/timer-tick';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 // Both are module-level so their identity is stable across renders: a new
 // `subscribe` identity would make useSyncExternalStore re-subscribe on every
 // render, which is exactly the churn this hook exists to remove.
 const noopSubscribe = (): (() => void) => (): void => undefined;
-const frozenNowMs = (): number => ValueConstants.zero;
+const frozenNowMs = (): number => Numbers.zero;
 
 /**
  * Current epoch milliseconds, re-rendering the caller once a second while

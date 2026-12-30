@@ -9,7 +9,7 @@ import { resolveTargetName } from '@presentation/base/hooks/assistant/args/resol
 import { machineLower, machineUpper } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
 import { parseKeyValue } from '@presentation/base/hooks/assistant/args/resolving/parse-key-value';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * The numbers that stand alone.
@@ -118,7 +118,7 @@ export const useAssistantDraftField = ({ recipe, onUpdateField, isDraftVisible }
         // Accepts the backend key or the shown name.
         const options = field === CUISINE_FIELD ? cuisines : categories;
         // An empty catalogue means not loaded yet, not an unknown value.
-        if (options.length === ValueConstants.zero) {
+        if (options.length === Numbers.zero) {
           return { ok: false, error: AssistantActionError.TaxonomyNotLoaded };
         }
         const wanted = machineLower(value);

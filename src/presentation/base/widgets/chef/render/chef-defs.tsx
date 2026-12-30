@@ -1,5 +1,5 @@
 import { ClipPath, Defs, LinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { ChefGradient } from '@presentation/base/widgets/chef/model/chef-gradient';
 import { chefGeometry } from '@presentation/base/widgets/chef/model/chef-geometry';
 
@@ -24,7 +24,7 @@ export const ChefDefs = ({ gradients, prefix }: ChefDefsProps): React.JSX.Elemen
           </ClipPath>
         );
       }
-      const stops = g.stops.map(([offset, color, opacity], i) => <Stop key={i} offset={offset} stopColor={color} stopOpacity={opacity ?? ValueConstants.one} />);
+      const stops = g.stops.map(([offset, color, opacity], i) => <Stop key={i} offset={offset} stopColor={color} stopOpacity={opacity ?? Numbers.one} />);
       if (g.kind === 'radial') {
         return (
           <RadialGradient key={id} id={id} cx={g.cx ?? MID} cy={g.cy ?? MID} r={g.r ?? MID}>

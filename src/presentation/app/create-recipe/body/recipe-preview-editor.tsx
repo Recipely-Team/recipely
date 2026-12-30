@@ -23,7 +23,7 @@ import { useTaxonomyLabel } from '@presentation/base/taxonomy/use-taxonomy-label
 import { FieldErrorText } from '@presentation/app/create-recipe/items/field-error-text';
 import { NO_CREATE_RECIPE_FIELD_ERRORS } from '@presentation/app/create-recipe/model/validation/map-field-errors-to-inputs';
 import type { CreateRecipeFieldErrors } from '@presentation/app/create-recipe/model/validation/create-recipe-field-errors';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { useStableKeys } from '@presentation/app/create-recipe/hooks/use-stable-keys';
 import { ImportReviewBlock } from '@presentation/app/create-recipe/body/import-review-block';
@@ -94,7 +94,7 @@ export const RecipePreviewEditor = ({
   const ingredientList = IngredientList.of(recipe.ingredients);
   const ingredientGroups = ingredientList.groups();
   const ingredientCount = ingredientList.filledCount;
-  const stepCount = recipe.instructions.filter((s) => s.trim().length > ValueConstants.zero).length;
+  const stepCount = recipe.instructions.filter((s) => s.trim().length > Numbers.zero).length;
 
   return (
     <ScrollView
@@ -172,10 +172,10 @@ export const RecipePreviewEditor = ({
               onMoveItem={(index, direction) => onMoveIngredient(index, index + direction)}
               onAddItem={() =>
                 onAddIngredientAt(
-                  group.items.length > ValueConstants.zero
-                    ? (group.items[group.items.length - ValueConstants.one]?.index ?? ValueConstants.zero) +
-                      ValueConstants.one
-                    : group.headerIndex + ValueConstants.one,
+                  group.items.length > Numbers.zero
+                    ? (group.items[group.items.length - Numbers.one]?.index ?? Numbers.zero) +
+                      Numbers.one
+                    : group.headerIndex + Numbers.one,
                 )
               }
               onRenameGroup={(label) =>
@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.title,
     fontWeight: fontWeights.heavy,
     letterSpacing: letterSpacings.tighter,
-    padding: ValueConstants.zero,
+    padding: Numbers.zero,
   },
   taxonomyRow: {
     flexDirection: 'row',

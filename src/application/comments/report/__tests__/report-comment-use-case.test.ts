@@ -1,8 +1,6 @@
 import { ReportCommentUseCase } from '@application/comments/report/report-comment-use-case';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import type { Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { CommentReportReason } from '@domain/comments/comment-report-reason';
 import type { CommentRepositoryInterface } from '@domain/comments/comment-repository-interface';
 

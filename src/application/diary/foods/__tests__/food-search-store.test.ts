@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import type { Page } from '@domain/common/page';
 import { StoreStatus } from '@application/store/store-status';
 import { FoodSearchGroup } from '@domain/diary/foods/search/food-search-group';

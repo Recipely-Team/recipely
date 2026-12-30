@@ -7,7 +7,7 @@ import { WebShimmer } from '@presentation/base/widgets/loading/web-shimmer';
 import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-reduce-motion';
 import { useShimmerClock } from '@presentation/base/widgets/loading/shimmer-clock';
 import { shimmerBand } from '@presentation/base/widgets/loading/shimmer-band';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * A pixel count or a percentage — the two the shimmer can actually be given.
@@ -54,7 +54,7 @@ export const SkeletonLoader = ({
   const shouldReduceMotion = useReduceMotion();
   // Hooks run on every platform (rules of hooks); only native consumes them.
   const clock = useShimmerClock(!isWeb() && !shouldReduceMotion);
-  const blockWidth = useSharedValue(ValueConstants.zero);
+  const blockWidth = useSharedValue(Numbers.zero);
 
   const shimmerStyle = useAnimatedStyle(() => {
     const { band, left } = shimmerBand(clock.get(), blockWidth.get());
@@ -98,5 +98,5 @@ export const SkeletonLoader = ({
 };
 
 const styles = StyleSheet.create({
-  band: { position: 'absolute', top: ValueConstants.zero, bottom: ValueConstants.zero, left: ValueConstants.zero }, // physical: slides by pixels
+  band: { position: 'absolute', top: Numbers.zero, bottom: Numbers.zero, left: Numbers.zero }, // physical: slides by pixels
 });

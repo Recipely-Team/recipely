@@ -16,7 +16,7 @@ import { controlSizes, fontSizes, fontWeights, lineHeights, opacities, radii, sh
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { useTranslations } from '@presentation/i18n';
 import { useLocale } from '@presentation/i18n/use-locale';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * **"Daily AI limit reached"** — the free plan's cap, from any screen
@@ -102,7 +102,7 @@ export const AiLimitDialog = (): React.JSX.Element | null => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
+  root: { flex: Numbers.one, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
   card: { width: '100%', maxWidth: AiLimitMetrics.cardMaxWidth, maxHeight: AiLimitMetrics.cardMaxHeightShare, borderRadius: radii.xxl },
   content: { paddingTop: spacing.xl, paddingHorizontal: spacing.lg, paddingBottom: spacing.md },
   tile: {

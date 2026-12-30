@@ -1,10 +1,5 @@
-import { ValueConstants } from '@core/constants';
+import { type Failure, isRecord, type KeyValueStore, Numbers, ok, type Result } from 'shared-kernel';
 import type { SessionEndCounterInterface } from '@infrastructure/storage/session-end-counter-interface';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
-import { isObject } from '@core/guards/type-guards';
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 import type { PageDto } from '@infrastructure/network/paging/page-dto';
 import { isUnreachableFailure } from '@infrastructure/network/errors/is-unreachable-failure';
 
@@ -33,9 +28,9 @@ interface StoredFirstPage<TDto> {
  */
 export class FirstPageCache<TDto> {
   constructor(
-    private readonly store: KeyValueStoreInterface,
+    private readonly store: KeyValueStore,
     private readonly storageKey: string,
-    private readonly sessions: SessionEndCounterInterface = { endedSessions: () => ValueConstants.zero },
+    private readonly sessions: SessionEndCounterInterface = { endedSessions: () => Numbers.zero },
   ) {}
 
   /** Runs `fetch`; saves a first page that arrives, or answers one that could not from the slot. */
@@ -57,15 +52,15 @@ export class FirstPageCache<TDto> {
   }
 
   async save(query: string, page: PageDto<TDto>): Promise<void> {
-    await this.store.setItem(this.storageKey, JSON.stringify({ query, page } satisfies StoredFirstPage<TDto>));
+    await this.store.write(this.storageKey, JSON.stringify({ query, page } satisfies StoredFirstPage<TDto>));
   }
 
   async load(query: string): Promise<PageDto<TDto> | null> {
-    const read = await this.store.getItem(this.storageKey);
+    const read = await this.store.read(this.storageKey);
     if (!read.ok || read.value === null) return null;
     try {
       const stored: unknown = JSON.parse(read.value);
-      return isObject(stored) && stored['query'] === query && isObject(stored['page']) ? (stored['page'] as unknown as PageDto<TDto>) : null;
+      return isRecord(stored) && stored['query'] === query && isRecord(stored['page']) ? (stored['page'] as unknown as PageDto<TDto>) : null;
     } catch {
       return null;
     }

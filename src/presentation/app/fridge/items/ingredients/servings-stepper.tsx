@@ -6,7 +6,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface ServingsStepperProps {
   value: number;
@@ -35,11 +35,11 @@ export const ServingsStepper = ({ value, onChange }: ServingsStepperProps): Reac
 
   return (
     <View style={styles.row} accessibilityRole="adjustable" accessibilityLabel={copy.servings} accessibilityValue={{ now: value, min: FridgeLimits.servingsMin, max: FridgeLimits.servingsMax }}>
-      {button('remove', canLess, copy.servingsLess, ValueConstants.minusOne)}
+      {button('remove', canLess, copy.servingsLess, Numbers.minusOne)}
       <SizedText size={fontSizes.heading} weight={fontWeights.bold} style={styles.value}>
         {value}
       </SizedText>
-      {button('add', canMore, copy.servingsMore, ValueConstants.one)}
+      {button('add', canMore, copy.servingsMore, Numbers.one)}
     </View>
   );
 };

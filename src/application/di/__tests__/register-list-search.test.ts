@@ -1,5 +1,5 @@
 import { Container } from '@core/di/container';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import { recipePageOf } from '@application/__fixtures__/recipe-page-of';
 import { recipeSummaryOf } from '@application/__fixtures__/recipe-summary-of';
 import { registerListSearch } from '@application/di/features/register-list-search';

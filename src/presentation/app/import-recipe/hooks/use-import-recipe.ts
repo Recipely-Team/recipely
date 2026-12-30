@@ -10,8 +10,8 @@ import { importStageFor } from '@presentation/app/import-recipe/model/import-sta
 import { importStageKeysFor } from '@presentation/app/import-recipe/model/import-stage-keys';
 import { ImportLink } from '@domain/recipes/import/import-link';
 import { SourcePlatform, type SourcePlatformType } from '@domain/recipes/provenance/source-platform';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { UnknownFailure, type Failure } from '@core/failure';
+import { Chars, type Failure, Numbers } from 'shared-kernel';
+import { UnknownFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';
 import { showWarningToast } from '@presentation/base/feedback/show-toast';
@@ -92,7 +92,7 @@ export const useImportRecipe = (importUrl: string | undefined): UseImportRecipeR
   const goBackOrHome = useGoBackOrHome();
   const { importJobStore } = useStores();
   const state = useStore(importJobStore, (s) => s.state);
-  const [ticks, setTicks] = useState(ValueConstants.zero);
+  const [ticks, setTicks] = useState(Numbers.zero);
   // The link this screen is working on: the shared one, or the pasted one.
   const [pastedUrl, setPastedUrl] = useState<string | null>(null);
   const startedRef = useRef(false);
@@ -100,7 +100,7 @@ export const useImportRecipe = (importUrl: string | undefined): UseImportRecipeR
 
   const startWith = useCallback(
     (url: string): void => {
-      setTicks(ValueConstants.zero);
+      setTicks(Numbers.zero);
       void importJobStore.getState().startImport(url);
     },
     [importJobStore],
@@ -142,7 +142,7 @@ export const useImportRecipe = (importUrl: string | undefined): UseImportRecipeR
 
   useEffect(() => {
     if (!isWatchable) return;
-    const tick = setInterval(() => setTicks((n) => n + ValueConstants.one), STAGE_TICK_MS);
+    const tick = setInterval(() => setTicks((n) => n + Numbers.one), STAGE_TICK_MS);
     return () => clearInterval(tick);
   }, [isWatchable, jobId]);
 
@@ -202,9 +202,9 @@ export const useImportRecipe = (importUrl: string | undefined): UseImportRecipeR
       : null;
   const link = activeUrl === null ? null : ImportLink.create(activeUrl);
   const platform = link !== null && link.ok ? link.value.platform : SourcePlatform.Instagram;
-  const host = link !== null && link.ok ? link.value.host : CharConstants.empty;
+  const host = link !== null && link.ok ? link.value.host : Chars.empty;
   const stageCount = importStageKeysFor(platform).length;
-  const activeStage = jobStatus === null ? ValueConstants.zero : importStageFor(jobStatus, ticks, stageCount);
+  const activeStage = jobStatus === null ? Numbers.zero : importStageFor(jobStatus, ticks, stageCount);
   const isDone = jobStatus === ImportJobStatus.Done;
   const onPrimary = isDone ? onOpenDraft : platform === SourcePlatform.Web ? onClose : onNotifyMe;
 

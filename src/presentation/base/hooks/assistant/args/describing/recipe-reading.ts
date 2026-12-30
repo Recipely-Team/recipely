@@ -1,8 +1,8 @@
 import { numberedLines } from '@presentation/base/hooks/assistant/args/describing/numbered-lines';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 /** One item per line, so the model reads a list as a list rather than a sentence. */
-const LINE_BREAK = CharConstants.newline;
+const LINE_BREAK = Chars.newline;
 const INGREDIENTS = 'ingredients';
 const STEPS = 'steps';
 

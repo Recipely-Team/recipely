@@ -3,7 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, iconSizes } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface FieldErrorTextProps {
   message: string;
@@ -30,6 +30,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs2,
   },
   message: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

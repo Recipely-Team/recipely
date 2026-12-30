@@ -1,7 +1,6 @@
 import type { TaxonomyItem } from '@domain/recipes/taxonomy/taxonomy-item';
-import { isList, isString } from '@core/guards/type-guards';
+import { Chars, isList, isString, Numbers } from 'shared-kernel';
 import type { TaxonomyItemDto } from '@infrastructure/recipes/taxonomy/dtos/taxonomy-item-dto';
-import { CharConstants, ValueConstants } from '@core/constants';
 
 /**
  * Maps one raw taxonomy DTO to a domain `TaxonomyItem`, or `null` when the
@@ -14,13 +13,13 @@ export function toTaxonomyItem(dto: TaxonomyItemDto | null | undefined): Taxonom
   if (dto === null || dto === undefined) {
     return null;
   }
-  if (typeof dto.key !== 'string' || dto.key.length === ValueConstants.zero) {
+  if (typeof dto.key !== 'string' || dto.key.length === Numbers.zero) {
     return null;
   }
   return {
     key: dto.key,
-    name: isString(dto.name) ? dto.name : CharConstants.empty,
-    emoji: isString(dto.emoji) ? dto.emoji : CharConstants.empty,
+    name: isString(dto.name) ? dto.name : Chars.empty,
+    emoji: isString(dto.emoji) ? dto.emoji : Chars.empty,
   };
 }
 

@@ -8,7 +8,7 @@ import { diarySizes, fontSizes, fontWeights, opacities, radii, spacing } from '@
 import { dayA11yLabel } from '@presentation/app/diary/shared/model/day-a11y-label';
 import { formatWeekdayShort } from '@presentation/app/diary/shared/model/format-weekday-short';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface DayCellProps {
   date: CalendarDate;
@@ -51,7 +51,7 @@ export const DayCell = ({ date, status, calories, hasEntries, isSelected, isFutu
 
 const styles = StyleSheet.create({
   cell: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: diarySizes.dayCell,
     borderRadius: radii.lg,
     alignItems: 'center',

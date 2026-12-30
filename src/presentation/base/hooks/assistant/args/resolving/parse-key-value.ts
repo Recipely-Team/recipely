@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 /**
  * Splits `key=value`, the shape every "which one, and what to" request takes.
@@ -15,15 +15,15 @@ import { CharConstants, ValueConstants } from '@core/constants';
  *   same `expected_..._equals_value` the model can act on: it knows the shape,
  *   so being told the shape was missing is enough to retry correctly.
  */
-const SEPARATOR = CharConstants.equals;
+const SEPARATOR = Chars.equals;
 
 export function parseKeyValue(arg: string | undefined): { key: string; value: string } | null {
-  const raw = arg ?? CharConstants.empty;
+  const raw = arg ?? Chars.empty;
   const at = raw.indexOf(SEPARATOR);
-  if (at < ValueConstants.zero) return null;
+  if (at < Numbers.zero) return null;
 
   return {
-    key: raw.slice(ValueConstants.zero, at).trim(),
+    key: raw.slice(Numbers.zero, at).trim(),
     value: raw.slice(at + SEPARATOR.length).trim(),
   };
 }

@@ -1,5 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
-import { ValueConstants } from '@core/constants';
+import { Numbers, type RequestMapper } from 'shared-kernel';
 import type { FoodSearchGroupType } from '@domain/diary/foods/search/food-search-group';
 import type { FoodSearchQueryDto } from '@infrastructure/diary/foods/write/food-search-query-dto';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
@@ -16,7 +15,7 @@ interface FoodSearchRequest {
 export const toFoodSearchQuery: RequestMapper<FoodSearchRequest, FoodSearchQueryDto> = ({ query, group, page, pageSize }) => {
   const q = query.trim();
   return {
-    ...(q.length === ValueConstants.zero ? {} : { q }),
+    ...(q.length === Numbers.zero ? {} : { q }),
     ...(group === null ? {} : { group }),
     ...toPageQuery({ page, pageSize }),
   };

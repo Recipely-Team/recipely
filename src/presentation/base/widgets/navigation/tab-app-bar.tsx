@@ -3,7 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { controlSizes, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface TabAppBarProps {
   title: string;
@@ -30,7 +30,7 @@ export const TabAppBar = ({ title, leading, actions, titleStyle }: TabAppBarProp
     <View style={styles.titles}>
       {leading}
       <Animated.View style={[styles.titleAnchor, titleStyle]}>
-        <ThemedText variant="title" accessibilityRole="header" numberOfLines={ValueConstants.one}>
+        <ThemedText variant="title" accessibilityRole="header" numberOfLines={Numbers.one}>
           {title}
         </ThemedText>
       </Animated.View>
@@ -44,18 +44,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    minHeight: controlSizes.floatingBtn + spacing.sm * ValueConstants.two,
+    minHeight: controlSizes.floatingBtn + spacing.sm * Numbers.two,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
   },
   titles: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
   },
   titleAnchor: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
     transformOrigin: 'left',
   },
   actions: {

@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { DmRuleEntity } from '@domain/instagram/dm/dm-rule-entity';
 import type { DmRuleDraft } from '@domain/instagram/dm/dm-rule-draft';
 import type { DmSend } from '@domain/instagram/activity/dm-send';

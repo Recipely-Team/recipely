@@ -1,5 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Mapper } from '@core/mapper/mapper';
+import { type Mapper, ok } from 'shared-kernel';
 import type { PremiumEntitlement } from '@domain/subscriptions/premium-entitlement';
 import type { PremiumEntitlementDto } from '@infrastructure/subscriptions/dtos/premium-entitlement-dto';
 

@@ -10,8 +10,8 @@
 import type { MyRecipesStore } from '@application/recipes/my-recipes/my-recipes-store-contract';
 import { useState } from 'react';
 import { act } from 'react-test-renderer';
+import { fail, ok } from 'shared-kernel';
 import { UnknownFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import type { StoreApi } from 'zustand/vanilla';
 import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repository';
 import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';

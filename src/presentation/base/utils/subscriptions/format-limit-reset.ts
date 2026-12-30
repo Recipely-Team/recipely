@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { TranslationsType } from '@presentation/i18n';
 
@@ -12,7 +12,7 @@ export const formatLimitReset = (t: TranslationsType, resetsAt: Date, today: Cal
   const time = resetsAt.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });
   const day = CalendarDate.fromLocalDate(resetsAt);
   if (day.value === today.value) return copy.today.replace('{time}', time);
-  if (day.value === today.addDays(ValueConstants.one).value) return copy.tomorrow.replace('{time}', time);
+  if (day.value === today.addDays(Numbers.one).value) return copy.tomorrow.replace('{time}', time);
   const date = resetsAt.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
   return copy.onDate.replace('{date}', date).replace('{time}', time);
 };

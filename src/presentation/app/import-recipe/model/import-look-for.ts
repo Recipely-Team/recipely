@@ -2,7 +2,7 @@ import { SourcePlatform, type SourcePlatformType } from '@domain/recipes/provena
 import { BrandColors, type ThemeColors } from '@presentation/base/theme';
 import type { ImportLook } from '@presentation/app/import-recipe/model/import-look';
 import { appImportLook } from '@presentation/app/import-recipe/model/app-import-look';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const INSTAGRAM_GRADIENT = [
   BrandColors.instagramGradientStart,
@@ -12,8 +12,8 @@ const INSTAGRAM_GRADIENT = [
 ] as const;
 const TIKTOK_GRADIENT = [BrandColors.tiktokCyan, BrandColors.tiktokRed] as const;
 const PINTEREST_GRADIENT = [BrandColors.pinterestInk, BrandColors.pinterestDeep] as const;
-const INSTAGRAM_RING_STOPS = [ValueConstants.zero, 0.3, 0.62, ValueConstants.one] as const;
-const TWO_STOP_RING = [ValueConstants.zero, ValueConstants.one] as const;
+const INSTAGRAM_RING_STOPS = [Numbers.zero, 0.3, 0.62, Numbers.one] as const;
+const TWO_STOP_RING = [Numbers.zero, Numbers.one] as const;
 
 /**
  * Which colours the importing screen wears, decided by the link — never chosen.

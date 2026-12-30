@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { type Href, useFocusEffect, useRouter } from 'expo-router';
 import { useStore } from 'zustand';
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import { loadedItems } from '@application/store/paging/loaded-items';
 import { StoreStatus } from '@application/store/store-status';
 import { useStores } from '@presentation/bootstrap/use-stores';

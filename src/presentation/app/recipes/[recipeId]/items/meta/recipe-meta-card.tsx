@@ -11,7 +11,7 @@ import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
 import { useTranslations } from '@presentation/i18n';
 import type { Difficulty } from '@domain/recipes/difficulty';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface RecipeMetaCardProps {
   prepTimeMinutes: number;
@@ -53,18 +53,18 @@ export const RecipeMetaCard = ({
 }: RecipeMetaCardProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const [cardWidth, setCardWidth] = useState<number>(ValueConstants.zero);
+  const [cardWidth, setCardWidth] = useState<number>(Numbers.zero);
   const { fontScale } = useWindowDimensions();
   const strings = t.recipes;
 
   const tiles: { key: string; node: React.JSX.Element }[] = [];
-  if (prepTimeMinutes > ValueConstants.zero) {
+  if (prepTimeMinutes > Numbers.zero) {
     tiles.push({
       key: 'prep',
       node: <InfoStat icon="time-outline" value={`${String(prepTimeMinutes)} ${strings.minutes}`} label={strings.prepShort} />,
     });
   }
-  if (cookTimeMinutes > ValueConstants.zero) {
+  if (cookTimeMinutes > Numbers.zero) {
     tiles.push({
       key: 'cook',
       node: <TimeCard label={strings.cookShort} minutes={cookTimeMinutes} recipeId={recipeId} recipeName={recipeName} />,
@@ -126,6 +126,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   unmeasured: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

@@ -1,6 +1,6 @@
 import { StoreStatus } from '@application/store/store-status';
 import type { PagedList } from '@application/store/paging/paged-list';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { ListPhaseType } from '@presentation/base/widgets/diary/add-food/list/list-phase';
 import { PickPhase } from '@presentation/base/widgets/diary/add-food/list/pick-phase';
 
@@ -12,9 +12,9 @@ import { PickPhase } from '@presentation/base/widgets/diary/add-food/list/pick-p
  */
 export const phaseOfLists = (lists: readonly PagedList<unknown>[]): ListPhaseType => {
   const asked = lists.filter((list) => list.status !== StoreStatus.Idle);
-  const hasRows = asked.some((list) => list.status === StoreStatus.Loaded && list.items.length > ValueConstants.zero);
+  const hasRows = asked.some((list) => list.status === StoreStatus.Loaded && list.items.length > Numbers.zero);
   if (hasRows) return { phase: PickPhase.Ready };
-  if (asked.length === ValueConstants.zero || asked.some((list) => list.status === StoreStatus.Loading)) return { phase: PickPhase.Loading };
+  if (asked.length === Numbers.zero || asked.some((list) => list.status === StoreStatus.Loading)) return { phase: PickPhase.Loading };
   const failed = asked.find((list) => list.status === StoreStatus.Error);
   if (failed?.status === StoreStatus.Error && asked.every((list) => list.status === StoreStatus.Error)) {
     return { phase: PickPhase.Error, failure: failed.failure };

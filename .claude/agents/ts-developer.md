@@ -18,8 +18,8 @@ the code you are touching. `docs/PROJECT-MAP.md` says where a file goes.
 
 **Layers (dependencies point inward)**
 - `src/core/` — `Result<T, F>`, the `Failure` hierarchy (`@core/failure`, kinds such as `NetworkFailure`,
-  `ValidationFailure`, `NotFoundFailure`, `UnauthorizedFailure`, `UnknownFailure`), `BaseEntity`,
-  `BaseValueObject`, the `Mapper` / `RequestMapper` contracts, the DI `Container`
+  `ValidationFailure`, `NotFoundFailure`, `UnauthorizedFailure`, `UnknownFailure`), `Entity`,
+  `ValueObject`, the `Mapper` / `RequestMapper` contracts, the DI `Container`
   (`src/core/di/container.ts`). Imports nothing from other layers.
 - `src/domain/` — entities, value objects, port / repository **interfaces**. Imports only `@core`. Zero
   I/O, zero framework types, zero React.
@@ -39,12 +39,12 @@ the code you are touching. `docs/PROJECT-MAP.md` says where a file goes.
   the `XState` union in `x-state.ts`, each named state (`XLoaded`, `XError`, …) in `states/`; the deps
   shape stays unexported above the factory (rule 1).
 - Ports are `*Interface` in `*-interface.ts` (never an `I` prefix); entities `*Entity` in `*-entity.ts`
-  extending `BaseEntity`, built from `<Entity>EntityProps`; value objects extend `BaseValueObject` with
+  extending `Entity`, built from `<Entity>EntityProps`; value objects extend `ValueObject` with
   bare names (`Email`); bare-concept aliases end in `Type` (rule 21).
 - Errors are `Result<T, Failure>` values; throw only at the process edge. Repository interfaces return
   `Promise<Result<T, Failure>>`; implementations map API errors to concrete `Failure` kinds.
 - Value objects validate in their factory (`Email.create(raw): Result<Email, ValidationFailure>`); entities
-  have an `id` and identity equality via `equals(other)` from `BaseEntity`.
+  have an `id` and identity equality via `equals(other)` from `Entity`.
 - Value objects and entities: `private` constructor + static `create(): Result`, `private readonly`
   fields, no public setters; invariants and derivations are methods (rule 19). A new entity adds its row
   to the Aggregates table in `docs/architecture.md`; cross-aggregate references by id only (rule 20).
@@ -53,7 +53,7 @@ the code you are touching. `docs/PROJECT-MAP.md` says where a file goes.
 - HTTP verbs as methods; requests built by `RequestMapper`s into DTOs; paging is a parameter (rules 23c2, 23d).
 - Mappers are pure functions typed by the `Mapper` contract: `toDomain(dto): Result<Entity, Failure>`,
   and `toDto(entity): Dto` where a body goes back out. `@layer/...` imports only. TS strict: no `any`, no unguarded `!`.
-- No magic values — `@core/constants`, `DiagnosticMessage` for `Failure.message`, `@core/guards/type-guards`
+- No magic values — `shared-kernel`, `DiagnosticMessage` for `Failure.message`, `shared-kernel`
   for narrowing (rule 5).
 
 Build a feature bottom-up: `domain` → `infrastructure` → `application` → `presentation`. A field the backend

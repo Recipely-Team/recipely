@@ -1,8 +1,8 @@
 /* eslint-disable import/first -- jest.mock() must be hoisted above imports */
 const mockStore = {
-  getItem: jest.fn(async (_key: string) => ({ ok: true as const, value: 'app: launched' as string | null })),
-  setItem: jest.fn(async (_key: string, _value: string) => ({ ok: true as const, value: undefined })),
-  removeItem: jest.fn(async (_key: string) => ({ ok: true as const, value: undefined })),
+  read: jest.fn(async (_key: string) => ({ ok: true as const, value: 'app: launched' as string | null })),
+  write: jest.fn(async (_key: string, _value: string) => ({ ok: true as const, value: undefined })),
+  remove: jest.fn(async (_key: string) => ({ ok: true as const, value: undefined })),
 };
 jest.mock('@infrastructure/constants/platform', () => ({ ...jest.requireActual<object>('@infrastructure/constants/platform'), isWeb: () => true }));
 jest.mock('@infrastructure/storage/kv-store', () => ({ kvStore: mockStore }));
@@ -17,8 +17,8 @@ describe('CrashSentinel on the web', () => {
     await CrashSentinel.disarm();
 
     await expect(CrashSentinel.consumePreviousSession()).resolves.toBeNull();
-    expect(mockStore.getItem).not.toHaveBeenCalled();
-    expect(mockStore.setItem).not.toHaveBeenCalled();
-    expect(mockStore.removeItem).not.toHaveBeenCalled();
+    expect(mockStore.read).not.toHaveBeenCalled();
+    expect(mockStore.write).not.toHaveBeenCalled();
+    expect(mockStore.remove).not.toHaveBeenCalled();
   });
 });

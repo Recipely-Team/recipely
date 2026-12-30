@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from 'shared-kernel';
 import { ConflictFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { DmKeywords } from '@domain/instagram/dm/dm-keywords';
 import { DmRuleDraft } from '@domain/instagram/dm/dm-rule-draft';
 import { DmSendReason } from '@domain/instagram/activity/dm-send-reason';

@@ -7,7 +7,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { assistantActionLabel } from '@presentation/base/widgets/assistant/assistant-action-label';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, colorAlphas, fontWeights, iconSizes, radii, spacing } from '@presentation/base/theme';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 
 export interface AssistantActionChipProps {
@@ -45,7 +45,7 @@ const AssistantActionChipComponent = ({ action, detail }: AssistantActionChipPro
         </ThemedText>
         {detail !== undefined ? (
           <ThemedText variant="caption" style={{ color: colors.chipText }} numberOfLines={1}>
-            {CharConstants.middotSpaced + detail}
+            {Chars.middotSpaced + detail}
           </ThemedText>
         ) : null}
       </View>

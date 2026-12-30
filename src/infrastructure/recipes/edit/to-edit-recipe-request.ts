@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from 'shared-kernel';
 import type { EditRecipeInput } from '@domain/recipes/edit/edit-recipe-input';
 import type { EditRecipeRequestDto } from '@infrastructure/recipes/edit/edit-recipe-request-dto';
 

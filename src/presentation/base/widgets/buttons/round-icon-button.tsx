@@ -4,7 +4,7 @@ import type Ionicons from '@expo/vector-icons/Ionicons';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, iconSizes, opacities, radii } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import {
   RoundIconButtonTone,
   type RoundIconButtonToneType,
@@ -44,7 +44,7 @@ export const RoundIconButton = ({
   const colors = useTheme().colors;
   const isPrimary = tone === RoundIconButtonTone.Primary;
   const slop = padToTouchTarget
-    ? Math.max(ValueConstants.zero, (controlSizes.touchTarget - size) / ValueConstants.two)
+    ? Math.max(Numbers.zero, (controlSizes.touchTarget - size) / Numbers.two)
     : undefined;
   return (
     <Pressable

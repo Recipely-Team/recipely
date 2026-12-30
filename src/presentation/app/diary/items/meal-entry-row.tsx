@@ -12,7 +12,7 @@ import { formatMacroLine } from '@presentation/base/utils/diary/format-macro-lin
 import { formatFoodPortion } from '@presentation/base/utils/diary/units/format-food-portion';
 import { diarySizes, fontSizes, fontWeights, opacities, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface MealEntryRowProps {
   entry: FoodLogEntryEntity;
@@ -33,7 +33,7 @@ export const MealEntryRow = ({ entry, onPress }: MealEntryRowProps): React.JSX.E
   const product = entry.product;
   const portion =
     product === null
-      ? [formatServings(t, entry.servings, locale), entry.isQuickAdd ? strings.sourceQuickAdd : strings.sourceRecipe].join(CharConstants.middotSpaced)
+      ? [formatServings(t, entry.servings, locale), entry.isQuickAdd ? strings.sourceQuickAdd : strings.sourceRecipe].join(Chars.middotSpaced)
       : formatFoodPortion(t, { key: product.unitKey, amount: product.unitAmount }, entry.servings, null, locale);
   const icon =
     product !== null ? productThumbIcon(null, product.source === FoodSource.OpenFoodFacts) : entry.isQuickAdd ? FoodThumbIcon.QuickAdd : null;
@@ -47,14 +47,14 @@ export const MealEntryRow = ({ entry, onPress }: MealEntryRowProps): React.JSX.E
     >
       <FoodThumb imageUrl={entry.recipeImageUrl} icon={icon} size={diarySizes.foodThumb} />
       <View style={styles.text}>
-        <SizedText size={fontSizes.medium} weight={fontWeights.semibold} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.medium} weight={fontWeights.semibold} numberOfLines={Numbers.one}>
           {entry.name}
         </SizedText>
-        <SizedText size={fontSizes.small} muted numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.small} muted numberOfLines={Numbers.one}>
           {portion}
         </SizedText>
         {macros === null ? null : (
-          <SizedText size={fontSizes.small} muted numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.small} muted numberOfLines={Numbers.one}>
             {macros}
           </SizedText>
         )}
@@ -80,6 +80,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm2,
     paddingHorizontal: spacing.lg,
   },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
   kcal: { alignItems: 'flex-end' },
 });

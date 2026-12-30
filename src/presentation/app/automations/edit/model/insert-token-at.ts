@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from "@core/constants";
+import { Chars, Numbers } from 'shared-kernel';
 
 /**
  * Inserts a message token (`{name}`, `{link}`) where the caret is, padding it
@@ -16,23 +16,23 @@ export const insertTokenAt = (
   token: string,
 ): { text: string; caret: number } => {
   const start = Math.max(
-    ValueConstants.zero,
+    Numbers.zero,
     Math.min(selection.start, text.length),
   );
   const end = Math.max(start, Math.min(selection.end, text.length));
-  const before = text.slice(ValueConstants.zero, start);
+  const before = text.slice(Numbers.zero, start);
   const after = text.slice(end);
   const lead =
     before.trimEnd().length === before.length &&
-    before.length > ValueConstants.zero
-      ? CharConstants.space
-      : CharConstants.empty;
-  const next = after.charAt(ValueConstants.zero);
+    before.length > Numbers.zero
+      ? Chars.space
+      : Chars.empty;
+  const next = after.charAt(Numbers.zero);
   // Only a letter right after needs a gap; punctuation (`!`, `,`) sits tight.
   const trail =
     next.toLowerCase() !== next.toUpperCase()
-      ? CharConstants.space
-      : CharConstants.empty;
+      ? Chars.space
+      : Chars.empty;
   const inserted = `${lead}${token}${trail}`;
   return {
     text: `${before}${inserted}${after}`,

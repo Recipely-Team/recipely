@@ -2,7 +2,7 @@ import { memo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { CreatorSummaryEntity } from '@domain/creators/creator-summary-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { avatarSizes, borderWidths, fontSizes, fontWeights, opacities, radii, spacing } from '@presentation/base/theme';
@@ -64,13 +64,13 @@ const CreatorCardComponent = ({ creator, onOpen }: CreatorCardProps): React.JSX.
         markSize={creatorMarkGeometry.avatar}
         groundColor={colors.cardBackground}
       />
-      <SizedText size={fontSizes.body} weight={fontWeights.bold} numberOfLines={ValueConstants.one} style={[styles.line, styles.name]}>
+      <SizedText size={fontSizes.body} weight={fontWeights.bold} numberOfLines={Numbers.one} style={[styles.line, styles.name]}>
         {creator.displayName}
       </SizedText>
       {creator.creatorTags.map((tag) => (
         <View key={tag.platform} style={styles.handleLine}>
           <CreatorPlatformMark platform={tag.platform} size={creatorMarkGeometry.cardLine} />
-          <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={ValueConstants.one} style={styles.handle}>
+          <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={Numbers.one} style={styles.handle}>
             {tag.displayHandle}
           </SizedText>
         </View>
@@ -86,7 +86,7 @@ export const CreatorCard = memo(CreatorCardComponent);
 
 const styles = StyleSheet.create({
   card: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     paddingTop: spacing.lg2,
     paddingBottom: spacing.lg,
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xxs,
   },
   handle: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
   },
   caption: {
     marginTop: 'auto',

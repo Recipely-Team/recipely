@@ -17,7 +17,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { RecipelyLogo } from '@presentation/base/widgets/brand/recipely-logo';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontSizes, fontWeights, letterSpacings, targetSizes } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { OnboardingSlide } from '@presentation/app/onboarding/items/onboarding-slide';
 import { OnboardingDots } from '@presentation/app/onboarding/items/onboarding-dots';
 import { OnboardingActions } from '@presentation/app/onboarding/items/onboarding-actions';
@@ -42,8 +42,8 @@ export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): Re
   const isRightToLeft = useIsRightToLeft();
   const insets = useSafeAreaInsets();
   const scrollRef = useRef<ScrollViewInstance>(null);
-  const [size, setSize] = useState({ width: ValueConstants.zero, height: ValueConstants.zero });
-  const [index, setIndex] = useState(ValueConstants.zero);
+  const [size, setSize] = useState({ width: Numbers.zero, height: Numbers.zero });
+  const [index, setIndex] = useState(Numbers.zero);
   const width = size.width;
 
   const onLayout = (e: LayoutChangeEvent): void => {
@@ -51,7 +51,7 @@ export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): Re
     setSize({ width: w, height: h });
   };
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>): void => {
-    if (width === ValueConstants.zero) return;
+    if (width === Numbers.zero) return;
     const next = Math.round(e.nativeEvent.contentOffset.x / width);
     if (next !== index) setIndex(next);
   };
@@ -62,7 +62,7 @@ export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): Re
     },
     [width],
   );
-  const autoplay = useOnboardingAutoplay(index, slides.length, useCallback(() => scrollTo(index + ValueConstants.one), [scrollTo, index]));
+  const autoplay = useOnboardingAutoplay(index, slides.length, useCallback(() => scrollTo(index + Numbers.one), [scrollTo, index]));
   const goToSlide = (i: number): void => {
     autoplay.stop();
     scrollTo(i);
@@ -89,7 +89,7 @@ export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): Re
       </View>
 
       <View style={styles.carousel} onLayout={onLayout}>
-        {width > ValueConstants.zero ? (
+        {width > Numbers.zero ? (
           <LayoutDirection isRightToLeft={false} style={styles.carousel}>
           <ScrollView
             ref={scrollRef}
@@ -129,7 +129,7 @@ export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): Re
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   topBar: {
     flexDirection: 'row',
@@ -152,8 +152,8 @@ const styles = StyleSheet.create({
     letterSpacing: letterSpacings.tighter,
   },
   carousel: {
-    flex: ValueConstants.one,
-    minHeight: ValueConstants.zero,
+    flex: Numbers.one,
+    minHeight: Numbers.zero,
   },
   dots: {
     paddingVertical: spacing.lg,

@@ -1,7 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
-import { CancelledFailure, UnknownFailure, type Failure } from '@core/failure';
+import { CancelledFailure, UnknownFailure } from '@core/failure';
 import { GOOGLE_WEB_CLIENT_ID } from '@infrastructure/constants/build-secrets';
 import { generateNonce, hashNonce } from '@infrastructure/auth/social/nonce-generator';
 import { isCancellationError } from '@infrastructure/auth/social/is-cancellation-error';

@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** The mouth's scale at silence and at full voice; the drawn mouth is the fully open one. */
 const MOUTH = {
@@ -20,7 +20,7 @@ const MOUTH = {
  */
 export const voiceMouth = (level: number): { readonly sx: number; readonly sy: number } => {
   'worklet';
-  const v = Math.min(ValueConstants.one, Math.max(ValueConstants.zero, level));
+  const v = Math.min(Numbers.one, Math.max(Numbers.zero, level));
   return {
     sx: MOUTH.closedWidth + (MOUTH.openWidth - MOUTH.closedWidth) * v,
     sy: MOUTH.closedHeight + (MOUTH.openHeight - MOUTH.closedHeight) * v,

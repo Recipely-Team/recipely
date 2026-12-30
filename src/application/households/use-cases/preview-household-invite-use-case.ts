@@ -1,5 +1,4 @@
-import type { Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
+import type { Failure, Result } from 'shared-kernel';
 import type { HouseholdMember } from '@domain/households/household-member';
 import { inviteCodeCharacters } from '@domain/households/invite-code-characters';
 import type { HouseholdRepositoryInterface } from '@domain/households/household-repository-interface';

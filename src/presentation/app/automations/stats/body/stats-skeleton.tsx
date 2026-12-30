@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { StatsMetrics } from '@presentation/app/automations/stats/model/stats-metrics';
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   stack: { gap: spacing.xl },
   card: { padding: spacing.lg, gap: spacing.md, borderRadius: radii.xl, borderWidth: borderWidths.hairline },
   funnel: { flexDirection: 'row', flexWrap: 'wrap' },
-  cell: { flexBasis: '50%', flexGrow: ValueConstants.one, gap: spacing.sm, paddingVertical: spacing.sm },
+  cell: { flexBasis: '50%', flexGrow: Numbers.one, gap: spacing.sm, paddingVertical: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
-  rowText: { flex: ValueConstants.one, gap: spacing.sm },
+  rowText: { flex: Numbers.one, gap: spacing.sm },
 });

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { StepNavigation } from '@presentation/app/recipes/[recipeId]/cook/model/step-navigation';
 
 /**
@@ -14,22 +14,22 @@ import type { StepNavigation } from '@presentation/app/recipes/[recipeId]/cook/m
  * - **A recipe whose steps shrink** (re-fetched while open) cannot leave the
  *   index past its end: the index is clamped when read, not only when set.
  */
-export const useStepNavigation = (count: number, first: number = ValueConstants.zero): StepNavigation => {
+export const useStepNavigation = (count: number, first: number = Numbers.zero): StepNavigation => {
   const [requested, setRequested] = useState(first);
-  const last = Math.max(count - ValueConstants.one, ValueConstants.zero);
-  const index = Math.min(Math.max(requested, ValueConstants.zero), last);
+  const last = Math.max(count - Numbers.one, Numbers.zero);
+  const index = Math.min(Math.max(requested, Numbers.zero), last);
 
   const goTo = useCallback(
     (target: number): boolean => {
-      const clamped = Math.min(Math.max(target, ValueConstants.zero), last);
+      const clamped = Math.min(Math.max(target, Numbers.zero), last);
       if (clamped === index) return false;
       setRequested(clamped);
       return true;
     },
     [index, last],
   );
-  const next = useCallback(() => goTo(index + ValueConstants.one), [goTo, index]);
-  const previous = useCallback(() => goTo(index - ValueConstants.one), [goTo, index]);
+  const next = useCallback(() => goTo(index + Numbers.one), [goTo, index]);
+  const previous = useCallback(() => goTo(index - Numbers.one), [goTo, index]);
 
-  return { index, isFirst: index === ValueConstants.zero, isLast: index === last, goTo, next, previous };
+  return { index, isFirst: index === Numbers.zero, isLast: index === last, goTo, next, previous };
 };

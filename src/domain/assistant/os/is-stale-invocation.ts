@@ -1,11 +1,11 @@
-import { TimeConstants } from '@core/constants';
+import { TimeUnits } from 'shared-kernel';
 import type { OsIntentInvocation } from '@domain/assistant/os/os-intent-invocation';
 
 const FRESH_FOR_MINUTES = 2;
 
 /** How long a queued request is still the thing the user just asked for. */
 const FRESH_FOR_MS =
-  FRESH_FOR_MINUTES * TimeConstants.secondsPerMinute * TimeConstants.millisecondsPerSecond;
+  FRESH_FOR_MINUTES * TimeUnits.secondsPerMinute * TimeUnits.millisecondsPerSecond;
 
 /**
  * Whether a queued OS request is too old to run.

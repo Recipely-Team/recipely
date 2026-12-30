@@ -1,5 +1,4 @@
-import { ValueConstants } from '@core/constants';
-import { BaseValueObject } from '@core/value-object/base-value-object';
+import { Numbers, ValueObject } from 'shared-kernel';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import { FoodBaseUnit } from '@domain/diary/foods/units/food-base-unit';
 import type { FoodUnit } from '@domain/diary/foods/units/food-unit';
@@ -17,7 +16,7 @@ import { isBaseUnitKey } from '@domain/diary/foods/units/is-base-unit-key';
  * - **Changing unit keeps the amount roughly**: into the base unit the current
  *   amount is converted and snapped; into a serving unit it restarts at 1.
  */
-export class FoodQuantity extends BaseValueObject<number> {
+export class FoodQuantity extends ValueObject<number> {
   private constructor(
     private readonly unitOf: FoodUnit,
     value: number,
@@ -34,8 +33,8 @@ export class FoodQuantity extends BaseValueObject<number> {
   /** The first serving unit at 1, or 100 of the base unit when there is no serving unit. */
   static defaultFor(units: readonly FoodUnit[]): FoodQuantity {
     const serving = units.find((unit) => !isBaseUnitKey(unit.key));
-    if (serving !== undefined) return new FoodQuantity(serving, ValueConstants.one);
-    const base = units[ValueConstants.zero] ?? { key: FoodBaseUnit.Grams, amount: ValueConstants.one };
+    if (serving !== undefined) return new FoodQuantity(serving, Numbers.one);
+    const base = units[Numbers.zero] ?? { key: FoodBaseUnit.Grams, amount: Numbers.one };
     return FoodQuantity.of(base, DiaryLimits.PerHundred);
   }
 
@@ -55,31 +54,31 @@ export class FoodQuantity extends BaseValueObject<number> {
 
   /** The amount in the product's base unit — what the per-100 nutrients scale by. */
   get baseAmount(): number {
-    return this._value * this.unitOf.amount;
+    return this.value * this.unitOf.amount;
   }
 
   get canIncrement(): boolean {
-    return this._value + FoodQuantity.stepOf(this.unitOf) <= DiaryLimits.ProductQuantityMax;
+    return this.value + FoodQuantity.stepOf(this.unitOf) <= DiaryLimits.ProductQuantityMax;
   }
 
   get canDecrement(): boolean {
-    return this._value > FoodQuantity.stepOf(this.unitOf);
+    return this.value > FoodQuantity.stepOf(this.unitOf);
   }
 
   increment(): FoodQuantity {
-    return this.canIncrement ? new FoodQuantity(this.unitOf, this._value + FoodQuantity.stepOf(this.unitOf)) : this;
+    return this.canIncrement ? new FoodQuantity(this.unitOf, this.value + FoodQuantity.stepOf(this.unitOf)) : this;
   }
 
   decrement(): FoodQuantity {
-    return this.canDecrement ? new FoodQuantity(this.unitOf, this._value - FoodQuantity.stepOf(this.unitOf)) : this;
+    return this.canDecrement ? new FoodQuantity(this.unitOf, this.value - FoodQuantity.stepOf(this.unitOf)) : this;
   }
 
   inUnit(unit: FoodUnit): FoodQuantity {
     if (unit.key === this.unitOf.key) return this;
-    return isBaseUnitKey(unit.key) ? FoodQuantity.of(unit, this.baseAmount) : new FoodQuantity(unit, ValueConstants.one);
+    return isBaseUnitKey(unit.key) ? FoodQuantity.of(unit, this.baseAmount) : new FoodQuantity(unit, Numbers.one);
   }
 
   override equals(other: FoodQuantity): boolean {
-    return this._value === other.value && this.unitOf.key === other.unit.key;
+    return this.value === other.value && this.unitOf.key === other.unit.key;
   }
 }

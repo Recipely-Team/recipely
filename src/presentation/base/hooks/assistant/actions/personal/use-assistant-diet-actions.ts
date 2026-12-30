@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { dietProfileOf } from '@application/diet/diet-profile-of';
 import { dietStore } from '@application/diet/diet-store';
 import { AssistantModelNote } from '@application/assistant/actions/assistant-model-note';
@@ -32,21 +32,21 @@ export const useAssistantDietActions = (): void => {
   };
 
   useAssistantAction(AssistantAction.SetDiet, async (arg?: string): Promise<AssistantActionResultType> => {
-    const diet = resolveTargetName(arg ?? CharConstants.empty, DIETS);
+    const diet = resolveTargetName(arg ?? Chars.empty, DIETS);
     if (diet === null) return { ok: false, error: AssistantActionError.UnknownDiet };
     await change((profile) => profile.withDiet(diet));
     return { ok: true, title: diet };
   });
 
   useAssistantAction(AssistantAction.AvoidFood, async (arg?: string): Promise<AssistantActionResultType> => {
-    const kind = resolveTargetName(arg ?? CharConstants.empty, AVOIDABLE_KINDS);
+    const kind = resolveTargetName(arg ?? Chars.empty, AVOIDABLE_KINDS);
     if (kind === null) return { ok: false, error: AssistantActionError.UnknownFood };
     await change((profile) => profile.withAvoided(kind, true));
     return { ok: true, title: kind };
   });
 
   useAssistantAction(AssistantAction.AllowFood, async (arg?: string): Promise<AssistantActionResultType> => {
-    const kind = resolveTargetName(arg ?? CharConstants.empty, AVOIDABLE_KINDS);
+    const kind = resolveTargetName(arg ?? Chars.empty, AVOIDABLE_KINDS);
     if (kind === null) return { ok: false, error: AssistantActionError.UnknownFood };
     const profile = await change((before) => before.withAvoided(kind, false));
     return profile.leftOut().has(kind)

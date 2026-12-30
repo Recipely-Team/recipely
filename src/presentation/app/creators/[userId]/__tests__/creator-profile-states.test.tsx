@@ -5,7 +5,7 @@
  */
 import { act } from 'react-test-renderer';
 import { create } from 'zustand';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from 'shared-kernel';
 import { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
 import { NetworkFailure } from '@core/failure';
 import { configureCreatorProfileStore } from '@application/creators/profile/creator-profile-store';

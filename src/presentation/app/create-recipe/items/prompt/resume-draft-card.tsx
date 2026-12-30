@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, iconSizes, controlSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface ResumeDraftCardProps {
   draftName: string | undefined;
@@ -18,7 +18,7 @@ export interface ResumeDraftCardProps {
 export const ResumeDraftCard = ({ draftName, onPress }: ResumeDraftCardProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const name = draftName !== undefined && draftName.length > ValueConstants.zero ? draftName : t.drafts.untitled;
+  const name = draftName !== undefined && draftName.length > Numbers.zero ? draftName : t.drafts.untitled;
 
   return (
     <Pressable
@@ -34,7 +34,7 @@ export const ResumeDraftCard = ({ draftName, onPress }: ResumeDraftCardProps): R
         <ThemedText variant="caption" style={[styles.resumeKicker, { color: colors.primary }]}>
           {upperCase(t.createRecipe.resumeDraft)}
         </ThemedText>
-        <ThemedText variant="body" style={[styles.resumeName, { color: colors.text }]} numberOfLines={ValueConstants.one}>
+        <ThemedText variant="body" style={[styles.resumeName, { color: colors.text }]} numberOfLines={Numbers.one}>
           {name}
         </ThemedText>
       </View>
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   resumeBody: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   resumeKicker: {
     fontWeight: fontWeights.bold,

@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, fontSizes, fontWeights, letterSpacings, radii, spacing } from '@presentation/base/theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -33,7 +33,7 @@ export const CreatorProfileStats = ({ recipeCount, followerCount, likeCount, for
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.cardBorder }]}>
       {cells.map((cell, index) => (
         <Fragment key={cell.key}>
-          {index > ValueConstants.zero ? <View style={[styles.divider, { backgroundColor: colors.border }]} /> : null}
+          {index > Numbers.zero ? <View style={[styles.divider, { backgroundColor: colors.border }]} /> : null}
           <View accessible accessibilityLabel={`${cell.value} ${cell.label}`} style={styles.cell}>
             <SizedText size={fontSizes.subtitle} weight={fontWeights.heavy} style={styles.centred}>
               {cell.value}
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
   },
   cell: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   centred: {
     textAlign: 'center',

@@ -1,11 +1,10 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { TimeConstants } from '@core/constants';
+import { TimeUnits, ValueObject } from 'shared-kernel';
 
 const SNOOZE_DAYS = 3;
 
 /** How long "Not now" keeps the optional update prompt away: long enough not to nag, short enough to come back. */
 export const UPDATE_SNOOZE_MS =
-  SNOOZE_DAYS * TimeConstants.hoursPerDay * TimeConstants.minutesPerHour * TimeConstants.secondsPerMinute * TimeConstants.millisecondsPerSecond;
+  SNOOZE_DAYS * TimeUnits.hoursPerDay * TimeUnits.minutesPerHour * TimeUnits.secondsPerMinute * TimeUnits.millisecondsPerSecond;
 
 /**
  * "Not now" on the optional update prompt: the moment it may show again.
@@ -17,7 +16,7 @@ export const UPDATE_SNOOZE_MS =
  * - **Stored as its epoch milliseconds**; anything unreadable (an older
  *   format, a corrupted value) is no snooze, so the worst case is one prompt.
  */
-export class UpdateSnooze extends BaseValueObject<number> {
+export class UpdateSnooze extends ValueObject<number> {
   private constructor(until: number) {
     super(until);
   }
@@ -32,10 +31,10 @@ export class UpdateSnooze extends BaseValueObject<number> {
   }
 
   isActiveAt(nowMs: number): boolean {
-    return nowMs < this._value;
+    return nowMs < this.value;
   }
 
   serialize(): string {
-    return String(this._value);
+    return String(this.value);
   }
 }

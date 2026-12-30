@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import { cookingSessionStore } from '@application/recipes/cooking/cooking-session-store';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * Tells the rest of the app which recipe is being cooked and at which step, and follows a step
@@ -22,7 +22,7 @@ export const useCookingSession = (
   });
 
   useEffect(() => {
-    if (steps.length === ValueConstants.zero) return;
+    if (steps.length === Numbers.zero) return;
     cookingSessionStore.getState().show({ recipeId, recipeName, steps, stepIndex });
   }, [recipeId, recipeName, steps, stepIndex]);
 

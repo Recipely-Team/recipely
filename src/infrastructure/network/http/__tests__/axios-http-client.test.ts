@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure, UnauthorizedFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { AxiosHttpClientOptions } from '@infrastructure/network/http/axios-http-client-options';
 

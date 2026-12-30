@@ -1,5 +1,5 @@
 import { spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { photoGridColumns } from '@presentation/app/create-recipe/model/photos/photo-grid-columns';
 
 /** The cover spans this many columns and rows. */
@@ -31,18 +31,18 @@ interface PhotoGridLayout {
 export const photoGridLayout = (width: number, count: number): PhotoGridLayout => {
   const gap = spacing.sm;
   const columns = photoGridColumns(width);
-  const tile = (width - (columns - ValueConstants.one) * gap) / columns;
+  const tile = (width - (columns - Numbers.one) * gap) / columns;
   const cover = tile * COVER_SPAN + gap;
   const cells: GridCell[] = [];
-  const wanted = Math.max(count - ValueConstants.one, ValueConstants.zero) + ValueConstants.one;
+  const wanted = Math.max(count - Numbers.one, Numbers.zero) + Numbers.one;
 
-  for (let row = ValueConstants.zero; cells.length < wanted; row += ValueConstants.one) {
-    for (let col = ValueConstants.zero; col < columns && cells.length < wanted; col += ValueConstants.one) {
+  for (let row = Numbers.zero; cells.length < wanted; row += Numbers.one) {
+    for (let col = Numbers.zero; col < columns && cells.length < wanted; col += Numbers.one) {
       if (row < COVER_SPAN && col < COVER_SPAN) continue;
       cells.push({ x: col * (tile + gap), y: row * (tile + gap) });
     }
   }
 
-  const lastBottom = cells.reduce((bottom, cell) => Math.max(bottom, cell.y + tile), ValueConstants.zero);
+  const lastBottom = cells.reduce((bottom, cell) => Math.max(bottom, cell.y + tile), Numbers.zero);
   return { columns, tile, cover, cells, height: Math.max(cover, lastBottom) };
 };

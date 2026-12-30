@@ -1,7 +1,7 @@
 import { configureFeedbackStore } from '@application/feedback/feedback-store';
 import type { SubmitFeedbackUseCase } from '@application/feedback/submit-feedback-use-case';
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure, UnknownFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 
 const INPUT = { subject: 'Bug report', message: 'Something is broken' };
 
@@ -68,7 +68,7 @@ describe('configureFeedbackStore when the use case throws', () => {
 
     const failure = await store.getState().submit(INPUT);
 
-    expect(failure).toMatchObject({ code: 'unknown', message });
+    expect(failure).toMatchObject({ kind: 'unexpected', message });
     expect(store.getState().isSubmitting).toBe(false);
   });
 });

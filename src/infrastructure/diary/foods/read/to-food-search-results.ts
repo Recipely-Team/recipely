@@ -1,5 +1,4 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { ok } from '@core/result/result-helpers';
+import { type Mapper, ok } from 'shared-kernel';
 import type { FoodSearchResults } from '@domain/diary/foods/search/food-search-results';
 import type { FoodSearchDto } from '@infrastructure/diary/foods/dtos/food-search-dto';
 import { toPage } from '@infrastructure/network/paging/to-page';

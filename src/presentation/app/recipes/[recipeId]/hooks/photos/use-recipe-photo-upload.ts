@@ -8,7 +8,7 @@ import type { RecipePhotoUpload } from '@presentation/app/recipes/[recipeId]/mod
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { useTranslations } from '@presentation/i18n';
 import { useStores } from '@presentation/bootstrap/use-stores';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { uploadFileMeta } from '@presentation/base/utils/upload-file-meta';
 
@@ -66,7 +66,7 @@ export const useRecipePhotoUpload = (recipeId: string): RecipePhotoUpload => {
         source === PickSource.Camera
           ? await ImagePicker.launchCameraAsync(PICKER_OPTIONS)
           : await ImagePicker.launchImageLibraryAsync(PICKER_OPTIONS);
-      const asset = result.canceled ? undefined : result.assets[ValueConstants.zero];
+      const asset = result.canceled ? undefined : result.assets[Numbers.zero];
       if (asset === undefined) return;
 
       const { fileName, mimeType } = uploadFileMeta(asset.uri, RECIPE_FILE_PREFIX, String(Date.now()));

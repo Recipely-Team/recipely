@@ -1,7 +1,7 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { withBlocked } from '@domain/user-profile/with-blocked';
 import { withFollowing } from '@domain/user-profile/with-following';
 import { RequestEpoch } from '@application/store/request-epoch';
@@ -37,7 +37,7 @@ interface CreatorProfileStoreDeps {
 export const configureCreatorProfileStore = (deps: CreatorProfileStoreDeps): StoreApi<CreatorProfileStore> => {
   const profileEpoch = new RequestEpoch();
   // Bumped only when the page is replaced (another user, or clear): a same-user re-read keeps it.
-  let pageShown = ValueConstants.zero;
+  let pageShown = Numbers.zero;
 
   return createStore<CreatorProfileStore>((set, get) => {
     const recipes = new PagedListLoader(
@@ -63,7 +63,7 @@ export const configureCreatorProfileStore = (deps: CreatorProfileStoreDeps): Sto
         await Promise.all([loadProfile(userId), recipes.refresh(fetchPage)]);
         return;
       }
-      pageShown += ValueConstants.one;
+      pageShown += Numbers.one;
       set({ userId, profileState: { status: StoreStatus.Loading }, isFollowPending: false });
       await Promise.all([loadProfile(userId), recipes.load(fetchPage)]);
     };
@@ -111,7 +111,7 @@ export const configureCreatorProfileStore = (deps: CreatorProfileStoreDeps): Sto
       },
       clear: () => {
         profileEpoch.invalidate();
-        pageShown += ValueConstants.one;
+        pageShown += Numbers.one;
         recipes.reset();
         set({ userId: null, profileState: { status: StoreStatus.Idle }, isFollowPending: false });
       },

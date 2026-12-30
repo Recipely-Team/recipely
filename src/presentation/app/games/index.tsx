@@ -4,7 +4,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useStore } from 'zustand';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -49,9 +49,9 @@ export const GamesScreen = (): React.JSX.Element => {
     }, [loadCatalog]),
   );
   const games: readonly GameCatalogItem[] = catalog.status === GamesCatalogStatus.Loaded ? catalog.games : [];
-  const columns = isExpanded ? M.columnsWide : ValueConstants.one;
+  const columns = isExpanded ? M.columnsWide : Numbers.one;
   const rows: GameCatalogItem[][] = [];
-  for (let i = ValueConstants.zero; i < games.length; i += columns) rows.push(games.slice(i, i + columns));
+  for (let i = Numbers.zero; i < games.length; i += columns) rows.push(games.slice(i, i + columns));
   const close = (): void => (router.canGoBack() ? router.back() : router.replace(RoutePaths.profile));
 
   return (
@@ -90,7 +90,7 @@ export const GamesScreen = (): React.JSX.Element => {
               </Pressable>
             </View>
           ) : null}
-          {catalog.status === GamesCatalogStatus.Loaded && games.length === ValueConstants.zero ? (
+          {catalog.status === GamesCatalogStatus.Loaded && games.length === Numbers.zero ? (
             <SizedText size={fontSizes.medium} color={colors.textSubtle} style={styles.center}>
               {t.games.empty}
             </SizedText>
@@ -114,12 +114,12 @@ export const GamesScreen = (): React.JSX.Element => {
 export default GamesScreen;
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
   back: { width: controlSizes.iconBtn, height: controlSizes.iconBtn, borderRadius: radii.round, alignItems: 'center', justifyContent: 'center' },
   body: { paddingHorizontal: spacing.lg, gap: spacing.lg },
   row: { flexDirection: 'row', gap: spacing.lg },
-  gap: { flex: ValueConstants.one },
+  gap: { flex: Numbers.one },
   status: { alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xl },
   center: { textAlign: 'center' },
   retry: { minHeight: controlSizes.button, paddingHorizontal: spacing.xl, borderRadius: radii.lg, alignItems: 'center', justifyContent: 'center' },

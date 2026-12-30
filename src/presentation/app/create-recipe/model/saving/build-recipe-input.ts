@@ -9,7 +9,7 @@ import { RecipeVisibility } from '@domain/recipes/publishing/recipe-visibility';
 
 import { cleanLines } from '@presentation/app/create-recipe/model/saving/clean-lines';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** Builds the create-recipe API payload from the editor state for a given locale. */
 export const buildCreateInput = (
@@ -39,7 +39,7 @@ export const buildCreateInput = (
     ...(hosted !== undefined ? { imageUrl: hosted.url } : {}),
     mealType: { [locale]: [] },
     // The AI's tips go out with the recipe; leaving them out lost them on every publish.
-    ...(tips.length > ValueConstants.zero ? { tips: { [locale]: tips } } : {}),
+    ...(tips.length > Numbers.zero ? { tips: { [locale]: tips } } : {}),
     ...(stepIngredients !== null ? { stepIngredients } : {}),
     // Every save is private; publishing is a separate, deliberate step.
     visibility: RecipeVisibility.Private,

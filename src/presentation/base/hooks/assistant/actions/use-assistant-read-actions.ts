@@ -4,11 +4,11 @@ import type { AssistantActionResultType } from '@domain/assistant/actions/assist
 import { machineLower } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
 import { StepCursor } from '@presentation/base/hooks/assistant/args/resolving/step-cursor';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /** Joins ingredient lines into one spoken list. */
-const INGREDIENT_SEPARATOR = CharConstants.commaSpace;
+const INGREDIENT_SEPARATOR = Chars.commaSpace;
 
 /**
  * How long a read waits for a screen that is still loading, and how often it
@@ -54,7 +54,7 @@ export const useAssistantReadActions = (
   instructions: readonly string[],
   isEnabled = true,
 ): void => {
-  const stepCursor = useRef(ValueConstants.minusOne);
+  const stepCursor = useRef(Numbers.minusOne);
   // Current lines, not the ones captured while loading.
   const latest = useRef({ ingredients, instructions });
   useEffect(() => {
@@ -68,14 +68,14 @@ export const useAssistantReadActions = (
         const asked = machineLower(arg ?? StepCursor.Next);
         const index =
           asked === StepCursor.Next
-            ? stepCursor.current + ValueConstants.one
+            ? stepCursor.current + Numbers.one
             : asked === StepCursor.Previous
-              ? stepCursor.current - ValueConstants.one
+              ? stepCursor.current - Numbers.one
               : asked === StepCursor.Current
-                ? Math.max(stepCursor.current, ValueConstants.zero)
-                : Number.parseInt(asked, 10) - ValueConstants.one;
+                ? Math.max(stepCursor.current, Numbers.zero)
+                : Number.parseInt(asked, 10) - Numbers.one;
 
-        await waitForContent(() => latest.current.instructions.length > ValueConstants.zero);
+        await waitForContent(() => latest.current.instructions.length > Numbers.zero);
         const lines = latest.current.instructions;
         const step = lines[index];
         if (step === undefined) return { ok: false, error: AssistantActionError.NoSuchStep };
@@ -85,7 +85,7 @@ export const useAssistantReadActions = (
         return {
           ok: true,
           title: step,
-          n: { step: index + ValueConstants.one, of: lines.length },
+          n: { step: index + Numbers.one, of: lines.length },
         };
       },
       [],
@@ -96,9 +96,9 @@ export const useAssistantReadActions = (
   useAssistantAction(
     AssistantAction.ReadIngredients,
     useCallback(async (): Promise<AssistantActionResultType> => {
-      await waitForContent(() => latest.current.ingredients.length > ValueConstants.zero);
+      await waitForContent(() => latest.current.ingredients.length > Numbers.zero);
       const lines = latest.current.ingredients;
-      if (lines.length === ValueConstants.zero) return { ok: false, error: AssistantActionError.NoIngredients };
+      if (lines.length === Numbers.zero) return { ok: false, error: AssistantActionError.NoIngredients };
       return {
         ok: true,
         summary: lines.join(INGREDIENT_SEPARATOR),

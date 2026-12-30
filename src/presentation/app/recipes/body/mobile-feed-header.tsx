@@ -9,7 +9,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
 import { pluralCount, useTranslations } from '@presentation/i18n';
 import type { Difficulty } from '@domain/recipes/difficulty';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface MobileFeedHeaderProps {
   filters: UiFilters;
@@ -52,7 +52,7 @@ export const MobileFeedHeader = ({
         <ThemedText variant="caption" muted>
           {pluralCount(t.recipes.resultsCount, resultCount)}
         </ThemedText>
-        {activeFilterCount > ValueConstants.zero ? (
+        {activeFilterCount > Numbers.zero ? (
           <Pressable
             onPress={onResetFilters}
             accessibilityRole="button"

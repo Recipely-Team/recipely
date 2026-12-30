@@ -1,16 +1,6 @@
-import {
-  type Failure,
-  ConflictFailure,
-  ForbiddenFailure,
-  NotFoundFailure,
-  RateLimitFailure,
-  ServerFailure,
-  UnauthorizedFailure,
-  UnknownFailure,
-  ValidationFailure,
-} from '@core/failure';
+import { type Failure, isRecord } from 'shared-kernel';
+import { ConflictFailure, ForbiddenFailure, NotFoundFailure, RateLimitFailure, ServerFailure, UnauthorizedFailure, UnknownFailure, ValidationFailure } from '@core/failure';
 import type { RecipelyErrorPayload } from '@infrastructure/network/errors/recipely-error-payload';
-import { isObject } from '@core/guards/type-guards';
 import { HttpStatus } from '@infrastructure/network/http/http-status';
 import { ApiErrorCode } from '@infrastructure/constants/api/api-error-code';
 
@@ -29,7 +19,7 @@ interface RecipelyErrorBody {
 }
 
 const isRecipelyErrorBody = (body: unknown): body is RecipelyErrorBody =>
-  isObject(body) && 'error' in body;
+  isRecord(body) && 'error' in body;
 
 /**
  * Maps a non-2xx HTTP response to the domain `Failure` hierarchy. The backend's
@@ -67,7 +57,7 @@ export const failureFromResponse = (status: number, body: unknown): Failure => {
         return new ConflictFailure(message, envelope.field, messageKey);
       case ApiErrorCode.RateLimit:
       case ApiErrorCode.TooManyRequests:
-        return new RateLimitFailure(message, undefined, messageKey, isObject(envelope.details) ? envelope.details : undefined);
+        return new RateLimitFailure(message, undefined, messageKey, isRecord(envelope.details) ? envelope.details : undefined);
       case ApiErrorCode.Server:
       case ApiErrorCode.Internal:
         return new ServerFailure(message, status, messageKey);

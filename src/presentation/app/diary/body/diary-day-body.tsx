@@ -12,7 +12,7 @@ import { WelcomeCard } from '@presentation/app/diary/body/welcome-card';
 import { DaySkeleton } from '@presentation/app/diary/body/day-skeleton';
 import type { DiaryDayViewType } from '@presentation/app/diary/model/diary-day-view';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface DiaryDayBodyProps {
   view: DiaryDayViewType;
@@ -52,7 +52,7 @@ export const DiaryDayBody = ({ view, isFirstDay, wide, mealColumns, onAdd, onEdi
     }
     case StoreStatus.Loaded: {
       const { day } = view;
-      const cellStyle = mealColumns > ValueConstants.one ? styles.halfCell : styles.fullCell;
+      const cellStyle = mealColumns > Numbers.one ? styles.halfCell : styles.fullCell;
       return (
         <View style={styles.stack}>
           {isFirstDay ? <WelcomeCard goalCalories={day.goals.calories} onLogFirstMeal={() => onAdd(null)} onSetGoals={onOpenGoals} /> : null}
@@ -78,5 +78,5 @@ const styles = StyleSheet.create({
   stack: { gap: diarySizes.mealGap },
   meals: { flexDirection: 'row', flexWrap: 'wrap', gap: diarySizes.mealGap },
   fullCell: { width: '100%' },
-  halfCell: { flexGrow: ValueConstants.one, flexBasis: TWO_UP_BASIS },
+  halfCell: { flexGrow: Numbers.one, flexBasis: TWO_UP_BASIS },
 });

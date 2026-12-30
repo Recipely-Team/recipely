@@ -4,7 +4,7 @@ import { AssistantActionError } from '@domain/assistant/actions/assistant-action
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { NutritionGoals } from '@domain/diary/nutrition/nutrition-goals';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { FIRST_PAGE } from '@domain/common/first-page';
 import { StoreStatus } from '@application/store/store-status';
 import { loadedItems } from '@application/store/paging/loaded-items';
@@ -78,7 +78,7 @@ export const useAssistantDiaryActions = ({ view, selected, today, select, sheets
     AssistantAction.SelectDate,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const date = resolveDiaryDate(arg ?? CharConstants.empty, CalendarDate.today());
+        const date = resolveDiaryDate(arg ?? Chars.empty, CalendarDate.today());
         if (!date.ok) return { ok: false, error: date.error };
         select(date.value);
         return { ok: true, summary: `selected ${date.value.value}` };
@@ -91,8 +91,8 @@ export const useAssistantDiaryActions = ({ view, selected, today, select, sheets
     AssistantAction.SearchFood,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const query = (arg ?? CharConstants.empty).trim();
-        if (query.length === ValueConstants.zero) return { ok: false, error: AssistantActionError.NothingToSearch };
+        const query = (arg ?? Chars.empty).trim();
+        if (query.length === Numbers.zero) return { ok: false, error: AssistantActionError.NothingToSearch };
         // The sheet opens on the same query; its search joins this one instead of repeating it.
         sheets.openSearch(query);
         const [, recent] = await Promise.all([foodSearchStore.getState().search(query), listRecentFoods.execute(FIRST_PAGE)]);
@@ -100,12 +100,12 @@ export const useAssistantDiaryActions = ({ view, selected, today, select, sheets
         if (s.saved.status === StoreStatus.Error) return { ok: false, error: failureReason(s.saved.failure) };
         const found = { saved: loadedItems(s.saved), mine: loadedItems(s.mine), products: loadedItems(s.products), recipes: loadedItems(s.recipes) };
         const matches = rankByName(buildFoodCandidates(found, recent.ok ? recent.value.items : []), (c) => c.name, query);
-        if (matches.length === ValueConstants.zero) return { ok: true, summary: 'no matches', n: { matches: 0 } };
+        if (matches.length === Numbers.zero) return { ok: true, summary: 'no matches', n: { matches: 0 } };
         return {
           ok: true,
           n: { matches: matches.length },
           summary: matches
-            .slice(ValueConstants.zero, SEARCH_ANSWER_LIMIT)
+            .slice(Numbers.zero, SEARCH_ANSWER_LIMIT)
             .map((c) => `${c.name}, ${Math.round(c.kcal)} kcal ${c.per}, ${c.source}`)
             .join(SCREEN_PART_SEPARATOR),
         };
@@ -128,7 +128,7 @@ export const useAssistantDiaryActions = ({ view, selected, today, select, sheets
         const result = await diaryStore.getState().setWater(day.date, next.waterGlasses);
         if (!result.ok) return { ok: false, error: failureReason(result.failure) };
         // Clamped: say so, or the model reports the amount it asked for.
-        const capped = next.waterGlasses !== day.waterGlasses + glasses.value ? ` (capped at ${next.waterGlasses})` : CharConstants.empty;
+        const capped = next.waterGlasses !== day.waterGlasses + glasses.value ? ` (capped at ${next.waterGlasses})` : Chars.empty;
         return { ok: true, summary: `water ${next.waterGlasses}/${next.goals.waterGlasses} glasses on ${day.date.value}${capped}` };
       },
       [diaryStore],
@@ -167,7 +167,7 @@ export const useAssistantDiaryActions = ({ view, selected, today, select, sheets
     AssistantAction.OpenAddFood,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const meal = parseMealArg(arg === undefined || arg.trim().length === ValueConstants.zero ? undefined : arg);
+        const meal = parseMealArg(arg === undefined || arg.trim().length === Numbers.zero ? undefined : arg);
         if (!meal.ok) return { ok: false, error: meal.error };
         sheets.openAdd(meal.value);
         return { ok: true };

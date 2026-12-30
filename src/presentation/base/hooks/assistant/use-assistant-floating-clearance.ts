@@ -2,7 +2,7 @@ import { usePathname } from 'expo-router';
 import { RoutePaths } from '@presentation/base/constants';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { controlSizes, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * Routes that already put a floating control in the bottom-right corner.
@@ -37,5 +37,5 @@ export const useAssistantFloatingClearance = (): number => {
   if (!isExpanded && RoutePaths.recipeCookPattern.test(pathname)) return controlSizes.fab + spacing.md;
   // Exact match: /recipes/42 has no filter button.
   const isOccupied = OCCUPIED_CORNERS.includes(pathname);
-  return isOccupied ? controlSizes.fabExtended + spacing.lg : ValueConstants.zero;
+  return isOccupied ? controlSizes.fabExtended + spacing.lg : Numbers.zero;
 };

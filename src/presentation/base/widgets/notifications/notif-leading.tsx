@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { iconSizes, avatarSizes, colorAlphas } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { ProvenanceSeal } from '@presentation/base/widgets/badges/provenance-seal';
 import { SealSurface } from '@presentation/base/widgets/badges/seal-surface';
 import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
@@ -47,10 +47,10 @@ const styles = StyleSheet.create({
   iconCircle: {
     width: avatarSizes.md,
     height: avatarSizes.md,
-    borderRadius: avatarSizes.md / ValueConstants.two,
+    borderRadius: avatarSizes.md / Numbers.two,
     alignItems: 'center',
     justifyContent: 'center',
-    flexShrink: ValueConstants.zero,
+    flexShrink: Numbers.zero,
   },
-  seal: { flexShrink: ValueConstants.zero },
+  seal: { flexShrink: Numbers.zero },
 });

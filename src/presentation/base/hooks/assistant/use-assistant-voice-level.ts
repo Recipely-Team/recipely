@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant-metrics';
 
@@ -18,10 +18,10 @@ import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant
  */
 export const useAssistantVoiceLevel = (isListening: boolean): SharedValue<number> => {
   const { assistantSessionStore } = useStores();
-  const voice = useSharedValue(ValueConstants.zero);
+  const voice = useSharedValue(Numbers.zero);
   useEffect(() => {
     if (!isListening) {
-      voice.set(ValueConstants.zero);
+      voice.set(Numbers.zero);
       return undefined;
     }
     voice.set(withTiming(assistantSessionStore.getState().level, { duration: assistantMetrics.levelSettleMs }));

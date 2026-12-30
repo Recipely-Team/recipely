@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useStore } from 'zustand';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StoreStatus } from '@application/store/store-status';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { DmSendStatus } from '@domain/instagram/activity/dm-send-status';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
@@ -25,13 +25,13 @@ import type { UseAutomationActivityResult } from '@presentation/app/automations/
  */
 export const useAutomationActivity = (): UseAutomationActivityResult => {
   const router = useRouter();
-  const { ruleId = CharConstants.empty } = useLocalSearchParams<{ ruleId?: string }>();
+  const { ruleId = Chars.empty } = useLocalSearchParams<{ ruleId?: string }>();
   const { automationsStore, instagramStore } = useStores();
   const opened = useStore(automationsStore, (s) => s.opened);
   const sends = useStore(automationsStore, (s) => s.sends);
   const isPaused = useStore(instagramStore, (s) => s.connection.status === StoreStatus.Loaded && s.connection.connection.isExpired);
   const [filter, setFilter] = useState<SendFilterType>(SendFilter.All);
-  const hasRule = ruleId.length > ValueConstants.zero;
+  const hasRule = ruleId.length > Numbers.zero;
   useAutomationsGuard(!hasRule);
 
   useEffect(() => {

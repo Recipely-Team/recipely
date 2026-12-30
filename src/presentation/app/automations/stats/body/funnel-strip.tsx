@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { CreatorStats } from '@domain/instagram/stats/creator-stats';
 import type { FunnelCounts } from '@domain/instagram/stats/funnel-counts';
 import { funnelRate } from '@domain/instagram/stats/funnel-rate';
@@ -28,9 +28,9 @@ export const FunnelStrip = ({ stats, inRow, wide }: FunnelStripProps): React.JSX
   const colors = useTheme().colors;
   const locale = useLocale();
   const copy = t.creatorStats;
-  const posts = stats.posts.filter((post) => post.sent > ValueConstants.zero).length;
+  const posts = stats.posts.filter((post) => post.sent > Numbers.zero).length;
   const caption = (step: Step, index: number): string => {
-    const prev = STEPS[index - ValueConstants.one];
+    const prev = STEPS[index - Numbers.one];
     if (prev === undefined) return copy.onPosts.replace('{n}', formatWholeNumber(posts, locale));
     const template = prev === 'matched' ? copy.rateOfMatched : prev === 'sent' ? copy.rateOfSent : copy.rateOfOpened;
     return template.replace('{x}', String(funnelRate(stats.totals[step], stats.totals[prev])));
@@ -50,17 +50,17 @@ export const FunnelStrip = ({ stats, inRow, wide }: FunnelStripProps): React.JSX
   const divider = (key: string, isVertical: boolean): React.JSX.Element => (
     <View key={key} style={[isVertical ? styles.vDivider : styles.hDivider, { backgroundColor: colors.border }]} />
   );
-  const rows = inRow ? [cells] : [cells.slice(ValueConstants.zero, PAIR), cells.slice(PAIR)];
+  const rows = inRow ? [cells] : [cells.slice(Numbers.zero, PAIR), cells.slice(PAIR)];
   return (
     <View style={styles.stack}>
       <View style={[styles.strip, { backgroundColor: colors.surface, borderColor: colors.cardBorder }]}>
         {rows.map((row, r) => (
           <Fragment key={`row-${r}`}>
-            {r > ValueConstants.zero ? divider(`h-${r}`, false) : null}
+            {r > Numbers.zero ? divider(`h-${r}`, false) : null}
             <View style={styles.row}>
               {row.map((cell, c) => (
                 <Fragment key={`cell-${c}`}>
-                  {c > ValueConstants.zero ? divider(`v-${c}`, true) : null}
+                  {c > Numbers.zero ? divider(`v-${c}`, true) : null}
                   {cell}
                 </Fragment>
               ))}

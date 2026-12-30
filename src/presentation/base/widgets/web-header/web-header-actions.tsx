@@ -20,7 +20,7 @@ import {
   BrandColors,
   avatarSizes,
 } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { countBadgeLabel } from '@presentation/base/widgets/text/count-badge-label';
 
 const NOTIF_BTN_SIZE = controlSizes.webHeaderBtn;
@@ -144,11 +144,11 @@ export const WebHeaderActions = ({
         ]}
       >
         <Ionicons
-          name={unreadCount > ValueConstants.zero ? 'notifications' : 'notifications-outline'}
+          name={unreadCount > Numbers.zero ? 'notifications' : 'notifications-outline'}
           size={iconSizes.lg}
           color={colors.text}
         />
-        {unreadCount > ValueConstants.zero ? (
+        {unreadCount > Numbers.zero ? (
           <View
             style={[
               styles.badge,
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
   avatarBtn: {
     width: NOTIF_BTN_SIZE,
     height: NOTIF_BTN_SIZE,
-    borderRadius: NOTIF_BTN_SIZE / ValueConstants.two,
+    borderRadius: NOTIF_BTN_SIZE / Numbers.two,
     borderWidth: borderWidths.medium,
     alignItems: 'center',
     justifyContent: 'center',

@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { cookedPhotoOf } from '@domain/cooked-photos/__fixtures__/cooked-photo-of';
 import { fakeCookedPhotoRepository } from '@application/__fixtures__/fake-cooked-photo-repository';
 import { loadedItems } from '@application/store/paging/loaded-items';

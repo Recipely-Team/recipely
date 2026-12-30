@@ -1,6 +1,6 @@
 import type { ImageContentPosition } from 'expo-image';
 import type { FocalPoint } from '@domain/recipes/media/focal-point';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 /** A focal point is a share of the frame; expo-image positions by percentage. */
 const CENTRED: ImageContentPosition = 'center';
@@ -17,6 +17,6 @@ export const toContentPosition = (focus: FocalPoint | undefined): ImageContentPo
   focus === undefined
     ? CENTRED
     : {
-        left: `${Math.round(focus.x * ValueConstants.percent)}${CharConstants.percent}`,
-        top: `${Math.round(focus.y * ValueConstants.percent)}${CharConstants.percent}`,
+        left: `${Math.round(focus.x * Numbers.hundred)}${Chars.percent}`,
+        top: `${Math.round(focus.y * Numbers.hundred)}${Chars.percent}`,
       };

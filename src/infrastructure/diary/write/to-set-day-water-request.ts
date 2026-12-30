@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from 'shared-kernel';
 import type { SetDayWaterRequestDto } from '@infrastructure/diary/write/set-day-water-request-dto';
 
 /** Glasses → `PUT /diary/days/:date/water` body. */

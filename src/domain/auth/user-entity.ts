@@ -1,12 +1,9 @@
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, isBlank, ok, type Result } from 'shared-kernel';
 import type { UserEntityProps } from '@domain/auth/user-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
 import { type Email } from '@domain/common/email';
 import { CreatorClaims } from '@domain/creators/creator-claims';
-import { isBlank } from '@core/guards/type-guards';
 
 /** One shared empty collection, so a user without claims answers the same reference each read. */
 const NO_CLAIMS = CreatorClaims.empty();
@@ -22,7 +19,7 @@ const NO_CLAIMS = CreatorClaims.empty();
  *   the public profile once it is approved. `withCreatorClaims` returns a new
  *   user rather than mutating.
  */
-export class UserEntity extends BaseEntity<UserEntityProps> {
+export class UserEntity extends Entity<UserEntityProps> {
   private constructor(props: UserEntityProps) {
     super(props);
   }

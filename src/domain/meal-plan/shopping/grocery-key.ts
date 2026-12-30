@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 const COMBINING_MARKS = /[̀-ͯ]/g;
 /** A letter of its own, not an i with a mark: decomposing leaves it alone. */
@@ -14,8 +14,8 @@ const RUNS_OF_SPACE = /\s+/g;
 export const groceryKey = (text: string): string =>
   text
     .normalize('NFKD')
-    .replace(COMBINING_MARKS, CharConstants.empty)
+    .replace(COMBINING_MARKS, Chars.empty)
     .toLowerCase()
     .replace(DOTLESS_I, 'i')
-    .replace(RUNS_OF_SPACE, CharConstants.space)
+    .replace(RUNS_OF_SPACE, Chars.space)
     .trim();

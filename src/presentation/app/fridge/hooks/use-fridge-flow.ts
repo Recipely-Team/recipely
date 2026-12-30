@@ -1,6 +1,6 @@
 import { useCallback, useReducer, useRef } from 'react';
 import { useLatestRef } from '@presentation/base/hooks/lifecycle/use-latest-ref';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
 import { toPhotoNote } from '@domain/common/photo-note';
 import { useStores } from '@presentation/bootstrap/use-stores';
@@ -39,25 +39,25 @@ export const useFridgeFlow = () => {
   const locale = useLocale();
   const pick = useFridgePhotoPick();
   const [state, dispatch] = useReducer(fridgeFlowReducer, undefined, initialFridgeFlow);
-  const ticket = useRef(ValueConstants.zero);
+  const ticket = useRef(Numbers.zero);
   const latest = useLatestRef<FridgeFlowState>(state);
 
   const next = (): number => {
-    ticket.current += ValueConstants.one;
+    ticket.current += Numbers.one;
     return ticket.current;
   };
 
   const addPhotos = useCallback(
     async (source: PickSource): Promise<void> => {
       const photos = await pick(source, FridgeLimits.photosMax - latest.current.photos.length);
-      if (photos.length > ValueConstants.zero) dispatch({ type: 'photosAdded', photos });
+      if (photos.length > Numbers.zero) dispatch({ type: 'photosAdded', photos });
     },
     [pick, latest],
   );
 
   const findIngredients = useCallback(async (): Promise<void> => {
     const { photos, note } = latest.current;
-    if (photos.length === ValueConstants.zero) return;
+    if (photos.length === Numbers.zero) return;
     const mine = next();
     dispatch({ type: 'scanStarted' });
     const result = await fridgeStore.getState().scan({ photos, locale, note: toPhotoNote(note) });
@@ -72,7 +72,7 @@ export const useFridgeFlow = () => {
       const result = await fridgeStore.getState().suggestIdeas({ ingredients: query.ingredients, maxMinutes: filters.maxMinutes, diet: filters.diet, servings: filters.servings, exclude, locale });
       if (mine !== ticket.current) return;
       if (result.ok) return dispatch({ type: 'ideasLoaded', ideas: result.value });
-      if (exclude.length > ValueConstants.zero) showErrorToast(result.failure);
+      if (exclude.length > Numbers.zero) showErrorToast(result.failure);
       dispatch({ type: 'ideasFailed', failure: result.failure });
     },
     [fridgeStore, locale],
@@ -81,7 +81,7 @@ export const useFridgeFlow = () => {
   const showIdeasWith = useCallback(
     (filters: FridgeFilters): void => {
       const query = { ingredients: latest.current.chips.map((chip) => chip.name), filters };
-      if (query.ingredients.length === ValueConstants.zero) return;
+      if (query.ingredients.length === Numbers.zero) return;
       dispatch({ type: 'ideasStarted', query });
       void fetchIdeas(query, []);
     },

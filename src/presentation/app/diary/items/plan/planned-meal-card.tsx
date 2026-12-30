@@ -11,7 +11,7 @@ import { MealAddedBy } from '@presentation/app/diary/items/plan/meal-added-by';
 import { EatenBadge } from '@presentation/app/diary/items/plan/eaten-badge';
 import { fontWeights, iconSizes, mealPlanSizes, opacities, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface PlannedMealCardProps {
   entry: MealPlanEntryEntity;
@@ -47,11 +47,11 @@ export const PlannedMealCard = ({ entry, onOpen, onStep, onOptions }: PlannedMea
       >
         <Ionicons name="ellipsis-horizontal" size={iconSizes.sm} color={colors.onOverlay} />
       </Pressable>
-      <SizedText size={mealPlanSizes.gridTitle} weight={fontWeights.semibold} numberOfLines={ValueConstants.two}>
+      <SizedText size={mealPlanSizes.gridTitle} weight={fontWeights.semibold} numberOfLines={Numbers.two}>
         {recipe.name}
       </SizedText>
       <SizedText size={mealPlanSizes.kcalUnit} weight={fontWeights.bold} color={colors.textMuted}>
-        {`${entry.calories === null ? CharConstants.emDash : formatWholeNumber(entry.calories, locale)} ${strings.kcal}`}
+        {`${entry.calories === null ? Chars.emDash : formatWholeNumber(entry.calories, locale)} ${strings.kcal}`}
       </SizedText>
       <MealAddedBy entry={entry} />
       {entry.eaten ? null : <PlanServingsStepper servings={entry.servings.value} onStep={onStep} compact />}

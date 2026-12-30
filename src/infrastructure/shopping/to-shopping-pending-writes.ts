@@ -1,4 +1,4 @@
-import { isNonEmptyString, isObject } from '@core/guards/type-guards';
+import { isNonEmptyString, isRecord } from 'shared-kernel';
 import { ShoppingPendingWriteKind } from '@domain/shopping/outbox/shopping-pending-write-kind';
 import type { ShoppingPendingWriteType } from '@domain/shopping/outbox/shopping-pending-write';
 
@@ -9,7 +9,7 @@ import type { ShoppingPendingWriteType } from '@domain/shopping/outbox/shopping-
 export const toShoppingPendingWrites = (stored: unknown): readonly ShoppingPendingWriteType[] => {
   if (!Array.isArray(stored)) return [];
   return stored.flatMap((entry: unknown): ShoppingPendingWriteType[] => {
-    if (!isObject(entry) || !isNonEmptyString(entry['itemId'])) return [];
+    if (!isRecord(entry) || !isNonEmptyString(entry['itemId'])) return [];
     const itemId = entry['itemId'];
     if (entry['kind'] === ShoppingPendingWriteKind.Delete) return [{ kind: ShoppingPendingWriteKind.Delete, itemId }];
     const isChecked = entry['isChecked'];

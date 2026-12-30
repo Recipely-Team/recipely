@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import type { UseShoppingAddDraftResult } from '@presentation/app/shopping-list/model/use-shopping-add-draft-result';
@@ -14,7 +14,7 @@ import type { UseShoppingAddDraftResult } from '@presentation/app/shopping-list/
  */
 export const useShoppingAddDraft = (): UseShoppingAddDraftResult => {
   const { shoppingListStore } = useStores();
-  const [draft, setDraft] = useState(CharConstants.empty);
+  const [draft, setDraft] = useState(Chars.empty);
   const [isAdding, setAdding] = useState(false);
 
   const onAdd = (): void => {
@@ -23,7 +23,7 @@ export const useShoppingAddDraft = (): UseShoppingAddDraftResult => {
     void shoppingListStore.getState().addText(draft).then((result) => {
       setAdding(false);
       if (!result.ok) return void showErrorToast(result.failure);
-      setDraft(CharConstants.empty);
+      setDraft(Chars.empty);
     });
   };
 

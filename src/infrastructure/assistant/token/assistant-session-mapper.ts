@@ -2,8 +2,7 @@ import { AssistantDenialReason, type AssistantDenialReasonType } from '@domain/a
 import { AssistantGrantStatus } from '@domain/assistant/session/assistant-grant-status';
 import type { AssistantSessionGrantType } from '@domain/assistant/session/assistant-session-grant';
 import type { AssistantSessionResponseDto } from '@infrastructure/assistant/token/dtos/assistant-session-response-dto';
-import { isNonEmptyString } from '@core/guards/type-guards';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, isNonEmptyString, Numbers } from 'shared-kernel';
 
 /**
  * Narrows the server's answer into a grant or a denial.
@@ -24,7 +23,7 @@ import { CharConstants, ValueConstants } from '@core/constants';
  *   two indistinguishable, and made every generous allowance unlimited.
  */
 export function toAssistantSessionGrant(dto: AssistantSessionResponseDto): AssistantSessionGrantType {
-  const remainingSeconds = dto.budgetRemainingSec ?? ValueConstants.zero;
+  const remainingSeconds = dto.budgetRemainingSec ?? Numbers.zero;
 
   if (
     isNonEmptyString(dto.token) &&
@@ -37,7 +36,7 @@ export function toAssistantSessionGrant(dto: AssistantSessionResponseDto): Assis
         token: dto.token,
         model: dto.model,
         wsUrl: dto.wsUrl,
-        expiresAt: dto.expiresAt ?? CharConstants.empty,
+        expiresAt: dto.expiresAt ?? Chars.empty,
       },
       remainingSeconds,
       isUnlimited: dto.unlimited === true,

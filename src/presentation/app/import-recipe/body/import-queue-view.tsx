@@ -15,7 +15,7 @@ import { ImportQueueStats } from '@presentation/app/import-recipe/body/import-qu
 import { importLookFor } from '@presentation/app/import-recipe/model/import-look-for';
 import { importStageKeysFor } from '@presentation/app/import-recipe/model/import-stage-keys';
 import { ImportDish } from '@presentation/app/import-recipe/model/import-dish';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 
 export interface ImportQueueViewProps {
@@ -101,7 +101,7 @@ export const ImportQueueView = ({
 
 const styles = StyleSheet.create({
   scroll: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   content: {
     paddingHorizontal: spacing.lg,

@@ -30,7 +30,7 @@ import { upperCase } from '@presentation/i18n/upper-case';
 import type { NotifItem } from '@presentation/base/widgets/notifications/model/notif-item';
 import { NotifRow } from '@presentation/app/notifications/items/notif-row';
 import { NotifListSkeleton } from '@presentation/app/notifications/items/notif-list-skeleton';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useNotifItems } from '@presentation/app/notifications/hooks/use-notif-items';
 import { NotificationsHeader } from '@presentation/app/notifications/body/notifications-header';
 import { NotifSeparator } from '@presentation/app/notifications/items/notif-separator';
@@ -151,7 +151,7 @@ export const NotificationsScreen = (): React.JSX.Element => {
         refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={refresh} />}
         ListEmptyComponent={
           <NotificationsEmpty
-            caughtUp={filter === NotificationFilter.Unread && items.length > ValueConstants.zero}
+            caughtUp={filter === NotificationFilter.Unread && items.length > Numbers.zero}
             onShowAll={() => setFilter(NotificationFilter.All)}
           />
         }
@@ -174,7 +174,7 @@ export const NotificationsScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   sectionHeader: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,

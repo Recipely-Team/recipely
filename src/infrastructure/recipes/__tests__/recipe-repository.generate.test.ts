@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { RecipeDto } from '@infrastructure/recipes/dtos/recipe-dto';
@@ -116,7 +115,7 @@ describe('RecipeRepository.generateRecipe', () => {
 
     expect(r.ok).toBe(false);
     if (!r.ok) {
-      expect(r.failure.code).toBe('validation');
+      expect(r.failure.code.value).toBe('validation');
     }
   });
 });

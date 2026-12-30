@@ -1,4 +1,4 @@
-import type { Mapper } from '@core/mapper/mapper';
+import type { Mapper } from 'shared-kernel';
 import type { ValidationFailure } from '@core/failure';
 import type { Nutrients } from '@domain/diary/nutrition/nutrients';
 import type { KcalNutrientsDto } from '@infrastructure/diary/foods/dtos/kcal-nutrients-dto';

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { CalendarMonth } from '@domain/diary/calendar/calendar-month';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { diarySizes, spacing } from '@presentation/base/theme';
 import { MonthCard } from '@presentation/app/diary/shared/items/month-card';
 import { MonthStatsTiles } from '@presentation/app/diary/shared/items/month-stats-tiles';
@@ -39,8 +39,8 @@ export const DiaryRail = ({ selected, today, onSelect }: DiaryRailProps): React.
         cellHeight={diarySizes.railCell}
         cellGap={diarySizes.railCellGap}
         onSelect={onSelect}
-        onPrevious={() => setMonth(month.addMonths(ValueConstants.minusOne))}
-        onNext={() => setMonth(month.addMonths(ValueConstants.one))}
+        onPrevious={() => setMonth(month.addMonths(Numbers.minusOne))}
+        onNext={() => setMonth(month.addMonths(Numbers.one))}
       />
       <MonthStatsTiles stats={diaryMonth?.stats(today) ?? null} />
       <StatusLegend />

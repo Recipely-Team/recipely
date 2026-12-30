@@ -1,4 +1,4 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { FeedbackRepository } from '@infrastructure/feedback/feedback-repository';

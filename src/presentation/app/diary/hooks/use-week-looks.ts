@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { CalendarMonth } from '@domain/diary/calendar/calendar-month';
 import { CalorieStatus } from '@domain/diary/nutrition/calorie-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useDiaryMonth } from '@presentation/app/diary/shared/hooks/use-diary-month';
 import type { DayLook } from '@presentation/app/diary/model/day-look';
@@ -33,7 +33,7 @@ export const useWeekLooks = (selected: CalendarDate): ((date: CalendarDate) => D
       if (loaded !== undefined) return { calories: loaded.totals().calories, status: loaded.calorieStatus };
       const month = [first, last].find((candidate) => candidate?.month.contains(date) === true);
       return {
-        calories: month?.caloriesOn(date) ?? ValueConstants.zero,
+        calories: month?.caloriesOn(date) ?? Numbers.zero,
         status: month?.statusFor(date) ?? CalorieStatus.None,
       };
     },

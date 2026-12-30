@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { RecipeLikeState } from '@application/likes/recipe-like-state';
 
 export interface LikesStore {

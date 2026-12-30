@@ -4,9 +4,8 @@ import type { CountUnreadNotificationsUseCase } from "@application/notifications
 import { configureNotificationsStore } from "@application/notifications/notifications-store";
 import type { MarkAllReadUseCase } from "@application/notifications/read/mark-all-read-use-case";
 import type { MarkOneReadUseCase } from "@application/notifications/read/mark-one-read-use-case";
-import { NetworkFailure, type Failure } from "@core/failure";
-import type { Result } from "@core/result/result";
-import { fail, ok } from "@core/result/result-helpers";
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { NetworkFailure } from '@core/failure';
 import { NotificationEntity } from "@domain/notifications/notification-entity";
 
 const makeNotification = (id: string, read: boolean): NotificationEntity => {

@@ -1,9 +1,9 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { BodyUnits } from '@domain/diary/goals/body-units';
 import type { BodyForm } from '@presentation/app/diary/model/goals/body-form';
 import { readBodyForm } from '@presentation/app/diary/model/goals/read-body-form';
 
-const whole = (value: number): string => (Number.isFinite(value) ? String(Math.round(value)) : CharConstants.empty);
+const whole = (value: number): string => (Number.isFinite(value) ? String(Math.round(value)) : Chars.empty);
 
 /** The same answers in the other units, so switching never loses what was typed. */
 export const switchBodyUnits = (form: BodyForm, isImperial: boolean): BodyForm => {

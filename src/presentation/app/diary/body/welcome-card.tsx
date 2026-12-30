@@ -18,7 +18,7 @@ import {
   spacing,
 } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface WelcomeCardProps {
   goalCalories: number;
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
   },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.xs },
   button: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     minHeight: controlSizes.buttonSm,
     paddingHorizontal: spacing.lg,
     borderRadius: radii.lg,

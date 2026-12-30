@@ -1,10 +1,6 @@
-import { ValueConstants } from '@core/constants';
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, isBlank, Numbers, ok, type Result } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { isBlank } from '@core/guards/type-guards';
-import type { Result } from '@core/result/result';
-import { fail, ok } from '@core/result/result-helpers';
 import type { CollectionEntityProps } from '@domain/collections/collection-entity-props';
 import type { CollectionName } from '@domain/collections/collection-name';
 
@@ -15,7 +11,7 @@ import type { CollectionName } from '@domain/collections/collection-name';
  * - **It holds saved recipes only.** Filing a recipe saves it; unsaving takes it out of every collection.
  * - **A name matches ignoring case** (`isNamed`), the way the server keeps names unique.
  */
-export class CollectionEntity extends BaseEntity<CollectionEntityProps> {
+export class CollectionEntity extends Entity<CollectionEntityProps> {
   private constructor(props: CollectionEntityProps) {
     super(props);
   }
@@ -43,7 +39,7 @@ export class CollectionEntity extends BaseEntity<CollectionEntityProps> {
 
   /** The same collection with `delta` recipes more (or fewer); a count never goes below zero. */
   withCountChangedBy(delta: number): CollectionEntity {
-    return new CollectionEntity({ ...this.props, recipeCount: Math.max(ValueConstants.zero, this.props.recipeCount + delta) });
+    return new CollectionEntity({ ...this.props, recipeCount: Math.max(Numbers.zero, this.props.recipeCount + delta) });
   }
 
   /** Whether this is the collection called `name`, ignoring case — "desserts" finds "Desserts". */

@@ -1,4 +1,4 @@
-import { isString } from '@core/guards/type-guards';
+import { isString } from 'shared-kernel';
 import { CreatorPlatform, type CreatorPlatformType } from '@domain/creators/creator-platform';
 
 const KNOWN: ReadonlySet<string> = new Set(Object.values(CreatorPlatform));

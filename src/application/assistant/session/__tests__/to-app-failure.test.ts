@@ -1,6 +1,6 @@
 import { AssistantFailureCode } from '@live-assistant/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { FailureCode } from '@core/failure/failure-code';
+import { FailureCodes } from 'shared-kernel';
 import { toAppFailure } from '@application/assistant/session/to-app-failure';
 
 /**
@@ -10,12 +10,12 @@ import { toAppFailure } from '@application/assistant/session/to-app-failure';
  */
 describe('toAppFailure', () => {
   it.each([
-    [AssistantFailureCode.ConnectTimedOut, FailureCode.Network, DiagnosticMessage.assistant.connectTimedOut],
-    [AssistantFailureCode.SocketFailed, FailureCode.Network, DiagnosticMessage.assistant.sessionSocketFailed],
-    [AssistantFailureCode.ClosedBeforeReady, FailureCode.Network, DiagnosticMessage.assistant.sessionClosedBeforeReady],
-    [AssistantFailureCode.MicrophoneDenied, FailureCode.Forbidden, DiagnosticMessage.assistant.microphoneDenied],
-    [AssistantFailureCode.ConnectionLost, FailureCode.Network, DiagnosticMessage.assistant.connectionLost],
-    [AssistantFailureCode.NoAnswer, FailureCode.Unknown, DiagnosticMessage.assistant.noAnswer],
+    [AssistantFailureCode.ConnectTimedOut, FailureCodes.network, DiagnosticMessage.assistant.connectTimedOut],
+    [AssistantFailureCode.SocketFailed, FailureCodes.network, DiagnosticMessage.assistant.sessionSocketFailed],
+    [AssistantFailureCode.ClosedBeforeReady, FailureCodes.network, DiagnosticMessage.assistant.sessionClosedBeforeReady],
+    [AssistantFailureCode.MicrophoneDenied, FailureCodes.forbidden, DiagnosticMessage.assistant.microphoneDenied],
+    [AssistantFailureCode.ConnectionLost, FailureCodes.network, DiagnosticMessage.assistant.connectionLost],
+    [AssistantFailureCode.NoAnswer, FailureCodes.unexpected, DiagnosticMessage.assistant.noAnswer],
   ])('maps %s to the kind and diagnostic the app always reported', (code, kind, message) => {
     const failure = toAppFailure({ code });
 
@@ -37,6 +37,6 @@ describe('toAppFailure for a refused credential', () => {
   it('is a network failure that quotes why the session credential was refused', () => {
     const failure = toAppFailure({ code: AssistantFailureCode.ConnectionRefused, detail: 'quota' });
 
-    expect([failure.code, failure.message]).toEqual([FailureCode.Network, DiagnosticMessage.assistant.connectionRefused('quota')]);
+    expect([failure.code, failure.message]).toEqual([FailureCodes.network, DiagnosticMessage.assistant.connectionRefused('quota')]);
   });
 });

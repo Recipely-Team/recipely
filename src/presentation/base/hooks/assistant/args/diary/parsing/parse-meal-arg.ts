@@ -1,4 +1,4 @@
-import { isString } from '@core/guards/type-guards';
+import { isString } from 'shared-kernel';
 import { MealSlot, type MealSlotType } from '@domain/diary/meal-slot';
 import { foldForMatch } from '@presentation/base/hooks/assistant/args/resolving/fold-for-match';
 import type { ArgParse } from '@presentation/base/hooks/assistant/args/diary/arg-parse';

@@ -1,6 +1,5 @@
+import { ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { DmKeywords } from '@domain/instagram/dm/dm-keywords';
 import { DmRuleDraft } from '@domain/instagram/dm/dm-rule-draft';
 import { InstagramRepository } from '@infrastructure/instagram/instagram-repository';

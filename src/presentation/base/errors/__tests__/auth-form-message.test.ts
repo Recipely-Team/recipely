@@ -1,10 +1,4 @@
-import {
-  ConflictFailure,
-  ErrorMessageKey,
-  NetworkFailure,
-  UnauthorizedFailure,
-  ValidationFailure,
-} from '@core/failure';
+import { ConflictFailure, ErrorMessageKey, NetworkFailure, UnauthorizedFailure, ValidationFailure } from '@core/failure';
 import { authFormMessage } from '@presentation/base/errors/auth-form-message';
 import { en } from '@presentation/i18n/locales/en';
 

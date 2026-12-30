@@ -3,11 +3,11 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { BrandColors, opacities } from '@presentation/base/theme';
 import { campaignSizes } from '@presentation/base/widgets/launch-campaign/launch-campaign-sizes';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-const CIRCUMFERENCE = ValueConstants.two * Math.PI * campaignSizes.ringRadius;
-const CENTRE = campaignSizes.ringSize / ValueConstants.two;
+const CIRCUMFERENCE = Numbers.two * Math.PI * campaignSizes.ringRadius;
+const CENTRE = campaignSizes.ringSize / Numbers.two;
 
 export interface CountdownRingProps {
   /** How long the ring takes to empty; `null` holds it full (reduced motion, or not started yet). */
@@ -17,7 +17,7 @@ export interface CountdownRingProps {
 
 /** The Skip button's ring: empties clockwise from 12 o'clock, then calls `onDone`. Decorative. */
 export const CountdownRing = ({ durationMs, onDone }: CountdownRingProps): React.JSX.Element => {
-  const [offset] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [offset] = useState(() => new Animated.Value(Numbers.zero));
 
   useEffect(() => {
     if (durationMs === null) return undefined;

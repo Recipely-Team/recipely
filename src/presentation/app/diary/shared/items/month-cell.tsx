@@ -10,7 +10,7 @@ import { StatusMarker } from '@presentation/app/diary/shared/items/status-marker
 import { statusMarkerFor } from '@presentation/app/diary/shared/model/status-marker-for';
 import { dayA11yLabel } from '@presentation/app/diary/shared/model/day-a11y-label';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface MonthCellProps {
   date: CalendarDate;
@@ -66,7 +66,7 @@ export const MonthCell = ({ date, status, calories, isToday, isSelected, isFutur
 
 const styles = StyleSheet.create({
   cell: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderRadius: diarySizes.monthCellRadius,
     borderWidth: borderWidths.hairline,
     alignItems: 'center',

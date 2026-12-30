@@ -4,7 +4,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { DmMessageToken } from "@domain/instagram/dm/dm-message-token";
 import { DmRuleLimits } from "@domain/instagram/dm/dm-rule-limits";
 import { DmRuleDraft } from "@domain/instagram/dm/dm-rule-draft";
-import { ValueConstants } from "@core/constants";
+import { Numbers } from 'shared-kernel';
 import { useTheme } from "@presentation/base/theme/context/use-theme";
 import { useLayout } from "@presentation/base/responsive/use-layout";
 import { SizedText } from "@presentation/base/widgets/text/sized-text";
@@ -216,7 +216,7 @@ export const MessageStep = (props: MessageStepProps): React.JSX.Element => {
 const styles = StyleSheet.create({
   stack: { gap: spacing.lg, paddingBottom: spacing.xl },
   columns: { flexDirection: "row", alignItems: "flex-start" },
-  fields: { flex: ValueConstants.one, gap: spacing.sm },
+  fields: { flex: Numbers.one, gap: spacing.sm },
   previewColumn: { width: AutomationMetrics.previewColumn },
   input: {
     borderRadius: radii.lg,
@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   mono: { fontFamily: "monospace" },
-  counter: { marginStart: "auto", flexShrink: ValueConstants.zero },
+  counter: { marginStart: "auto", flexShrink: Numbers.zero },
   used: { opacity: AutomationMetrics.disabledOpacity },
   switchRow: {
     flexDirection: "row",
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     minHeight: controlSizes.touchTarget,
     marginTop: spacing.sm,
   },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
   delete: {
     minHeight: controlSizes.touchTarget,
     justifyContent: "center",

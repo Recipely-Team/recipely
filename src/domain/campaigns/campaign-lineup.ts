@@ -1,4 +1,4 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
+import { ValueObject } from 'shared-kernel';
 import type { LaunchCampaign } from '@domain/campaigns/launch-campaign';
 import { CampaignVariant } from '@domain/campaigns/campaign-variant';
 
@@ -12,7 +12,7 @@ import { CampaignVariant } from '@domain/campaigns/campaign-variant';
  * - **The clock is the device's.** The backend sends a week ahead; a campaign opening tomorrow
  *   is shown tomorrow from the cache, with no request on the startup path.
  */
-export class CampaignLineup extends BaseValueObject<readonly LaunchCampaign[]> {
+export class CampaignLineup extends ValueObject<readonly LaunchCampaign[]> {
   private constructor(campaigns: readonly LaunchCampaign[]) {
     super(campaigns);
   }
@@ -22,7 +22,7 @@ export class CampaignLineup extends BaseValueObject<readonly LaunchCampaign[]> {
   }
 
   pickAt(nowMs: number, seenIds: ReadonlySet<string>): LaunchCampaign | null {
-    const eligible = this._value.filter(
+    const eligible = this.value.filter(
       (campaign) =>
         campaign.startsAtMs <= nowMs &&
         nowMs < campaign.endsAtMs &&

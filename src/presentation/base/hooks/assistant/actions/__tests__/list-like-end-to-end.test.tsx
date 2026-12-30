@@ -11,7 +11,7 @@ import { useAssistantListRecipeActions } from '@presentation/base/hooks/assistan
 import type { SetRecipeLikeUseCase } from '@application/likes/set-recipe-like-use-case';
 import type { LikedRecipesStore } from '@application/recipes/liked/liked-recipes-store-contract';
 import type { StoreApi } from 'zustand/vanilla';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 
 /**
  * The handler wired to the REAL likes store, which the earlier test did not do:

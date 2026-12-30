@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { CancelledFailure, UnknownFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { LoadPremiumPlansUseCase } from '@application/subscriptions/load-premium-plans-use-case';
 import { PurchasePremiumUseCase } from '@application/subscriptions/purchase-premium-use-case';
 import { RestorePremiumUseCase } from '@application/subscriptions/restore-premium-use-case';

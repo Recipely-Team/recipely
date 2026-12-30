@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 /**
  * The Unicode fractions a recipe may write instead of `1/2`, each with the
@@ -19,6 +19,6 @@ export const VULGAR_FRACTIONS: Readonly<Record<string, string>> = {
 
 /** The value of `n/d` (or of a glyph); NaN when it is neither. */
 export const fractionValue = (text: string): number => {
-  const [numerator, denominator] = (VULGAR_FRACTIONS[text] ?? text).split(CharConstants.slash);
+  const [numerator, denominator] = (VULGAR_FRACTIONS[text] ?? text).split(Chars.slash);
   return Number(numerator) / Number(denominator);
 };

@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { spacing, fontWeights, iconSizes, controlSizes, avatarSizes, borderWidths, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { CreatorBadge } from '@presentation/base/widgets/creators/creator-badge';
 import { creatorMarkGeometry } from '@presentation/base/widgets/creators/creator-mark-geometry';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -89,12 +89,12 @@ export const ProfileIdentity = ({
           <CreatorBadge size={hasTopNavigation ? creatorMarkGeometry.badgeProfileWeb : creatorMarkGeometry.badgeProfile} />
         ) : null}
       </View>
-      {handle.length > ValueConstants.zero ? (
+      {handle.length > Numbers.zero ? (
         <ThemedText variant="caption" style={[styles.handle, { color: colors.textSubtle }]}>
           @{handle}
         </ThemedText>
       ) : null}
-      {bio.length > ValueConstants.zero ? (
+      {bio.length > Numbers.zero ? (
         <ThemedText variant="body" style={styles.bioText}>
           {bio}
         </ThemedText>
@@ -128,15 +128,15 @@ const styles = StyleSheet.create({
   avatarFrame: {
     width: AVATAR_FRAME,
     height: AVATAR_FRAME,
-    borderRadius: AVATAR_FRAME / ValueConstants.two,
-    padding: (AVATAR_FRAME - AVATAR_INNER) / ValueConstants.two,
+    borderRadius: AVATAR_FRAME / Numbers.two,
+    padding: (AVATAR_FRAME - AVATAR_INNER) / Numbers.two,
     borderWidth: borderWidths.hairline,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarOverlay: {
     ...StyleSheet.absoluteFill,
-    borderRadius: AVATAR_FRAME / ValueConstants.two,
+    borderRadius: AVATAR_FRAME / Numbers.two,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
     end: -spacing.xxs,
     width: CAMERA_BTN,
     height: CAMERA_BTN,
-    borderRadius: CAMERA_BTN / ValueConstants.two,
+    borderRadius: CAMERA_BTN / Numbers.two,
     borderWidth: borderWidths.thick,
     alignItems: 'center',
     justifyContent: 'center',
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
   },
   displayName: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
     fontWeight: fontWeights.bold,
     textAlign: 'center',
   },

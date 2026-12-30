@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { TabIconFamily } from '@presentation/base/widgets/navigation/tab-icon-family';
 import type { TabIconType } from '@presentation/base/widgets/navigation/tab-icon-type';
 
@@ -18,6 +18,6 @@ export const TabIcon = ({ icon, active, size, color }: TabIconProps): React.JSX.
   if (icon.family === TabIconFamily.Material) {
     return <MaterialCommunityIcons name={icon.name} size={size} color={color} />;
   }
-  const name = active ? (icon.name.replace(OUTLINE_SUFFIX, CharConstants.empty) as keyof typeof Ionicons.glyphMap) : icon.name;
+  const name = active ? (icon.name.replace(OUTLINE_SUFFIX, Chars.empty) as keyof typeof Ionicons.glyphMap) : icon.name;
   return <Ionicons name={name} size={size} color={color} />;
 };

@@ -7,7 +7,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, lineHeightFor, iconSizes, decorSizes, controlSizes, borderWidths, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface WebAiBannerProps {
   onPress: () => void;
@@ -43,8 +43,8 @@ export const WebAiBanner = ({ onPress, wide = false }: WebAiBannerProps): React.
     >
       <LinearGradient
         colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-        start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-        end={{ x: ValueConstants.one, y: ValueConstants.one }}
+        start={{ x: Numbers.zero, y: Numbers.zero }}
+        end={{ x: Numbers.one, y: Numbers.one }}
         style={[styles.card, wide ? styles.cardWide : null, { borderColor: colors.gradientBorder }]}
       >
         <View pointerEvents="none" style={styles.decor}>
@@ -84,13 +84,13 @@ export const WebAiBanner = ({ onPress, wide = false }: WebAiBannerProps): React.
 const styles = StyleSheet.create({
   wrapper: {
     width: '100%',
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
   },
   pressed: {
     opacity: opacities.pressedFaint,
   },
   card: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     flexDirection: 'column',
     gap: spacing.md,
     borderWidth: borderWidths.hairline,
@@ -115,8 +115,8 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   textWide: {
-    flexShrink: ValueConstants.one,
-    flexGrow: ValueConstants.one,
+    flexShrink: Numbers.one,
+    flexGrow: Numbers.one,
   },
   mark: {
     width: decorSizes.aiBannerIconCompact,
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
   },
   footWide: {
-    marginTop: ValueConstants.zero,
+    marginTop: Numbers.zero,
     alignSelf: 'auto',
   },
   action: {

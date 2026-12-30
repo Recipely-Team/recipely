@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useRouter } from 'expo-router';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useInstagramConnection } from '@presentation/base/hooks/instagram/use-instagram-connection';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -39,7 +39,7 @@ export const ProfileAutomationsRow = (): React.JSX.Element | null => {
           <SizedText size={fontSizes.medium} weight={fontWeights.bold}>
             {copy.profileEntry}
           </SizedText>
-          <SizedText size={fontSizes.small} color={connection.isExpired ? colors.danger : colors.textSubtle} numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.small} color={connection.isExpired ? colors.danger : colors.textSubtle} numberOfLines={Numbers.one}>
             {connection.isExpired ? copy.profileEntryPaused : copy.automationsSub}
           </SizedText>
         </View>
@@ -65,5 +65,5 @@ const styles = StyleSheet.create({
     minHeight: AutomationMetrics.recipeRow - spacing.xs,
     paddingHorizontal: spacing.lg,
   },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  text: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
 });

@@ -9,7 +9,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, controlSizes, avatarSizes, mediaSizes, decorSizes, layoutSizes, zIndices, opacities } from '@presentation/base/theme';
 import type { IoniconNameType } from '@presentation/base/errors/ionicon-name';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface AuthHeroLayoutProps {
   icon: IoniconNameType;
@@ -58,8 +58,8 @@ export const AuthHeroLayout = ({ icon, title, subtitle, backLabel, onBack, child
         <>
           <LinearGradient
             colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-            start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-            end={{ x: ValueConstants.one, y: ValueConstants.one }}
+            start={{ x: Numbers.zero, y: Numbers.zero }}
+            end={{ x: Numbers.one, y: Numbers.one }}
             style={styles.gradient}
           >
             {hero(false)}
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     start: spacing.lg,
     width: controlSizes.iconBtn,
     height: controlSizes.iconBtn,
-    borderRadius: controlSizes.iconBtn / ValueConstants.two,
+    borderRadius: controlSizes.iconBtn / Numbers.two,
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: zIndices.raised,
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xxl,
   },
   heroLandscape: {
-    minHeight: ValueConstants.zero,
+    minHeight: Numbers.zero,
     maxWidth: layoutSizes.maxContentLg,
   },
 });

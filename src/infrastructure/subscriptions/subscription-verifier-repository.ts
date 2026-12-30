@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { SubscriptionVerifierInterface } from '@domain/subscriptions/subscription-verifier-interface';
 import type { SubscriptionPurchase } from '@domain/subscriptions/subscription-purchase';
 import type { PremiumEntitlement } from '@domain/subscriptions/premium-entitlement';

@@ -1,12 +1,10 @@
 import type { FakeRecipeRepositoryConfig } from "@application/__fixtures__/fake-recipe-repository-config";
 import type { GenerateRecipeCall } from "@application/__fixtures__/generate-recipe-call";
 import type { RefineRecipeCall } from "@application/__fixtures__/refine-recipe-call";
-import { ValueConstants } from "@core/constants";
+import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
 import type { MediaItem } from "@domain/recipes/media/media-item";
 import { MediaType } from "@domain/recipes/media/media-type";
-import { type Failure, UnknownFailure } from "@core/failure";
-import type { Result } from "@core/result/result";
-import { fail, ok } from "@core/result/result-helpers";
+import { UnknownFailure } from '@core/failure';
 import type { ChatMessage } from "@domain/drafts/chat-message";
 import type { DraftRecipeSnapshot } from "@domain/drafts/draft-recipe-snapshot";
 import type { CreateRecipeInput } from "@domain/recipes/create/create-recipe-input";
@@ -35,9 +33,9 @@ import type { Page } from '@domain/common/page';
 export class FakeRecipeRepository implements RecipeRepositoryInterface {
   // Public so tests can assert on the last call without a getter ceremony.
   lastGenerateCall: GenerateRecipeCall | null = null;
-  generateCallCount = ValueConstants.zero;
+  generateCallCount = Numbers.zero;
   lastRefineCall: RefineRecipeCall | null = null;
-  refineCallCount = ValueConstants.zero;
+  refineCallCount = Numbers.zero;
 
   constructor(private readonly config: FakeRecipeRepositoryConfig = {}) {}
 

@@ -18,7 +18,7 @@ import { formatTimeAgo } from '@presentation/base/utils/format-time-ago';
 import { withName } from '@presentation/base/utils/with-name';
 import { useTranslations } from '@presentation/i18n';
 import type { CommentNodeType } from '@presentation/app/recipes/[recipeId]/model/comments/comment-node';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { AnimationConstants } from '@presentation/base/constants';
 
 export interface CommentCardProps {
@@ -64,13 +64,13 @@ export const CommentCard = ({
 }: CommentCardProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const flash = useSharedValue(ValueConstants.zero);
+  const flash = useSharedValue(Numbers.zero);
 
   useEffect(() => {
     if (!highlighted) return;
     flash.set(withSequence(
-      withTiming(ValueConstants.one, { duration: FLASH_IN_MS }),
-      withDelay(FLASH_HOLD_MS, withTiming(ValueConstants.zero, { duration: FLASH_OUT_MS })),
+      withTiming(Numbers.one, { duration: FLASH_IN_MS }),
+      withDelay(FLASH_HOLD_MS, withTiming(Numbers.zero, { duration: FLASH_OUT_MS })),
     ));
   }, [highlighted, flash]);
 
@@ -96,7 +96,7 @@ export const CommentCard = ({
           size={AVATAR_SIZE}
         />
         <View style={styles.headerText}>
-          <ThemedText variant="body" style={styles.author} numberOfLines={ValueConstants.one}>
+          <ThemedText variant="body" style={styles.author} numberOfLines={Numbers.one}>
             {authorDisplayName}
           </ThemedText>
           <ThemedText variant="caption" muted>
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   headerText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   author: {
     fontWeight: fontWeights.semibold,

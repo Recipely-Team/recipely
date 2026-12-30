@@ -17,7 +17,7 @@ import { spacing, radii } from '@presentation/base/theme';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { RecipeCommentsState } from '@application/comments/list/recipe-comments-state';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface MobileRecipeDetailProps {
   recipe: RecipeEntity;
@@ -67,7 +67,7 @@ export const MobileRecipeDetail = (props: MobileRecipeDetailProps): React.JSX.El
   const { recipe, recipeId, media, commentState } = props;
   // Tuck under the photo only when no thumbnail strip follows it.
   const overlap = showsPhotoStrip(media.length, props.photos !== undefined)
-    ? ValueConstants.zero
+    ? Numbers.zero
     : mobileContentOverlap;
 
   return (
@@ -86,7 +86,7 @@ export const MobileRecipeDetail = (props: MobileRecipeDetailProps): React.JSX.El
           recipeId={recipeId}
           liked={props.liked}
           likeCount={props.likeCount}
-          commentTotal={commentState?.total ?? ValueConstants.zero}
+          commentTotal={commentState?.total ?? Numbers.zero}
           authorState={props.authorState}
           onToggleLike={props.onToggleLike}
           isNutritionCalculating={props.isNutritionCalculating}

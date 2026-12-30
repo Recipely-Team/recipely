@@ -1,6 +1,6 @@
 import type { CreateRecipeInput } from '@domain/recipes/create/create-recipe-input';
 import { appendFilePart } from '@infrastructure/network/upload/append-file-part';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * Builds the multipart `FormData` for `POST /recipes/with-media`.
@@ -46,7 +46,7 @@ export const buildCreateRecipeFormData = async (
   if (input.tags) {
     formData.append('tags', JSON.stringify(input.tags));
   }
-  if (input.mealType && Object.values(input.mealType).some((arr) => arr.length > ValueConstants.zero)) {
+  if (input.mealType && Object.values(input.mealType).some((arr) => arr.length > Numbers.zero)) {
     formData.append('mealType', JSON.stringify(input.mealType));
   }
   if (input.tips !== undefined) {

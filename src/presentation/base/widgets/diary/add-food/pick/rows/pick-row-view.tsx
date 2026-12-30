@@ -1,6 +1,6 @@
 import type { TranslationsType } from '@presentation/i18n';
 import { memo } from 'react';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';
 import type { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
 import { RecentFoodKind } from '@domain/diary/foods/search/recent-food-kind';
@@ -25,7 +25,7 @@ export interface PickRowViewProps {
   onRetryMore: (listKey: string) => void;
 }
 
-const join = (parts: readonly (string | null)[]): string => parts.filter((part) => part !== null).join(CharConstants.middotSpaced);
+const join = (parts: readonly (string | null)[]): string => parts.filter((part) => part !== null).join(Chars.middotSpaced);
 
 /** "3 variants · 38 kcal / 100 ml" for a curated row; "Ülker · 36 g · 530 kcal / 100 g" for a branded pack. */
 const productMeta = (t: TranslationsType, product: FoodProduct, locale: string): string => {
@@ -33,7 +33,7 @@ const productMeta = (t: TranslationsType, product: FoodProduct, locale: string):
   const per100 = formatPerHundred(t, product.per100, product.unit, locale);
   if (product.isBranded) return join([product.brand, product.packSize, per100]);
   const variants =
-    product.variantCount > ValueConstants.one ? strings.variantsOther.replace('{n}', formatWholeNumber(product.variantCount, locale)) : null;
+    product.variantCount > Numbers.one ? strings.variantsOther.replace('{n}', formatWholeNumber(product.variantCount, locale)) : null;
   return join([variants, per100]);
 };
 

@@ -14,7 +14,7 @@ import { spacing, radii, iconSizes, controlSizes, borderWidths, opacities } from
 import type { UseCommentHighlightResult } from '@presentation/app/recipes/[recipeId]/model/comments/use-comment-highlight-result';
 import type { RecipeCommentsState } from '@application/comments/list/recipe-comments-state';
 import type { CommentEntity } from '@domain/comments/comment-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useCommentDraft } from '@presentation/app/recipes/[recipeId]/hooks/comments/use-comment-draft';
 
 export interface RecipeCommentsSectionProps {
@@ -58,12 +58,12 @@ const RecipeCommentsSectionComponent = ({
           title: "Yorumlar 0" beside the empty-state copy says it twice. */}
       <SectionHeader
         title={t.comments.title}
-        count={commentState?.total === ValueConstants.zero ? undefined : commentState?.total}
+        count={commentState?.total === Numbers.zero ? undefined : commentState?.total}
       />
 
       {commentState?.isLoading ? (
         <CommentListSkeleton />
-      ) : !commentState || commentState.items.length === ValueConstants.zero ? (
+      ) : !commentState || commentState.items.length === Numbers.zero ? (
         <ThemedText variant="caption" muted style={styles.commentsEmpty}>
           {t.comments.empty}
         </ThemedText>
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
   },
   commentInput: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
     paddingHorizontal: spacing.md,

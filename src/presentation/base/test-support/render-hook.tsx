@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import { act } from 'react-test-renderer';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent } from '@presentation/base/test-support/render-component';
 
@@ -19,7 +19,7 @@ import { renderComponent } from '@presentation/base/test-support/render-componen
 export const renderHookIn = <T,>(hook: () => T, stores?: Partial<ApplicationStores>): { readonly current: T; readonly rerender: () => void; readonly unmount: () => void } => {
   const latest: { value: T | undefined; bump: () => void } = { value: undefined, bump: () => undefined };
   const Probe = (): null => {
-    const [, bump] = useReducer((n: number) => n + ValueConstants.one, ValueConstants.zero);
+    const [, bump] = useReducer((n: number) => n + Numbers.one, Numbers.zero);
     latest.bump = bump;
     latest.value = hook();
     return null;

@@ -6,8 +6,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { fontWeights, durations } from '@presentation/base/theme';
 import { AVATAR_INITIALS_FONT_RATIO } from '@presentation/base/widgets/media/avatar-initials-font-ratio';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isBlank } from '@core/guards/type-guards';
+import { Chars, isBlank, Numbers } from 'shared-kernel';
 
 export interface AvatarImageProps {
   uri?: string | undefined;
@@ -21,10 +20,10 @@ const PERSON_ICON_RATIO = 0.55;
 
 const initialsFor = (name: string): string => {
   const trimmed = name.trim();
-  if (trimmed.length === ValueConstants.zero) return CharConstants.questionMark;
+  if (trimmed.length === Numbers.zero) return Chars.questionMark;
   const parts = trimmed.split(/\s+/);
-  const first = parts[ValueConstants.zero]?.[ValueConstants.zero] ?? CharConstants.empty;
-  const second = parts.length > ValueConstants.one ? (parts[parts.length - ValueConstants.one]?.[ValueConstants.zero] ?? CharConstants.empty) : CharConstants.empty;
+  const first = parts[Numbers.zero]?.[Numbers.zero] ?? Chars.empty;
+  const second = parts.length > Numbers.one ? (parts[parts.length - Numbers.one]?.[Numbers.zero] ?? Chars.empty) : Chars.empty;
   return (first + second).toUpperCase();
 };
 
@@ -39,9 +38,9 @@ const initialsFor = (name: string): string => {
  */
 export const AvatarImage = ({ uri, name, size }: AvatarImageProps): React.JSX.Element => {
   const colors = useTheme().colors;
-  const borderRadius = size / ValueConstants.two;
+  const borderRadius = size / Numbers.two;
 
-  if (uri !== undefined && uri.length > ValueConstants.zero) {
+  if (uri !== undefined && uri.length > Numbers.zero) {
     return (
       <Image
         source={{ uri }}
@@ -63,8 +62,8 @@ export const AvatarImage = ({ uri, name, size }: AvatarImageProps): React.JSX.El
   return (
     <LinearGradient
       colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-      start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-      end={{ x: ValueConstants.one, y: ValueConstants.one }}
+      start={{ x: Numbers.zero, y: Numbers.zero }}
+      end={{ x: Numbers.one, y: Numbers.one }}
       style={[styles.fallback, { width: size, height: size, borderRadius }]}
     >
       <View style={styles.innerOverlay}>

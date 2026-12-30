@@ -1,5 +1,4 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { ok } from '@core/result/result-helpers';
+import { type Mapper, ok } from 'shared-kernel';
 import type { ValidationFailure } from '@core/failure';
 import { CreatorTagOutcome } from '@domain/instagram/connect/creator-tag-outcome';
 import type { InstagramLinkResult } from '@domain/instagram/connect/instagram-link-result';

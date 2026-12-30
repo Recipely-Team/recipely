@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { LaunchCampaign } from '@domain/campaigns/launch-campaign';
 import type { LaunchCampaignRepositoryInterface } from '@domain/campaigns/launch-campaign-repository-interface';
 

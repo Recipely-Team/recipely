@@ -13,7 +13,7 @@ import { IdeasEnd } from '@presentation/app/fridge/body/ideas-end';
 import { IdeasLoad, type IdeasLoadType } from '@presentation/app/fridge/model/ideas/ideas-load';
 import type { FridgeIdeasQuery } from '@presentation/app/fridge/model/ideas/fridge-ideas-query';
 import { hasActiveFilters } from '@presentation/app/fridge/model/filters/has-active-filters';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface IdeasStepProps {
   query: FridgeIdeasQuery;
@@ -41,16 +41,16 @@ export const IdeasStep = ({ query, ideas, load, added, grid, onEdit, onCook, onA
   const t = useTranslations();
   const colors = useTheme().colors;
   const copy = t.fridge;
-  const [width, setWidth] = useState(ValueConstants.zero);
-  const columns = grid ? autoFillColumns(width, fridgeSizes.ideaCardMinWidth, spacing.md, ValueConstants.one) : ValueConstants.one;
-  const cardWidth = columns > ValueConstants.one ? (width - spacing.md * (columns - ValueConstants.one)) / columns : undefined;
+  const [width, setWidth] = useState(Numbers.zero);
+  const columns = grid ? autoFillColumns(width, fridgeSizes.ideaCardMinWidth, spacing.md, Numbers.one) : Numbers.one;
+  const cardWidth = columns > Numbers.one ? (width - spacing.md * (columns - Numbers.one)) / columns : undefined;
   const isLoading = load === IdeasLoad.First || load === IdeasLoad.More;
   const { filters } = query;
   const sub = [
     copy.ideasBasedOn.replace('{n}', String(query.ingredients.length)),
     ...(filters.maxMinutes === null ? [] : [copy.minutes.replace('{n}', String(filters.maxMinutes))]),
     copy.ideasServings.replace('{n}', String(filters.servings)),
-  ].join(CharConstants.middotSpaced);
+  ].join(Chars.middotSpaced);
   const cell = cardWidth === undefined ? styles.full : { width: cardWidth };
 
   return (
@@ -86,7 +86,7 @@ export const IdeasStep = ({ query, ideas, load, added, grid, onEdit, onCook, onA
       </View>
       <IdeasEnd
         load={load}
-        empty={ideas.length === ValueConstants.zero}
+        empty={ideas.length === Numbers.zero}
         canClearFilters={hasActiveFilters(filters)}
         onShowMore={onShowMore}
         onClearFilters={onClearFilters}
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   sub: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   grid: {
     flexDirection: 'row',

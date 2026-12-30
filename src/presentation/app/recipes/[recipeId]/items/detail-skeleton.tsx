@@ -3,7 +3,7 @@ import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-load
 import { aspectRatios, controlSizes, fontSizes, radii, spacing } from '@presentation/base/theme';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * Recipe detail while it loads: the hero photo at its own 4:3, then the
@@ -30,7 +30,7 @@ export const DetailSkeleton = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   hero: { width: '100%', aspectRatio: aspectRatios.hero },
   body: { padding: spacing.lg, gap: spacing.md },
 });

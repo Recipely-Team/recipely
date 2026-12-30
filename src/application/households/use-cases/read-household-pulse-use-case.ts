@@ -1,5 +1,4 @@
-import type { Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
+import type { Failure, Result } from 'shared-kernel';
 import type { HouseholdPulse } from '@domain/households/household-pulse';
 import type { HouseholdRepositoryInterface } from '@domain/households/household-repository-interface';
 

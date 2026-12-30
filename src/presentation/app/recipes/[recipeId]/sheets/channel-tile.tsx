@@ -4,7 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, borderWidths, opacities } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const CHANNEL_CHIP_SIZE = controlSizes.channelChip;
 
@@ -43,7 +43,7 @@ export const ChannelTile = ({ icon, label, onPress }: ChannelTileProps): React.J
 
 const styles = StyleSheet.create({
   channelTile: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     gap: spacing.xs,
     borderWidth: borderWidths.hairline,

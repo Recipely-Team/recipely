@@ -1,8 +1,6 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
-import { CharConstants } from '@core/constants';
-import type { Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
+import { Chars, type Failure, type Result } from 'shared-kernel';
 import type { Page } from '@domain/common/page';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { StoreStatus } from '@application/store/store-status';
@@ -39,7 +37,7 @@ export const configureRecipeListSearchStore = (deps: RecipeListSearchStoreDeps):
     return {
       results: { status: StoreStatus.Idle },
       listId: null,
-      term: CharConstants.empty,
+      term: Chars.empty,
       search: async (listId, term) => {
         const isSame = get().listId === listId && get().term === term;
         set({ listId, term });
@@ -54,7 +52,7 @@ export const configureRecipeListSearchStore = (deps: RecipeListSearchStoreDeps):
       drop: (recipeId) => loader.removeItem(recipeId),
       clear: () => {
         loader.reset();
-        set({ listId: null, term: CharConstants.empty });
+        set({ listId: null, term: Chars.empty });
       },
     };
   });

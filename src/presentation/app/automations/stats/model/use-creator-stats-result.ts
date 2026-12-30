@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import type { CreatorStats } from '@domain/instagram/stats/creator-stats';
 import type { StatsRangeType } from '@domain/instagram/stats/stats-range';
 import type { StatsViewKindType } from '@presentation/app/automations/stats/model/stats-view-kind';

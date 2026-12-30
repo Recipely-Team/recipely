@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useStore } from 'zustand';
 import { type Href, useFocusEffect, useRouter } from "expo-router";
 import { StoreStatus } from "@application/store/store-status";
-import { CharConstants, ValueConstants } from "@core/constants";
+import { Chars, Numbers } from 'shared-kernel';
 import { useStores } from "@presentation/bootstrap/use-stores";
 import { useInstagramConnect } from "@presentation/base/hooks/instagram/use-instagram-connect";
 import {
@@ -84,7 +84,7 @@ export const useAutomations = (): UseAutomationsResult => {
     onRetryConnection: () => void instagramStore.getState().load(),
     rules,
     isPaused: linked?.isExpired ?? false,
-    handle: linked?.displayHandle ?? CharConstants.empty,
+    handle: linked?.displayHandle ?? Chars.empty,
     phase,
     connect,
     onBack: () =>
@@ -93,7 +93,7 @@ export const useAutomations = (): UseAutomationsResult => {
     hasRules:
       isConnected &&
       rules.status === StoreStatus.Loaded &&
-      rules.items.length > ValueConstants.zero,
+      rules.items.length > Numbers.zero,
     onStats: () => router.push(RoutePaths.automationStats),
     onOpen,
     onToggle,

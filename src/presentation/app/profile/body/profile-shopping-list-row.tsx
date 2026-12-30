@@ -6,7 +6,7 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useRouter } from 'expo-router';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { RoutePaths } from '@presentation/base/constants';
@@ -28,7 +28,7 @@ export const ProfileShoppingListRow = (): React.JSX.Element => {
   useEffect(() => {
     void shoppingListStore.getState().loadToBuy();
   }, [shoppingListStore]);
-  const sub = toBuy === null ? copy.entrySub : toBuy > ValueConstants.zero ? copy.toBuyCount.replace('{n}', String(toBuy)) : copy.listEmptyShort;
+  const sub = toBuy === null ? copy.entrySub : toBuy > Numbers.zero ? copy.toBuyCount.replace('{n}', String(toBuy)) : copy.listEmptyShort;
   return (
     <Pressable
       onPress={() => router.push(RoutePaths.shoppingList)}
@@ -45,7 +45,7 @@ export const ProfileShoppingListRow = (): React.JSX.Element => {
         <SizedText size={fontSizes.medium} weight={fontWeights.bold}>
           {copy.entry}
         </SizedText>
-        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
           {sub}
         </SizedText>
       </View>
@@ -74,5 +74,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  text: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
 });

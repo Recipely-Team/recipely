@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { CopyMealPlanResult } from '@domain/meal-plan/week/copy-meal-plan-result';
 import { MealPlanLimits } from '@domain/meal-plan/meal-plan-limits';

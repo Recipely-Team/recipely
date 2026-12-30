@@ -1,6 +1,5 @@
-import { NetworkFailure, type Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { NetworkFailure } from '@core/failure';
 import { configureAppVersionStore } from '@application/app-version/app-version-store';
 import { CheckAppVersionUseCase } from '@application/app-version/check-app-version-use-case';
 import { DismissUpdateUseCase } from '@application/app-version/dismiss-update-use-case';

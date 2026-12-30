@@ -9,7 +9,7 @@ import { SearchBar } from '@presentation/base/widgets/inputs/search-bar';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, iconSizes, layoutSizes, zIndices } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { HomeHeaderAnimation } from '@presentation/app/recipes/model/home-header-animation';
 
 /** The title is half-way shrunk at the midpoint of the scroll, so the motion reads as continuous. */
@@ -56,22 +56,22 @@ export const CollapsingHomeHeader = ({
   const insets = useSafeAreaInsets();
 
   const bandStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: reduceMotion ? ValueConstants.zero : headerTranslateY.get() }],
+    transform: [{ translateY: reduceMotion ? Numbers.zero : headerTranslateY.get() }],
   }));
 
   const titleStyle = useAnimatedStyle(() => {
     const scale = reduceMotion
-      ? ValueConstants.one
-      : interpolate(scrollY.get(), [ValueConstants.zero, layoutSizes.homeTitleShrink], HomeHeaderAnimation.titleScale, Extrapolation.CLAMP);
+      ? Numbers.one
+      : interpolate(scrollY.get(), [Numbers.zero, layoutSizes.homeTitleShrink], HomeHeaderAnimation.titleScale, Extrapolation.CLAMP);
     return { transform: [{ scale }] };
   });
 
   const eyebrowStyle = useAnimatedStyle(() => ({
     opacity: reduceMotion
-      ? ValueConstants.one
+      ? Numbers.one
       : interpolate(
           scrollY.get(),
-          [ValueConstants.zero, layoutSizes.homeTitleShrink * HomeHeaderAnimation.midpoint],
+          [Numbers.zero, layoutSizes.homeTitleShrink * HomeHeaderAnimation.midpoint],
           HomeHeaderAnimation.eyebrowOpacity,
           Extrapolation.CLAMP,
         ),
@@ -79,7 +79,7 @@ export const CollapsingHomeHeader = ({
 
   const searchStyle = useAnimatedStyle(() => ({
     opacity: reduceMotion
-      ? ValueConstants.one
+      ? Numbers.one
       : interpolate(
           scrollY.get(),
           [layoutSizes.homeTitleShrink * HomeHeaderAnimation.midpoint, layoutSizes.homeTitleShrink],
@@ -117,8 +117,8 @@ const styles = StyleSheet.create({
   band: {
     // top is set inline from insets: absolute children ignore the SafeAreaView padding.
     position: 'absolute',
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
     height: layoutSizes.homeHeaderMax,
     zIndex: zIndices.stickyHeader,
   },

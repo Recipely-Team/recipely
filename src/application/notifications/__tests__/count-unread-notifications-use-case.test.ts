@@ -1,7 +1,7 @@
 import { CountUnreadNotificationsUseCase } from '@application/notifications/list/count-unread-notifications-use-case';
 import { PageSizes } from '@application/config/page-sizes';
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import type { NotificationRepositoryInterface } from '@domain/notifications/notification-repository-interface';
 
 describe('CountUnreadNotificationsUseCase', () => {

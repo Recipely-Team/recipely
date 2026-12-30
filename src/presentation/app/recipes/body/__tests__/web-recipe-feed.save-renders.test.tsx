@@ -61,7 +61,7 @@ import type { ListRecipesUseCase } from '@application/recipes/list/list-recipes-
 import type { ApplicationStores } from '@application/di/application-stores';
 import type { SavedRecipesStore } from '@application/recipes/saved/saved-recipes-store-contract';
 import { recipePageOf } from '@application/__fixtures__/recipe-page-of';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';

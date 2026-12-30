@@ -12,7 +12,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, iconSizes, controlSizes, borderWidths, opacities, targetSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { formatRating } from '@presentation/base/utils/format-rating';
 import { ProvenanceNote } from '@presentation/base/widgets/badges/provenance-note';
 import type { GalleryOwnerControls } from '@presentation/app/recipes/[recipeId]/model/gallery-owner-controls';
@@ -67,7 +67,7 @@ export const WebRecipeDetailHeader = ({
     <View style={styles.row}>
       <View style={styles.left}>
         <View style={styles.chipRow}>
-          {recipe.cuisine.length > ValueConstants.zero ? (
+          {recipe.cuisine.length > Numbers.zero ? (
             <View style={[styles.chip, { backgroundColor: colors.chipBackground }]}>
               <ThemedText variant="caption" style={[styles.chipText, { color: colors.chipText }]}>
                 {cuisineLabel(recipe.cuisine).name}
@@ -75,7 +75,7 @@ export const WebRecipeDetailHeader = ({
             </View>
           ) : null}
           <View
-            style={[styles.chip, { backgroundColor: colors.surface, borderColor: colors.cardBorder, borderWidth: ValueConstants.one }]}
+            style={[styles.chip, { backgroundColor: colors.surface, borderColor: colors.cardBorder, borderWidth: Numbers.one }]}
           >
             <ThemedText variant="caption" style={[styles.chipText, { color: colors.textMuted }]}>
               {difficultyLabel(t, recipe.difficulty)}
@@ -87,7 +87,7 @@ export const WebRecipeDetailHeader = ({
 
         <View style={styles.statsRow}>
           {author !== null ? <WebAuthorByline author={author} /> : null}
-          {recipe.rating > ValueConstants.zero ? (
+          {recipe.rating > Numbers.zero ? (
             <View style={styles.statItem}>
               <Ionicons name="star" size={iconSizes.md} color={colors.starFilled} />
               <ThemedText variant="body" style={[styles.statText, { color: colors.text }]}>
@@ -113,7 +113,7 @@ export const WebRecipeDetailHeader = ({
               {String(likeCount)}
             </ThemedText>
           </Pressable>
-          {recipe.viewCount > ValueConstants.zero ? (
+          {recipe.viewCount > Numbers.zero ? (
             <View style={styles.statItem}>
               <Ionicons name="eye-outline" size={iconSizes.xl} color={colors.textMuted} />
               <ThemedText variant="body" style={[styles.statText, { color: colors.textMuted }]}>
@@ -138,7 +138,7 @@ export const WebRecipeDetailHeader = ({
       </View>
 
       <View style={styles.actions}>
-        {recipe.instructions.length > ValueConstants.zero ? <StartCookingPill recipeId={recipe.id} /> : null}
+        {recipe.instructions.length > Numbers.zero ? <StartCookingPill recipeId={recipe.id} /> : null}
         {isOwner ? (
           <Pressable
             accessibilityRole="button"
@@ -209,8 +209,8 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
   },
   left: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
     gap: spacing.md,
   },
   chipRow: {

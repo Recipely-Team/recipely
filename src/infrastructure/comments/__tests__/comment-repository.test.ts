@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { CommentEntity } from '@domain/comments/comment-entity';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { CommentDto } from '@infrastructure/comments/dtos/comment-dto';

@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { RecipeNutrition } from '@domain/recipes/recipe-nutrition';
 import { NutritionBasis, type NutritionBasisType } from '@domain/recipes/nutrition/nutrition-basis';
 import { NutritionMacro } from '@domain/recipes/nutrition/nutrition-macro';
@@ -21,7 +21,7 @@ interface NutritionFactsProps {
 }
 
 const reported = (value: number | undefined): number | undefined =>
-  value !== undefined && value > ValueConstants.zero ? value : undefined;
+  value !== undefined && value > Numbers.zero ? value : undefined;
 
 const roundMacro = (grams: number): number =>
   grams < DECIMAL_BELOW ? Math.round(grams * ONE_DECIMAL) / ONE_DECIMAL : Math.round(grams);
@@ -67,7 +67,7 @@ export class NutritionFacts {
   read(requested: NutritionBasisType): NutritionReading {
     const weight = this.servingWeightGrams;
     const basis = weight === undefined ? NutritionBasis.PerServing : requested;
-    const factor = basis === NutritionBasis.Per100g && weight !== undefined ? GRAMS_PER_BASIS / weight : ValueConstants.one;
+    const factor = basis === NutritionBasis.Per100g && weight !== undefined ? GRAMS_PER_BASIS / weight : Numbers.one;
     const perServingKcal = reported(this.props.caloriesPerServing);
     const caloriesPerServing = perServingKcal === undefined ? undefined : Math.round(perServingKcal);
 

@@ -1,7 +1,5 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { ok } from '@core/result/result-helpers';
+import { type Mapper, Numbers, ok } from 'shared-kernel';
 import type { ValidationFailure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
 import { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
 import type { RecipeHitDto } from '@infrastructure/diary/foods/dtos/recipe-hit-dto';
 import { toNutrients } from '@infrastructure/diary/read/to-nutrients';
@@ -16,6 +14,6 @@ export const toRecipeFoodHit: Mapper<RecipeHitDto, RecipeFoodHit, ValidationFail
     fiber: dto.fiber,
   });
   if (!perServing.ok) return perServing;
-  const imageUrl = dto.image !== null && dto.image.length > ValueConstants.zero ? dto.image : null;
+  const imageUrl = dto.image !== null && dto.image.length > Numbers.zero ? dto.image : null;
   return ok(RecipeFoodHit.of({ id: dto.id, name: dto.name, imageUrl, perServing: perServing.value, isDraft: !dto.isPublished }));
 };

@@ -1,10 +1,5 @@
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { isList, isString } from '@core/guards/type-guards';
-import { ValueConstants } from '@core/constants';
+import { type Failure, isList, isString, type KeyValueStore, Numbers, ok, type Result } from 'shared-kernel';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 import type { LaunchCampaign } from '@domain/campaigns/launch-campaign';
 import type { LaunchCampaignRepositoryInterface } from '@domain/campaigns/launch-campaign-repository-interface';
 import type { LaunchCampaignsResponseDto } from '@infrastructure/campaigns/launch-campaigns-response-dto';
@@ -38,14 +33,14 @@ const parseJson = (raw: string | null): unknown => {
 export class LaunchCampaignRepository implements LaunchCampaignRepositoryInterface {
   constructor(
     private readonly http: AxiosHttpClient,
-    private readonly kv: KeyValueStoreInterface,
+    private readonly kv: KeyValueStore,
     private readonly audience: { platform: string; region: string | null } | null,
     private readonly prefetchImages: (urls: string[]) => void,
   ) {}
 
   async cached(): Promise<Result<readonly LaunchCampaign[], Failure>> {
     if (this.audience === null) return ok(NONE);
-    const stored = await this.kv.getItem(LAUNCH_CAMPAIGNS_STORAGE_KEY);
+    const stored = await this.kv.read(LAUNCH_CAMPAIGNS_STORAGE_KEY);
     if (!stored.ok) return stored;
     const dto = parseJson(stored.value);
     if (dto === null || typeof dto !== 'object') return ok(NONE);
@@ -61,22 +56,22 @@ export class LaunchCampaignRepository implements LaunchCampaignRepositoryInterfa
     if (!response.ok) return response;
     const campaigns = toLaunchCampaigns(response.value);
     if (!campaigns.ok) return campaigns;
-    await this.kv.setItem(LAUNCH_CAMPAIGNS_STORAGE_KEY, JSON.stringify(response.value));
+    await this.kv.write(LAUNCH_CAMPAIGNS_STORAGE_KEY, JSON.stringify(response.value));
     const images = campaigns.value.flatMap((campaign) => (campaign.imageUrl === null ? [] : [campaign.imageUrl]));
-    if (images.length > ValueConstants.zero) this.prefetchImages(images);
+    if (images.length > Numbers.zero) this.prefetchImages(images);
     return campaigns;
   }
 
   async seenIds(): Promise<Result<ReadonlySet<string>, Failure>> {
-    const stored = await this.kv.getItem(LAUNCH_CAMPAIGNS_SEEN_STORAGE_KEY);
+    const stored = await this.kv.read(LAUNCH_CAMPAIGNS_SEEN_STORAGE_KEY);
     if (!stored.ok) return stored;
     return ok(new Set(this.readSeen(stored.value)));
   }
 
   async markSeen(id: string): Promise<Result<void, Failure>> {
-    const stored = await this.kv.getItem(LAUNCH_CAMPAIGNS_SEEN_STORAGE_KEY);
+    const stored = await this.kv.read(LAUNCH_CAMPAIGNS_SEEN_STORAGE_KEY);
     const seen = stored.ok ? this.readSeen(stored.value).filter((seenId) => seenId !== id) : [];
-    return this.kv.setItem(LAUNCH_CAMPAIGNS_SEEN_STORAGE_KEY, JSON.stringify([...seen, id].slice(-SEEN_LIMIT)));
+    return this.kv.write(LAUNCH_CAMPAIGNS_SEEN_STORAGE_KEY, JSON.stringify([...seen, id].slice(-SEEN_LIMIT)));
   }
 
   private readSeen(raw: string | null): string[] {

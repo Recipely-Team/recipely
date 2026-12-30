@@ -1,7 +1,7 @@
 import type { AssistantTokenRepositoryInterface } from '@domain/assistant/session/assistant-token-repository-interface';
 import type { AssistantUsageReportType } from '@domain/assistant/session/assistant-usage-report';
 import { AssistantBudget } from '@domain/assistant/session/assistant-budget';
-import { TimeConstants, ValueConstants } from '@core/constants';
+import { Numbers, TimeUnits } from 'shared-kernel';
 
 interface AssistantHeartbeatListener {
   /** Every accepted report: the budget the server now holds. */
@@ -19,7 +19,7 @@ const HEARTBEAT_SECONDS = 15;
  * a round minute, so a tick cannot straddle the threshold and skip it — the
  * session used to end mid-sentence with only a caption to explain it.
  */
-const BUDGET_WARNING_SECONDS = TimeConstants.secondsPerMinute + HEARTBEAT_SECONDS;
+const BUDGET_WARNING_SECONDS = TimeUnits.secondsPerMinute + HEARTBEAT_SECONDS;
 
 /**
  * Reports live voice seconds to the backend while a session runs.
@@ -34,7 +34,7 @@ const BUDGET_WARNING_SECONDS = TimeConstants.secondsPerMinute + HEARTBEAT_SECOND
  */
 export class AssistantHeartbeat {
   private timer: ReturnType<typeof setInterval> | null = null;
-  private epoch = ValueConstants.zero;
+  private epoch = Numbers.zero;
 
   constructor(
     private readonly tokens: AssistantTokenRepositoryInterface,
@@ -64,7 +64,7 @@ export class AssistantHeartbeat {
   }
 
   stop(): void {
-    this.epoch += ValueConstants.one;
+    this.epoch += Numbers.one;
     if (this.timer !== null) clearInterval(this.timer);
     this.timer = null;
   }

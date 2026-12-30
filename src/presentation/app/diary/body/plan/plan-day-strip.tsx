@@ -3,7 +3,7 @@ import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealPlanWeek } from '@domain/meal-plan/week/meal-plan-week';
 import { StripDayButton } from '@presentation/app/diary/items/plan/strip-day-button';
 import { spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface PlanDayStripProps {
   /** Null while the week loads or failed: the days still show, without counts. */
@@ -28,8 +28,8 @@ export const PlanDayStrip = ({ week, days, selected, today, goal, onSelect }: Pl
         date={date}
         selected={date.equals(selected)}
         isToday={date.equals(today)}
-        mealCount={week?.entriesOn(date).length ?? ValueConstants.zero}
-        kcal={week?.dayCalories(date) ?? ValueConstants.zero}
+        mealCount={week?.entriesOn(date).length ?? Numbers.zero}
+        kcal={week?.dayCalories(date) ?? Numbers.zero}
         goal={goal}
         onPress={() => onSelect(date)}
       />

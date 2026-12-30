@@ -1,7 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import { FoodSearchGroup } from '@domain/diary/foods/search/food-search-group';
 import type { DmRuleEntity } from '@domain/instagram/dm/dm-rule-entity';
 import type { DmSend } from '@domain/instagram/activity/dm-send';

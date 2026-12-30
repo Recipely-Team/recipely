@@ -6,7 +6,7 @@ import { upperCase } from '@presentation/i18n/upper-case';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, iconSizes, borderWidths } from '@presentation/base/theme';
 import { FieldErrorText } from '@presentation/app/create-recipe/items/field-error-text';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface SelectTileProps {
   label: string;
@@ -49,7 +49,7 @@ export const SelectTile = ({
           <ThemedText style={styles.emoji}>{emoji}</ThemedText>
           <ThemedText
             variant="body"
-            numberOfLines={ValueConstants.one}
+            numberOfLines={Numbers.one}
             style={[styles.value, { color: hasValue ? colors.text : colors.textMuted }]}
           >
             {value ?? placeholder}
@@ -64,7 +64,7 @@ export const SelectTile = ({
 
 const styles = StyleSheet.create({
   wrapper: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   tile: {
     borderRadius: radii.lg,
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.subtitle,
   },
   value: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontWeight: fontWeights.bold,
   },
   chevron: {

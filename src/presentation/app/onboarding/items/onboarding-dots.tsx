@@ -3,7 +3,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { opacities, radii, targetSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const DOT_SIZE = 6;
 /** The active dot stretches to hold the autoplay progress (Onboarding 2026). */
@@ -33,7 +33,7 @@ export const OnboardingDots = ({ count, index, onSelect, progress }: OnboardingD
             key={i}
             onPress={() => onSelect(i)}
             accessibilityRole="tab"
-            accessibilityLabel={`${t.onboarding.slideLabel} ${i + ValueConstants.one} / ${count}`}
+            accessibilityLabel={`${t.onboarding.slideLabel} ${i + Numbers.one} / ${count}`}
             accessibilityState={{ selected: isActive }}
             style={styles.target}
           >

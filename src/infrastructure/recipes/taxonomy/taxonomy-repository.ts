@@ -1,6 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import { type Failure, ok, type Result } from 'shared-kernel';
 import type { TaxonomyRepositoryInterface } from '@domain/recipes/taxonomy/taxonomy-repository-interface';
 import type { TaxonomyItem } from '@domain/recipes/taxonomy/taxonomy-item';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';

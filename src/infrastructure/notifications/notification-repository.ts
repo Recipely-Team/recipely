@@ -1,9 +1,7 @@
-import { ok } from '@core/result/result-helpers';
+import { type Failure, isNonEmptyString, ok, type Result } from 'shared-kernel';
 import { CreatorNotificationType } from '@domain/notifications/creator-notification-type';
 import { toCreatorPlatform } from '@domain/creators/to-creator-platform';
 import type { DevicePlatform } from '@domain/notifications/device-platform';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 import { NotificationEntity } from '@domain/notifications/notification-entity';
 import type { NotificationRepositoryInterface } from '@domain/notifications/notification-repository-interface';
 import type { NotificationListResult } from '@domain/notifications/notification-list-result';
@@ -12,7 +10,6 @@ import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { toPage } from '@infrastructure/network/paging/to-page';
 import { toNotificationsQuery } from '@infrastructure/notifications/to-notifications-query';
 import { toSourcePlatform } from '@domain/recipes/provenance/to-source-platform';
-import { isNonEmptyString } from '@core/guards/type-guards';
 import type { NotificationItemDto } from '@infrastructure/notifications/dtos/notification-item-dto';
 import type { NotificationsResponseDto } from '@infrastructure/notifications/dtos/notifications-response-dto';
 import type { RegisterDeviceTokenRequestDto } from '@infrastructure/notifications/dtos/register-device-token-request-dto';

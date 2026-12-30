@@ -6,7 +6,7 @@ import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-t
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, iconSizes, controlSizes, borderWidths, opacities, BrandColors } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useIsGuessed } from '@presentation/app/create-recipe/hooks/use-is-guessed';
 import { CheckChip } from '@presentation/app/create-recipe/items/check-chip';
 
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     opacity: opacities.disabled,
   },
   input: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontSize: fontSizes.body,
   },
   removeBtn: {

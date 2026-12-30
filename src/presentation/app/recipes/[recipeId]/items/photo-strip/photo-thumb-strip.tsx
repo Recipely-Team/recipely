@@ -6,12 +6,12 @@ import { PhotoViewerVariant, type PhotoViewerVariantType } from '@presentation/a
 import type { GalleryOwnerControls } from '@presentation/app/recipes/[recipeId]/model/gallery-owner-controls';
 import { borderWidths, spacing } from '@presentation/base/theme';
 import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { photoKey } from '@presentation/app/recipes/[recipeId]/model/photos/photo-key';
 
 /** Room for the selection ring, which draws outside its thumb. */
-const RING_ROOM = borderWidths.medium * ValueConstants.two;
+const RING_ROOM = borderWidths.medium * Numbers.two;
 
 export interface PhotoThumbStripProps {
   media: readonly MediaItem[];
@@ -30,12 +30,12 @@ export interface PhotoThumbStripProps {
  */
 export const PhotoThumbStrip = ({ media, current, thumbWidth, variant, onSelect, owner }: PhotoThumbStripProps): React.JSX.Element => {
   const scrollRef = useRef<ScrollViewInstance>(null);
-  const [viewport, setViewport] = useState(ValueConstants.zero);
+  const [viewport, setViewport] = useState(Numbers.zero);
 
   useEffect(() => {
-    if (viewport <= ValueConstants.zero) return;
-    const centre = RING_ROOM + current * (thumbWidth + spacing.sm) - (viewport - thumbWidth) / ValueConstants.two;
-    scrollRef.current?.scrollTo({ x: Math.max(centre, ValueConstants.zero), animated: true });
+    if (viewport <= Numbers.zero) return;
+    const centre = RING_ROOM + current * (thumbWidth + spacing.sm) - (viewport - thumbWidth) / Numbers.two;
+    scrollRef.current?.scrollTo({ x: Math.max(centre, Numbers.zero), animated: true });
   }, [current, thumbWidth, viewport]);
 
   const onLayout = (event: LayoutChangeEvent): void => setViewport(event.nativeEvent.layout.width);
@@ -60,7 +60,7 @@ export const PhotoThumbStrip = ({ media, current, thumbWidth, variant, onSelect,
             total={media.length}
             selected={index === current}
             width={thumbWidth}
-            coverBand={owner !== undefined && index === ValueConstants.zero}
+            coverBand={owner !== undefined && index === Numbers.zero}
             onPress={() => onSelect(index)}
           />
         ))}
@@ -83,8 +83,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   scroll: {
-    flexGrow: ValueConstants.zero,
-    flexShrink: ValueConstants.one,
+    flexGrow: Numbers.zero,
+    flexShrink: Numbers.one,
   },
   thumbs: {
     gap: spacing.sm,

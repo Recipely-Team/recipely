@@ -2,7 +2,7 @@ import { StyleSheet, View, type DimensionValue } from 'react-native';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useDiaryTones } from '@presentation/base/theme/colors/tones/use-diary-tones';
 import { radii } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface KcalBarProps {
   planned: number;
@@ -24,8 +24,8 @@ const FULL = 100;
 export const KcalBar = ({ planned, goal, height, width = '100%', inverse }: KcalBarProps): React.JSX.Element => {
   const colors = useTheme().colors;
   const tones = useDiaryTones();
-  const ratio = goal > ValueConstants.zero ? Math.min(ValueConstants.one, planned / goal) : ValueConstants.zero;
-  const isOver = goal > ValueConstants.zero && planned > goal;
+  const ratio = goal > Numbers.zero ? Math.min(Numbers.one, planned / goal) : Numbers.zero;
+  const isOver = goal > Numbers.zero && planned > goal;
   const fill = inverse?.fill ?? (isOver ? tones.over.solid : colors.primary);
   return (
     <View

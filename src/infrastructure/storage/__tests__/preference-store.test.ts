@@ -2,8 +2,7 @@
  * Preference store adapter tests: each slot must read and write the exact key
  * existing installs already hold, or that setting silently resets for every user.
  */
-import { ok } from '@core/result/result-helpers';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
+import { type KeyValueStore, ok } from 'shared-kernel';
 import { PreferenceSlot } from '@domain/storage/preference-slot';
 import { PreferenceStore } from '@infrastructure/storage/preference-store';
 
@@ -16,13 +15,13 @@ const SHIPPED_KEYS = [
   [PreferenceSlot.FirstOpenAt, 'recipely.first-open-at.v1'],
 ] as const;
 
-const memoryKv = (mem: Map<string, string>): KeyValueStoreInterface => ({
-  getItem: async (key) => ok(mem.get(key) ?? null),
-  setItem: async (key, value) => {
+const memoryKv = (mem: Map<string, string>): KeyValueStore => ({
+  read: async (key) => ok(mem.get(key) ?? null),
+  write: async (key, value) => {
     mem.set(key, value);
     return ok(undefined);
   },
-  removeItem: async (key) => {
+  remove: async (key) => {
     mem.delete(key);
     return ok(undefined);
   },

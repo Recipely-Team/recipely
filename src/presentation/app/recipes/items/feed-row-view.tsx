@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTranslations } from '@presentation/i18n';
 import { AdSlot } from '@presentation/base/widgets/ads/ad-slot';
 import { RecipeListItem } from '@presentation/app/recipes/items/cards/recipe-list-item';
@@ -42,7 +42,7 @@ const FeedRowViewComponent = ({
     return <AdSlot unitId={adUnitId} width={adWidth} accessibilityLabel={t.createRecipe.adLabel} />;
   }
   const card = <RecipeListItem recipe={row.recipe} onOpen={onOpenRecipe} />;
-  if (gridColumns > ValueConstants.one) {
+  if (gridColumns > Numbers.one) {
     return <View style={styles.gridCell}>{card}</View>;
   }
   return card;
@@ -52,7 +52,7 @@ export const FeedRowView = memo(FeedRowViewComponent);
 
 const styles = StyleSheet.create({
   gridCell: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
   },
 });

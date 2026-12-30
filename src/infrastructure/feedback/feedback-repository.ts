@@ -1,12 +1,9 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { FeedbackRepositoryInterface } from '@domain/feedback/feedback-repository-interface';
 import type { FeedbackSubmission } from '@domain/feedback/feedback-submission';
 import { toFeedbackRequestDto } from '@infrastructure/feedback/feedback-mapper';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
-import { ValueConstants } from '@core/constants';
 
 /**
  * Implements `FeedbackRepositoryInterface` against the Recipely backend.
@@ -23,6 +20,6 @@ export class FeedbackRepository implements FeedbackRepositoryInterface {
       return fail(result.failure);
     }
 
-    return ok(void ValueConstants.zero);
+    return ok(void Numbers.zero);
   }
 }

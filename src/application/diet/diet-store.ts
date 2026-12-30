@@ -1,5 +1,5 @@
 import { createStore } from 'zustand/vanilla';
-import { isObject } from '@core/guards/type-guards';
+import { isRecord } from 'shared-kernel';
 import { DietProfile } from '@domain/diet/diet-profile';
 import { PreferenceSlot } from '@domain/storage/preference-slot';
 import { getPreferenceStore } from '@application/storage/get-preference-store';
@@ -13,7 +13,7 @@ const readProfiles = async (): Promise<Record<string, DietProfile> | null> => {
   if (read.value === null) return {};
   try {
     const stored: unknown = JSON.parse(read.value);
-    return isObject(stored) ? Object.fromEntries(Object.entries(stored).map(([person, profile]) => [person, DietProfile.restore(profile)])) : {};
+    return isRecord(stored) ? Object.fromEntries(Object.entries(stored).map(([person, profile]) => [person, DietProfile.restore(profile)])) : {};
   } catch {
     return {};
   }

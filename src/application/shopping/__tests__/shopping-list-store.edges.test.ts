@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure, ValidationFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { StoreStatus } from '@application/store/store-status';
 import { loadedItems } from '@application/store/paging/loaded-items';
 import { ShoppingOutbox } from '@domain/shopping/outbox/shopping-outbox';

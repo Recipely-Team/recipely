@@ -1,5 +1,5 @@
 import { foldForMatch } from '@presentation/base/hooks/assistant/args/resolving/fold-for-match';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 /**
  * The row NUMBER an argument names, or null when it names something else.
@@ -11,7 +11,7 @@ import { CharConstants, ValueConstants } from '@core/constants';
  * wrong-recipe failure this distinction exists to prevent.
  */
 export function rowNumberOf(arg: string | undefined): number | null {
-  if (arg === undefined || arg === CharConstants.empty) return null;
+  if (arg === undefined || arg === Chars.empty) return null;
 
   const trimmed = arg.trim();
   const position = Number.parseInt(trimmed, 10);
@@ -39,17 +39,17 @@ export function rowNumberOf(arg: string | undefined): number | null {
  *   a user cannot see coming.
  */
 export function rowAt(rows: readonly string[], arg: string | undefined): number | null {
-  if (arg === undefined || arg === CharConstants.empty) return null;
+  if (arg === undefined || arg === Chars.empty) return null;
 
   const trimmed = arg.trim();
   const position = rowNumberOf(trimmed);
   if (position !== null) {
-    const index = position - ValueConstants.one;
-    return index >= ValueConstants.zero && index < rows.length ? index : null;
+    const index = position - Numbers.one;
+    return index >= Numbers.zero && index < rows.length ? index : null;
   }
 
   // Folded, not locale-lowercased (Turkish İ/ı).
   const needle = foldForMatch(trimmed);
   const found = rows.findIndex((row) => foldForMatch(row).includes(needle));
-  return found === ValueConstants.minusOne ? null : found;
+  return found === Numbers.minusOne ? null : found;
 }

@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import type { ShoppingAddResult } from '@domain/shopping/items/shopping-add-result';
 import type { ShoppingRecipeRef } from '@domain/shopping/recipe/shopping-recipe-ref';

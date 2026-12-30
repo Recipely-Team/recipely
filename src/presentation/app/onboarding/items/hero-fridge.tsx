@@ -10,7 +10,7 @@ import { ArtCard } from '@presentation/app/onboarding/items/art-card';
 import { ArtChip } from '@presentation/app/onboarding/items/art-chip';
 import { OnboardingReveal } from '@presentation/app/onboarding/items/onboarding-reveal';
 import type { HeroProps } from '@presentation/app/onboarding/model/hero-props';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** Found ingredients pop in: the first at 420 ms, then every 180 ms. */
 const CHIP_DELAY_START_MS = 420;
@@ -33,15 +33,15 @@ export const HeroFridge = ({ active = true }: HeroProps): React.JSX.Element => {
   const colors = useTheme().colors;
   const a = t.onboarding.art;
   const shouldReduceMotion = useReducedMotion();
-  const [frameHeight, setFrameHeight] = useState(ValueConstants.zero);
-  const [sweep] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [frameHeight, setFrameHeight] = useState(Numbers.zero);
+  const [sweep] = useState(() => new Animated.Value(Numbers.zero));
 
   useEffect(() => {
     if (!active || shouldReduceMotion) return;
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(sweep, { toValue: ValueConstants.one, duration: SCAN_HALF_MS, easing: Easing.inOut(Easing.ease), useNativeDriver: !isWeb() }),
-        Animated.timing(sweep, { toValue: ValueConstants.zero, duration: SCAN_HALF_MS, easing: Easing.inOut(Easing.ease), useNativeDriver: !isWeb() }),
+        Animated.timing(sweep, { toValue: Numbers.one, duration: SCAN_HALF_MS, easing: Easing.inOut(Easing.ease), useNativeDriver: !isWeb() }),
+        Animated.timing(sweep, { toValue: Numbers.zero, duration: SCAN_HALF_MS, easing: Easing.inOut(Easing.ease), useNativeDriver: !isWeb() }),
       ]),
     );
     loop.start();
@@ -49,13 +49,13 @@ export const HeroFridge = ({ active = true }: HeroProps): React.JSX.Element => {
   }, [active, shouldReduceMotion, sweep]);
 
   const translateY = sweep.interpolate({
-    inputRange: [ValueConstants.zero, ValueConstants.one],
+    inputRange: [Numbers.zero, Numbers.one],
     outputRange: [frameHeight * SCAN_TOP, frameHeight * SCAN_BOTTOM],
   });
 
   return (
     <View style={styles.root}>
-      <OnboardingReveal active={active} delay={ValueConstants.zero}>
+      <OnboardingReveal active={active} delay={Numbers.zero}>
         <View
           style={[styles.viewfinder, { backgroundColor: BrandColors.viewfinder }]}
           onLayout={(e: LayoutChangeEvent) => setFrameHeight(e.nativeEvent.layout.height)}
@@ -96,9 +96,9 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     padding: spacing.md,
   },
-  scan: { position: 'absolute', start: ValueConstants.zero, end: ValueConstants.zero, top: ValueConstants.zero, height: SCAN_HEIGHT, opacity: SCAN_OPACITY },
+  scan: { position: 'absolute', start: Numbers.zero, end: Numbers.zero, top: Numbers.zero, height: SCAN_HEIGHT, opacity: SCAN_OPACITY },
   found: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   foundChip: { paddingVertical: spacing.xxs, paddingHorizontal: spacing.sm, borderRadius: radii.round },
   ideaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
 });

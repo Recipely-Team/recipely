@@ -1,6 +1,6 @@
 import { act, type ReactTestInstance } from 'react-test-renderer';
 import type { ApplicationStores } from '@application/di/application-stores';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import { authStoreOf } from '@presentation/base/test-support/auth-store-of';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { RegisterForm } from '@presentation/app/register/body/register-form';

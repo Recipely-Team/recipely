@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';
@@ -29,7 +29,7 @@ export class LoggableProduct {
   }
 
   static fromLogged(name: string, product: FoodLogProduct, perUnit: Nutrients): LoggableProduct {
-    const amount = product.unitAmount > ValueConstants.zero ? product.unitAmount : ValueConstants.one;
+    const amount = product.unitAmount > Numbers.zero ? product.unitAmount : Numbers.one;
     return new LoggableProduct({
       name,
       imageUrl: null,

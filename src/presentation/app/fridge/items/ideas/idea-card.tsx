@@ -10,7 +10,7 @@ import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
 import { useTranslations } from '@presentation/i18n';
 import { IdeaMeter } from '@presentation/app/fridge/items/ideas/idea-meter';
 import { MissingChips } from '@presentation/app/fridge/items/ideas/missing-chips';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface IdeaCardProps {
   idea: FridgeIdea;
@@ -41,7 +41,7 @@ export const IdeaCard = ({ idea, added, onCook, onAddMissing }: IdeaCardProps): 
       <Pressable
         onPress={() => onCook(idea)}
         accessibilityRole="button"
-        accessibilityLabel={[idea.title, ...meta].join(CharConstants.commaSpace)}
+        accessibilityLabel={[idea.title, ...meta].join(Chars.commaSpace)}
         style={({ pressed }) => [styles.main, pressed ? styles.pressed : null]}
       >
         <View style={styles.top}>
@@ -55,11 +55,11 @@ export const IdeaCard = ({ idea, added, onCook, onAddMissing }: IdeaCardProps): 
             <View style={styles.meta}>
               <Ionicons name="time-outline" size={iconSizes.sm} color={colors.textMuted} />
               <SizedText size={fontSizes.caption} muted>
-                {meta[ValueConstants.zero]}
+                {meta[Numbers.zero]}
               </SizedText>
               <Ionicons name="speedometer-outline" size={iconSizes.sm} color={colors.textMuted} />
               <SizedText size={fontSizes.caption} muted>
-                {meta[ValueConstants.one]}
+                {meta[Numbers.one]}
               </SizedText>
             </View>
           </View>
@@ -71,7 +71,7 @@ export const IdeaCard = ({ idea, added, onCook, onAddMissing }: IdeaCardProps): 
         <IdeaMeter used={idea.uses.length} missing={idea.missing.length} />
         <MissingChips missing={idea.missing} />
       </Pressable>
-      {idea.missing.length === ValueConstants.zero ? null : (
+      {idea.missing.length === Numbers.zero ? null : (
         <Pressable
           onPress={() => onAddMissing(idea)}
           disabled={added}
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   titleBlock: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     gap: spacing.xxs,
   },
   meta: {

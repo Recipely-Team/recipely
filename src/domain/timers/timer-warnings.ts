@@ -1,4 +1,4 @@
-import { TimeConstants } from '@core/constants';
+import { TimeUnits } from 'shared-kernel';
 import type { TimerWarning } from '@domain/timers/timer-warning';
 
 /** Minutes-left marks a heads-up can sit at, longest first. */
@@ -8,7 +8,7 @@ const WARNING_LEADS_MINUTES: readonly number[] = [WarningLeadMinutes.early, Warn
 /** A heads-up only lands in the second half of the countdown. */
 const MIN_RUN_PER_LEAD = 2;
 
-const MS_PER_MINUTE = TimeConstants.secondsPerMinute * TimeConstants.millisecondsPerSecond;
+const MS_PER_MINUTE = TimeUnits.secondsPerMinute * TimeUnits.millisecondsPerSecond;
 
 /**
  * The "time is almost up" heads-ups a countdown ending at `endTimeMs` gets from `nowMs`.

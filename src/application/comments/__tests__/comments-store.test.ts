@@ -4,9 +4,8 @@ import type { AddCommentUseCase } from '@application/comments/add/add-comment-us
 import type { DeleteCommentUseCase } from '@application/comments/delete/delete-comment-use-case';
 import type { ReportCommentUseCase } from '@application/comments/report/report-comment-use-case';
 import type { SetCommentLikeUseCase } from '@application/comments/like/set-comment-like-use-case';
-import { NetworkFailure, type Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { NetworkFailure } from '@core/failure';
 import { CommentEntity } from '@domain/comments/comment-entity';
 import type { CommentEntityProps } from '@domain/comments/comment-entity-props';
 import type { Page } from '@domain/common/page';

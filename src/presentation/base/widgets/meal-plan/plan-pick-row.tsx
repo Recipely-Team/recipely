@@ -10,7 +10,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatPerServing } from '@presentation/base/utils/meal-plan/format-per-serving';
 import { fontSizes, fontWeights, iconSizes, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface PlanPickRowProps {
   hit: RecipeFoodHit;
@@ -31,10 +31,10 @@ const PlanPickRowComponent = ({ hit, onPress }: PlanPickRowProps): React.JSX.Ele
     >
       <FoodThumb imageUrl={hit.imageUrl} icon={hit.imageUrl === null ? FoodThumbIcon.Food : null} size={mealPlanSizes.pickThumb} />
       <View style={styles.text}>
-        <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} numberOfLines={ValueConstants.two}>
+        <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} numberOfLines={Numbers.two}>
           {hit.name}
         </SizedText>
-        <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={Numbers.one}>
           {formatPerServing(t, hit.perServing.calories, locale)}
         </SizedText>
       </View>
@@ -47,7 +47,7 @@ const PlanPickRowComponent = ({ hit, onPress }: PlanPickRowProps): React.JSX.Ele
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: mealPlanSizes.pickRowMin, paddingVertical: spacing.xs2 },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
   plus: {
     width: mealPlanSizes.pickPlus,
     height: mealPlanSizes.pickPlus,

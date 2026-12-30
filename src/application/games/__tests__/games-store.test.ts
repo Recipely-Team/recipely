@@ -1,4 +1,4 @@
-import { ok } from '@core/result/result-helpers';
+import { type Failure, ok, type Result } from 'shared-kernel';
 import { UnknownFailure } from '@core/failure';
 import { GamesAvailability } from '@application/games/games-availability';
 import { configureGamesStore } from '@application/games/games-store';
@@ -9,8 +9,6 @@ import type { PreferenceStoreInterface } from '@domain/storage/preference-store-
 import { GetGameCatalogUseCase } from '@application/games/get-game-catalog-use-case';
 import { GamesCatalogStatus } from '@application/games/games-catalog-status';
 import type { GameCatalogItem } from '@domain/games/game-catalog-item';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 
 const prefs = (): PreferenceStoreInterface => {
   const m = new Map<string, string>();

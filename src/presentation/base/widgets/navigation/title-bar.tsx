@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { RoundIconButton } from '@presentation/base/widgets/buttons/round-icon-button';
@@ -38,7 +38,7 @@ export const TitleBar = ({ title, onBack, trailing }: TitleBarProps): React.JSX.
         accessibilityRole="header"
         size={hasTopNavigation ? fontSizes.title : fontSizes.heading}
         weight={fontWeights.heavy}
-        numberOfLines={ValueConstants.one}
+        numberOfLines={Numbers.one}
         style={styles.title}
       >
         {title}
@@ -57,5 +57,5 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.sm,
     borderBottomWidth: borderWidths.hairline,
   },
-  title: { flex: ValueConstants.one, minWidth: ValueConstants.zero },
+  title: { flex: Numbers.one, minWidth: Numbers.zero },
 });

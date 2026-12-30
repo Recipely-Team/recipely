@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useLocalSearchParams } from 'expo-router';
-import { RegexConstants, ValueConstants } from '@core/constants';
-import { isString } from '@core/guards/type-guards';
+import { isString, Numbers, Patterns } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 
 /**
@@ -13,9 +12,9 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 export const useDmArrival = (recipeId: string): void => {
   const { dm } = useLocalSearchParams<{ dm?: string }>();
   const { dmArrivalStore } = useStores();
-  const sendId = isString(dm) && RegexConstants.uuid.test(dm) ? dm : null;
+  const sendId = isString(dm) && Patterns.uuid.test(dm) ? dm : null;
 
   useEffect(() => {
-    if (sendId !== null && recipeId.length > ValueConstants.zero) dmArrivalStore.getState().arrive(recipeId, sendId);
+    if (sendId !== null && recipeId.length > Numbers.zero) dmArrivalStore.getState().arrive(recipeId, sendId);
   }, [dmArrivalStore, recipeId, sendId]);
 };

@@ -6,7 +6,7 @@ import { HeroCook } from '@presentation/app/onboarding/items/hero-cook';
 import { HeroPlan } from '@presentation/app/onboarding/items/hero-plan';
 import { HeroFridge } from '@presentation/app/onboarding/items/hero-fridge';
 import { OnboardingSlideKind } from '@presentation/app/onboarding/model/onboarding-slide-kind';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** The web stage is roomier; the art grows with it, capped as the spec says. */
 const HERO_WEB_SCALE = 1.25;
@@ -47,7 +47,7 @@ export const OnboardingHero = ({ kind, web = false, active = true, style }: Onbo
 
 const styles = StyleSheet.create({
   panel: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderRadius: radii.xxxl,
     overflow: 'hidden',
     alignItems: 'center',

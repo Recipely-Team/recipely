@@ -165,7 +165,8 @@ Entry point is `expo-router/entry` (set in `package.json` `main`). App config li
 - `src/application/` — Use cases, Zustand stores, DI registration, test fixtures.
 - `src/domain/` — Entities, value objects, repository interfaces. Pure TypeScript, no framework deps.
 - `src/infrastructure/` — Repository implementations, DTOs, mappers, HTTP client, storage, constants.
-- `src/core/` — `Result<T,F>`, `Failure` hierarchy, `BaseEntity`, the DI `Container`. Building
+- `src/core/` — what is Recipely's own beside **`shared-kernel`** (our public library: `Result`, `Failure`, `FailureCodes`, `Entity`,
+  `ValueObject`, storage ports, `Chars`, `Numbers`): the failure kinds, `DiagnosticMessage`, the DI `Container`. Building
   blocks only — the DI token list is composition knowledge and lives in `application/di/`.
 
 The backend is the separate `recipely-backend` repo (`docs/architecture.md` §Backend); a UI change that
@@ -191,15 +192,16 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
    one short line (`check:structure` rule AM: no two consecutive indented `//` lines). Trivial pass-throughs need nothing.
 4. **Files must stay focused** — ~80 lines for entities, ~120 for use cases / mappers; split complex screens
    into sub-components in the feature folder; no nested classes, no nesting > 2 levels.
-5. **No magic values** — named literals → `@core/constants` (`CharConstants.empty`, `ValueConstants.zero`,
-   `RegexConstants`); design measurements → `@presentation/base/theme`; other cross-cutting UI values →
+5. **No magic values** — named literals → `shared-kernel` (`Chars.empty`, `Numbers.zero`,
+   `Patterns`); design measurements → `@presentation/base/theme`; other cross-cutting UI values →
    `@presentation/base/constants`; one page's value → its `model/`; API → `src/infrastructure/constants/api.ts`;
    storage keys → `src/infrastructure/constants/storage.ts`; colours → `src/presentation/base/theme/colors/palette/themes.ts`.
    The test is reuse, not type. A vocabulary (status, error code, platform, role, a screen's own states) is ONE
    const object referenced everywhere; `Failure.message` sentences live in `DiagnosticMessage` (`@core/failure`);
-   narrowing unknown values goes through `@core/guards/type-guards`; no raw number sequences in components.
-   Separator and character literals (`'@'`, `', '`, `'\n'`, `''`) are `CharConstants`; a URL scheme is `UrlConstants`.
-   `check:structure` rules P, Y and AV.
+   narrowing unknown values goes through `shared-kernel`; no raw number sequences in components.
+   Separator and character literals (`'@'`, `', '`, `'\n'`, `''`) are `Chars`; a URL scheme is `UrlSchemes`.
+   **What a second app could use goes into `shared-kernel`, never here**: no copy of its types, characters, error codes or
+   storage (eslint `shared-kernel/*`). `check:structure` rules P and Y.
 6. **StyleSheet.create() for static styles** — inline objects only for dynamic values: `[styles.base, { color: dynamic }]`.
 6b. **Responsive sizing** — `minHeight`, never `height`, on boxes with text; never an absolute `lineHeight`
    (`useTextLineHeight` / `lineHeightFor`); `aspectRatio` over pinned image heights, capping **width** not
@@ -272,8 +274,8 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
 20. **Aggregate boundaries** — every entity is root-or-member in the Aggregates table in `docs/architecture.md`
     (a PR adding one updates it); cross-aggregate references by id only.
 21. **Naming suffixes** — ports `*Interface` in `*-interface.ts` (rule O); entities `*Entity` in `*-entity.ts`
-    extending `BaseEntity` (rule G), built from `<Entity>EntityProps` in `*-entity-props.ts`; value objects
-    extend `BaseValueObject` and keep bare names (`Email`); bare-concept type aliases end in `Type`
+    extending `Entity` (rule G), built from `<Entity>EntityProps` in `*-entity-props.ts`; value objects
+    extend `ValueObject` and keep bare names (`Email`); bare-concept type aliases end in `Type`
     (`RecipeSortType`, reviewer-enforced); mappers follow the `Mapper` / `RequestMapper` contracts.
 22. **No unguarded `console.*`** — every call under `src/` sits behind `if (__DEV__)` (or an `enableLogging`
     wired to `__DEV__`); production errors go to `recordCrash`, users see `Result` + `failureContent`.

@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { diarySizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const ROWS = Array.from({ length: diarySizes.pickSkeletonRows }, (_, index) => index);
 
@@ -27,5 +27,5 @@ export const PickSkeleton = (): React.JSX.Element => {
 const styles = StyleSheet.create({
   stack: { minHeight: diarySizes.pickBodyMinHeight },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: diarySizes.pickRowMinHeight },
-  text: { flex: ValueConstants.one, gap: spacing.sm },
+  text: { flex: Numbers.one, gap: spacing.sm },
 });

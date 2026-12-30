@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, durations, fontSizes, fontWeights, fridgeSizes, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { FridgeChip } from '@presentation/app/fridge/model/flow/fridge-chip';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface IngredientChipProps {
   chip: FridgeChip;
@@ -18,9 +18,9 @@ export interface IngredientChipProps {
 
 /** Names longer than this are cut with an ellipsis on the chip; the full name is still spoken. */
 const NAME_MAX = 24;
-const ELLIPSIS = CharConstants.ellipsis;
+const ELLIPSIS = Chars.ellipsis;
 
-const shown = (name: string): string => (name.length > NAME_MAX ? name.slice(ValueConstants.zero, NAME_MAX - ValueConstants.one) + ELLIPSIS : name);
+const shown = (name: string): string => (name.length > NAME_MAX ? name.slice(Numbers.zero, NAME_MAX - Numbers.one) + ELLIPSIS : name);
 
 /**
  * One ingredient. Tapping removes it (the screen offers Undo). One the scan
@@ -51,11 +51,11 @@ export const IngredientChip = ({ chip, dense, onRemove }: IngredientChipProps): 
         {chip.sure ? null : (
           <View style={[styles.marker, { borderColor: colors.textMuted }]}>
             <SizedText size={fontSizes.small} weight={fontWeights.heavy} color={colors.textMuted}>
-              {CharConstants.questionMark}
+              {Chars.questionMark}
             </SizedText>
           </View>
         )}
-        <SizedText size={fontSizes.medium} weight={fontWeights.semibold} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.medium} weight={fontWeights.semibold} numberOfLines={Numbers.one}>
           {shown(chip.name)}
         </SizedText>
         <Ionicons name="close" size={iconSizes.sm} color={colors.textMuted} />

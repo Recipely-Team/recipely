@@ -14,7 +14,7 @@ import { subscribeToTick } from '@presentation/base/timers/timer-tick';
 import { triggeredAlarms } from '@presentation/base/timers/triggered-alarms';
 import { remainingSecondsUntil } from '@presentation/base/timers/remaining-seconds';
 import type * as NotificationsType from 'expo-notifications';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const Notifications = require('expo-notifications') as typeof NotificationsType;
@@ -24,7 +24,7 @@ const checkForCompletedTimers = (): void => {
   for (const entry of Object.values(timers)) {
     if (entry.isPaused) continue;
     if (triggeredAlarms.has(entry.id)) continue;
-    if (remainingSecondsUntil(entry.endTimeMs, Date.now()) === ValueConstants.zero) {
+    if (remainingSecondsUntil(entry.endTimeMs, Date.now()) === Numbers.zero) {
       triggeredAlarms.mark(entry.id);
       alarmStore.getState().trigger(entry.id, entry.recipeName);
     }
@@ -41,7 +41,7 @@ const handleNotificationResponse = (
   const data = response.notification.request.content.data;
   if (data?.['type'] !== TIMER_COMPLETE) return;
   const timerId = typeof data['timerId'] === 'string' ? data['timerId'] : 'unknown';
-  const recipeName = typeof data['recipeName'] === 'string' ? data['recipeName'] : CharConstants.empty;
+  const recipeName = typeof data['recipeName'] === 'string' ? data['recipeName'] : Chars.empty;
 
   if (response.actionIdentifier === DISMISS_ALARM_ACTION) {
     // The notification's dismiss action: stop without opening the alarm screen.

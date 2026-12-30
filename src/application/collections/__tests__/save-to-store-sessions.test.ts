@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from 'shared-kernel';
 import { CancelledFailure, NetworkFailure, ValidationFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { loadedItems } from '@application/store/paging/loaded-items';

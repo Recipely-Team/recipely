@@ -1,9 +1,6 @@
-import type { Result } from '@core/result/result';
-import { fail } from '@core/result/result-helpers';
-import { ErrorMessageKey, ValidationFailure, type Failure } from '@core/failure';
+import { fail, type Failure, isBlank, Numbers, type Result } from 'shared-kernel';
+import { ErrorMessageKey, ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { isBlank } from '@core/guards/type-guards';
-import { ValueConstants } from '@core/constants';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
 import type { FridgeRepositoryInterface } from '@domain/fridge/fridge-repository-interface';
 import type { FridgeIdea } from '@domain/fridge/ideas/fridge-idea';
@@ -29,14 +26,14 @@ export class SuggestFridgeIdeasUseCase {
 
   execute(input: FridgeIdeasInput): Promise<Result<readonly FridgeIdea[], Failure>> {
     const ingredients = normalizeFridgeIngredients(input.ingredients);
-    if (ingredients.length === ValueConstants.zero) {
+    if (ingredients.length === Numbers.zero) {
       return Promise.resolve(
         fail(new ValidationFailure(DiagnosticMessage.fridge.ingredientsRequired, 'ingredients', ErrorMessageKey.fridgeIngredientsRequired)),
       );
     }
     const exclude = input.exclude
       .filter((title) => !isBlank(title))
-      .map((title) => title.trim().slice(ValueConstants.zero, FridgeLimits.excludeTitleMax))
+      .map((title) => title.trim().slice(Numbers.zero, FridgeLimits.excludeTitleMax))
       .slice(-FridgeLimits.excludeMax);
     return this.repo.suggestIdeas({ ...input, ingredients, servings: clampServings(input.servings), exclude });
   }

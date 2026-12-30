@@ -4,11 +4,10 @@ import {
   getAuth,
   signInWithPopup,
 } from 'firebase/auth';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
 import { AppleAuth } from '@infrastructure/constants/apple-auth';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
-import { CancelledFailure, UnknownFailure, type Failure } from '@core/failure';
+import { CancelledFailure, UnknownFailure } from '@core/failure';
 import { getFirebaseApp } from '@infrastructure/firebase/firebase-init';
 import { isCancellationError } from '@infrastructure/auth/social/is-cancellation-error';
 

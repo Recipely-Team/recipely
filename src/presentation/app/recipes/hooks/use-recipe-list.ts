@@ -23,7 +23,7 @@ import type { UseRecipeListResult } from '@presentation/app/recipes/model/use-re
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTranslations } from '@presentation/i18n';
 import type { Difficulty } from '@domain/recipes/difficulty';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { useSignedInUserId } from '@presentation/base/hooks/auth/use-signed-in-user-id';
 import { useFeedLoader } from '@presentation/app/recipes/hooks/use-feed-loader';
 import { useFeedSearch } from '@presentation/app/recipes/hooks/use-feed-search';
@@ -132,11 +132,11 @@ export const useRecipeList = (): UseRecipeListResult => {
     setFilters(emptyFilters);
     setPendingFilters(emptyFilters);
     search.clearSearch();
-    void reload(toRecipeFilters(emptyFilters, sortBy, CharConstants.empty));
+    void reload(toRecipeFilters(emptyFilters, sortBy, Chars.empty));
   };
 
   // The query the stored rows answer — empty for the feed and before any load.
-  const answeredQuery = state.status === StoreStatus.Loaded ? state.query : CharConstants.empty;
+  const answeredQuery = state.status === StoreStatus.Loaded ? state.query : Chars.empty;
   const doesAnswerCurrentQuery = answeredQuery === search.trimmedSearch;
   const recipes = useMemo(
     () => (state.status === StoreStatus.Loaded && doesAnswerCurrentQuery ? state.recipes : []),

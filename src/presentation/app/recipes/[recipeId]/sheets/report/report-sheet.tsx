@@ -11,7 +11,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontSizes, fontWeights, iconSizes, lineHeights, opacities, spacing } from '@presentation/base/theme';
 import { withName } from '@presentation/base/utils/with-name';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** One reason and its words in the reader's language. */
 interface ReportOption<T extends string> {
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     minHeight: controlSizes.buttonSm,
   },
   label: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   error: {
     marginBottom: spacing.md,

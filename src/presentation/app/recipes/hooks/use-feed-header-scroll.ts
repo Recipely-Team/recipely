@@ -2,7 +2,7 @@ import { Easing, type SharedValue, useAnimatedScrollHandler, useSharedValue, wit
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { hiddenHeaderOffset } from '@presentation/app/recipes/model/hidden-header-offset';
 import { durations, layoutSizes, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** Snap/timing config for the mobile collapsing header band (Material small-top-app-bar feel). */
 const HEADER_TIMING = { duration: durations.headerCollapse, easing: Easing.out(Easing.cubic) } as const;
@@ -22,10 +22,10 @@ const REVEAL_THRESHOLD = spacing.sm;
 export const useFeedHeaderScroll = (
   shouldReduceMotion: boolean,
 ): { scrollY: SharedValue<number>; headerTranslateY: SharedValue<number>; scrollHandler: ReturnType<typeof useAnimatedScrollHandler> } => {
-  const scrollY = useSharedValue(ValueConstants.zero);
-  const headerTranslateY = useSharedValue(ValueConstants.zero);
-  const lastScrollY = useSharedValue(ValueConstants.zero);
-  const headerHidden = useSharedValue(ValueConstants.zero);
+  const scrollY = useSharedValue(Numbers.zero);
+  const headerTranslateY = useSharedValue(Numbers.zero);
+  const lastScrollY = useSharedValue(Numbers.zero);
+  const headerHidden = useSharedValue(Numbers.zero);
   const hiddenHeaderY = hiddenHeaderOffset(useSafeAreaInsets().top);
 
   const scrollHandler = useAnimatedScrollHandler({
@@ -35,30 +35,30 @@ export const useFeedHeaderScroll = (
       if (shouldReduceMotion) return;
       const delta = y - lastScrollY.get();
       if (y <= layoutSizes.homeHeaderMax) {
-        if (headerHidden.get() !== ValueConstants.zero) {
-          headerHidden.set(ValueConstants.zero);
-          headerTranslateY.set(withTiming(ValueConstants.zero, HEADER_TIMING));
+        if (headerHidden.get() !== Numbers.zero) {
+          headerHidden.set(Numbers.zero);
+          headerTranslateY.set(withTiming(Numbers.zero, HEADER_TIMING));
         }
-      } else if (delta > ValueConstants.zero && headerHidden.get() !== ValueConstants.one) {
-        headerHidden.set(ValueConstants.one);
+      } else if (delta > Numbers.zero && headerHidden.get() !== Numbers.one) {
+        headerHidden.set(Numbers.one);
         headerTranslateY.set(withTiming(hiddenHeaderY, HEADER_TIMING));
-      } else if (delta < -REVEAL_THRESHOLD && headerHidden.get() !== ValueConstants.zero) {
-        headerHidden.set(ValueConstants.zero);
-        headerTranslateY.set(withTiming(ValueConstants.zero, HEADER_TIMING));
+      } else if (delta < -REVEAL_THRESHOLD && headerHidden.get() !== Numbers.zero) {
+        headerHidden.set(Numbers.zero);
+        headerTranslateY.set(withTiming(Numbers.zero, HEADER_TIMING));
       }
       lastScrollY.set(y);
     },
     onMomentumEnd: () => {
       if (shouldReduceMotion) return;
-      const shouldHide = headerTranslateY.get() < hiddenHeaderY / ValueConstants.two;
-      headerHidden.set(shouldHide ? ValueConstants.one : ValueConstants.zero);
-      headerTranslateY.set(withTiming(shouldHide ? hiddenHeaderY : ValueConstants.zero, HEADER_TIMING));
+      const shouldHide = headerTranslateY.get() < hiddenHeaderY / Numbers.two;
+      headerHidden.set(shouldHide ? Numbers.one : Numbers.zero);
+      headerTranslateY.set(withTiming(shouldHide ? hiddenHeaderY : Numbers.zero, HEADER_TIMING));
     },
     onEndDrag: () => {
       if (shouldReduceMotion) return;
-      const shouldHide = headerTranslateY.get() < hiddenHeaderY / ValueConstants.two;
-      headerHidden.set(shouldHide ? ValueConstants.one : ValueConstants.zero);
-      headerTranslateY.set(withTiming(shouldHide ? hiddenHeaderY : ValueConstants.zero, HEADER_TIMING));
+      const shouldHide = headerTranslateY.get() < hiddenHeaderY / Numbers.two;
+      headerHidden.set(shouldHide ? Numbers.one : Numbers.zero);
+      headerTranslateY.set(withTiming(shouldHide ? hiddenHeaderY : Numbers.zero, HEADER_TIMING));
     },
   });
 

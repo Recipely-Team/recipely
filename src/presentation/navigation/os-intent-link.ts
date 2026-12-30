@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { isOsReachableAction } from '@domain/assistant/os/is-os-reachable-action';
 import { OsIntentId } from '@domain/assistant/os/os-intent-id';
 import type { OsIntentIdType } from '@domain/assistant/os/os-intent-id';
@@ -26,10 +26,10 @@ const isOsIntentId = (value: string): value is OsIntentIdType => OS_INTENT_IDS.h
  * happened to contain the phrase.
  */
 const queryOf = (path: string): string | null => {
-  const [route, ...rest] = path.split(CharConstants.questionMark);
-  const normalised = (route ?? CharConstants.empty).replace(SCHEME, CharConstants.empty).replace(/^\/+|\/+$/g, CharConstants.empty);
+  const [route, ...rest] = path.split(Chars.questionMark);
+  const normalised = (route ?? Chars.empty).replace(SCHEME, Chars.empty).replace(/^\/+|\/+$/g, Chars.empty);
   if (normalised !== LINK_PATH) return null;
-  return rest.join(CharConstants.questionMark);
+  return rest.join(Chars.questionMark);
 };
 
 /**
@@ -67,6 +67,6 @@ export function parseOsIntentLink(path: string): OsIntentLink | null {
   return {
     id,
     action,
-    arg: arg === null || arg === CharConstants.empty ? null : arg,
+    arg: arg === null || arg === Chars.empty ? null : arg,
   };
 }

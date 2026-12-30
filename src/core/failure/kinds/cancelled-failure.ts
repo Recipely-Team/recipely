@@ -1,5 +1,4 @@
-import { Failure } from '@core/failure/failure';
-import { FailureCode } from '@core/failure/failure-code';
+import { Failure, FailureCodes } from 'shared-kernel';
 
 /**
  * The user ended the flow themselves — a Google/Apple sign-in sheet dismissed,
@@ -18,8 +17,9 @@ import { FailureCode } from '@core/failure/failure-code';
  *   error-catalogue entry to quote.
  */
 export class CancelledFailure extends Failure {
-  readonly code = FailureCode.Cancelled;
-  constructor(readonly message: string = 'Cancelled by the user') {
-    super();
+  constructor(
+    message: string = 'Cancelled by the user',
+  ) {
+    super(FailureCodes.cancelled, { message });
   }
 }

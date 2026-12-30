@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
 import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
 import type { IngredientReading } from '@domain/recipes/contents/ingredient-reading';
@@ -20,7 +20,7 @@ export const readingOfLines = (
   const contents = lines.flatMap((text, line) => {
     if (!IngredientLine.of(text).isIngredient) return [];
     const before = read.indexOf(text.trim());
-    if (before === ValueConstants.minusOne) {
+    if (before === Numbers.minusOne) {
       hasUnread = true;
       return [];
     }

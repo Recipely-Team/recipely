@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useStore } from 'zustand';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { StoreStatus } from '@application/store/store-status';
 import type { OsRecipeHandle } from '@domain/assistant/os/os-recipe-handle';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
@@ -64,7 +64,7 @@ const toHandles = (
     handles.push({
       id: recipe.id,
       title: recipe.name,
-      subtitle: recipe.cuisine.length > ValueConstants.zero ? cuisineName(recipe.cuisine) : null,
+      subtitle: recipe.cuisine.length > Numbers.zero ? cuisineName(recipe.cuisine) : null,
     });
   }
 

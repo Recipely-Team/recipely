@@ -1,5 +1,5 @@
 import type { AssistantIntentTokenResponseDto } from '@infrastructure/assistant/token/dtos/assistant-intent-token-response-dto';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { OsAssistantCredential } from '@domain/assistant/os/os-assistant-credential';
 
 /**
@@ -14,10 +14,10 @@ import type { OsAssistantCredential } from '@domain/assistant/os/os-assistant-cr
 export function toOsAssistantCredential(
   dto: AssistantIntentTokenResponseDto,
 ): OsAssistantCredential | null {
-  const token = dto.token ?? CharConstants.empty;
-  if (token.length === ValueConstants.zero) return null;
+  const token = dto.token ?? Chars.empty;
+  if (token.length === Numbers.zero) return null;
 
-  const expiresAt = Date.parse(dto.expiresAt ?? CharConstants.empty);
+  const expiresAt = Date.parse(dto.expiresAt ?? Chars.empty);
   if (Number.isNaN(expiresAt)) return null;
 
   return { token, expiresAt };

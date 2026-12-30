@@ -1,11 +1,10 @@
+import { fail, type KeyValueStore, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { LAUNCH_CAMPAIGNS_SEEN_STORAGE_KEY, LAUNCH_CAMPAIGNS_STORAGE_KEY } from '@infrastructure/constants/storage';
 import { LaunchCampaignRepository } from '@infrastructure/campaigns/launch-campaign-repository';
 import { toLaunchCampaigns } from '@infrastructure/campaigns/to-launch-campaigns';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 
 const wire = (overrides: Record<string, unknown> = {}) => ({
   id: 'ramadan',
@@ -24,16 +23,16 @@ const wire = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
-const memoryKv = (seed: Record<string, string> = {}): KeyValueStoreInterface & { data: Map<string, string> } => {
+const memoryKv = (seed: Record<string, string> = {}): KeyValueStore & { data: Map<string, string> } => {
   const data = new Map(Object.entries(seed));
   return {
     data,
-    getItem: jest.fn(async (key: string) => ok(data.get(key) ?? null)),
-    setItem: jest.fn(async (key: string, value: string) => {
+    read: jest.fn(async (key: string) => ok(data.get(key) ?? null)),
+    write: jest.fn(async (key: string, value: string) => {
       data.set(key, value);
       return ok(undefined);
     }),
-    removeItem: jest.fn(async (key: string) => {
+    remove: jest.fn(async (key: string) => {
       data.delete(key);
       return ok(undefined);
     }),

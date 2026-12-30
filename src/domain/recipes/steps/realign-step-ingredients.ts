@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { StepIngredientMap } from '@domain/recipes/steps/step-ingredient-map';
 
 /** Old position → new position; a line that is gone has none. */
@@ -8,7 +8,7 @@ const movedTo = (before: readonly string[], after: readonly string[]): Map<numbe
   const moved = new Map<number, number>();
   before.forEach((line, index) => {
     const target = targets.findIndex((text, at) => text === line.trim() && !taken.has(at));
-    if (target < ValueConstants.zero) return;
+    if (target < Numbers.zero) return;
     taken.add(target);
     moved.set(index, target);
   });
@@ -45,5 +45,5 @@ export const realignStepIngredients = (
     if (target === undefined) return;
     next[target] = uses.flatMap((index) => lines.get(index) ?? []);
   });
-  return next.some((uses) => uses.length > ValueConstants.zero) ? next : null;
+  return next.some((uses) => uses.length > Numbers.zero) ? next : null;
 };

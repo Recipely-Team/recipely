@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { avatarSizes, durations, layoutSizes, spacing } from '@presentation/base/theme';
 import { easings } from '@presentation/base/theme/tokens/effects/easings';
 import { AnimationConstants } from '@presentation/base/constants';
@@ -9,7 +9,7 @@ import { BannerPlacement } from '@presentation/base/widgets/notifications/model/
 /** The old push banner's curve: fast out of the gate, a long soft landing. */
 const ENTER_EASING = Easing.bezier(...easings.bannerEnter);
 /** Before the card is measured: the least a card can be. */
-const MIN_CARD_HEIGHT = avatarSizes.md + spacing.md * ValueConstants.two;
+const MIN_CARD_HEIGHT = avatarSizes.md + spacing.md * Numbers.two;
 
 interface BannerMotion {
   /** Opacity and slide for the card; spread into the card's animated style. */
@@ -27,8 +27,8 @@ interface BannerMotion {
  *   `durations.imageFade`, in and out.
  */
 export const useBannerMotion = (placement: BannerPlacement, shouldReduceMotion: boolean, insetTop: number): BannerMotion => {
-  const [slide] = useState(() => new Animated.Value(ValueConstants.zero));
-  const [fade] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [slide] = useState(() => new Animated.Value(Numbers.zero));
+  const [fade] = useState(() => new Animated.Value(Numbers.zero));
   const [height, setHeight] = useState(MIN_CARD_HEIGHT);
   const hasLeft = useRef(false);
 
@@ -57,7 +57,7 @@ export const useBannerMotion = (placement: BannerPlacement, shouldReduceMotion: 
   const offscreen = placement === BannerPlacement.Phone ? -(height + insetTop) : layoutSizes.maxContentMd + spacing.xl;
   const travel = slide.interpolate({
     inputRange: [...AnimationConstants.progressRange],
-    outputRange: [offscreen, ValueConstants.zero],
+    outputRange: [offscreen, Numbers.zero],
   });
 
   return {
@@ -71,9 +71,9 @@ export const useBannerMotion = (placement: BannerPlacement, shouldReduceMotion: 
       if (hasLeft.current) return;
       hasLeft.current = true;
       const duration = shouldReduceMotion ? durations.imageFade : durations.bannerExit;
-      const outs = [Animated.timing(fade, { toValue: ValueConstants.zero, duration, useNativeDriver: true })];
+      const outs = [Animated.timing(fade, { toValue: Numbers.zero, duration, useNativeDriver: true })];
       if (!shouldReduceMotion) {
-        outs.push(Animated.timing(slide, { toValue: ValueConstants.zero, duration, easing: Easing.in(Easing.cubic), useNativeDriver: true }));
+        outs.push(Animated.timing(slide, { toValue: Numbers.zero, duration, easing: Easing.in(Easing.cubic), useNativeDriver: true }));
       }
       Animated.parallel(outs).start(() => done());
     },

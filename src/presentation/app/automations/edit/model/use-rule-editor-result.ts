@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import type { DmKeywords } from '@domain/instagram/dm/dm-keywords';
 import type { EditorStepType } from '@presentation/app/automations/edit/model/editor-step';
 

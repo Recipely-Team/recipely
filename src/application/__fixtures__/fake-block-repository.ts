@@ -1,4 +1,4 @@
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import type { BlockRepositoryInterface } from '@domain/blocks/block-repository-interface';
 import type { BlockedPersonEntity } from '@domain/blocks/blocked-person-entity';
 

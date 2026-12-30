@@ -8,8 +8,8 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jes
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { StoreStatus } from '@application/store/store-status';
 import { shoppingItemOf } from '@application/shopping/__fixtures__/shopping-fixtures';
 import type { ApplicationStores } from '@application/di/application-stores';

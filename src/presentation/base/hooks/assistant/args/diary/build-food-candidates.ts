@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';
 import type { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
 import { RecentFoodKind } from '@domain/diary/foods/search/recent-food-kind';
@@ -37,7 +37,7 @@ export const buildFoodCandidates = (found: FoundFoods | null, recent: readonly R
       source: FoodSource.Recent,
       name: item.product.name,
       kcal: item.product.nutrientsFor(one).calories,
-      per: [PER, one.value, one.unit.key].join(CharConstants.space),
+      per: [PER, one.value, one.unit.key].join(Chars.space),
       product: item.product,
     };
   });
@@ -53,7 +53,7 @@ export const buildFoodCandidates = (found: FoundFoods | null, recent: readonly R
               source: FoodSource.Product,
               name: product.displayName,
               kcal: product.per100.calories,
-              per: [PER_HUNDRED, product.unit].join(CharConstants.space),
+              per: [PER_HUNDRED, product.unit].join(Chars.space),
               product: product.loggable(),
             }),
           ),

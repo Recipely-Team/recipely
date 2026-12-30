@@ -1,4 +1,4 @@
-import { hasKey, isString } from '@core/guards/type-guards';
+import { hasKey, isString } from 'shared-kernel';
 
 /**
  * What a provider error says, with its code first: `10: DEVELOPER_ERROR` from

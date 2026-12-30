@@ -1,4 +1,4 @@
-import { hasKey, isString } from '@core/guards/type-guards';
+import { hasKey, isString } from 'shared-kernel';
 import { CancellationCode } from '@infrastructure/auth/social/cancellation-code';
 
 const CANCELLATION_CODES: readonly string[] = Object.values(CancellationCode);

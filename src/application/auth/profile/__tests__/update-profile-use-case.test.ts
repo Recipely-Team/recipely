@@ -1,7 +1,7 @@
 import { FakeAuthRepository } from '@application/__fixtures__/fake-auth-repository';
 import { UpdateProfileUseCase } from '@application/auth/profile/update-profile-use-case';
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure, UnauthorizedFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';

@@ -6,7 +6,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { cookedPhotoSizes } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-sizes';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface CookedPhotosEmptyCardProps {
   onAdd: () => void;
@@ -61,8 +61,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   text: {
-    flexGrow: ValueConstants.one,
-    flexShrink: ValueConstants.one,
+    flexGrow: Numbers.one,
+    flexShrink: Numbers.one,
     flexBasis: cookedPhotoSizes.tileWidth,
     gap: spacing.xxs,
   },

@@ -2,7 +2,7 @@ import type { RecipeDraft } from '@domain/drafts/recipe-draft';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import { machineLower } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
 import { SCREEN_PART_SEPARATOR } from '@presentation/base/hooks/assistant/args/describing/screen-line';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 /** What the screen line says while the editor has not been reached yet. */
 const NO_DRAFT = 'draft=none';
@@ -18,7 +18,7 @@ export function resumeLine(draft: RecipeDraft | null): string {
 
 /** The draft's name, or a stand-in: a generated draft reaches the editor unnamed. */
 export function draftName(recipe: EditableRecipe): string {
-  return recipe.name === CharConstants.empty ? NO_NAME : recipe.name;
+  return recipe.name === Chars.empty ? NO_NAME : recipe.name;
 }
 
 /** The numbers printed beside the draft, for the reading only. */
@@ -33,8 +33,8 @@ export function draftFacts(recipe: EditableRecipe): string[] {
 
 /** The resumable draft's name, or the same stand-in. */
 export function draftTitle(draft: RecipeDraft): string {
-  const name = draft.snapshot.name?.trim() ?? CharConstants.empty;
-  return name === CharConstants.empty ? NO_NAME : name;
+  const name = draft.snapshot.name?.trim() ?? Chars.empty;
+  return name === Chars.empty ? NO_NAME : name;
 }
 
 /**
@@ -45,8 +45,8 @@ export function draftTitle(draft: RecipeDraft): string {
  * "continue my draft" — is the common case and always matches.
  */
 export function namesTheDraft(arg: string | undefined, draft: RecipeDraft): boolean {
-  const said = machineLower(arg ?? CharConstants.empty);
-  if (said === CharConstants.empty) return true;
+  const said = machineLower(arg ?? Chars.empty);
+  if (said === Chars.empty) return true;
   const name = machineLower(draftTitle(draft));
   return name.includes(said) || said.includes(name);
 }

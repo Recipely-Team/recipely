@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { GameCatalogItem } from '@domain/games/game-catalog-item';
 import type { GameCatalogRepositoryInterface } from '@domain/games/game-catalog-repository-interface';
 

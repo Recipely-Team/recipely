@@ -5,7 +5,7 @@ import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/us
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { fontSizes, fontWeights, letterSpacings, lineHeights, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { formatNutritionNumber } from '@presentation/app/recipes/[recipeId]/model/nutrition/format-nutrition-number';
 import { nutritionPanelSizes } from '@presentation/app/recipes/[recipeId]/model/nutrition/nutrition-panel-sizes';
 
@@ -33,8 +33,8 @@ export const CalorieRing = ({ calories, compact }: CalorieRingProps): React.JSX.
   const valueSize = compact ? fontSizes.subheading : fontSizes.display;
   const valueLineHeight = useTextLineHeight(valueSize, lineHeights.solid);
   const unitLineHeight = useTextLineHeight(fontSizes.small, lineHeights.snug);
-  const center = size / ValueConstants.two;
-  const radius = (size - stroke) / ValueConstants.two;
+  const center = size / Numbers.two;
+  const radius = (size - stroke) / Numbers.two;
 
   return (
     <View style={[styles.root, { width: size, height: size }]}>
@@ -43,7 +43,7 @@ export const CalorieRing = ({ calories, compact }: CalorieRingProps): React.JSX.
         <Circle cx={center} cy={center} r={radius} stroke={colors.primary} strokeWidth={stroke} fill="none" />
       </Svg>
       <ThemedText style={[styles.value, { fontSize: valueSize, lineHeight: valueLineHeight, color: colors.text }]}>
-        {calories === undefined ? CharConstants.emDash : formatNutritionNumber(calories, locale)}
+        {calories === undefined ? Chars.emDash : formatNutritionNumber(calories, locale)}
       </ThemedText>
       <ThemedText muted style={[styles.unit, { lineHeight: unitLineHeight }]}>
         {t.nutrition.kcal}

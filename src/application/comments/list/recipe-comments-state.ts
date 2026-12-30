@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import type { CommentView } from '@domain/comments/comment-view';
 
 export interface RecipeCommentsState {

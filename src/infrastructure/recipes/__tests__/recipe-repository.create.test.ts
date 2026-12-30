@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { RecipeVisibility } from '@domain/recipes/publishing/recipe-visibility';
 import type { CreateRecipeInput } from '@domain/recipes/create/create-recipe-input';

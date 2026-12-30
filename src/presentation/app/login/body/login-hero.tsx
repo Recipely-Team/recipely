@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, layoutSizes, opacities, brandMarkSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface LoginHeroProps {
   isLandscapeShell: boolean;
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     paddingTop: '15%',
   },
   heroLandscape: {
-    paddingTop: ValueConstants.zero,
+    paddingTop: Numbers.zero,
     maxWidth: layoutSizes.maxContentLg,
   },
   appName: {

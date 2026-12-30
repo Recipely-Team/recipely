@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { INGREDIENT_DENSITIES } from '@domain/recipes/ingredients/density/ingredient-density-catalogue';
 
 const LETTER = /\p{L}/u;
@@ -10,8 +10,8 @@ const SPELLINGS = INGREDIENT_DENSITIES.flatMap(({ gramsPerMillilitre, aliases })
 );
 
 const hasWord = (text: string, word: string): boolean => {
-  for (let at = text.indexOf(word); at !== ValueConstants.minusOne; at = text.indexOf(word, at + ValueConstants.one)) {
-    const before = text.charAt(at - ValueConstants.one);
+  for (let at = text.indexOf(word); at !== Numbers.minusOne; at = text.indexOf(word, at + Numbers.one)) {
+    const before = text.charAt(at - Numbers.one);
     const after = text.charAt(at + word.length);
     if (!LETTER.test(before) && !LETTER.test(after)) return true;
   }
@@ -24,6 +24,6 @@ const hasWord = (text: string, word: string): boolean => {
  * The longest name found as whole words decides.
  */
 export const densityOf = (name: string): number | null => {
-  const text = name.toLowerCase().replace(COMBINING_DOT, CharConstants.empty);
+  const text = name.toLowerCase().replace(COMBINING_DOT, Chars.empty);
   return SPELLINGS.find(({ alias }) => hasWord(text, alias))?.gramsPerMillilitre ?? null;
 };

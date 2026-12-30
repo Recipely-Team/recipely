@@ -1,5 +1,5 @@
 import { useStore } from 'zustand';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { ConflictFailure } from '@core/failure';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
@@ -27,8 +27,8 @@ export const useAssistantSaveToCollection = (recipeId: string): void => {
 
   useAssistantAction(AssistantAction.SaveToCollection, async (arg?: string): Promise<AssistantActionResultType> => {
     if (userId === null) return { ok: false, error: AssistantActionError.SignedOut };
-    const name = arg?.trim() ?? CharConstants.empty;
-    if (name === CharConstants.empty) return { ok: false, error: AssistantActionError.Empty };
+    const name = arg?.trim() ?? Chars.empty;
+    if (name === Chars.empty) return { ok: false, error: AssistantActionError.Empty };
 
     const result = await fileByName(recipeId, name);
     // A name another request took a moment ago is 'taken', not a generic failure.

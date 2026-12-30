@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, borderWidths } from '@presentation/base/theme';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface SectionHeaderProps {
   title: string;
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   line: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     height: borderWidths.hairline,
     marginStart: spacing.md,
   },

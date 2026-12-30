@@ -1,6 +1,6 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { NotificationBannerStore } from '@application/notifications/banner/notification-banner-store-contract';
 
 /** The most banners on screen at once. */
@@ -35,16 +35,16 @@ export const configureNotificationBannerStore = (): StoreApi<NotificationBannerS
         });
         const isBaseline = !hasBaseline;
         hasBaseline = true;
-        if (isBaseline || isPaused || fresh.length === ValueConstants.zero) return;
+        if (isBaseline || isPaused || fresh.length === Numbers.zero) return;
         const merged = [...fresh, ...get().banners].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-        set({ banners: merged.slice(ValueConstants.zero, MAX_BANNERS) });
+        set({ banners: merged.slice(Numbers.zero, MAX_BANNERS) });
       },
       dismiss: (id) => {
         if (!get().banners.some((n) => n.id === id)) return;
         set({ banners: get().banners.filter((n) => n.id !== id) });
       },
       dismissAll: () => {
-        if (get().banners.length === ValueConstants.zero) return;
+        if (get().banners.length === Numbers.zero) return;
         set({ banners: [] });
       },
       setPaused: (shouldPause) => {

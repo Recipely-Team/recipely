@@ -8,7 +8,7 @@ import { useShareCard } from '@presentation/app/recipes/[recipeId]/hooks/share/u
 import { ShareCardLayout } from '@presentation/app/recipes/[recipeId]/model/share/share-card-layout';
 import { spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface ShareChannelsProps {
   /** The card is drawn only while the sheet is open, so its photo loads then. */
@@ -47,21 +47,21 @@ export const ShareChannels = ({
   const shareText = t.recipes.shareText.replace('{name}', recipeName);
 
   const handleMessage = (): void => {
-    void Linking.openURL(smsShareUrl(shareText + CharConstants.space + url)).catch(() => undefined);
+    void Linking.openURL(smsShareUrl(shareText + Chars.space + url)).catch(() => undefined);
   };
 
   const handleEmail = (): void => {
-    void Linking.openURL(mailtoShareUrl(recipeName, shareText + CharConstants.paragraphBreak + url)).catch(() => undefined);
+    void Linking.openURL(mailtoShareUrl(recipeName, shareText + Chars.paragraphBreak + url)).catch(() => undefined);
   };
 
   const handleMore = (): void => {
-    void Share.share({ message: shareText + CharConstants.space + url, url, title: recipeName }).catch(
+    void Share.share({ message: shareText + Chars.space + url, url, title: recipeName }).catch(
       () => undefined,
     );
   };
 
   const handleWhatsApp = (): void => {
-    void Linking.openURL(whatsappShareUrl(shareText + CharConstants.space + url)).catch(() => undefined);
+    void Linking.openURL(whatsappShareUrl(shareText + Chars.space + url)).catch(() => undefined);
   };
 
   const { cardRef, onCardReady, shareCard } = useShareCard();
@@ -130,8 +130,8 @@ const styles = StyleSheet.create({
   },
   offscreen: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    left: -ShareCardLayout.width * ValueConstants.two, // physical: parked off the screen
+    top: Numbers.zero,
+    left: -ShareCardLayout.width * Numbers.two, // physical: parked off the screen
   },
   channelRow: {
     flexDirection: 'row',

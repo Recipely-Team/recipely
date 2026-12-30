@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { ChefLook } from '@domain/chef/chef-look';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -35,7 +35,7 @@ export const WardrobeTile = ({ look, name, isFree, isUnlocked, isWorn, chefSize,
   const colors = useTheme().colors;
   const badge = isFree ? t.chef.free : t.chef.premium;
   const isLocked = !isFree && !isUnlocked;
-  const label = t.chef.tileA11y.replace('{name}', name).replace('{badge}', badge) + (isWorn ? `, ${t.chef.equipped}` : CharConstants.empty);
+  const label = t.chef.tileA11y.replace('{name}', name).replace('{badge}', badge) + (isWorn ? `, ${t.chef.equipped}` : Chars.empty);
   return (
     <Pressable
       onPress={onPress}
@@ -69,7 +69,7 @@ export const WardrobeTile = ({ look, name, isFree, isUnlocked, isWorn, chefSize,
 };
 
 const styles = StyleSheet.create({
-  tile: { flex: ValueConstants.one, minWidth: ValueConstants.zero, padding: spacing.sm, gap: spacing.xs, borderRadius: radii.xl, borderWidth: borderWidths.thick },
+  tile: { flex: Numbers.one, minWidth: Numbers.zero, padding: spacing.sm, gap: spacing.xs, borderRadius: radii.xl, borderWidth: borderWidths.thick },
   art: { alignItems: 'center', justifyContent: 'center', borderRadius: radii.lg, overflow: 'hidden' },
   badges: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.xxs },
   badge: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs, paddingHorizontal: spacing.sm, paddingVertical: spacing.xxs, borderRadius: radii.round },

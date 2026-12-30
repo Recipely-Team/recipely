@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
-import { ErrorMessageKey, type Failure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers } from 'shared-kernel';
+import { ErrorMessageKey } from '@core/failure';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { failureContent } from '@presentation/base/errors/failure-lookups';
 import { showWarningToast } from '@presentation/base/feedback/show-toast';
@@ -50,7 +50,7 @@ export const useCookedPhotoDraft = (recipeId: string, onShared: () => void): Coo
     const result = isCamera
       ? await ImagePicker.launchCameraAsync(PICKER_OPTIONS)
       : await ImagePicker.launchImageLibraryAsync(PICKER_OPTIONS);
-    const asset = result.canceled ? undefined : result.assets[ValueConstants.zero];
+    const asset = result.canceled ? undefined : result.assets[Numbers.zero];
     if (asset === undefined) return;
     const photo = { uri: asset.uri, ...uploadFileMeta(asset.uri, FILE_PREFIX, String(Date.now())) };
     setDraft({ photo, status: CookedPhotoDraftStatus.Ready, message: null });

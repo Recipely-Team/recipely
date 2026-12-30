@@ -1,7 +1,7 @@
 import { AssistantFailureCode } from '@live-assistant/core';
 import type { AssistantFailure, AssistantFailureCodeType } from '@live-assistant/core';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Failure } from '@core/failure/failure';
+import type { Failure } from 'shared-kernel';
 import { ForbiddenFailure } from '@core/failure/kinds/forbidden-failure';
 import { NetworkFailure } from '@core/failure/kinds/network-failure';
 import { UnknownFailure } from '@core/failure/kinds/unknown-failure';

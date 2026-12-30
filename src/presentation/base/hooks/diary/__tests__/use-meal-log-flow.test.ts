@@ -3,7 +3,7 @@ const mockPick = jest.fn();
 jest.mock('@presentation/base/hooks/diary/use-meal-photo-pick', () => ({ useMealPhotoPick: () => mockPick }));
 
 import { act } from 'react-test-renderer';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import { MealSlot } from '@domain/diary/meal-slot';
 import type { MealCandidate } from '@domain/diary/meal/meal-candidate';
 import { MealParseInputKind } from '@domain/diary/meal/meal-parse-input-kind';

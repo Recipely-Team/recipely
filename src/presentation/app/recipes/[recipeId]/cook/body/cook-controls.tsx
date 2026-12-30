@@ -5,7 +5,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface CookControlsProps {
   isFirst: boolean;
@@ -79,14 +79,14 @@ const styles = StyleSheet.create({
     borderRadius: radii.xl,
   },
   previous: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderWidth: borderWidths.hairline,
   },
   next: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   label: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
     fontWeight: fontWeights.bold,
     textAlign: 'center',
   },

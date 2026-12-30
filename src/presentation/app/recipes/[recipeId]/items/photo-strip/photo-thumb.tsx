@@ -16,10 +16,10 @@ import {
 } from '@presentation/base/theme';
 import { fillPhotoPosition } from '@presentation/app/recipes/[recipeId]/model/photos/fill-photo-position';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** The selection ring sits this far outside the thumb: a gap in the page colour, then the ring. */
-const RING_OFFSET = borderWidths.medium * ValueConstants.two;
+const RING_OFFSET = borderWidths.medium * Numbers.two;
 
 export interface PhotoThumbProps {
   url: string;
@@ -80,14 +80,14 @@ const styles = StyleSheet.create({
     borderRadius: radii.md + RING_OFFSET,
   },
   thumb: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderRadius: radii.md,
     borderWidth: borderWidths.hairline,
     overflow: 'hidden',
   },
   // The outer ring takes over; an inner hairline inside it would read as a third line.
   thumbSelected: {
-    borderWidth: ValueConstants.zero,
+    borderWidth: Numbers.zero,
   },
   image: {
     width: '100%',
@@ -95,9 +95,9 @@ const styles = StyleSheet.create({
   },
   band: {
     position: 'absolute',
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
-    bottom: ValueConstants.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
+    bottom: Numbers.zero,
     paddingVertical: spacing.xxs,
     alignItems: 'center',
   },

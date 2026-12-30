@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { aspectRatios, controlSizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { SkeletonText } from '@presentation/base/widgets/loading/skeleton-text';
@@ -60,5 +60,5 @@ const styles = StyleSheet.create({
   follow: { minHeight: controlSizes.buttonSm, marginTop: spacing.md },
   grid: { paddingTop: spacing.xl },
   row: { flexDirection: 'row', paddingHorizontal: CreatorProfileMetrics.gutter },
-  tile: { flex: ValueConstants.one, aspectRatio: aspectRatios.square },
+  tile: { flex: Numbers.one, aspectRatio: aspectRatios.square },
 });

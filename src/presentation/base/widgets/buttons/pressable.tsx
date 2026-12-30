@@ -1,7 +1,7 @@
 import { useState } from 'react';
 // eslint-disable-next-line no-restricted-imports -- the one place the native Pressable is wrapped
 import { Pressable as NativePressable, type GestureResponderEvent, type NativeSyntheticEvent, type PressableProps as NativePressableProps, type TargetedEvent, type ViewInstance } from 'react-native';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { useScreenElement } from '@presentation/base/hooks/assistant/screen/use-screen-element';
 import { textOfChildren } from '@presentation/base/hooks/assistant/screen/text-of-children';
@@ -40,7 +40,7 @@ export const Pressable = ({ ref, ...props }: PressableProps): React.JSX.Element 
     label:
       props.accessibilityLabel ??
       props['aria-label'] ??
-      (typeof props.children === 'function' ? CharConstants.empty : textOfChildren(props.children, true)),
+      (typeof props.children === 'function' ? Chars.empty : textOfChildren(props.children, true)),
     isEnabled: props.disabled !== true && props.accessibilityState?.disabled !== true && props.onPress != null,
     press: () => props.onPress?.(ASSISTANT_PRESS),
   }));

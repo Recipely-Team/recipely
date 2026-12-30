@@ -1,4 +1,4 @@
-import { ValueConstants, CharConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { HouseholdMember } from '@domain/households/household-member';
 import { HouseholdCard } from '@presentation/app/household/items/household-card';
 import { HouseholdPrivateLine } from '@presentation/app/household/items/household-private-line';
@@ -29,9 +29,9 @@ export const HouseholdJoinCard = ({ people, isPending, onJoin, onDismiss }: Hous
     <HouseholdCard>
       <AvatarStack people={people} ringColor={colors.cardBackground} />
       <SizedText size={fontSizes.subheading} weight={fontWeights.bold} accessibilityRole="header">
-        {t.household.joinQ.replace(HouseholdCopyToken.name, () => names[ValueConstants.zero] ?? CharConstants.empty)}
+        {t.household.joinQ.replace(HouseholdCopyToken.name, () => names[Numbers.zero] ?? Chars.empty)}
       </SizedText>
-      {names.length > ValueConstants.one ? (
+      {names.length > Numbers.one ? (
         <SizedText size={fontSizes.caption} color={colors.textMuted}>
           {nameList(t, names)}
         </SizedText>

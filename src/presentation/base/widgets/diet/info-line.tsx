@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { iconSizes, spacing } from '@presentation/base/theme';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -24,5 +24,5 @@ export const InfoLine = ({ text }: InfoLineProps): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-  text: { flex: ValueConstants.one },
+  text: { flex: Numbers.one },
 });

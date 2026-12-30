@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef } from 'react';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * Calls `onElapsed` once `durationMs` of un-paused time has passed.
@@ -11,13 +11,13 @@ import { ValueConstants } from '@core/constants';
  * - The timer lives in an effect, so it never runs during render and is cleared on unmount.
  */
 export const useBannerTimer = (durationMs: number, isPaused: boolean, onElapsed: () => void): void => {
-  const consumed = useRef(ValueConstants.zero);
+  const consumed = useRef(Numbers.zero);
   const elapsed = useEffectEvent(onElapsed);
 
   useEffect(() => {
     if (isPaused) return;
     const startedAt = Date.now();
-    const timer = setTimeout(() => elapsed(), Math.max(ValueConstants.zero, durationMs - consumed.current));
+    const timer = setTimeout(() => elapsed(), Math.max(Numbers.zero, durationMs - consumed.current));
     return () => {
       clearTimeout(timer);
       consumed.current += Date.now() - startedAt;

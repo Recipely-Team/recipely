@@ -1,7 +1,6 @@
-import { fail } from '@core/result/result-helpers';
+import { fail, type Mapper } from 'shared-kernel';
 import { optional } from '@core/guards/type-guards';
 import type { ValidationFailure } from '@core/failure';
-import type { Mapper } from '@core/mapper/mapper';
 import { Email } from '@domain/common/email';
 import { UserEntity } from '@domain/auth/user-entity';
 import type { RecipelyUserDto } from '@infrastructure/auth/dtos/recipely-user-dto';

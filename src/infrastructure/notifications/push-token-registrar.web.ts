@@ -2,7 +2,7 @@ import type { RegisterTokenFn } from '@infrastructure/notifications/register-tok
 import { LogTag, LogMessage } from '@infrastructure/constants/log-tag';
 import { deleteToken, getMessaging, getToken, isSupported } from 'firebase/messaging';
 import { getFirebaseApp } from '@infrastructure/firebase/firebase-init.web';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { DevicePlatform } from '@domain/notifications/device-platform';
 
 /** The global the browser exposes when it supports notifications at all. */
@@ -39,11 +39,11 @@ export const registerPushToken = async (register: RegisterTokenFn): Promise<void
 
     // Deprecated signature kept: Expo web does not register the messaging service worker.
     const token = await getToken(getMessaging(app), { vapidKey: VAPID_KEY });
-    if (token.length === ValueConstants.zero) return;
+    if (token.length === Numbers.zero) return;
 
     const result = await register(token, DevicePlatform.Web);
     if (!result.ok && __DEV__) {
-      console.warn('[push-token-registrar] backend rejected device token:', result.failure.code);
+      console.warn('[push-token-registrar] backend rejected device token:', result.failure.code.value);
     }
   } catch (err) {
     if (__DEV__) console.warn('[push-token-registrar] web push registration skipped:', err);

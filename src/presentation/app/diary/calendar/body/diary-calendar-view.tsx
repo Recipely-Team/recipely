@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { type CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { CalendarMonth } from '@domain/diary/calendar/calendar-month';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
@@ -68,8 +68,8 @@ export const DiaryCalendarView = (): React.JSX.Element => {
           cellHeight={diarySizes.monthCell}
           cellGap={diarySizes.dayCellGap}
           onSelect={pick}
-          onPrevious={() => setMonth(month.addMonths(ValueConstants.minusOne))}
-          onNext={() => setMonth(month.addMonths(ValueConstants.one))}
+          onPrevious={() => setMonth(month.addMonths(Numbers.minusOne))}
+          onNext={() => setMonth(month.addMonths(Numbers.one))}
         />
         <StatusLegend />
       </ScrollView>
@@ -78,7 +78,7 @@ export const DiaryCalendarView = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
   content: { padding: spacing.lg, gap: spacing.lg, paddingBottom: diarySizes.scrollBottomPad },
 });

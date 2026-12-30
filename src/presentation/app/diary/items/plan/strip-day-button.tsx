@@ -9,7 +9,7 @@ import { formatPlanDay } from '@presentation/base/utils/meal-plan/format-plan-da
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { borderWidths, fontSizes, fontWeights, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface StripDayButtonProps {
   date: CalendarDate;
@@ -36,10 +36,10 @@ export const StripDayButton = ({ date, selected, isToday, mealCount, kcal, goal,
   const strings = t.mealPlan;
   const label = [
     strings.dayA11y.replace('{date}', formatPlanDay(date, locale)).replace('{count}', String(mealCount)).replace('{kcal}', formatWholeNumber(kcal, locale)),
-    isToday ? strings.today : CharConstants.empty,
+    isToday ? strings.today : Chars.empty,
   ]
     .filter(Boolean)
-    .join(CharConstants.middotSpaced);
+    .join(Chars.middotSpaced);
   return (
     <Pressable
       onPress={onPress}
@@ -75,7 +75,7 @@ export const StripDayButton = ({ date, selected, isToday, mealCount, kcal, goal,
 
 const styles = StyleSheet.create({
   day: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: mealPlanSizes.stripDay,
     borderRadius: radii.lg,
     alignItems: 'center',

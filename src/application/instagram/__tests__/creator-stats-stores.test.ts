@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { StoreStatus } from '@application/store/store-status';
 import { StatsRange } from '@domain/instagram/stats/stats-range';
 import { configureCreatorStatsStore } from '@application/instagram/stats/creator-stats-store';

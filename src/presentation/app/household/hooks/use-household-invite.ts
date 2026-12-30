@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { CharConstants, ValueConstants } from '@core/constants';
-import type { Failure } from '@core/failure';
+import { Chars, type Failure, Numbers, type Result } from 'shared-kernel';
 import { ErrorMessageKey } from '@core/failure/error-message-key';
-import type { Result } from '@core/result/result';
 import type { HouseholdEntity } from '@domain/households/household-entity';
 import type { HouseholdMember } from '@domain/households/household-member';
 import { type RoutePaths } from '@presentation/base/constants/route-paths';
@@ -29,10 +27,10 @@ const isDead = (failure: Failure): boolean => failure.messageKey === ErrorMessag
 export const useHouseholdInvite = (household: HouseholdEntity | null, isKnown: boolean) => {
   const router = useRouter();
   const { householdStore } = useStores();
-  const { code = CharConstants.empty } = useLocalSearchParams<{ code?: string }>();
+  const { code = Chars.empty } = useLocalSearchParams<{ code?: string }>();
   const [answer, setAnswer] = useState<InviteAnswer | null>(null);
-  const [attempt, setAttempt] = useState<number>(ValueConstants.zero);
-  const isOpen = isKnown && code.length > ValueConstants.zero && household?.isInvitedBy(code) !== true;
+  const [attempt, setAttempt] = useState<number>(Numbers.zero);
+  const isOpen = isKnown && code.length > Numbers.zero && household?.isInvitedBy(code) !== true;
   const isAsked = isOpen && household === null;
 
   useEffect(() => {
@@ -55,10 +53,10 @@ export const useHouseholdInvite = (household: HouseholdEntity | null, isKnown: b
     failure: result?.ok === false ? result.failure : null,
     isDead: result?.ok === false && isDead(result.failure),
     open: (typed: string): void => {
-      setAttempt((n) => n + ValueConstants.one);
+      setAttempt((n) => n + Numbers.one);
       router.setParams<typeof RoutePaths.household>({ code: typed.trim() });
     },
-    retry: (): void => setAttempt((n) => n + ValueConstants.one),
+    retry: (): void => setAttempt((n) => n + Numbers.one),
     /** The server refused the join; an invite that died meanwhile says so in place of the question. */
     refuse: (failure: Failure): boolean => {
       if (!isDead(failure)) return false;

@@ -6,7 +6,7 @@ import { DirectionalIcon } from '@presentation/base/widgets/direction/directiona
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, controlSizes, iconSizes, opacities } from '@presentation/base/theme';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface SettingsRowProps {
   icon: string;
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   label: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     marginStart: spacing.md,
   },
 });

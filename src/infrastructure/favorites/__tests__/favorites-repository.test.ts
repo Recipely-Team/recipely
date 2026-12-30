@@ -1,4 +1,4 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type KeyValueStore, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { FavoritesRepository } from '@infrastructure/favorites/favorites-repository';
@@ -8,7 +8,6 @@ import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';
 import { Difficulty } from '@domain/recipes/difficulty';
 import { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 
 const recipe = (id: string, name: string): RecipeListItemDto => ({
   id, name, image: '', cuisine: CuisineKey.Italian, category: RecipeCategory.Dinner, difficulty: Difficulty.Easy,
@@ -56,12 +55,12 @@ describe('FavoritesRepository', () => {
   });
 
   describe('with a first-page cache', () => {
-    const memoryKv = (): KeyValueStoreInterface => {
+    const memoryKv = (): KeyValueStore => {
       const data = new Map<string, string>();
       return {
-        getItem: async (key) => ok(data.get(key) ?? null),
-        setItem: async (key, value) => { data.set(key, value); return ok(undefined); },
-        removeItem: async (key) => { data.delete(key); return ok(undefined); },
+        read: async (key) => ok(data.get(key) ?? null),
+        write: async (key, value) => { data.set(key, value); return ok(undefined); },
+        remove: async (key) => { data.delete(key); return ok(undefined); },
       };
     };
     const page = (items: RecipeListItemDto[], number = 1) => ({ items, total: items.length, page: number, pageSize: 50, hasMore: false });

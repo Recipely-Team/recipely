@@ -18,9 +18,8 @@ import { UpdateProfileUseCase } from '@application/auth/profile/update-profile-u
 import { DeleteAccountUseCase } from '@application/auth/session/delete-account-use-case';
 import { LoadFavoritesUseCase } from '@application/favorites/load-favorites-use-case';
 import { configureSavedRecipesStore } from '@application/recipes/saved/saved-recipes-store';
-import { ErrorMessageKey, NetworkFailure, NotFoundFailure, UnauthorizedFailure, type Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { ErrorMessageKey, NetworkFailure, NotFoundFailure, UnauthorizedFailure } from '@core/failure';
 import { AuthSessionEntity } from '@domain/auth/auth-session-entity';
 import { UserEntity } from '@domain/auth/user-entity';
 import { Email } from '@domain/common/email';

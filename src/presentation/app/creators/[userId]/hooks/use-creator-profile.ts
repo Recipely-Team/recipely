@@ -3,8 +3,7 @@ import { useStore } from 'zustand';
 import { type Href, useFocusEffect, useLocalSearchParams, usePathname, useRouter } from 'expo-router';
 import { StoreStatus } from '@application/store/store-status';
 import { loadedItems } from '@application/store/paging/loaded-items';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isString } from '@core/guards/type-guards';
+import { Chars, isString, Numbers } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -46,7 +45,7 @@ export const useCreatorProfile = (): UseCreatorProfileResult => {
   const { isExpanded, width } = useLayout();
   const { toggleSave } = useSaveRecipe();
   const params = useLocalSearchParams<{ userId: string }>();
-  const userId = isString(params.userId) ? params.userId : CharConstants.empty;
+  const userId = isString(params.userId) ? params.userId : Chars.empty;
 
   const { creatorProfileStore } = useStores();
   const profileState = useStore(creatorProfileStore, (s) => s.profileState);
@@ -63,12 +62,12 @@ export const useCreatorProfile = (): UseCreatorProfileResult => {
 
   useFocusEffect(
     useCallback(() => {
-      if (userId !== CharConstants.empty) void open(userId);
+      if (userId !== Chars.empty) void open(userId);
     }, [open, userId]),
   );
 
   const { gutter, gapExpanded, minCardWidthExpanded, phoneColumns } = CreatorProfileMetrics;
-  const contentWidth = Math.min(width, WEB_CONTENT_MAX_WIDTH.creatorProfile) - gutter * ValueConstants.two;
+  const contentWidth = Math.min(width, WEB_CONTENT_MAX_WIDTH.creatorProfile) - gutter * Numbers.two;
   const gridColumns = isExpanded
     ? autoFillColumns(contentWidth, minCardWidthExpanded, gapExpanded, phoneColumns)
     : phoneColumns;

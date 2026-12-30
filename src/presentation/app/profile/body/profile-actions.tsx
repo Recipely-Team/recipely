@@ -5,7 +5,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const EDIT_BTN_HEIGHT = controlSizes.editBtn;
 
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   editBtn: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

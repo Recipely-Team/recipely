@@ -1,4 +1,4 @@
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { orderedShoppingItems } from '@domain/shopping/items/ordered-shopping-items';
 import { loadedItems } from '@application/store/paging/loaded-items';

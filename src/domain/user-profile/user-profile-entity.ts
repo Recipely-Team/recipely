@@ -1,20 +1,16 @@
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, isBlank, Numbers, ok, type Result } from 'shared-kernel';
 import type { UserProfileEntityProps } from '@domain/user-profile/user-profile-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
 import type { CreatorTag } from '@domain/creators/creator-tag';
 import { hasOnePerPlatform } from '@domain/creators/has-one-per-platform';
-import { isBlank } from '@core/guards/type-guards';
 
 
 /**
  * Domain entity representing a public user profile. Validates that `id`
  * and `displayName` are non-empty before construction.
  */
-export class UserProfileEntity extends BaseEntity<UserProfileEntityProps> {
+export class UserProfileEntity extends Entity<UserProfileEntityProps> {
   private constructor(props: UserProfileEntityProps) {
     super(props);
   }
@@ -66,6 +62,6 @@ export class UserProfileEntity extends BaseEntity<UserProfileEntityProps> {
   }
 
   get isCreator(): boolean {
-    return this.props.creatorTags.length > ValueConstants.zero;
+    return this.props.creatorTags.length > Numbers.zero;
   }
 }

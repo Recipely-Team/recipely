@@ -1,9 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, Numbers, ok, type Result, ValueObject } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
-import { BaseValueObject } from '@core/value-object/base-value-object';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 
 /**
@@ -18,7 +15,7 @@ import { DiaryLimits } from '@domain/diary/diary-limits';
  *   logged elsewhere may hold any positive amount, and refusing to show it
  *   would hide real food from the day.
  */
-export class Servings extends BaseValueObject<number> {
+export class Servings extends ValueObject<number> {
   private constructor(value: number) {
     super(value);
   }
@@ -32,7 +29,7 @@ export class Servings extends BaseValueObject<number> {
   }
 
   static one(): Servings {
-    return new Servings(ValueConstants.one);
+    return new Servings(Numbers.one);
   }
 
   /** The nearest valid amount to `raw` — for pre-filling the stepper from an arbitrary entry. */
@@ -42,18 +39,18 @@ export class Servings extends BaseValueObject<number> {
   }
 
   get canIncrement(): boolean {
-    return this._value < DiaryLimits.ServingsMax;
+    return this.value < DiaryLimits.ServingsMax;
   }
 
   get canDecrement(): boolean {
-    return this._value > DiaryLimits.ServingsMin;
+    return this.value > DiaryLimits.ServingsMin;
   }
 
   increment(): Servings {
-    return this.canIncrement ? new Servings(this._value + DiaryLimits.ServingsStep) : this;
+    return this.canIncrement ? new Servings(this.value + DiaryLimits.ServingsStep) : this;
   }
 
   decrement(): Servings {
-    return this.canDecrement ? new Servings(this._value - DiaryLimits.ServingsStep) : this;
+    return this.canDecrement ? new Servings(this.value - DiaryLimits.ServingsStep) : this;
   }
 }

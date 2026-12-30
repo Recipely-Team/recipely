@@ -1,5 +1,4 @@
-import { Failure } from '@core/failure/failure';
-import { FailureCode } from '@core/failure/failure-code';
+import { Failure, FailureCodes } from 'shared-kernel';
 
 /**
  * Failure produced when the caller is authenticated but not allowed to perform
@@ -7,11 +6,10 @@ import { FailureCode } from '@core/failure/failure-code';
  * the credentials are missing or invalid and re-authentication may help.
  */
 export class ForbiddenFailure extends Failure {
-  readonly code = FailureCode.Forbidden;
   constructor(
-    readonly message: string = 'Forbidden',
+    message: string = 'Forbidden',
     messageKey?: string,
   ) {
-    super(messageKey);
+    super(FailureCodes.forbidden, { message, messageKey });
   }
 }

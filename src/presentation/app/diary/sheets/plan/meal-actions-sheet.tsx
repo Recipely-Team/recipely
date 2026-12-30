@@ -10,7 +10,7 @@ import { planMealLabel } from '@presentation/base/utils/meal-plan/plan-meal-labe
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { mealPlanSizes, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 export interface MealActionsSheetProps {
   /** The meal acted on; null closes the sheet. */
@@ -41,10 +41,10 @@ export const MealActionsSheet = ({ entry, today, onClose, onStep, onToggleEaten,
   };
   const meta =
     entry === null
-      ? CharConstants.empty
+      ? Chars.empty
       : [planMealLabel(t, entry.meal), formatPlanDay(entry.date, locale), entry.calories === null ? null : `${formatWholeNumber(entry.calories, locale)} ${strings.kcal}`]
           .filter((part): part is string => part !== null)
-          .join(CharConstants.middotSpaced);
+          .join(Chars.middotSpaced);
 
   return (
     <BottomSheet visible={entry !== null} title={strings.mealOptions} onClose={onClose}>

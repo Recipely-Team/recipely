@@ -9,7 +9,7 @@ import { aspectRatios, borderWidths, controlSizes, fontSizes, fontWeights, fridg
 import { useTranslations } from '@presentation/i18n';
 import { ScanSweep } from '@presentation/app/fridge/items/capture/scan-sweep';
 import { useScanPhotoCue } from '@presentation/app/fridge/hooks/use-scan-photo-cue';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface AnalysingStepProps {
   photos: readonly FridgePhoto[];
@@ -26,8 +26,8 @@ export const AnalysingStep = ({ photos }: AnalysingStepProps): React.JSX.Element
   const t = useTranslations();
   const colors = useTheme().colors;
   const current = useScanPhotoCue(photos.length);
-  const total = Math.max(ValueConstants.one, photos.length);
-  const share = (current + ValueConstants.one) / total;
+  const total = Math.max(Numbers.one, photos.length);
+  const share = (current + Numbers.one) / total;
 
   return (
     <View style={styles.root}>
@@ -52,14 +52,14 @@ export const AnalysingStep = ({ photos }: AnalysingStepProps): React.JSX.Element
         </SizedText>
       </View>
       <SizedText accessibilityLiveRegion="polite" size={fontSizes.caption} muted>
-        {t.fridge.analysingProgress.replace('{i}', String(current + ValueConstants.one)).replace('{n}', String(total))}
+        {t.fridge.analysingProgress.replace('{i}', String(current + Numbers.one)).replace('{n}', String(total))}
       </SizedText>
       <View style={[styles.track, { backgroundColor: colors.skeleton }]}>
         <LinearGradient
           colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-          start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-          end={{ x: ValueConstants.one, y: ValueConstants.zero }}
-          style={[styles.fill, { width: `${share * ValueConstants.percent}%` }]}
+          start={{ x: Numbers.zero, y: Numbers.zero }}
+          end={{ x: Numbers.one, y: Numbers.zero }}
+          style={[styles.fill, { width: `${share * Numbers.hundred}%` }]}
         />
       </View>
     </View>
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   tile: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     maxWidth: fridgeSizes.analysingTile,
     aspectRatio: aspectRatios.pagePortrait,
     borderRadius: radii.lg,

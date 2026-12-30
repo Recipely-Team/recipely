@@ -2,10 +2,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
 import type { NotificationsStore } from '@application/notifications/notifications-store-contract';
-import { ValueConstants } from '@core/constants';
-import type { Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
-import { ok } from '@core/result/result-helpers';
+import { type Failure, Numbers, ok, type Result } from 'shared-kernel';
 import type { Page } from '@domain/common/page';
 import type { NotificationEntity } from '@domain/notifications/notification-entity';
 import { PagedListLoader } from '@application/store/paging/paged-list-loader';
@@ -17,7 +14,7 @@ import type { CountUnreadNotificationsUseCase } from '@application/notifications
 import { NotificationInbox } from '@domain/notifications/notification-inbox';
 
 /** The page the banner source reads. */
-const FIRST_PAGE = ValueConstants.one;
+const FIRST_PAGE = Numbers.one;
 
 interface NotificationsStoreDeps {
   listNotifications: ListNotificationsUseCase;
@@ -89,7 +86,7 @@ export const configureNotificationsStore = (
 
     return {
       state: { status: StoreStatus.Idle },
-      unreadCount: ValueConstants.zero,
+      unreadCount: Numbers.zero,
       load: () => feed.load(fetchPage),
       loadMore: () => feed.loadMore(),
       refreshUnread: async () => {
@@ -98,7 +95,7 @@ export const configureNotificationsStore = (
         if (!result.ok || !isCurrent()) return;
         const previous = get().unreadCount;
         set({ unreadCount: result.value });
-        if (result.value === ValueConstants.zero) deps.onFirstPage?.([]);
+        if (result.value === Numbers.zero) deps.onFirstPage?.([]);
         if (result.value === previous) return;
         if (get().state.status === StoreStatus.Loaded) await reread();
         else if (result.value > previous) await fetchPage(FIRST_PAGE);
@@ -129,7 +126,7 @@ export const configureNotificationsStore = (
         feed.reset();
         badge.invalidate();
         session.invalidate();
-        set({ unreadCount: ValueConstants.zero });
+        set({ unreadCount: Numbers.zero });
       },
     };
   });

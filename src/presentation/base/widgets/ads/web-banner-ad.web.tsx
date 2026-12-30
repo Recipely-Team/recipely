@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, type ViewInstance } from 'react-native';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { UnknownFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';
@@ -55,7 +55,7 @@ export const WebBannerAd = ({ slotId, accessibilityLabel }: WebBannerAdProps): R
 
   useEffect(() => {
     const node = hostRef.current;
-    if (node === null || !(node instanceof HTMLElement) || slotId === CharConstants.empty) return;
+    if (node === null || !(node instanceof HTMLElement) || slotId === Chars.empty) return;
 
     void mountAdsenseUnit(node, slotId).catch((error: Error) => {
       if (wasReported) return;
@@ -76,7 +76,7 @@ export const WebBannerAd = ({ slotId, accessibilityLabel }: WebBannerAdProps): R
     };
   }, [slotId]);
 
-  if (slotId === CharConstants.empty) return null;
+  if (slotId === Chars.empty) return null;
 
   return (
     <View

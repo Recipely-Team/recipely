@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import type { PagedList } from '@application/store/paging/paged-list';
 import type { DmRuleEntity } from '@domain/instagram/dm/dm-rule-entity';
 import type { AutomationsViewKindType } from '@presentation/app/automations/model/automations-view-kind';

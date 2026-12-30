@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, collectionSizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
@@ -32,10 +32,10 @@ export const SaveToRow = ({ name, detail, leading, isChecked, disabled = false, 
     >
       {leading}
       <View style={styles.text}>
-        <SizedText size={fontSizes.body} weight={fontWeights.semibold} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.body} weight={fontWeights.semibold} numberOfLines={Numbers.one}>
           {name}
         </SizedText>
-        <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={Numbers.one}>
           {detail}
         </SizedText>
       </View>
@@ -55,7 +55,7 @@ export const SaveToRow = ({ name, detail, leading, isChecked, disabled = false, 
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: collectionSizes.rowMinHeight, paddingVertical: spacing.xs2 },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero },
+  text: { flex: Numbers.one, minWidth: Numbers.zero },
   check: {
     width: collectionSizes.check,
     height: collectionSizes.check,

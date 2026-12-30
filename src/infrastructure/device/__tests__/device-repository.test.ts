@@ -1,7 +1,6 @@
 import { DevicePlatform } from '@domain/notifications/device-platform';
+import { fail, ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { DeviceRepository } from '@infrastructure/device/device-repository';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { FixedDeviceIdentity } from '@infrastructure/device/__fixtures__/fixed-device-identity';

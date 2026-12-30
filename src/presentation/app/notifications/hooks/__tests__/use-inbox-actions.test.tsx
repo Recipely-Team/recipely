@@ -2,8 +2,8 @@
 jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jest.fn() }));
 
 import { act } from 'react-test-renderer';
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import type { ApplicationStores } from '@application/di/application-stores';
 import type { NotificationsStore } from '@application/notifications/notifications-store-contract';
 import { createStore } from 'zustand/vanilla';

@@ -1,6 +1,5 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import { CancelledFailure, UnknownFailure, type Failure } from '@core/failure';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { CancelledFailure, UnknownFailure } from '@core/failure';
 import type { SubscriptionStoreInterface } from '@domain/subscriptions/subscription-store-interface';
 import type { SubscriptionProduct } from '@domain/subscriptions/subscription-product';
 import type { SubscriptionPurchase } from '@domain/subscriptions/subscription-purchase';

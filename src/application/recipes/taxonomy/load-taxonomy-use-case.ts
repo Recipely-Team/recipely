@@ -1,6 +1,4 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
 import type { TaxonomyRepositoryInterface } from '@domain/recipes/taxonomy/taxonomy-repository-interface';
 import type { TaxonomyCatalog } from '@application/recipes/taxonomy/taxonomy-catalog';
 

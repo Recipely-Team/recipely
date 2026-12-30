@@ -18,7 +18,7 @@
 import type { AuthStore } from "@application/auth/auth-store-contract";
 import type { FavoritesStore } from "@application/favorites/favorites-store-contract";
 import type { SavedRecipesStore } from "@application/recipes/saved/saved-recipes-store-contract";
-import { UnknownFailure } from "@core/failure";
+import { UnknownFailure } from '@core/failure';
 import { AuthSessionEntity } from "@domain/auth/auth-session-entity";
 import { UserEntity } from "@domain/auth/user-entity";
 import { Email } from "@domain/common/email";

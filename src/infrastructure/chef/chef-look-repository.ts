@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import { ok } from '@core/result/result-helpers';
-import type { Failure } from '@core/failure';
+import { type Failure, ok, type Result } from 'shared-kernel';
 import type { ChefLook } from '@domain/chef/chef-look';
 import type { ChefLookRepositoryInterface } from '@domain/chef/chef-look-repository-interface';
 import type { ChefWardrobeState } from '@domain/chef/chef-wardrobe-state';

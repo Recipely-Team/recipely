@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { controlSizes, radii } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface CookProgressBarProps {
   /** Zero-based step on screen. */
@@ -12,7 +12,7 @@ export interface CookProgressBarProps {
 /** How far through the recipe the cook is: the step on screen counts as reached. */
 export const CookProgressBar = ({ index, total }: CookProgressBarProps): React.JSX.Element => {
   const colors = useTheme().colors;
-  const reached = total > ValueConstants.zero ? (index + ValueConstants.one) / total : ValueConstants.zero;
+  const reached = total > Numbers.zero ? (index + Numbers.one) / total : Numbers.zero;
 
   return (
     <View
@@ -21,7 +21,7 @@ export const CookProgressBar = ({ index, total }: CookProgressBarProps): React.J
       style={[styles.track, { backgroundColor: colors.cardBorder }]}
     >
       <View style={[styles.fill, { flex: reached, backgroundColor: colors.primary }]} />
-      <View style={{ flex: ValueConstants.one - reached }} />
+      <View style={{ flex: Numbers.one - reached }} />
     </View>
   );
 };

@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { DmSend } from '@domain/instagram/activity/dm-send';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -16,7 +16,7 @@ export interface SendRowProps {
   send: DmSend;
 }
 
-const AT = CharConstants.at;
+const AT = Chars.at;
 
 /** One matched comment (spec §4): initials, @handle and when, the comment quoted, and how its reply went. */
 const SendRowComponent = ({ send }: SendRowProps): React.JSX.Element => {
@@ -25,7 +25,7 @@ const SendRowComponent = ({ send }: SendRowProps): React.JSX.Element => {
   const look = sendLookFor(t, send);
   const surface = useSeveritySurfaces()[look.severity];
   const name = send.commenterUsername === null ? t.instagram.someone : `${AT}${send.commenterUsername}`;
-  const initial = (send.commenterUsername ?? t.instagram.someone).charAt(ValueConstants.zero).toUpperCase();
+  const initial = (send.commenterUsername ?? t.instagram.someone).charAt(Numbers.zero).toUpperCase();
   return (
     <View role="status" style={[styles.row, { borderBottomColor: colors.border }]}>
       <View style={[styles.avatar, { backgroundColor: colors.chipBackground }]}>
@@ -35,7 +35,7 @@ const SendRowComponent = ({ send }: SendRowProps): React.JSX.Element => {
       </View>
       <View style={styles.text}>
         <View style={styles.head}>
-          <SizedText size={fontSizes.medium} weight={fontWeights.bold} numberOfLines={ValueConstants.one} style={styles.name}>
+          <SizedText size={fontSizes.medium} weight={fontWeights.bold} numberOfLines={Numbers.one} style={styles.name}>
             {name}
           </SizedText>
           <SizedText size={fontSizes.small} color={colors.textSubtle}>
@@ -43,8 +43,8 @@ const SendRowComponent = ({ send }: SendRowProps): React.JSX.Element => {
           </SizedText>
         </View>
         {send.commentText === null ? null : (
-          <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
-            {`${CharConstants.openCurlyQuote}${send.commentText}${CharConstants.closeCurlyQuote}`}
+          <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={Numbers.one}>
+            {`${Chars.openCurlyQuote}${send.commentText}${Chars.closeCurlyQuote}`}
           </SizedText>
         )}
         <View style={[styles.pill, { backgroundColor: surface.bg, borderColor: surface.border }]}>
@@ -54,7 +54,7 @@ const SendRowComponent = ({ send }: SendRowProps): React.JSX.Element => {
           </SizedText>
           {send.publicReplied ? (
             <SizedText size={fontSizes.small} color={surface.text}>
-              {`${CharConstants.middotSpaced}${t.instagram.publicReplied}`}
+              {`${Chars.middotSpaced}${t.instagram.publicReplied}`}
             </SizedText>
           ) : null}
         </View>
@@ -66,9 +66,9 @@ const SendRowComponent = ({ send }: SendRowProps): React.JSX.Element => {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.md, minHeight: AutomationMetrics.activityRow, paddingVertical: spacing.sm, borderBottomWidth: borderWidths.hairline },
   avatar: { width: AutomationMetrics.activityAvatar, height: AutomationMetrics.activityAvatar, borderRadius: radii.round, alignItems: 'center', justifyContent: 'center' },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  text: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
   head: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
-  name: { flexShrink: ValueConstants.one },
+  name: { flexShrink: Numbers.one },
   pill: {
     alignSelf: 'flex-start',
     flexDirection: 'row',

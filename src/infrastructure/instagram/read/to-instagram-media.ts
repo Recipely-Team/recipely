@@ -1,8 +1,6 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Mapper, Numbers, ok } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { ValueConstants } from '@core/constants';
 import { InstagramMediaType } from '@domain/instagram/instagram-media-type';
 import type { InstagramMedia } from '@domain/instagram/instagram-media';
 import type { InstagramMediaDto } from '@infrastructure/instagram/dtos/instagram-media-dto';
@@ -15,11 +13,11 @@ import { readOneOf } from '@infrastructure/instagram/read/read-one-of';
  * at) is refused.
  */
 export const toInstagramMedia: Mapper<InstagramMediaDto, InstagramMedia, ValidationFailure> = (dto) => {
-  if (dto.id.trim().length === ValueConstants.zero) {
+  if (dto.id.trim().length === Numbers.zero) {
     return fail(new ValidationFailure(DiagnosticMessage.instagram.sourceInvalid('media id', dto.id), 'id'));
   }
   const mediaType = readOneOf(InstagramMediaType, dto.mediaType, 'mediaType');
-  const thumbnailUrl = dto.thumbnailUrl !== null && dto.thumbnailUrl.trim().length > ValueConstants.zero ? dto.thumbnailUrl : null;
+  const thumbnailUrl = dto.thumbnailUrl !== null && dto.thumbnailUrl.trim().length > Numbers.zero ? dto.thumbnailUrl : null;
   return ok({
     id: dto.id,
     mediaType: mediaType.ok ? mediaType.value : InstagramMediaType.Image,

@@ -1,6 +1,4 @@
-import { fail } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import { fail, type Failure, type Result } from 'shared-kernel';
 import type { RefinedRecipe } from '@domain/recipes/refine/refined-recipe';
 import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repository-interface';
 import { RefineInstruction } from '@domain/recipes/refine/refine-instruction';

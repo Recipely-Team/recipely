@@ -15,7 +15,7 @@ import { useTranslations } from '@presentation/i18n';
 import { useImportRecipe } from '@presentation/app/import-recipe/hooks/use-import-recipe';
 import { ImportPasteView } from '@presentation/app/import-recipe/body/import-paste-view';
 import { ImportQueueView } from '@presentation/app/import-recipe/body/import-queue-view';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface LinkImportFlowProps {
   /** The shared link to queue straight away; undefined asks for one. */
@@ -95,6 +95,6 @@ export const LinkImportFlow = ({ importUrl }: LinkImportFlowProps): React.JSX.El
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

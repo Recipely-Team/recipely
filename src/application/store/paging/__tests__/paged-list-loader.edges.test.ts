@@ -1,8 +1,7 @@
 import { PagedListLoader } from '@application/store/paging/paged-list-loader';
 import type { PagedList } from '@application/store/paging/paged-list';
-import { NetworkFailure, type Failure } from '@core/failure';
-import type { Result } from '@core/result/result';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { NetworkFailure } from '@core/failure';
 import type { Page } from '@domain/common/page';
 
 interface Row {

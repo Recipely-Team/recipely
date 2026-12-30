@@ -5,7 +5,7 @@
  */
 import { act, type ReactTestInstance } from 'react-test-renderer';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { fakeCollectionRepository } from '@application/__fixtures__/fake-collection-repository';
 import { configureCollectionsStore } from '@application/collections/list/collections-store';

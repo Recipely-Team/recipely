@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { Page } from '@domain/common/page';
 import type { CookedPhotoEntity } from '@domain/cooked-photos/cooked-photo-entity';
 import type { CookedPhotoRepositoryInterface } from '@domain/cooked-photos/cooked-photo-repository-interface';

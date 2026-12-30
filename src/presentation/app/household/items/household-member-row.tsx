@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { HouseholdMember } from '@domain/households/household-member';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { avatarSizes, borderWidths, controlSizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
@@ -30,9 +30,9 @@ export const HouseholdMemberRow = ({ person, isViewer, isStarter, isFirst, onRem
         <SizedText size={fontSizes.body} weight={fontWeights.semibold}>
           {person.displayName}
         </SizedText>
-        {about.length === ValueConstants.zero ? null : (
+        {about.length === Numbers.zero ? null : (
           <SizedText size={fontSizes.caption} color={colors.textMuted}>
-            {about.join(CharConstants.middotSpaced)}
+            {about.join(Chars.middotSpaced)}
           </SizedText>
         )}
       </View>
@@ -45,5 +45,5 @@ export const HouseholdMemberRow = ({ person, isViewer, isStarter, isFirst, onRem
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: controlSizes.touchTarget, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero },
+  text: { flex: Numbers.one, minWidth: Numbers.zero },
 });

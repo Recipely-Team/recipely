@@ -1,4 +1,4 @@
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import { withHttpVerbs } from '@infrastructure/network/http/__fixtures__/with-http-verbs';
 import type { RecordedRequest } from '@infrastructure/network/http/__fixtures__/recorded-request';

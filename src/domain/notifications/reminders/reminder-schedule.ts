@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { ReminderSlot } from '@domain/notifications/reminders/reminder-slot';
 
 /** Days of absence that earn a reminder; the gaps widen so a lapsed user is not nagged. */
@@ -30,7 +30,7 @@ export const reminderSchedule = (nowMs: number): ReminderSlot[] =>
   REMINDER_DAYS.map((day) => {
     const at = new Date(nowMs);
     at.setDate(at.getDate() + day);
-    at.setHours(REMINDER_HOUR, REMINDER_MINUTE, ValueConstants.zero, ValueConstants.zero);
+    at.setHours(REMINDER_HOUR, REMINDER_MINUTE, Numbers.zero, Numbers.zero);
     return { fireAtMs: at.getTime(), day };
   });
 

@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { aspectRatios, borderWidths, controlSizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
@@ -34,11 +34,11 @@ const CollectionRecipeTileComponent = ({ recipe, onOpen, onToggleSave }: Collect
         <View style={[styles.photo, { backgroundColor: colors.skeleton, borderColor: colors.cardBorder }]}>
           <RecipeImage uri={recipe.image} focus={recipe.imageFocus} style={styles.image} accessibilityLabel={null} placeholderCompact />
         </View>
-        <SizedText size={fontSizes.medium} weight={fontWeights.bold} numberOfLines={ValueConstants.two}>
+        <SizedText size={fontSizes.medium} weight={fontWeights.bold} numberOfLines={Numbers.two}>
           {recipe.name}
         </SizedText>
         {recipe.totalTimeMinutes === null ? null : (
-          <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={Numbers.one}>
             {t.recipes.heroTotalMin.replace('{n}', String(recipe.totalTimeMinutes))}
           </SizedText>
         )}
@@ -60,7 +60,7 @@ const CollectionRecipeTileComponent = ({ recipe, onOpen, onToggleSave }: Collect
 export const CollectionRecipeTile = memo(CollectionRecipeTileComponent);
 
 const styles = StyleSheet.create({
-  cell: { flex: ValueConstants.one, padding: spacing.sm },
+  cell: { flex: Numbers.one, padding: spacing.sm },
   tile: { gap: spacing.xs },
   photo: { aspectRatio: aspectRatios.cardCoverTall, borderRadius: radii.lg, borderWidth: borderWidths.hairline, overflow: 'hidden' },
   image: { width: '100%', height: '100%' },

@@ -1,6 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isObject, isString } from '@core/guards/type-guards';
-import { BaseValueObject } from '@core/value-object/base-value-object';
+import { Chars, isRecord, isString, Numbers, ValueObject } from 'shared-kernel';
 import { ContentKind, type ContentKindType } from '@domain/recipes/contents/content-kind';
 import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
 import { AVOIDABLE_KINDS, type AvoidableKindType } from '@domain/diet/avoidable-kinds';
@@ -32,7 +30,7 @@ const DIETS = Object.values(Diet);
  *   the best answer `check` gives is "nothing found".
  * - **A swap is offered only when it holds nothing this person avoids**, their other choices included.
  */
-export class DietProfile extends BaseValueObject<DietChoices> {
+export class DietProfile extends ValueObject<DietChoices> {
   static readonly empty = new DietProfile({ diet: Diet.None, avoids: [] });
 
   private constructor(choices: DietChoices) {
@@ -41,7 +39,7 @@ export class DietProfile extends BaseValueObject<DietChoices> {
 
   /** Reads back what `value` stored; anything unknown is dropped rather than refused. */
   static restore(stored: unknown): DietProfile {
-    if (!isObject(stored)) return DietProfile.empty;
+    if (!isRecord(stored)) return DietProfile.empty;
     const avoids = Array.isArray(stored['avoids']) ? stored['avoids'].filter(isString) : [];
     return new DietProfile({
       diet: DIETS.find((diet) => diet === stored['diet']) ?? Diet.None,
@@ -50,42 +48,42 @@ export class DietProfile extends BaseValueObject<DietChoices> {
   }
 
   get diet(): DietType {
-    return this._value.diet;
+    return this.value.diet;
   }
 
   get avoids(): readonly AvoidableKindType[] {
-    return this._value.avoids;
+    return this.value.avoids;
   }
 
   isEmpty(): boolean {
-    return this.leftOut().size === ValueConstants.zero;
+    return this.leftOut().size === Numbers.zero;
   }
 
   withDiet(diet: DietType): DietProfile {
-    return new DietProfile({ ...this._value, diet });
+    return new DietProfile({ ...this.value, diet });
   }
 
   withAvoided(kind: AvoidableKindType, isAvoided: boolean): DietProfile {
     return new DietProfile({
-      ...this._value,
-      avoids: AVOIDABLE_KINDS.filter((each) => (each === kind ? isAvoided : this._value.avoids.includes(each))),
+      ...this.value,
+      avoids: AVOIDABLE_KINDS.filter((each) => (each === kind ? isAvoided : this.value.avoids.includes(each))),
     });
   }
 
   /** Everything this person leaves out: by diet and one by one. */
   leftOut(): ReadonlySet<ContentKindType> {
-    return new Set<ContentKindType>([...LEFT_OUT_BY_DIET[this._value.diet], ...this._value.avoids]);
+    return new Set<ContentKindType>([...LEFT_OUT_BY_DIET[this.value.diet], ...this.value.avoids]);
   }
 
   /** Reads a recipe's contents against this diet; `null` contents were never read by the server. */
   check(contents: readonly IngredientContent[] | null): DietCheck {
     const avoided = this.leftOut();
-    if (avoided.size === ValueConstants.zero) return { status: DietCheckStatus.NotAsked };
+    if (avoided.size === Numbers.zero) return { status: DietCheckStatus.NotAsked };
     if (contents === null) return { status: DietCheckStatus.Unread };
     const byLine = new Map<number, DietFinding>();
     for (const { line, food, kinds } of contents) {
       const hit = kinds.filter((kind) => avoided.has(kind));
-      if (hit.length === ValueConstants.zero) continue;
+      if (hit.length === Numbers.zero) continue;
       const before = byLine.get(line);
       byLine.set(line, {
         line,
@@ -94,14 +92,14 @@ export class DietProfile extends BaseValueObject<DietChoices> {
       });
     }
     const findings = [...byLine.values()].sort((a, b) => a.line - b.line);
-    if (findings.length === ValueConstants.zero) return { status: DietCheckStatus.NothingFound };
+    if (findings.length === Numbers.zero) return { status: DietCheckStatus.NothingFound };
     return { status: DietCheckStatus.Found, kinds: [...new Set(findings.flatMap(({ kinds }) => kinds))], findings };
   }
 
   /** The request with this diet behind it, for the AI only: the person never sees this sentence. */
   addTo(prompt: string): string {
     if (this.isEmpty()) return prompt;
-    const diet = this._value.diet === Diet.None ? CharConstants.empty : `The recipe must be ${this._value.diet}. `;
+    const diet = this.value.diet === Diet.None ? Chars.empty : `The recipe must be ${this.value.diet}. `;
     return `${prompt}\n\n${diet}Do not use any ingredient that contains: ${this.named()}.`;
   }
 
@@ -111,6 +109,6 @@ export class DietProfile extends BaseValueObject<DietChoices> {
   }
 
   private named(): string {
-    return [...this.leftOut()].join(CharConstants.commaSpace);
+    return [...this.leftOut()].join(Chars.commaSpace);
   }
 }

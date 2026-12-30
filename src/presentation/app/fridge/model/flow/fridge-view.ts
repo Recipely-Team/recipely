@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import type { FridgeIdea } from '@domain/fridge/ideas/fridge-idea';
 import type { FridgeStep } from '@presentation/app/fridge/model/flow/fridge-step';
 import type { IdeasLoadType } from '@presentation/app/fridge/model/ideas/ideas-load';

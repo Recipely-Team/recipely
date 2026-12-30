@@ -1,6 +1,4 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import { fail, type Failure, Numbers, ok, type Result } from 'shared-kernel';
 import { type RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { RecipeDetail } from '@domain/recipes/recipe-detail';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
@@ -12,7 +10,6 @@ import type { DraftRecipeSnapshot } from '@domain/drafts/draft-recipe-snapshot';
 import type { RefinedRecipe } from '@domain/recipes/refine/refined-recipe';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import { toRecipeListQuery } from '@infrastructure/recipes/to-recipe-list-query';
-import { ValueConstants } from '@core/constants';
 import type { RecipeCopyStore } from '@infrastructure/recipes/offline/recipe-copy-store';
 import { isUnreachableFailure } from '@infrastructure/network/errors/is-unreachable-failure';
 import { NotFoundFailure } from '@core/failure';
@@ -78,7 +75,7 @@ export class RecipeRepository implements RecipeRepositoryInterface {
   async listActiveRecipes(filters?: RecipeFilters): Promise<Result<Page<RecipeSummaryEntity>, Failure>> {
     const params = toRecipeListQuery(filters);
     const fetch = () => this.http.get<PageDto<RecipeListItemDto>>(ApiRoutes.recipes.root, { params });
-    const isFirstPage = (filters?.page ?? ValueConstants.one) === ValueConstants.one;
+    const isFirstPage = (filters?.page ?? Numbers.one) === Numbers.one;
     // Unreachable, not refusing: open on the recipes shown last time rather than an error.
     const result = await (this.feedCache?.readThrough(JSON.stringify(params), isFirstPage, fetch) ?? fetch());
     return result.ok ? toRecipePage(result.value) : result;

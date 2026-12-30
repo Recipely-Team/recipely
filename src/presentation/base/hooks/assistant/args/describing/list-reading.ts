@@ -1,7 +1,7 @@
 import { numberedLines } from '@presentation/base/hooks/assistant/args/describing/numbered-lines';
 import { ListState } from '@presentation/base/hooks/assistant/args/describing/list-state';
 import type { ListStateType } from '@presentation/base/hooks/assistant/args/describing/list-state';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * A list screen as the assistant reads it out loud.
@@ -12,6 +12,6 @@ import { ValueConstants } from '@core/constants';
  * and on notifications rather than three ways.
  */
 export const listReading = (label: string, rows: readonly string[], state: ListStateType): string =>
-  rows.length === ValueConstants.zero && state !== ListState.Ready
+  rows.length === Numbers.zero && state !== ListState.Ready
     ? `${label}: ${state}`
     : `${label}: ${numberedLines(rows)}`;

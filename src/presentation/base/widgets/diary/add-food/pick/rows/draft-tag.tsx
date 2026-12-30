@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, diarySizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface DraftTagProps {
   label: string;
@@ -13,7 +13,7 @@ export const DraftTag = ({ label }: DraftTagProps): React.JSX.Element => {
   const colors = useTheme().colors;
   return (
     <View style={[styles.tag, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <SizedText size={fontSizes.small} weight={fontWeights.bold} muted numberOfLines={ValueConstants.one}>
+      <SizedText size={fontSizes.small} weight={fontWeights.bold} muted numberOfLines={Numbers.one}>
         {label}
       </SizedText>
     </View>

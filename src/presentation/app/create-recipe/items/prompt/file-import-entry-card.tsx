@@ -10,7 +10,7 @@ import { provenanceSealMetrics } from '@presentation/base/widgets/badges/provena
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, controlSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface FileImportEntryCardProps {
   onPress: () => void;
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   body: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     gap: spacing.xxs,
   },
   title: {

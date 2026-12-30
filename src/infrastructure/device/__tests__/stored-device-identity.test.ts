@@ -1,26 +1,24 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import { UnknownFailure, type Failure } from '@core/failure';
+import { fail, type Failure, ok, type Result, type SecureStore } from 'shared-kernel';
+import { UnknownFailure } from '@core/failure';
 import { DevicePlatform } from '@domain/notifications/device-platform';
-import type { SecureKeyValueStoreInterface } from '@domain/storage/secure-key-value-store-interface';
 import { StoredDeviceIdentity } from '@infrastructure/device/stored-device-identity';
 import { DEVICE_ID_STORAGE_KEY } from '@infrastructure/constants/storage';
 
 /** An in-memory key-value store; the application fixture is out of this layer's reach. */
-class MemoryStore implements SecureKeyValueStoreInterface {
-  readonly isSecretStore = true as const;
+class MemoryStore implements SecureStore {
+  readonly isSecure = true as const;
   private readonly entries = new Map<string, string>();
 
-  getItem(key: string): Promise<Result<string | null, Failure>> {
+  read(key: string): Promise<Result<string | null, Failure>> {
     return Promise.resolve(ok(this.entries.get(key) ?? null));
   }
 
-  setItem(key: string, value: string): Promise<Result<void, Failure>> {
+  write(key: string, value: string): Promise<Result<void, Failure>> {
     this.entries.set(key, value);
     return Promise.resolve(ok(undefined));
   }
 
-  removeItem(key: string): Promise<Result<void, Failure>> {
+  remove(key: string): Promise<Result<void, Failure>> {
     this.entries.delete(key);
     return Promise.resolve(ok(undefined));
   }
@@ -90,12 +88,12 @@ describe('StoredDeviceIdentity', () => {
     const store = new MemoryStore();
     let writes = 0;
     const flaky = {
-      isSecretStore: true as const,
-      getItem: (key: string) => store.getItem(key),
-      removeItem: (key: string) => store.removeItem(key),
-      setItem: (key: string, value: string): Promise<Result<void, Failure>> => {
+      isSecure: true as const,
+      read: (key: string) => store.read(key),
+      remove: (key: string) => store.remove(key),
+      write: (key: string, value: string): Promise<Result<void, Failure>> => {
         writes += 1;
-        return writes === 1 ? Promise.resolve(fail(new UnknownFailure('disk full'))) : store.setItem(key, value);
+        return writes === 1 ? Promise.resolve(fail(new UnknownFailure('disk full'))) : store.write(key, value);
       },
     };
     const identity = new StoredDeviceIdentity(flaky, makeIdGenerator(), DevicePlatform.Ios, null);
@@ -107,10 +105,10 @@ describe('StoredDeviceIdentity', () => {
   it('answers the read failure and mints nothing when the store cannot be read', async () => {
     const generate = makeIdGenerator();
     const broken = {
-      isSecretStore: true as const,
-      getItem: (): Promise<Result<string | null, Failure>> => Promise.resolve(fail(new UnknownFailure('keychain locked'))),
-      setItem: (): Promise<Result<void, Failure>> => Promise.resolve(ok(undefined)),
-      removeItem: (): Promise<Result<void, Failure>> => Promise.resolve(ok(undefined)),
+      isSecure: true as const,
+      read: (): Promise<Result<string | null, Failure>> => Promise.resolve(fail(new UnknownFailure('keychain locked'))),
+      write: (): Promise<Result<void, Failure>> => Promise.resolve(ok(undefined)),
+      remove: (): Promise<Result<void, Failure>> => Promise.resolve(ok(undefined)),
     };
 
     const result = await new StoredDeviceIdentity(broken, generate, DevicePlatform.Ios, null).current();

@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { FoodUnit } from '@domain/diary/foods/units/food-unit';
 import { isBaseUnitKey } from '@domain/diary/foods/units/is-base-unit-key';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -27,10 +27,10 @@ export const UnitChips = ({ units, baseUnit, selected, onSelect }: UnitChipsProp
   const locale = useLocale();
   const { hasTopNavigation } = useLayout();
   const label = (unit: FoodUnit): string => {
-    if (isBaseUnitKey(unit.key) || baseUnit === null) return unitWord(t, unit.key, ValueConstants.zero);
-    const inBase = formatFoodPortion(t, { key: baseUnit, amount: ValueConstants.one }, unit.amount, baseUnit, locale);
+    if (isBaseUnitKey(unit.key) || baseUnit === null) return unitWord(t, unit.key, Numbers.zero);
+    const inBase = formatFoodPortion(t, { key: baseUnit, amount: Numbers.one }, unit.amount, baseUnit, locale);
     // A unit the app has no word for yet is offered as its amount: "300 ml".
-    return hasUnitWord(t, unit.key) ? t.diary.unitChip.replace('{u}', unitWord(t, unit.key, ValueConstants.one)).replace('{a}', inBase) : inBase;
+    return hasUnitWord(t, unit.key) ? t.diary.unitChip.replace('{u}', unitWord(t, unit.key, Numbers.one)).replace('{a}', inBase) : inBase;
   };
   return (
     <View style={styles.row} accessibilityRole="radiogroup">

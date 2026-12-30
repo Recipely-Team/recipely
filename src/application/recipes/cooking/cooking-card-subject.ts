@@ -3,13 +3,13 @@ import type { TimerEntry } from '@application/timers/timer-entry';
 import type { CookingCard } from '@domain/cooking/cooking-card';
 import type { CookingCardTimer } from '@domain/cooking/cooking-card-timer';
 import { CookingCardTimerStatus } from '@domain/cooking/cooking-card-timer-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** What the card is about; the words, the colours and the link are the presentation's. */
 type CookingCardSubject = Pick<CookingCard, 'recipeId' | 'recipeName' | 'steps' | 'stepIndex' | 'timer' | 'timerEnds'>;
 
 const timerOf = (entry: TimerEntry, ringing: ReadonlySet<string>): CookingCardTimer => {
-  if (ringing.has(entry.id)) return { status: CookingCardTimerStatus.Up, ms: ValueConstants.zero };
+  if (ringing.has(entry.id)) return { status: CookingCardTimerStatus.Up, ms: Numbers.zero };
   return entry.isPaused
     ? { status: CookingCardTimerStatus.Paused, ms: entry.remainingMsOnPause }
     : { status: CookingCardTimerStatus.Running, ms: entry.endTimeMs };
@@ -17,7 +17,7 @@ const timerOf = (entry: TimerEntry, ringing: ReadonlySet<string>): CookingCardTi
 
 /** Running timers by the moment they end, paused ones after them. */
 const firstOf = (timers: readonly TimerEntry[]): TimerEntry | undefined =>
-  [...timers].sort((a, b) => Number(a.isPaused) - Number(b.isPaused) || a.endTimeMs - b.endTimeMs)[ValueConstants.zero];
+  [...timers].sort((a, b) => Number(a.isPaused) - Number(b.isPaused) || a.endTimeMs - b.endTimeMs)[Numbers.zero];
 
 /**
  * Which recipe the one lock-screen card shows, or null for no card.
@@ -44,7 +44,7 @@ export const cookingCardSubject = (
     recipeId: first.recipeId,
     recipeName: first.recipeName,
     steps: [],
-    stepIndex: ValueConstants.zero,
+    stepIndex: Numbers.zero,
     timer: timerOf(first, ringing),
     timerEnds,
   };

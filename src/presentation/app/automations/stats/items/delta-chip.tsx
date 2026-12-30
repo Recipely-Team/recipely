@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { periodDelta } from '@domain/instagram/stats/period-delta';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useSeveritySurfaces } from '@presentation/base/theme/colors/surfaces/use-severity-surfaces';
@@ -28,8 +28,8 @@ export const DeltaChip = ({ current, previous, days }: DeltaChipProps): React.JS
   const delta = periodDelta(current, previous);
   if (delta === null) return null;
   const copy = t.creatorStats;
-  const isUp = delta > ValueConstants.zero;
-  const isDown = delta < ValueConstants.zero;
+  const isUp = delta > Numbers.zero;
+  const isDown = delta < Numbers.zero;
   const surface = isUp ? surfaces.success : isDown ? surfaces.danger : null;
   const percent = `${Math.abs(delta)}%`;
   const spoken = isUp ? copy.deltaUp.replace('{x}', String(Math.abs(delta))) : isDown ? copy.deltaDown.replace('{x}', String(Math.abs(delta))) : copy.deltaNone;

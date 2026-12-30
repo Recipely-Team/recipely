@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { DeltaChip } from '@presentation/app/automations/stats/items/delta-chip';
@@ -37,7 +37,7 @@ export const FunnelCell = ({ label, value, caption, current, previous, days, wid
 };
 
 const styles = StyleSheet.create({
-  cell: { flex: ValueConstants.one, padding: spacing.lg, gap: spacing.xs },
+  cell: { flex: Numbers.one, padding: spacing.lg, gap: spacing.xs },
   label: { minHeight: StatsMetrics.funnelLabelMinHeight, letterSpacing: letterSpacings.wide },
   value: { fontVariant: ['tabular-nums'] },
 });

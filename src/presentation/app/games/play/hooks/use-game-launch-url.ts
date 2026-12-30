@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
-import { ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useIsSignedIn } from '@presentation/base/hooks/auth/use-is-signed-in';
 
@@ -23,7 +23,7 @@ export const useGameLaunchUrl = (gameId: string | null, baseUrl: string | null):
         ...(launch.token !== null ? [`t=${encodeURIComponent(launch.token)}`] : []),
         ...(launch.guestId !== null ? [`g=${encodeURIComponent(launch.guestId)}`] : []),
       ];
-      setUrl(parts.length > ValueConstants.zero ? `${baseUrl}/#${parts.join('&')}` : baseUrl);
+      setUrl(parts.length > Numbers.zero ? `${baseUrl}/#${parts.join(Chars.ampersand)}` : baseUrl);
     });
     return () => {
       isCurrent = false;

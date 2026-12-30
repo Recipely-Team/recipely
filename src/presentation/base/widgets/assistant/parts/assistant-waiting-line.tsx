@@ -7,7 +7,7 @@ import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-redu
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { durations, fontWeights, opacities, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** The states where the user is waiting on something they cannot see. */
 const WAITING: readonly AssistantStatusType[] = [
@@ -15,7 +15,7 @@ const WAITING: readonly AssistantStatusType[] = [
   AssistantStatus.Thinking,
   AssistantStatus.Working,
 ];
-const DOTS = [ValueConstants.zero, ValueConstants.one, ValueConstants.two];
+const DOTS = [Numbers.zero, Numbers.one, Numbers.two];
 const DOT_STAGGER_MS = 160;
 /** Each dot's pulse: how long its peak lasts (share of a cycle) and how dim it rests. */
 const DOT_PULSE = { peakSpan: 0.3, restOpacity: 0.6 } as const;
@@ -51,7 +51,7 @@ export const AssistantWaitingLine = ({
   const t = useTranslations();
   const { colors } = useTheme();
   const shouldReduceMotion = useReduceMotion();
-  const [pulse] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [pulse] = useState(() => new Animated.Value(Numbers.zero));
   // Muted outranks the other states.
   const isMutedLive = isMuted && status !== AssistantStatus.Idle;
   const isWaiting = WAITING.includes(status) || isMutedLive;
@@ -60,7 +60,7 @@ export const AssistantWaitingLine = ({
     if (shouldReduceMotion || !isWaiting) return;
     const loop = Animated.loop(
       Animated.timing(pulse, {
-        toValue: ValueConstants.one,
+        toValue: Numbers.one,
         duration: durations.pulse,
         easing: Easing.linear,
         useNativeDriver: true,
@@ -90,19 +90,19 @@ export const AssistantWaitingLine = ({
                 opacity: shouldReduceMotion
                   ? opacities.inactive
                   : pulse.interpolate({
-                      inputRange: [ValueConstants.zero, ValueConstants.one],
-                      outputRange: [ValueConstants.zero, ValueConstants.one],
+                      inputRange: [Numbers.zero, Numbers.one],
+                      outputRange: [Numbers.zero, Numbers.one],
                     }),
                 transform: [
                   {
                     scale: pulse.interpolate({
                       inputRange: [
-                        ValueConstants.zero,
+                        Numbers.zero,
                         (index * DOT_STAGGER_MS) / durations.pulse,
                         (index * DOT_STAGGER_MS) / durations.pulse + DOT_PULSE.peakSpan,
-                        ValueConstants.one,
+                        Numbers.one,
                       ],
-                      outputRange: [DOT_PULSE.restOpacity, DOT_PULSE.restOpacity, ValueConstants.one, DOT_PULSE.restOpacity],
+                      outputRange: [DOT_PULSE.restOpacity, DOT_PULSE.restOpacity, Numbers.one, DOT_PULSE.restOpacity],
                       extrapolate: 'clamp',
                     }),
                   },

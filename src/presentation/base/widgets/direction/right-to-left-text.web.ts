@@ -1,5 +1,5 @@
 import type { TextStyle } from 'react-native';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 /**
  * How text sits in a right-to-left page.
@@ -13,4 +13,4 @@ export const RIGHT_TO_LEFT_TEXT: TextStyle | undefined = { textAlign: 'right' };
 
 /** An empty field has no letters to take a direction from, so its hint is told the page's. */
 export const emptyFieldDirection = (isRightToLeft: boolean, value: string | undefined): object | undefined =>
-  isRightToLeft && (value === undefined || value === CharConstants.empty) ? { dir: 'rtl' } : undefined;
+  isRightToLeft && (value === undefined || value === Chars.empty) ? { dir: 'rtl' } : undefined;

@@ -1,4 +1,4 @@
-import { FailureCode } from '@core/failure';
+import { FailureCodes } from 'shared-kernel';
 
 // The provider is loaded in an isolated module registry, so its failure classes are not ours: compare codes.
 
@@ -92,13 +92,13 @@ describe('acquireGoogleFirebaseToken', () => {
   it('reports an unavailable build when the native Google module cannot load', async () => {
     const result = await loadProvider(freshFakes(), ['google']).acquireGoogleFirebaseToken();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Unknown);
+    expect(!result.ok && result.failure.code.value).toBe(FailureCodes.unexpected.value);
   });
 
   it('reports an unavailable build when the Firebase module cannot load', async () => {
     const result = await loadProvider(freshFakes(), ['firebase']).acquireGoogleFirebaseToken();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Unknown);
+    expect(!result.ok && result.failure.code.value).toBe(FailureCodes.unexpected.value);
   });
 
   it('configures Google once however many times the user signs in', async () => {
@@ -126,7 +126,7 @@ describe('acquireGoogleFirebaseToken', () => {
 
     const result = await loadProvider(fakes).acquireGoogleFirebaseToken();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Cancelled);
+    expect(!result.ok && result.failure.code.value).toBe(FailureCodes.cancelled.value);
   });
 
   it('is silent (cancelled) when the SDK throws the cancel status code', async () => {
@@ -135,7 +135,7 @@ describe('acquireGoogleFirebaseToken', () => {
 
     const result = await loadProvider(fakes).acquireGoogleFirebaseToken();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Cancelled);
+    expect(!result.ok && result.failure.code.value).toBe(FailureCodes.cancelled.value);
   });
 
   it('fails when Google answers without an ID token', async () => {
@@ -144,7 +144,7 @@ describe('acquireGoogleFirebaseToken', () => {
 
     const result = await loadProvider(fakes).acquireGoogleFirebaseToken();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Unknown);
+    expect(!result.ok && result.failure.code.value).toBe(FailureCodes.unexpected.value);
     expect(fakes.firebase.signInWithCredential).not.toHaveBeenCalled();
   });
 
@@ -163,7 +163,7 @@ describe('acquireGoogleFirebaseToken', () => {
 
     const result = await loadProvider(fakes).acquireGoogleFirebaseToken();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Unknown);
+    expect(!result.ok && result.failure.code.value).toBe(FailureCodes.unexpected.value);
   });
 });
 
@@ -182,7 +182,7 @@ describe('acquireAppleFirebaseToken', () => {
   it('reports an unavailable build when Firebase cannot load', async () => {
     const result = await loadProvider(freshFakes(), ['firebase']).acquireAppleFirebaseToken();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Unknown);
+    expect(!result.ok && result.failure.code.value).toBe(FailureCodes.unexpected.value);
   });
 
   it('fails when Apple sign-in is not available on this device', async () => {
@@ -191,7 +191,7 @@ describe('acquireAppleFirebaseToken', () => {
 
     const result = await loadProvider(fakes).acquireAppleFirebaseToken();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Unknown);
+    expect(!result.ok && result.failure.code.value).toBe(FailureCodes.unexpected.value);
     expect(fakes.apple.signInAsync).not.toHaveBeenCalled();
   });
 
@@ -201,7 +201,7 @@ describe('acquireAppleFirebaseToken', () => {
 
     const result = await loadProvider(fakes).acquireAppleFirebaseToken();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Unknown);
+    expect(!result.ok && result.failure.code.value).toBe(FailureCodes.unexpected.value);
   });
 
   it('is silent (cancelled) when the user closes the Apple sheet', async () => {
@@ -210,7 +210,7 @@ describe('acquireAppleFirebaseToken', () => {
 
     const result = await loadProvider(fakes).acquireAppleFirebaseToken();
 
-    expect(!result.ok && result.failure.code).toBe(FailureCode.Cancelled);
+    expect(!result.ok && result.failure.code.value).toBe(FailureCodes.cancelled.value);
   });
 
   it('describes any other Apple error', async () => {

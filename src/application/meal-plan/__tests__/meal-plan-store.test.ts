@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealPlanRepositoryInterface } from '@domain/meal-plan/meal-plan-repository-interface';
 import type { FoodCatalogRepositoryInterface } from '@domain/diary/foods/food-catalog-repository-interface';

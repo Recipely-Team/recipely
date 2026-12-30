@@ -1,9 +1,6 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { Chars, fail, Numbers, ok, type Result, ValueObject } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { CharConstants, ValueConstants } from '@core/constants';
 import type { MeasureUnitType } from '@domain/recipes/ingredients/quantity/measure-unit';
 import { MEASURE_UNITS } from '@domain/recipes/ingredients/quantity/measure-unit-catalogue';
 import { conversionTarget } from '@domain/recipes/ingredients/quantity/conversion-ladder';
@@ -29,13 +26,13 @@ interface QuantityProps {
  * - **`toText` renders the amount the way a cook reads it** (`formatAmount`),
  *   keeping a unit spelling the recipe used when the unit did not change.
  */
-export class Quantity extends BaseValueObject<QuantityProps> {
+export class Quantity extends ValueObject<QuantityProps> {
   private constructor(props: QuantityProps) {
     super(props);
   }
 
   static create(amount: number, unit: MeasureUnitType | null = null, upTo: number | null = null): Result<Quantity, ValidationFailure> {
-    const valid = (n: number): boolean => Number.isFinite(n) && n > ValueConstants.zero;
+    const valid = (n: number): boolean => Number.isFinite(n) && n > Numbers.zero;
     if (!valid(amount) || (upTo !== null && !valid(upTo))) {
       return fail(new ValidationFailure(DiagnosticMessage.entity.quantity.amountNotPositive));
     }
@@ -44,21 +41,21 @@ export class Quantity extends BaseValueObject<QuantityProps> {
   }
 
   get amount(): number {
-    return this._value.amount;
+    return this.value.amount;
   }
 
   get upTo(): number | null {
-    return this._value.upTo;
+    return this.value.upTo;
   }
 
   get unit(): MeasureUnitType | null {
-    return this._value.unit;
+    return this.value.unit;
   }
 
   /** A non-positive or non-finite factor changes nothing. */
   scale(factor: number): Quantity {
-    if (!Number.isFinite(factor) || factor <= ValueConstants.zero) return this;
-    const { amount, upTo, unit } = this._value;
+    if (!Number.isFinite(factor) || factor <= Numbers.zero) return this;
+    const { amount, upTo, unit } = this.value;
     return new Quantity({ amount: amount * factor, upTo: upTo === null ? null : upTo * factor, unit });
   }
 
@@ -71,7 +68,7 @@ export class Quantity extends BaseValueObject<QuantityProps> {
   }
 
   inSystem(system: UnitSystemType): Quantity {
-    const { amount, upTo, unit } = this._value;
+    const { amount, upTo, unit } = this.value;
     const from = unit === null ? null : MEASURE_UNITS[unit];
     if (from === null || from.base === null) return this;
     const target = conversionTarget(system, from.dimension, amount * from.base);
@@ -82,12 +79,12 @@ export class Quantity extends BaseValueObject<QuantityProps> {
   }
 
   /** "1½ su bardağı", "2-3", "1.5 kg" — `writtenUnit` is kept unless it names the unit generically. */
-  toText(decimalMark: string, writtenUnit: string = CharConstants.empty): string {
-    const { amount, upTo, unit } = this._value;
+  toText(decimalMark: string, writtenUnit: string = Chars.empty): string {
+    const { amount, upTo, unit } = this.value;
     const isFraction = unit === null || MEASURE_UNITS[unit].fraction;
     const amounts = [amount, upTo].flatMap((n) => (n === null ? [] : [formatAmount(n, isFraction, decimalMark)]));
     const label = this.unitLabel(writtenUnit);
-    return [amounts.join(CharConstants.dash), label].filter((part) => part.length > ValueConstants.zero).join(CharConstants.space);
+    return [amounts.join(Chars.dash), label].filter((part) => part.length > Numbers.zero).join(Chars.space);
   }
 
   override equals(other: Quantity): boolean {
@@ -95,11 +92,11 @@ export class Quantity extends BaseValueObject<QuantityProps> {
   }
 
   /** The unit as it reads: `writtenUnit` unless it names the unit generically, else the unit's own word; empty for a bare count. */
-  unitLabel(writtenUnit: string = CharConstants.empty): string {
-    if (this.unit === null) return CharConstants.empty;
+  unitLabel(writtenUnit: string = Chars.empty): string {
+    if (this.unit === null) return Chars.empty;
     const { one, other } = MEASURE_UNITS[this.unit];
     const isGeneric = [one, other].includes(writtenUnit.toLowerCase());
-    if (writtenUnit.length > ValueConstants.zero && !isGeneric) return writtenUnit;
-    return (this.upTo ?? this.amount) > ValueConstants.one ? other : one;
+    if (writtenUnit.length > Numbers.zero && !isGeneric) return writtenUnit;
+    return (this.upTo ?? this.amount) > Numbers.one ? other : one;
   }
 }

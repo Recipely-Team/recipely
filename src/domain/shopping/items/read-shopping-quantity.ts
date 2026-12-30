@@ -1,8 +1,6 @@
-import type { Result } from '@core/result/result';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, isBlank, ok, type Result } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { isBlank } from '@core/guards/type-guards';
 import { parseAmount } from '@domain/recipes/ingredients/quantity/parse-amount';
 
 /**

@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** ~12 readings a second: fast enough to look live, slow enough that a 20 ms
  *  capture frame does not re-render the panel. */
@@ -32,8 +32,8 @@ const FULL_SCALE = 1;
  *   bar left at half height after hanging up reads as a live microphone.
  */
 export class AssistantLevelMeter {
-  private publishedAt = ValueConstants.zero;
-  private published = ValueConstants.zero;
+  private publishedAt = Numbers.zero;
+  private published = Numbers.zero;
 
   /** The level to publish for this frame, or `null` to leave it as it is. */
   measure(samples: Float32Array): number | null {
@@ -49,17 +49,17 @@ export class AssistantLevelMeter {
 
   /** Forgets the last reading, so the next frame publishes immediately. */
   reset(): void {
-    this.publishedAt = ValueConstants.zero;
-    this.published = ValueConstants.zero;
+    this.publishedAt = Numbers.zero;
+    this.published = Numbers.zero;
   }
 }
 
 function loudnessOf(samples: Float32Array): number {
-  if (samples.length === ValueConstants.zero) return ValueConstants.zero;
+  if (samples.length === Numbers.zero) return Numbers.zero;
 
-  let sumOfSquares = ValueConstants.zero;
-  for (let at = ValueConstants.zero; at < samples.length; at += ValueConstants.one) {
-    const sample = samples[at] ?? ValueConstants.zero;
+  let sumOfSquares = Numbers.zero;
+  for (let at = Numbers.zero; at < samples.length; at += Numbers.one) {
+    const sample = samples[at] ?? Numbers.zero;
     sumOfSquares += sample * sample;
   }
 

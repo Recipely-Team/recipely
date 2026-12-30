@@ -1,6 +1,6 @@
 import { getLocales } from 'expo-localization';
 import { Image } from 'expo-image';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { ShoppingListRepository } from '@infrastructure/shopping/shopping-list-repository';
 import { ShoppingOutboxRepository } from '@infrastructure/shopping/shopping-outbox-repository';
 import { MealPlanRepository } from '@infrastructure/meal-plan/meal-plan-repository';
@@ -214,7 +214,7 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
       new LaunchCampaignRepository(
         http,
         kvStore,
-        appBuild === null ? null : { platform: appBuild.platform, region: getLocales()[ValueConstants.zero]?.regionCode ?? null },
+        appBuild === null ? null : { platform: appBuild.platform, region: getLocales()[Numbers.zero]?.regionCode ?? null },
         (urls) => void Image.prefetch(urls),
       ),
   );

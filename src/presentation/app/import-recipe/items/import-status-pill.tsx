@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings } from '@presentation/base/theme';
 import { upperCase } from '@presentation/i18n/upper-case';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { ImportLook } from '@presentation/app/import-recipe/model/import-look';
 
 export interface ImportStatusPillProps {
@@ -15,8 +15,8 @@ export interface ImportStatusPillProps {
 }
 
 const STATUS_DOT = 6;
-const GRADIENT_START = { x: ValueConstants.zero, y: ValueConstants.one };
-const GRADIENT_END = { x: ValueConstants.one, y: ValueConstants.zero };
+const GRADIENT_START = { x: Numbers.zero, y: Numbers.one };
+const GRADIENT_END = { x: Numbers.one, y: Numbers.zero };
 
 /** The import's status in one uppercase word, in the source's colours. */
 export const ImportStatusPill = ({ label, done, look }: ImportStatusPillProps): React.JSX.Element => {

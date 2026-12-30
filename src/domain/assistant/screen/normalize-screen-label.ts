@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 const WHITESPACE_RUN = /\s+/g;
 const COMBINING_MARKS = /\p{M}/gu;
@@ -15,7 +15,7 @@ export const normalizeScreenLabel = (label: string): string =>
   label
     .toLocaleLowerCase('tr')
     .normalize('NFD')
-    .replace(COMBINING_MARKS, CharConstants.empty)
+    .replace(COMBINING_MARKS, Chars.empty)
     .replace(DOTLESS_I, 'i')
-    .replace(WHITESPACE_RUN, CharConstants.space)
+    .replace(WHITESPACE_RUN, Chars.space)
     .trim();

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { type LayoutChangeEvent, type GestureResponderEvent, StyleSheet, View } from 'react-native';
 import Svg, { Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { FunnelDay } from '@domain/instagram/stats/funnel-day';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -32,12 +32,12 @@ export const DailyChart = ({ days, wide }: DailyChartProps): React.JSX.Element =
   const colors = useTheme().colors;
   const locale = useLocale();
   const copy = t.creatorStats;
-  const [width, setWidth] = useState<number>(ValueConstants.zero);
+  const [width, setWidth] = useState<number>(Numbers.zero);
   const [active, setActive] = useState<number | null>(null);
   const height = wide ? StatsMetrics.chartHeightWide : StatsMetrics.chartHeight;
   const g = chartGeometry(days, width, height);
-  const last = days.length - ValueConstants.one;
-  const ticks = [ValueConstants.zero, Math.floor(last / HALF), last];
+  const last = days.length - Numbers.one;
+  const ticks = [Numbers.zero, Math.floor(last / HALF), last];
   const scrub = (event: GestureResponderEvent): void => setActive(g.indexAt(event.nativeEvent.locationX));
   const shown = active === null ? undefined : days[active];
 
@@ -62,7 +62,7 @@ export const DailyChart = ({ days, wide }: DailyChartProps): React.JSX.Element =
         accessible
         accessibilityLabel={copy.chart}
       >
-        {width > ValueConstants.zero ? (
+        {width > Numbers.zero ? (
           <Svg width={width} height={height}>
             {g.grid.map((line) => (
               <Line key={`g-${line.value}`} x1={g.left} x2={width} y1={line.y} y2={line.y} stroke={colors.border} strokeWidth={borderWidths.hairline} />
@@ -77,7 +77,7 @@ export const DailyChart = ({ days, wide }: DailyChartProps): React.JSX.Element =
             ))}
             <Path d={g.opened} stroke={colors.primary} strokeWidth={StatsMetrics.openedStroke} fill="none" />
             <Path d={g.saved} stroke={colors.text} strokeWidth={StatsMetrics.savedStroke} fill="none" />
-            {active !== null ? <Line x1={g.centreOf(active)} x2={g.centreOf(active)} y1={ValueConstants.zero} y2={height} stroke={colors.textMuted} strokeWidth={borderWidths.hairline} /> : null}
+            {active !== null ? <Line x1={g.centreOf(active)} x2={g.centreOf(active)} y1={Numbers.zero} y2={height} stroke={colors.textMuted} strokeWidth={borderWidths.hairline} /> : null}
             {ticks.map((i, n) =>
               days[i] === undefined ? null : (
                 <SvgText
@@ -87,7 +87,7 @@ export const DailyChart = ({ days, wide }: DailyChartProps): React.JSX.Element =
                   fontSize={fontSizes.micro}
                   fontFamily={StatsMetrics.axisFont}
                   fill={colors.textSubtle}
-                  textAnchor={n === ValueConstants.zero ? 'start' : n === ticks.length - ValueConstants.one ? 'end' : 'middle'}
+                  textAnchor={n === Numbers.zero ? 'start' : n === ticks.length - Numbers.one ? 'end' : 'middle'}
                 >
                   {formatStatsDay(days[i].day, locale)}
                 </SvgText>
@@ -101,7 +101,7 @@ export const DailyChart = ({ days, wide }: DailyChartProps): React.JSX.Element =
             style={[
               styles.tooltip,
               shadows.md,
-              { backgroundColor: colors.background, borderColor: colors.cardBorder, left: Math.min(Math.max(ValueConstants.zero, g.centreOf(active) - StatsMetrics.tooltipWidth / HALF), width - StatsMetrics.tooltipWidth) },
+              { backgroundColor: colors.background, borderColor: colors.cardBorder, left: Math.min(Math.max(Numbers.zero, g.centreOf(active) - StatsMetrics.tooltipWidth / HALF), width - StatsMetrics.tooltipWidth) },
             ]}
           >
             <SizedText size={fontSizes.small} weight={fontWeights.bold}>
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
   card: { padding: spacing.lg, gap: spacing.md, borderRadius: radii.xl, borderWidth: borderWidths.hairline },
   tooltip: {
     position: 'absolute',
-    top: ValueConstants.zero,
+    top: Numbers.zero,
     width: StatsMetrics.tooltipWidth,
     padding: spacing.sm,
     gap: spacing.xxs,

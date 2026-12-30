@@ -1,9 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { Chars, fail, isNonEmptyString, isRecord, isString, type Mapper, Numbers, ok, Patterns, UrlSchemes } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import type { Mapper } from '@core/mapper/mapper';
-import { isNonEmptyString, isObject, isString } from '@core/guards/type-guards';
-import { CharConstants, RegexConstants, UrlConstants, ValueConstants } from '@core/constants';
 import { CampaignArt, type CampaignArtType } from '@domain/campaigns/campaign-art';
 import { CampaignVariant, type CampaignVariantType } from '@domain/campaigns/campaign-variant';
 import type { LaunchCampaign } from '@domain/campaigns/launch-campaign';
@@ -15,19 +12,19 @@ const ARTS: readonly unknown[] = Object.values(CampaignArt);
 
 const linkOrNull = (value: unknown): string | null => {
   if (!isString(value)) return null;
-  const isInApp = value.startsWith(CharConstants.slash) && !value.startsWith(CharConstants.slash + CharConstants.slash);
-  return value.startsWith(UrlConstants.httpsScheme) || isInApp ? value : null;
+  const isInApp = value.startsWith(Chars.slash) && !value.startsWith(Chars.slash + Chars.slash);
+  return value.startsWith(UrlSchemes.https) || isInApp ? value : null;
 };
 
 const toCampaign = (item: unknown): LaunchCampaign | null => {
-  if (!isObject(item)) return null;
+  if (!isRecord(item)) return null;
   const raw: LaunchCampaignDto = item;
   if (!isNonEmptyString(raw.id) || !isNonEmptyString(raw.title) || !VARIANTS.includes(raw.variant)) return null;
   const startsAtMs = isString(raw.startsAt) ? Date.parse(raw.startsAt) : Number.NaN;
   const endsAtMs = isString(raw.endsAt) ? Date.parse(raw.endsAt) : Number.NaN;
   if (Number.isNaN(startsAtMs) || Number.isNaN(endsAtMs) || endsAtMs <= startsAtMs) return null;
   if (!isString(raw.colorStart) || !isString(raw.colorEnd)) return null;
-  if (!RegexConstants.hexColor6.test(raw.colorStart) || !RegexConstants.hexColor6.test(raw.colorEnd)) return null;
+  if (!Patterns.opaqueHexColor.test(raw.colorStart) || !Patterns.opaqueHexColor.test(raw.colorEnd)) return null;
   const imageUrl = linkOrNull(raw.imageUrl);
   return {
     id: raw.id,
@@ -35,14 +32,14 @@ const toCampaign = (item: unknown): LaunchCampaign | null => {
     art: ARTS.includes(raw.art) ? (raw.art as CampaignArtType) : CampaignArt.None,
     colorStart: raw.colorStart,
     colorEnd: raw.colorEnd,
-    imageUrl: imageUrl?.startsWith(UrlConstants.httpsScheme) === true ? imageUrl : null,
+    imageUrl: imageUrl?.startsWith(UrlSchemes.https) === true ? imageUrl : null,
     title: raw.title,
-    body: isString(raw.body) ? raw.body : CharConstants.empty,
+    body: isString(raw.body) ? raw.body : Chars.empty,
     ctaLabel: isNonEmptyString(raw.ctaLabel) ? raw.ctaLabel : null,
     ctaLink: linkOrNull(raw.ctaLink),
     startsAtMs,
     endsAtMs,
-    priority: typeof raw.priority === 'number' && Number.isFinite(raw.priority) ? raw.priority : ValueConstants.zero,
+    priority: typeof raw.priority === 'number' && Number.isFinite(raw.priority) ? raw.priority : Numbers.zero,
   };
 };
 

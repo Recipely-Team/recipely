@@ -10,7 +10,7 @@ import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { spacing, radii, fontSizes, iconSizes, decorSizes, layoutSizes, borderWidths, opacities, fontWeights, BrandColors, controlSizes } from '@presentation/base/theme';
 import { useGeneratingAnimation } from '@presentation/app/create-recipe/hooks/use-generating-animation';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { AnimationConstants } from '@presentation/base/constants';
 
 export interface GeneratingViewProps {
@@ -57,7 +57,7 @@ export const GeneratingView = ({ activeStep, onCancel, topInset }: GeneratingVie
   const spotlight = activeStep;
   const progress = Math.min(
     AnimationConstants.progressMax,
-    (activeStep + ValueConstants.one) / steps.length,
+    (activeStep + Numbers.one) / steps.length,
   );
 
   return (
@@ -97,8 +97,8 @@ export const GeneratingView = ({ activeStep, onCancel, topInset }: GeneratingVie
         <Animated.View style={coreStyle}>
           <LinearGradient
             colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-            start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-            end={{ x: ValueConstants.one, y: ValueConstants.one }}
+            start={{ x: Numbers.zero, y: Numbers.zero }}
+            end={{ x: Numbers.one, y: Numbers.one }}
             style={[styles.core, shadows.lg]}
           >
             <RecipelyLogo size={LOGO_SIZE} monochrome mono={colors.primaryText} />
@@ -130,7 +130,7 @@ export const GeneratingView = ({ activeStep, onCancel, topInset }: GeneratingVie
                   {
                     backgroundColor: isDone ? colors.primary : BrandColors.transparent,
                     borderColor: isActive ? colors.primary : colors.border,
-                    borderWidth: isDone ? ValueConstants.zero : borderWidths.thin,
+                    borderWidth: isDone ? Numbers.zero : borderWidths.thin,
                   },
                 ]}
               >
@@ -157,9 +157,9 @@ export const GeneratingView = ({ activeStep, onCancel, topInset }: GeneratingVie
         <View style={[styles.progressTrack, { backgroundColor: colors.border }]}>
           <LinearGradient
             colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-            start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-            end={{ x: ValueConstants.one, y: ValueConstants.zero }}
-            style={[styles.progressFill, { width: `${progress * ValueConstants.percent}%` }]}
+            start={{ x: Numbers.zero, y: Numbers.zero }}
+            end={{ x: Numbers.one, y: Numbers.zero }}
+            style={[styles.progressFill, { width: `${progress * Numbers.hundred}%` }]}
           />
         </View>
       </View>
@@ -170,7 +170,7 @@ export const GeneratingView = ({ activeStep, onCancel, topInset }: GeneratingVie
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   cancel: {
     position: 'absolute',
     start: spacing.md,
-    zIndex: ValueConstants.one,
+    zIndex: Numbers.one,
     width: controlSizes.iconBtn,
     height: controlSizes.iconBtn,
     alignItems: 'center',
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: STAGE,
     height: STAGE,
-    borderRadius: STAGE / ValueConstants.two,
+    borderRadius: STAGE / Numbers.two,
     borderWidth: borderWidths.thick,
     borderEndColor: BrandColors.transparent,
     borderBottomColor: BrandColors.transparent,

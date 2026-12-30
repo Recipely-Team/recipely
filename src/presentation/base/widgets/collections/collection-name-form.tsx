@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
-import type { Failure } from '@core/failure';
+import { type Failure, Numbers } from 'shared-kernel';
 import { ErrorMessageKey } from '@core/failure/error-message-key';
 import { CollectionLimits } from '@domain/collections/collection-limits';
 import { CollectionName } from '@domain/collections/collection-name';
@@ -104,12 +103,12 @@ const styles = StyleSheet.create({
   },
   buttons: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.md },
   cancel: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: controlSizes.button,
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  confirm: { flex: ValueConstants.one },
+  confirm: { flex: Numbers.one },
 });

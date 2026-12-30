@@ -1,17 +1,17 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { MealSlot, type MealSlotType } from '@domain/diary/meal-slot';
 import type { MealPlanEntryEntity } from '@domain/meal-plan/meal-plan-entry-entity';
 import { MealPlanLimits } from '@domain/meal-plan/meal-plan-limits';
 
 const MEAL_ORDER: readonly MealSlotType[] = Object.values(MealSlot);
-const LAST_DAY_OFFSET = MealPlanLimits.daysPerWeek - ValueConstants.one;
+const LAST_DAY_OFFSET = MealPlanLimits.daysPerWeek - Numbers.one;
 
 const byPlanOrder = (a: MealPlanEntryEntity, b: MealPlanEntryEntity): number =>
   a.date.compare(b.date) || MEAL_ORDER.indexOf(a.meal) - MEAL_ORDER.indexOf(b.meal) || a.position - b.position;
 
 const sumCalories = (entries: readonly MealPlanEntryEntity[]): number =>
-  entries.reduce((total, entry) => total + (entry.calories ?? ValueConstants.zero), ValueConstants.zero);
+  entries.reduce((total, entry) => total + (entry.calories ?? Numbers.zero), Numbers.zero);
 
 /**
  * One Monday-to-Sunday week of the plan, and every sum the screens draw from it.
@@ -50,7 +50,7 @@ export class MealPlanWeek {
   }
 
   get isEmpty(): boolean {
-    return this.list.length === ValueConstants.zero;
+    return this.list.length === Numbers.zero;
   }
 
   get mealCount(): number {
@@ -60,7 +60,7 @@ export class MealPlanWeek {
   /** Total kcal over the days that have a meal, divided by those days; 0 for an empty week. */
   get averageDailyCalories(): number {
     const planned = new Set(this.list.map((entry) => entry.date.value)).size;
-    return planned === ValueConstants.zero ? ValueConstants.zero : Math.round(sumCalories(this.list) / planned);
+    return planned === Numbers.zero ? Numbers.zero : Math.round(sumCalories(this.list) / planned);
   }
 
   entriesOn(date: CalendarDate, meal?: MealSlotType): readonly MealPlanEntryEntity[] {

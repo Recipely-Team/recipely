@@ -7,7 +7,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, iconSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface FilePageThumbProps {
   file: ImportFile;
@@ -85,6 +85,6 @@ const styles = StyleSheet.create({
   },
   nameSmall: {
     fontSize: fontSizes.small,
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
   },
 });

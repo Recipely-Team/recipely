@@ -6,7 +6,7 @@ import { AddFoodProductStep } from '@presentation/base/widgets/diary/add-food/pr
 import { AddFoodFooter } from '@presentation/base/widgets/diary/add-food/add-food-footer';
 import type { AddFoodRequestType } from '@presentation/base/widgets/diary/add-food/request/add-food-request';
 import { AddFoodRequestKind } from '@presentation/base/widgets/diary/add-food/request/add-food-request-kind';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { diarySizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 
@@ -70,7 +70,7 @@ export const AddFoodSheet = ({ request, onClose, onOpenDiary }: AddFoodSheetProp
     }
     return (
       <AddFoodPickStep
-        initialQuery={request?.kind === AddFoodRequestKind.Pick ? (request.query ?? CharConstants.empty) : CharConstants.empty}
+        initialQuery={request?.kind === AddFoodRequestKind.Pick ? (request.query ?? Chars.empty) : Chars.empty}
         initialMealText={request?.kind === AddFoodRequestKind.Pick ? (request.mealText ?? null) : null}
         meal={flow.meal}
         isSubmitting={flow.isSubmitting}

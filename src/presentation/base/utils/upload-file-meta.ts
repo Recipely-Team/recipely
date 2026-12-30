@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { DEFAULT_IMAGE_MIME, MIME_BY_EXTENSION } from '@infrastructure/constants/image-mime';
 
 const FALLBACK_EXTENSION = 'jpg';
@@ -11,8 +11,8 @@ const MAX_EXTENSION_LENGTH = 4;
  * The one copy for avatar, recipe-photo and create-recipe uploads.
  */
 export function uploadFileMeta(uri: string, namePrefix: string, nameSuffix: string): { fileName: string; mimeType: string } {
-  const ext = uri.split(CharConstants.dot).pop()?.toLowerCase() ?? FALLBACK_EXTENSION;
-  const safeExt = ext.length > ValueConstants.zero && ext.length <= MAX_EXTENSION_LENGTH ? ext : FALLBACK_EXTENSION;
+  const ext = uri.split(Chars.dot).pop()?.toLowerCase() ?? FALLBACK_EXTENSION;
+  const safeExt = ext.length > Numbers.zero && ext.length <= MAX_EXTENSION_LENGTH ? ext : FALLBACK_EXTENSION;
   return {
     fileName: `${namePrefix}-${nameSuffix}.${safeExt}`,
     mimeType: MIME_BY_EXTENSION[safeExt] ?? DEFAULT_IMAGE_MIME,

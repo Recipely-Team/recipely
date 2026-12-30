@@ -1,6 +1,6 @@
 import { useScrollEndPadding } from '@presentation/base/hooks/interaction/use-scroll-end-padding';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { StatsRange, type StatsRangeType } from '@domain/instagram/stats/stats-range';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
@@ -110,7 +110,7 @@ export const CreatorStatsScreen = (): React.JSX.Element => {
 export default CreatorStatsScreen;
 
 const styles = StyleSheet.create({
-  screen: { flex: ValueConstants.one },
+  screen: { flex: Numbers.one },
   content: { width: '100%', maxWidth: AutomationMetrics.pageMaxWidth, alignSelf: 'center', padding: spacing.lg, paddingBottom: spacing.xxxl, gap: spacing.xl },
   stack: { gap: spacing.xl },
   followers: { width: '100%', maxWidth: StatsMetrics.noSendsFollowersMaxWidth, alignSelf: 'center' },

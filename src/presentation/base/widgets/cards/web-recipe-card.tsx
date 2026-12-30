@@ -24,7 +24,7 @@ import {
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { CARD_HOVER_LIFT } from '@presentation/base/widgets/cards/card-hover-lift';
 import { formatRating } from '@presentation/base/utils/format-rating';
 import { ProvenanceSeal } from '@presentation/base/widgets/badges/provenance-seal';
@@ -74,7 +74,7 @@ export const WebRecipeCard = ({
   const t = useTranslations();
   const colors = useTheme().colors;
   const { cuisineLabel } = useTaxonomyLabel();
-  const scale = useSharedValue(ValueConstants.one);
+  const scale = useSharedValue(Numbers.one);
   const totalMin = recipe.totalTimeMinutes;
 
   const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
@@ -85,7 +85,7 @@ export const WebRecipeCard = ({
             scale.set(withTiming(CARD_HOVER_LIFT, { duration: durations.hover }));
           },
           onMouseLeave: () => {
-            scale.set(withTiming(ValueConstants.one, { duration: durations.hover }));
+            scale.set(withTiming(Numbers.one, { duration: durations.hover }));
           },
         }
       : {};
@@ -133,7 +133,7 @@ export const WebRecipeCard = ({
           </View>
 
           <View style={styles.body}>
-            <ThemedText variant="subtitle" numberOfLines={ValueConstants.two} style={styles.title}>
+            <ThemedText variant="subtitle" numberOfLines={Numbers.two} style={styles.title}>
               {recipe.name}
             </ThemedText>
             <View style={styles.metaRow}>
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   title: {
-    minHeight: lineHeightFor(fontSizes.subtitle, lineHeights.snug) * ValueConstants.two,
+    minHeight: lineHeightFor(fontSizes.subtitle, lineHeights.snug) * Numbers.two,
   },
   metaRow: {
     flexDirection: 'row',

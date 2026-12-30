@@ -1,9 +1,8 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import { Chars, Numbers, type RequestMapper } from 'shared-kernel';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
 import type { RecipeFilters } from '@domain/recipes/list/recipe-filters';
 import type { RecipeListQueryDto } from '@infrastructure/recipes/dtos/recipe-list-query-dto';
 import { RECIPES_PAGE_SIZE } from '@infrastructure/constants/api/api-paging';
-import { CharConstants, ValueConstants } from '@core/constants';
 
 /**
  * Domain filters -> `GET /recipes` query.
@@ -19,12 +18,12 @@ export const toRecipeListQuery: RequestMapper<RecipeFilters | undefined, RecipeL
 ) => ({
   ...toPageQuery({ page: filters?.page, pageSize: RECIPES_PAGE_SIZE }),
   ...(filters?.search ? { search: filters.search } : {}),
-  ...(filters?.cuisines?.length ? { cuisines: filters.cuisines.join(CharConstants.comma) } : {}),
-  ...(filters?.categories?.length ? { categories: filters.categories.join(CharConstants.comma) } : {}),
+  ...(filters?.cuisines?.length ? { cuisines: filters.cuisines.join(Chars.comma) } : {}),
+  ...(filters?.categories?.length ? { categories: filters.categories.join(Chars.comma) } : {}),
   ...(filters?.difficulties?.length
-    ? { difficulties: filters.difficulties.join(CharConstants.comma) }
+    ? { difficulties: filters.difficulties.join(Chars.comma) }
     : {}),
-  ...(filters?.maxTime !== undefined && filters.maxTime > ValueConstants.zero
+  ...(filters?.maxTime !== undefined && filters.maxTime > Numbers.zero
     ? { maxTime: filters.maxTime }
     : {}),
   ...(filters?.sort ? { sort: filters.sort } : {}),

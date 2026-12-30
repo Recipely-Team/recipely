@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { creatorWebUrl } from '@infrastructure/constants/api/api-hosts';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { useTranslations } from '@presentation/i18n';
@@ -19,7 +19,7 @@ export const useShareCreator = (): ((address: string, name: string) => void) =>
   const t = useTranslations();
   return useCallback((address: string, name: string) => {
     const url = creatorWebUrl(encodeURIComponent(address));
-    const message = [t.creators.shareText.replace('{name}', name), url].join(CharConstants.space);
+    const message = [t.creators.shareText.replace('{name}', name), url].join(Chars.space);
     void Share.share({ message, url, title: name }).catch(async () => {
       try {
         await Clipboard.setStringAsync(url);

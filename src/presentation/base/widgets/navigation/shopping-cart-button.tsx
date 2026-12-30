@@ -12,7 +12,7 @@ import { CountBadge } from '@presentation/base/widgets/text/count-badge';
 import { CountBadgeTone } from '@presentation/base/widgets/text/count-badge-tone';
 import { spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * The shopping cart every tab app bar carries just left of the bell (design
@@ -33,7 +33,7 @@ export const ShoppingCartButton = (): React.JSX.Element => {
   const gate = useGuestRouteGate();
   const { authStore, shoppingListStore } = useStores();
   const isSignedIn = useStore(authStore, (s) => s.state.status === StoreStatus.Authenticated);
-  const toBuy = useStore(shoppingListStore, (s) => s.toBuy) ?? ValueConstants.zero;
+  const toBuy = useStore(shoppingListStore, (s) => s.toBuy) ?? Numbers.zero;
 
   useEffect(() => {
     if (isSignedIn) void shoppingListStore.getState().loadToBuy();
@@ -43,7 +43,7 @@ export const ShoppingCartButton = (): React.JSX.Element => {
     <View>
       <TabAppBarButton
         icon="cart-outline"
-        accessibilityLabel={toBuy > ValueConstants.zero ? t.shopping.cartA11y.replace('{n}', String(toBuy)) : t.shopping.title}
+        accessibilityLabel={toBuy > Numbers.zero ? t.shopping.cartA11y.replace('{n}', String(toBuy)) : t.shopping.title}
         onPress={() => gate.open(RoutePaths.shoppingList, (path) => router.push(path as Href))}
       />
       <CountBadge count={toBuy} tone={CountBadgeTone.ToDo} style={styles.badge} />

@@ -1,5 +1,4 @@
-import { Failure } from '@core/failure/failure';
-import { FailureCode } from '@core/failure/failure-code';
+import { Failure, FailureCodes } from 'shared-kernel';
 
 /**
  * Failure produced when the server itself errored (HTTP 5xx). The fault is on
@@ -8,12 +7,11 @@ import { FailureCode } from '@core/failure/failure-code';
  * diagnostics.
  */
 export class ServerFailure extends Failure {
-  readonly code = FailureCode.Server;
   constructor(
-    readonly message: string = 'Server error',
+    message: string = 'Server error',
     readonly status?: number,
     messageKey?: string,
   ) {
-    super(messageKey);
+    super(FailureCodes.server, { message, messageKey });
   }
 }

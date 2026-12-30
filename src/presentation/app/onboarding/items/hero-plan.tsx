@@ -9,7 +9,7 @@ import { ArtCard } from '@presentation/app/onboarding/items/art-card';
 import { ArtChip } from '@presentation/app/onboarding/items/art-chip';
 import { OnboardingReveal } from '@presentation/app/onboarding/items/onboarding-reveal';
 import type { HeroProps } from '@presentation/app/onboarding/model/hero-props';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** Week rows rise in one after another: the first at 160 ms, then every 90 ms. */
 const ROW_DELAY_START_MS = 160;
@@ -35,22 +35,22 @@ export const HeroPlan = ({ active = true }: HeroProps): React.JSX.Element => {
   ] as const;
   return (
     <View style={styles.root}>
-      <ArtCard active={active} delay={ValueConstants.zero}>
+      <ArtCard active={active} delay={Numbers.zero}>
         <View style={styles.head}>
           <SizedText size={fontSizes.body} weight={fontWeights.bold} style={styles.grow}>{a.week}</SizedText>
-          <ArtChip label={a.fromSaved} active={active} delay={ValueConstants.zero} />
+          <ArtChip label={a.fromSaved} active={active} delay={Numbers.zero} />
         </View>
         {rows.map(([day, meal], i) => (
           <OnboardingReveal key={day} active={active} delay={ROW_DELAY_START_MS + i * ROW_DELAY_STEP_MS} style={styles.row}>
             <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted} style={styles.day}>{upperCase(day)}</SizedText>
-            <SizedText size={fontSizes.caption} weight={fontWeights.semibold} numberOfLines={ValueConstants.one} style={styles.grow}>{meal}</SizedText>
+            <SizedText size={fontSizes.caption} weight={fontWeights.semibold} numberOfLines={Numbers.one} style={styles.grow}>{meal}</SizedText>
           </OnboardingReveal>
         ))}
       </ArtCard>
       <ArtCard active={active} delay={LIST_DELAY_MS} style={styles.list}>
         <SizedText size={fontSizes.caption} weight={fontWeights.bold}>{a.list}</SizedText>
         {[a.item1, a.item2, a.item3].map((item, i) => {
-          const isDone = i === ValueConstants.zero;
+          const isDone = i === Numbers.zero;
           return (
             <View key={item} style={styles.item}>
               <OnboardingReveal active={active} delay={isDone ? CHECK_DELAY_MS : LIST_DELAY_MS}>
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   day: { width: DAY_WIDTH },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
   list: { marginTop: LIST_OVERLAP, marginStart: spacing.xl, transform: [{ rotate: LIST_TILT }] },
   item: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   box: {

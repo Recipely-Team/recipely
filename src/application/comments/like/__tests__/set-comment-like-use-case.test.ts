@@ -1,7 +1,7 @@
 import { SetCommentLikeUseCase } from '@application/comments/like/set-comment-like-use-case';
 import type { LikeCommentUseCase } from '@application/comments/like/like-comment-use-case';
 import type { UnlikeCommentUseCase } from '@application/comments/like/unlike-comment-use-case';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 
 const build = () => {
   const like = jest.fn().mockResolvedValue(ok(undefined));

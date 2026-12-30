@@ -1,6 +1,6 @@
-import { isObject } from '@core/guards/type-guards';
+import { Chars, isRecord } from 'shared-kernel';
 
-const OBJECT_START = '{';
+const OBJECT_START = Chars.openBrace;
 
 /**
  * A JSON-object arg as a record; `undefined` when the arg is not JSON at all
@@ -11,7 +11,7 @@ export const parseJsonObject = (arg: string): Record<string, unknown> | null | u
   if (!trimmed.startsWith(OBJECT_START)) return undefined;
   try {
     const parsed: unknown = JSON.parse(trimmed);
-    return isObject(parsed) ? parsed : null;
+    return isRecord(parsed) ? parsed : null;
   } catch {
     return null;
   }

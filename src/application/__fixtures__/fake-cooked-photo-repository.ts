@@ -1,4 +1,4 @@
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import type { CookedPhotoEntity } from '@domain/cooked-photos/cooked-photo-entity';
 import type { CookedPhotoRepositoryInterface } from '@domain/cooked-photos/cooked-photo-repository-interface';
 import { cookedPhotoOf } from '@domain/cooked-photos/__fixtures__/cooked-photo-of';

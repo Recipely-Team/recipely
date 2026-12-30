@@ -21,29 +21,29 @@ jest.mock('expo-secure-store', () => ({
 }));
 
 import { kvStore } from '@infrastructure/storage/kv-store';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 
 describe('kvStore (native, MMKV)', () => {
   beforeEach(() => mockSecure.clear());
 
   it('round-trips a value without touching SecureStore', async () => {
-    await kvStore.setItem('k.round', 'v');
-    expect(await kvStore.getItem('k.round')).toEqual(ok('v'));
+    await kvStore.write('k.round', 'v');
+    expect(await kvStore.read('k.round')).toEqual(ok('v'));
     expect(mockSecure.has('k.round')).toBe(false);
   });
 
   it('moves a value an earlier version kept in SecureStore on its first read', async () => {
     mockSecure.set('recipely.language.v1', 'tr');
 
-    expect(await kvStore.getItem('recipely.language.v1')).toEqual(ok('tr'));
+    expect(await kvStore.read('recipely.language.v1')).toEqual(ok('tr'));
     expect(mockSecure.has('recipely.language.v1')).toBe(false);
-    expect(await kvStore.getItem('recipely.language.v1')).toEqual(ok('tr'));
+    expect(await kvStore.read('recipely.language.v1')).toEqual(ok('tr'));
   });
 
   it('answers null for a key held nowhere, and a removal clears both stores', async () => {
-    expect(await kvStore.getItem('k.none')).toEqual(ok(null));
+    expect(await kvStore.read('k.none')).toEqual(ok(null));
     mockSecure.set('k.old', 'x');
-    await kvStore.removeItem('k.old');
-    expect(await kvStore.getItem('k.old')).toEqual(ok(null));
+    await kvStore.remove('k.old');
+    expect(await kvStore.read('k.old')).toEqual(ok(null));
   });
 });

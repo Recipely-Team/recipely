@@ -8,7 +8,7 @@ import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, lineHeightFor, iconSizes, controlSizes, avatarSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface ExitSheetProps {
   visible: boolean;
@@ -78,8 +78,8 @@ export const ExitSheet = ({
           >
             <LinearGradient
               colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-              start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-              end={{ x: ValueConstants.one, y: ValueConstants.one }}
+              start={{ x: Numbers.zero, y: Numbers.zero }}
+              end={{ x: Numbers.one, y: Numbers.one }}
               style={styles.primaryInner}
             >
               <ThemedText variant="body" style={[styles.primaryLabel, { color: colors.primaryText }]}>
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   primaryInner: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
   },

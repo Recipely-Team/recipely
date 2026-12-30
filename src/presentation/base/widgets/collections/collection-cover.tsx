@@ -1,6 +1,6 @@
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { CollectionLimits } from '@domain/collections/collection-limits';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, spacing } from '@presentation/base/theme';
@@ -19,9 +19,9 @@ export interface CollectionCoverProps {
  */
 export const CollectionCover = ({ covers, style, iconSize }: CollectionCoverProps): React.JSX.Element => {
   const colors = useTheme().colors;
-  const shown = covers.slice(ValueConstants.zero, CollectionLimits.coversMax);
+  const shown = covers.slice(Numbers.zero, CollectionLimits.coversMax);
   const frame = [styles.frame, { backgroundColor: colors.skeleton, borderColor: colors.cardBorder }, style];
-  if (shown.length === ValueConstants.zero) {
+  if (shown.length === Numbers.zero) {
     return (
       <View style={[frame, styles.center]}>
         <Ionicons name="bookmark-outline" size={iconSize} color={colors.textMuted} />
@@ -33,22 +33,22 @@ export const CollectionCover = ({ covers, style, iconSize }: CollectionCoverProp
       {uri === undefined ? null : <RecipeImage uri={uri} style={styles.image} accessibilityLabel={null} placeholderCompact />}
     </View>
   );
-  if (shown.length <= ValueConstants.two) {
+  if (shown.length <= Numbers.two) {
     return <View style={[frame, styles.row]}>{shown.map((uri, i) => photo(uri, String(i)))}</View>;
   }
   return (
     <View style={[frame, styles.grid]}>
-      <View style={styles.row}>{[ValueConstants.zero, ValueConstants.one].map((i) => photo(shown[i], String(i)))}</View>
-      <View style={styles.row}>{[ValueConstants.two, ValueConstants.three].map((i) => photo(shown[i], String(i)))}</View>
+      <View style={styles.row}>{[Numbers.zero, Numbers.one].map((i) => photo(shown[i], String(i)))}</View>
+      <View style={styles.row}>{[Numbers.two, Numbers.three].map((i) => photo(shown[i], String(i)))}</View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  frame: { overflow: 'hidden', borderWidth: borderWidths.hairline, aspectRatio: ValueConstants.one },
+  frame: { overflow: 'hidden', borderWidth: borderWidths.hairline, aspectRatio: Numbers.one },
   center: { alignItems: 'center', justifyContent: 'center' },
-  row: { flex: ValueConstants.one, flexDirection: 'row', gap: spacing.xxs },
+  row: { flex: Numbers.one, flexDirection: 'row', gap: spacing.xxs },
   grid: { gap: spacing.xxs },
-  cell: { flex: ValueConstants.one },
+  cell: { flex: Numbers.one },
   image: { width: '100%', height: '100%' },
 });

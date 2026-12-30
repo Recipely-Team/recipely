@@ -5,7 +5,7 @@ import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { failureToastMessage } from '@presentation/base/errors/failure-lookups';
 import type { UseGuestGateResult } from '@presentation/base/hooks/auth/use-guest-gate-result';
 import { useCommentRemoval } from '@presentation/app/recipes/[recipeId]/hooks/comments/use-comment-removal';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** Whose recipe page, and the sign-in gate commenting goes through. */
 interface RecipeCommentsArgs {
@@ -41,7 +41,7 @@ export const useRecipeComments = ({ recipeId, userId, requestGate }: RecipeComme
   /** Posts `text`; resolves true once the post lands. */
   const post = async (text: string): Promise<boolean> => {
     const trimmed = text.trim();
-    if (trimmed.length === ValueConstants.zero) return false;
+    if (trimmed.length === Numbers.zero) return false;
     const isOk = await commentsStore.getState().addComment(recipeId, trimmed);
     const failure = commentsStore.getState().byRecipe[recipeId]?.error;
     setSubmitError(isOk ? null : failure != null ? failureToastMessage(t, failure) : t.comments.error);

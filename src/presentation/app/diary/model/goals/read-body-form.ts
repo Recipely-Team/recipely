@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { BodyProfileProps } from '@domain/diary/goals/body-profile-props';
 import { BodyUnits } from '@domain/diary/goals/body-units';
 import { parseDecimalInput } from '@presentation/base/utils/diary/parse-decimal-input';
@@ -9,7 +9,7 @@ export const readBodyForm = ({ values, isImperial, sex }: BodyForm): BodyProfile
   const read = (text: string): number => parseDecimalInput(text) ?? Number.NaN;
   return {
     ageYears: read(values.age),
-    heightCm: isImperial ? BodyUnits.toCm(read(values.feet), parseDecimalInput(values.inches) ?? ValueConstants.zero) : read(values.cm),
+    heightCm: isImperial ? BodyUnits.toCm(read(values.feet), parseDecimalInput(values.inches) ?? Numbers.zero) : read(values.cm),
     weightKg: isImperial ? BodyUnits.toKg(read(values.pounds)) : read(values.kg),
     sex,
   };

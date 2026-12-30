@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import { MealParseNote, type MealParseNoteType } from '@domain/diary/meal/meal-parse-note';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -56,7 +56,7 @@ export const MealConfirmList = ({ log, rows, note, initialMeal, isSubmitting }: 
         {strings.meal}
       </SizedText>
       <MealPicker value={meal} onChange={setMeal} />
-      <PrimaryButton label={addLabel} onPress={() => void log.add(meal)} disabled={log.selectedCount === ValueConstants.zero} loading={isSubmitting} />
+      <PrimaryButton label={addLabel} onPress={() => void log.add(meal)} disabled={log.selectedCount === Numbers.zero} loading={isSubmitting} />
       <Pressable
         onPress={log.edit}
         accessibilityRole="button"
@@ -73,6 +73,6 @@ export const MealConfirmList = ({ log, rows, note, initialMeal, isSubmitting }: 
 const styles = StyleSheet.create({
   stack: { gap: spacing.sm, paddingTop: spacing.md },
   note: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, padding: spacing.sm2, borderRadius: radii.md },
-  noteText: { flex: ValueConstants.one },
+  noteText: { flex: Numbers.one },
   startOver: { alignSelf: 'center', justifyContent: 'center', minHeight: controlSizes.touchTarget, paddingHorizontal: spacing.lg },
 });

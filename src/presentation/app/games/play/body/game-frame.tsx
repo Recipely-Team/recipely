@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { AppState, StyleSheet } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { hostMessage, parseGameMessage } from '@presentation/app/games/play/model/game-kit-message';
 import type { GameFrameProps } from '@presentation/app/games/play/body/game-frame-props';
 
@@ -61,5 +61,5 @@ export const GameFrame = ({ url, launch, reloadKey, onMessage, onLoadError }: Ga
 };
 
 const styles = StyleSheet.create({
-  web: { flex: ValueConstants.one, backgroundColor: 'transparent' },
+  web: { flex: Numbers.one, backgroundColor: 'transparent' },
 });

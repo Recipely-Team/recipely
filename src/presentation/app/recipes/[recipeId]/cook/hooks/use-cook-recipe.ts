@@ -5,7 +5,7 @@ import { useSignedInUserId } from '@presentation/base/hooks/auth/use-signed-in-u
 import { useStores } from '@presentation/bootstrap/use-stores';
 import type { CookRecipeState } from '@presentation/app/recipes/[recipeId]/cook/model/cook-recipe-state';
 import { CookRecipeStatus } from '@presentation/app/recipes/[recipeId]/cook/model/cook-recipe-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * The recipe cook mode walks through, from the same stores the recipe page reads.
@@ -28,7 +28,7 @@ export const useCookRecipe = (recipeId: string): CookRecipeState => {
   const isLocal = localRecipe !== undefined;
   const didLoadHere = useRef(false);
   useEffect(() => {
-    if (isLocal || recipeId.length === ValueConstants.zero) return;
+    if (isLocal || recipeId.length === Numbers.zero) return;
     if (recipeDetailStore.getState().byId[recipeId] !== undefined && !didLoadHere.current) return;
     didLoadHere.current = true;
     void load(recipeId);
@@ -36,7 +36,7 @@ export const useCookRecipe = (recipeId: string): CookRecipeState => {
 
   const recipe = localRecipe ?? (networkState?.status === StoreStatus.Loaded ? networkState.recipe : undefined);
   if (recipe !== undefined) {
-    return recipe.instructions.length > ValueConstants.zero
+    return recipe.instructions.length > Numbers.zero
       ? { status: CookRecipeStatus.Ready, recipe }
       : { status: CookRecipeStatus.Empty, recipe };
   }

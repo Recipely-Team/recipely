@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from 'shared-kernel';
 import type { NutritionGoals } from '@domain/diary/nutrition/nutrition-goals';
 import type { NutritionGoalsDto } from '@infrastructure/diary/dtos/nutrition-goals-dto';
 

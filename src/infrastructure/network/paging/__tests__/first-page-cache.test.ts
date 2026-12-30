@@ -1,15 +1,14 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, type KeyValueStore, ok } from 'shared-kernel';
 import { NetworkFailure, UnauthorizedFailure } from '@core/failure';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 import { FirstPageCache } from '@infrastructure/network/paging/first-page-cache';
 import type { PageDto } from '@infrastructure/network/paging/page-dto';
 
-const memoryStore = (): KeyValueStoreInterface => {
+const memoryStore = (): KeyValueStore => {
   const map = new Map<string, string>();
   return {
-    getItem: (key) => Promise.resolve(ok(map.get(key) ?? null)),
-    setItem: (key, value) => { map.set(key, value); return Promise.resolve(ok(undefined)); },
-    removeItem: (key) => { map.delete(key); return Promise.resolve(ok(undefined)); },
+    read: (key) => Promise.resolve(ok(map.get(key) ?? null)),
+    write: (key, value) => { map.set(key, value); return Promise.resolve(ok(undefined)); },
+    remove: (key) => { map.delete(key); return Promise.resolve(ok(undefined)); },
   };
 };
 
@@ -64,7 +63,7 @@ describe('FirstPageCache across a sign-out', () => {
 describe('FirstPageCache with a damaged slot', () => {
   it('answers the failure when the saved page is not valid JSON', async () => {
     const store = memoryStore();
-    await store.setItem('slot', '{not json');
+    await store.write('slot', '{not json');
     const cache = new FirstPageCache<{ name: string }>(store, 'slot');
 
     const result = await cache.readThrough('q', true, async () => fail(new NetworkFailure('no signal')));
@@ -73,7 +72,7 @@ describe('FirstPageCache with a damaged slot', () => {
   });
 
   it('answers the failure when the slot cannot be read', async () => {
-    const store: KeyValueStoreInterface = { ...memoryStore(), getItem: () => Promise.resolve(fail(new NetworkFailure('disk'))) };
+    const store: KeyValueStore = { ...memoryStore(), read: () => Promise.resolve(fail(new NetworkFailure('disk'))) };
     const cache = new FirstPageCache<{ name: string }>(store, 'slot');
 
     expect((await cache.readThrough('q', true, async () => fail(new NetworkFailure('no signal')))).ok).toBe(false);

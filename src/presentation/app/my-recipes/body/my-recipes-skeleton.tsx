@@ -6,7 +6,7 @@ import { GRID_GAP } from '@presentation/app/my-recipes/model/grid-metrics';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { spacing, radii, fontSizes, mediaSizes, borderWidths } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface MyRecipesSkeletonProps {
   tab: TabType;
@@ -58,7 +58,7 @@ export const MyRecipesSkeleton = ({ tab, gridColumns }: MyRecipesSkeletonProps):
 
   // Rows of gridColumns so each cell can be flex 1.
   const rows: number[][] = [];
-  for (let i = ValueConstants.zero; i < placeholders.length; i += gridColumns) {
+  for (let i = Numbers.zero; i < placeholders.length; i += gridColumns) {
     rows.push(placeholders.slice(i, i + gridColumns));
   }
 
@@ -67,7 +67,7 @@ export const MyRecipesSkeleton = ({ tab, gridColumns }: MyRecipesSkeletonProps):
       accessibilityRole="progressbar"
       accessibilityLabel={t.common.loading}>
       {rows.map((row) => (
-        <View key={row[ValueConstants.zero]} style={styles.gridRow}>
+        <View key={row[Numbers.zero]} style={styles.gridRow}>
           {row.map((i) => (
             <View key={i} style={styles.gridCell}>
               <SkeletonCard />
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     gap: GRID_GAP,
   },
   gridCell: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   draftRow: {
     flexDirection: 'row',
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
   },
   draftBody: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     gap: spacing.xxs,
   },
 });

@@ -1,4 +1,4 @@
-import { isList } from '@core/guards/type-guards';
+import { isList } from 'shared-kernel';
 import { CreatorClaims } from '@domain/creators/creator-claims';
 import type { CreatorClaimDto } from '@infrastructure/creators/dtos/creator-claim-dto';
 import { readCreatorClaim } from '@infrastructure/creators/read-creator-claim';

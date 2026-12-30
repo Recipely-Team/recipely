@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { ValueConstants, CharConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { ChefLook } from '@domain/chef/chef-look';
 import { ChefSlot } from '@domain/chef/chef-slot';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -22,7 +22,7 @@ export const WardrobePreview = ({ look, size }: WardrobePreviewProps): React.JSX
     .map((slot) => look[slot])
     .filter((id) => id !== 'none')
     .map((id) => t.chef.items[id as keyof typeof t.chef.items])
-    .join(CharConstants.middotSpaced);
+    .join(Chars.middotSpaced);
   return (
     <View style={styles.wrap}>
       <View
@@ -34,7 +34,7 @@ export const WardrobePreview = ({ look, size }: WardrobePreviewProps): React.JSX
         <ChefAvatar size={size} look={look} frame={ChefFrame.Full} />
       </View>
       <SizedText size={fontSizes.small} color={colors.textSubtle} style={styles.worn}>
-        {worn.length > ValueConstants.zero ? worn : CharConstants.empty}
+        {worn.length > Numbers.zero ? worn : Chars.empty}
       </SizedText>
     </View>
   );

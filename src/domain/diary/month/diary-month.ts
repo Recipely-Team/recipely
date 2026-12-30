@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { CalendarMonth } from '@domain/diary/calendar/calendar-month';
 import { CalorieStatus, type CalorieStatusType } from '@domain/diary/nutrition/calorie-status';
@@ -47,11 +47,11 @@ export class DiaryMonth {
   }
 
   isLogged(date: CalendarDate): boolean {
-    return (this.summaryFor(date)?.entryCount ?? ValueConstants.zero) > ValueConstants.zero;
+    return (this.summaryFor(date)?.entryCount ?? Numbers.zero) > Numbers.zero;
   }
 
   caloriesOn(date: CalendarDate): number {
-    return this.summaryFor(date)?.nutrients.calories ?? ValueConstants.zero;
+    return this.summaryFor(date)?.nutrients.calories ?? Numbers.zero;
   }
 
   statusFor(date: CalendarDate): CalorieStatusType {
@@ -60,9 +60,9 @@ export class DiaryMonth {
 
   stats(today: CalendarDate): DiaryMonthStats {
     const past = this.props.days.filter((day) => day.date.isBefore(today) && this.isLogged(day.date));
-    const totalKcal = past.reduce((sum, day) => sum + day.nutrients.calories, ValueConstants.zero);
+    const totalKcal = past.reduce((sum, day) => sum + day.nutrients.calories, Numbers.zero);
     return {
-      dailyAverage: past.length === ValueConstants.zero ? null : totalKcal / past.length,
+      dailyAverage: past.length === Numbers.zero ? null : totalKcal / past.length,
       daysOnTarget: past.filter((day) => this.statusFor(day.date) === CalorieStatus.On).length,
       daysLogged: past.length,
       streak: this.streakEndingAt(today),
@@ -74,11 +74,11 @@ export class DiaryMonth {
   }
 
   private streakEndingAt(today: CalendarDate): number {
-    let cursor = this.isLogged(today) ? today : today.addDays(ValueConstants.minusOne);
-    let streak = ValueConstants.zero;
+    let cursor = this.isLogged(today) ? today : today.addDays(Numbers.minusOne);
+    let streak = Numbers.zero;
     while (this.props.month.contains(cursor) && this.isLogged(cursor)) {
-      streak += ValueConstants.one;
-      cursor = cursor.addDays(ValueConstants.minusOne);
+      streak += Numbers.one;
+      cursor = cursor.addDays(Numbers.minusOne);
     }
     return streak;
   }

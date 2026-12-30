@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { DmMessageToken } from '@domain/instagram/dm/dm-message-token';
 
 /** One run of the DM preview: plain text, or the link drawn underlined. */
@@ -17,5 +17,5 @@ export const dmPreviewParts = (dmText: string, sampleName: string, link: string)
     .split(DmMessageToken.Name)
     .join(sampleName)
     .split(DmMessageToken.Link)
-    .flatMap((text, index) => (index === ValueConstants.zero ? [{ text, isLink: false }] : [{ text: link, isLink: true }, { text, isLink: false }]))
-    .filter((part) => part.text.length > ValueConstants.zero);
+    .flatMap((text, index) => (index === Numbers.zero ? [{ text, isLink: false }] : [{ text: link, isLink: true }, { text, isLink: false }]))
+    .filter((part) => part.text.length > Numbers.zero);

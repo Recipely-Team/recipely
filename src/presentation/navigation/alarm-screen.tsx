@@ -18,7 +18,7 @@ import {
   mediaSizes,
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface AlarmScreenProps {
   timerId: string;
@@ -41,7 +41,7 @@ export const AlarmScreen = ({ timerId, recipeName }: AlarmScreenProps): React.JS
   const t = useTranslations();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const [scale] = useState(() => new Animated.Value(ValueConstants.one));
+  const [scale] = useState(() => new Animated.Value(Numbers.one));
 
   useEffect(() => {
     // Pulse animation
@@ -131,11 +131,11 @@ export const AlarmScreen = ({ timerId, recipeName }: AlarmScreenProps): React.JS
 
 const styles = StyleSheet.create({
   container: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     paddingHorizontal: spacing.xl,
   },
   content: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.md,

@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, fontSizes, lineHeights, radii, spacing } from '@presentation/base/theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -117,7 +117,7 @@ export const CreatorAccountSection = ({ onLayout }: CreatorAccountSectionProps):
       <ConfirmSheet
         visible={ig.isDisconnectOpen}
         title={copy.disconnectTitle}
-        message={copy.disconnectQ.replace('{h}', ig.connection.username ?? CharConstants.empty)}
+        message={copy.disconnectQ.replace('{h}', ig.connection.username ?? Chars.empty)}
         confirmLabel={copy.disconnect}
         destructive
         loading={ig.isDisconnecting}
@@ -147,6 +147,6 @@ const styles = StyleSheet.create({
   },
   rule: {
     height: borderWidths.hairline,
-    marginHorizontal: ValueConstants.zero,
+    marginHorizontal: Numbers.zero,
   },
 });

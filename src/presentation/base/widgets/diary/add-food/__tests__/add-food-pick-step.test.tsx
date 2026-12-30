@@ -1,6 +1,6 @@
 import { act } from 'react-test-renderer';
 import { FlashList } from '@shopify/flash-list';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import { configureFoodSearchStore } from '@application/diary/foods/food-search-store';
 import { SearchFoodsUseCase } from '@application/diary/foods/search/search-foods-use-case';
 import { SearchRecipeGroupUseCase } from '@application/diary/foods/search/search-recipe-group-use-case';

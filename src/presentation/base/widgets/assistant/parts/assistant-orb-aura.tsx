@@ -4,7 +4,7 @@ import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant
 import { useReduceMotion } from '@presentation/base/hooks/accessibility/use-reduce-motion';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, colorAlphas, opacities, radii } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** Two rings and three points, each starting a fraction of a cycle after the last. */
 const PHASE = { start: 0, half: 0.5, third: 0.33, twoThirds: 0.66 } as const;
@@ -32,15 +32,15 @@ export interface AssistantOrbAuraProps {
 export const AssistantOrbAura = ({ isSpeaking }: AssistantOrbAuraProps): React.JSX.Element => {
   const { colors } = useTheme();
   const shouldReduceMotion = useReduceMotion();
-  const [ring] = useState(() => new Animated.Value(ValueConstants.zero));
-  const [orbit] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [ring] = useState(() => new Animated.Value(Numbers.zero));
+  const [orbit] = useState(() => new Animated.Value(Numbers.zero));
 
   useEffect(() => {
     if (shouldReduceMotion) return;
     const spin = (value: Animated.Value, duration: number): Animated.CompositeAnimation =>
       Animated.loop(
         Animated.timing(value, {
-          toValue: ValueConstants.one,
+          toValue: Numbers.one,
           duration,
           easing: Easing.linear,
           useNativeDriver: true,
@@ -59,8 +59,8 @@ export const AssistantOrbAura = ({ isSpeaking }: AssistantOrbAuraProps): React.J
 
   const at = (value: Animated.Value, offset: number): Animated.AnimatedInterpolation<number> =>
     value.interpolate({
-      inputRange: [ValueConstants.zero, ValueConstants.one],
-      outputRange: [offset, offset + ValueConstants.one],
+      inputRange: [Numbers.zero, Numbers.one],
+      outputRange: [offset, offset + Numbers.one],
     });
 
   return (
@@ -73,15 +73,15 @@ export const AssistantOrbAura = ({ isSpeaking }: AssistantOrbAuraProps): React.J
             {
               borderColor: colors.primary + colorAlphas.medium,
               opacity: at(ring, offset).interpolate({
-                inputRange: [ValueConstants.zero, ValueConstants.one],
-                outputRange: [opacities.scrimStrong, ValueConstants.zero],
+                inputRange: [Numbers.zero, Numbers.one],
+                outputRange: [opacities.scrimStrong, Numbers.zero],
                 extrapolate: 'clamp',
               }),
               transform: [
                 {
                   scale: at(ring, offset).interpolate({
-                    inputRange: [ValueConstants.zero, ValueConstants.one],
-                    outputRange: [ValueConstants.one, assistantMetrics.orbRingGrowth],
+                    inputRange: [Numbers.zero, Numbers.one],
+                    outputRange: [Numbers.one, assistantMetrics.orbRingGrowth],
                     extrapolate: 'clamp',
                   }),
                 },
@@ -100,7 +100,7 @@ export const AssistantOrbAura = ({ isSpeaking }: AssistantOrbAuraProps): React.J
               transform: [
                 {
                   rotate: at(orbit, offset).interpolate({
-                    inputRange: [ValueConstants.zero, ValueConstants.one],
+                    inputRange: [Numbers.zero, Numbers.one],
                     outputRange: ['0deg', FULL_TURN],
                   }),
                 },
@@ -110,10 +110,10 @@ export const AssistantOrbAura = ({ isSpeaking }: AssistantOrbAuraProps): React.J
         >
           <View
             style={[
-              index === ValueConstants.zero ? styles.leadPoint : styles.point,
+              index === Numbers.zero ? styles.leadPoint : styles.point,
               {
                 backgroundColor: colors.primary,
-                opacity: index === ValueConstants.zero ? opacities.onMediaFaint : opacities.disabled,
+                opacity: index === Numbers.zero ? opacities.onMediaFaint : opacities.disabled,
               },
             ]}
           />
@@ -144,12 +144,12 @@ const styles = StyleSheet.create({
     width: assistantMetrics.orbLeadPoint,
     height: assistantMetrics.orbLeadPoint,
     borderRadius: radii.round,
-    marginTop: -assistantMetrics.orbLeadPoint / ValueConstants.two,
+    marginTop: -assistantMetrics.orbLeadPoint / Numbers.two,
   },
   point: {
     width: assistantMetrics.orbPoint,
     height: assistantMetrics.orbPoint,
     borderRadius: radii.round,
-    marginTop: -assistantMetrics.orbPoint / ValueConstants.two,
+    marginTop: -assistantMetrics.orbPoint / Numbers.two,
   },
 });

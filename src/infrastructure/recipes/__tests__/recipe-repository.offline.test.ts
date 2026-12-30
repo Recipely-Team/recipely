@@ -1,8 +1,6 @@
-import { NetworkFailure, NotFoundFailure, UnknownFailure, type Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { fail, type Failure, type KeyValueStore, ok, type Result } from 'shared-kernel';
+import { NetworkFailure, NotFoundFailure, UnknownFailure } from '@core/failure';
 import { RecipeNoteText } from '@domain/recipes/notes/recipe-note-text';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 import { RECIPE_COPIES_STORAGE_KEY } from '@infrastructure/constants/storage';
 import type { RecipeDto } from '@infrastructure/recipes/dtos/recipe-dto';
 import { RecipeCopyStore } from '@infrastructure/recipes/offline/recipe-copy-store';
@@ -18,15 +16,15 @@ const dtoOf = (id: string, over: Partial<RecipeDto> = {}): RecipeDto =>
     ...over,
   }) as RecipeDto;
 
-const memoryStore = (): KeyValueStoreInterface => {
+const memoryStore = (): KeyValueStore => {
   const values = new Map<string, string>();
   return {
-    getItem: async (key) => ok(values.get(key) ?? null),
-    setItem: async (key, value) => {
+    read: async (key) => ok(values.get(key) ?? null),
+    write: async (key, value) => {
       values.set(key, value);
       return ok(undefined);
     },
-    removeItem: async (key) => {
+    remove: async (key) => {
       values.delete(key);
       return ok(undefined);
     },
@@ -146,7 +144,7 @@ describe('RecipeCopyStore', () => {
 
   it.each(['not json', '{"id":"a"}', '[null, 3]'])('starts over from storage it cannot read (%s)', async (stored) => {
     const kv = memoryStore();
-    await kv.setItem(RECIPE_COPIES_STORAGE_KEY, stored);
+    await kv.write(RECIPE_COPIES_STORAGE_KEY, stored);
     const copies = new RecipeCopyStore(kv, RECIPE_COPIES_STORAGE_KEY);
 
     expect(await copies.find('a')).toBeNull();

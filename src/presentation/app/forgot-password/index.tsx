@@ -7,8 +7,7 @@ import { ForgotPasswordInputView } from '@presentation/app/forgot-password/body/
 import { ForgotPasswordSuccessView } from '@presentation/app/forgot-password/body/forgot-password-success-view';
 import { useTranslations } from '@presentation/i18n';
 import { RoutePaths } from '@presentation/base/constants';
-import { CharConstants } from '@core/constants';
-import { isBlank } from '@core/guards/type-guards';
+import { Chars, isBlank } from 'shared-kernel';
 
 export const ForgotPasswordScreen = (): React.JSX.Element => {
   const t = useTranslations();
@@ -16,7 +15,7 @@ export const ForgotPasswordScreen = (): React.JSX.Element => {
   const { authStore } = useStores();
   const requestPasswordReset = useStore(authStore, (s) => s.requestPasswordReset);
 
-  const [email, setEmail] = useState(CharConstants.empty);
+  const [email, setEmail] = useState(Chars.empty);
   const [isLoading, setLoading] = useState(false);
   const [wasSent, setSent] = useState(false);
   const [sendError, setSendError] = useState<string | undefined>(undefined);

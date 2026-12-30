@@ -3,7 +3,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useDebouncedValue } from '@presentation/base/hooks/interaction/use-debounced-value';
 import { useWebShellState } from '@presentation/base/web-shell/use-web-shell-state';
 import { SEARCH_DEBOUNCE_MS } from '@presentation/base/constants/search-debounce';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 /**
  * The feed's search text: what is typed, what is trimmed, what is asked for.
@@ -18,7 +18,7 @@ import { CharConstants, ValueConstants } from '@core/constants';
  */
 export const useFeedSearch = (hasTopNavigation: boolean) => {
   const { searchQuery: webSearchQuery, setSearchQuery: setWebSearchQuery } = useWebShellState();
-  const [search, setSearch] = useState(CharConstants.empty);
+  const [search, setSearch] = useState(Chars.empty);
 
   const { q: queryParam } = useLocalSearchParams<{ q?: string }>();
   const appliedQuery = useRef<string | undefined>(undefined);
@@ -37,10 +37,10 @@ export const useFeedSearch = (hasTopNavigation: boolean) => {
     setSearch,
     trimmedSearch,
     debouncedSearch,
-    isSearching: trimmedSearch.length > ValueConstants.zero,
+    isSearching: trimmedSearch.length > Numbers.zero,
     clearSearch: (): void => {
-      setSearch(CharConstants.empty);
-      setWebSearchQuery(CharConstants.empty);
+      setSearch(Chars.empty);
+      setWebSearchQuery(Chars.empty);
     },
   };
 };

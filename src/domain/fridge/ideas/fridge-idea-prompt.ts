@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
 import type { FridgeIdea } from '@domain/fridge/ideas/fridge-idea';
 import type { FridgeMaxMinutesType } from '@domain/fridge/ideas/fridge-max-minutes';
@@ -17,12 +17,12 @@ interface FridgeIdeaPromptInput {
 
 const compose = (input: FridgeIdeaPromptInput, have: readonly string[], wording: FridgePromptWording): string => {
   const { idea } = input;
-  const lines = [wording.dish(idea.title, idea.summary), wording.have(have.join(CharConstants.commaSpace))];
-  if (idea.missing.length > ValueConstants.zero) lines.push(wording.missing(idea.missing.join(CharConstants.commaSpace)));
+  const lines = [wording.dish(idea.title, idea.summary), wording.have(have.join(Chars.commaSpace))];
+  if (idea.missing.length > Numbers.zero) lines.push(wording.missing(idea.missing.join(Chars.commaSpace)));
   if (input.maxMinutes !== null) lines.push(wording.maxTime(input.maxMinutes));
   if (input.dietLabel !== null) lines.push(wording.diet(input.dietLabel));
   lines.push(wording.servings(input.servings));
-  return lines.join(CharConstants.newline);
+  return lines.join(Chars.newline);
 };
 
 /**
@@ -39,9 +39,9 @@ const compose = (input: FridgeIdeaPromptInput, have: readonly string[], wording:
 export const fridgeIdeaPrompt = (input: FridgeIdeaPromptInput, wording: FridgePromptWording): string => {
   let have = input.ingredients;
   let prompt = compose(input, have, wording);
-  while (prompt.length > FridgeLimits.promptMax && have.length > ValueConstants.one) {
-    have = have.slice(ValueConstants.zero, have.length - ValueConstants.one);
+  while (prompt.length > FridgeLimits.promptMax && have.length > Numbers.one) {
+    have = have.slice(Numbers.zero, have.length - Numbers.one);
     prompt = compose(input, have, wording);
   }
-  return prompt.slice(ValueConstants.zero, FridgeLimits.promptMax);
+  return prompt.slice(Numbers.zero, FridgeLimits.promptMax);
 };

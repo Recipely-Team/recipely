@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button';
@@ -32,7 +32,7 @@ export const AutomationsEmpty = ({ disabled, onCreate }: AutomationsEmptyProps):
           <View key={step} style={styles.step}>
             <View style={[styles.dot, { backgroundColor: colors.chipBackground }]}>
               <SizedText size={fontSizes.caption} weight={fontWeights.bold} color={colors.chipText}>
-                {String(index + ValueConstants.one)}
+                {String(index + Numbers.one)}
               </SizedText>
             </View>
             <SizedText size={fontSizes.medium} style={styles.stepText}>
@@ -55,6 +55,6 @@ const styles = StyleSheet.create({
   steps: { alignSelf: 'stretch', gap: spacing.md },
   step: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   dot: { width: AutomationMetrics.stepDot, height: AutomationMetrics.stepDot, borderRadius: radii.round, alignItems: 'center', justifyContent: 'center' },
-  stepText: { flex: ValueConstants.one },
+  stepText: { flex: Numbers.one },
   cta: { alignSelf: 'center', width: '100%', maxWidth: AutomationMetrics.emptyCtaMaxWidth },
 });

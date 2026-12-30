@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from 'shared-kernel';
 import type { InstagramFinalizeRequestDto } from '@infrastructure/instagram/write/instagram-finalize-request-dto';
 
 /** The return link's one-time code → `POST /me/instagram/finalize` body. */

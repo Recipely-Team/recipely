@@ -9,7 +9,7 @@ import { editableToSnapshot } from '@presentation/app/create-recipe/model/drafti
 import { recipeToEditable } from '@presentation/app/create-recipe/model/drafting/recipe-to-editable';
 import { buildRefineReply } from '@presentation/app/create-recipe/model/generation/build-refine-reply';
 import { diffEditableRecipes } from '@presentation/app/create-recipe/model/refine/diff-editable-recipes';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 import type { Dispatch, SetStateAction } from 'react';
 import type { DietProfile } from '@domain/diet/diet-profile';
@@ -84,7 +84,7 @@ export const useRefineProposal = ({
   const onSubmit = useCallback(
     async (instruction: string): Promise<void> => {
       const trimmed = instruction.trim();
-      if (trimmed.length === ValueConstants.zero || refining) return;
+      if (trimmed.length === Numbers.zero || refining) return;
 
       if (proposal !== null) {
         setProposal(null);
@@ -103,7 +103,7 @@ export const useRefineProposal = ({
         const changes = diffEditableRecipes(recipe, proposed);
         const reply = buildRefineReply(refined, t.createRecipe.aiUpdated);
         setChatHistory((h) => [...h, { role: ChatRole.Assistant, content: reply }]);
-        if (changes.length > ValueConstants.zero) {
+        if (changes.length > Numbers.zero) {
           setProposal({ recipe: proposed, changes, reply });
           // The answer landed behind a closed panel: say so.
           if (!chatExpanded && mounted.current) showSuccessToast(t.createRecipe.proposalWaiting);

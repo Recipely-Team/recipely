@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { StyleSheet } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
@@ -28,10 +28,10 @@ const CollectionTileComponent = ({ collection, width, onOpen }: CollectionTilePr
       style={({ pressed }) => [styles.tile, { width, opacity: pressed ? opacities.pressedSubtle : opacities.full }]}
     >
       <CollectionCover covers={collection.covers} style={styles.cover} iconSize={iconSizes.brandInline} />
-      <SizedText size={fontSizes.medium} weight={fontWeights.bold} numberOfLines={ValueConstants.two}>
+      <SizedText size={fontSizes.medium} weight={fontWeights.bold} numberOfLines={Numbers.two}>
         {collection.name}
       </SizedText>
-      <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+      <SizedText size={fontSizes.caption} color={colors.textSubtle} numberOfLines={Numbers.one}>
         {count}
       </SizedText>
     </Pressable>

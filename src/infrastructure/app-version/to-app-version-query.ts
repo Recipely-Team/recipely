@@ -1,4 +1,4 @@
-import type { RequestMapper } from '@core/mapper/request-mapper';
+import type { RequestMapper } from 'shared-kernel';
 import type { AppVersionQueryDto } from '@infrastructure/app-version/app-version-query-dto';
 
 /** The build being asked about, as `GET /app/version` reads it. */

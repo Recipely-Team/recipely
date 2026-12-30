@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { spacing, controlSizes, zIndices, layoutSizes } from '@presentation/base/theme';
 import { Toast } from '@presentation/base/feedback/toast';
 import { toastStore } from '@presentation/base/feedback/toast-store';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const MAX_WIDTH = layoutSizes.maxContentXl;
 
@@ -18,7 +18,7 @@ export const ToastHost = (): React.JSX.Element | null => {
   const dismiss = useStore(toastStore, (s) => s.dismiss);
   const insets = useSafeAreaInsets();
 
-  if (toasts.length === ValueConstants.zero) return null;
+  if (toasts.length === Numbers.zero) return null;
 
   return (
     <View

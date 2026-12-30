@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import type { StoreStatus } from '@application/store/store-status';
 
 export interface UserProfileError {

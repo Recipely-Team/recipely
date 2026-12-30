@@ -7,11 +7,11 @@ import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, controlSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 
 /** Grows the 36 pt round button to the 44 pt minimum touch target. */
-const TARGET_SLOP = (controlSizes.touchTarget - controlSizes.iconBtn) / ValueConstants.two;
+const TARGET_SLOP = (controlSizes.touchTarget - controlSizes.iconBtn) / Numbers.two;
 export interface NotificationsHeaderProps {
   unreadCount: number;
   onBack: () => void;
@@ -38,7 +38,7 @@ export const NotificationsHeader = ({ unreadCount, onBack, onMarkAllRead }: Noti
       <ThemedText variant="subtitle" style={styles.headerTitle}>
         {t.notifications.title}
       </ThemedText>
-      {unreadCount > ValueConstants.zero ? (
+      {unreadCount > Numbers.zero ? (
         <Pressable
           onPress={onMarkAllRead}
           style={styles.markReadBtn}
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerTitle: { flex: ValueConstants.one, textAlign: 'center', fontWeight: fontWeights.bold },
+  headerTitle: { flex: Numbers.one, textAlign: 'center', fontWeight: fontWeights.bold },
   markReadBtn: { paddingHorizontal: spacing.sm, minHeight: controlSizes.touchTarget, justifyContent: 'center' },
   markReadLabel: { fontWeight: fontWeights.semibold },
   headerSpacer: { width: controlSizes.iconBtn },

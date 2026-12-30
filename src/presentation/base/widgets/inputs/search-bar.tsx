@@ -6,7 +6,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, iconSizes, controlSizes, BrandColors } from '@presentation/base/theme';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useTranslations } from '@presentation/i18n';
 
 /** The longest search the backend accepts. */
@@ -39,11 +39,11 @@ export const SearchBar = ({ value, onChangeText, placeholder }: SearchBarProps):
         autoCorrect={false}
         maxLength={SEARCH_MAX_CHARS}
       />
-      {value.length > ValueConstants.zero ? (
+      {value.length > Numbers.zero ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t.common.clear}
-          onPress={() => onChangeText(CharConstants.empty)}
+          onPress={() => onChangeText(Chars.empty)}
           hitSlop={spacing.sm}
         >
           <Ionicons name="close-circle" size={iconSizes.lg} color={colors.textMuted} />
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   // The ring is the pill's; `outlineStyle` is web-only, so RN's TextStyle has no such key.
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
   input: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontSize: fontSizes.body,
     backgroundColor: BrandColors.transparent,
     outlineStyle: 'none',

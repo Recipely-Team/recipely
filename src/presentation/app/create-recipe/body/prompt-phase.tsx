@@ -18,9 +18,8 @@ import { StartBlankButton } from '@presentation/app/create-recipe/items/prompt/s
 import { PromptModeCards } from '@presentation/app/create-recipe/items/prompt/prompt-mode-cards';
 import { FieldErrorText } from '@presentation/app/create-recipe/items/field-error-text';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
-import { ValueConstants } from '@core/constants';
+import { isBlank, Numbers } from 'shared-kernel';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
-import { isBlank } from '@core/guards/type-guards';
 
 export interface PromptPhaseProps {
   insets: EdgeInsets;
@@ -91,8 +90,8 @@ export const PromptPhase = ({
       >
         <LinearGradient
           colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-          start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-          end={{ x: ValueConstants.one, y: ValueConstants.one }}
+          start={{ x: Numbers.zero, y: Numbers.zero }}
+          end={{ x: Numbers.one, y: Numbers.one }}
           style={[styles.hero, shadows.md]}
         >
           <Ionicons name="sparkles" size={iconSizes.illustration} color={colors.onOverlay} style={styles.heroBgIcon} />
@@ -163,8 +162,8 @@ export const PromptPhase = ({
         >
           <LinearGradient
             colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-            start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-            end={{ x: ValueConstants.one, y: ValueConstants.one }}
+            start={{ x: Numbers.zero, y: Numbers.zero }}
+            end={{ x: Numbers.one, y: Numbers.one }}
             style={styles.ctaInner}
           >
             <Ionicons name="sparkles" size={iconSizes.md} color={colors.primaryText} />
@@ -181,7 +180,7 @@ export const PromptPhase = ({
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -268,7 +267,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   ctaInner: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

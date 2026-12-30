@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
@@ -15,8 +15,8 @@ export interface StepIngredientsCardProps {
 export const StepIngredientsCard = ({ lines }: StepIngredientsCardProps): React.JSX.Element | null => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  if (lines.length === ValueConstants.zero) return null;
-  const label = `${t.cookMode.stepUses}${CharConstants.colonSpace}${lines.join(CharConstants.commaSpace)}`;
+  if (lines.length === Numbers.zero) return null;
+  const label = `${t.cookMode.stepUses}${Chars.colonSpace}${lines.join(Chars.commaSpace)}`;
   return (
     <View accessible accessibilityLabel={label} style={[styles.card, { backgroundColor: colors.cardBackground, borderColor: colors.cardBorder }]}>
       <ThemedText variant="caption" style={[styles.title, { color: colors.textMuted }]}>
@@ -26,7 +26,7 @@ export const StepIngredientsCard = ({ lines }: StepIngredientsCardProps): React.
         const { qty, name } = IngredientLine.of(raw).split();
         return (
           <View key={`${String(index)}${raw}`} style={styles.row}>
-            {qty.length > ValueConstants.zero ? (
+            {qty.length > Numbers.zero ? (
               <View style={[styles.amount, { backgroundColor: colors.chipBackground }]}>
                 <ThemedText variant="caption" style={[styles.amountText, { color: colors.chipText }]}>
                   {qty}
@@ -34,7 +34,7 @@ export const StepIngredientsCard = ({ lines }: StepIngredientsCardProps): React.
               </View>
             ) : null}
             <ThemedText variant="body" style={[styles.name, { color: colors.text }]}>
-              {name.length > ValueConstants.zero ? name : raw}
+              {name.length > Numbers.zero ? name : raw}
             </ThemedText>
           </View>
         );
@@ -64,5 +64,5 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
   },
   amountText: { fontSize: fontSizes.small, fontWeight: fontWeights.bold },
-  name: { flexShrink: ValueConstants.one },
+  name: { flexShrink: Numbers.one },
 });

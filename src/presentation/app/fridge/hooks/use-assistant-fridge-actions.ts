@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
@@ -26,7 +26,7 @@ interface AssistantFridgeDeps {
 
 /** The word the model says for the camera; anything else opens the library. */
 const CAMERA = 'camera';
-const LIST_JOIN = CharConstants.commaSpace;
+const LIST_JOIN = Chars.commaSpace;
 
 /**
  * **Cook from my fridge, by voice** — every step a tap reaches.
@@ -56,10 +56,10 @@ export const useAssistantFridgeActions = ({ flow, cook, addMissing, onBack }: As
     [
       `fridge step=${view.step}`,
       `photos=${String(state.photos.length)}`,
-      ...(state.note.length > ValueConstants.zero ? [`note=${state.note}`] : []),
+      ...(state.note.length > Numbers.zero ? [`note=${state.note}`] : []),
       `ingredients=${chips.join(LIST_JOIN)}`,
       `filters=time:${state.filters.maxMinutes === null ? 'any' : String(state.filters.maxMinutes)} diet:${state.filters.diet} servings:${String(state.filters.servings)}`,
-      ...(isIdeas ? [`ideas=${ideas.map((idea, i) => `${String(i + ValueConstants.one)}) ${idea.title}`).join(CharConstants.space)}`] : []),
+      ...(isIdeas ? [`ideas=${ideas.map((idea, i) => `${String(i + Numbers.one)}) ${idea.title}`).join(Chars.space)}`] : []),
     ].join(SCREEN_PART_SEPARATOR);
   useAssistantScreenContent(describe);
   useAssistantScreenReading(describe);
@@ -81,7 +81,7 @@ export const useAssistantFridgeActions = ({ flow, cook, addMissing, onBack }: As
   useAssistantAction(
     AssistantAction.ScanFridge,
     async (): Promise<AssistantActionResultType> => {
-      if (state.photos.length === ValueConstants.zero) return { ok: false, error: AssistantActionError.NotReady };
+      if (state.photos.length === Numbers.zero) return { ok: false, error: AssistantActionError.NotReady };
       void flow.findIngredients();
       return { ok: true, awaiting: true };
     },
@@ -91,8 +91,8 @@ export const useAssistantFridgeActions = ({ flow, cook, addMissing, onBack }: As
   useAssistantAction(
     AssistantAction.AddIngredient,
     async (arg?: string): Promise<AssistantActionResultType> => {
-      const name = arg?.trim() ?? CharConstants.empty;
-      if (name.length === ValueConstants.zero) return { ok: false, error: AssistantActionError.Empty };
+      const name = arg?.trim() ?? Chars.empty;
+      if (name.length === Numbers.zero) return { ok: false, error: AssistantActionError.Empty };
       if (isCapture) flow.typeInstead();
       flow.addChip(name);
       return { ok: true, title: name };
@@ -141,7 +141,7 @@ export const useAssistantFridgeActions = ({ flow, cook, addMissing, onBack }: As
         flow.showMore();
         return { ok: true, awaiting: true };
       }
-      if (chips.length === ValueConstants.zero) return { ok: false, error: AssistantActionError.NoIngredients };
+      if (chips.length === Numbers.zero) return { ok: false, error: AssistantActionError.NoIngredients };
       flow.showIdeas();
       return { ok: true, awaiting: true };
     },

@@ -7,7 +7,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontSizes, fontWeights, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface PhotoGridTileProps {
   url: string;
@@ -48,7 +48,7 @@ export const PhotoGridTile = ({ url, focus, isCover, size, x, y, onRemove, onSet
             onPress={onSetCover}
             style={[styles.setCover, { backgroundColor: colors.overlay }]}
           >
-            <ThemedText numberOfLines={ValueConstants.one} style={[styles.setCoverText, { color: colors.onOverlay }]}>
+            <ThemedText numberOfLines={Numbers.one} style={[styles.setCoverText, { color: colors.onOverlay }]}>
               {t.mediaPicker.setCover}
             </ThemedText>
           </Pressable>
@@ -80,13 +80,13 @@ const styles = StyleSheet.create({
     borderRadius: radii.md + borderWidths.medium,
   },
   tile: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderRadius: radii.md,
     borderWidth: borderWidths.hairline,
     overflow: 'hidden',
   },
   tileCover: {
-    borderWidth: ValueConstants.zero,
+    borderWidth: Numbers.zero,
   },
   image: {
     width: '100%',

@@ -11,7 +11,7 @@ import { spacing, radii, aspectRatios } from '@presentation/base/theme';
 import { WebAiBanner } from '@presentation/app/recipes/items/banners/web-ai-banner';
 import { aiPanelInRow, HeroFlex } from '@presentation/app/recipes/model/hero/hero-band-layout';
 import { HERO_MIN_RECIPES } from '@presentation/app/recipes/model/hero/hero-min-recipes';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** Window width (px) below which the hero collapses to the featured card only. */
 const STACK_WIDTH = 700;
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   featured: {
-    minWidth: ValueConstants.zero,
+    minWidth: Numbers.zero,
   },
   // The placeholder borrows the card ratio so the band does not resize on load.
   featuredRatio: {
@@ -151,10 +151,10 @@ const styles = StyleSheet.create({
     aspectRatio: aspectRatios.heroWide,
   },
   miniSlot: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   aiSlot: {
-    minWidth: ValueConstants.zero,
+    minWidth: Numbers.zero,
   },
   // Below the wide breakpoint the panel takes its own line.
   aiBand: {
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
   },
   mini: {
-    minWidth: ValueConstants.zero,
+    minWidth: Numbers.zero,
     flexDirection: 'column',
     gap: spacing.sm2,
   },

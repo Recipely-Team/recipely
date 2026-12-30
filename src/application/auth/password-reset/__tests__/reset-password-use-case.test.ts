@@ -1,7 +1,7 @@
 import { FakeAuthRepository } from '@application/__fixtures__/fake-auth-repository';
 import { ResetPasswordUseCase } from '@application/auth/password-reset/reset-password-use-case';
+import { fail, ok } from 'shared-kernel';
 import { NotFoundFailure, ValidationFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 
 describe('ResetPasswordUseCase', () => {
   it('returns ok(undefined) when the repository resolves successfully', async () => {

@@ -1,6 +1,5 @@
-import type { Result } from '@core/result/result';
-import { fail, ok } from '@core/result/result-helpers';
-import { NotFoundFailure, type Failure } from '@core/failure';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { NotFoundFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';
 import type { FoodDetail } from '@domain/diary/foods/product/food-detail';

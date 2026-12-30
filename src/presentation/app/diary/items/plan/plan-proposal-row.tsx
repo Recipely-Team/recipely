@@ -10,7 +10,7 @@ import { mealLabel } from '@presentation/base/utils/diary/meal-label';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { borderWidths, fontSizes, fontWeights, iconSizes, mealPlanSizes, radii, spacing, controlSizes } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import type { ProposalRow } from '@presentation/app/diary/model/plan/proposal-row';
 
 export interface PlanProposalRowProps {
@@ -18,7 +18,7 @@ export interface PlanProposalRowProps {
   onSwap: (key: string) => void;
 }
 
-const META_JOIN = CharConstants.middotSpaced;
+const META_JOIN = Chars.middotSpaced;
 
 /**
  * One open meal in the Plan my week proposal (prototype §2, step 2): the
@@ -43,16 +43,16 @@ export const PlanProposalRow = ({ row, onSwap }: PlanProposalRowProps): React.JS
   const recipe = row.shown;
   const meta = [
     formatPerServing(t, recipe.caloriesPerServing, locale),
-    recipe.totalTimeMinutes !== null ? `${recipe.totalTimeMinutes} ${t.recipes.minutes}` : CharConstants.empty,
-  ].filter((part) => part.length > ValueConstants.zero).join(META_JOIN);
+    recipe.totalTimeMinutes !== null ? `${recipe.totalTimeMinutes} ${t.recipes.minutes}` : Chars.empty,
+  ].filter((part) => part.length > Numbers.zero).join(META_JOIN);
 
   return (
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.cardBorder }]}>
       <FoodThumb imageUrl={recipe.imageUrl} icon={recipe.imageUrl === null ? FoodThumbIcon.Food : null} size={mealPlanSizes.pickThumb} />
       <View style={styles.text}>
         <SizedText size={fontSizes.small} weight={fontWeights.bold} color={colors.textMuted}>{slot}</SizedText>
-        <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} numberOfLines={ValueConstants.one}>{recipe.name}</SizedText>
-        <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={ValueConstants.one}>{meta}</SizedText>
+        <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} numberOfLines={Numbers.one}>{recipe.name}</SizedText>
+        <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={Numbers.one}>{meta}</SizedText>
       </View>
       {row.other !== null ? (
         <Pressable
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     gap: spacing.xxs,
     justifyContent: 'center',
   },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
   swap: {
     flexDirection: 'row',
     alignItems: 'center',

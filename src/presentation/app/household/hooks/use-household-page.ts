@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { useStore } from 'zustand';
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import { StoreStatus } from '@application/store/store-status';
 import { householdOf } from '@application/households/household-of';
 import { useHouseholdInvite } from '@presentation/app/household/hooks/use-household-invite';

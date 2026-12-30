@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { FoldOrientation } from '@domain/display/fold-orientation';
 import type { WindowPosture } from '@domain/display/window-posture';
 import type { FoldPanes } from '@presentation/base/responsive/fold/fold-panes';
@@ -17,7 +17,7 @@ import type { FoldPanes } from '@presentation/base/responsive/fold/fold-panes';
 export const splitAtHinge = (width: number, height: number, fold: WindowPosture | null): FoldPanes | null => {
   if (fold === null || !fold.isSeparating) return null;
   const { hinge } = fold;
-  const origin = ValueConstants.zero;
+  const origin = Numbers.zero;
   if (fold.orientation === FoldOrientation.Vertical) {
     const secondX = hinge.x + hinge.width;
     if (hinge.x <= origin || secondX >= width) return null;

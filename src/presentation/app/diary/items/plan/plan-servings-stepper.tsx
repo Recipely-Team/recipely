@@ -6,7 +6,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatPlanServings } from '@presentation/base/utils/meal-plan/format-plan-servings';
 import { borderWidths, fontWeights, iconSizes, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface PlanServingsStepperProps {
   servings: number;
@@ -39,16 +39,16 @@ export const PlanServingsStepper = ({ servings, onStep, compact = false }: PlanS
   );
   return (
     <View style={[styles.track, compact ? styles.fill : null, { minHeight: height, backgroundColor: colors.background, borderColor: colors.cardBorder }]}>
-      {button('remove', ValueConstants.minusOne, strings.decreaseServings)}
+      {button('remove', Numbers.minusOne, strings.decreaseServings)}
       <SizedText
         size={compact ? mealPlanSizes.stepperTextWeb : mealPlanSizes.stepperText}
         weight={fontWeights.bold}
-        numberOfLines={ValueConstants.one}
+        numberOfLines={Numbers.one}
         style={[styles.value, compact ? styles.valueFill : null]}
       >
         {formatPlanServings(t, servings, locale)}
       </SizedText>
-      {button('add', ValueConstants.one, strings.increaseServings)}
+      {button('add', Numbers.one, strings.increaseServings)}
     </View>
   );
 };
@@ -65,5 +65,5 @@ const styles = StyleSheet.create({
   value: { paddingHorizontal: spacing.xs, fontVariant: ['tabular-nums'] },
   /** The web card's stepper spans the card, its label centred between the buttons. */
   fill: { alignSelf: 'stretch' },
-  valueFill: { flex: ValueConstants.one, textAlign: 'center', paddingHorizontal: ValueConstants.zero },
+  valueFill: { flex: Numbers.one, textAlign: 'center', paddingHorizontal: Numbers.zero },
 });

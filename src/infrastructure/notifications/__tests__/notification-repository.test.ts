@@ -1,4 +1,4 @@
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import { NotificationRepository } from '@infrastructure/notifications/notification-repository';
 import type { NotificationItemDto } from '@infrastructure/notifications/dtos/notification-item-dto';

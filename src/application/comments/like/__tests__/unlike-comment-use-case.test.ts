@@ -1,8 +1,6 @@
 import { UnlikeCommentUseCase } from '@application/comments/like/unlike-comment-use-case';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
 import type { CommentRepositoryInterface } from '@domain/comments/comment-repository-interface';
 
 interface UnlikeCall {

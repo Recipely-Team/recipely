@@ -3,7 +3,7 @@ import { SuffixField } from '@presentation/base/widgets/diary/suffix-field';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { diarySizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 /** One box of a measurement; height in feet has two. */
 interface NumberBox {
@@ -33,7 +33,7 @@ export const BodyNumberField = ({ label, boxes, error }: BodyNumberFieldProps): 
             key={unit}
             value={value}
             onChangeText={onChange}
-            accessibilityLabel={[label, unit].join(CharConstants.commaSpace)}
+            accessibilityLabel={[label, unit].join(Chars.commaSpace)}
             suffix={unit}
             numeric
             style={styles.box}
@@ -50,7 +50,7 @@ export const BodyNumberField = ({ label, boxes, error }: BodyNumberFieldProps): 
 };
 
 const styles = StyleSheet.create({
-  field: { flexGrow: ValueConstants.one, flexBasis: diarySizes.bodyFieldMinWidth, gap: spacing.xs2 },
+  field: { flexGrow: Numbers.one, flexBasis: diarySizes.bodyFieldMinWidth, gap: spacing.xs2 },
   boxes: { flexDirection: 'row', gap: spacing.sm },
-  box: { flex: ValueConstants.one },
+  box: { flex: Numbers.one },
 });

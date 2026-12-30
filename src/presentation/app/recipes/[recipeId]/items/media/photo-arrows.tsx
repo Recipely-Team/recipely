@@ -7,7 +7,7 @@ import { BrandColors } from '@presentation/base/theme/colors/palette/brand-color
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { controlSizes, durations, iconSizes, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface PhotoArrowsProps {
   current: number;
@@ -25,10 +25,10 @@ export interface PhotoArrowsProps {
  */
 export const PhotoArrows = ({ current, total, revealed, onStep }: PhotoArrowsProps): React.JSX.Element => {
   const t = useTranslations();
-  const opacity = useSharedValue(revealed ? ValueConstants.one : ValueConstants.zero);
+  const opacity = useSharedValue(revealed ? Numbers.one : Numbers.zero);
 
   useEffect(() => {
-    opacity.set(withTiming(revealed ? ValueConstants.one : ValueConstants.zero, { duration: durations.hover }));
+    opacity.set(withTiming(revealed ? Numbers.one : Numbers.zero, { duration: durations.hover }));
   }, [revealed, opacity]);
 
   const fade = useAnimatedStyle(() => ({ opacity: opacity.get() }));
@@ -36,24 +36,24 @@ export const PhotoArrows = ({ current, total, revealed, onStep }: PhotoArrowsPro
 
   return (
     <>
-      {current > ValueConstants.zero ? (
+      {current > Numbers.zero ? (
         <Animated.View style={[styles.arrow, styles.left, fade]} pointerEvents={pointer}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t.recipes.previousPhoto}
-            onPress={() => onStep(-ValueConstants.one)}
+            onPress={() => onStep(-Numbers.one)}
             style={[styles.button, shadows.md]}
           >
             <Ionicons name="chevron-back" size={iconSizes.xl} color={BrandColors.photoControlInk} />
           </Pressable>
         </Animated.View>
       ) : null}
-      {current < total - ValueConstants.one ? (
+      {current < total - Numbers.one ? (
         <Animated.View style={[styles.arrow, styles.right, fade]} pointerEvents={pointer}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t.recipes.nextPhoto}
-            onPress={() => onStep(ValueConstants.one)}
+            onPress={() => onStep(Numbers.one)}
             style={[styles.button, shadows.md]}
           >
             <Ionicons name="chevron-forward" size={iconSizes.xl} color={BrandColors.photoControlInk} />
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   arrow: {
     position: 'absolute',
     top: '50%',
-    marginTop: -controlSizes.floatingBtn / ValueConstants.two,
+    marginTop: -controlSizes.floatingBtn / Numbers.two,
   },
   left: { left: spacing.md },
   right: { right: spacing.md },

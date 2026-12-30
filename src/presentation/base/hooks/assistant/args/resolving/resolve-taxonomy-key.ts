@@ -1,6 +1,6 @@
 import { foldForMatch } from '@presentation/base/hooks/assistant/args/resolving/fold-for-match';
 import { machineLower } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** The shape every taxonomy list shares: a machine key and the name a user reads. */
 interface TaxonomyOption {
@@ -43,7 +43,7 @@ export function resolveTaxonomyKey(
   const wantedKey = machineLower(value);
   const wantedName = foldForMatch(value);
   // Nothing to match.
-  if (wantedName.length === ValueConstants.zero) return null;
+  if (wantedName.length === Numbers.zero) return null;
 
   const exact = options.find(
     (item) => machineLower(item.key) === wantedKey || foldForMatch(item.name) === wantedName,
@@ -54,13 +54,13 @@ export function resolveTaxonomyKey(
   const suffixed: { key: string; name: string }[] = [];
   for (const item of options) {
     const name = foldForMatch(item.name);
-    if (name.length === ValueConstants.zero) continue;
+    if (name.length === Numbers.zero) continue;
     const hit = matchIn(wantedName, name);
     if (hit === MatchKind.Whole) standalone.push({ key: item.key, name });
     else if (hit === MatchKind.Suffixed) suffixed.push({ key: item.key, name });
   }
 
-  const found = standalone.length > ValueConstants.zero ? standalone : suffixed;
+  const found = standalone.length > Numbers.zero ? standalone : suffixed;
 
   // A name contained in another match is the same option.
   const distinct = found.filter(
@@ -70,12 +70,12 @@ export function resolveTaxonomyKey(
       ),
   );
 
-  if (distinct.length === ValueConstants.one) return distinct[ValueConstants.zero]?.key ?? null;
+  if (distinct.length === Numbers.one) return distinct[Numbers.zero]?.key ?? null;
 
   // No exact hit: try the distinguishing word ("kırmızı" for "Kırmızı Kor").
   const wanted = wantedName.length < SHORTEST_PARTIAL ? MatchKind.Whole : MatchKind.Suffixed;
   const named = options.filter((item) => matchIn(foldForMatch(item.name), wantedName) >= wanted);
-  return named.length === ValueConstants.one ? (named[ValueConstants.zero]?.key ?? null) : null;
+  return named.length === Numbers.one ? (named[Numbers.zero]?.key ?? null) : null;
 }
 
 /** Below this length, a word must sit in a name whole: "j" is not "Japon". */
@@ -88,19 +88,19 @@ type MatchKindType = (typeof MatchKind)[keyof typeof MatchKind];
 /** The best way `needle` occurs in `haystack`, always starting a word. */
 function matchIn(haystack: string, needle: string): MatchKindType {
   // An empty needle would never advance indexOf.
-  if (needle.length === ValueConstants.zero) return MatchKind.None;
+  if (needle.length === Numbers.zero) return MatchKind.None;
 
   let best: MatchKindType = MatchKind.None;
-  let from = ValueConstants.zero;
+  let from = Numbers.zero;
   for (;;) {
     const at = haystack.indexOf(needle, from);
-    if (at === ValueConstants.minusOne) return best;
-    const before = at === ValueConstants.zero ? undefined : haystack[at - ValueConstants.one];
+    if (at === Numbers.minusOne) return best;
+    const before = at === Numbers.zero ? undefined : haystack[at - Numbers.one];
     if (!isLetter(before)) {
       if (!isLetter(haystack[at + needle.length])) return MatchKind.Whole;
       best = MatchKind.Suffixed;
     }
-    from = at + ValueConstants.one;
+    from = at + Numbers.one;
   }
 }
 

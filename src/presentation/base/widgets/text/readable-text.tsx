@@ -1,7 +1,6 @@
 import { useContext } from 'react';
 import { Text, type TextProps } from 'react-native';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isString } from '@core/guards/type-guards';
+import { Chars, isString, Numbers } from 'shared-kernel';
 import { ScreenElementKind } from '@domain/assistant/screen/screen-element-kind';
 import { useScreenElement } from '@presentation/base/hooks/assistant/screen/use-screen-element';
 import { rightToLeftLine } from '@presentation/base/widgets/direction/right-to-left-line';
@@ -38,7 +37,7 @@ export const ReadableText = (props: TextProps): React.JSX.Element => {
   useScreenElement(ScreenElementKind.Text, () => ({
     label:
       props.accessibilityElementsHidden === true || props.importantForAccessibility === 'no-hide-descendants'
-        ? CharConstants.empty
+        ? Chars.empty
         : textOfChildren(props.children, false),
   }));
   const words = textOfChildren(props.children, false);
@@ -50,4 +49,4 @@ export const ReadableText = (props: TextProps): React.JSX.Element => {
   return <Text {...props} style={[direction, props.style, isJoinedScript ? UNSPACED : undefined, tallLine]}>{children}</Text>;
 };
 
-const UNSPACED = { letterSpacing: ValueConstants.zero };
+const UNSPACED = { letterSpacing: Numbers.zero };

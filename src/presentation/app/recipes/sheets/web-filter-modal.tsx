@@ -12,7 +12,7 @@ import { useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { spacing, fontSizes, fontWeights, letterSpacings, layoutSizes } from '@presentation/base/theme';
 import { DIFFICULTY_VALUES, type Difficulty } from '@domain/recipes/difficulty';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface WebFilterModalProps {
   visible: boolean;
@@ -123,7 +123,7 @@ export const WebFilterModal = ({
             {TIME_OPTIONS.map((m) => (
               <WebFilterChip
                 key={m}
-                label={m === ValueConstants.zero ? t.recipes.any : `≤ ${m} ${t.recipes.minutes}`}
+                label={m === Numbers.zero ? t.recipes.any : `≤ ${m} ${t.recipes.minutes}`}
                 active={pending.maxTime === m}
                 onToggle={() => onSetMaxTime(m)}
               />

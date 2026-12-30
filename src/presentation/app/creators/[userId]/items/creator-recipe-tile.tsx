@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { aspectRatios, borderWidths, fontSizes, fontWeights, opacities, radii, spacing } from '@presentation/base/theme';
 import { RecipeImage } from '@presentation/base/widgets/media/recipe-image';
@@ -29,11 +29,11 @@ const CreatorRecipeTileComponent = ({ recipe, onOpen }: CreatorRecipeTileProps):
   const t = useTranslations();
   const colors = useTheme().colors;
   const meta = [
-    recipe.rating > ValueConstants.zero ? `${STAR} ${formatRating(recipe.rating)}` : null,
+    recipe.rating > Numbers.zero ? `${STAR} ${formatRating(recipe.rating)}` : null,
     recipe.totalTimeMinutes === null ? null : t.recipes.heroTotalMin.replace('{n}', String(recipe.totalTimeMinutes)),
   ]
     .filter((part): part is string => part !== null)
-    .join(CharConstants.middotSpaced);
+    .join(Chars.middotSpaced);
 
   return (
     <Pressable
@@ -48,11 +48,11 @@ const CreatorRecipeTileComponent = ({ recipe, onOpen }: CreatorRecipeTileProps):
           <ProvenanceSeal marks={recipe.provenanceMarks()} surface={SealSurface.Photo} size={CreatorProfileMetrics.tileSeal} />
         </View>
       </View>
-      <SizedText size={fontSizes.caption} weight={fontWeights.bold} numberOfLines={ValueConstants.two}>
+      <SizedText size={fontSizes.caption} weight={fontWeights.bold} numberOfLines={Numbers.two}>
         {recipe.name}
       </SizedText>
-      {meta === CharConstants.empty ? null : (
-        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+      {meta === Chars.empty ? null : (
+        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
           {meta}
         </SizedText>
       )}
@@ -64,8 +64,8 @@ export const CreatorRecipeTile = memo(CreatorRecipeTileComponent);
 
 const styles = StyleSheet.create({
   tile: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
     gap: spacing.xs2,
   },
   photo: {

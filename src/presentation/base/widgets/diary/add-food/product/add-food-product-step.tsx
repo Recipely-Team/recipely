@@ -3,7 +3,7 @@ import { StoreStatus } from '@application/store/store-status';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { FoodUnit } from '@domain/diary/foods/units/food-unit';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { MealPicker } from '@presentation/base/widgets/diary/add-food/meal-picker';
 import { NutrientTotalBox } from '@presentation/base/widgets/diary/add-food/detail/nutrient-total-box';
@@ -57,7 +57,7 @@ export const AddFoodProductStep = (props: AddFoodProductStepProps): React.JSX.El
   return (
     <ScrollView contentContainerStyle={styles.stack} showsVerticalScrollIndicator={false}>
       <ProductHeader product={product} date={props.date} canGoBack={props.canGoBack} onBack={props.onBack} />
-      {variants.length > ValueConstants.zero && product.baseUnit !== null ? (
+      {variants.length > Numbers.zero && product.baseUnit !== null ? (
         <View style={styles.section}>
           {label(strings.variant)}
           <VariantPicker variants={variants} selected={model.variantIndex} baseUnit={product.baseUnit} onSelect={props.onVariantChange} />
@@ -71,7 +71,7 @@ export const AddFoodProductStep = (props: AddFoodProductStepProps): React.JSX.El
           <SizedText size={fontSizes.caption} muted style={styles.equals}>
             {quantity.isBaseUnit || product.baseUnit === null
               ? null
-              : strings.equals.replace('{v}', formatFoodPortion(t, { key: product.baseUnit, amount: ValueConstants.one }, quantity.baseAmount, product.baseUnit, locale))}
+              : strings.equals.replace('{v}', formatFoodPortion(t, { key: product.baseUnit, amount: Numbers.one }, quantity.baseAmount, product.baseUnit, locale))}
           </SizedText>
           <AmountStepper
             value={quantity.isBaseUnit ? formatFoodPortion(t, quantity.unit, quantity.value, product.baseUnit, locale) : formatOneDecimal(quantity.value, locale)}
@@ -88,7 +88,7 @@ export const AddFoodProductStep = (props: AddFoodProductStepProps): React.JSX.El
       </View>
       {product.isBranded && product.baseUnit !== null ? (
         <SizedText size={fontSizes.small} muted>
-          {strings.sourceNote.replace('{u}', unitWord(t, product.baseUnit, ValueConstants.zero))}
+          {strings.sourceNote.replace('{u}', unitWord(t, product.baseUnit, Numbers.zero))}
         </SizedText>
       ) : null}
     </ScrollView>
@@ -99,5 +99,5 @@ const styles = StyleSheet.create({
   stack: { gap: spacing.lg, paddingBottom: spacing.sm },
   section: { gap: spacing.sm },
   amountRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.xs },
-  equals: { flex: ValueConstants.one },
+  equals: { flex: Numbers.one },
 });

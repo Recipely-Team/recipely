@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, controlSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 
@@ -50,5 +50,5 @@ const styles = StyleSheet.create({
     borderRadius: radii.round,
     borderWidth: borderWidths.hairline,
   },
-  label: { fontWeight: fontWeights.semibold, flexShrink: ValueConstants.one },
+  label: { fontWeight: fontWeights.semibold, flexShrink: Numbers.one },
 });

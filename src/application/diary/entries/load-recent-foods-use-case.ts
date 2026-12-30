@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import type { LoggableFood } from '@domain/diary/entry/loggable-food';
 import type { FoodDiaryRepositoryInterface } from '@domain/diary/food-diary-repository-interface';

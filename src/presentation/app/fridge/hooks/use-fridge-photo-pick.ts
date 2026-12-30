@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import * as ImagePicker from 'expo-image-picker';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { FridgePhoto } from '@domain/fridge/scan/fridge-photo';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';
@@ -21,10 +21,10 @@ const pickFridgePhotos = async (source: PickSource, room: number): Promise<Fridg
     }
     const result = isCamera
       ? await ImagePicker.launchCameraAsync(CAMERA_OPTIONS)
-      : await ImagePicker.launchImageLibraryAsync({ mediaTypes: 'images', allowsMultipleSelection: room > ValueConstants.one, orderedSelection: true, selectionLimit: room });
+      : await ImagePicker.launchImageLibraryAsync({ mediaTypes: 'images', allowsMultipleSelection: room > Numbers.one, orderedSelection: true, selectionLimit: room });
     if (result.canceled) return [];
     const stamp = String(Date.now());
-    const picked = result.assets.slice(ValueConstants.zero, room);
+    const picked = result.assets.slice(Numbers.zero, room);
     const uris = await Promise.all(picked.map((asset) => shrinkForUpload({ uri: asset.uri, width: asset.width, height: asset.height })));
     return uris.map((uri, index) => ({ uri, ...uploadFileMeta(uri, FRIDGE_FILE_PREFIX, `${stamp}-${index}`) }));
   } catch {
@@ -49,7 +49,7 @@ const pickFridgePhotos = async (source: PickSource, room: number): Promise<Fridg
 export const useFridgePhotoPick = (): ((source: PickSource, room: number) => Promise<FridgePhoto[]>) => {
   const busy = useRef(false);
   return useCallback(async (source: PickSource, room: number): Promise<FridgePhoto[]> => {
-    if (busy.current || room <= ValueConstants.zero) return [];
+    if (busy.current || room <= Numbers.zero) return [];
     busy.current = true;
     return pickFridgePhotos(source, room).finally(() => {
       busy.current = false;

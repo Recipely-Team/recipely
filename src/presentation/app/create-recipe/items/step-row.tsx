@@ -8,7 +8,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, lineHeightFor, iconSizes, controlSizes, decorSizes, borderWidths, maxFontScales } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useIsGuessed } from '@presentation/app/create-recipe/hooks/use-is-guessed';
 import { CheckChip } from '@presentation/app/create-recipe/items/check-chip';
 
@@ -44,15 +44,15 @@ export const StepRow = ({
     >
       <LinearGradient
         colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-        start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-        end={{ x: ValueConstants.one, y: ValueConstants.one }}
+        start={{ x: Numbers.zero, y: Numbers.zero }}
+        end={{ x: Numbers.one, y: Numbers.one }}
         style={styles.badge}
       >
         <ThemedText
           maxFontSizeMultiplier={maxFontScales.badge}
           style={[styles.badgeLabel, { color: colors.primaryText }]}
         >
-          {index + ValueConstants.one}
+          {index + Numbers.one}
         </ThemedText>
       </LinearGradient>
       <AutoGrowTextInput
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
   badge: {
     width: decorSizes.badgeSm,
     height: decorSizes.badgeSm,
-    flexShrink: ValueConstants.zero,
+    flexShrink: Numbers.zero,
     borderRadius: radii.round,
     alignItems: 'center',
     justifyContent: 'center',
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.bold,
   },
   input: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontSize: fontSizes.medium,
     lineHeight: lineHeightFor(fontSizes.medium),
     paddingVertical: spacing.xs,

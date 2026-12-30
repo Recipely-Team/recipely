@@ -2,7 +2,7 @@ import { useTranslations } from '@presentation/i18n';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { AutomationMetrics } from '@presentation/base/widgets/instagram/automation-metrics';
@@ -29,7 +29,7 @@ export const EditorStepper = ({ step, stepValid, onGoTo }: EditorStepperProps): 
       {EDITOR_STEPS.map((target, index) => {
         const label = editorStepLabels(t)[index];
         const isCurrent = index === step;
-        const isReachable = index <= step || stepValid.slice(ValueConstants.zero, index).every(Boolean);
+        const isReachable = index <= step || stepValid.slice(Numbers.zero, index).every(Boolean);
         const isDone = index < step && stepValid[index] === true;
         return (
           <Pressable
@@ -45,7 +45,7 @@ export const EditorStepper = ({ step, stepValid, onGoTo }: EditorStepperProps): 
                 <Ionicons name="checkmark" size={iconSizes.sm} color={colors.primaryText} />
               ) : (
                 <SizedText size={fontSizes.small} weight={fontWeights.bold} color={isCurrent ? colors.primaryText : colors.chipText}>
-                  {String(index + ValueConstants.one)}
+                  {String(index + Numbers.one)}
                 </SizedText>
               )}
             </View>

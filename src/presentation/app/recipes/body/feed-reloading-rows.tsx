@@ -3,7 +3,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * Stands in for the feed's rows while a filter / sort / search / language
@@ -37,7 +37,7 @@ export const FeedReloadingRows = (): React.JSX.Element => {
 const styles = StyleSheet.create({
   // Fills and centres in the space below the header, where the cards were.
   container: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.xl,

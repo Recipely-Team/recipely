@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import { type Href, useFocusEffect, useRouter } from 'expo-router';
 import { StoreStatus } from '@application/store/store-status';
 import { loadedItems } from '@application/store/paging/loaded-items';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -44,7 +44,7 @@ export const useCreatorsScreen = (): UseCreatorsScreenResult => {
 
   const { gutter, minCardWidthExpanded, phoneColumns } = CreatorsGridMetrics;
   const gap = isExpanded ? CreatorsGridMetrics.gapExpanded : CreatorsGridMetrics.gap;
-  const contentWidth = Math.min(width, WEB_CONTENT_MAX_WIDTH.creators) - gutter * ValueConstants.two;
+  const contentWidth = Math.min(width, WEB_CONTENT_MAX_WIDTH.creators) - gutter * Numbers.two;
   const columns = isExpanded
     ? autoFillColumns(contentWidth, minCardWidthExpanded, gap, phoneColumns)
     : phoneColumns;

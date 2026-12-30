@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { FridgeLimits } from '@domain/fridge/fridge-limits';
 
 const WHITESPACE_RUN = /\s+/g;
@@ -17,9 +17,9 @@ export const normalizeFridgeIngredients = (names: readonly string[]): string[] =
   const seen = new Set<string>();
   const kept: string[] = [];
   for (const raw of names) {
-    const name = raw.replace(WHITESPACE_RUN, CharConstants.space).trim().slice(ValueConstants.zero, FridgeLimits.ingredientNameMax).trim();
+    const name = raw.replace(WHITESPACE_RUN, Chars.space).trim().slice(Numbers.zero, FridgeLimits.ingredientNameMax).trim();
     const key = name.toLowerCase();
-    if (name.length === ValueConstants.zero || seen.has(key)) continue;
+    if (name.length === Numbers.zero || seen.has(key)) continue;
     seen.add(key);
     kept.push(name);
     if (kept.length === FridgeLimits.ingredientsMax) break;

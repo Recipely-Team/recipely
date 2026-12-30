@@ -1,4 +1,4 @@
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from 'shared-kernel';
 import { UnknownFailure } from '@core/failure';
 /**
  * Onboarding store unit tests — the device-scoped "don't show again" gate.

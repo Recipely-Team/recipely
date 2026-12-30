@@ -1,5 +1,5 @@
 import { ImportJobStatus } from '@domain/recipes/import/import-job-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { SourcePlatform } from '@domain/recipes/provenance/source-platform';
 import { importStageKeysFor } from '@presentation/app/import-recipe/model/import-stage-keys';
 
@@ -26,8 +26,8 @@ export const importStageFor = (
   stageCount: number = IMPORT_STAGE_COUNT,
 ): number => {
   if (status === ImportJobStatus.Done) return stageCount;
-  if (status === ImportJobStatus.Queued) return ValueConstants.zero;
-  if (status === ImportJobStatus.Failed) return ValueConstants.zero;
-  const lastRunningStage = stageCount - ValueConstants.two;
-  return Math.min(lastRunningStage, Math.max(ValueConstants.zero, elapsedTicks));
+  if (status === ImportJobStatus.Queued) return Numbers.zero;
+  if (status === ImportJobStatus.Failed) return Numbers.zero;
+  const lastRunningStage = stageCount - Numbers.two;
+  return Math.min(lastRunningStage, Math.max(Numbers.zero, elapsedTicks));
 };

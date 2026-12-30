@@ -23,7 +23,7 @@ import { fillPhotoPosition } from '@presentation/app/recipes/[recipeId]/model/ph
 import { reportReasonLabel } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/report-reason-label';
 import { ReportSheet } from '@presentation/app/recipes/[recipeId]/sheets/report/report-sheet';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface CookedPhotoViewerProps {
   recipeId: string;
@@ -60,15 +60,15 @@ export const CookedPhotoViewer = (props: CookedPhotoViewerProps): React.JSX.Elem
   const { isExpanded } = useLayout();
   const viewport = useWindowDimensions();
   const [active, setActive] = useState(props.initialIndex);
-  const [frame, setFrame] = useState({ width: ValueConstants.zero, height: ValueConstants.zero });
+  const [frame, setFrame] = useState({ width: Numbers.zero, height: Numbers.zero });
   const [isAsking, setAsking] = useState(false);
   // Keys the report sheet, so every opening starts on the reasons.
-  const [opening, setOpening] = useState<number>(ValueConstants.zero);
+  const [opening, setOpening] = useState<number>(Numbers.zero);
   const removal = useCookedPhotoRemoval(recipeId, onClose);
 
-  const current = Math.min(active, photos.length - ValueConstants.one);
+  const current = Math.min(active, photos.length - Numbers.one);
   const goTo = (index: number): void => {
-    if (index < ValueConstants.zero || index >= photos.length) return;
+    if (index < Numbers.zero || index >= photos.length) return;
     setActive(index);
     if (index >= photos.length - LOAD_AHEAD) props.onLoadMore();
   };
@@ -84,7 +84,7 @@ export const CookedPhotoViewer = (props: CookedPhotoViewerProps): React.JSX.Elem
   const onAction = (): void => {
     if (!canTakeDown && userId === null) props.onSignInToReport();
     else {
-      setOpening((n) => n + ValueConstants.one);
+      setOpening((n) => n + Numbers.one);
       setAsking(true);
     }
   };
@@ -108,7 +108,7 @@ export const CookedPhotoViewer = (props: CookedPhotoViewerProps): React.JSX.Elem
             styles.panel,
             isExpanded
               ? styles.dialog
-              : { flex: ValueConstants.one, paddingTop: insets.top, paddingBottom: insets.bottom + spacing.md },
+              : { flex: Numbers.one, paddingTop: insets.top, paddingBottom: insets.bottom + spacing.md },
           ]}
         >
           <View style={styles.top}>
@@ -124,7 +124,7 @@ export const CookedPhotoViewer = (props: CookedPhotoViewerProps): React.JSX.Elem
             onLayout={onLayout}
             style={isExpanded ? { height: viewport.height * cookedPhotoSizes.viewerPhotoHeightShare } : styles.frame}
           >
-            {frame.width > ValueConstants.zero ? (
+            {frame.width > Numbers.zero ? (
               <PhotoPager
                 media={photos.map(({ id, url }) => ({ id, url, type: MediaType.Image }))}
                 width={frame.width}
@@ -171,7 +171,7 @@ export const CookedPhotoViewer = (props: CookedPhotoViewerProps): React.JSX.Elem
 
 const styles = StyleSheet.create({
   root: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   centred: {
     alignItems: 'center',
@@ -202,6 +202,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   frame: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

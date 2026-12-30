@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { controlSizes, fontSizes, fontWeights, iconSizes, opacities, spacing } from '@presentation/base/theme';
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.md,
   },
   spacer: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   web: {
     paddingTop: spacing.md,

@@ -1,6 +1,6 @@
 import { StoreStatus } from '@application/store/store-status';
 import type { PagedList } from '@application/store/paging/paged-list';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import type { PickRowEntryType } from '@presentation/base/widgets/diary/add-food/list/pick-row';
 import { PickRowType } from '@presentation/base/widgets/diary/add-food/list/pick-row-type';
 
@@ -13,5 +13,5 @@ export const pagedRows = <T>(list: PagedList<T>, listKey: string, toRow: (item: 
   const rows = list.items.map(toRow);
   const hasFailed = list.moreFailure !== null;
   if (!list.isLoadingMore && !hasFailed) return rows;
-  return [...rows, { type: PickRowType.More, key: [PickRowType.More, listKey].join(CharConstants.colon), listKey, failed: hasFailed }];
+  return [...rows, { type: PickRowType.More, key: [PickRowType.More, listKey].join(Chars.colon), listKey, failed: hasFailed }];
 };

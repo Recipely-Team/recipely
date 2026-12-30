@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { spacing, radii, fontWeights, iconSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { isWeb } from '@infrastructure/constants/platform';
 import { COUNT_TOKEN, MAX_TOKEN } from '@presentation/app/import-recipe/model/file/count-token';
 import type { FilePage } from '@presentation/app/import-recipe/model/file/file-page';
@@ -49,10 +49,10 @@ export const FilePageGrid = ({
   const colors = useTheme().colors;
   const { isExpanded } = useLayout();
   const copy = t.fileImport;
-  const [width, setWidth] = useState(ValueConstants.zero);
+  const [width, setWidth] = useState(Numbers.zero);
   const columns = isExpanded ? WIDE_COLUMNS : PHONE_COLUMNS;
   const gap = isExpanded ? spacing.md : spacing.sm2;
-  const tileWidth = width > ValueConstants.zero ? (width - gap * (columns - ValueConstants.one)) / columns : ValueConstants.zero;
+  const tileWidth = width > Numbers.zero ? (width - gap * (columns - Numbers.one)) / columns : Numbers.zero;
   const count = isPdf
     ? copy.pdfLabel
     : copy.pageCount.replace(COUNT_TOKEN, String(pages.length)).replace(MAX_TOKEN, String(ImportFileLimits.maxImages));
@@ -75,7 +75,7 @@ export const FilePageGrid = ({
           isDragging ? [styles.dropping, { borderColor: colors.primary, backgroundColor: colors.chipBackground }] : null,
         ]}
       >
-        {tileWidth > ValueConstants.zero
+        {tileWidth > Numbers.zero
           ? pages.map((page, index) => (
               <FilePageTile
                 key={page.key}
@@ -88,9 +88,9 @@ export const FilePageGrid = ({
               />
             ))
           : null}
-        {tileWidth > ValueConstants.zero && !isFull ? <FileAddTile width={tileWidth} onPress={onAdd} /> : null}
+        {tileWidth > Numbers.zero && !isFull ? <FileAddTile width={tileWidth} onPress={onAdd} /> : null}
       </View>
-      {!isPdf && pages.length > ValueConstants.one ? (
+      {!isPdf && pages.length > Numbers.one ? (
         <View style={styles.hint}>
           <Ionicons name="information-circle-outline" size={iconSizes.sm} color={colors.textMuted} />
           <ThemedText variant="caption" style={[styles.hintText, { color: colors.textMuted }]}>
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
   },
   hintText: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   webHint: {
     marginTop: spacing.sm,

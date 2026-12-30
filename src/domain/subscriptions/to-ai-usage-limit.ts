@@ -1,5 +1,5 @@
-import { ErrorMessageKey, type Failure, RateLimitFailure } from '@core/failure';
-import { isString } from '@core/guards/type-guards';
+import { type Failure, isString } from 'shared-kernel';
+import { ErrorMessageKey, RateLimitFailure } from '@core/failure';
 import { AiLimitScope } from '@domain/subscriptions/ai-limit-scope';
 import type { AiUsageLimit } from '@domain/subscriptions/ai-usage-limit';
 

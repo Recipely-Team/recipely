@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing } from 'react-native';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { isWeb } from '@infrastructure/constants/platform';
 import { RISE_BEZIER } from '@presentation/base/widgets/launch-campaign/launch-campaign-geometry';
 
@@ -18,15 +18,15 @@ export const useRiseIn = (
   offset: number,
   isStill: boolean,
 ): { opacity: Animated.Value; transform: { translateY: Animated.AnimatedInterpolation<number> }[] } => {
-  const [progress] = useState(() => new Animated.Value(isStill ? ValueConstants.one : ValueConstants.zero));
+  const [progress] = useState(() => new Animated.Value(isStill ? Numbers.one : Numbers.zero));
 
   useEffect(() => {
     if (isStill) {
-      progress.setValue(ValueConstants.one);
+      progress.setValue(Numbers.one);
       return undefined;
     }
     const animation = Animated.timing(progress, {
-      toValue: ValueConstants.one,
+      toValue: Numbers.one,
       delay: delayMs,
       duration: durationMs,
       easing: RISE_EASING,
@@ -38,6 +38,6 @@ export const useRiseIn = (
 
   return {
     opacity: progress,
-    transform: [{ translateY: progress.interpolate({ inputRange: [ValueConstants.zero, ValueConstants.one], outputRange: [offset, ValueConstants.zero] }) }],
+    transform: [{ translateY: progress.interpolate({ inputRange: [Numbers.zero, Numbers.one], outputRange: [offset, Numbers.zero] }) }],
   };
 };

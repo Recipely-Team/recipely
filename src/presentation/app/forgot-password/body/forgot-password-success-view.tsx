@@ -6,7 +6,7 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontWeights, iconSizes, decorSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 interface ForgotPasswordSuccessViewProps {
   email: string;
@@ -28,7 +28,7 @@ export const ForgotPasswordSuccessView = ({ email, onBack, onTryDifferent }: For
       </ThemedText>
 
       <ThemedText variant="body" muted style={styles.cardSubtitle}>
-        {t.forgotPassword.sentBody}{CharConstants.space}
+        {t.forgotPassword.sentBody}{Chars.space}
         <ThemedText variant="body" style={{ fontWeight: fontWeights.bold }}>
           {email}
         </ThemedText>
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   successCircle: {
     width: decorSizes.statusCircle,
     height: decorSizes.statusCircle,
-    borderRadius: decorSizes.statusCircle / ValueConstants.two,
+    borderRadius: decorSizes.statusCircle / Numbers.two,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',

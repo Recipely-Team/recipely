@@ -1,7 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { FoodCategory } from '@domain/diary/foods/food-category';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';
 import type { RecentFoodType } from '@domain/diary/foods/search/recent-food';
@@ -32,7 +32,7 @@ interface FoodCatalogStoreDeps {
  * - **User-scoped** (recent): cleared on sign-out.
  */
 export const configureFoodCatalogStore = (deps: FoodCatalogStoreDeps): StoreApi<FoodCatalogStore> => {
-  let detailRequests = ValueConstants.zero;
+  let detailRequests = Numbers.zero;
   let openedProduct: FoodProduct | null = null;
 
   return createStore<FoodCatalogStore>((set, get) => {
@@ -62,7 +62,7 @@ export const configureFoodCatalogStore = (deps: FoodCatalogStoreDeps): StoreApi<
       loadMoreRecent: () => recent.loadMore(),
 
       openProduct: async (product) => {
-        detailRequests += ValueConstants.one;
+        detailRequests += Numbers.one;
         const requested = detailRequests;
         openedProduct = product;
         const key = product.key;
@@ -76,7 +76,7 @@ export const configureFoodCatalogStore = (deps: FoodCatalogStoreDeps): StoreApi<
         });
       },
       closeProduct: () => {
-        detailRequests += ValueConstants.one;
+        detailRequests += Numbers.one;
         set({ detail: { status: StoreStatus.Idle } });
       },
 
@@ -90,7 +90,7 @@ export const configureFoodCatalogStore = (deps: FoodCatalogStoreDeps): StoreApi<
       },
 
       clear: () => {
-        detailRequests += ValueConstants.one;
+        detailRequests += Numbers.one;
         categories.reset();
         products.reset();
         recent.reset();

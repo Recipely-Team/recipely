@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { fontSizes, iconSizes, lineHeights, spacing } from '@presentation/base/theme';
@@ -22,5 +22,5 @@ export const RulesNote = (): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   note: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xl },
-  text: { flex: ValueConstants.one },
+  text: { flex: Numbers.one },
 });

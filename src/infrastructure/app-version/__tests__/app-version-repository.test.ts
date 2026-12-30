@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { AppVersionRepository } from '@infrastructure/app-version/app-version-repository';
 import { toVersionVerdict } from '@infrastructure/app-version/to-version-verdict';

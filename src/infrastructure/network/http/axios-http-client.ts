@@ -1,8 +1,7 @@
 import { create, type AxiosInstance, type AxiosRequestConfig } from 'axios';
 import { HttpHeader, HttpMediaType } from '@infrastructure/network/http/http-header';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import { type Failure, UnauthorizedFailure } from '@core/failure';
+import { Chars, fail, type Failure, isString, Numbers, ok, type Result } from 'shared-kernel';
+import { UnauthorizedFailure } from '@core/failure';
 import { failureFromResponse } from '@infrastructure/network/errors/failure-from-response';
 import { DEFAULT_REQUEST_TIMEOUT_MS } from '@infrastructure/constants/api/api-timeouts';
 import { readRetryDelayMs } from '@infrastructure/network/errors/read-retry-delay';
@@ -17,8 +16,6 @@ import { uploadMultipart } from '@infrastructure/network/upload/upload-multipart
 import type { UploadProgressEvent } from '@infrastructure/network/upload/upload-progress-event';
 import { HttpStatus, isSuccessStatus } from '@infrastructure/network/http/http-status';
 import { HttpMethod } from '@infrastructure/network/http/http-method';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { isString } from '@core/guards/type-guards';
 import { ApiRoutes } from '@infrastructure/constants/api/api-routes';
 import { toAiUsageLimit } from '@domain/subscriptions/to-ai-usage-limit';
 
@@ -94,7 +91,7 @@ export class AxiosHttpClient {
   /** A read that timed out or found the API briefly unreachable is asked again, with backoff, before the user sees "this took a while" — {@link readRetryDelayMs}. */
   async get<T>(url: string, config?: RequestConfig): Promise<Result<T, Failure>> {
     let result = await this.request<T>({ ...config, method: HttpMethod.Get, url });
-    for (let attempt = ValueConstants.zero; !result.ok; attempt += ValueConstants.one) {
+    for (let attempt = Numbers.zero; !result.ok; attempt += Numbers.one) {
       const delay = readRetryDelayMs(result.failure, attempt);
       if (delay === null) return result;
       await new Promise((resolve) => setTimeout(resolve, delay));
@@ -150,7 +147,7 @@ export class AxiosHttpClient {
     if (limit !== null) this.options.onAiLimitReached?.(limit);
     const requestId = (sentHeaders as Record<string, unknown> | undefined)?.[HttpHeader.requestId];
     this.options.onRequestFailed?.(
-      `${String(config.method ?? CharConstants.empty).toUpperCase()} ${config.url ?? CharConstants.empty} → ${failure.code}${isString(requestId) ? ` (request ${requestId})` : CharConstants.empty}`,
+      `${String(config.method ?? Chars.empty).toUpperCase()} ${config.url ?? Chars.empty} → ${failure.code}${isString(requestId) ? ` (request ${requestId})` : Chars.empty}`,
     );
     return fail(failure);
   }
@@ -167,7 +164,7 @@ export class AxiosHttpClient {
     const first = await send();
     if (first.ok || !(first.failure instanceof UnauthorizedFailure)) return first;
     const refresh = this.options.refreshSession;
-    const renewed = refresh !== undefined && !CREDENTIAL_ROUTES.has(url ?? CharConstants.empty) ? await refresh() : undefined;
+    const renewed = refresh !== undefined && !CREDENTIAL_ROUTES.has(url ?? Chars.empty) ? await refresh() : undefined;
     // A renewal that never reached the API is not a refusal: keep the session and report why.
     if (renewed !== undefined && !renewed.ok && !(renewed.failure instanceof UnauthorizedFailure)) return fail(renewed.failure);
     const answer = renewed?.ok === true ? await send() : first;

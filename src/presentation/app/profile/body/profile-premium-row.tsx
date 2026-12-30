@@ -3,7 +3,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useRouter } from 'expo-router';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { RoutePaths } from '@presentation/base/constants';
@@ -42,7 +42,7 @@ export const ProfilePremiumRow = (): React.JSX.Element => {
         <SizedText size={fontSizes.body} weight={fontWeights.bold}>
           {t.premium.title}
         </SizedText>
-        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
           {isPremium ? t.premium.welcome : t.premium.subtitle}
         </SizedText>
       </View>
@@ -71,5 +71,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  text: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
 });

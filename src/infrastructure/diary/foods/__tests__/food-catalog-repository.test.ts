@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from 'shared-kernel';
 import { NotFoundFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { FoodSearchGroup } from '@domain/diary/foods/search/food-search-group';
 import { RecentFoodKind } from '@domain/diary/foods/search/recent-food-kind';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';

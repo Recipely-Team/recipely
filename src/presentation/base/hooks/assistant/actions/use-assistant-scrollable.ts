@@ -9,7 +9,7 @@ import {
 } from '@presentation/base/hooks/assistant/args/scrolling/scroll-tuning';
 import type { AssistantScrollDirectionType } from '@presentation/base/hooks/assistant/args/scrolling/assistant-scroll-direction';
 import { moveScrollTo } from '@presentation/base/hooks/assistant/args/scrolling/move-scroll-to';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** The handle the props carry, named here so the ref that holds it has a type. */
 type ScrollHandleType = Parameters<AssistantScrollableProps['ref']>[0];
@@ -42,7 +42,7 @@ export const useAssistantScrollable = (
 ): AssistantScrollableProps => {
   const { height } = useWindowDimensions();
   const handle = useRef<ScrollHandleType>(null);
-  const offset = useRef(ValueConstants.zero);
+  const offset = useRef(Numbers.zero);
 
   const scrollBy = useCallback(
     (direction: AssistantScrollDirectionType): boolean =>

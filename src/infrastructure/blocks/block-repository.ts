@@ -1,6 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import { type Failure, ok, type Result } from 'shared-kernel';
 import type { Page } from '@domain/common/page';
 import { BlockedPersonEntity } from '@domain/blocks/blocked-person-entity';
 import type { BlockRepositoryInterface } from '@domain/blocks/block-repository-interface';

@@ -11,7 +11,7 @@ import { useTaxonomyOptions } from '@presentation/app/recipes/hooks/use-taxonomy
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, decorSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface AllCuisinesSheetProps {
   visible: boolean;
@@ -46,11 +46,11 @@ export const AllCuisinesSheet = ({
   const colors = useTheme().colors;
   const { cuisineLabel } = useTaxonomyLabel();
   const { cuisineKeys } = useTaxonomyOptions();
-  const [query, setQuery] = useState(CharConstants.empty);
+  const [query, setQuery] = useState(Chars.empty);
 
   const matches = useMemo(() => {
     const needle = foldForMatch(query);
-    if (needle.length === ValueConstants.zero) return cuisineKeys;
+    if (needle.length === Numbers.zero) return cuisineKeys;
     return cuisineKeys.filter((key) => foldForMatch(cuisineLabel(key).name).includes(needle));
   }, [cuisineKeys, cuisineLabel, query]);
 
@@ -134,9 +134,9 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   searchInput: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontSize: fontSizes.medium,
-    paddingVertical: ValueConstants.zero,
+    paddingVertical: Numbers.zero,
   },
   wrap: {
     flexDirection: 'row',
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm2,
   },
   count: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     fontWeight: fontWeights.semibold,
     fontSize: fontSizes.caption,
   },

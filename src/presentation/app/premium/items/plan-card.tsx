@@ -5,7 +5,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontWeights, iconSizes, borderWidths } from '@presentation/base/theme';
 import { PaywallMetrics } from '@presentation/app/premium/model/paywall-metrics';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface PlanCardProps {
   name: string;
@@ -47,7 +47,7 @@ export const PlanCard = ({ name, price, isSelected, bestValueLabel, accessibilit
       <ThemedText variant="body" style={styles.name}>
         {name}
       </ThemedText>
-      {price.length === ValueConstants.zero ? (
+      {price.length === Numbers.zero ? (
         <View style={[styles.skeleton, { backgroundColor: colors.skeleton }]} />
       ) : (
         <ThemedText variant="subtitle" style={styles.price}>

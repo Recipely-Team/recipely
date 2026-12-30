@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import type { RecipeFoodHit } from '@domain/diary/foods/search/recipe-food-hit';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { RecipeImage } from '@presentation/base/widgets/media/recipe-image';
@@ -43,10 +43,10 @@ const RecipeOptionRowComponent = ({ hit, selected, onSelect }: RecipeOptionRowPr
         <RecipeImage accessibilityLabel={null} uri={hit.imageUrl} placeholderCompact style={StyleSheet.absoluteFill} />
       </View>
       <View style={styles.text}>
-        <SizedText size={fontSizes.medium} weight={fontWeights.bold} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.medium} weight={fontWeights.bold} numberOfLines={Numbers.one}>
           {hit.name}
         </SizedText>
-        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
           {meta}
         </SizedText>
       </View>
@@ -60,7 +60,7 @@ const RecipeOptionRowComponent = ({ hit, selected, onSelect }: RecipeOptionRowPr
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: AutomationMetrics.recipeRow, paddingHorizontal: spacing.sm, borderRadius: radii.lg },
   thumb: { width: AutomationMetrics.recipeThumb, height: AutomationMetrics.recipeThumb, borderRadius: radii.md, overflow: 'hidden' },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  text: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
   radio: {
     width: AutomationMetrics.radio,
     height: AutomationMetrics.radio,
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dot: { width: AutomationMetrics.radio / ValueConstants.two, height: AutomationMetrics.radio / ValueConstants.two, borderRadius: radii.round },
+  dot: { width: AutomationMetrics.radio / Numbers.two, height: AutomationMetrics.radio / Numbers.two, borderRadius: radii.round },
 });
 
 /** Memoized: rendered once per list item, it re-renders only when its own props change. */

@@ -6,7 +6,7 @@ import { NO_CREATE_RECIPE_FIELD_ERRORS } from '@presentation/app/create-recipe/m
 import type { CreateRecipeFieldErrors } from '@presentation/app/create-recipe/model/validation/create-recipe-field-errors';
 import type { CreateRecipeFieldKeyType } from '@presentation/app/create-recipe/model/validation/create-recipe-field-key';
 import { IngredientLine } from '@domain/recipes/ingredients/ingredient-line';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 /**
  * Owns the editable recipe form state (fields, ingredients, steps, media) plus
@@ -47,7 +47,7 @@ export const useEditableRecipe = () => {
     (i: number): void => {
       setRecipe((r) => ({
         ...r,
-        ingredients: r.ingredients.length <= ValueConstants.one ? [CharConstants.empty] : r.ingredients.filter((_, idx) => idx !== i),
+        ingredients: r.ingredients.length <= Numbers.one ? [Chars.empty] : r.ingredients.filter((_, idx) => idx !== i),
       }));
       clearFieldError('ingredients');
     },
@@ -55,7 +55,7 @@ export const useEditableRecipe = () => {
   );
   /** Appends a blank ingredient row — what a person tapping "+" wants. */
   const onAddIngredient = useCallback((): void => {
-    setRecipe((r) => ({ ...r, ingredients: [...r.ingredients, CharConstants.empty] }));
+    setRecipe((r) => ({ ...r, ingredients: [...r.ingredients, Chars.empty] }));
     clearFieldError('ingredients');
   }, [clearFieldError]);
 
@@ -85,7 +85,7 @@ export const useEditableRecipe = () => {
     (index: number): void => {
       setRecipe((r) => {
         const next = [...r.ingredients];
-        next.splice(index, ValueConstants.zero, CharConstants.empty);
+        next.splice(index, Numbers.zero, Chars.empty);
         return { ...r, ingredients: next };
       });
       clearFieldError('ingredients');
@@ -94,11 +94,11 @@ export const useEditableRecipe = () => {
   );
   const onMoveIngredient = useCallback((from: number, to: number): void => {
     setRecipe((r) => {
-      if (to < ValueConstants.zero || to >= r.ingredients.length) return r;
+      if (to < Numbers.zero || to >= r.ingredients.length) return r;
       const next = [...r.ingredients];
-      const [moved] = next.splice(from, ValueConstants.one);
+      const [moved] = next.splice(from, Numbers.one);
       if (moved === undefined) return r;
-      next.splice(to, ValueConstants.zero, moved);
+      next.splice(to, Numbers.zero, moved);
       return { ...r, ingredients: next };
     });
   }, []);
@@ -113,7 +113,7 @@ export const useEditableRecipe = () => {
       setRecipe((r) => {
         const doomed = new Set<number>(shouldKeepItems ? [headerIndex] : [headerIndex, ...itemIndices]);
         const kept = r.ingredients.filter((_, idx) => !doomed.has(idx));
-        return { ...r, ingredients: kept.length === ValueConstants.zero ? [CharConstants.empty] : kept };
+        return { ...r, ingredients: kept.length === Numbers.zero ? [Chars.empty] : kept };
       });
       clearFieldError('ingredients');
     },
@@ -134,7 +134,7 @@ export const useEditableRecipe = () => {
     (i: number): void => {
       setRecipe((r) => ({
         ...r,
-        instructions: r.instructions.length <= ValueConstants.one ? [CharConstants.empty] : r.instructions.filter((_, idx) => idx !== i),
+        instructions: r.instructions.length <= Numbers.one ? [Chars.empty] : r.instructions.filter((_, idx) => idx !== i),
       }));
       clearFieldError('instructions');
     },
@@ -142,7 +142,7 @@ export const useEditableRecipe = () => {
   );
   /** Appends a blank instruction row — what a person tapping "+" wants. */
   const onAddStep = useCallback((): void => {
-    setRecipe((r) => ({ ...r, instructions: [...r.instructions, CharConstants.empty] }));
+    setRecipe((r) => ({ ...r, instructions: [...r.instructions, Chars.empty] }));
     clearFieldError('instructions');
   }, [clearFieldError]);
 
@@ -163,7 +163,7 @@ export const useEditableRecipe = () => {
   const onSetCover = useCallback((i: number): void => {
     setRecipe((r) => {
       const arr = [...r.media];
-      const [picked] = arr.splice(i, ValueConstants.one);
+      const [picked] = arr.splice(i, Numbers.one);
       if (picked === undefined) return r;
       return { ...r, media: [picked, ...arr] };
     });

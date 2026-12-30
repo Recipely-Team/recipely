@@ -1,5 +1,5 @@
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 /**
  * What to call a draft out loud.
@@ -10,5 +10,5 @@ import { CharConstants } from '@core/constants';
  */
 export const draftName = (draft: RecipeDraft): string => {
   const name = draft.snapshot.name;
-  return name !== undefined && name !== CharConstants.empty ? name : draft.prompt;
+  return name !== undefined && name !== Chars.empty ? name : draft.prompt;
 };

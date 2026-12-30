@@ -1,27 +1,26 @@
+import { fail, type KeyValueStore, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { LAUNCH_CAMPAIGNS_SEEN_STORAGE_KEY, LAUNCH_CAMPAIGNS_STORAGE_KEY } from '@infrastructure/constants/storage';
 import { LaunchCampaignRepository } from '@infrastructure/campaigns/launch-campaign-repository';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
-import type { KeyValueStoreInterface } from '@domain/storage/key-value-store-interface';
 
 const CAMPAIGN = {
   id: 'ramadan', variant: 'splash', art: 'crescent', colorStart: '#0B1437', colorEnd: '#3730A3', imageUrl: null, title: 'Ramazan',
   body: 'İftar', ctaLabel: 'Tarifler', ctaLink: '/recipes', startsAt: '2027-02-08T00:00:00.000Z', endsAt: '2027-03-10T00:00:00.000Z', priority: 1,
 };
 
-const kvOf = (seed: Record<string, string> = {}, over: Partial<KeyValueStoreInterface> = {}): KeyValueStoreInterface & { data: Map<string, string> } => {
+const kvOf = (seed: Record<string, string> = {}, over: Partial<KeyValueStore> = {}): KeyValueStore & { data: Map<string, string> } => {
   const data = new Map(Object.entries(seed));
   return {
     data,
-    getItem: async (key) => ok(data.get(key) ?? null),
-    setItem: async (key, value) => { data.set(key, value); return ok(undefined); },
-    removeItem: async (key) => { data.delete(key); return ok(undefined); },
+    read: async (key) => ok(data.get(key) ?? null),
+    write: async (key, value) => { data.set(key, value); return ok(undefined); },
+    remove: async (key) => { data.delete(key); return ok(undefined); },
     ...over,
   };
 };
 
-const repoOf = (kv: KeyValueStoreInterface, answer: unknown = ok({ campaigns: [CAMPAIGN] })) => {
+const repoOf = (kv: KeyValueStore, answer: unknown = ok({ campaigns: [CAMPAIGN] })) => {
   const prefetch = jest.fn();
   const http = { get: jest.fn(async () => answer) } as unknown as AxiosHttpClient;
   return { repo: new LaunchCampaignRepository(http, kv, { platform: 'ios', region: null }, prefetch), prefetch };
@@ -29,7 +28,7 @@ const repoOf = (kv: KeyValueStoreInterface, answer: unknown = ok({ campaigns: [C
 
 describe('LaunchCampaignRepository edges', () => {
   it('answers the storage failure when the cache cannot be read', async () => {
-    const kv = kvOf({}, { getItem: async () => fail(new NetworkFailure('disk')) });
+    const kv = kvOf({}, { read: async () => fail(new NetworkFailure('disk')) });
 
     expect((await repoOf(kv).repo.cached()).ok).toBe(false);
   });
@@ -71,7 +70,7 @@ describe('LaunchCampaignRepository edges', () => {
   });
 
   it('answers the storage failure when the seen list cannot be read', async () => {
-    const kv = kvOf({}, { getItem: async () => fail(new NetworkFailure('disk')) });
+    const kv = kvOf({}, { read: async () => fail(new NetworkFailure('disk')) });
 
     expect((await repoOf(kv).repo.seenIds()).ok).toBe(false);
   });
@@ -89,7 +88,7 @@ describe('LaunchCampaignRepository edges', () => {
   });
 
   it('starts a fresh seen list when the old one cannot be read, instead of losing the new id', async () => {
-    const kv = kvOf({}, { getItem: async () => fail(new NetworkFailure('disk')) });
+    const kv = kvOf({}, { read: async () => fail(new NetworkFailure('disk')) });
 
     const result = await repoOf(kv).repo.markSeen('ramadan');
 

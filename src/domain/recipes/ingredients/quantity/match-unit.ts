@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { MeasureUnit, type MeasureUnitType } from '@domain/recipes/ingredients/quantity/measure-unit';
 import { MEASURE_UNITS } from '@domain/recipes/ingredients/quantity/measure-unit-catalogue';
 
@@ -25,8 +25,8 @@ const SPELLINGS = Object.values(MeasureUnit)
 
 export const matchUnit = (text: string): { unit: MeasureUnitType; length: number } | null => {
   for (const { unit, alias } of SPELLINGS) {
-    if (text.slice(ValueConstants.zero, alias.length).toLowerCase() !== alias) continue;
-    const end = text.charAt(alias.length) === CharConstants.dot ? alias.length + ValueConstants.one : alias.length;
+    if (text.slice(Numbers.zero, alias.length).toLowerCase() !== alias) continue;
+    const end = text.charAt(alias.length) === Chars.dot ? alias.length + Numbers.one : alias.length;
     if (LETTER.test(text.charAt(end))) continue;
     return { unit, length: end };
   }

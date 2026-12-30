@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * The diagonal every gradient on this surface runs along.
@@ -7,6 +7,6 @@ import { ValueConstants } from '@core/constants';
  * is reuse: naming a value five times is not naming it.
  */
 export const assistantGradient = {
-  start: { x: ValueConstants.zero, y: ValueConstants.zero },
-  end: { x: ValueConstants.one, y: ValueConstants.one },
+  start: { x: Numbers.zero, y: Numbers.zero },
+  end: { x: Numbers.one, y: Numbers.one },
 } as const;

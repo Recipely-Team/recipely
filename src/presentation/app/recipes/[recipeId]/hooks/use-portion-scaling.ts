@@ -7,7 +7,7 @@ import { UnitSystem, type UnitSystemType } from '@domain/recipes/ingredients/uni
 import type { PortionScaling } from '@presentation/app/recipes/[recipeId]/model/portions/portion-scaling';
 import { useTranslations } from '@presentation/i18n';
 import { useStores } from '@presentation/bootstrap/use-stores';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const servingsOf = (count: number): RecipeServings | null => {
   const result = RecipeServings.create(count);
@@ -37,17 +37,17 @@ export const usePortionScaling = (recipe: RecipeEntity | null): PortionScaling =
   const system: UnitSystemType = useStore(portionChoiceStore, (s) => (recipeId === null ? undefined : s.byRecipe[recipeId]?.system) ?? UnitSystem.Original);
   const setServings = useStore(portionChoiceStore, (s) => s.setServings);
   const setUnitSystem = useStore(portionChoiceStore, (s) => s.setUnitSystem);
-  const base = useMemo(() => servingsOf(recipe?.servings ?? ValueConstants.zero), [recipe?.servings]);
+  const base = useMemo(() => servingsOf(recipe?.servings ?? Numbers.zero), [recipe?.servings]);
   const chosen = useMemo(() => (chosenServings === null ? null : servingsOf(chosenServings)), [chosenServings]);
   const servings = base === null ? null : chosen ?? base;
   const decimalMark = t.recipes.portions.decimalMark;
 
   const ingredients = useMemo(() => {
-    const factor = servings !== null && base !== null ? servings.factorFrom(base) : ValueConstants.one;
+    const factor = servings !== null && base !== null ? servings.factorFrom(base) : Numbers.one;
     return IngredientList.of(recipe?.ingredients ?? []).present(factor, system, decimalMark);
   }, [recipe?.ingredients, servings, base, system, decimalMark]);
 
-  const fallbackServings = recipe?.servings ?? ValueConstants.zero;
+  const fallbackServings = recipe?.servings ?? Numbers.zero;
 
   // One object per choice, so the memoised sections it feeds skip a page re-render.
   return useMemo(() => {

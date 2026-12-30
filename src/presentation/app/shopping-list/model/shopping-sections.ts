@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { GroceryAisle, type GroceryAisleType } from '@domain/meal-plan/shopping/grocery-aisle';
 import { classifyGrocery } from '@domain/meal-plan/shopping/classify-grocery';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
@@ -31,5 +31,5 @@ export const shoppingSections = (items: readonly ShoppingItemEntity[], titles: S
   return [
     ...Object.values(GroceryAisle).map((aisle) => ({ key: aisle, title: titles.aisles[aisle], lines: byAisle.get(aisle) ?? [] })),
     { key: COMPLETED, title: titles.completed, lines: items.filter((item) => item.checked) },
-  ].filter((section) => section.lines.length > ValueConstants.zero);
+  ].filter((section) => section.lines.length > Numbers.zero);
 };

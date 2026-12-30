@@ -4,7 +4,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { diarySizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { StatusMarker } from '@presentation/app/diary/shared/items/status-marker';
 import type { StatusMarkerKindType } from '@presentation/app/diary/shared/model/status-marker-kind';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface StatusStripProps {
   tone: DiaryTone;
@@ -31,5 +31,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radii.lg,
   },
-  text: { flex: ValueConstants.one },
+  text: { flex: Numbers.one },
 });

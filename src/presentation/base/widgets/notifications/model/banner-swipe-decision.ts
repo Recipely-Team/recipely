@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** Share of the card's width a sideways drag must cover to dismiss. */
 const WIDTH_SHARE = 1 / 3;
@@ -14,7 +14,7 @@ interface SwipeRelease {
 
 /** Whether a released drag dismisses the banner: up, or sideways a third of the width, or a flick. */
 export const bannerSwipeDismisses = (gesture: SwipeRelease, width: number): boolean => {
-  const isUp = gesture.dy < ValueConstants.zero && (-gesture.dy > width * WIDTH_SHARE || -gesture.vy > FLICK_VELOCITY);
+  const isUp = gesture.dy < Numbers.zero && (-gesture.dy > width * WIDTH_SHARE || -gesture.vy > FLICK_VELOCITY);
   const isSideways = Math.abs(gesture.dx) > width * WIDTH_SHARE || Math.abs(gesture.vx) > FLICK_VELOCITY;
   return isUp || isSideways;
 };

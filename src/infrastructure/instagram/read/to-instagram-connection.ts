@@ -1,5 +1,4 @@
-import type { Mapper } from '@core/mapper/mapper';
-import { ok } from '@core/result/result-helpers';
+import { type Mapper, ok } from 'shared-kernel';
 import type { ValidationFailure } from '@core/failure';
 import { InstagramConnection } from '@domain/instagram/connect/instagram-connection';
 import { InstagramConnectionStatus } from '@domain/instagram/connect/instagram-connection-status';

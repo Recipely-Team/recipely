@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { StoreStatus } from '@application/store/store-status';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { ListConstants } from '@presentation/base/constants';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: CreatorProfileMetrics.gutter,
   },
   filler: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   spinner: {
     paddingVertical: spacing.xxl,

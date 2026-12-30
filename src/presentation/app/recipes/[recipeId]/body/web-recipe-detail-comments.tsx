@@ -11,7 +11,7 @@ import { useTranslations } from '@presentation/i18n';
 import type { UseCommentHighlightResult } from '@presentation/app/recipes/[recipeId]/model/comments/use-comment-highlight-result';
 import type { RecipeCommentsState } from '@application/comments/list/recipe-comments-state';
 import type { CommentEntity } from '@domain/comments/comment-entity';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useCommentDraft } from '@presentation/app/recipes/[recipeId]/hooks/comments/use-comment-draft';
 
 export interface WebRecipeDetailCommentsProps {
@@ -48,7 +48,7 @@ export const WebRecipeDetailComments = ({
 }: WebRecipeDetailCommentsProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const total = commentState?.total ?? ValueConstants.zero;
+  const total = commentState?.total ?? Numbers.zero;
   const items = commentState?.items ?? [];
   const canLoadMore = commentState !== undefined && items.length < commentState.total;
   const composer = useCommentDraft(onAddComment);
@@ -57,7 +57,7 @@ export const WebRecipeDetailComments = ({
   return (
     <View style={styles.section}>
       <ThemedText style={[styles.heading, { color: colors.text }]}>
-        {total > ValueConstants.zero ? `${t.comments.title} · ${String(total)}` : t.comments.title}
+        {total > Numbers.zero ? `${t.comments.title} · ${String(total)}` : t.comments.title}
       </ThemedText>
 
       <View style={styles.inputRow}>
@@ -95,7 +95,7 @@ export const WebRecipeDetailComments = ({
 
       {commentState?.isLoading === true ? (
         <ActivityIndicator size="small" color={colors.primary} style={styles.loader} />
-      ) : items.length === ValueConstants.zero ? (
+      ) : items.length === Numbers.zero ? (
         <ThemedText variant="caption" muted style={styles.empty}>
           {t.comments.empty}
         </ThemedText>
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   input: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
     paddingHorizontal: spacing.md,

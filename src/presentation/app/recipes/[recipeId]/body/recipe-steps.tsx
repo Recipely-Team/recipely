@@ -12,7 +12,7 @@ import { InstructionCard } from '@presentation/app/recipes/[recipeId]/items/step
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, borderWidths, opacities } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 import { UnitSystemToggle } from '@presentation/app/recipes/[recipeId]/items/steps/unit-system-toggle';
@@ -70,7 +70,7 @@ const RecipeStepsComponent = ({
             <IngredientGroupHeading
               key={i}
               label={line.groupLabel}
-              isFirst={i === ValueConstants.zero}
+              isFirst={i === Numbers.zero}
             />
           ) : (
             <IngredientCard
@@ -97,7 +97,7 @@ const RecipeStepsComponent = ({
         ))}
       </View>
 
-      {tips.length > ValueConstants.zero ? (
+      {tips.length > Numbers.zero ? (
         <>
           <SectionHeader title={t.recipes.tips} count={tips.length} />
           <RecipeTipsCard tips={tips} />
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   ownerBtn: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

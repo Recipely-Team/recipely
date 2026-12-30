@@ -1,4 +1,4 @@
-import { ok, fail } from '@core/result/result-helpers';
+import { fail, ok } from 'shared-kernel';
 import { configurePremiumStore } from '@application/subscriptions/premium-store';
 import type { LoadPremiumPlansUseCase } from '@application/subscriptions/load-premium-plans-use-case';
 import type { PurchasePremiumUseCase } from '@application/subscriptions/purchase-premium-use-case';

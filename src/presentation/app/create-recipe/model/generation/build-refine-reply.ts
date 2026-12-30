@@ -5,7 +5,7 @@ import type { RefinedRecipe } from '@domain/recipes/refine/refined-recipe';
  * paragraph. Empty/whitespace-only strings count as absent; when no summary
  * arrived (older backend) the caller-provided i18n fallback takes its place.
  */
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export const buildRefineReply = (
   refined: Pick<RefinedRecipe, 'summary' | 'suggestion'>,
@@ -13,7 +13,7 @@ export const buildRefineReply = (
 ): string => {
   const summary = refined.summary?.trim();
   const suggestion = refined.suggestion?.trim();
-  const lead = summary !== undefined && summary.length > ValueConstants.zero ? summary : fallback;
-  if (suggestion !== undefined && suggestion.length > ValueConstants.zero) return `${lead}\n\n${suggestion}`;
+  const lead = summary !== undefined && summary.length > Numbers.zero ? summary : fallback;
+  if (suggestion !== undefined && suggestion.length > Numbers.zero) return `${lead}\n\n${suggestion}`;
   return lead;
 };

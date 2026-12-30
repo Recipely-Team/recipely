@@ -4,7 +4,7 @@ import type { AssistantTranscriptLineKind } from '@application/assistant/session
 import { toTranscriptLines } from '@application/assistant/session/assistant-transcript-lines';
 import type { AssistantActionType } from '@domain/assistant/actions/assistant-action-type';
 import type { ChatRole } from '@domain/drafts/chat-role';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** A line the app adds itself; its id is given when it is placed. */
 type NewLine =
@@ -24,11 +24,11 @@ const EXTRA_ID_PREFIX = 'app-';
  */
 export class AssistantTranscriptExtras {
   private extras: { after: number; line: AssistantTranscriptLineType }[] = [];
-  private lastId = ValueConstants.zero;
+  private lastId = Numbers.zero;
 
   /** Places a line after the first `after` session entries. */
   add(line: NewLine, after: number): void {
-    this.lastId += ValueConstants.one;
+    this.lastId += Numbers.one;
     this.extras = [...this.extras, { after, line: { ...line, id: `${EXTRA_ID_PREFIX}${this.lastId}` } }];
   }
 

@@ -2,7 +2,7 @@ import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -40,7 +40,7 @@ export const ChefWardrobeScreen = (): React.JSX.Element => {
   const isLargeText = fontScale > M.largeTextScale;
   const columns = isExpanded ? (isLargeText ? M.columnsWideLargeText : M.columnsWide) : isLargeText ? M.columnsPhoneLargeText : M.columnsPhone;
   const rows: (typeof wardrobe.items)[] = [];
-  for (let i = ValueConstants.zero; i < wardrobe.items.length; i += columns) rows.push(wardrobe.items.slice(i, i + columns));
+  for (let i = Numbers.zero; i < wardrobe.items.length; i += columns) rows.push(wardrobe.items.slice(i, i + columns));
   const close = (): void => (router.canGoBack() ? router.back() : undefined);
   const previewSize = isExpanded ? M.previewWide : isLargeText ? M.previewLargeText : M.previewPhone;
 
@@ -108,16 +108,16 @@ export const ChefWardrobeScreen = (): React.JSX.Element => {
 export default ChefWardrobeScreen;
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
   back: { width: controlSizes.iconBtn, height: controlSizes.iconBtn, borderRadius: radii.round, alignItems: 'center', justifyContent: 'center' },
   body: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg, gap: spacing.lg },
   bodyWide: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.xxl },
   previewWide: { width: M.previewPanelWide },
-  choices: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.md },
+  choices: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.md },
   grid: { gap: spacing.md },
   row: { flexDirection: 'row', gap: spacing.md },
-  gap: { flex: ValueConstants.one },
+  gap: { flex: Numbers.one },
   footer: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
   done: { minHeight: controlSizes.button, borderRadius: radii.lg, alignItems: 'center', justifyContent: 'center' },
 });

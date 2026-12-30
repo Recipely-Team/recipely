@@ -1,5 +1,4 @@
-import { ValueConstants } from '@core/constants';
-import type { SecureKeyValueStoreInterface } from '@domain/storage/secure-key-value-store-interface';
+import { Numbers, type SecureStore } from 'shared-kernel';
 import { isAndroid, isIos } from '@infrastructure/constants/platform';
 import type { AppAttestorInterface } from '@infrastructure/integrity/app-attestor-interface';
 import { AppAttestAttestor } from '@infrastructure/integrity/app-attest-attestor';
@@ -11,12 +10,12 @@ import type { AttestationRepository } from '@infrastructure/integrity/attestatio
  * (when the build carries its Cloud project number), none on the web.
  */
 export const createAppAttestor = (
-  store: SecureKeyValueStoreInterface,
+  store: SecureStore,
   repository: AttestationRepository,
 ): AppAttestorInterface | null => {
   if (isIos()) return new AppAttestAttestor(store, repository);
   const cloudProjectNumber = process.env.EXPO_PUBLIC_PLAY_INTEGRITY_PROJECT_NUMBER;
-  if (isAndroid() && cloudProjectNumber !== undefined && cloudProjectNumber.length > ValueConstants.zero) {
+  if (isAndroid() && cloudProjectNumber !== undefined && cloudProjectNumber.length > Numbers.zero) {
     return new PlayIntegrityAttestor(cloudProjectNumber);
   }
   return null;

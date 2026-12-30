@@ -1,8 +1,8 @@
 import type { DraftRecipeSnapshot } from '@domain/drafts/draft-recipe-snapshot';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const linesAt = (lines: readonly string[] | undefined, indexes: readonly number[]): string[] =>
-  indexes.map((i) => lines?.[i]?.trim()).filter((line): line is string => line !== undefined && line.length > ValueConstants.zero);
+  indexes.map((i) => lines?.[i]?.trim()).filter((line): line is string => line !== undefined && line.length > Numbers.zero);
 
 /**
  * The ingredient and step lines of an imported draft that the model guessed

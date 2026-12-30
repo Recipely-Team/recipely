@@ -8,7 +8,7 @@ import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants';
 import { useGuestGate } from '@presentation/base/hooks/auth/use-guest-gate';
 import type { AddToPlanRequest } from '@presentation/base/widgets/meal-plan/model/add-to-plan-request';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useTranslations } from '@presentation/i18n';
 import { useSignedInUserId } from '@presentation/base/hooks/auth/use-signed-in-user-id';
 
@@ -53,8 +53,8 @@ export const useAddToPlan = (recipe: RecipeEntity): AddToPlanModel => {
           recipe: {
             id: recipe.id,
             name: recipe.name,
-            imageUrl: recipe.image === CharConstants.empty ? null : recipe.image,
-            caloriesPerServing: recipe.caloriesPerServing > ValueConstants.zero ? recipe.caloriesPerServing : null,
+            imageUrl: recipe.image === Chars.empty ? null : recipe.image,
+            caloriesPerServing: recipe.caloriesPerServing > Numbers.zero ? recipe.caloriesPerServing : null,
             meal: defaultMealForCategory(recipe.category),
           },
           date: CalendarDate.today(),

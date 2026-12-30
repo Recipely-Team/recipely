@@ -1,12 +1,12 @@
 import { G } from 'react-native-svg';
 import Animated, { useAnimatedProps } from 'react-native-reanimated';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { toMatrix } from '@presentation/base/widgets/chef/motion/matrix-animation';
 import { voiceMouth } from '@presentation/base/widgets/chef/motion/voice-mouth-animation';
 import type { ChefVoiceMouthProps } from '@presentation/base/widgets/chef/render/chef-voice-mouth-props';
 
 const AnimatedG = Animated.createAnimatedComponent(G);
-const ORIGIN_ZERO = [ValueConstants.zero, ValueConstants.zero] as const;
+const ORIGIN_ZERO = [Numbers.zero, Numbers.zero] as const;
 
 /**
  * The speaking chef's mouth, opened by the live voice level on the UI thread —
@@ -17,7 +17,7 @@ export const ChefVoiceMouth = ({ voice, origin, children }: ChefVoiceMouthProps)
   const pivot = origin ?? ORIGIN_ZERO;
   const animatedProps = useAnimatedProps(() => {
     const mouth = voiceMouth(voice.get());
-    return { matrix: toMatrix(pivot, ValueConstants.zero, ValueConstants.zero, ValueConstants.zero, mouth.sx, mouth.sy), opacity: ValueConstants.one };
+    return { matrix: toMatrix(pivot, Numbers.zero, Numbers.zero, Numbers.zero, mouth.sx, mouth.sy), opacity: Numbers.one };
   });
   return <AnimatedG animatedProps={animatedProps}>{children}</AnimatedG>;
 };

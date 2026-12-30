@@ -1,11 +1,9 @@
 import { useCallback, useState } from 'react';
 import { type Href, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useStore } from 'zustand';
-import type { Failure } from '@core/failure';
-import { isNonEmptyString } from '@core/guards/type-guards';
+import { type Failure, isNonEmptyString, Numbers } from 'shared-kernel';
 import { loadedItems } from '@application/store/paging/loaded-items';
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
 import { useListSearch } from '@presentation/base/hooks/recipes/use-list-search';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { RoutePaths } from '@presentation/base/constants';
@@ -51,7 +49,7 @@ export const useCollectionPage = () => {
     collection,
     failure,
     search,
-    isSearchOffered: search.isSearching || loadedItems(ownList).length > ValueConstants.zero,
+    isSearchOffered: search.isSearching || loadedItems(ownList).length > Numbers.zero,
     recipesList,
     recipes: loadedItems(recipesList),
     sheet,

@@ -1,4 +1,5 @@
-import { type Failure, ServerFailure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
+import { ServerFailure } from '@core/failure';
 import { isUnreachableFailure } from '@infrastructure/network/errors/is-unreachable-failure';
 import { HttpStatus } from '@infrastructure/network/http/http-status';
 

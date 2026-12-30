@@ -9,7 +9,7 @@ import type { Difficulty } from '@domain/recipes/difficulty';
 import { difficultyLabel } from '@presentation/base/taxonomy/difficulty-label';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
 import type { CreateRecipeFieldErrors } from '@presentation/app/create-recipe/model/validation/create-recipe-field-errors';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { RecipeLimits } from '@domain/recipes/recipe-limits';
 
 const TIME_STEP = 5;
@@ -44,8 +44,8 @@ export const RecipeSpecCard = ({
           value={recipe.servings}
           decreaseLabel={t.createRecipe.servings}
           increaseLabel={t.createRecipe.servings}
-          onDecrement={() => onChangeServings(clamp(recipe.servings - ValueConstants.one, RecipeLimits.servingsMin, RecipeLimits.servingsMax))}
-          onIncrement={() => onChangeServings(clamp(recipe.servings + ValueConstants.one, RecipeLimits.servingsMin, RecipeLimits.servingsMax))}
+          onDecrement={() => onChangeServings(clamp(recipe.servings - Numbers.one, RecipeLimits.servingsMin, RecipeLimits.servingsMax))}
+          onIncrement={() => onChangeServings(clamp(recipe.servings + Numbers.one, RecipeLimits.servingsMin, RecipeLimits.servingsMax))}
         />
       </SpecRow>
       <SpecRow icon="speedometer" label={t.createRecipe.difficulty} error={fieldErrors.difficulty}>
@@ -61,7 +61,7 @@ export const RecipeSpecCard = ({
           suffix={t.createRecipe.minShort}
           decreaseLabel={t.createRecipe.prep}
           increaseLabel={t.createRecipe.prep}
-          onDecrement={() => onChangePrep(Math.max(ValueConstants.zero, recipe.prepTimeMinutes - TIME_STEP))}
+          onDecrement={() => onChangePrep(Math.max(Numbers.zero, recipe.prepTimeMinutes - TIME_STEP))}
           onIncrement={() => onChangePrep(recipe.prepTimeMinutes + TIME_STEP)}
         />
       </SpecRow>
@@ -71,7 +71,7 @@ export const RecipeSpecCard = ({
           suffix={t.createRecipe.minShort}
           decreaseLabel={t.createRecipe.cook}
           increaseLabel={t.createRecipe.cook}
-          onDecrement={() => onChangeCook(Math.max(ValueConstants.zero, recipe.cookTimeMinutes - TIME_STEP))}
+          onDecrement={() => onChangeCook(Math.max(Numbers.zero, recipe.cookTimeMinutes - TIME_STEP))}
           onIncrement={() => onChangeCook(recipe.cookTimeMinutes + TIME_STEP)}
         />
       </SpecRow>

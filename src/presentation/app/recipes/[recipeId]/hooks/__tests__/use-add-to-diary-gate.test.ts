@@ -9,7 +9,7 @@ const mockLogFood = jest.fn();
 jest.mock('@presentation/base/hooks/diary/use-assistant-log-food', () => ({ useAssistantLogFood: (args: unknown) => mockLogFood(args) }));
 
 import { act } from 'react-test-renderer';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { recipeEntityOf } from '@application/__fixtures__/recipe-entity-of';

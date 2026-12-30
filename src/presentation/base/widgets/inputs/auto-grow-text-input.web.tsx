@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { StyleSheet, type TextStyle, type TextInputInstance } from 'react-native';
 import type { AutoGrowTextInputProps } from '@presentation/base/widgets/inputs/auto-grow-text-input-props';
 import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 /**
  * Web implementation of the auto-growing multi-line field.
@@ -37,11 +37,11 @@ export const AutoGrowTextInput = ({
   const resize = useCallback((): void => {
     const node = hostRef.current;
     if (node === null || !(node instanceof HTMLTextAreaElement)) return;
-    node.style.height = CharConstants.empty;
+    node.style.height = Chars.empty;
     // scrollHeight excludes the border, but react-native-web is border-box: add it.
     const { borderTopWidth, borderBottomWidth } = window.getComputedStyle(node);
     const border = parseFloat(borderTopWidth) + parseFloat(borderBottomWidth);
-    const outer = node.scrollHeight + (Number.isNaN(border) ? ValueConstants.zero : border);
+    const outer = node.scrollHeight + (Number.isNaN(border) ? Numbers.zero : border);
     node.style.height = `${String(outer)}px`;
   }, []);
 

@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from 'shared-kernel';
 import { ConflictFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import { withHttpVerbs } from '@infrastructure/network/http/__fixtures__/with-http-verbs';
 import { ShoppingListRepository } from '@infrastructure/shopping/shopping-list-repository';

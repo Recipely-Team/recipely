@@ -1,7 +1,4 @@
-import type { Result } from '@core/result/result';
-import { type Failure, FailureCode } from '@core/failure';
-import { ok } from '@core/result/result-helpers';
-import { ValueConstants } from '@core/constants';
+import { type Failure, FailureCodes, Numbers, ok, type Result } from 'shared-kernel';
 import { ShoppingPendingWriteKind } from '@domain/shopping/outbox/shopping-pending-write-kind';
 import type { ShoppingPendingWriteType } from '@domain/shopping/outbox/shopping-pending-write';
 import type { ShoppingOutboxRepositoryInterface } from '@domain/shopping/outbox/shopping-outbox-repository-interface';
@@ -29,15 +26,15 @@ export class FlushShoppingOutboxUseCase {
   async execute(): Promise<Result<ShoppingFlushReport, Failure>> {
     const loaded = await this.outbox.load();
     if (!loaded.ok) return loaded;
-    if (loaded.value.isEmpty()) return ok({ sent: ValueConstants.zero, refused: ValueConstants.zero, remaining: loaded.value });
+    if (loaded.value.isEmpty()) return ok({ sent: Numbers.zero, refused: Numbers.zero, remaining: loaded.value });
     let remaining = loaded.value;
-    let sent = ValueConstants.zero;
-    let refused = ValueConstants.zero;
+    let sent = Numbers.zero;
+    let refused = Numbers.zero;
     for (const write of loaded.value.writes) {
       const result = await this.send(write);
       if (!result.ok && isOfflineFailure(result.failure)) break;
-      if (result.ok || result.failure.code === FailureCode.NotFound) sent += ValueConstants.one;
-      else refused += ValueConstants.one;
+      if (result.ok || result.failure.code === FailureCodes.notFound) sent += Numbers.one;
+      else refused += Numbers.one;
       remaining = remaining.without(write.itemId);
     }
     const saved = await this.outbox.save(remaining);

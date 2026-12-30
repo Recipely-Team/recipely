@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import { isString } from '@core/guards/type-guards';
+import { isString } from 'shared-kernel';
 import { ImportSource } from '@presentation/base/constants';
 import { LinkImportFlow } from '@presentation/app/import-recipe/body/link-import-flow';
 import { FileImportFlow } from '@presentation/app/import-recipe/body/file/file-import-flow';

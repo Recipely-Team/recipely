@@ -1,6 +1,4 @@
-import { ok } from '@core/result/result-helpers';
-import type { Mapper } from '@core/mapper/mapper';
-import { ValueConstants } from '@core/constants';
+import { type Mapper, Numbers, ok } from 'shared-kernel';
 import { DiaryLimits } from '@domain/diary/diary-limits';
 import { MealParseNote, type MealParseNoteType } from '@domain/diary/meal/meal-parse-note';
 import type { MealParseResult } from '@domain/diary/meal/meal-parse-result';
@@ -23,6 +21,6 @@ export const toMealParseResult: Mapper<MealParseDto, MealParseResult> = (dto) =>
   const items = dto.items
     .map(toMealCandidate)
     .flatMap((item) => (item.ok ? [item.value] : []))
-    .slice(ValueConstants.zero, DiaryLimits.MealItemsMax);
+    .slice(Numbers.zero, DiaryLimits.MealItemsMax);
   return ok({ items, note: toNote(dto.note) });
 };

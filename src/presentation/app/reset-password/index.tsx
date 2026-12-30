@@ -1,8 +1,7 @@
 import { useRef } from 'react';
 import type { TextInputInstance } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { isString } from '@core/guards/type-guards';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, isString, Numbers } from 'shared-kernel';
 import { AuthHeroLayout } from '@presentation/base/widgets/layout/auth-hero-layout';
 import { ResetPasswordFormView } from '@presentation/app/reset-password/body/reset-password-form-view';
 import { ResetPasswordSuccessView } from '@presentation/app/reset-password/body/reset-password-success-view';
@@ -15,14 +14,14 @@ export const ResetPasswordScreen = (): React.JSX.Element => {
   const t = useTranslations();
   const router = useRouter();
   const { token } = useLocalSearchParams<{ token?: string }>();
-  const tokenValue = isString(token) ? token.trim() : CharConstants.empty;
+  const tokenValue = isString(token) ? token.trim() : Chars.empty;
 
   const form = useResetPasswordForm(tokenValue);
   const confirmRef = useRef<TextInputInstance>(null);
   const backToLogin = (): void => router.replace(RoutePaths.login);
 
   let cardBody: React.JSX.Element;
-  if (tokenValue.length === ValueConstants.zero) {
+  if (tokenValue.length === Numbers.zero) {
     cardBody = <ResetPasswordInvalidLinkView onBack={backToLogin} />;
   } else if (form.succeeded) {
     cardBody = <ResetPasswordSuccessView onBack={backToLogin} />;

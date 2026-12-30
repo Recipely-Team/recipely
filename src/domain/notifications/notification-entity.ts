@@ -1,13 +1,10 @@
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, Numbers, ok, type Result } from 'shared-kernel';
 import type { NotificationEntityProps } from '@domain/notifications/notification-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
 import { NotificationTargetKind } from '@domain/notifications/notification-target-kind';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
 import type { NotificationTargetType } from '@domain/notifications/notification-target';
 import type { CreatorPlatformType } from '@domain/creators/creator-platform';
-import { ValueConstants } from '@core/constants';
 import type { SourcePlatformType } from '@domain/recipes/provenance/source-platform';
 import { ImportNotificationType } from '@domain/notifications/import-notification-type';
 
@@ -15,13 +12,13 @@ import { ImportNotificationType } from '@domain/notifications/import-notificatio
  * Domain entity representing a backend notification (comment, like, follow,
  * AI completion, etc.). Validates that `id` is non-empty before construction.
  */
-export class NotificationEntity extends BaseEntity<NotificationEntityProps> {
+export class NotificationEntity extends Entity<NotificationEntityProps> {
   private constructor(props: NotificationEntityProps) {
     super(props);
   }
 
   static create(props: NotificationEntityProps): Result<NotificationEntity, ValidationFailure> {
-    if (props.id.trim().length === ValueConstants.zero) {
+    if (props.id.trim().length === Numbers.zero) {
       return fail(new ValidationFailure(DiagnosticMessage.entity.notification.idRequired, 'id'));
     }
     return ok(new NotificationEntity(props));

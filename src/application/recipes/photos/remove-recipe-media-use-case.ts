@@ -1,6 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
-import { ok } from '@core/result/result-helpers';
+import { type Failure, ok, type Result } from 'shared-kernel';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { RemoveRecipePhotoUseCase } from '@application/recipes/photos/remove-recipe-photo-use-case';

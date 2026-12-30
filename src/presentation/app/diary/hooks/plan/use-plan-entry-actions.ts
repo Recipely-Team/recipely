@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { type Href, useRouter } from 'expo-router';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { MealPlanEntryEntity } from '@domain/meal-plan/meal-plan-entry-entity';
@@ -39,7 +39,7 @@ export const usePlanEntryActions = (today: CalendarDate): PlanEntryActions => {
 
   const stepServings = useCallback(
     (entry: MealPlanEntryEntity, direction: number) => {
-      const next = direction > ValueConstants.zero ? entry.servings.increment() : entry.servings.decrement();
+      const next = direction > Numbers.zero ? entry.servings.increment() : entry.servings.decrement();
       if (!entry.canChangeServings || next.value === entry.servings.value) return;
       void mealPlanStore.getState().setServings(entry, next).then((result) => {
         if (!result.ok) showErrorToast(result.failure);

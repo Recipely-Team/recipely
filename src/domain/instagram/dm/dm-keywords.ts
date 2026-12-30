@@ -1,9 +1,6 @@
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { Chars, fail, Numbers, ok, type Result, ValueObject } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { BaseValueObject } from '@core/value-object/base-value-object';
 import { DmRuleLimits } from '@domain/instagram/dm/dm-rule-limits';
 
 const WHITESPACE_RUN = /\s+/g;
@@ -23,7 +20,7 @@ const lowerCase = (text: string, locale?: string): string => text.replace(DOTTED
  * - **`İ` is a plain `i` on every device**: a default-locale lower case turns it
  *   into `i` + a combining dot, a different and longer word.
  */
-export class DmKeywords extends BaseValueObject<readonly string[]> {
+export class DmKeywords extends ValueObject<readonly string[]> {
   private constructor(words: readonly string[]) {
     super(words);
   }
@@ -41,44 +38,44 @@ export class DmKeywords extends BaseValueObject<readonly string[]> {
   }
 
   static normalize(raw: string): string {
-    return lowerCase(raw.trim().replace(WHITESPACE_RUN, CharConstants.space));
+    return lowerCase(raw.trim().replace(WHITESPACE_RUN, Chars.space));
   }
 
   get count(): number {
-    return this._value.length;
+    return this.value.length;
   }
 
   get isFull(): boolean {
-    return this._value.length >= DmRuleLimits.KeywordsMax;
+    return this.value.length >= DmRuleLimits.KeywordsMax;
   }
 
   /** At least one word — the rule's minimum. */
   get isValid(): boolean {
-    return this._value.length >= DmRuleLimits.KeywordsMin;
+    return this.value.length >= DmRuleLimits.KeywordsMin;
   }
 
   /** Adds a word; an empty, too-long or eleventh word fails, a repeat is a no-op. */
   with(raw: string): Result<DmKeywords, ValidationFailure> {
     const word = DmKeywords.normalize(raw);
-    if (word.length === ValueConstants.zero || word.length > DmRuleLimits.KeywordMaxLength) {
+    if (word.length === Numbers.zero || word.length > DmRuleLimits.KeywordMaxLength) {
       return fail(new ValidationFailure(DiagnosticMessage.instagram.keywordInvalid, 'keywords'));
     }
-    if (this._value.includes(word)) return ok(this);
+    if (this.value.includes(word)) return ok(this);
     if (this.isFull) return fail(new ValidationFailure(DiagnosticMessage.instagram.tooManyKeywords, 'keywords'));
-    return ok(new DmKeywords([...this._value, word]));
+    return ok(new DmKeywords([...this.value, word]));
   }
 
   without(word: string): DmKeywords {
-    return new DmKeywords(this._value.filter((w) => w !== word));
+    return new DmKeywords(this.value.filter((w) => w !== word));
   }
 
   /** The first word the comment contains, case folded with `locale`; null when none. */
   matchIn(comment: string, locale: string): string | null {
     const text = lowerCase(comment, locale);
-    return this._value.find((word) => text.includes(lowerCase(word, locale))) ?? null;
+    return this.value.find((word) => text.includes(lowerCase(word, locale))) ?? null;
   }
 
   override equals(other: DmKeywords): boolean {
-    return this._value.length === other.value.length && this._value.every((word, i) => word === other.value[i]);
+    return this.value.length === other.value.length && this.value.every((word, i) => word === other.value[i]);
   }
 }

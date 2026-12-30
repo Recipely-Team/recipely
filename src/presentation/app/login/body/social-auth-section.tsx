@@ -6,7 +6,7 @@ import { SocialSignInButton } from '@presentation/app/login/items/social-sign-in
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontWeights, borderWidths, targetSizes, controlSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface SocialAuthSectionProps {
   disabled: boolean;
@@ -100,11 +100,11 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   dividerLine: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     height: borderWidths.hairline,
   },
   dividerLabel: {
-    flexShrink: ValueConstants.zero,
+    flexShrink: Numbers.zero,
   },
   // Wraps as a whole: in Japanese the question and the link do not fit one line.
   signUpRow: {

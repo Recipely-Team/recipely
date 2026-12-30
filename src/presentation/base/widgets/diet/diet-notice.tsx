@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { DietCheckStatus } from '@domain/diet/diet-check-status';
 import type { IngredientContent } from '@domain/recipes/contents/ingredient-content';
 import { kindList } from '@presentation/base/diet/kind-list';
@@ -50,11 +50,11 @@ export const DietNotice = ({ contents, lines, hasUnread = false }: DietNoticePro
       {check.findings.map(({ line, kinds, swaps }) => (
         <View key={line}>
           <ThemedText variant="body" style={styles.line}>
-            {`${lines[line] ?? CharConstants.empty} (${kindList(t, kinds)})`}
+            {`${lines[line] ?? Chars.empty} (${kindList(t, kinds)})`}
           </ThemedText>
-          {swaps.length > ValueConstants.zero ? (
+          {swaps.length > Numbers.zero ? (
             <ThemedText variant="body">
-              {`${t.diet.swap}${CharConstants.colonSpace}${swaps.map((swap) => t.diet.swaps[swap]).join(CharConstants.commaSpace)}`}
+              {`${t.diet.swap}${Chars.colonSpace}${swaps.map((swap) => t.diet.swaps[swap]).join(Chars.commaSpace)}`}
             </ThemedText>
           ) : null}
         </View>
@@ -68,6 +68,6 @@ export const DietNotice = ({ contents, lines, hasUnread = false }: DietNoticePro
 const styles = StyleSheet.create({
   card: { padding: spacing.md, gap: spacing.sm, borderRadius: radii.lg, borderWidth: borderWidths.hairline },
   header: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-  title: { flex: ValueConstants.one, fontWeight: fontWeights.bold },
+  title: { flex: Numbers.one, fontWeight: fontWeights.bold },
   line: { fontWeight: fontWeights.semibold },
 });

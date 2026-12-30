@@ -9,7 +9,7 @@ import {
   borderWidths,
 } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const STEP_KEYS = ['pasteStep0', 'pasteStep1', 'pasteStep2'] as const;
 
@@ -34,7 +34,7 @@ export const ImportPasteSteps = (): React.JSX.Element => {
           <View key={key} style={styles.step}>
             <View style={[styles.number, { backgroundColor: colors.chipBackground }]}>
               <ThemedText variant="caption" style={[styles.numberText, { color: colors.chipText }]}>
-                {index + ValueConstants.one}
+                {index + Numbers.one}
               </ThemedText>
             </View>
             <ThemedText variant="caption" style={styles.text}>
@@ -77,6 +77,6 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.bold,
   },
   text: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
 });

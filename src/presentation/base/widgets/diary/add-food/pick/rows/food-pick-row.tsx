@@ -6,7 +6,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { FoodThumb } from '@presentation/base/widgets/diary/food-thumb';
 import type { FoodThumbIconType } from '@presentation/base/widgets/diary/food-thumb-icon';
 import { DraftTag } from '@presentation/base/widgets/diary/add-food/pick/rows/draft-tag';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { borderWidths, controlSizes, diarySizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 
 export interface FoodPickRowProps {
@@ -26,7 +26,7 @@ export interface FoodPickRowProps {
 /** One pickable food in the Add food sheet: thumb, name (+ tag), sub line, source note and a "+" disc; the whole row is the target. */
 export const FoodPickRow = ({ name, tag, meta, sourceNote, imageUrl, icon, onPress }: FoodPickRowProps): React.JSX.Element => {
   const colors = useTheme().colors;
-  const label = [name, tag, meta, sourceNote].filter((part) => part !== null).join(CharConstants.commaSpace);
+  const label = [name, tag, meta, sourceNote].filter((part) => part !== null).join(Chars.commaSpace);
   return (
     <Pressable
       onPress={onPress}
@@ -37,16 +37,16 @@ export const FoodPickRow = ({ name, tag, meta, sourceNote, imageUrl, icon, onPre
       <FoodThumb imageUrl={imageUrl} icon={icon} size={diarySizes.foodThumb} />
       <View style={styles.text}>
         <View style={styles.nameLine}>
-          <SizedText size={fontSizes.medium} weight={fontWeights.semibold} numberOfLines={ValueConstants.one} style={styles.name}>
+          <SizedText size={fontSizes.medium} weight={fontWeights.semibold} numberOfLines={Numbers.one} style={styles.name}>
             {name}
           </SizedText>
           {tag === null ? null : <DraftTag label={tag} />}
         </View>
-        <SizedText size={fontSizes.small} muted numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.small} muted numberOfLines={Numbers.one}>
           {meta}
         </SizedText>
         {sourceNote === null ? null : (
-          <SizedText size={fontSizes.small} muted numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.small} muted numberOfLines={Numbers.one}>
             {sourceNote}
           </SizedText>
         )}
@@ -67,9 +67,9 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderBottomWidth: borderWidths.hairline,
   },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
   nameLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs2 },
-  name: { flexShrink: ValueConstants.one },
+  name: { flexShrink: Numbers.one },
   plus: {
     width: controlSizes.iconBtnSm,
     height: controlSizes.iconBtnSm,

@@ -5,10 +5,8 @@ jest.mock('@presentation/base/feedback/show-toast', () => ({ showErrorToast: jes
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
 import { ErrorMessageKey, NetworkFailure, RateLimitFailure } from '@core/failure';
-import type { Failure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { FridgeConfidence } from '@domain/fridge/scan/fridge-confidence';
 import type { FridgeIngredient } from '@domain/fridge/scan/fridge-ingredient';

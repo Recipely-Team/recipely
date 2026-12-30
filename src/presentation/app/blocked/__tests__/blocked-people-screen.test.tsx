@@ -10,8 +10,8 @@ const mockErrorToast = jest.fn();
 jest.mock('@presentation/base/feedback/show-toast', () => ({ showSuccessToast: jest.fn(), showErrorToast: (failure: unknown) => mockErrorToast(failure) }));
 
 import { act, type ReactTestInstance } from 'react-test-renderer';
+import { fail } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail } from '@core/result/result-helpers';
 import { blocksStoreOf } from '@application/__fixtures__/blocks-store-of';
 import { fakeBlockRepository } from '@application/__fixtures__/fake-block-repository';
 import { blockedPersonOf } from '@domain/blocks/__fixtures__/blocked-person-of';

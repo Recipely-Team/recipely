@@ -1,7 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { StoreStatus } from '@application/store/store-status';
-import { CharConstants, ValueConstants } from '@core/constants';
-import { FailureCode } from '@core/failure';
+import { type FailureCode, Chars, FailureCodes, Numbers } from 'shared-kernel';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { ResponsiveContainer } from '@presentation/base/widgets/layout/responsive-container';
@@ -28,7 +27,7 @@ import { useTranslations } from '@presentation/i18n';
 /** How the assistant names this page's list of recipes. */
 const ROSTER_LABEL = 'recipes';
 const PHONE_COLUMNS = 2;
-const GONE_CODES: ReadonlySet<FailureCode> = new Set([FailureCode.NotFound, FailureCode.Forbidden]);
+const GONE_CODES: ReadonlySet<FailureCode> = new Set([FailureCodes.notFound, FailureCodes.forbidden]);
 const WIDE_COLUMNS = 3;
 
 /**
@@ -42,7 +41,7 @@ export const CollectionScreen = (): React.JSX.Element => {
   const { isExpanded } = useLayout();
   const vm = useCollectionPage();
   const scrollable = useAssistantScrollable();
-  const name = vm.collection?.name ?? CharConstants.empty;
+  const name = vm.collection?.name ?? Chars.empty;
   const list = vm.recipesList;
   const listState = list.status === StoreStatus.Loaded ? ListState.Ready : list.status === StoreStatus.Error ? ListState.Failed : ListState.Loading;
   const recipeNames = vm.recipes.map((recipe) => recipe.name);
@@ -112,7 +111,7 @@ export const CollectionScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
 });
 
 export default CollectionScreen;

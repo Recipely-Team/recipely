@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { LoggableFood } from '@domain/diary/entry/loggable-food';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import { Nutrients } from '@domain/diary/nutrition/nutrients';
@@ -18,17 +18,17 @@ import type { QuickAddForm } from '@presentation/base/widgets/diary/add-food/sta
  * - **Zero kcal is not a food** — `quickAdd` refuses it, which keeps submit
  *   disabled until the kcal are above zero (design spec §6).
  */
-export const useQuickAddForm = (initialMeal: MealSlotType, initialName: string = CharConstants.empty): QuickAddForm => {
+export const useQuickAddForm = (initialMeal: MealSlotType, initialName: string = Chars.empty): QuickAddForm => {
   const [name, setName] = useState(initialName);
-  const [calories, setCalories] = useState(CharConstants.empty);
-  const [protein, setProtein] = useState(CharConstants.empty);
-  const [carbs, setCarbs] = useState(CharConstants.empty);
-  const [fat, setFat] = useState(CharConstants.empty);
+  const [calories, setCalories] = useState(Chars.empty);
+  const [protein, setProtein] = useState(Chars.empty);
+  const [carbs, setCarbs] = useState(Chars.empty);
+  const [fat, setFat] = useState(Chars.empty);
   const [meal, setMeal] = useState(initialMeal);
 
   const kcal = parseDecimalInput(calories);
   const macros = { protein: parseDecimalInput(protein), carbs: parseDecimalInput(carbs), fat: parseDecimalInput(fat) };
-  const perServing = Nutrients.create({ calories: kcal ?? ValueConstants.zero, ...macros, fiber: null });
+  const perServing = Nutrients.create({ calories: kcal ?? Numbers.zero, ...macros, fiber: null });
   const built = perServing.ok && kcal !== null ? LoggableFood.quickAdd(name, perServing.value) : null;
 
   return {

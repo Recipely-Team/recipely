@@ -4,7 +4,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { controlSizes, fontSizes, fontWeights, opacities, radii, spacing } from '@presentation/base/theme';
 import { cookedPhotoSizes } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-sizes';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface SheetButtonProps {
   label: string;
@@ -40,7 +40,7 @@ export const SheetButton = ({ label, onPress, isPrimary, disabled = false }: She
 
 const styles = StyleSheet.create({
   button: {
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     flexBasis: cookedPhotoSizes.sheetButtonMin,
     minHeight: controlSizes.button,
     paddingHorizontal: spacing.md,

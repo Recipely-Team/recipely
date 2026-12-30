@@ -1,8 +1,7 @@
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers, type Result } from 'shared-kernel';
 import type { StoreApi } from 'zustand/vanilla';
 import { createStore } from 'zustand/vanilla';
-import { type Failure, UnknownFailure } from '@core/failure';
-import type { Result } from '@core/result/result';
+import { UnknownFailure } from '@core/failure';
 import type { FavoritesStore } from '@application/favorites/favorites-store-contract';
 import type { AddFavoriteUseCase } from '@application/favorites/add-favorite-use-case';
 import type { RemoveFavoriteUseCase } from '@application/favorites/remove-favorite-use-case';
@@ -35,7 +34,7 @@ export const configureFavoritesStore = (deps: FavoritesStoreDeps): StoreApi<Favo
     const end = (recipeId: string): void => {
       const pending = new Set(get().pending);
       pending.delete(recipeId);
-      set({ pending, isLoading: pending.size > ValueConstants.zero });
+      set({ pending, isLoading: pending.size > Numbers.zero });
     };
     const run = async (
       recipeId: string,

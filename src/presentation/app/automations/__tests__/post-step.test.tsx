@@ -1,5 +1,5 @@
 import { act } from 'react-test-renderer';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import type { InstagramMedia } from '@domain/instagram/instagram-media';
 import { configureAutomationsStore } from '@application/instagram/automations-store';
 import { ListDmRulesUseCase } from '@application/instagram/rules/list-dm-rules-use-case';

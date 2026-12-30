@@ -1,7 +1,7 @@
 import { AddCommentUseCase } from '@application/comments/add/add-comment-use-case';
 import type { CommentRepositoryInterface } from '@domain/comments/comment-repository-interface';
+import { fail } from 'shared-kernel';
 import { NetworkFailure, ValidationFailure } from '@core/failure';
-import { fail } from '@core/result/result-helpers';
 
 const build = () => {
   const add = jest.fn().mockResolvedValue(fail(new NetworkFailure('offline')));

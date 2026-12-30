@@ -5,7 +5,7 @@
  * to follow themselves.
  */
 import { act, type ReactTestInstance } from 'react-test-renderer';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import { Email } from '@domain/common/email';
 import { UserEntity } from '@domain/auth/user-entity';
 import { configureCreatorProfileStore } from '@application/creators/profile/creator-profile-store';

@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { NotFoundFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import type { CollectionRepositoryInterface } from '@domain/collections/collection-repository-interface';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';

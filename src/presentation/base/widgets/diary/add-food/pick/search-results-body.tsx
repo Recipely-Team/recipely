@@ -14,7 +14,7 @@ import { phaseOfLists } from '@presentation/base/widgets/diary/add-food/list/pha
 import { nextListToLoad } from '@presentation/base/widgets/diary/add-food/list/next-list-to-load';
 import { PickPhase } from '@presentation/base/widgets/diary/add-food/list/pick-phase';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface SearchResultsBodyProps {
   /** The box's text as typed; empty on the Recipes tab, which lists the recipe groups unfiltered. */
@@ -42,7 +42,7 @@ export const SearchResultsBody = ({ rawQuery, onChoose, onChooseProduct, onQuick
   const products = useStore(foodSearchStore, (s) => s.products);
   const recipes = useStore(foodSearchStore, (s) => s.recipes);
   const strings = t.diary;
-  const isTab = query.length === ValueConstants.zero;
+  const isTab = query.length === Numbers.zero;
   const lists = useMemo(() => ({ saved, mine, products, recipes }), [saved, mine, products, recipes]);
   const phase = phaseOfLists(isTab ? [saved, mine, recipes] : [saved, mine, products, recipes]);
   const loadMore = useCallback((key: string): void => {

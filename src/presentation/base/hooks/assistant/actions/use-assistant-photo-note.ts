@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { PHOTO_NOTE_MAX_CHARS } from '@domain/common/photo-note';
@@ -20,7 +20,7 @@ export const useAssistantPhotoNote = (onChangeNote: (note: string) => void): voi
     AssistantAction.SetPhotoNote,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        onChangeNote((arg ?? CharConstants.empty).slice(ValueConstants.zero, PHOTO_NOTE_MAX_CHARS));
+        onChangeNote((arg ?? Chars.empty).slice(Numbers.zero, PHOTO_NOTE_MAX_CHARS));
         return { ok: true };
       },
       [onChangeNote],

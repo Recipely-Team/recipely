@@ -1,9 +1,9 @@
 import { createContext, useMemo, useState, type ReactNode } from 'react';
 import type { WebShellStateValue } from '@presentation/base/web-shell/web-shell-state-value';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 
 export const WebShellStateContext = createContext<WebShellStateValue>({
-  searchQuery: CharConstants.empty,
+  searchQuery: Chars.empty,
   setSearchQuery: () => {},
 });
 
@@ -19,7 +19,7 @@ export interface WebShellStateProviderProps {
 export const WebShellStateProvider = ({
   children,
 }: WebShellStateProviderProps): React.JSX.Element => {
-  const [searchQuery, setSearchQuery] = useState(CharConstants.empty);
+  const [searchQuery, setSearchQuery] = useState(Chars.empty);
   const value = useMemo<WebShellStateValue>(
     () => ({ searchQuery, setSearchQuery }),
     [searchQuery],

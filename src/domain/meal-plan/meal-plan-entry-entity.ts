@@ -1,9 +1,6 @@
-import { BaseEntity } from '@core/entity/base-entity';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
+import { Entity, fail, isBlank, ok, type Result } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { isBlank } from '@core/guards/type-guards';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { Servings } from '@domain/diary/entry/servings';
@@ -23,7 +20,7 @@ import { MealPlanLimits } from '@domain/meal-plan/meal-plan-limits';
  * - **A future meal cannot be eaten yet** (`canMarkEaten`), and an eaten one
  *   keeps its servings — the diary already holds them.
  */
-export class MealPlanEntryEntity extends BaseEntity<MealPlanEntryEntityProps> {
+export class MealPlanEntryEntity extends Entity<MealPlanEntryEntityProps> {
   private constructor(props: MealPlanEntryEntityProps) {
     super(props);
   }

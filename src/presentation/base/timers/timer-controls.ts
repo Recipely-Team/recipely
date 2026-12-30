@@ -6,7 +6,7 @@ import { triggeredAlarms } from '@presentation/base/timers/triggered-alarms';
 import { TimerTimeConstants } from '@presentation/base/timers/timer-time-constants';
 import { showWarningToast } from '@presentation/base/feedback/show-toast';
 import { t } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { timerWarnings } from '@domain/timers/timer-warnings';
 import type { TimerWarningAlert } from '@domain/timers/timer-warning-alert';
 import { ensurePushRegistration } from '@application/notifications/ensure-push-registration';
@@ -22,7 +22,7 @@ import { ensurePushRegistration } from '@application/notifications/ensure-push-r
  */
 const isBlockedByRunningTimer = (recipeId: string, startingTimerId: string): boolean => {
   const blocking = conflictingTimerIds(timerStore.getState().timers, recipeId, startingTimerId);
-  if (blocking.length === ValueConstants.zero) return false;
+  if (blocking.length === Numbers.zero) return false;
 
   showWarningToast(t().timer.alreadyRunning);
   return true;
@@ -30,7 +30,7 @@ const isBlockedByRunningTimer = (recipeId: string, startingTimerId: string): boo
 
 /** "1 minute left" / "5 minutes left" in the user's language. */
 const minutesLeftCopy = (minutes: number): string =>
-  minutes === ValueConstants.one ? t().timer.oneMinuteLeft : t().timer.minutesLeft.replace('{n}', String(minutes));
+  minutes === Numbers.one ? t().timer.oneMinuteLeft : t().timer.minutesLeft.replace('{n}', String(minutes));
 
 /**
  * Schedules a countdown's alarm and its quiet heads-ups; the ids come back together so one
@@ -60,7 +60,7 @@ export const startTimer = async (
   recipeName: string,
   minutes: number,
 ): Promise<void> => {
-  if (minutes <= ValueConstants.zero) return;
+  if (minutes <= Numbers.zero) return;
   if (isBlockedByRunningTimer(recipeId, timerId)) return;
   // Ids are deterministic, so clear the already-alarmed mark on restart.
   triggeredAlarms.release(timerId);
@@ -79,7 +79,7 @@ export const startTimer = async (
     durationSeconds,
     endTimeMs,
     isPaused: false,
-    remainingMsOnPause: ValueConstants.zero,
+    remainingMsOnPause: Numbers.zero,
     completionNotifIds,
   });
 };

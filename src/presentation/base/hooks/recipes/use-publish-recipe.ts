@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { useStore } from 'zustand';
 import { StoreStatus } from '@application/store/store-status';
 import { OwnerStatus } from '@domain/recipes/publishing/owner-status';
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { showErrorToast, showSuccessToast, showWarningToast } from '@presentation/base/feedback/show-toast';
 import { ownerStatusToast } from '@presentation/base/hooks/recipes/owner-status-toast';

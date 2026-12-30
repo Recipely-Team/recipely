@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { useStore } from 'zustand';
 import { type Href, useFocusEffect, useRouter } from 'expo-router';
 import { StoreStatus } from '@application/store/store-status';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { StatsRange } from '@domain/instagram/stats/stats-range';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -58,9 +58,9 @@ export const useCreatorStats = (): UseCreatorStatsResult => {
             ? StatsViewKind.Locked
             : stats === null
               ? StatsViewKind.Loading
-              : stats.posts.length === ValueConstants.zero
+              : stats.posts.length === Numbers.zero
                 ? StatsViewKind.NoAutomations
-                : stats.totals.matched === ValueConstants.zero
+                : stats.totals.matched === Numbers.zero
                   ? StatsViewKind.NoSends
                   : StatsViewKind.Stats;
 

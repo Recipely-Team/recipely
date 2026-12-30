@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
-import type { Failure } from '@core/failure';
-import { ValueConstants } from '@core/constants';
+import { type Failure, Numbers } from 'shared-kernel';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { PlanShopping } from '@domain/meal-plan/shopping/plan-shopping';
 import type { PlanShoppingLine } from '@domain/meal-plan/shopping/plan-shopping-line';
@@ -55,7 +54,7 @@ export const usePlanShopping = (isOpen: boolean, weekStart: CalendarDate, onDone
   const [answer, setAnswer] = useState<PlanShoppingAnswer | null>(null);
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const [isSubmitting, setSubmitting] = useState(false);
-  const [attempt, setAttempt] = useState<number>(ValueConstants.zero);
+  const [attempt, setAttempt] = useState<number>(Numbers.zero);
   const [chosenPeople, setChosenPeople] = useState<number | null>(null);
   // Planned servings are per person: a household shops for all of it unless told otherwise.
   const people = chosenPeople ?? householdSize;
@@ -123,7 +122,7 @@ export const usePlanShopping = (isOpen: boolean, weekStart: CalendarDate, onDone
     toggle,
     selectAll: useCallback(() => setSelected(new Set((lines ?? NO_LINES).map((line) => line.key))), [lines]),
     clearAll: useCallback(() => setSelected(new Set()), []),
-    retry: useCallback(() => setAttempt((n) => n + ValueConstants.one), []),
+    retry: useCallback(() => setAttempt((n) => n + Numbers.one), []),
     submit,
   };
 };

@@ -4,7 +4,7 @@ import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, iconSizes, controlSizes, borderWidths, layoutSizes } from '@presentation/base/theme';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface WebHeaderSearchProps {
   value: string;
@@ -45,9 +45,9 @@ export const WebHeaderSearch = ({
         style={[styles.input, { color: colors.text }]}
         autoCorrect={false}
       />
-      {value.length > ValueConstants.zero ? (
+      {value.length > Numbers.zero ? (
         <Pressable
-          onPress={() => onChange(CharConstants.empty)}
+          onPress={() => onChange(Chars.empty)}
           accessibilityRole="button"
           accessibilityLabel={ariaClear}
           style={styles.clearBtn}
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   // `outlineStyle` is react-native-web only; RN's TextStyle has no such key, hence the widening.
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
   input: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     alignSelf: 'stretch',
     fontSize: fontSizes.medium,
     outlineStyle: 'none',

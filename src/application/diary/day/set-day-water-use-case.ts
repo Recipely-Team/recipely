@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { WaterGlasses } from '@domain/diary/day/water-glasses';
 import type { FoodDiaryRepositoryInterface } from '@domain/diary/food-diary-repository-interface';

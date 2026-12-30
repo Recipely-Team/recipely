@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { lineHeightFor, lineHeights, fontSizes, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import { useMediaPick } from '@presentation/app/create-recipe/hooks/use-media-pick';
 import { photoGridLayout } from '@presentation/app/create-recipe/model/photos/photo-grid-layout';
@@ -32,34 +32,34 @@ export interface MediaPickerProps {
 export const MediaPicker = ({ media, onAdd, onRemove, onSetCover }: MediaPickerProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const [width, setWidth] = useState(ValueConstants.zero);
-  const [skipped, setSkipped] = useState(ValueConstants.zero);
+  const [width, setWidth] = useState(Numbers.zero);
+  const [skipped, setSkipped] = useState(Numbers.zero);
   const onSkip = useCallback((count: number) => setSkipped(count), []);
   const addPhotos = useMediaPick(onAdd, onSkip);
 
   const onLayout = (event: LayoutChangeEvent): void => setWidth(event.nativeEvent.layout.width);
   const layout = photoGridLayout(width, media.length);
-  const addCell = layout.cells[layout.cells.length - ValueConstants.one];
+  const addCell = layout.cells[layout.cells.length - Numbers.one];
 
   return (
     <View style={styles.root}>
-      {media.length === ValueConstants.zero ? (
+      {media.length === Numbers.zero ? (
         <PhotoDropZone onPress={() => void addPhotos()} />
       ) : (
-        <View onLayout={onLayout} style={{ height: width > ValueConstants.zero ? layout.height : ValueConstants.zero }}>
-          {width > ValueConstants.zero ? (
+        <View onLayout={onLayout} style={{ height: width > Numbers.zero ? layout.height : Numbers.zero }}>
+          {width > Numbers.zero ? (
             <>
               {media.map((item, i) => {
-                const cell = i === ValueConstants.zero ? { x: ValueConstants.zero, y: ValueConstants.zero } : layout.cells[i - ValueConstants.one];
+                const cell = i === Numbers.zero ? { x: Numbers.zero, y: Numbers.zero } : layout.cells[i - Numbers.one];
                 return (
                   <PhotoGridTile
                     key={`${item.url}:${String(i)}`}
                     url={item.url}
                     focus={item.focus}
-                    isCover={i === ValueConstants.zero}
-                    size={i === ValueConstants.zero ? layout.cover : layout.tile}
-                    x={cell?.x ?? ValueConstants.zero}
-                    y={cell?.y ?? ValueConstants.zero}
+                    isCover={i === Numbers.zero}
+                    size={i === Numbers.zero ? layout.cover : layout.tile}
+                    x={cell?.x ?? Numbers.zero}
+                    y={cell?.y ?? Numbers.zero}
                     onRemove={() => onRemove(i)}
                     onSetCover={() => onSetCover(i)}
                   />
@@ -72,7 +72,7 @@ export const MediaPicker = ({ media, onAdd, onRemove, onSetCover }: MediaPickerP
           ) : null}
         </View>
       )}
-      {skipped > ValueConstants.zero ? (
+      {skipped > Numbers.zero ? (
         <ThemedText variant="caption" style={[styles.error, { color: colors.danger }]}>
           {t.mediaPicker.rejected}
         </ThemedText>

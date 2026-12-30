@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useIsRightToLeft } from '@presentation/i18n/use-is-right-to-left';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export type DirectionalIconProps = ComponentProps<typeof Ionicons>;
 
@@ -22,4 +22,4 @@ export const DirectionalIcon = ({ name, style, ...rest }: DirectionalIconProps):
   return <Ionicons {...rest} name={name} style={isMirrored ? [style, MIRRORED] : style} />;
 };
 
-const MIRRORED = { transform: [{ scaleX: ValueConstants.minusOne }] };
+const MIRRORED = { transform: [{ scaleX: Numbers.minusOne }] };

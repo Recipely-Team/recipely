@@ -18,7 +18,7 @@ import type { TabItem } from '@presentation/base/widgets/navigation/tab-item';
 import { TabIconFamily } from '@presentation/base/widgets/navigation/tab-icon-family';
 import { WebHeaderSearch } from '@presentation/base/widgets/web-header/web-header-search';
 import { WebHeaderActions } from '@presentation/base/widgets/web-header/web-header-actions';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { RoutePaths } from '@presentation/base/constants';
 import { useSignedInUser } from '@presentation/base/hooks/auth/use-signed-in-user';
 
@@ -60,7 +60,7 @@ export const WebHeader = (): React.JSX.Element => {
   // The status bar on an iPad or the Mac app; zero in a browser.
   const insets = useSafeAreaInsets();
   const { notificationsStore, shoppingListStore } = useStores();
-  const toBuy = useStore(shoppingListStore, (s) => s.toBuy) ?? ValueConstants.zero;
+  const toBuy = useStore(shoppingListStore, (s) => s.toBuy) ?? Numbers.zero;
   const user = useSignedInUser();
   const unreadCount = useStore(notificationsStore, (s) => s.unreadCount);
   const isSignedIn = user !== null;
@@ -80,7 +80,7 @@ export const WebHeader = (): React.JSX.Element => {
   ];
 
   // Empty for guests, so the avatar shows the person mark.
-  const displayName = user?.displayName ?? CharConstants.empty;
+  const displayName = user?.displayName ?? Chars.empty;
   const avatarUri = user?.photoUrl ?? undefined;
 
   const goRecipes = (): void => router.replace(RoutePaths.recipes);
@@ -138,7 +138,7 @@ export const WebHeader = (): React.JSX.Element => {
         <WebHeaderActions
           createLabel={t.myRecipes.createNew}
           notificationsLabel={t.notifications.title}
-          cartLabel={toBuy > ValueConstants.zero ? t.shopping.cartA11y.replace('{n}', String(toBuy)) : t.shopping.title}
+          cartLabel={toBuy > Numbers.zero ? t.shopping.cartA11y.replace('{n}', String(toBuy)) : t.shopping.title}
           toBuy={toBuy}
           isCartActive={pathname === RoutePaths.shoppingList}
           onOpenCart={goCart}
@@ -180,8 +180,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   searchWrap: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
     alignItems: 'center',
     justifyContent: 'center',
   },

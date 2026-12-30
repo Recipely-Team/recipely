@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { assistantMetrics } from '@presentation/base/widgets/assistant/assistant-metrics';
 
 /** Where the typing sheet sits, and how tall it is. Only its own module names it. */
@@ -39,7 +39,7 @@ export const assistantSheetGeometry = (
 ): SheetGeometry => {
   const room = screenHeight - keyboardHeight;
   // The keyboard covers the navigation bar; only a resting sheet has to clear it.
-  const paddingBottom = keyboardHeight > ValueConstants.zero ? ValueConstants.zero : bottomInset;
+  const paddingBottom = keyboardHeight > Numbers.zero ? Numbers.zero : bottomInset;
 
   return {
     bottom: keyboardHeight,

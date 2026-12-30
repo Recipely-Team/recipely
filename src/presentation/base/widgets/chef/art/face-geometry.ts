@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { chefColors as c } from '@presentation/base/theme/colors/palette/chef-colors';
 import { chefGeometry as geo } from '@presentation/base/widgets/chef/model/chef-geometry';
 import type { ChefNode } from '@presentation/base/widgets/chef/model/chef-node';
@@ -52,7 +52,7 @@ export const eyesArt = (kind: string, brows?: string): ChefNode => {
     set === undefined
       ? null
       : group(
-          geo.eyes.map(([x, y, s], i) => path(set[i]?.[0] ?? CharConstants.empty, { transform: `translate(${x} ${y - geo.browRise + (set[i]?.[1] ?? 0)}) scale(${s} 1)` })),
+          geo.eyes.map(([x, y, s], i) => path(set[i]?.[0] ?? Chars.empty, { transform: `translate(${x} ${y - geo.browRise + (set[i]?.[1] ?? 0)}) scale(${s} 1)` })),
           { fill: 'none', stroke: c.ink, strokeWidth: 3.2, strokeLinecap: 'round', opacity: 0.8 },
         ),
     group([group(geo.eyes.map(([x, y, s], i) => oneEye(kind, x, y, s, i)), doesBlink ? { motion: 'blink' } : {})], {

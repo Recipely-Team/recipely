@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import type { DietCheck } from '@domain/diet/diet-check';
 import { DietCheckStatus } from '@domain/diet/diet-check-status';
 
@@ -6,5 +6,5 @@ import { DietCheckStatus } from '@domain/diet/diet-check-status';
 export const personalFacts = (note: string | null, check: DietCheck): readonly string[] => [
   ...(note === null ? [] : [`myNote="${note}"`]),
   ...(check.status === DietCheckStatus.NotAsked ? [] : [`dietCheck=${check.status}`]),
-  ...(check.status === DietCheckStatus.Found ? [`avoidedHere=${check.kinds.join(CharConstants.comma)}`] : []),
+  ...(check.status === DietCheckStatus.Found ? [`avoidedHere=${check.kinds.join(Chars.comma)}`] : []),
 ];

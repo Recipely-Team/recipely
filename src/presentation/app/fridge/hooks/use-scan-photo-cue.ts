@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { ScanTiming } from '@presentation/app/fridge/model/scan/scan-timing';
 
 /**
@@ -7,11 +7,11 @@ import { ScanTiming } from '@presentation/app/fridge/model/scan/scan-timing';
  * every `ScanTiming.photoMs`, holding on the last until the scan answers.
  */
 export const useScanPhotoCue = (count: number): number => {
-  const [index, setIndex] = useState(ValueConstants.zero);
+  const [index, setIndex] = useState(Numbers.zero);
   useEffect(() => {
-    if (count <= ValueConstants.one) return;
+    if (count <= Numbers.one) return;
     const id = setInterval(() => {
-      setIndex((current) => Math.min(count - ValueConstants.one, current + ValueConstants.one));
+      setIndex((current) => Math.min(count - Numbers.one, current + Numbers.one));
     }, ScanTiming.photoMs);
     return () => clearInterval(id);
   }, [count]);

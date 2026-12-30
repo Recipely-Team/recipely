@@ -4,7 +4,7 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/use-text-line-height';
 import { borderWidths, fontSizes, fontWeights, letterSpacings, lineHeights, radii, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTranslations } from '@presentation/i18n';
 
 export interface NutritionSourceNoteProps {
@@ -41,5 +41,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xs2,
   },
   tagText: { fontSize: fontSizes.small, fontWeight: fontWeights.heavy, letterSpacing: letterSpacings.wide },
-  text: { flex: ValueConstants.one, fontSize: fontSizes.small },
+  text: { flex: Numbers.one, fontSize: fontSizes.small },
 });

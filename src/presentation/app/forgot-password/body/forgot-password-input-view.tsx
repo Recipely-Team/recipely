@@ -8,7 +8,7 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontSizes, fontWeights } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 interface ForgotPasswordInputViewProps {
   email: string;
@@ -53,7 +53,7 @@ export const ForgotPasswordInputView = ({
           label={loading ? t.forgotPassword.sending : t.forgotPassword.send}
           onPress={onSend}
           loading={loading}
-          disabled={email.trim().length === ValueConstants.zero}
+          disabled={email.trim().length === Numbers.zero}
         />
       </View>
 

@@ -1,4 +1,4 @@
-import { isObject } from '@core/guards/type-guards';
+import { isRecord } from 'shared-kernel';
 import { postureFromSegments } from '@infrastructure/display/posture-from-segments';
 import type { DisplayRect } from '@domain/display/display-rect';
 import type { WindowPosture } from '@domain/display/window-posture';
@@ -12,7 +12,7 @@ const CHANGE_EVENT = 'change';
 const RESIZE_EVENT = 'resize';
 
 const isRect = (value: unknown): value is DisplayRect =>
-  isObject(value) &&
+  isRecord(value) &&
   typeof value['x'] === 'number' &&
   typeof value['y'] === 'number' &&
   typeof value['width'] === 'number' &&
@@ -21,7 +21,7 @@ const isRect = (value: unknown): value is DisplayRect =>
 const readSegments = (): DisplayRect[] | null => {
   if (typeof window === 'undefined' || !(VIEWPORT_KEY in window)) return null;
   const viewport: unknown = window[VIEWPORT_KEY];
-  if (!isObject(viewport) || !Array.isArray(viewport['segments'])) return null;
+  if (!isRecord(viewport) || !Array.isArray(viewport['segments'])) return null;
   const segments: unknown[] = viewport['segments'];
   return segments.every(isRect) ? segments : null;
 };
@@ -34,7 +34,7 @@ const readDevicePosture = (): EventTarget | null => {
 
 const readIsFolded = (): boolean => {
   const posture = readDevicePosture();
-  return isObject(posture) && posture['type'] === FOLDED_POSTURE;
+  return isRecord(posture) && posture['type'] === FOLDED_POSTURE;
 };
 
 /**

@@ -4,7 +4,8 @@ jest.mock('expo-router', () => ({ useRouter: () => ({ replace: mockReplace }) })
 
 import { act } from 'react-test-renderer';
 import { createStore } from 'zustand/vanilla';
-import { NetworkFailure, type Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
+import { NetworkFailure } from '@core/failure';
 import type { ApplicationStores } from '@application/di/application-stores';
 import type { AuthStore } from '@application/auth/auth-store-contract';
 import { failureToastMessage } from '@presentation/base/errors/failure-lookups';

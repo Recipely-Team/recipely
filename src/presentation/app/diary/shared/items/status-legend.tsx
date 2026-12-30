@@ -8,7 +8,7 @@ import { statusLabel } from '@presentation/app/diary/shared/model/status-label';
 import { statusMarkerFor } from '@presentation/app/diary/shared/model/status-marker-for';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const TONED = [CalorieStatus.Under, CalorieStatus.On, CalorieStatus.Over, CalorieStatus.Far] as const;
 
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    flexGrow: ValueConstants.one,
+    flexGrow: Numbers.one,
     flexBasis: diarySizes.legendColumnMin,
   },
   swatch: {

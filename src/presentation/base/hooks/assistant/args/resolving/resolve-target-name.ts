@@ -1,4 +1,4 @@
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import { machineLower } from '@presentation/base/hooks/assistant/args/resolving/machine-case';
 
 /** Local: only target names are folded this way. */
@@ -19,7 +19,7 @@ const TARGET_NAME_SEPARATORS = /[\s_-]+/g;
  * screens, outside pages against screens, and sort keys.
  */
 export const foldTargetName = (value: string): string =>
-  machineLower(value).replace(TARGET_NAME_SEPARATORS, CharConstants.empty);
+  machineLower(value).replace(TARGET_NAME_SEPARATORS, Chars.empty);
 
 /** The one of `names` a spoken word means, however it was cased or spaced; `null` when none. */
 export const resolveTargetName = <T extends string>(value: string, names: readonly T[]): T | null => {

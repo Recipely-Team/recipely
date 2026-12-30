@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
@@ -30,7 +30,7 @@ const ROSTER_LABEL = 'shopping list';
 /** Marks a ticked line when the list is read out. */
 const DONE_MARK = ' (done)';
 /** The decimal mark the model reads amounts in. */
-const MODEL_DECIMAL_MARK = CharConstants.dot;
+const MODEL_DECIMAL_MARK = Chars.dot;
 
 /**
  * The shopping list, by voice — registered on focus like every screen.
@@ -51,13 +51,13 @@ export const useAssistantShoppingActions = ({ items, listState, onToggle, onRelo
   useAssistantScreenContent(() =>
     [recipeRoster(ROSTER_LABEL, names, listState), `toBuy=${String(items.filter((item) => !item.checked).length)}`].join(SCREEN_PART_SEPARATOR),
   );
-  useAssistantScreenReading(() => listReading(ROSTER_LABEL, items.map((item) => `${lineName(item)}${item.checked ? DONE_MARK : CharConstants.empty}`), listState));
+  useAssistantScreenReading(() => listReading(ROSTER_LABEL, items.map((item) => `${lineName(item)}${item.checked ? DONE_MARK : Chars.empty}`), listState));
 
   useAssistantAction(
     AssistantAction.ToggleIngredient,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        if (items.length === ValueConstants.zero) return { ok: false, error: AssistantActionError.NotReady };
+        if (items.length === Numbers.zero) return { ok: false, error: AssistantActionError.NotReady };
         const at = rowAt(items.map((item) => item.label), arg);
         const item = at === null ? undefined : items[at];
         if (item === undefined) return { ok: false, error: AssistantActionError.NotFound };
@@ -88,5 +88,5 @@ export const useAssistantShoppingActions = ({ items, listState, onToggle, onRelo
 /** A line as it is said: "2 kg potatoes", or just "salt". */
 function lineName(item: ShoppingItemEntity): string {
   const amount = shoppingAmountText(item.quantity, item.unit, MODEL_DECIMAL_MARK);
-  return amount.length > ValueConstants.zero ? `${amount}${CharConstants.space}${item.label}` : item.label;
+  return amount.length > Numbers.zero ? `${amount}${Chars.space}${item.label}` : item.label;
 }

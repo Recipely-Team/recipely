@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, avatarSizes, borderWidths, iconSizes } from '@presentation/base/theme';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface RecipeAuthorCardProps {
   authorName: string;
@@ -38,7 +38,7 @@ export const RecipeAuthorCard = ({
   const eyebrow = isOwner ? t.recipes.yourRecipe : t.recipes.recipeBy;
   const name = isKitchen ? t.recipes.originCuratedDetailLabel : authorName;
   const caption = isKitchen ? t.creators.verified : t.recipes.recipeCount.replace('{count}', String(recipeCount));
-  const groupLabel = [eyebrow, name, caption].join(CharConstants.commaSpace);
+  const groupLabel = [eyebrow, name, caption].join(Chars.commaSpace);
 
   return (
     <View
@@ -65,13 +65,13 @@ export const RecipeAuthorCard = ({
           {upperCase(eyebrow)}
         </ThemedText>
         <View style={styles.nameRow}>
-          <ThemedText variant="body" style={styles.name} numberOfLines={ValueConstants.one}>
+          <ThemedText variant="body" style={styles.name} numberOfLines={Numbers.one}>
             {name}
           </ThemedText>
           {isKitchen ? <Ionicons name="checkmark-circle" size={iconSizes.sm} color={colors.primary} /> : null}
         </View>
         {isKitchen ? null : (
-          <ThemedText variant="caption" numberOfLines={ValueConstants.one} style={{ color: colors.textSubtle }}>
+          <ThemedText variant="caption" numberOfLines={Numbers.one} style={{ color: colors.textSubtle }}>
             {caption}
           </ThemedText>
         )}
@@ -103,8 +103,8 @@ const styles = StyleSheet.create({
     marginTop: spacing.lg,
   },
   textColumn: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
   },
   eyebrow: {
     fontSize: fontSizes.small,
@@ -117,11 +117,11 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   name: {
-    flexShrink: ValueConstants.one,
+    flexShrink: Numbers.one,
     fontWeight: fontWeights.bold,
   },
   pill: {
-    flexShrink: ValueConstants.zero,
+    flexShrink: Numbers.zero,
     borderRadius: radii.round,
     paddingVertical: spacing.xs2,
     paddingHorizontal: spacing.md,

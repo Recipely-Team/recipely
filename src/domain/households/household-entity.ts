@@ -1,10 +1,6 @@
-import { ValueConstants } from '@core/constants';
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, isBlank, Numbers, ok, type Result } from 'shared-kernel';
 import { ValidationFailure } from '@core/failure';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { isBlank } from '@core/guards/type-guards';
-import type { Result } from '@core/result/result';
-import { fail, ok } from '@core/result/result-helpers';
 import { inviteCodeCharacters } from '@domain/households/invite-code-characters';
 import type { HouseholdEntityProps } from '@domain/households/household-entity-props';
 import type { HouseholdInvite } from '@domain/households/household-invite';
@@ -18,14 +14,14 @@ import type { HouseholdMember } from '@domain/households/household-member';
  *   seen by everyone here. Leaving takes yours along.
  * - **The person who joined first can remove others**; when they leave, the next one can.
  */
-export class HouseholdEntity extends BaseEntity<HouseholdEntityProps> {
+export class HouseholdEntity extends Entity<HouseholdEntityProps> {
   private constructor(props: HouseholdEntityProps) {
     super(props);
   }
 
   static create(props: HouseholdEntityProps): Result<HouseholdEntity, ValidationFailure> {
     if (isBlank(props.id)) return fail(new ValidationFailure(DiagnosticMessage.household.idRequired, 'id'));
-    if (props.members.length === ValueConstants.zero) return fail(new ValidationFailure(DiagnosticMessage.household.membersRequired, 'members'));
+    if (props.members.length === Numbers.zero) return fail(new ValidationFailure(DiagnosticMessage.household.membersRequired, 'members'));
     return ok(new HouseholdEntity(props));
   }
 
@@ -47,11 +43,11 @@ export class HouseholdEntity extends BaseEntity<HouseholdEntityProps> {
 
   /** More than one person: only then is anything actually shared. */
   isShared(): boolean {
-    return this.props.members.length > ValueConstants.one;
+    return this.props.members.length > Numbers.one;
   }
 
   isStarter(userId: string): boolean {
-    return this.props.members[ValueConstants.zero]?.userId === userId;
+    return this.props.members[Numbers.zero]?.userId === userId;
   }
 
   others(userId: string | null): HouseholdMember[] {

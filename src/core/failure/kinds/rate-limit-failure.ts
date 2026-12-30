@@ -1,5 +1,4 @@
-import { Failure } from '@core/failure/failure';
-import { FailureCode } from '@core/failure/failure-code';
+import { Failure, FailureCodes } from 'shared-kernel';
 
 /**
  * Failure produced when the caller has sent too many requests in a window and
@@ -11,13 +10,12 @@ import { FailureCode } from '@core/failure/failure-code';
  * reset time for the AI usage cap), uninterpreted here.
  */
 export class RateLimitFailure extends Failure {
-  readonly code = FailureCode.RateLimit;
   constructor(
-    readonly message: string = 'Too many requests',
+    message: string = 'Too many requests',
     readonly retryAfterSeconds?: number,
     messageKey?: string,
     readonly details?: Readonly<Record<string, unknown>>,
   ) {
-    super(messageKey);
+    super(FailureCodes.tooManyRequests, { message, messageKey });
   }
 }

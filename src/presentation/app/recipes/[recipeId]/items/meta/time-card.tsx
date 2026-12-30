@@ -7,7 +7,7 @@ import { useRecipeTimer } from '@presentation/base/hooks/timers/use-recipe-timer
 import { formatTimer } from '@presentation/base/utils/format-timer';
 import { spacing, radii, iconSizes, decorSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { cookTimerId } from '@presentation/app/recipes/[recipeId]/model/cook-timer-slot';
 
 export interface TimeCardProps {
@@ -62,7 +62,7 @@ export const TimeCard = ({
           iconColor={colors.onOverlay}
           label={t.timer.start}
           onPress={() => void timer.start()}
-          disabled={minutes <= ValueConstants.zero}
+          disabled={minutes <= Numbers.zero}
         />
       ) : isDone ? (
         <ControlButton

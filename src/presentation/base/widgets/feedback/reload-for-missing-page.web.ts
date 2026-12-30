@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { isMissingPageError } from '@presentation/base/widgets/feedback/is-missing-page-error';
 
 const LAST_RELOAD_KEY = 'recipely.missing-page-reload';
@@ -20,7 +20,7 @@ export const reloadForMissingPage = (error: unknown, wasAsked: boolean): boolean
   if (!wasAsked) {
     if (!navigator.onLine) return false;
     try {
-      const last = Number(sessionStorage.getItem(LAST_RELOAD_KEY) ?? ValueConstants.zero);
+      const last = Number(sessionStorage.getItem(LAST_RELOAD_KEY) ?? Numbers.zero);
       if (Date.now() - last < RELOAD_GAP_MS) return false;
       sessionStorage.setItem(LAST_RELOAD_KEY, String(Date.now()));
     } catch {

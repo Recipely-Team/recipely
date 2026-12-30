@@ -1,8 +1,7 @@
 import type { AssistantTool } from '@live-assistant/core';
 import { ApiLiveTool } from '@application/assistant/session/live-tool-contract';
 import type { AssistantActionRegistry } from '@application/assistant/actions/assistant-action-registry';
-import { CharConstants } from '@core/constants';
-import { isNonEmptyString, isString } from '@core/guards/type-guards';
+import { Chars, isNonEmptyString, isString } from 'shared-kernel';
 
 /**
  * The handler for the backend's single `runAction` tool.
@@ -26,7 +25,7 @@ export function createRunActionTool(registry: AssistantActionRegistry): Assistan
       const action = args[ApiLiveTool.actionField];
       const arg = args[ApiLiveTool.argField];
       const result = await registry.run(
-        isString(action) ? action : CharConstants.empty,
+        isString(action) ? action : Chars.empty,
         isNonEmptyString(arg) ? arg : undefined,
       );
       return { ...result };

@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { RoundIconButton } from '@presentation/base/widgets/buttons/round-icon-button';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { controlSizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTranslations } from '@presentation/i18n';
 
 export interface MealLogBackRowProps {
@@ -37,5 +37,5 @@ export const MealLogBackRow = ({ onBack }: MealLogBackRowProps): React.JSX.Eleme
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  title: { flex: ValueConstants.one },
+  title: { flex: Numbers.one },
 });

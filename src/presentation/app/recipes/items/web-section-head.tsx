@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, fontSizes, fontWeights, letterSpacings } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface WebSectionHeadProps {
   title: string;
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   left: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
   },
   title: {
     fontWeight: fontWeights.heavy,

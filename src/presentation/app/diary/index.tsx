@@ -28,7 +28,7 @@ import { DiaryModeSwitch } from '@presentation/app/diary/items/plan/diary-mode-s
 import { PlanView } from '@presentation/app/diary/body/plan/plan-view';
 import { DiaryMode } from '@presentation/app/diary/model/plan/diary-mode';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * The Diary tab's Day view (design spec → Food Diary §4).
@@ -59,7 +59,7 @@ export const DiaryScreen = (): React.JSX.Element => {
   const scrollable = useAssistantScrollable();
   useAssistantDiaryActions({ view: vm.view, selected: vm.selected, today: vm.today, select: vm.select, sheets });
   const hasRailBeside = isExpanded && width >= diarySizes.webColumnsMin;
-  const mealColumns = isExpanded && width >= diarySizes.webMealColumnsMin ? ValueConstants.two : ValueConstants.one;
+  const mealColumns = isExpanded && width >= diarySizes.webMealColumnsMin ? Numbers.two : Numbers.one;
   const diaryMode = useDiaryMode();
   const plan = useMealPlanWeek();
   const modeSwitch = diaryMode.canPlan ? <DiaryModeSwitch mode={diaryMode.mode} onChange={diaryMode.setMode} wide={isExpanded} /> : null;
@@ -67,7 +67,7 @@ export const DiaryScreen = (): React.JSX.Element => {
   const isHydrated = useIsHydrated();
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: hasTopNavigation ? ValueConstants.zero : insets.top }]}>
+    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: hasTopNavigation ? Numbers.zero : insets.top }]}>
       <PageTitle subject={t.diary.title} />
       {hasTopNavigation ? null : (
         <DiaryAppBar showCalendar={!isExpanded} onOpenCalendar={() => router.push(RoutePaths.diaryCalendar)} onOpenGoals={sheets.openGoals} />
@@ -137,12 +137,12 @@ export const DiaryScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   content: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: diarySizes.scrollBottomPad },
   webContent: { paddingTop: diarySizes.webPaddingTop, paddingBottom: diarySizes.webPaddingBottom },
   columns: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.xl, marginTop: spacing.lg },
   stacked: { gap: spacing.xl, marginTop: spacing.xs },
-  main: { flex: ValueConstants.one, gap: diarySizes.mealGap },
+  main: { flex: Numbers.one, gap: diarySizes.mealGap },
   rail: { width: diarySizes.railWidth },
   modeRow: { marginBottom: spacing.md },
   stripCard: {

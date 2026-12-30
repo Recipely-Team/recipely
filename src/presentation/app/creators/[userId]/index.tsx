@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { StoreStatus } from '@application/store/store-status';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing } from '@presentation/base/theme';
 import { withName } from '@presentation/base/utils/with-name';
@@ -36,7 +36,7 @@ export const CreatorProfileScreen = (): React.JSX.Element => {
   const scrollable = useAssistantScrollable();
 
   const loaded = vm.profileState.status === StoreStatus.Loaded ? vm.profileState.viewed : null;
-  const name = loaded?.profile.displayName ?? CharConstants.empty;
+  const name = loaded?.profile.displayName ?? Chars.empty;
   const listState =
     vm.recipesState.status === StoreStatus.Loaded
       ? ListState.Ready
@@ -46,8 +46,8 @@ export const CreatorProfileScreen = (): React.JSX.Element => {
   const recipeNames = vm.recipes.map((recipe) => recipe.name);
   useAssistantScreenContent(() => [name, recipeRoster(ROSTER_LABEL, recipeNames, listState)].join(SCREEN_PART_SEPARATOR));
   useAssistantScreenReading(() =>
-    [name, (loaded?.profile.creatorTags ?? []).map((tag) => tag.displayHandle).join(CharConstants.commaSpace), loaded?.profile.bio ?? CharConstants.empty, listReading(ROSTER_LABEL, recipeNames, listState)]
-      .filter((part) => part.length > ValueConstants.zero)
+    [name, (loaded?.profile.creatorTags ?? []).map((tag) => tag.displayHandle).join(Chars.commaSpace), loaded?.profile.bio ?? Chars.empty, listReading(ROSTER_LABEL, recipeNames, listState)]
+      .filter((part) => part.length > Numbers.zero)
       .join(SCREEN_PART_SEPARATOR),
   );
 
@@ -88,7 +88,7 @@ export const CreatorProfileScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  root: { flex: ValueConstants.one },
+  root: { flex: Numbers.one },
   actions: { flexDirection: 'row', gap: spacing.sm },
 });
 

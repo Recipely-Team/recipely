@@ -1,7 +1,7 @@
 import { configureRecipeDetailStore } from '@application/recipes/detail/recipe-detail-store';
 import { StoreStatus } from '@application/store/store-status';
+import { fail, ok } from 'shared-kernel';
 import { UnknownFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import type { AddRecipePhotoUseCase } from '@application/recipes/photos/add-recipe-photo-use-case';
 import type { GetRecipeUseCase } from '@application/recipes/detail/get-recipe-use-case';
 import type { RemoveRecipePhotoUseCase } from '@application/recipes/photos/remove-recipe-photo-use-case';

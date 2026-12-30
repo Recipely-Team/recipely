@@ -7,7 +7,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, fontSizes, fontWeights, iconSizes, mealPlanSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface PlanShoppingRowProps {
   line: PlanShoppingLine;
@@ -27,14 +27,14 @@ export const PlanShoppingRow = ({ line, checked, onToggle }: PlanShoppingRowProp
   const decimalMark = t.recipes.portions.decimalMark;
   const amount = line.drafts
     .map((draft) => shoppingAmountText(draft.quantity, draft.unit, decimalMark))
-    .filter((text) => text !== CharConstants.empty)
+    .filter((text) => text !== Chars.empty)
     .join(' + ');
   return (
     <Pressable
       onPress={onToggle}
       accessibilityRole="checkbox"
       accessibilityState={{ checked }}
-      accessibilityLabel={[line.label, amount].filter((part) => part !== CharConstants.empty).join(CharConstants.commaSpace)}
+      accessibilityLabel={[line.label, amount].filter((part) => part !== Chars.empty).join(Chars.commaSpace)}
       style={({ pressed }) => [styles.row, { opacity: pressed ? opacities.pressedSubtle : opacities.full }]}
     >
       <View
@@ -47,7 +47,7 @@ export const PlanShoppingRow = ({ line, checked, onToggle }: PlanShoppingRowProp
       </View>
       <View style={styles.text}>
         <View style={styles.titleLine}>
-          <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} style={styles.grow} numberOfLines={ValueConstants.two}>
+          <SizedText size={mealPlanSizes.plannedTitle} weight={fontWeights.semibold} style={styles.grow} numberOfLines={Numbers.two}>
             {line.label}
           </SizedText>
           {line.isStaple ? (
@@ -57,14 +57,14 @@ export const PlanShoppingRow = ({ line, checked, onToggle }: PlanShoppingRowProp
               </SizedText>
             </View>
           ) : null}
-          {amount === CharConstants.empty ? null : (
+          {amount === Chars.empty ? null : (
             <SizedText size={fontSizes.caption} color={colors.textMuted}>
               {amount}
             </SizedText>
           )}
         </View>
-        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
-          {line.sources.join(CharConstants.commaSpace)}
+        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
+          {line.sources.join(Chars.commaSpace)}
         </SizedText>
       </View>
     </Pressable>
@@ -81,8 +81,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  text: { flex: Numbers.one, gap: spacing.xxs },
   titleLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
   tag: { paddingHorizontal: spacing.xs2, borderRadius: radii.round },
 });

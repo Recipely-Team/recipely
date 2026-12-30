@@ -7,7 +7,7 @@ import { borderWidths, durations, iconSizes, spacing, targetSizes } from '@prese
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { useTranslations } from '@presentation/i18n';
 import { AnimationConstants } from '@presentation/base/constants';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface NotificationBannerCloseProps {
   /** The card or the stack is hovered or focused: the button fades in (its own focus counts too). */
@@ -22,7 +22,7 @@ export interface NotificationBannerCloseProps {
 export const NotificationBannerClose = ({ isVisible, onPress }: NotificationBannerCloseProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
-  const [opacity] = useState(() => new Animated.Value(ValueConstants.zero));
+  const [opacity] = useState(() => new Animated.Value(Numbers.zero));
   const [isSelfFocused, setSelfFocused] = useState(false);
   const isShown = isVisible || isSelfFocused;
 
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
   button: {
     width: targetSizes.min,
     height: targetSizes.min,
-    borderRadius: targetSizes.min / ValueConstants.two,
+    borderRadius: targetSizes.min / Numbers.two,
     borderWidth: borderWidths.hairline,
     alignItems: 'center',
     justifyContent: 'center',

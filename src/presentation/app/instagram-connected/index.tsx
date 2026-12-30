@@ -16,7 +16,7 @@ import { PageTitle } from '@presentation/base/widgets/head/page-title';
 import { RoutePaths } from '@presentation/base/constants';
 import { fontSizes, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * Where Instagram's login sends the user back (backend #374 → returnTo).
@@ -88,5 +88,5 @@ export const InstagramConnectedScreen = (): React.JSX.Element => {
 export default InstagramConnectedScreen;
 
 const styles = StyleSheet.create({
-  screen: { flex: ValueConstants.one, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
+  screen: { flex: Numbers.one, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
 });

@@ -1,11 +1,11 @@
 import type { RecipeCommentsState } from '@application/comments/list/recipe-comments-state';
 import { FIRST_PAGE } from '@domain/common/first-page';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /** Returns the empty per-recipe comments state used before any load. */
 export const defaultRecipeCommentsState = (): RecipeCommentsState => ({
   items: [],
-  total: ValueConstants.zero,
+  total: Numbers.zero,
   page: FIRST_PAGE,
   isLoading: false,
   isLoadingMore: false,

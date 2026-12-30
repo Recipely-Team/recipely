@@ -6,7 +6,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, iconSizes, controlSizes, opacities } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface WebMyRecipesHeaderProps {
   onCreate: () => void;
@@ -59,8 +59,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   text: {
-    flex: ValueConstants.one,
-    minWidth: ValueConstants.zero,
+    flex: Numbers.one,
+    minWidth: Numbers.zero,
     gap: spacing.xs,
   },
   title: {
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     minHeight: controlSizes.heroActionBtn,
     paddingHorizontal: spacing.lg,
     borderRadius: radii.lg,
-    flexShrink: ValueConstants.zero,
+    flexShrink: Numbers.zero,
   },
   createLabel: {
     fontWeight: fontWeights.bold,

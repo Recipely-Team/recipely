@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { toImportFile } from '@presentation/app/import-recipe/model/file/to-import-file';
 
 /** The `DataTransfer` type a drag of files from the desktop carries. */
@@ -22,13 +22,13 @@ const carriesFiles = (event: DragEvent): boolean => event.dataTransfer?.types.in
  */
 export const useFileDrop = (onFiles: (files: ImportFile[]) => void): boolean => {
   const [isOver, setIsOver] = useState(false);
-  const depth = useRef(ValueConstants.zero);
+  const depth = useRef(Numbers.zero);
 
   useEffect(() => {
     const onEnter = (event: DragEvent): void => {
       if (!carriesFiles(event)) return;
       event.preventDefault();
-      depth.current += ValueConstants.one;
+      depth.current += Numbers.one;
       setIsOver(true);
     };
     const onOver = (event: DragEvent): void => {
@@ -36,13 +36,13 @@ export const useFileDrop = (onFiles: (files: ImportFile[]) => void): boolean => 
     };
     const onLeave = (event: DragEvent): void => {
       if (!carriesFiles(event)) return;
-      depth.current = Math.max(ValueConstants.zero, depth.current - ValueConstants.one);
-      if (depth.current === ValueConstants.zero) setIsOver(false);
+      depth.current = Math.max(Numbers.zero, depth.current - Numbers.one);
+      if (depth.current === Numbers.zero) setIsOver(false);
     };
     const onDrop = (event: DragEvent): void => {
       if (!carriesFiles(event)) return;
       event.preventDefault();
-      depth.current = ValueConstants.zero;
+      depth.current = Numbers.zero;
       setIsOver(false);
       onFiles(Array.from(event.dataTransfer?.files ?? []).map(toImportFile));
     };

@@ -4,7 +4,7 @@ import { PrimaryButton } from '@presentation/base/widgets/buttons/primary-button
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, fontSizes, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface PlanShopBarProps {
   /** Web: a footer row under the grid with the week's summary; phone: a bar fixed under the scroll. */
@@ -45,7 +45,7 @@ export const PlanShopBar = ({ wide, summary, onPress }: PlanShopBarProps): React
 
 const styles = StyleSheet.create({
   footer: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  grow: { flex: ValueConstants.one },
+  grow: { flex: Numbers.one },
   bar: {
     paddingTop: spacing.sm,
     paddingStart: spacing.lg,

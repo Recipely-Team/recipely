@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { RefreshControl, StyleSheet, View } from 'react-native';
 import { ShoppingListSkeleton } from '@presentation/app/shopping-list/items/shopping-list-skeleton';
 import { FlashList } from '@shopify/flash-list';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { StoreStatus } from '@application/store/store-status';
 import type { ShoppingItemEntity } from '@domain/shopping/items/shopping-item-entity';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -98,7 +98,7 @@ const rowKey = (row: ShoppingRow): string => row.key;
 const rowType = (row: ShoppingRow): string => row.kind;
 
 const styles = StyleSheet.create({
-  content: { padding: spacing.lg, paddingBottom: spacing.xxl, flexGrow: ValueConstants.one },
+  content: { padding: spacing.lg, paddingBottom: spacing.xxl, flexGrow: Numbers.one },
   header: { gap: spacing.md, marginBottom: spacing.md },
   heading: { marginTop: spacing.sm },
   separator: { height: spacing.sm },

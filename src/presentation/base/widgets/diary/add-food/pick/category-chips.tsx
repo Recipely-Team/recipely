@@ -7,7 +7,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { HorizontalList } from '@presentation/base/widgets/lists/horizontal-list';
 import { borderWidths, diarySizes, fontSizes, fontWeights, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface CategoryChipsProps {
   categories: readonly FoodCategory[];
@@ -27,7 +27,7 @@ export const CategoryChips = ({ categories, selected, onSelect, onEndReached }: 
   return (
     <HorizontalList
       data={chips}
-      keyExtractor={(chip) => chip.key ?? CharConstants.empty}
+      keyExtractor={(chip) => chip.key ?? Chars.empty}
       onEndReached={onEndReached}
       contentContainerStyle={styles.row}
       accessibilityRole="radiogroup"
@@ -50,7 +50,7 @@ export const CategoryChips = ({ categories, selected, onSelect, onEndReached }: 
               size={fontSizes.caption}
               weight={isSelected ? fontWeights.bold : fontWeights.semibold}
               color={isSelected ? colors.primaryText : colors.text}
-              numberOfLines={ValueConstants.one}
+              numberOfLines={Numbers.one}
             >
               {item.name}
             </SizedText>

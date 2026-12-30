@@ -4,7 +4,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { formatWholeNumber } from '@presentation/base/utils/diary/format-whole-number';
 import { diarySizes, fontSizes, fontWeights, lineHeights, spacing } from '@presentation/base/theme';
 import { useLocale, useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface MacroBarProps {
   label: string;
@@ -23,10 +23,10 @@ export const MacroBar = ({ label, value, goal, color }: MacroBarProps): React.JS
   const colors = useTheme().colors;
   const locale = useLocale();
   // The template places the value; splitting on it keeps that order in every language and lets the value alone be bold.
-  const [before = CharConstants.empty, after = CharConstants.empty] = t
+  const [before = Chars.empty, after = Chars.empty] = t
     .diary.macroOfGoal.replace('{g}', formatWholeNumber(goal, locale))
     .split(VALUE_SLOT);
-  const share = value === null || goal <= ValueConstants.zero ? ValueConstants.zero : Math.min(ValueConstants.one, value / goal);
+  const share = value === null || goal <= Numbers.zero ? Numbers.zero : Math.min(Numbers.one, value / goal);
   return (
     <View style={styles.root} accessible>
       <View style={styles.labels}>
@@ -36,13 +36,13 @@ export const MacroBar = ({ label, value, goal, color }: MacroBarProps): React.JS
         <SizedText size={fontSizes.small} muted ratio={lineHeights.normal}>
           {before}
           <SizedText size={fontSizes.small} weight={fontWeights.bold}>
-            {value === null ? CharConstants.emDash : formatWholeNumber(value, locale)}
+            {value === null ? Chars.emDash : formatWholeNumber(value, locale)}
           </SizedText>
           {after}
         </SizedText>
       </View>
       <View style={[styles.track, { backgroundColor: colors.skeleton }]}>
-        <View style={[styles.fill, { backgroundColor: color, width: `${share * ValueConstants.percent}%` }]} />
+        <View style={[styles.fill, { backgroundColor: color, width: `${share * Numbers.hundred}%` }]} />
       </View>
     </View>
   );

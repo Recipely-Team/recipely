@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { TickBox } from '@presentation/base/widgets/inputs/tick-box';
@@ -51,7 +51,7 @@ export const MealCandidateRow = ({ row, onToggle, onGramsChange }: MealCandidate
             {candidate.estimated ? <DraftTag label={strings.mealLogEstimated} /> : null}
           </View>
           <SizedText size={fontSizes.caption} muted>
-            {macros === null ? kcal : `${kcal}${CharConstants.middotSpaced}${macros}`}
+            {macros === null ? kcal : `${kcal}${Chars.middotSpaced}${macros}`}
           </SizedText>
         </View>
       </Pressable>
@@ -76,9 +76,9 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderBottomWidth: borderWidths.hairline,
   },
-  main: { flex: ValueConstants.one, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: controlSizes.touchTarget },
-  text: { flex: ValueConstants.one, gap: spacing.xxs },
+  main: { flex: Numbers.one, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: controlSizes.touchTarget },
+  text: { flex: Numbers.one, gap: spacing.xxs },
   title: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.xs },
-  label: { flexShrink: ValueConstants.one },
+  label: { flexShrink: Numbers.one },
   grams: { width: diarySizes.mealGramsFieldWidth },
 });

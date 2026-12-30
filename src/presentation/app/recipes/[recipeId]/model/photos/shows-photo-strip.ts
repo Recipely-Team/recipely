@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * Whether the thumbnail strip is drawn under the hero: when there is more than
@@ -6,4 +6,4 @@ import { ValueConstants } from '@core/constants';
  * for its Add tile and Cover band.
  */
 export const showsPhotoStrip = (count: number, isOwner: boolean): boolean =>
-  count > ValueConstants.one || (isOwner && count >= ValueConstants.one);
+  count > Numbers.one || (isOwner && count >= Numbers.one);

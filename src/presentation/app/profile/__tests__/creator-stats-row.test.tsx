@@ -3,7 +3,7 @@ const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
 
 import { act } from 'react-test-renderer';
-import { ok } from '@core/result/result-helpers';
+import { ok } from 'shared-kernel';
 import { configureCreatorStatsStore } from '@application/instagram/stats/creator-stats-store';
 import { GetCreatorStatsUseCase } from '@application/instagram/stats/get-creator-stats-use-case';
 import { fakeInstagramRepository, statsOf } from '@application/instagram/__fixtures__/instagram-fixtures';

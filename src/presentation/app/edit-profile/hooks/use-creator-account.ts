@@ -3,8 +3,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { useFocusEffect } from 'expo-router';
 import { StoreStatus } from '@application/store/store-status';
-import type { Failure } from '@core/failure';
-import { CharConstants } from '@core/constants';
+import { Chars, type Failure } from 'shared-kernel';
 import { CreatorClaims } from '@domain/creators/creator-claims';
 import { CreatorHandle } from '@domain/creators/creator-handle';
 import { CreatorPlatform, type CreatorPlatformType } from '@domain/creators/creator-platform';
@@ -42,7 +41,7 @@ export const useCreatorAccount = (): UseCreatorAccountResult => {
   const refreshCreatorClaim = useStore(authStore, (s) => s.refreshCreatorClaim);
 
   const [formPlatform, setFormPlatform] = useState<CreatorPlatformType | null>(null);
-  const [handle, setHandle] = useState<string>(CharConstants.empty);
+  const [handle, setHandle] = useState<string>(Chars.empty);
   const [error, setError] = useState<string | null>(null);
   const [drafts, setDrafts] = useState<Partial<Record<CreatorPlatformType, string>>>({});
   const [isBusy, setBusy] = useState(false);
@@ -79,7 +78,7 @@ export const useCreatorAccount = (): UseCreatorAccountResult => {
     isBusy,
     onOpenForm: (platform) => {
       setFormPlatform(platform);
-      setHandle(claims.forPlatform(platform)?.tag.handle ?? drafts[platform] ?? CharConstants.empty);
+      setHandle(claims.forPlatform(platform)?.tag.handle ?? drafts[platform] ?? Chars.empty);
       setError(null);
     },
     onChangeHandle: (value) => {

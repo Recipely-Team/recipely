@@ -1,4 +1,4 @@
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { RecipeChangeKind } from '@presentation/app/create-recipe/model/refine/recipe-change-kind';
 
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
@@ -39,8 +39,8 @@ export const diffEditableRecipes = (
   const changes: RecipeChangeType[] = [];
 
   for (const field of VALUE_FIELDS) {
-    const from = String(before[field] ?? CharConstants.empty);
-    const to = String(after[field] ?? CharConstants.empty);
+    const from = String(before[field] ?? Chars.empty);
+    const to = String(after[field] ?? Chars.empty);
     if (from === to) continue;
     changes.push({ field, kind: RecipeChangeKind.Value, before: from, after: to });
   }
@@ -50,7 +50,7 @@ export const diffEditableRecipes = (
     const to = after[field];
     const added = to.filter((line) => !from.includes(line));
     const removed = from.filter((line) => !to.includes(line));
-    if (added.length === ValueConstants.zero && removed.length === ValueConstants.zero) continue;
+    if (added.length === Numbers.zero && removed.length === Numbers.zero) continue;
     changes.push({ field, kind: RecipeChangeKind.List, added, removed });
   }
 

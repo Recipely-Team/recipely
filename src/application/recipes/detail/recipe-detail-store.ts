@@ -1,7 +1,7 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { RequestEpoch } from '@application/store/request-epoch';
 import { KeyedRequestEpoch } from '@application/store/keyed-request-epoch';
 import type { RecipeDetailStore } from '@application/recipes/detail/recipe-detail-store-contract';
@@ -106,7 +106,7 @@ export const configureRecipeDetailStore = (deps: RecipeDetailStoreDeps): StoreAp
           const loaded = cached?.status === StoreStatus.Loaded ? cached : null;
           // The like is the cached one, so it keeps the cached age: a fresh stamp would let it rewind a newer like.
           const isLikedByMe = loaded?.likedByMe ?? false;
-          const fetchedAt = loaded?.fetchedAt ?? ValueConstants.zero;
+          const fetchedAt = loaded?.fetchedAt ?? Numbers.zero;
           return {
             byId: {
               ...s.byId,

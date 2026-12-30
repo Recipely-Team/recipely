@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { FridgeIngredient } from '@domain/fridge/scan/fridge-ingredient';
 import type { FridgeScanInput } from '@domain/fridge/scan/fridge-scan-input';
 import type { FridgeIdea } from '@domain/fridge/ideas/fridge-idea';

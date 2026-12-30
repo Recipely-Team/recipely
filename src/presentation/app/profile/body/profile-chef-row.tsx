@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
@@ -33,7 +33,7 @@ export const ProfileChefRow = (): React.JSX.Element => {
         <SizedText size={fontSizes.medium} weight={fontWeights.bold}>
           {t.chef.rowTitle}
         </SizedText>
-        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+        <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
           {t.chef.rowSubtitle}
         </SizedText>
       </View>
@@ -63,5 +63,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: ValueConstants.one, minWidth: ValueConstants.zero, gap: spacing.xxs },
+  text: { flex: Numbers.one, minWidth: Numbers.zero, gap: spacing.xxs },
 });

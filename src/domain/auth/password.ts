@@ -1,18 +1,15 @@
-import { BaseValueObject } from '@core/value-object/base-value-object';
-import { fail, ok } from '@core/result/result-helpers';
+import { fail, ok, Patterns, type Result, ValueObject } from 'shared-kernel';
 import { DiagnosticMessage, FailureField } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
-import { RegexConstants } from '@core/constants';
 
 /** The shortest password the backend accepts. */
 const MIN_LENGTH = 8;
 /** The strength checks `strengthOf` counts: length, a capital, a digit, a symbol. */
 const STRENGTH_CHECKS: readonly ((raw: string) => boolean)[] = [
   (raw) => raw.length >= MIN_LENGTH,
-  (raw) => RegexConstants.hasUppercase.test(raw),
-  (raw) => RegexConstants.hasDigit.test(raw),
-  (raw) => RegexConstants.hasSymbol.test(raw),
+  (raw) => Patterns.hasUppercase.test(raw),
+  (raw) => Patterns.hasDigit.test(raw),
+  (raw) => Patterns.hasSymbol.test(raw),
 ];
 
 /**
@@ -24,7 +21,7 @@ const STRENGTH_CHECKS: readonly ((raw: string) => boolean)[] = [
  * - **`strengthOf`** scores 0–4 for the strength meter; strength is advice,
  *   only the minimum length is a rule.
  */
-export class Password extends BaseValueObject<string> {
+export class Password extends ValueObject<string> {
   static readonly minLength = MIN_LENGTH;
 
   private constructor(raw: string) {

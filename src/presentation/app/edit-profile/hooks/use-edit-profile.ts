@@ -14,8 +14,7 @@ import {
   EditProfileSaveOutcome,
   type EditProfileSaveOutcomeType,
 } from '@presentation/app/edit-profile/model/edit-profile-save-outcome';
-import { CharConstants } from '@core/constants';
-import { isBlank } from '@core/guards/type-guards';
+import { Chars, isBlank } from 'shared-kernel';
 import { useSignedInUser } from '@presentation/base/hooks/auth/use-signed-in-user';
 
 /**
@@ -46,8 +45,8 @@ export const useEditProfile = (): UseEditProfileResult => {
   const updateProfile = useStore(authStore, (s) => s.updateProfile);
 
   const user = useSignedInUser();
-  const initialDisplayName = user?.displayName ?? CharConstants.empty;
-  const initialBio = user?.bio ?? CharConstants.empty;
+  const initialDisplayName = user?.displayName ?? Chars.empty;
+  const initialBio = user?.bio ?? Chars.empty;
   const photoUri = user?.photoUrl ?? undefined;
 
   const [displayName, setDisplayName] = useState(initialDisplayName);

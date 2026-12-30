@@ -44,12 +44,12 @@ export const AppThemeProvider = ({ children }: AppThemeProviderProps): React.JSX
 
   // Load persisted theme + preference on mount
   useEffect(() => {
-    void getKeyValueStore().getItem('theme_id').then((read) => {
+    void getKeyValueStore().read('theme_id').then((read) => {
       const stored = read.ok ? read.value : null;
       // Fall back when a stored theme id no longer exists.
       setThemeIdState(stored !== null && isKnownThemeId(stored) ? stored : DEFAULT_THEME_ID);
     });
-    void getKeyValueStore().getItem('theme_preference').then((read) => {
+    void getKeyValueStore().read('theme_preference').then((read) => {
       const stored = read.ok ? read.value : null;
       if (stored !== null && isThemePreference(stored)) {
         setPreferenceState(stored);
@@ -59,12 +59,12 @@ export const AppThemeProvider = ({ children }: AppThemeProviderProps): React.JSX
 
   const setThemeId = useCallback((id: ThemeIdType) => {
     setThemeIdState(id);
-    void getKeyValueStore().setItem('theme_id', id);
+    void getKeyValueStore().write('theme_id', id);
   }, []);
 
   const setPreference = useCallback((pref: ThemePreference) => {
     setPreferenceState(pref);
-    void getKeyValueStore().setItem('theme_preference', pref);
+    void getKeyValueStore().write('theme_preference', pref);
   }, []);
 
   // Web static export renders light; ignore the system scheme until hydrated (React #418).

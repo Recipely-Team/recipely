@@ -6,7 +6,7 @@ import { visibleRecipeTips } from '@presentation/base/widgets/tips/visible-recip
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, iconSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface RecipeTipsSectionProps {
   tips: readonly string[];
@@ -26,7 +26,7 @@ export const RecipeTipsSection = ({ tips }: RecipeTipsSectionProps): React.JSX.E
   const colors = useTheme().colors;
   const visible = visibleRecipeTips(tips);
 
-  if (visible.length === ValueConstants.zero) return null;
+  if (visible.length === Numbers.zero) return null;
 
   return (
     <View>

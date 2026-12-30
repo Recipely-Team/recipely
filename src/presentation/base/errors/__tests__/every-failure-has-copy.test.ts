@@ -1,4 +1,4 @@
-import { FailureCode } from '@core/failure/failure-code';
+import { type FailureCode, FailureCodes } from 'shared-kernel';
 import { ErrorMessageKey } from '@core/failure/error-message-key';
 import { UnknownFailure } from '@core/failure';
 import { failureContent } from '@presentation/base/errors/failure-lookups';
@@ -11,7 +11,7 @@ import { LocaleConstants } from '@application/i18n/locale-constants';
  * generic "something went wrong"), and a backend `messageKey` whose dedicated
  * copy existed in one language only.
  *
- * `CODE_TO_KEY` is now `Record<FailureCode, …>`, so the first is a compile
+ * `KIND_TO_KEY` is a `Record<FailureKind, …>`, so the first is a compile
  * error. These cover what the compiler cannot see: that the resolved key
  * actually has words behind it, in every language we ship.
  */
@@ -29,7 +29,7 @@ describe.each(LOCALES)('failure copy in %s', (locale) => {
     setLocale(locale);
   });
 
-  it.each(Object.values(FailureCode))('%s has a title and a body', (code) => {
+  it.each(Object.values(FailureCodes))('%s has a title and a body', (code) => {
     const content = failureContent(t(), failureWith(code));
 
     expect(content.title.trim().length).toBeGreaterThan(0);
@@ -37,7 +37,7 @@ describe.each(LOCALES)('failure copy in %s', (locale) => {
   });
 
   it.each(Object.values(ErrorMessageKey))('message key %s has a title and a body', (key) => {
-    const content = failureContent(t(), failureWith(FailureCode.Unknown, key));
+    const content = failureContent(t(), failureWith(FailureCodes.unexpected, key));
 
     expect(content.title.trim().length).toBeGreaterThan(0);
     expect(content.body.trim().length).toBeGreaterThan(0);

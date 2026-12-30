@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { borderWidths, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
@@ -25,7 +25,7 @@ export const NewCollectionTile = ({ width, onPress }: NewCollectionTileProps): R
       <View style={[styles.square, { borderColor: colors.primary, backgroundColor: colors.chipBackground }]}>
         <Ionicons name="add" size={iconSizes.brandInline} color={colors.primary} />
       </View>
-      <SizedText size={fontSizes.medium} weight={fontWeights.bold} color={colors.primary} numberOfLines={ValueConstants.two}>
+      <SizedText size={fontSizes.medium} weight={fontWeights.bold} color={colors.primary} numberOfLines={Numbers.two}>
         {t.collections.newCollection}
       </SizedText>
     </Pressable>
@@ -35,7 +35,7 @@ export const NewCollectionTile = ({ width, onPress }: NewCollectionTileProps): R
 const styles = StyleSheet.create({
   tile: { gap: spacing.xs },
   square: {
-    aspectRatio: ValueConstants.one,
+    aspectRatio: Numbers.one,
     borderRadius: radii.lg,
     borderWidth: borderWidths.thin,
     borderStyle: 'dashed',

@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
 import type { AssistantActionResultType } from '@domain/assistant/actions/assistant-action-result';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
-import { CharConstants } from '@core/constants';
+import { Chars } from 'shared-kernel';
 import type { ImportJobStatus } from '@domain/recipes/import/import-job-status';
 import { useAssistantScreenContent } from '@presentation/base/hooks/assistant/use-assistant-screen-content';
 import { useAssistantScreenReading } from '@presentation/base/hooks/assistant/use-assistant-screen-reading';
@@ -57,8 +57,8 @@ export const useAssistantImportActions = (deps: AssistantImportActionsDeps): voi
     AssistantAction.ImportRecipe,
     useCallback(
       async (arg?: string): Promise<AssistantActionResultType> => {
-        const url = arg ?? sharedUrl ?? CharConstants.empty;
-        if (url === CharConstants.empty) return { ok: false, error: AssistantActionError.NoLink };
+        const url = arg ?? sharedUrl ?? Chars.empty;
+        if (url === Chars.empty) return { ok: false, error: AssistantActionError.NoLink };
 
         onSubmitLink(url);
         return { ok: true };

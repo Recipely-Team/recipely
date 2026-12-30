@@ -6,7 +6,7 @@ import { RoundIconButton } from '@presentation/base/widgets/buttons/round-icon-b
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, fontSizes, fontWeights, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 const CLOSE = 'close';
 
@@ -46,11 +46,11 @@ export const AutomationsBar = ({ title, subtitle, icon, onBack, right }: Automat
         size={controlSizes.touchTarget}
       />
       <View style={styles.titles}>
-        <SizedText accessibilityRole="header" size={hasTopNavigation ? fontSizes.title : fontSizes.heading} weight={fontWeights.heavy} numberOfLines={ValueConstants.one}>
+        <SizedText accessibilityRole="header" size={hasTopNavigation ? fontSizes.title : fontSizes.heading} weight={fontWeights.heavy} numberOfLines={Numbers.one}>
           {title}
         </SizedText>
         {subtitle === null ? null : (
-          <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={ValueConstants.one}>
+          <SizedText size={fontSizes.small} color={colors.textSubtle} numberOfLines={Numbers.one}>
             {subtitle}
           </SizedText>
         )}
@@ -69,5 +69,5 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.sm,
     borderBottomWidth: borderWidths.hairline,
   },
-  titles: { flex: ValueConstants.one, minWidth: ValueConstants.zero },
+  titles: { flex: Numbers.one, minWidth: Numbers.zero },
 });

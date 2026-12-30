@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
 import type { UpsertDraftInput } from '@domain/drafts/upsert-draft-input';
 import type { Page } from '@domain/common/page';

@@ -1,6 +1,5 @@
+import { fail, ok, type Result } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { UserProfileEntity } from '@domain/user-profile/user-profile-entity';
 import type { AxiosHttpClient } from '@infrastructure/network/http/axios-http-client';
 import type { UserProfileDto } from '@infrastructure/user-profile/user-profile-dto';
@@ -82,7 +81,7 @@ describe('UserProfileRepository.getById', () => {
     const r = await repo.getById('u-1');
 
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.failure.code).toBe('validation');
+    if (!r.ok) expect(r.failure.code.value).toBe('validation');
   });
 });
 

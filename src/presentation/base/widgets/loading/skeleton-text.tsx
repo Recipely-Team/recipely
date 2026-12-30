@@ -4,10 +4,10 @@ import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import type { ThemedTextVariant } from '@presentation/base/widgets/text/themed-text-variant';
 import { SkeletonLoader } from '@presentation/base/widgets/loading/skeleton-loader';
 import { radii } from '@presentation/base/theme';
-import { ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 /** A no-break space: one invisible character gives the line its real height. */
-const LINE_SPACER = ' ';
+const LINE_SPACER = Chars.noBreakSpace;
 
 /** The text being stood in for: a `ThemedText` variant, or a `SizedText` size. */
 type SkeletonTextFont = { readonly variant: ThemedTextVariant } | { readonly size: number; readonly weight?: TextStyle['fontWeight']; readonly ratio?: number };
@@ -54,6 +54,6 @@ export const SkeletonText = (props: SkeletonTextProps): React.JSX.Element => (
 );
 
 const styles = StyleSheet.create({
-  invisible: { opacity: ValueConstants.zero },
-  bar: { position: 'absolute', top: ValueConstants.zero, bottom: ValueConstants.zero, start: ValueConstants.zero },
+  invisible: { opacity: Numbers.zero },
+  bar: { position: 'absolute', top: Numbers.zero, bottom: Numbers.zero, start: Numbers.zero },
 });

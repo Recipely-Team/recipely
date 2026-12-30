@@ -9,7 +9,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { RoutePaths } from '@presentation/base/constants';
 import { borderWidths, fontSizes, fontWeights, fridgeSizes, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * The AI create screen's two ways in (design spec → Cook from my fridge,
@@ -43,7 +43,7 @@ export const PromptModeCards = (): React.JSX.Element | null => {
       <SizedText size={fontSizes.medium} weight={fontWeights.heavy}>
         {title}
       </SizedText>
-      <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={ValueConstants.two}>
+      <SizedText size={fontSizes.caption} color={colors.textMuted} numberOfLines={Numbers.two}>
         {sub}
       </SizedText>
     </Pressable>
@@ -60,7 +60,7 @@ export const PromptModeCards = (): React.JSX.Element | null => {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.sm },
   card: {
-    flex: ValueConstants.one,
+    flex: Numbers.one,
     minHeight: fridgeSizes.modeCardMinHeight,
     padding: spacing.md,
     borderRadius: radii.xl,

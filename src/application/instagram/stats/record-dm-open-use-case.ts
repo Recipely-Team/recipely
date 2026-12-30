@@ -1,5 +1,4 @@
-import type { Result } from '@core/result/result';
-import type { Failure } from '@core/failure';
+import type { Failure, Result } from 'shared-kernel';
 import type { InstagramRepositoryInterface } from '@domain/instagram/instagram-repository-interface';
 
 /** Reports that a DM's recipe link was opened, for the creator's stats. */

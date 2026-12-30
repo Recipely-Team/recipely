@@ -11,7 +11,7 @@ import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, avatarSizes, controlSizes, borderWidths } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface WebCuisineRailProps {
   selectedCuisines: string[];
@@ -51,8 +51,8 @@ export const WebCuisineRail = ({
   const { width, height } = useLayout();
 
   const visible = railChipCount(feedContentWidth(width), width, height);
-  const railKeys = cuisineKeys.slice(ValueConstants.zero, visible);
-  const isNoneSelected = selectedCuisines.length === ValueConstants.zero;
+  const railKeys = cuisineKeys.slice(Numbers.zero, visible);
+  const isNoneSelected = selectedCuisines.length === Numbers.zero;
 
   const chip = (key: string, name: string, emoji: string, isActive: boolean): React.JSX.Element => (
     <Pressable
@@ -74,7 +74,7 @@ export const WebCuisineRail = ({
         <ThemedText style={styles.emoji}>{emoji}</ThemedText>
       </View>
       <ThemedText
-        numberOfLines={ValueConstants.one}
+        numberOfLines={Numbers.one}
         style={[styles.label, { color: isActive ? colors.primary : colors.textMuted }]}
       >
         {name}

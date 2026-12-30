@@ -2,7 +2,7 @@ import mobileAds, { AdsConsent, AdsConsentStatus } from 'react-native-google-mob
 import type { AdsServiceInterface } from '@domain/ads/ads-service-interface';
 import { recordCrash } from '@infrastructure/firebase/crashlytics-service';
 import { requestTrackingPermission } from '@infrastructure/ads/request-tracking-permission';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 /**
  * How a single preparation attempt ended.
@@ -81,7 +81,7 @@ const MAX_ATTEMPTS = 3;
  */
 export class AdsService implements AdsServiceInterface {
   private pending: Promise<RunOutcomeType> | null = null;
-  private attempts = ValueConstants.zero;
+  private attempts = Numbers.zero;
   /** Contexts already sent to crash reporting this session. */
   private readonly reported = new Set<string>();
 
@@ -101,7 +101,7 @@ export class AdsService implements AdsServiceInterface {
   }
 
   private async run(): Promise<RunOutcomeType> {
-    this.attempts += ValueConstants.one;
+    this.attempts += Numbers.one;
     const consent = await this.gatherConsent();
     if (consent !== RunOutcome.Allowed) return consent;
     if (await this.mayAskTracking()) await this.askTracking();

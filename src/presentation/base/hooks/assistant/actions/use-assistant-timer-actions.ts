@@ -6,7 +6,7 @@ import { pauseTimer, resumeTimer, stopTimer } from '@presentation/base/timers/ti
 import { rowAt } from '@presentation/base/hooks/assistant/args/resolving/row-at';
 import { timerStore } from '@application/timers/timer-store';
 import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/use-assistant-action';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { AssistantActionError } from '@domain/assistant/actions/assistant-action-error';
 
 /**
@@ -33,8 +33,8 @@ import { AssistantActionError } from '@domain/assistant/actions/assistant-action
 export const useAssistantTimerActions = (): void => {
   const pick = useCallback((arg?: string): TimerEntry | null => {
     const running = Object.values(timerStore.getState().timers);
-    if (running.length === ValueConstants.zero) return null;
-    if (running.length === ValueConstants.one) return running[ValueConstants.zero] ?? null;
+    if (running.length === Numbers.zero) return null;
+    if (running.length === Numbers.one) return running[Numbers.zero] ?? null;
 
     const at = rowAt(
       running.map((timer) => timer.recipeName),

@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { NetworkFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import { PageSizes } from '@application/config/page-sizes';
 import { RenameCollectionUseCase } from '@application/collections/edit/rename-collection-use-case';
 import { ListInstagramMediaUseCase } from '@application/instagram/rules/list-instagram-media-use-case';

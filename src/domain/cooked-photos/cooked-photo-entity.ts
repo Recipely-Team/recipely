@@ -1,13 +1,10 @@
-import { BaseEntity } from '@core/entity/base-entity';
+import { Entity, fail, isBlank, ok, type Result } from 'shared-kernel';
 import type { CookedPhotoEntityProps } from '@domain/cooked-photos/cooked-photo-entity-props';
 import { DiagnosticMessage } from '@core/failure/diagnostic-message';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
-import { isBlank } from '@core/guards/type-guards';
 
 /** A photo someone took of the dish they cooked from a recipe. It carries no text: comments hold that. */
-export class CookedPhotoEntity extends BaseEntity<CookedPhotoEntityProps> {
+export class CookedPhotoEntity extends Entity<CookedPhotoEntityProps> {
   private constructor(props: CookedPhotoEntityProps) {
     super(props);
   }

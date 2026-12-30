@@ -2,7 +2,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import { createStore } from 'zustand/vanilla';
 import { isImportJobPending } from '@domain/recipes/import/is-import-job-pending';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import type { EnqueueInstagramImportUseCase } from '@application/recipes/import/enqueue-instagram-import-use-case';
 import type { GetImportJobUseCase } from '@application/recipes/import/get-import-job-use-case';
 import type { ImportJobStore } from '@application/recipes/import/import-job-store-contract';
@@ -25,7 +25,7 @@ interface ImportJobStoreDeps {
  */
 export const configureImportJobStore = (deps: ImportJobStoreDeps): StoreApi<ImportJobStore> => {
   /** Bumped by `clear()`, so an answer from a previous import cannot land in the next one. */
-  let session = ValueConstants.zero;
+  let session = Numbers.zero;
   /**
    * True while a poll is out. The screen re-asks on a fixed interval, so a slow
    * or hanging request would otherwise stack two or three at a time on exactly
@@ -66,7 +66,7 @@ export const configureImportJobStore = (deps: ImportJobStoreDeps): StoreApi<Impo
       }
     },
     clear: () => {
-      session += ValueConstants.one;
+      session += Numbers.one;
       isPolling = false;
       set({ state: { status: StoreStatus.Idle } });
     },

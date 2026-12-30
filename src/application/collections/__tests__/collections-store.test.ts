@@ -1,5 +1,5 @@
+import { fail, ok } from 'shared-kernel';
 import { ConflictFailure, ErrorMessageKey, NetworkFailure, ValidationFailure } from '@core/failure';
-import { fail, ok } from '@core/result/result-helpers';
 import type { CollectionEntity } from '@domain/collections/collection-entity';
 import { collectionOf } from '@domain/collections/__fixtures__/collection-of';
 import { loadedItems } from '@application/store/paging/loaded-items';

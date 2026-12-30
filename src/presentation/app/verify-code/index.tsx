@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
-import { isString } from '@core/guards/type-guards';
+import { Chars, isString, Numbers } from 'shared-kernel';
 import { StoreStatus } from '@application/store/store-status';
 import { StyleSheet } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
@@ -17,7 +17,6 @@ import { VerifyLinkCard } from '@presentation/app/verify-code/body/verify-link-c
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, iconSizes, controlSizes, mediaSizes, decorSizes, zIndices } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
-import { CharConstants, ValueConstants } from '@core/constants';
 import { RoutePaths } from '@presentation/base/constants';
 import { enterApp } from '@presentation/navigation/enter-app';
 
@@ -29,9 +28,9 @@ export const VerifyCodeScreen = (): React.JSX.Element => {
 
   const params = useLocalSearchParams<{ email?: string; expiresAt?: string; redirect?: string; token?: string }>();
   // Opened from the email's link: finish from the token, no code to type.
-  const linkToken = isString(params.token) && params.token.length > ValueConstants.zero ? params.token : null;
-  const email = isString(params.email) ? params.email : CharConstants.empty;
-  const initialExpiresAt = isString(params.expiresAt) ? params.expiresAt : CharConstants.empty;
+  const linkToken = isString(params.token) && params.token.length > Numbers.zero ? params.token : null;
+  const email = isString(params.email) ? params.email : Chars.empty;
+  const initialExpiresAt = isString(params.expiresAt) ? params.expiresAt : Chars.empty;
   const isLinkMode = linkToken !== null;
 
   const { authStore } = useStores();
@@ -51,8 +50,8 @@ export const VerifyCodeScreen = (): React.JSX.Element => {
         <>
           <LinearGradient
             colors={[colors.primaryGradientStart, colors.primaryGradientEnd]}
-            start={{ x: ValueConstants.zero, y: ValueConstants.zero }}
-            end={{ x: ValueConstants.one, y: ValueConstants.one }}
+            start={{ x: Numbers.zero, y: Numbers.zero }}
+            end={{ x: Numbers.one, y: Numbers.one }}
             style={styles.gradient}
           />
           <Pressable
@@ -76,9 +75,9 @@ export const VerifyCodeScreen = (): React.JSX.Element => {
 const styles = StyleSheet.create({
   gradient: {
     position: 'absolute',
-    top: ValueConstants.zero,
-    start: ValueConstants.zero,
-    end: ValueConstants.zero,
+    top: Numbers.zero,
+    start: Numbers.zero,
+    end: Numbers.zero,
     height: mediaSizes.heroImageHeight,
     borderBottomStartRadius: radii.xxxl,
     borderBottomEndRadius: radii.xxxl,

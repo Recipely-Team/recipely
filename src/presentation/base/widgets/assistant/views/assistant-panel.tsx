@@ -24,7 +24,7 @@ import {
   spacing,
 } from '@presentation/base/theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { IS_DEV_BUILD } from '@infrastructure/constants/app-variant';
 import { useTranslations } from '@presentation/i18n';
 
@@ -87,7 +87,7 @@ export const AssistantPanel = ({
   // Dev builds append the diagnostic to the notice.
   const notice =
     error !== null
-      ? t.assistant.requestFailed + (IS_DEV_BUILD ? CharConstants.middotSpaced + error.message : CharConstants.empty)
+      ? t.assistant.requestFailed + (IS_DEV_BUILD ? Chars.middotSpaced + error.message : Chars.empty)
       : assistantNotice(t, status, deniedReason);
   const noticeTone = assistantNoticeTone(error !== null, deniedReason);
 
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   // No surface: the conversation floats over the screen it drives.
   overlay: { gap: spacing.sm },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  headerSpacer: { flex: ValueConstants.one },
+  headerSpacer: { flex: Numbers.one },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -221,8 +221,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.round,
   },
   // Takes the slack and no touches, so the screen underneath stays usable.
-  gap: { flex: ValueConstants.one },
-  transcript: { flexShrink: ValueConstants.one, minHeight: ValueConstants.zero },
+  gap: { flex: Numbers.one },
+  transcript: { flexShrink: Numbers.one, minHeight: Numbers.zero },
   orb: { alignItems: 'center' },
   stage: {
     padding: spacing.md,

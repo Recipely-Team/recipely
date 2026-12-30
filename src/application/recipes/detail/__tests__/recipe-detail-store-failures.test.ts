@@ -1,8 +1,7 @@
 import { configureRecipeDetailStore } from '@application/recipes/detail/recipe-detail-store';
 import { StoreStatus } from '@application/store/store-status';
-import { fail, ok } from '@core/result/result-helpers';
-import type { Result } from '@core/result/result';
-import { NetworkFailure, type Failure } from '@core/failure';
+import { fail, type Failure, ok, type Result } from 'shared-kernel';
+import { NetworkFailure } from '@core/failure';
 import type { RecipeDetail } from '@domain/recipes/recipe-detail';
 import type { RecipeRepositoryInterface } from '@domain/recipes/recipe-repository-interface';
 import { GetRecipeUseCase } from '@application/recipes/detail/get-recipe-use-case';

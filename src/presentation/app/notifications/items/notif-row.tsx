@@ -12,17 +12,17 @@ import { NotifLeading } from '@presentation/base/widgets/notifications/notif-lea
 import { notifActionText } from '@presentation/base/widgets/notifications/model/notif-action-text';
 import { notifSourceLine } from '@presentation/base/widgets/notifications/model/notif-source-line';
 import { CREATOR_SLOT } from '@presentation/base/widgets/notifications/model/creator-slot';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 /** `template` cut so `slot` stands alone: "New recipe from {creator}" → ["New recipe from ", "{creator}", ""]. */
-const splitAround = (template: string, slot: string): string[] => template.split(slot).flatMap((part, i) => (i === ValueConstants.zero ? [part] : [slot, part]));
+const splitAround = (template: string, slot: string): string[] => template.split(slot).flatMap((part, i) => (i === Numbers.zero ? [part] : [slot, part]));
 
 /** What a screen reader says for the row; a new recipe reads "New recipe from Refika: Menemen". */
-const LABEL_JOIN = CharConstants.colonSpace;
+const LABEL_JOIN = Chars.colonSpace;
 const rowLabel = (t: TranslationsType, item: NotifItem, sourceLine: string | undefined): string =>
   item.kind === NotifKind.CreatorRecipe
     ? [notifActionText(t, item), item.recipeName].filter(Boolean).join(LABEL_JOIN)
-    : [item.actor, notifActionText(t, item), sourceLine].filter(Boolean).join(CharConstants.space);
+    : [item.actor, notifActionText(t, item), sourceLine].filter(Boolean).join(Chars.space);
 
 export interface NotifRowProps {
   item: NotifItem;
@@ -57,7 +57,7 @@ const NotifRowComponent = ({ item, onTap, isCard = false }: NotifRowProps): Reac
         styles.row,
         isCard
           ? [styles.card, { borderColor: item.read ? colors.cardBorder : colors.primary }]
-          : { borderStartWidth: item.read ? ValueConstants.zero : borderWidths.thick, borderStartColor: colors.primary },
+          : { borderStartWidth: item.read ? Numbers.zero : borderWidths.thick, borderStartColor: colors.primary },
         {
           backgroundColor: item.read ? colors.cardBackground : colors.chipBackground,
           opacity: pressed && isTappable ? PRESSED_OPACITY : opacities.full,
@@ -74,7 +74,7 @@ const NotifRowComponent = ({ item, onTap, isCard = false }: NotifRowProps): Reac
       <View style={styles.rowBody}>
         {item.kind === NotifKind.CreatorRecipe ? (
           <>
-            <ThemedText variant="body" muted style={styles.actionLine} numberOfLines={ValueConstants.two}>
+            <ThemedText variant="body" muted style={styles.actionLine} numberOfLines={Numbers.two}>
               {splitAround(t.notifications.newRecipeFrom, CREATOR_SLOT).map((part, i) =>
                 part === CREATOR_SLOT ? (
                   <ThemedText key={i} variant="body" style={{ fontWeight: fontWeights.bold }}>{item.actor}</ThemedText>
@@ -84,29 +84,29 @@ const NotifRowComponent = ({ item, onTap, isCard = false }: NotifRowProps): Reac
               )}
             </ThemedText>
             {item.recipeName !== undefined ? (
-              <ThemedText variant="body" style={styles.recipeTitle} numberOfLines={ValueConstants.two}>
+              <ThemedText variant="body" style={styles.recipeTitle} numberOfLines={Numbers.two}>
                 {item.recipeName}
               </ThemedText>
             ) : null}
           </>
         ) : (
-          <ThemedText variant="body" style={styles.actionLine} numberOfLines={ValueConstants.two}>
+          <ThemedText variant="body" style={styles.actionLine} numberOfLines={Numbers.two}>
             <ThemedText variant="body" style={{ fontWeight: fontWeights.bold }}>{item.actor}</ThemedText>
-            {CharConstants.space}{notifActionText(t, item)}
+            {Chars.space}{notifActionText(t, item)}
           </ThemedText>
         )}
         {sourceLine !== undefined ? (
-          <ThemedText variant="caption" muted numberOfLines={ValueConstants.two} style={styles.bodyText}>
+          <ThemedText variant="caption" muted numberOfLines={Numbers.two} style={styles.bodyText}>
             {sourceLine}
           </ThemedText>
         ) : null}
         {item.body !== undefined ? (
-          <ThemedText variant="caption" muted numberOfLines={ValueConstants.two} style={styles.bodyText}>
+          <ThemedText variant="caption" muted numberOfLines={Numbers.two} style={styles.bodyText}>
             {item.body}
           </ThemedText>
         ) : null}
         <ThemedText variant="caption" muted style={styles.timestamp}>
-          {item.daysAgo === ValueConstants.zero
+          {item.daysAgo === Numbers.zero
             ? t.notifications.today
             : t.notifications.daysShort.replace('{n}', String(item.daysAgo))}
         </ThemedText>
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
   },
-  rowBody: { flex: ValueConstants.one, gap: spacing.xxs },
+  rowBody: { flex: Numbers.one, gap: spacing.xxs },
   actionLine: { fontSize: fontSizes.body, lineHeight: lineHeightFor(fontSizes.body, lineHeights.snug) },
   recipeTitle: { fontSize: fontSizes.body, fontWeight: fontWeights.semibold, lineHeight: lineHeightFor(fontSizes.body, lineHeights.snug) },
   bodyText: { lineHeight: lineHeightFor(fontSizes.caption) },
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     height: spacing.sm,
     borderRadius: radii.xs,
     marginTop: spacing.sm,
-    flexShrink: ValueConstants.zero,
+    flexShrink: Numbers.zero,
   },
 });
 

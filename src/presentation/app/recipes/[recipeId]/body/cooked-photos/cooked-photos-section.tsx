@@ -22,7 +22,7 @@ import { CookedPhotosSkeleton } from '@presentation/app/recipes/[recipeId]/items
 import { AddCookedPhotoSheet } from '@presentation/app/recipes/[recipeId]/sheets/cooked-photos/add-cooked-photo-sheet';
 import { CookedPhotoViewer } from '@presentation/app/recipes/[recipeId]/sheets/cooked-photos/cooked-photo-viewer';
 import { useTranslations } from '@presentation/i18n';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 
 export interface CookedPhotosSectionProps {
   recipe: RecipeEntity;
@@ -59,14 +59,14 @@ export const CookedPhotosSection = ({ recipe, isRecipeOwner, isGrid }: CookedPho
 
   const isLoaded = list.status === StoreStatus.Loaded;
   const photos = isLoaded ? list.items : [];
-  const total = isLoaded ? list.total : ValueConstants.zero;
+  const total = isLoaded ? list.total : Numbers.zero;
   const onAdd = (): void => gate.requestGate(pick, t.cookedPhotos.signInToAdd);
   const shared = { photos, userId, onAdd, onOpen: setOpenIndex, onLoadMore: loadMore };
 
   const content = (): React.JSX.Element => {
     if (list.status === StoreStatus.Error) return <CookedPhotosRetry onRetry={reload} />;
     if (list.status !== StoreStatus.Loaded) return <CookedPhotosSkeleton />;
-    if (photos.length === ValueConstants.zero) return <CookedPhotosEmptyCard onAdd={onAdd} />;
+    if (photos.length === Numbers.zero) return <CookedPhotosEmptyCard onAdd={onAdd} />;
     return isGrid ? <CookedPhotosGrid {...shared} hasMore={list.hasMore} isLoadingMore={list.isLoadingMore} /> : <CookedPhotosStrip {...shared} />;
   };
 
@@ -74,10 +74,10 @@ export const CookedPhotosSection = ({ recipe, isRecipeOwner, isGrid }: CookedPho
     <View style={isGrid ? styles.grid : null}>
       {isGrid ? (
         <ThemedText style={[styles.heading, { color: colors.text }]}>
-          {total > ValueConstants.zero ? `${t.cookedPhotos.title} · ${String(total)}` : t.cookedPhotos.title}
+          {total > Numbers.zero ? `${t.cookedPhotos.title} · ${String(total)}` : t.cookedPhotos.title}
         </ThemedText>
       ) : (
-        <SectionHeader title={t.cookedPhotos.title} count={total > ValueConstants.zero ? total : undefined} />
+        <SectionHeader title={t.cookedPhotos.title} count={total > Numbers.zero ? total : undefined} />
       )}
       {content()}
 

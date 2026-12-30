@@ -2,7 +2,7 @@ import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { fontSizes, fontWeights, lineHeights, spacing } from '@presentation/base/theme';
 import { useTextLineHeight } from '@presentation/base/theme/tokens/typography/use-text-line-height';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 
 export interface NotificationBannerTextProps {
   title: string;
@@ -23,12 +23,12 @@ export const NotificationBannerText = ({ title, time, body, commentText }: Notif
   const medium = useTextLineHeight(fontSizes.medium, lineHeights.snug);
   const small = useTextLineHeight(fontSizes.small, lineHeights.snug);
   const caption = useTextLineHeight(fontSizes.caption, lineHeights.snug);
-  const bodyLines = fontScale >= LARGE_TEXT_SCALE ? ValueConstants.three : ValueConstants.two;
+  const bodyLines = fontScale >= LARGE_TEXT_SCALE ? Numbers.three : Numbers.two;
   return (
     <View style={styles.column}>
       <View style={styles.titleRow}>
         <ThemedText
-          numberOfLines={ValueConstants.two}
+          numberOfLines={Numbers.two}
           style={[styles.title, { fontSize: fontSizes.medium, lineHeight: medium }]}
         >
           {title}
@@ -37,14 +37,14 @@ export const NotificationBannerText = ({ title, time, body, commentText }: Notif
           {time}
         </ThemedText>
       </View>
-      {body.length > ValueConstants.zero ? (
+      {body.length > Numbers.zero ? (
         <ThemedText numberOfLines={bodyLines} style={{ fontSize: fontSizes.caption, lineHeight: caption }}>
           {body}
         </ThemedText>
       ) : null}
       {commentText !== undefined ? (
         <ThemedText muted numberOfLines={bodyLines} style={{ fontSize: fontSizes.caption, lineHeight: caption }}>
-          {`${CharConstants.openCurlyQuote}${commentText}${CharConstants.closeCurlyQuote}`}
+          {`${Chars.openCurlyQuote}${commentText}${Chars.closeCurlyQuote}`}
         </ThemedText>
       ) : null}
     </View>
@@ -52,8 +52,8 @@ export const NotificationBannerText = ({ title, time, body, commentText }: Notif
 };
 
 const styles = StyleSheet.create({
-  column: { flex: ValueConstants.one, gap: spacing.xxs },
+  column: { flex: Numbers.one, gap: spacing.xxs },
   titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: spacing.sm },
-  title: { flexShrink: ValueConstants.one, fontWeight: fontWeights.bold },
+  title: { flexShrink: Numbers.one, fontWeight: fontWeights.bold },
   time: { marginStart: 'auto' },
 });

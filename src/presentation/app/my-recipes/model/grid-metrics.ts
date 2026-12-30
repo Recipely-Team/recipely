@@ -1,4 +1,4 @@
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { spacing } from '@presentation/base/theme';
 
 /** Minimum card width the web grid packs against before adding a column. */
@@ -10,6 +10,6 @@ export const GRID_GAP = spacing.lg2;
  * column an equal share and has no `columnWrapperStyle`, so two neighbours'
  * insets make the gutter between them.
  */
-export const GRID_CELL_INSET = GRID_GAP / ValueConstants.two;
+export const GRID_CELL_INSET = GRID_GAP / Numbers.two;
 /** The list's side padding in a grid, so the outer cells' inset still adds up to `spacing.lg`. */
 export const GRID_EDGE_INSET = spacing.lg - GRID_CELL_INSET;

@@ -1,5 +1,5 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { CharConstants, ValueConstants } from '@core/constants';
+import { Chars, Numbers } from 'shared-kernel';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { dietStore } from '@application/diet/diet-store';
 import { AVOIDABLE_KINDS } from '@domain/diet/avoidable-kinds';
@@ -27,8 +27,8 @@ const DIETS = Object.values(Diet);
 
 /** The catalogue holds the word as it reads inside a sentence; a chip starts with a capital. */
 const chipLabel = (word: string): string => {
-  const [first = CharConstants.empty, ...rest] = word;
-  return upperCase(first) + rest.join(CharConstants.empty);
+  const [first = Chars.empty, ...rest] = word;
+  return upperCase(first) + rest.join(Chars.empty);
 };
 
 /** /diet: how the person eats and what they avoid. Saved on the tap, on this device only, signed in or not. */
@@ -42,7 +42,7 @@ export const DietScreen = (): React.JSX.Element => {
   const profile = useDietProfile();
   const save = (next: DietProfile): void => void dietStore.getState().save(userId, next);
 
-  const describe = (): string => `diet=${profile.diet} avoids=${profile.avoids.join(CharConstants.comma)}`;
+  const describe = (): string => `diet=${profile.diet} avoids=${profile.avoids.join(Chars.comma)}`;
   useAssistantScreenContent(describe);
   useAssistantScreenReading(() => `${t.diet.diets[profile.diet]}. ${t.diet.avoid}: ${kindList(t, profile.avoids)}`);
 
@@ -86,7 +86,7 @@ export const DietScreen = (): React.JSX.Element => {
 };
 
 const styles = StyleSheet.create({
-  screen: { flex: ValueConstants.one },
+  screen: { flex: Numbers.one },
   content: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.md },
   heading: { marginTop: spacing.sm },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },

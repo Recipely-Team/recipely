@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { isBlank } from '@core/guards/type-guards';
+import { isBlank, Numbers } from 'shared-kernel';
 import { StoreStatus } from '@application/store/store-status';
 import { householdOf } from '@application/households/household-of';
 import { AssistantAction } from '@domain/assistant/actions/assistant-action-type';
@@ -11,7 +11,6 @@ import { useAssistantAction } from '@presentation/base/hooks/assistant/actions/u
 import { useIsSignedIn } from '@presentation/base/hooks/auth/use-is-signed-in';
 import { useShareHouseholdInvite } from '@presentation/base/hooks/household/use-share-household-invite';
 import { useStores } from '@presentation/bootstrap/use-stores';
-import { ValueConstants } from '@core/constants';
 
 /**
  * "Invite my partner to our shopping list" and "join with this code", from any screen.
@@ -50,7 +49,7 @@ export const useAssistantHouseholdActions = (): void => {
     const preview = await householdStore.getState().previewInvite(code);
     if (!preview.ok) return { ok: false, error: AssistantActionError.NotFound };
     router.navigate({ pathname: RoutePaths.household, params: { code } });
-    const starter = preview.value[ValueConstants.zero];
+    const starter = preview.value[Numbers.zero];
     return { ok: true, awaiting: true, ...(starter === undefined ? {} : { title: starter.displayName }) };
   });
 };

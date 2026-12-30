@@ -1,5 +1,5 @@
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
-import { ValueConstants } from '@core/constants';
+import { Numbers } from 'shared-kernel';
 import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
 
 /**
@@ -10,6 +10,6 @@ import { IngredientList } from '@domain/recipes/ingredients/ingredient-list';
  * would autosave a draft for anyone who merely opened the screen.
  */
 export const editableHasContent = (recipe: EditableRecipe): boolean =>
-  recipe.name.trim().length > ValueConstants.zero ||
+  recipe.name.trim().length > Numbers.zero ||
   IngredientList.of(recipe.ingredients).hasContent ||
-  recipe.instructions.some((s) => s.trim().length > ValueConstants.zero);
+  recipe.instructions.some((s) => s.trim().length > Numbers.zero);

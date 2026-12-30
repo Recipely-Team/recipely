@@ -1,4 +1,4 @@
-import type { Failure } from '@core/failure';
+import type { Failure } from 'shared-kernel';
 import type { FeedbackSubmission } from '@domain/feedback/feedback-submission';
 
 export interface FeedbackStore {

@@ -1,16 +1,13 @@
-import { fail, ok } from '@core/result/result-helpers';
-import { isObject } from '@core/guards/type-guards';
+import { Chars, fail, isRecord, Numbers, ok, Radix, type Result } from 'shared-kernel';
 import { DiagnosticMessage, FailureField } from '@core/failure/diagnostic-message';
-import type { Result } from '@core/result/result';
 import { ValidationFailure } from '@core/failure';
 import type { JwtClaims } from '@infrastructure/network/jwt/jwt-claims';
 import { Base64Url, JwtFormat } from '@infrastructure/network/jwt/jwt-format';
-import { CharConstants, RadixConstants, ValueConstants } from '@core/constants';
 
 /** Pad character for a single-digit hex byte. */
-const HEX_PAD = CharConstants.zeroDigit;
+const HEX_PAD = Chars.zeroDigit;
 /** `decodeURIComponent` reads each byte as a %XX escape. */
-const PERCENT = CharConstants.percent;
+const PERCENT = Chars.percent;
 
 // WHY: avoid pulling in a dep (jwt-decode) just to split and base64-parse the payload.
 // We never verify signature on-device — the backend does that on every authed request.
@@ -26,7 +23,7 @@ export const decodeJwtPayload = (token: string): Result<JwtClaims, ValidationFai
   try {
     const json = base64UrlDecode(payloadB64);
     const parsed = JSON.parse(json) as unknown;
-    if (!isObject(parsed)) {
+    if (!isRecord(parsed)) {
       return fail(new ValidationFailure(DiagnosticMessage.jwt.payloadNotAnObject, FailureField.token));
     }
     return ok(parsed as JwtClaims);
@@ -44,9 +41,9 @@ const base64UrlDecode = (input: string): string => {
   const padded = normalized + Base64Url.padding.repeat(missing);
    
   const binary = atob(padded);
-  let out = CharConstants.empty;
-  for (let i = ValueConstants.zero; i < binary.length; i++) {
-    out += `${PERCENT}${binary.charCodeAt(i).toString(RadixConstants.hex).padStart(RadixConstants.hexCharsPerByte, HEX_PAD)}`;
+  let out = Chars.empty;
+  for (let i = Numbers.zero; i < binary.length; i++) {
+    out += `${PERCENT}${binary.charCodeAt(i).toString(Radix.hex).padStart(Radix.hexCharsPerByte, HEX_PAD)}`;
   }
   return decodeURIComponent(out);
 };
