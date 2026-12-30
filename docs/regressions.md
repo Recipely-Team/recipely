@@ -3313,3 +3313,11 @@ when the component also renders on the web.**
 **Root cause:** without the exact-alarm permission, which Android leaves off, a scheduled notification may come late by up to three quarters of its wait: 33 minutes on a 45-minute timer. The countdown is drawn by the system, which does not stop at zero.
 
 *Guard:* a notification's own timeout is exact and needs no permission. The cooking card times out at the timer's next moment; `CookingTimerReceiver` then brings the alert that is due (`TimerAlerts`) and puts the card back. No automated test: the module has no Android harness. Check by hand after touching it: start a timer, go home, `adb shell am kill com.recipely.app`, wait; again after a pause and resume, and in cooking mode with the timer on another recipe. Without a card on screen (notifications off, or the card swiped away) the alerts are still late. **Rule: test anything timed with the app ended, not only in the background.**
+
+## A Turkish letter that accent-stripping leaves behind
+
+**Symptom:** none reported; found while taking store screenshots. On the shopping list "Patlıcan", "Balık" and "Kıyma" sat under Pantry.
+
+**Root cause:** `groceryKey` stripped accents and lower-cased, but the dotless "ı" is a letter of its own, not an "i" with a mark, so it stayed and never met the ASCII keyword. `foldForMatch` and `normalizeScreenLabel` already knew this; the third fold did not.
+
+*Guard:* `classify-grocery.turkish.test.ts`. **Rule: a new text fold is tested with "ı" and "İ", not only with ü, ö, ç, ğ and ş.**
