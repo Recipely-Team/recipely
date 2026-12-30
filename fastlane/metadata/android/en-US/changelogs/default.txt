@@ -1,8 +1,8 @@
+• Fixed: ingredients written in Turkish, such as patlıcan and balık, are now in the right aisle on the shopping list.
+
+Also in 1.19:
 • Cook together: share one shopping list and meal plan with up to six people.
-• Allergies and diet: Recipely points out ingredients you avoid and suggests a swap.
+• Allergies and diet: see ingredients you avoid, with a swap.
 • Every step shows the amounts it needs.
 • While you cook, the step and timer are on the lock screen.
-• Search by ingredient, and inside your own lists.
 • Saved recipes open without a connection.
-• Private notes on any recipe.
-• The shopping list is sorted by aisle.

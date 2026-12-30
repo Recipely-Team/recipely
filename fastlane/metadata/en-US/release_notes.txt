@@ -1,9 +1,8 @@
-Cook with the people you live with, and see what to avoid.
+Fixed: ingredients written in Turkish, such as patlıcan, balık and kıyma, are now in the right aisle on the shopping list.
 
+Also in 1.19:
 • Cook together: share one shopping list and meal plan with up to six people.
 • Allergies and diet: Recipely points out ingredients you avoid and suggests a swap.
 • Every step shows the amounts it needs.
 • Search by ingredient, and inside your own lists.
 • Saved recipes open without a connection.
-• Private notes on any recipe.
-• The shopping list is sorted by aisle.
