@@ -309,4 +309,16 @@ describe('recipe-list-store', () => {
       expect(state.status === 'loaded' && state.recipes.map((r) => r.id)).toEqual(['filtered']);
     });
   });
+
+  it('asks the same question again when the language changes, and nothing before the first load', async () => {
+    const useCase = { execute: jest.fn().mockResolvedValue(ok(recipePageOf([makeRecipe()]))) };
+    const store = configureRecipeListStore({ listRecipes: useCase as unknown as ListRecipesUseCase });
+    await store.getState().reread();
+    expect(useCase.execute).not.toHaveBeenCalled();
+
+    await store.getState().load({ search: 'soup' });
+    await store.getState().reread();
+
+    expect(useCase.execute.mock.calls).toEqual([[{ search: 'soup' }], [{ search: 'soup' }]]);
+  });
 });

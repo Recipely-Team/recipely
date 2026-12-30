@@ -72,4 +72,18 @@ describe('on-demand catalogues while a fetch is running', () => {
     expect(i18n.translationsFor(i18n.getLocale())).toBeDefined();
     expect(i18n.t()).toBe(i18n.translationsFor(i18n.getLocale()));
   });
+
+  // Two quick picks: the first language, slower to download, replaced the second.
+  it('keeps the language chosen last when an earlier one finishes downloading after it', async () => {
+    const answers = new Map<string, (value: TranslationsType) => void>();
+    mockLoad.mockImplementation((locale) => new Promise((resolve) => answers.set(locale, resolve)));
+    i18n.setLocale('fr');
+    i18n.setLocale('it');
+    answers.get('it')?.({ ...en });
+    await i18n.ensureCatalogue('it');
+    answers.get('fr')?.({ ...en });
+    await i18n.ensureCatalogue('fr');
+    await Promise.resolve();
+    expect(i18n.getLocale()).toBe('it');
+  });
 });

@@ -93,4 +93,35 @@ describe('mealPlanStore', () => {
     store.getState().clear();
     expect(store.getState().weeks).toEqual({});
   });
+
+  it('reads each week seen so far again when the language changes', async () => {
+    const repo = repoWith();
+    const store = storeOn(repo);
+    await store.getState().reread();
+    expect(repo.list).not.toHaveBeenCalled();
+    await store.getState().load(day('2026-10-12'));
+    await store.getState().load(day('2026-10-19'));
+    jest.mocked(repo.list).mockClear();
+
+    await store.getState().reread();
+
+    expect(repo.list).toHaveBeenCalledTimes(2);
+  });
+
+  // Read before the delete reached the server, the week brought the meal back.
+  it('waits for a write on its way before reading for a new language', async () => {
+    let finish: () => void = () => undefined;
+    const repo = repoWith({ remove: jest.fn(() => new Promise<ReturnType<typeof ok<undefined>>>((resolve) => (finish = () => resolve(ok(undefined))))) });
+    const store = storeOn(repo);
+    await store.getState().load(day('2026-10-12'));
+    jest.mocked(repo.list).mockClear();
+    const removing = store.getState().remove(mealPlanEntryOf({ id: 'a', date: '2026-10-13' }));
+    const rereading = store.getState().reread();
+    await Promise.resolve();
+    expect(repo.list).not.toHaveBeenCalled();
+
+    finish();
+    await Promise.all([removing, rereading]);
+    expect(repo.list).toHaveBeenCalledTimes(1);
+  });
 });

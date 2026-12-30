@@ -150,4 +150,17 @@ describe('foodSearchStore: more products', () => {
     expect(store.getState().query).toBeNull();
     expect(store.getState().saved.status).toBe(StoreStatus.Idle);
   });
+
+  it('searches again for a new language, without joining the search still on its way in the old one', async () => {
+    const { repo, store } = setup();
+    await store.getState().reread();
+    expect(repo.search).not.toHaveBeenCalled();
+    const slow = deferred<Result<FoodSearchResults, NetworkFailure>>();
+    repo.search.mockReturnValueOnce(slow.promise).mockResolvedValue(ok({ ...results('tomato'), saved: pageOf([hitOf('neu')]) }));
+    const first = store.getState().search('tomato');
+    await store.getState().reread();
+    slow.resolve(ok(results('tomato')));
+    await first;
+    expect(savedIds(store)).toEqual(['neu']);
+  });
 });

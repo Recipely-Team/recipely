@@ -29,6 +29,8 @@ export interface SavedRecipesStore {
    * pull to refresh shows it); `null` when it landed.
    */
   loadSaved: () => Promise<Failure | null>;
+  /** Every page loaded so far again, in place: the language changed. All of them, so no bookmark goes out meanwhile. */
+  reread: () => Promise<void>;
   /** The next page, appended; a no-op once the server's total is reached. */
   loadMoreSaved: () => Promise<void>;
   /** Drops the signed-in user's saved recipes. Called when the session ends. */

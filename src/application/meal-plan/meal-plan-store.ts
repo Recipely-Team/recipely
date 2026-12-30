@@ -63,12 +63,15 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
   const session = new RequestEpoch();
   let flag: Promise<boolean> | null = null;
   let writing = ValueConstants.zero;
+  let lastWrite: Promise<unknown> = Promise.resolve();
   /** Counts a write the week already shows, so `follow` does not read over it. */
   const writes = <T>(request: Promise<T>): Promise<T> => {
     writing += ValueConstants.one;
-    return request.finally(() => {
+    const done = request.finally(() => {
       writing -= ValueConstants.one;
     });
+    lastWrite = Promise.allSettled([lastWrite, done]);
+    return done;
   };
 
   return createStore<MealPlanStore>((set, get) => {
@@ -123,6 +126,12 @@ export const configureMealPlanStore = (deps: MealPlanStoreDeps): StoreApi<MealPl
       },
       load,
       follow: async () => writing === ValueConstants.zero && weekOf(get().weekStart) !== null && (await read(get().weekStart)),
+      reread: async () => {
+        const seen = Object.values(get().weeks).map((state) => (state.status === StoreStatus.Loaded ? state.week.start : get().weekStart));
+        // A write still on its way is not in the server's answer yet; reading now would undo it on screen.
+        await lastWrite;
+        await Promise.all([...new Map(seen.map((day) => [keyOf(day), day])).values()].map(load));
+      },
 
       add: async (entry, today) => {
         const isSession = session.current();

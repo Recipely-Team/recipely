@@ -1,3 +1,4 @@
+import { RequestEpoch } from '@application/store/request-epoch';
 import type { StoreApi } from 'zustand/vanilla';
 import { StoreStatus } from '@application/store/store-status';
 import type { Failure } from '@core/failure';
@@ -57,6 +58,8 @@ const runOperation = async <S, T>(
 };
 
 export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): StoreApi<RecipeAuthoringStore> => {
+  // Ends with the session and with the language: a recipe finished after either is not kept on the device.
+  const epoch = new RequestEpoch();
   return createStore<RecipeAuthoringStore>((set, get) => ({
     localRecipes: [],
     createState: { status: StoreStatus.Idle },
@@ -75,12 +78,13 @@ export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): S
     },
     findById: (id) => get().localRecipes.find((r) => r.id === id),
     createRecipe: async (input, onProgress) => {
+      const isCurrent = epoch.current();
       await runOperation(
         (createState: CreateRecipeState) => set({ createState }),
         { status: StoreStatus.Creating },
         deps.createRecipeUseCase.execute(input, onProgress),
         (recipe) => {
-          get().add(recipe);
+          if (isCurrent()) get().add(recipe);
           // The saved recipe's page opens next, and its status panel reads this cache.
           deps.recipeDetailStore.getState().put(recipe);
           return { status: StoreStatus.Success, recipe };
@@ -121,6 +125,9 @@ export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): S
     resetGenerateState: () => set({ generateState: { status: StoreStatus.Idle } }),
     resetRefineState: () => set({ refineState: { status: StoreStatus.Idle } }),
     resetDeleteState: () => set({ deleteState: { status: StoreStatus.Idle } }),
-    clear: () => set({ localRecipes: [] }),
+    clear: () => {
+      epoch.invalidate();
+      set({ localRecipes: [] });
+    },
   }));
 };

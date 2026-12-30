@@ -33,6 +33,7 @@ interface FoodCatalogStoreDeps {
  */
 export const configureFoodCatalogStore = (deps: FoodCatalogStoreDeps): StoreApi<FoodCatalogStore> => {
   let detailRequests = ValueConstants.zero;
+  let openedProduct: FoodProduct | null = null;
 
   return createStore<FoodCatalogStore>((set, get) => {
     const categories = new PagedListLoader<FoodCategory>(() => get().categories, (list) => set({ categories: list }), (c) => c.key);
@@ -63,6 +64,7 @@ export const configureFoodCatalogStore = (deps: FoodCatalogStoreDeps): StoreApi<
       openProduct: async (product) => {
         detailRequests += ValueConstants.one;
         const requested = detailRequests;
+        openedProduct = product;
         const key = product.key;
         set({ detail: { status: StoreStatus.Loading, key } });
         const result = await deps.loadDetail.execute(product);
@@ -76,6 +78,15 @@ export const configureFoodCatalogStore = (deps: FoodCatalogStoreDeps): StoreApi<
       closeProduct: () => {
         detailRequests += ValueConstants.one;
         set({ detail: { status: StoreStatus.Idle } });
+      },
+
+      reread: async () => {
+        const now = get();
+        await Promise.all([
+          now.products.status === StoreStatus.Idle ? undefined : now.loadProducts(),
+          now.recent.status === StoreStatus.Idle ? undefined : now.loadRecent(),
+          now.detail.status === StoreStatus.Idle || openedProduct === null ? undefined : now.openProduct(openedProduct),
+        ]);
       },
 
       clear: () => {

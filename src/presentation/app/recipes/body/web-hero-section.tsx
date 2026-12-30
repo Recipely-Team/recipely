@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useStore } from 'zustand';
 import { StoreStatus } from '@application/store/store-status';
 import { StyleSheet, View } from 'react-native';
@@ -11,7 +11,6 @@ import { spacing, radii, aspectRatios } from '@presentation/base/theme';
 import { WebAiBanner } from '@presentation/app/recipes/items/banners/web-ai-banner';
 import { aiPanelInRow, HeroFlex } from '@presentation/app/recipes/model/hero/hero-band-layout';
 import { HERO_MIN_RECIPES } from '@presentation/app/recipes/model/hero/hero-min-recipes';
-import { useLocale } from '@presentation/i18n';
 import { ValueConstants } from '@core/constants';
 
 /** Window width (px) below which the hero collapses to the featured card only. */
@@ -32,8 +31,8 @@ export interface WebHeroSectionProps {
 
 /**
  * Web-only editorial hero: a featured trending recipe beside two ranked
- * mini-cards. Owns the `trendingRecipesStore` (loads on idle, re-fetches on
- * locale change — server localizes content via `Accept-Language`). Renders a
+ * mini-cards. Owns the `trendingRecipesStore` (loads on idle; a
+ * language switch re-reads it through `createRereadInNewLanguage`). Renders a
  * skeleton while loading and `null` on error or fewer than 3 recipes.
  */
 /**
@@ -51,23 +50,12 @@ export const WebHeroSection = ({
   const state = useStore(trendingRecipesStore, (s) => s.state);
   const load = useStore(trendingRecipesStore, (s) => s.load);
   const { width } = useLayout();
-  const language = useLocale();
 
   useEffect(() => {
     if (state.status === StoreStatus.Idle) {
       void load();
     }
   }, [state.status, load]);
-
-  // Re-fetch on locale switch, skipping the first run.
-  const didMountRef = useRef(false);
-  useEffect(() => {
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      return;
-    }
-    void load();
-  }, [language, load]);
 
   const isStacked = width < STACK_WIDTH;
   const isInRow = aiPanelInRow(width);

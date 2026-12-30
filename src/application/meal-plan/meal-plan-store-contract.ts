@@ -30,6 +30,8 @@ export interface MealPlanStore {
   load: (day: CalendarDate) => Promise<void>;
   /** Reads the week on screen again in silence, for another person's change; false when it could not just now. */
   follow: () => Promise<boolean>;
+  /** Reads every week seen so far again, in place: the language of the recipe names changed. */
+  reread: () => Promise<void>;
   /** Resolves once the server answers; the meal joins its week then. */
   add: (entry: NewMealPlanEntry, today: CalendarDate) => Promise<Result<MealPlanEntryEntity, Failure>>;
   /** Shows the new servings at once; the old ones come back on refusal. */

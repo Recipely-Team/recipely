@@ -13,8 +13,7 @@ import { create } from 'zustand';
 import { isString } from '@core/guards/type-guards';
 import { ValueConstants } from '@core/constants';
 import type { ReactTestInstance } from 'react-test-renderer';
-import { act } from 'react-test-renderer';
-import { setLocale } from '@presentation/i18n';
+
 import { NetworkFailure } from '@core/failure/kinds/network-failure';
 import { renderComponent, textContent } from '@presentation/base/test-support/render-component';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
@@ -91,6 +90,7 @@ const makeStores = (state: TrendingRecipesState): ApplicationStores =>
     trendingRecipesStore: create<TrendingRecipesStore>(() => ({
       state,
       load: jest.fn(async () => undefined),
+      reread: jest.fn(async () => undefined),
     })),
   }) as unknown as ApplicationStores;
 
@@ -180,7 +180,7 @@ describe('WebHeroSection — the band states no height of its own', () => {
 
 describe('WebHeroSection — by width and by state', () => {
   const bandAt = (width: number, state: TrendingRecipesState, load = jest.fn(async () => undefined)) => {
-    const store = create<TrendingRecipesStore>(() => ({ state, load }));
+    const store = create<TrendingRecipesStore>(() => ({ state, load, reread: async () => undefined }));
     const { root } = renderComponent(
       <LayoutContext.Provider value={layoutAt(width)}>
         <StoresProvider value={{ trendingRecipesStore: store } as unknown as ApplicationStores}>
@@ -225,18 +225,6 @@ describe('WebHeroSection — by width and by state', () => {
     const { load } = bandAt(THREE_COLUMN_WIDTH, { status: StoreStatus.Idle });
 
     expect(load).toHaveBeenCalledTimes(1);
-  });
-
-  it('reads the trending recipes again when the language changes', async () => {
-    const { load } = bandAt(THREE_COLUMN_WIDTH, LOADED);
-    expect(load).not.toHaveBeenCalled();
-
-    await act(async () => setLocale('tr'));
-    await act(async () => undefined);
-    await act(async () => setLocale('en'));
-    await act(async () => undefined);
-
-    expect(load).toHaveBeenCalled();
   });
 
   it('does not ask again when the recipes are already there', () => {

@@ -30,6 +30,8 @@ import { registerCreators } from '@application/di/features/register-creators';
 import { registerListSearch } from '@application/di/features/register-list-search';
 import { registerAssistant } from '@application/di/features/register-assistant';
 import { registerAuth } from '@application/di/features/register-auth';
+import { getLocaleService } from '@application/i18n/get-locale-service';
+import { createRereadInNewLanguage } from '@application/di/create-reread-in-new-language';
 import { createClearSessionCaches } from '@application/di/create-clear-session-caches';
 
 /**
@@ -39,6 +41,7 @@ import { createClearSessionCaches } from '@application/di/create-clear-session-c
  * @remarks
  * - **Order:** the auth store is built last, over `createClearSessionCaches(features)`, so
  *   sign-out / delete / expiry wipe every user-scoped store in one place.
+ * - **A language switch** re-reads what the server wrote, through `createRereadInNewLanguage(features)`.
  */
 export const registerApplication = (container: Container): ApplicationStores => {
   const recipes = registerRecipes(container);
@@ -97,5 +100,6 @@ export const registerApplication = (container: Container): ApplicationStores => 
     loadFavoritesUseCase: recipes.loadFavoritesUseCase,
     clearSessionCaches: createClearSessionCaches(features),
   });
+  getLocaleService().onSwitch(createRereadInNewLanguage(features));
   return { ...features, authStore };
 };

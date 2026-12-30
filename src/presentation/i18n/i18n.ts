@@ -75,17 +75,23 @@ export const hydrateLocale = (): Promise<void> => {
     .then(() => ensureCatalogue(getLocaleService().getLocale()));
 };
 
+/** Two quick picks: the slower download must not win over the later choice. */
+let lastChosen: string | null = null;
+
 /**
  * Switches the active locale and persists the choice across app restarts.
  * On the web the new catalogue is fetched first, so the screen changes language
  * once, straight from the old one, instead of flashing English in between.
  */
 export const setLocale = (lang: string): void => {
+  lastChosen = lang;
   if (catalogues.has(lang)) {
     getLocaleService().setLocale(lang);
     return;
   }
-  void ensureCatalogue(lang).then(() => getLocaleService().setLocale(lang));
+  void ensureCatalogue(lang).then(() => {
+    if (lastChosen === lang) getLocaleService().setLocale(lang);
+  });
 };
 
 export const getLocale = (): string => getLocaleService().getLocale();

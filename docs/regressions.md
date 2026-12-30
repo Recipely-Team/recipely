@@ -3371,3 +3371,13 @@ right after; the feed took that for a language switch. Its first request had alr
 
 *Guard:* `use-recipe-list.test.tsx`, "loads the feed once for a visitor whose language arrives after the first
 render". **Compare with the language requests ask in (`getLocale()`), not the one on screen.**
+
+## Recipes stayed in the old language after a language switch (2026-12-30)
+
+**An open recipe, cook mode and the lists behind Settings kept the old language.** The server writes recipes in the
+reader's language, so a switch makes everything already loaded stale. Each screen had to remember to ask again; the
+feed did, the recipe page did not.
+
+*Guard:* `createRereadInNewLanguage` is the one list, beside the sign-out one. Its test fails for a store that is in
+neither the re-read list nor the "holds no server text" list. `LocaleService.onSwitch` fires for a choice only, never
+for the language restored at start-up, so nothing loads twice.

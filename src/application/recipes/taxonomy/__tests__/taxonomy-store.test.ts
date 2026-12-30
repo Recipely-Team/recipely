@@ -95,24 +95,28 @@ describe('taxonomy-store reload', () => {
     expect(store.getState().status).toBe('ready');
   });
 
-  it('is a no-op while a fetch is already in flight', async () => {
-    let resolveFetch: (r: Result<TaxonomyCatalog, Failure>) => void = () => {};
-    const useCase = {
-      execute: jest.fn().mockReturnValue(
-        new Promise<Result<TaxonomyCatalog, Failure>>((resolve) => {
-          resolveFetch = resolve;
-        }),
-      ),
-    };
+  // The language can change while the first answer, in the old one, is still on its way.
+  it('drops an answer in the old language that lands after the new one', async () => {
+    const answers: ((r: Result<TaxonomyCatalog, Failure>) => void)[] = [];
+    const useCase = { execute: jest.fn(() => new Promise<Result<TaxonomyCatalog, Failure>>((resolve) => answers.push(resolve))) };
     const store = configureTaxonomyStore({ loadTaxonomyUseCase: useCase as unknown as LoadTaxonomyUseCase });
+    const arabic: TaxonomyCatalog = { ...catalog, cuisines: [{ key: 'TURKISH', name: 'تركي', emoji: '🥙' }] };
 
     const first = store.getState().load();
-    await store.getState().reload();
-    expect(useCase.execute).toHaveBeenCalledTimes(1);
-
-    resolveFetch(ok(catalog));
+    const second = store.getState().reload();
+    answers[1]!(ok(arabic));
+    await second;
+    answers[0]!(ok(catalog));
     await first;
+
+    expect(store.getState().cuisines).toEqual(arabic.cuisines);
     expect(store.getState().status).toBe('ready');
+  });
+
+  it('asks nothing before the first load', async () => {
+    const useCase = makeUseCase(ok(catalog));
+    await configureTaxonomyStore({ loadTaxonomyUseCase: useCase as unknown as LoadTaxonomyUseCase }).getState().reload();
+    expect(useCase.execute).not.toHaveBeenCalled();
   });
 
   it('records the failure and becomes error when the re-fetch fails', async () => {
