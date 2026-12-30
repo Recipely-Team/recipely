@@ -32,6 +32,7 @@ import type { StoreApi } from 'zustand/vanilla';
 import { act, type ReactTestRenderer } from 'react-test-renderer';
 import { create } from 'zustand';
 import { renderComponent } from '@presentation/base/test-support/render-component';
+import { setLocale } from '@presentation/i18n';
 import { StoresProvider } from '@presentation/bootstrap/stores-context';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { useRecipeList } from '@presentation/app/recipes/hooks/use-recipe-list';
@@ -109,6 +110,26 @@ jest.mock('@presentation/base/responsive/use-layout', () => {
 jest.mock('@presentation/base/feedback/show-toast', () => ({
   showErrorToast: jest.fn(),
 }));
+
+// The language on screen, which a test can hold behind the one requests ask in, as a hydrating web page does.
+const mockHydration = { shown: null as string | null, listeners: new Set<() => void>() };
+jest.mock('@presentation/i18n/use-locale', () => {
+  const actual = jest.requireActual<typeof import('@presentation/i18n/use-locale')>('@presentation/i18n/use-locale');
+  const { useSyncExternalStore } = jest.requireActual<typeof import('react')>('react');
+  return {
+    useLocale: () => {
+      const locale = actual.useLocale();
+      const shown = useSyncExternalStore(
+        (onChange: () => void) => {
+          mockHydration.listeners.add(onChange);
+          return () => mockHydration.listeners.delete(onChange);
+        },
+        () => mockHydration.shown,
+      );
+      return shown ?? locale;
+    },
+  };
+});
 
 // Sibling hooks that only add unrelated store reads (favorites, taxonomy labels).
 jest.mock('@presentation/base/hooks/recipes/use-save-recipe', () => ({
@@ -259,6 +280,7 @@ describe('useRecipeList — pull-to-refresh spinner and load parameters', () => 
     await act(async () => {
       renderer?.unmount();
     });
+    act(() => setLocale('en'));
     // Let AppThemeProvider's async storage hydration settle inside act, so a
     // late re-render can't fire after the Jest environment is torn down.
     await act(async () => {
@@ -447,6 +469,31 @@ describe('useRecipeList — pull-to-refresh spinner and load parameters', () => 
     });
 
     expect(vm.isPullRefreshing).toBe(false);
+  });
+
+  // Every page of the site is built in English, so each Arabic or Turkish visitor loaded the feed twice and saw it blank.
+  it('loads the feed once for a visitor whose language arrives after the first render', async () => {
+    setLocale('tr');
+    mockHydration.shown = 'en';
+    const execute = jest.fn();
+    await mountLoaded(execute);
+
+    await act(async () => {
+      mockHydration.shown = null;
+      mockHydration.listeners.forEach((onChange) => onChange());
+    });
+
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
+
+  it('loads the feed again when the language is really switched', async () => {
+    const execute = jest.fn();
+    await mountLoaded(execute);
+    execute.mockReturnValueOnce(Promise.resolve(ok(recipePageOf([makeRecipe('r1')]))));
+
+    await act(async () => setLocale('tr'));
+
+    expect(execute).toHaveBeenCalledTimes(2);
   });
 
   it('sends the advertised default sort on the initial load', async () => {

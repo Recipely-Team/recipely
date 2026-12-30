@@ -57,7 +57,7 @@ const NotifRowComponent = ({ item, onTap, isCard = false }: NotifRowProps): Reac
         styles.row,
         isCard
           ? [styles.card, { borderColor: item.read ? colors.cardBorder : colors.primary }]
-          : { borderLeftWidth: item.read ? ValueConstants.zero : borderWidths.thick, borderLeftColor: colors.primary },
+          : { borderStartWidth: item.read ? ValueConstants.zero : borderWidths.thick, borderStartColor: colors.primary },
         {
           backgroundColor: item.read ? colors.cardBackground : colors.chipBackground,
           opacity: pressed && isTappable ? PRESSED_OPACITY : opacities.full,

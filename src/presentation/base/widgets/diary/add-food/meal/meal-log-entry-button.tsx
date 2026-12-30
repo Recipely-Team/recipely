@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { borderWidths, controlSizes, diarySizes, fontSizes, fontWeights, iconSizes, opacities, radii, spacing } from '@presentation/base/theme';
@@ -38,7 +39,7 @@ export const MealLogEntryButton = ({ onPress }: MealLogEntryButtonProps): React.
           {strings.mealLogEntryHint}
         </SizedText>
       </View>
-      <Ionicons name="chevron-forward" size={iconSizes.lg} color={colors.textMuted} />
+      <DirectionalIcon name="chevron-forward" size={iconSizes.lg} color={colors.textMuted} />
     </Pressable>
   );
 };

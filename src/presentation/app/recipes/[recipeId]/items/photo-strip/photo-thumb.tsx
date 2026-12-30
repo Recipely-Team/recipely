@@ -73,8 +73,8 @@ const styles = StyleSheet.create({
   ring: {
     position: 'absolute',
     top: -RING_OFFSET,
-    left: -RING_OFFSET,
-    right: -RING_OFFSET,
+    start: -RING_OFFSET,
+    end: -RING_OFFSET,
     bottom: -RING_OFFSET,
     borderWidth: borderWidths.medium,
     borderRadius: radii.md + RING_OFFSET,
@@ -95,8 +95,8 @@ const styles = StyleSheet.create({
   },
   band: {
     position: 'absolute',
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     bottom: ValueConstants.zero,
     paddingVertical: spacing.xxs,
     alignItems: 'center',

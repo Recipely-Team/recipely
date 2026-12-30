@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useLayout } from '@presentation/base/responsive/use-layout';
@@ -33,7 +33,7 @@ export const NotificationsHeader = ({ unreadCount, onBack, onMarkAllRead }: Noti
         accessibilityRole="button"
         accessibilityLabel={t.common.back}
       >
-        <Ionicons name="chevron-back" size={iconSizes.xl} color={colors.primary} />
+        <DirectionalIcon name="chevron-back" size={iconSizes.xl} color={colors.primary} />
       </Pressable>
       <ThemedText variant="subtitle" style={styles.headerTitle}>
         {t.notifications.title}

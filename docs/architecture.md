@@ -1638,3 +1638,16 @@ How to work with it:
   with the reason in the description, like a coverage minimum.
 - **Measure before and after** with the React Profiler when a change touches
   a list, a store selector or an animation, and put the numbers in the PR.
+
+### Rule 31
+
+Layout follows the reading direction. Arabic was translated for months but shown as "coming soon",
+because the app could only be laid out from the left. The five waiting languages opened on 2026-12-30.
+
+- **The app's language decides, not the device's.** The root `LayoutDirection` sets the direction from
+  `useIsRightToLeft()`, so switching language mirrors the app at once; `I18nManager.forceRTL` needs a restart
+  and follows the device. On the web the document carries `dir` and `lang` too, because dialogs open outside the root.
+- **Text sits on the reading side.** Browsers place a line by its first letter, so `ReadableText` pins a Latin
+  recipe name to the right of an Arabic card, and a line holding Arabic letters reads from the right.
+- **Letters that join are never spaced** (Arabic, Hindi): `ReadableText` drops `letterSpacing` for them.
+- **Some things never mirror**: a paged photo strip, a chart's time axis, the games.

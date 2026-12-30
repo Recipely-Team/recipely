@@ -113,6 +113,7 @@ export const GamePlayScreen = (): React.JSX.Element => {
         onPress={close}
         accessibilityRole="button"
         accessibilityLabel={t.games.close}
+        // physical: the screen's own inset
         style={[styles.close, { top: insets.top + spacing.sm, left: insets.left + spacing.sm, backgroundColor: colors.cardBackground }]}
       >
         <Ionicons name="close" size={iconSizes.md} color={colors.text} />

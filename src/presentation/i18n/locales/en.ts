@@ -720,7 +720,6 @@ export const en = {
       'royal-purple': 'Royal Purple',
     },
     language: 'Language',
-    languageComingSoon: 'Coming soon',
     account: 'Account',
     signOut: 'Sign out',
     signedOut: "Signed out",

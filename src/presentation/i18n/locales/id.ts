@@ -709,7 +709,6 @@ export const id = {
       'royal-purple': 'Ungu Kerajaan',
     },
     language: 'Bahasa',
-    languageComingSoon: 'Segera hadir',
     account: 'Akun',
     signOut: 'Keluar',
     signedOut: "Berhasil keluar",

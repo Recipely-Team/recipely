@@ -709,7 +709,6 @@ export const ja = {
       'royal-purple': 'ロイヤルパープル',
     },
     language: '言語',
-    languageComingSoon: '近日対応',
     account: 'アカウント',
     signOut: 'ログアウト',
     signedOut: "ログアウトしました",

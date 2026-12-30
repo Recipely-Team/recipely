@@ -50,8 +50,9 @@ export const NotificationBannerRegion = ({ banners, onDismiss, onOpen }: Notific
       style={[
         styles.host,
         hasTopNavigation
+          // physical: it slides in from this side
           ? { top: layoutSizes.webHeaderHeight + spacing.md, right: spacing.lg + insets.right, width: layoutSizes.maxContentMd }
-          : { top: insets.top + spacing.sm, left: spacing.sm, right: spacing.sm, alignItems: 'center' },
+          : { top: insets.top + spacing.sm, start: spacing.sm, end: spacing.sm, alignItems: 'center' },
       ]}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}

@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   },
   field: {
     borderWidth: borderWidths.thin,
-    paddingRight: spacing.xs,
+    paddingEnd: spacing.xs,
   },
   input: {
     width: fridgeSizes.addInputWidth,

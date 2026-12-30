@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   topRight: {
     position: 'absolute',
     top: spacing.md,
-    right: spacing.md,
+    end: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs2,
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   topLeft: {
     position: 'absolute',
     top: spacing.md,
-    left: spacing.md,
+    start: spacing.md,
   },
   chip: {
     borderRadius: radii.round,

@@ -16,7 +16,7 @@ import { LocalePreviewContext } from '@presentation/i18n/locale-preview-context'
 import { isHostNode } from '@presentation/base/test-support/node-props';
 import { pressByLabel, renderComponent } from '@presentation/base/test-support/render-component';
 import { LANGUAGE_NAMES } from '@presentation/base/widgets/settings/language-names';
-import { ALL_LOCALE_LIST } from '@application/i18n/supported-locales';
+import { SUPPORTED_LOCALE_LIST } from '@application/i18n/supported-locales';
 import { t } from '@presentation/i18n';
 
 const label = (code: string): string => `${t().settings.language}: ${LANGUAGE_NAMES[code] ?? code}`;
@@ -38,7 +38,7 @@ describe('LanguagePreviewPicker', () => {
     pressByLabel(root, label('tr'));
 
     const items = root.findAll((n) => n.props['accessibilityRole'] === 'menuitem' && typeof n.props['onPress'] === 'function' && n.parent?.props['accessibilityLabel'] !== n.props['accessibilityLabel']);
-    expect(items.map((n) => n.props['accessibilityLabel'])).toEqual(ALL_LOCALE_LIST.map((code) => LANGUAGE_NAMES[code] ?? code));
+    expect(items.map((n) => n.props['accessibilityLabel'])).toEqual(SUPPORTED_LOCALE_LIST.map((code) => LANGUAGE_NAMES[code] ?? code));
     expect(items.filter((n) => (n.props['accessibilityState'] as { selected: boolean }).selected)).toHaveLength(1);
   });
 

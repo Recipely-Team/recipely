@@ -51,7 +51,7 @@ export const NotificationBannerClose = ({ isVisible, onPress }: NotificationBann
 };
 
 const styles = StyleSheet.create({
-  wrap: { position: 'absolute', top: -spacing.sm, left: -spacing.sm },
+  wrap: { position: 'absolute', top: -spacing.sm, start: -spacing.sm },
   button: {
     width: targetSizes.min,
     height: targetSizes.min,

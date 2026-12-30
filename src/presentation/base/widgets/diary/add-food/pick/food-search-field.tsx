@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     minHeight: controlSizes.searchBar,
     borderRadius: radii.lg,
     borderWidth: borderWidths.hairline,
-    paddingLeft: spacing.md,
+    paddingStart: spacing.md,
     gap: spacing.sm,
   },
   input: { flex: ValueConstants.one, fontSize: fontSizes.body, paddingVertical: spacing.sm },

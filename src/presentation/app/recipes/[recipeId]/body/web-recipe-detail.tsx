@@ -1,6 +1,6 @@
 import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { RecipeTipsCard } from '@presentation/base/widgets/tips/recipe-tips-card';
 import { visibleRecipeTips } from '@presentation/base/widgets/tips/visible-recipe-tips';
@@ -105,7 +105,7 @@ export const WebRecipeDetail = (props: WebRecipeDetailProps): React.JSX.Element 
         accessibilityLabel={backLabel}
         style={styles.backLink}
       >
-        <Ionicons name="chevron-back" size={iconSizes.xl} color={colors.textMuted} />
+        <DirectionalIcon name="chevron-back" size={iconSizes.xl} color={colors.textMuted} />
         <ThemedText variant="body" style={[styles.backLabel, { color: colors.textMuted }]}>
           {backLabel}
         </ThemedText>

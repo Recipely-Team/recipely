@@ -55,5 +55,5 @@ export const SkeletonText = (props: SkeletonTextProps): React.JSX.Element => (
 
 const styles = StyleSheet.create({
   invisible: { opacity: ValueConstants.zero },
-  bar: { position: 'absolute', top: ValueConstants.zero, bottom: ValueConstants.zero, left: ValueConstants.zero },
+  bar: { position: 'absolute', top: ValueConstants.zero, bottom: ValueConstants.zero, start: ValueConstants.zero },
 });

@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm2,
   },
   check: {
-    marginRight: spacing.xxs,
+    marginEnd: spacing.xxs,
   },
   label: {
     fontSize: fontSizes.caption,

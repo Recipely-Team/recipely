@@ -711,7 +711,6 @@ export const ko: TranslationsType = {
       'royal-purple': '로열 퍼플',
     },
     language: '언어',
-    languageComingSoon: '곧 지원',
     account: '계정',
     signOut: '로그아웃',
     signedOut: "로그아웃했어요",

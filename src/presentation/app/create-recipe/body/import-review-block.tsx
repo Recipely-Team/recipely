@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, borderWidths, avatarSizes, lineHeightFor, lineHeights } from '@presentation/base/theme';
@@ -62,7 +63,7 @@ export const ImportReviewBlock = ({ review, showLegend }: ImportReviewBlockProps
             <ThemedText style={[styles.rowTitle, { color: colors.text }]}>{copy.readTitle}</ThemedText>
             <ThemedText variant="caption" muted>{copy.readSub}</ThemedText>
           </View>
-          <Ionicons name="chevron-forward" size={iconSizes.sm} color={colors.textMuted} />
+          <DirectionalIcon name="chevron-forward" size={iconSizes.sm} color={colors.textMuted} />
         </Pressable>
       ) : null}
       {showLegend ? (

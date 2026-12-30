@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ValueConstants } from '@core/constants';
 import { GamesAvailability } from '@application/games/games-availability';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
@@ -35,7 +36,7 @@ export const ProfileGamesRow = (): React.JSX.Element | null => {
           {t.games.rowSubtitle}
         </SizedText>
       </View>
-      <Ionicons name="chevron-forward" size={iconSizes.md} color={colors.textMuted} />
+      <DirectionalIcon name="chevron-forward" size={iconSizes.md} color={colors.textMuted} />
     </Pressable>
   );
 };

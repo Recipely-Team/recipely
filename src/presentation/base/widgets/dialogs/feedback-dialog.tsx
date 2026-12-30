@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
   close: {
     position: 'absolute',
     top: spacing.md,
-    right: spacing.md,
+    end: spacing.md,
     zIndex: zIndices.raised,
   },
   actions: {

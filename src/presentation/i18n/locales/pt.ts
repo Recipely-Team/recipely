@@ -709,7 +709,6 @@ export const pt = {
       'royal-purple': 'Roxo real',
     },
     language: 'Idioma',
-    languageComingSoon: 'Em breve',
     account: 'Conta',
     signOut: 'Sair',
     signedOut: "Você saiu da conta",

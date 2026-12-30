@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   day: { width: DAY_WIDTH },
   grow: { flex: ValueConstants.one },
-  list: { marginTop: LIST_OVERLAP, marginLeft: spacing.xl, transform: [{ rotate: LIST_TILT }] },
+  list: { marginTop: LIST_OVERLAP, marginStart: spacing.xl, transform: [{ rotate: LIST_TILT }] },
   item: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   box: {
     width: iconSizes.md,

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ALL_LOCALE_LIST } from '@application/i18n/supported-locales';
+import { SUPPORTED_LOCALE_LIST } from '@application/i18n/supported-locales';
 import { LANGUAGE_NAMES } from '@presentation/base/widgets/settings/language-names';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -25,7 +25,7 @@ export interface LanguagePreviewPickerProps {
  *   spec.md` §3): "Language" label, the active language's own name and a chevron;
  *   the open list shows every language with its code and checks the selected one.
  * - **It changes the edit screen only.** The app's saved language stays where the
- *   user set it, and the layout direction never flips.
+ *   user set it, and the layout keeps that language's direction.
  * - **Inline list, not a sheet**, so it never covers the screen it is changing.
  */
 export const LanguagePreviewPicker = ({ value, onChange }: LanguagePreviewPickerProps): React.JSX.Element => {
@@ -63,7 +63,7 @@ export const LanguagePreviewPicker = ({ value, onChange }: LanguagePreviewPicker
           style={[styles.list, { backgroundColor: colors.background, borderColor: colors.border }]}
           nestedScrollEnabled
         >
-          {ALL_LOCALE_LIST.map((locale) => {
+          {SUPPORTED_LOCALE_LIST.map((locale) => {
             const isSelected = locale === value;
             return (
               <Pressable

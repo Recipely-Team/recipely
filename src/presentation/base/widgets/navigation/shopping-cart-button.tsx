@@ -54,5 +54,5 @@ export const ShoppingCartButton = (): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   // Placement only; the badge's own shape and colours are the widget's.
-  badge: { top: -spacing.xxs, right: -spacing.xxs },
+  badge: { top: -spacing.xxs, end: -spacing.xxs },
 });

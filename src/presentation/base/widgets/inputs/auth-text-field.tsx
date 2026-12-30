@@ -79,7 +79,7 @@ export const AuthTextField = forwardRef<TextInputInstance, AuthTextFieldProps>(
     const [isRevealed, setRevealed] = useState(false);
     const hasStatus = valid !== undefined;
     const slotCount = Number(password) + Number(hasStatus);
-    const paddingRight = spacing.lg + slotCount * controlSizes.iconBtn;
+    const paddingEnd = spacing.lg + slotCount * controlSizes.iconBtn;
 
     return (
       <View style={[styles.inputWrapper, containerStyle]}>
@@ -90,7 +90,7 @@ export const AuthTextField = forwardRef<TextInputInstance, AuthTextFieldProps>(
           style={[
             styles.input,
             {
-              paddingRight,
+              paddingEnd,
               backgroundColor: colors.inputBackground,
               color: colors.text,
               borderColor: isFocused ? colors.inputBorderFocused : colors.inputBorder,
@@ -134,19 +134,19 @@ const styles = StyleSheet.create({
   },
   inputIcon: {
     position: 'absolute',
-    left: spacing.lg,
+    start: spacing.lg,
     zIndex: zIndices.raised,
   },
   input: {
     minHeight: controlSizes.input,
     borderWidth: borderWidths.thin,
     borderRadius: radii.lg,
-    paddingLeft: spacing.xxxl,
+    paddingStart: spacing.xxxl,
     fontSize: fontSizes.body,
   },
   rightSlot: {
     position: 'absolute',
-    right: spacing.sm,
+    end: spacing.sm,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,

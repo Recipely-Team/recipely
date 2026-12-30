@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import { StoreStatus } from '@application/store/store-status';
 import type { RecipeFilters } from '@domain/recipes/list/recipe-filters';
 import { useStores } from '@presentation/bootstrap/use-stores';
-import { useLocale } from '@presentation/i18n';
+import { getLocale, useLocale } from '@presentation/i18n';
 import { useSignedInUserId } from '@presentation/base/hooks/auth/use-signed-in-user-id';
 import { useLatestRef } from '@presentation/base/hooks/lifecycle/use-latest-ref';
 import { useIsScreenFocused } from '@presentation/base/hooks/assistant/use-is-screen-focused';
@@ -93,13 +93,12 @@ export const useFeedLoader = ({ filters, sortBy, debouncedSearch }: FeedQuery) =
   const reloadCurrent = useEffectEvent(() => {
     void reload(toRecipeFilters(filters, sortBy, debouncedSearch));
   });
-  const didMountRef = useRef(false);
+  // The language asked in, not the one shown: a web page hydrates in English while its requests already ask in Arabic.
+  const askedInRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      return;
-    }
-    reloadCurrent();
+    const askedIn = askedInRef.current;
+    askedInRef.current = getLocale();
+    if (askedIn !== null && askedIn !== askedInRef.current) reloadCurrent();
   }, [language]);
   const didSearchRef = useRef(false);
   useEffect(() => {

@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { useRouter } from 'expo-router';
 import { ValueConstants } from '@core/constants';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -43,7 +43,7 @@ export const ProfileAutomationsRow = (): React.JSX.Element | null => {
             {connection.isExpired ? copy.profileEntryPaused : copy.automationsSub}
           </SizedText>
         </View>
-        <Ionicons name="chevron-forward" size={iconSizes.md} color={colors.textMuted} />
+        <DirectionalIcon name="chevron-forward" size={iconSizes.md} color={colors.textMuted} />
       </Pressable>
       <CreatorStatsRow />
     </View>

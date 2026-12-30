@@ -23,6 +23,8 @@ import { OnboardingDots } from '@presentation/app/onboarding/items/onboarding-do
 import { OnboardingActions } from '@presentation/app/onboarding/items/onboarding-actions';
 import type { OnboardingSlide as OnboardingSlideModel } from '@presentation/app/onboarding/model/onboarding-slide';
 import type { UseOnboardingResult } from '@presentation/app/onboarding/model/use-onboarding-result';
+import { useIsRightToLeft } from '@presentation/i18n/use-is-right-to-left';
+import { LayoutDirection } from '@presentation/base/widgets/direction/layout-direction';
 import { SiteMetadata } from '@presentation/base/constants/site-metadata';
 
 const LOGO_SIZE = 26;
@@ -37,6 +39,7 @@ export interface OnboardingMobileProps {
 export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
+  const isRightToLeft = useIsRightToLeft();
   const insets = useSafeAreaInsets();
   const scrollRef = useRef<ScrollViewInstance>(null);
   const [size, setSize] = useState({ width: ValueConstants.zero, height: ValueConstants.zero });
@@ -87,6 +90,7 @@ export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): Re
 
       <View style={styles.carousel} onLayout={onLayout}>
         {width > ValueConstants.zero ? (
+          <LayoutDirection isRightToLeft={false} style={styles.carousel}>
           <ScrollView
             ref={scrollRef}
             horizontal
@@ -97,21 +101,24 @@ export const OnboardingMobile = ({ slides, actions }: OnboardingMobileProps): Re
             scrollEventThrottle={scrollThrottleMs.perFrame}
           >
             {slides.map((slide, i) => (
-              <OnboardingSlide
-                key={slide.kind}
-                slide={slide}
-                width={width}
-                height={size.height}
-                active={i === index}
-              />
+              // The strip pages from the left everywhere; what is on a slide still reads its own way.
+              <LayoutDirection key={slide.kind} isRightToLeft={isRightToLeft}>
+                <OnboardingSlide
+                  slide={slide}
+                  width={width}
+                  height={size.height}
+                  active={i === index}
+                />
+              </LayoutDirection>
             ))}
           </ScrollView>
+          </LayoutDirection>
         ) : null}
       </View>
 
-      <View style={styles.dots}>
+      <LayoutDirection isRightToLeft={false} style={styles.dots}>
         <OnboardingDots count={slides.length} index={index} onSelect={goToSlide} progress={autoplay.running ? autoplay.progress : undefined} />
-      </View>
+      </LayoutDirection>
 
       <View style={[styles.actions, { paddingBottom: insets.bottom + spacing.lg2 }]}>
         <OnboardingActions onSignUp={actions.onSignUp} onSignIn={actions.onSignIn} />
@@ -128,8 +135,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingLeft: spacing.lg2,
-    paddingRight: spacing.sm,
+    paddingStart: spacing.lg2,
+    paddingEnd: spacing.sm,
     paddingBottom: spacing.sm2,
   },
   brand: {

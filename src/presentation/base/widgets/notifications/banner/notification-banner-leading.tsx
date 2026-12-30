@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   avatar: { flexShrink: ValueConstants.zero },
   badge: {
     position: 'absolute',
-    right: -spacing.xs,
+    end: -spacing.xs,
     bottom: -spacing.xs,
     width: decorSizes.notifBadge,
     height: decorSizes.notifBadge,

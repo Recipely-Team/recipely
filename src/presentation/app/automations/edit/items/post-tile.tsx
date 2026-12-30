@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   check: {
     position: 'absolute',
     top: spacing.xs,
-    left: spacing.xs,
+    start: spacing.xs,
     width: AutomationMetrics.postCheck,
     height: AutomationMetrics.postCheck,
     borderRadius: radii.round,
@@ -85,14 +85,14 @@ const styles = StyleSheet.create({
   reel: {
     position: 'absolute',
     top: spacing.xs,
-    right: spacing.xs,
+    end: spacing.xs,
     width: AutomationMetrics.reelBadge,
     height: AutomationMetrics.reelBadge,
     borderRadius: radii.round,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tag: { position: 'absolute', bottom: spacing.xs, left: spacing.xs, paddingHorizontal: spacing.xs, borderRadius: radii.sm },
+  tag: { position: 'absolute', bottom: spacing.xs, start: spacing.xs, paddingHorizontal: spacing.xs, borderRadius: radii.sm },
 });
 
 /** Memoized: rendered once per list item, it re-renders only when its own props change. */

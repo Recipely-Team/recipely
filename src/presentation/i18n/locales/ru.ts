@@ -709,7 +709,6 @@ export const ru = {
       'royal-purple': 'Королевский пурпур',
     },
     language: 'Язык',
-    languageComingSoon: 'Скоро',
     account: 'Аккаунт',
     signOut: 'Выйти',
     signedOut: "Вы вышли из аккаунта",

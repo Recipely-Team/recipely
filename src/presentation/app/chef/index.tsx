@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ValueConstants } from '@core/constants';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
@@ -49,7 +49,7 @@ export const ChefWardrobeScreen = (): React.JSX.Element => {
       <ResponsiveContainer route="chef" gutter={false} fill>
       <View style={styles.header}>
         <Pressable onPress={close} accessibilityRole="button" accessibilityLabel={t.chef.back} style={[styles.back, { backgroundColor: colors.chipBackground }]}>
-          <Ionicons name="chevron-back" size={iconSizes.md} color={colors.text} />
+          <DirectionalIcon name="chevron-back" size={iconSizes.md} color={colors.text} />
         </Pressable>
         <ThemedText variant="headline" accessibilityRole="header">
           {t.chef.title}

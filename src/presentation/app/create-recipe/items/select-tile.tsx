@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -54,7 +54,7 @@ export const SelectTile = ({
           >
             {value ?? placeholder}
           </ThemedText>
-          <Ionicons name="chevron-forward" size={iconSizes.md} color={colors.textMuted} style={styles.chevron} />
+          <DirectionalIcon name="chevron-forward" size={iconSizes.md} color={colors.textMuted} style={styles.chevron} />
         </View>
       </Pressable>
       {hasError ? <FieldErrorText message={error} /> : null}

@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
 import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, avatarSizes, borderWidths, opacities } from '@presentation/base/theme';
@@ -43,7 +44,7 @@ export const AiBannerCard = ({ onPress }: AiBannerCardProps): React.JSX.Element 
             {t.recipes.aiPromo}
           </ThemedText>
 
-          <Ionicons name="arrow-forward" size={iconSizes.md} color={colors.onOverlay} />
+          <DirectionalIcon name="arrow-forward" size={iconSizes.md} color={colors.onOverlay} />
         </LinearGradient>
       </Pressable>
       <FridgeCameraButton />
@@ -71,7 +72,7 @@ const styles = StyleSheet.create({
   },
   decor: {
     position: 'absolute',
-    right: -spacing.lg,
+    end: -spacing.lg,
     top: -spacing.lg,
     opacity: opacities.scrimSubtle,
   },

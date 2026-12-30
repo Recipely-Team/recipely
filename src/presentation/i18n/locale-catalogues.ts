@@ -18,10 +18,6 @@ import type { TranslationsType } from '@presentation/i18n/translations';
  * Phones carry every catalogue in the app bundle: there is no download to save,
  * and a language switch is instant. (The web loads them on demand —
  * `locale-catalogues.web.ts`.)
- *
- * `ar` is present and complete but deliberately NOT in `LocaleConstants`: the
- * app has no RTL layout yet, and Arabic laid out left-to-right is harder to
- * read than English. The translation waits here for the day the layout lands.
  */
 export const bundledCatalogues: Readonly<Record<string, TranslationsType>> = {
   en, tr, es, pt, fr, de, it, ru, id, ja, ar, zh, ko, hi,

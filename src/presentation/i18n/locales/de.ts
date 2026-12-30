@@ -709,7 +709,6 @@ export const de = {
       'royal-purple': 'Königsviolett',
     },
     language: 'Sprache',
-    languageComingSoon: 'Demnächst',
     account: 'Konto',
     signOut: 'Abmelden',
     signedOut: "Abgemeldet",

@@ -99,16 +99,16 @@ const styles = StyleSheet.create({
   frame: {
     position: 'absolute',
     top: ValueConstants.zero,
-    left: ValueConstants.zero,
-    right: ValueConstants.zero,
+    start: ValueConstants.zero,
+    end: ValueConstants.zero,
     bottom: ValueConstants.zero,
     overflow: 'hidden',
   },
   blurred: {
     position: 'absolute',
     top: -photoViewerSizes.blurBleed,
-    left: -photoViewerSizes.blurBleed,
-    right: -photoViewerSizes.blurBleed,
+    start: -photoViewerSizes.blurBleed,
+    end: -photoViewerSizes.blurBleed,
     bottom: -photoViewerSizes.blurBleed,
     // Stands in for the prototype's brightness(0.92); RN has no filter for it.
     opacity: opacities.onMediaFaint,

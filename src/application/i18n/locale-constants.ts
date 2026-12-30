@@ -25,5 +25,11 @@ export const LocaleConstants = {
   it: 'it',
   ru: 'ru',
   id: 'id',
-  // Latin and Cyrillic only; the rest are previews (preview-locales.ts).
+  /** Written from the right: `is-right-to-left.ts` mirrors the layout for it. */
+  ar: 'ar',
+  hi: 'hi',
+  /** Simplified Chinese; `zh-TW` narrows to it too. */
+  zh: 'zh',
+  ja: 'ja',
+  ko: 'ko',
 } as const;

@@ -130,8 +130,8 @@ const styles = StyleSheet.create({
   // Directly under the cover, then tight above the title (design spec §9.2).
   credit: { marginTop: -spacing.xl, marginBottom: -spacing.md },
   content: {
-    borderTopLeftRadius: radii.xxl,
-    borderTopRightRadius: radii.xxl,
+    borderTopStartRadius: radii.xxl,
+    borderTopEndRadius: radii.xxl,
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.xl,
     paddingBottom: spacing.xxl,

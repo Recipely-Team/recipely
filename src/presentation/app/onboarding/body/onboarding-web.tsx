@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Pressable } from '@presentation/base/widgets/buttons/pressable';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { DirectionalIcon } from '@presentation/base/widgets/direction/directional-icon';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { RecipelyLogo } from '@presentation/base/widgets/brand/recipely-logo';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
@@ -106,7 +106,7 @@ export const OnboardingWeb = ({ slides, actions }: OnboardingWebProps): React.JS
                     },
                   ]}
                 >
-                  <Ionicons name={arrow.icon} size={iconSizes.xl} color={colors.text} />
+                  <DirectionalIcon name={arrow.icon} size={iconSizes.xl} color={colors.text} />
                 </Pressable>
               ))}
             </View>

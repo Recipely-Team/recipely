@@ -47,7 +47,7 @@ const panelStyle = (root: ReactTestInstance): ViewStyle => {
   const panel = root
     .findAll((node) => {
       const style = StyleSheet.flatten(node.props['style'] as StyleProp<ViewStyle>);
-      return style?.borderRadius !== undefined || style?.borderTopLeftRadius !== undefined;
+      return style?.borderRadius !== undefined || style?.borderTopStartRadius !== undefined;
     })
     .at(0);
   if (panel === undefined) throw new Error('no panel rendered');
@@ -73,7 +73,7 @@ describe('BottomSheet — presentation per viewport', () => {
     renderer = rendered.renderer;
 
     // Anchored: rounded at the top only, sitting on the bottom edge.
-    expect(panelStyle(rendered.root).borderTopLeftRadius).toBeGreaterThan(0);
+    expect(panelStyle(rendered.root).borderTopStartRadius).toBeGreaterThan(0);
     expect(panelStyle(rendered.root).borderRadius).toBeUndefined();
   });
 

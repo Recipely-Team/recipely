@@ -711,7 +711,6 @@ export const hi: TranslationsType = {
       'royal-purple': 'शाही बैंगनी',
     },
     language: 'भाषा',
-    languageComingSoon: 'जल्द आ रहा है',
     account: 'खाता',
     signOut: 'साइन आउट',
     signedOut: "साइन आउट हो गया",
