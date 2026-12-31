@@ -3381,3 +3381,14 @@ feed did, the recipe page did not.
 *Guard:* `createRereadInNewLanguage` is the one list, beside the sign-out one. Its test fails for a store that is in
 neither the re-read list nor the "holds no server text" list. `LocaleService.onSwitch` fires for a choice only, never
 for the language restored at start-up, so nothing loads twice.
+
+## The whole Android app went blank after an AI recipe (2026-12-31)
+
+**"Cooking up your recipe" finished and every pixel of the app disappeared until it was closed; the recipe was lost.**
+The tips card gave its rows `accessibilityRole="listitem"`. React Native's type ends in `| string`, iOS ignores an
+unknown role and the browser wants this one, but Android throws while drawing the view and React Native shuts the
+screen down. No JavaScript error happens, so the error boundary and the crash report both stayed silent.
+
+*Guard:* `check:structure` rule BK reads the roles Android knows from the installed React Native, and
+`recipe-tips-card.test.tsx`. **A value only the native side reads is tried on Android before a release; the AI
+create flow is part of that run.**

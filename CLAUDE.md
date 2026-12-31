@@ -233,7 +233,8 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
    `check:structure` rules AW and `assert-react-compiler.mjs`; eslint `react-hooks/*`.
 9. **FlatList keyExtractor** — always stable, never the array index for mutable lists.
 10. **Accessibility** — every `Pressable` / `TouchableOpacity` has `accessibilityRole`, and
-    `accessibilityLabel` when the visual label is not plain text.
+    `accessibilityLabel` when the visual label is not plain text. Only a role Android knows: an unknown one
+    (`listitem`) blanks the whole Android app — use the `role` prop. `check:structure` rule BK.
 11. **i18n** — all user-visible strings from `src/presentation/i18n/`; every locale in sync (`i18n-copy`
     skill). The language is state: components and hooks read `const t = useTranslations()`, text helpers take
     the catalogue as their first parameter, and the global `t()` is only for code that runs at event time
@@ -259,7 +260,7 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
     `docs/PROJECT-MAP.md`. `check:structure` rule J.
 16. **Structure gate** — `npm run check:structure` must be green before any commit/PR. It also runs `knip` (no unused files,
     exports or types in `src/`) and `assert-i18n-keys-used` (no translation key nothing reads). It enforces rules 1,
-    6b, 8, 14, 14c, 15, 15b, 18, 21, 22, 23, 23b, 23c, 25, 24 (rules AB, AC, AQ, AR, AS and others), 27 (rule AD), 29 (rules AY, AZ, BA), 30 (rule BF), 31 (rule BJ), the recipe-link gate (rule BG) and the
+    6b, 8, 14, 14c, 15, 15b, 18, 21, 22, 23, 23b, 23c, 25, 24 (rules AB, AC, AQ, AR, AS and others), 27 (rule AD), 29 (rules AY, AZ, BA), 30 (rule BF), 31 (rule BJ), 10 (rule BK), the recipe-link gate (rule BG) and the
     vocabulary half of rule 5 (rule P); the full letter list heads `scripts/check-structure.mjs`. `KNOWN_DEBT`
     only shrinks; never add to it without user approval. New rules land here from rule 24.
 17. **Ports over direct infrastructure** — presentation/application reach infrastructure capabilities only
