@@ -163,7 +163,7 @@ const mount = () => {
     })),
     savedRecipesStore: create(() => ({ savedIds: new Set<string>() })),
     favoritesStore: create(() => ({ isLoading: false, pending: new Set<string>(), error: null })),
-    recipeAuthoringStore: create(() => ({ findById: () => undefined, deleteState: { status: 'idle' }, loadMyRecipes: jest.fn() })),
+    recipeAuthoringStore: create(() => ({ deleteState: { status: 'idle' }, loadMyRecipes: jest.fn() })),
     authStore: create(() => ({ state: { status: StoreStatus.Authenticated, session } })),
     commentsStore: configureCommentsStore({
       addComment: { execute: jest.fn() } as unknown as AddCommentUseCase,

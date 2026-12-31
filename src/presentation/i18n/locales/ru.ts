@@ -669,7 +669,6 @@ export const ru = {
     recipeBy: 'Рецепт от',
     yourRecipe: 'Ваш рецепт',
     youPill: 'Вы',
-    recipeCount: '{count} рецептов',
     aiPromoSubtitle: 'Опишите, чего хотите — остальное я сделаю',
     aiStart: 'Начать',
     viewRecipe: 'Открыть рецепт',
@@ -678,7 +677,6 @@ export const ru = {
     webAllRecipes: 'Все рецепты',
     webSearchResults: 'Результаты поиска',
     webCuisineRecipes: 'Рецепты кухни {cuisine}',
-    webRecipesCount: '{n} рецептов',
     difficultyAll: 'Все',
     difficultyEasy: 'Легко',
     difficultyMedium: 'Средне',
@@ -1798,7 +1796,6 @@ export const ru = {
   },
   creators: {
     title: 'Шефы',
-    recipeCount: 'Рецептов: {n}',
     itemLabel: '{name}, {platform} {handle}',
     platformInstagram: 'Instagram',
     platformTiktok: 'TikTok',

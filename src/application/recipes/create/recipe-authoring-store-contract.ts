@@ -1,4 +1,3 @@
-import type { RecipeEntity } from '@domain/recipes/recipe-entity';
 import type { CreateRecipeInput } from '@domain/recipes/create/create-recipe-input';
 import type { CreateRecipeProgressCallback } from '@domain/recipes/create/create-recipe-progress-callback';
 import type { DraftRecipeSnapshot } from '@domain/drafts/draft-recipe-snapshot';
@@ -11,15 +10,10 @@ import type { DietProfile } from '@domain/diet/diet-profile';
 import type { ChatMessage } from '@domain/drafts/chat-message';
 
 export interface RecipeAuthoringStore {
-  /** Full entities of recipes created on this device, for `findById`; the Created list is `myRecipesStore`. */
-  localRecipes: readonly RecipeEntity[];
   createState: CreateRecipeState;
   generateState: GenerateRecipeState;
   deleteState: DeleteRecipeState;
   refineState: RefineRecipeState;
-  add: (recipe: RecipeEntity) => void;
-  remove: (id: string) => void;
-  findById: (id: string) => RecipeEntity | undefined;
   createRecipe: (input: CreateRecipeInput, onProgress?: CreateRecipeProgressCallback) => Promise<void>;
   /** `diet` rides along with the prompt; the person can leave it out. */
   generateRecipe: (prompt: string, diet?: DietProfile) => Promise<void>;

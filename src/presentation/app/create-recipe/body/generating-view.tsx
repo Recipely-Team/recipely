@@ -82,6 +82,7 @@ export const GeneratingView = ({ activeStep, onCancel, topInset }: GeneratingVie
         <Animated.View style={[styles.orbit, orbitStyle]}>
           {Array.from({ length: ORBIT_COUNT }).map((_, n) => (
             <View
+              collapsable={false}
               key={n}
               style={[
                 styles.dot,
@@ -123,7 +124,7 @@ export const GeneratingView = ({ activeStep, onCancel, topInset }: GeneratingVie
           const isDone = i < spotlight;
           const isActive = i === spotlight;
           return (
-            <View key={label} style={[styles.checkRow, { opacity: isDone || isActive ? opacities.full : opacities.inactive }]}>
+            <View collapsable={false} key={label} style={[styles.checkRow, { opacity: isDone || isActive ? opacities.full : opacities.inactive }]}>
               <View
                 style={[
                   styles.checkBadge,

@@ -65,6 +65,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
     onOpenPhotos: vm.onOpenPhotos,
     onSubmitRefine: vm.onSubmitRefine,
     onRegenerate: vm.onRegenerate,
+    onSaveNow: vm.saveNow,
     onRequestPublish: () => setAssistantPublishOpen(true),
   });
   useAssistantConfirmation(

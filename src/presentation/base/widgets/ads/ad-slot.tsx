@@ -67,6 +67,7 @@ export const AdSlot = ({ unitId, accessibilityLabel, width }: AdSlotProps): Reac
 
   return (
     <View
+      collapsable={false}
       style={isLoaded ? styles.slot : styles.pending}
       accessible={isLoaded}
       accessibilityLabel={accessibilityLabel}

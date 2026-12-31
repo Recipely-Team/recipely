@@ -669,7 +669,6 @@ export const ar = {
     recipeBy: "وصفة من إعداد",
     yourRecipe: "وصفتك",
     youPill: "أنت",
-    recipeCount: "{count} وصفات",
     aiPromoSubtitle: "صف ما تريده — وسأتولى الباقي",
     aiStart: "ابدأ",
     viewRecipe: "عرض الوصفة",
@@ -678,7 +677,6 @@ export const ar = {
     webAllRecipes: "كل الوصفات",
     webSearchResults: "نتائج البحث",
     webCuisineRecipes: "وصفات {cuisine}",
-    webRecipesCount: "{n} وصفات",
     difficultyAll: "الكل",
     difficultyEasy: "سهل",
     difficultyMedium: "متوسط",
@@ -1798,7 +1796,6 @@ export const ar = {
   },
   creators: {
     title: 'الطهاة',
-    recipeCount: '{n} وصفة',
     itemLabel: '{name}، {platform} {handle}',
     platformInstagram: 'Instagram',
     platformTiktok: 'TikTok',

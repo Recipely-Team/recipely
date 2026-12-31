@@ -22,12 +22,14 @@ export interface CreateRecipePreviewProps {
 export const CreateRecipePreview = ({ vm }: CreateRecipePreviewProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
+  // Written from a prompt, read from a post, page or file, or refined since; a recipe typed by hand is none of them.
+  const hasAiHelped = vm.canRegenerate || vm.importReview !== null || vm.chatHistory.length > Numbers.zero;
 
   return (
     <>
       <CreateRecipeHeader
         title={vm.headerTitle}
-        showAiBadge={!vm.isEditingSaved}
+        showAiBadge={!vm.isEditingSaved && hasAiHelped}
         saveLabel={vm.saveLabel}
         isSaving={vm.isSaving}
         hasTopNavigation={vm.hasTopNavigation}

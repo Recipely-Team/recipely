@@ -106,6 +106,8 @@
  *      and `DirectionalIcon` follow the language; `// physical: <why>` opts out.
  *   BK. Every `accessibilityRole` is one Android knows: an unknown one throws while
  *      the view is drawn and blanks the whole app, and TypeScript accepts any string.
+ *   BL. Repositories are registered through `registerRepository`, which turns a mapper's
+ *      exception into a `Failure`: thrown, it leaves the screen loading for good.
  *   T. Ads only on screens carrying publisher content, and the ad loader only
  *      in the widget that mounts a unit — never in a page and never in the web
  *      shell, which wraps every route. AdSense flagged both (CLAUDE.md §23e).
@@ -1307,6 +1309,15 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
         errors.push(`${file}: accessibilityRole '${role}' does not exist on Android and blanks the whole app there — use the \`role\` prop or a known role (rule BK)`);
       }
     }
+  }
+}
+
+// --- BL: an odd answer is a Failure, never an endless spinner -----------------
+{
+  const REGISTRAR = 'infrastructure/di/register.ts';
+  const src = fs.readFileSync(path.join(SRC, REGISTRAR), 'utf8');
+  for (const [, name] of src.matchAll(/container\.register\(\s*TOKENS\.\w+,\s*\(\) =>\s*new (\w+Repository)\(/g)) {
+    errors.push(`${REGISTRAR}: ${name} is registered bare — use registerRepository, so a malformed answer becomes a Failure (rule BL)`);
   }
 }
 

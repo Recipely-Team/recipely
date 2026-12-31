@@ -18,6 +18,7 @@ interface PluralForms {
  * @remarks
  * - **Why**: "{count} {word}" concatenation said "1 results" in English and
  *   picked one fixed form in Russian and Arabic, which have three to six.
+ * - **`shown`** is the number as written, for a compact "1.2K".
  */
-export const pluralCount = (forms: PluralForms, n: number): string =>
-  forms[pluralCategory(getLocale(), n)].replace('{n}', String(n));
+export const pluralCount = (forms: PluralForms, n: number, shown: string = String(n)): string =>
+  forms[pluralCategory(getLocale(), n)].replace('{n}', shown);

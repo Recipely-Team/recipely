@@ -671,7 +671,6 @@ export const ko: TranslationsType = {
     recipeBy: '레시피 작성자',
     yourRecipe: '내 레시피',
     youPill: '나',
-    recipeCount: '레시피 {count}개',
     aiPromoSubtitle: '원하는 요리를 말해 주세요 — 나머지는 제가 도와드릴게요',
     aiStart: '시작',
     viewRecipe: '레시피 보기',
@@ -680,7 +679,6 @@ export const ko: TranslationsType = {
     webAllRecipes: '모든 레시피',
     webSearchResults: '검색 결과',
     webCuisineRecipes: '{cuisine} 레시피',
-    webRecipesCount: '레시피 {n}개',
     difficultyAll: '전체',
     difficultyEasy: '쉬움',
     difficultyMedium: '보통',
@@ -1794,7 +1792,6 @@ export const ko: TranslationsType = {
   },
   creators: {
     title: '셰프',
-    recipeCount: '레시피 {n}개',
     itemLabel: '{name}, {platform} {handle}',
     platformInstagram: 'Instagram',
     platformTiktok: 'TikTok',

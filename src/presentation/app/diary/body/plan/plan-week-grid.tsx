@@ -95,7 +95,7 @@ export const PlanWeekGrid = ({ week, today, goal, onAdd, onOpen, onStep, onOptio
               const canAdd = week.canPlanOn(date, today) && !week.isDayFull(date);
               const isEmpty = entries.length === Numbers.zero;
               return (
-                <View key={date.value} style={[styles.cell, { backgroundColor: colors.surface, opacity: week.canPlanOn(date, today) ? opacities.full : opacities.disabledFaint }]}>
+                <View collapsable={false} key={date.value} style={[styles.cell, { backgroundColor: colors.surface, opacity: week.canPlanOn(date, today) ? opacities.full : opacities.disabledFaint }]}>
                   {entries.map((entry) => (
                     <PlannedMealCard
                       key={entry.id}

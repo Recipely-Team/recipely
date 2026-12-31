@@ -13,12 +13,11 @@ import { useCookRecipe } from '@presentation/app/recipes/[recipeId]/cook/hooks/u
 const SOUP = recipeEntityOf({ id: 'soup', instructions: ['Pişir'] });
 const NO_STEPS = recipeEntityOf({ id: 'soup', instructions: [] });
 
-const mount = (recipeId: string, options: { byId?: Record<string, unknown>; local?: unknown } = {}) => {
+const mount = (recipeId: string, options: { byId?: Record<string, unknown> } = {}) => {
   const load = jest.fn(async () => undefined);
   const recipeDetailStore = createStore(() => ({ byId: options.byId ?? {}, load }));
-  const recipeAuthoringStore = createStore(() => ({ findById: () => options.local }));
   const authStore = authStoreOf(null);
-  const hook = renderHookIn(() => useCookRecipe(recipeId), { authStore, recipeDetailStore, recipeAuthoringStore } as unknown as Partial<ApplicationStores>);
+  const hook = renderHookIn(() => useCookRecipe(recipeId), { authStore, recipeDetailStore } as unknown as Partial<ApplicationStores>);
   const restoreSession = (): void => {
     act(() => authStore.setState(authStoreOf(userOf()).getState()));
   };
@@ -26,8 +25,8 @@ const mount = (recipeId: string, options: { byId?: Record<string, unknown>; loca
 };
 
 describe('useCookRecipe', () => {
-  it('cooks a recipe the user just wrote straight away, without asking the server', () => {
-    const { hook, load } = mount('soup', { local: SOUP });
+  it('cooks a recipe already on screen straight away, without asking the server', () => {
+    const { hook, load } = mount('soup', { byId: { soup: { status: StoreStatus.Loaded, recipe: SOUP } } });
 
     expect(hook.current).toEqual({ status: CookRecipeStatus.Ready, recipe: SOUP });
     expect(load).not.toHaveBeenCalled();

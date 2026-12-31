@@ -5,6 +5,7 @@ import { AvatarImage } from '@presentation/base/widgets/media/avatar-image';
 import { ThemedText } from '@presentation/base/widgets/text/themed-text';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { useTranslations } from '@presentation/i18n';
+import { pluralCount } from '@presentation/i18n/plural-count';
 import { upperCase } from '@presentation/i18n/upper-case';
 import { spacing, radii, fontSizes, fontWeights, letterSpacings, avatarSizes, borderWidths, iconSizes } from '@presentation/base/theme';
 import { Chars, Numbers } from '@shared-kernel/core';
@@ -37,7 +38,7 @@ export const RecipeAuthorCard = ({
   const colors = useTheme().colors;
   const eyebrow = isOwner ? t.recipes.yourRecipe : t.recipes.recipeBy;
   const name = isKitchen ? t.recipes.originCuratedDetailLabel : authorName;
-  const caption = isKitchen ? t.creators.verified : t.recipes.recipeCount.replace('{count}', String(recipeCount));
+  const caption = isKitchen ? t.creators.verified : pluralCount(t.recipes.resultsCount, recipeCount);
   const groupLabel = [eyebrow, name, caption].join(Chars.commaSpace);
 
   return (

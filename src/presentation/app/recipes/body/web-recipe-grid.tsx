@@ -14,6 +14,7 @@ import { useTheme } from '@presentation/base/theme/context/use-theme';
 import { shadows } from '@presentation/base/theme/tokens/effects/shadows';
 import { spacing, radii, fontSizes, fontWeights, iconSizes, controlSizes, borderWidths, zIndices, lineHeightFor, lineHeights } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
+import { pluralCount } from '@presentation/i18n/plural-count';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import { DIFFICULTY_VALUES, type Difficulty } from '@domain/recipes/difficulty';
 import { Numbers } from '@shared-kernel/core';
@@ -160,7 +161,7 @@ export const WebRecipeGrid = ({
         <WebSectionHead
           title={title}
           // No count while reloading.
-          sub={isLoading ? undefined : t.recipes.webRecipesCount.replace('{n}', String(total ?? recipes.length))}
+          sub={isLoading ? undefined : pluralCount(t.recipes.resultsCount, total ?? recipes.length)}
           right={right}
         />
       </View>

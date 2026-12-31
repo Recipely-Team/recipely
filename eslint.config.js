@@ -3,6 +3,7 @@ const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const { default: sharedKernel } = require('@shared-kernel/eslint-plugin');
 const oneDeclarationPerFile = require('./eslint-rules/one-declaration-per-file');
+const noFoldingView = require('./eslint-rules/no-folding-view');
 
 // Expo inlines EXPO_PUBLIC_* variables only when read with a dot (`process.env.EXPO_PUBLIC_X`); a
 // bracket read compiles and ships undefined. They are declared in src/types/process-env.d.ts, so the dot form type-checks.
@@ -39,11 +40,12 @@ module.exports = defineConfig([
     files: ['**/*.ts', '**/*.tsx'],
     plugins: {
       recipely: {
-        rules: { 'one-declaration-per-file': oneDeclarationPerFile },
+        rules: { 'one-declaration-per-file': oneDeclarationPerFile, 'no-folding-view': noFoldingView },
       },
     },
     rules: {
       'recipely/one-declaration-per-file': 'error',
+      'recipely/no-folding-view': 'error',
     },
   },
   {
@@ -234,6 +236,7 @@ module.exports = defineConfig([
     ],
     rules: {
       'recipely/one-declaration-per-file': 'off',
+      'recipely/no-folding-view': 'off',
     },
   },
 ]);

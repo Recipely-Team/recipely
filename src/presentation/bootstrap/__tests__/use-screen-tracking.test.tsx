@@ -29,6 +29,12 @@ jest.mock('@infrastructure/firebase/analytics-service', () => ({
   },
 }));
 
+const mockBreadcrumb = jest.fn();
+
+jest.mock('@infrastructure/firebase/crashlytics-service', () => ({
+  logCrashBreadcrumb: (message: string) => mockBreadcrumb(message),
+}));
+
 /** Re-renders itself on demand, so a render can be told apart from a visit. */
 let rerender: (() => void) | null = null;
 
@@ -52,12 +58,20 @@ const settle = async (): Promise<void> => {
 
 beforeEach(() => {
   mockLogScreen.mockClear();
+  mockBreadcrumb.mockClear();
   rerender = null;
 });
 
 afterEach(settle);
 
 describe('useScreenTracking', () => {
+  it('leaves the screen name for the crash report, which said only that the app had died', async () => {
+    renderAt('/create-recipe');
+    await settle();
+
+    expect(mockBreadcrumb).toHaveBeenCalledWith(`screen: ${AnalyticsScreen.createRecipe}`);
+  });
+
   it('reports the recipe feed under the name its component has in the code', () => {
     renderAt('/recipes');
     expect(mockLogScreen).toHaveBeenCalledWith(AnalyticsScreen.recipeList);

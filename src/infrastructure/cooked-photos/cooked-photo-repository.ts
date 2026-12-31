@@ -1,3 +1,4 @@
+import { AI_REQUEST_TIMEOUT_MS } from '@infrastructure/constants/api/api-timeouts';
 import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { Page } from '@domain/common/page';
 import { CookedPhotoEntity } from '@domain/cooked-photos/cooked-photo-entity';
@@ -30,7 +31,7 @@ export class CookedPhotoRepository implements CookedPhotoRepositoryInterface {
   async add(recipeId: string, photo: PhotoFile): Promise<Result<CookedPhotoEntity, Failure>> {
     const formData = new FormData();
     await appendFilePart(formData, PHOTO_FIELD, photo);
-    const result = await this.http.uploadMultipart<CookedPhotoDto>(ApiRoutes.recipes.cookedPhotos(recipeId), formData);
+    const result = await this.http.uploadMultipart<CookedPhotoDto>(ApiRoutes.recipes.cookedPhotos(recipeId), formData, undefined, AI_REQUEST_TIMEOUT_MS);
     return result.ok ? mapDtoToCookedPhoto(result.value) : result;
   }
 

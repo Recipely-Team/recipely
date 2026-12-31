@@ -669,7 +669,6 @@ export const id = {
     recipeBy: 'Resep oleh',
     yourRecipe: 'Resep kamu',
     youPill: 'Kamu',
-    recipeCount: '{count} resep',
     aiPromoSubtitle: 'Jelaskan yang kamu mau — sisanya biar aku yang urus',
     aiStart: 'Mulai',
     viewRecipe: 'Lihat resep',
@@ -678,7 +677,6 @@ export const id = {
     webAllRecipes: 'Semua resep',
     webSearchResults: 'Hasil pencarian',
     webCuisineRecipes: 'Resep masakan {cuisine}',
-    webRecipesCount: '{n} resep',
     difficultyAll: 'Semua',
     difficultyEasy: 'Mudah',
     difficultyMedium: 'Sedang',
@@ -1798,7 +1796,6 @@ export const id = {
   },
   creators: {
     title: 'Koki',
-    recipeCount: '{n} resep',
     itemLabel: '{name}, {platform} {handle}',
     platformInstagram: 'Instagram',
     platformTiktok: 'TikTok',

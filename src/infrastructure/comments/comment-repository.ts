@@ -1,3 +1,4 @@
+import { AI_REQUEST_TIMEOUT_MS } from '@infrastructure/constants/api/api-timeouts';
 import { fail, type Failure, Numbers, ok, type Result } from '@shared-kernel/core';
 import { toPageQuery } from '@infrastructure/network/paging/to-page-query';
 import { toPage } from '@infrastructure/network/paging/to-page';
@@ -41,7 +42,7 @@ export class CommentRepository implements CommentRepositoryInterface {
   }
 
   async add(recipeId: string, body: string): Promise<Result<CommentEntity, Failure>> {
-    const result = await this.http.post<CommentDto>(ApiRoutes.recipes.comments(recipeId), { body } satisfies AddCommentRequestDto);
+    const result = await this.http.post<CommentDto>(ApiRoutes.recipes.comments(recipeId), { body } satisfies AddCommentRequestDto, { timeout: AI_REQUEST_TIMEOUT_MS });
     if (!result.ok) {
       return result;
     }

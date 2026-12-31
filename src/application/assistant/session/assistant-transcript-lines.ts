@@ -3,6 +3,7 @@ import type { TranscriptEntry } from '@live-assistant/core';
 import { ApiLiveTool } from '@application/assistant/session/live-tool-contract';
 import type { AssistantTranscriptLineType } from '@application/assistant/session/assistant-transcript-line';
 import { AssistantTranscriptLineKind } from '@application/assistant/session/assistant-transcript-line-kind';
+import { AssistantAction, type AssistantActionType } from '@domain/assistant/actions/assistant-action-type';
 import { isAssistantAction } from '@domain/assistant/actions/is-assistant-action';
 import { Chars, isString, Numbers } from '@shared-kernel/core';
 
@@ -11,10 +12,32 @@ const MAX_DETAIL_CHARS = 40;
 /** An argument carrying structure is a payload the model wrote for a handler, not a phrase for a person. */
 const STRUCTURED_DETAIL = /[{}[\]<>]/;
 
+/** Their argument is the app's own word ("shoppingList", "servings=4"), never the user's. */
+const APP_WORDED: ReadonlySet<string> = new Set<AssistantActionType>([
+  AssistantAction.Navigate,
+  AssistantAction.SwitchTab,
+  AssistantAction.AddFilter,
+  AssistantAction.RemoveFilter,
+  AssistantAction.Sort,
+  AssistantAction.Scroll,
+  AssistantAction.SetDraftField,
+  AssistantAction.SetPreference,
+  AssistantAction.UpdateProfile,
+  AssistantAction.SelectDate,
+  AssistantAction.OpenAddFood,
+  AssistantAction.SetScreenLanguage,
+  AssistantAction.ChoosePlan,
+  AssistantAction.SetDiet,
+]);
+
 /** What the handler NAMED wins over what the model asked for: the title that now exists, not the request. */
-export function actionDetail(arg: unknown, response: Readonly<Record<string, unknown>> | undefined): string | undefined {
+export function actionDetail(
+  action: string,
+  arg: unknown,
+  response: Readonly<Record<string, unknown>> | undefined,
+): string | undefined {
   const title = response?.['title'];
-  const candidate = isString(title) ? title : isString(arg) ? arg : undefined;
+  const candidate = isString(title) ? title : isString(arg) && !APP_WORDED.has(action) ? arg : undefined;
   if (candidate === undefined || candidate === Chars.empty) return undefined;
   if (candidate.length > MAX_DETAIL_CHARS || STRUCTURED_DETAIL.test(candidate)) return undefined;
   return candidate;
@@ -25,17 +48,18 @@ function toLine(entry: TranscriptEntry): AssistantTranscriptLineType | null {
   if (entry.kind === TranscriptEntryKind.Message) {
     return { kind: AssistantTranscriptLineKind.Speech, id: entry.id, speaker: entry.speaker, text: entry.text };
   }
-  // Only an action that RAN earns a chip: one refused or impossible did not happen.
+  // Only an action that RAN earns a chip: one refused, impossible or still waiting for a yes did not happen.
   const action = entry.call.args[ApiLiveTool.actionField];
   if (
     entry.status !== ToolRunStatus.Succeeded ||
+    entry.response?.['awaiting'] === true ||
     entry.call.name !== ApiLiveTool.name ||
     !isString(action) ||
     !isAssistantAction(action)
   ) {
     return null;
   }
-  const detail = actionDetail(entry.call.args[ApiLiveTool.argField], entry.response);
+  const detail = actionDetail(action, entry.call.args[ApiLiveTool.argField], entry.response);
   return { kind: AssistantTranscriptLineKind.Action, id: entry.id, action, ...(detail !== undefined ? { detail } : {}) };
 }
 

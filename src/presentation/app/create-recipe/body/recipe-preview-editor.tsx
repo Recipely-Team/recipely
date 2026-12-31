@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { TaxonomyPickerKind } from '@presentation/app/create-recipe/model/taxonomy-picker-kind';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { ReadableTextInput } from '@presentation/base/widgets/inputs/readable-text-input';
+import { AutoGrowTextInput } from '@presentation/base/widgets/inputs/auto-grow-text-input';
 import { useTheme } from '@presentation/base/theme/context/use-theme';
-import { spacing, radii, fontSizes, fontWeights, letterSpacings, borderWidths } from '@presentation/base/theme';
+import { spacing, radii, fontSizes, fontWeights, letterSpacings, borderWidths, controlSizes } from '@presentation/base/theme';
 import { useTranslations } from '@presentation/i18n';
 import type { Difficulty } from '@domain/recipes/difficulty';
 import type { EditableRecipe } from '@presentation/app/create-recipe/model/drafting/editable-recipe';
@@ -23,13 +23,16 @@ import { useTaxonomyLabel } from '@presentation/base/taxonomy/use-taxonomy-label
 import { FieldErrorText } from '@presentation/app/create-recipe/items/field-error-text';
 import { NO_CREATE_RECIPE_FIELD_ERRORS } from '@presentation/app/create-recipe/model/validation/map-field-errors-to-inputs';
 import type { CreateRecipeFieldErrors } from '@presentation/app/create-recipe/model/validation/create-recipe-field-errors';
-import { Numbers } from '@shared-kernel/core';
+import { Chars, Numbers } from '@shared-kernel/core';
 import { useAssistantScrollable } from '@presentation/base/hooks/assistant/actions/use-assistant-scrollable';
 import { useStableKeys } from '@presentation/app/create-recipe/hooks/use-stable-keys';
 import { ImportReviewBlock } from '@presentation/app/create-recipe/body/import-review-block';
 import { GuessedLinesContext } from '@presentation/app/create-recipe/model/review/guessed-lines-context';
 import type { ImportReview } from '@presentation/app/create-recipe/model/review/import-review';
 import { hasGuessedLine } from '@presentation/app/create-recipe/model/review/has-guessed-line';
+
+/** A name is one line, however it was pasted. */
+const LINE_BREAKS = /[\r\n]+/g;
 
 const NO_GUESSES: ReadonlySet<string> = new Set();
 
@@ -108,9 +111,14 @@ export const RecipePreviewEditor = ({
       <View style={styles.body}>
         {importReview ? <ImportReviewBlock review={importReview} showLegend={hasGuessedLine(recipe, importReview.guessed)} /> : null}
         <View>
-          <ReadableTextInput
+          {/* Wraps: one line showed only the end of a long name on Android. Enter finishes, it adds no line. */}
+          <AutoGrowTextInput
+            minHeight={controlSizes.iconBtn}
+            submitBehavior="blurAndSubmit"
+            // The web field knows only the older name.
+            blurOnSubmit
             value={recipe.name}
-            onChangeText={onChangeName}
+            onChangeText={(name) => onChangeName(name.replace(LINE_BREAKS, Chars.space))}
             placeholder={t.createRecipe.namePlaceholder}
             placeholderTextColor={colors.textMuted}
             style={[

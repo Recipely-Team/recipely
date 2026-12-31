@@ -1,3 +1,4 @@
+import { pluralCount } from '@presentation/i18n/plural-count';
 import {
   byRole,
   renderComponent,
@@ -47,18 +48,22 @@ describe('RecipeAuthorCard — owner', () => {
 });
 
 describe('RecipeAuthorCard — recipe count interpolation', () => {
-  it('interpolates the count into the recipeCount template', () => {
+  it('says "1 recipe", not "1 recipes"', () => {
+    expect(textContent(renderCard({ recipeCount: 1 }).root)).toContain('1 recipe');
+  });
+
+  it('writes the count into the sentence', () => {
     const { root } = renderCard({ recipeCount: 7 });
 
-    const expected = t().recipes.recipeCount.replace('{count}', '7');
+    const expected = pluralCount(t().recipes.resultsCount, 7);
     expect(textContent(root)).toContain(expected);
-    expect(expected).not.toContain('{count}');
+    expect(expected).not.toContain('{n}');
   });
 
   it('renders a zero count without leaving the placeholder', () => {
     const { root } = renderCard({ recipeCount: 0 });
 
-    const expected = t().recipes.recipeCount.replace('{count}', '0');
+    const expected = pluralCount(t().recipes.resultsCount, 0);
     expect(textContent(root)).toContain(expected);
   });
 });
@@ -73,7 +78,7 @@ describe('RecipeAuthorCard — not interactive', () => {
   it('groups the author info under a single accessibility label', () => {
     const { root } = renderCard();
 
-    const expected = `${t().recipes.recipeBy}, Ada Lovelace, ${t().recipes.recipeCount.replace('{count}', '12')}`;
+    const expected = `${t().recipes.recipeBy}, Ada Lovelace, ${pluralCount(t().recipes.resultsCount, 12)}`;
     const labelled = root.find(
       (node) => node.props['accessibilityLabel'] === expected,
     );
@@ -87,7 +92,7 @@ describe('RecipeAuthorCard — Recipely Kitchen', () => {
 
     const texts = textContent(root);
     expect(texts).toContain(t().recipes.originCuratedDetailLabel);
-    expect(texts).not.toContain(t().recipes.recipeCount.replace('{count}', '12'));
+    expect(texts).not.toContain(pluralCount(t().recipes.resultsCount, 12));
     expect(root.findAll((n) => typeof n.props['accessibilityLabel'] === 'string' && n.props['accessibilityLabel'].includes(t().creators.verified)).length).toBeGreaterThan(0);
   });
 });

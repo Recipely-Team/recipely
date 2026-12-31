@@ -671,7 +671,6 @@ export const hi: TranslationsType = {
     recipeBy: 'रेसिपी किसने बनाई',
     yourRecipe: 'आपकी रेसिपी',
     youPill: 'आप',
-    recipeCount: '{count} रेसिपी',
     aiPromoSubtitle: 'बस बताइए क्या चाहिए — बाकी मैं संभाल लूँगा',
     aiStart: 'शुरू करें',
     viewRecipe: 'रेसिपी देखें',
@@ -680,7 +679,6 @@ export const hi: TranslationsType = {
     webAllRecipes: 'सभी रेसिपी',
     webSearchResults: 'खोज के नतीजे',
     webCuisineRecipes: '{cuisine} रेसिपी',
-    webRecipesCount: '{n} रेसिपी',
     difficultyAll: 'सभी',
     difficultyEasy: 'आसान',
     difficultyMedium: 'मध्यम',
@@ -1794,7 +1792,6 @@ export const hi: TranslationsType = {
   },
   creators: {
     title: 'शेफ़',
-    recipeCount: '{n} रेसिपी',
     itemLabel: '{name}, {platform} {handle}',
     platformInstagram: 'Instagram',
     platformTiktok: 'TikTok',
