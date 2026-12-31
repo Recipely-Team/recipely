@@ -130,7 +130,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
   return (
     <KeyboardAvoider style={[styles.root, { backgroundColor: colors.background }]}>
       <ResponsiveContainer route="createRecipe" gutter={false} fill>
-        <LanguagePreviewFrame>
+        <LanguagePreviewFrame topInset={vm.hasTopNavigation ? Numbers.zero : vm.insets.top}>
           <CreateRecipePreview vm={vm} />
         </LanguagePreviewFrame>
       </ResponsiveContainer>

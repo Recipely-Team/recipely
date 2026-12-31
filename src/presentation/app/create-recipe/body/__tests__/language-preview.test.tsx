@@ -7,7 +7,7 @@ jest.mock('@presentation/app/create-recipe/hooks/assistant/use-assistant-screen-
   },
 }));
 
-import { Text } from 'react-native';
+import { StyleSheet, Text, type ViewStyle } from 'react-native';
 import { act } from 'react-test-renderer';
 import { useContext } from 'react';
 import { LanguagePreviewFrame } from '@presentation/app/create-recipe/body/language-preview-frame';
@@ -68,7 +68,7 @@ describe('LanguagePreviewFrame', () => {
 
   it('keeps the app language until someone picks, then previews the pick for its children', () => {
     const { root } = renderComponent(
-      <LanguagePreviewFrame>
+      <LanguagePreviewFrame topInset={0}>
         <Probe />
       </LanguagePreviewFrame>,
     );
@@ -81,9 +81,20 @@ describe('LanguagePreviewFrame', () => {
     expect(shown()).toBe('de');
   });
 
+  it('keeps the language box out from under the clock and the battery icon', () => {
+    const { root } = renderComponent(
+      <LanguagePreviewFrame topInset={48}>
+        <Probe />
+      </LanguagePreviewFrame>,
+    );
+    const box = root.findByType(LanguagePreviewPicker).parent;
+
+    expect(StyleSheet.flatten(box?.props['style'] as ViewStyle)?.paddingTop).toBeGreaterThan(48);
+  });
+
   it('follows the assistant when it is asked to show the screen in another language', () => {
     const { root } = renderComponent(
-      <LanguagePreviewFrame>
+      <LanguagePreviewFrame topInset={0}>
         <Probe />
       </LanguagePreviewFrame>,
     );
