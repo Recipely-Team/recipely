@@ -70,7 +70,7 @@ describe('CreateRecipePreview', () => {
 
   it('passes the safe-area top to the header and the bottom to the dock on a phone, none on the wide shell', () => {
     mount();
-    expect(seen.header['topInset']).toBe(20);
+    expect(seen.header['topInset']).toBe(0);
     expect(seen.dock['bottomInset']).toBe(30);
 
     mount({ hasTopNavigation: true });

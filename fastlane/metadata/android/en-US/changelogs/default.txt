@@ -3,3 +3,4 @@ Recipely now speaks 14 languages. New: Arabic (read from right to left), Hindi, 
 • Change the language and your recipes change with it, even the one you have open.
 • Cuisines and categories are named in your language.
 • Saved recipes open in your new language without a connection too.
+• Fixed: creating a recipe with AI could end in an empty screen.

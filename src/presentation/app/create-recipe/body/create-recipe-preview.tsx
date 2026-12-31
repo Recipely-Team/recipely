@@ -31,7 +31,8 @@ export const CreateRecipePreview = ({ vm }: CreateRecipePreviewProps): React.JSX
         saveLabel={vm.saveLabel}
         isSaving={vm.isSaving}
         hasTopNavigation={vm.hasTopNavigation}
-        topInset={vm.insets.top}
+        // The language box above it already clears the status bar.
+        topInset={Numbers.zero}
         onClose={vm.onClose}
         onSave={vm.onSave}
       />

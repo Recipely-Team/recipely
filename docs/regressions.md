@@ -3392,3 +3392,7 @@ screen down. No JavaScript error happens, so the error boundary and the crash re
 *Guard:* `check:structure` rule BK reads the roles Android knows from the installed React Native, and
 `recipe-tips-card.test.tsx`. **A value only the native side reads is tried on Android before a release; the AI
 create flow is part of that run.**
+
+**The same screen's language box sat under the clock and the battery icon.** It was added above the header, which
+still kept the status-bar space for itself. *Guard:* `language-preview.test.tsx`. **Whatever is drawn first on a
+screen owns the top inset.**
