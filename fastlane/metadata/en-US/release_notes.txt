@@ -1,5 +1,8 @@
-Recipely now speaks 14 languages. New: Arabic (read from right to left), Hindi, Chinese, Japanese and Korean.
+Creating a recipe is smoother, and the assistant does what you say.
 
-• Change the language and your recipes change with it, even the one you have open.
-• Cuisines and categories are named in your language.
-• Saved recipes open in your new language without a connection too.
+• The language box in the recipe editor no longer sits under the clock.
+• Publishing waits for the check to finish and shows the right state.
+• "Save the recipe" saves it just for you. The assistant asks before anything becomes public.
+• Long recipe names show in full.
+
+Also new: 14 languages, now with Arabic, Hindi, Chinese, Japanese and Korean.
