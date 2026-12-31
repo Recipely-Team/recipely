@@ -115,6 +115,8 @@ export const RecipePreviewEditor = ({
           <AutoGrowTextInput
             minHeight={controlSizes.iconBtn}
             submitBehavior="blurAndSubmit"
+            // The web field knows only the older name.
+            blurOnSubmit
             value={recipe.name}
             onChangeText={(name) => onChangeName(name.replace(LINE_BREAKS, Chars.space))}
             placeholder={t.createRecipe.namePlaceholder}

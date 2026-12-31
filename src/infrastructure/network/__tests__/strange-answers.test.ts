@@ -1,3 +1,4 @@
+import { readableItems } from '@infrastructure/network/paging/readable-items';
 /**
  * Whatever the server answers, a repository answers with a `Result`.
  *
@@ -80,6 +81,11 @@ it('finds the repositories', () => expect(REPOSITORIES.length).toBeGreaterThan(2
 it('shows the readable rows of a page with broken ones', () => {
   const page = toPage({ items: [null, { name: 'Menemen' }, {}] as { name: string }[], total: 3, page: 1, pageSize: 20 }, (row) => ok(row.name.trim()));
   expect(page.items).toEqual(['Menemen']);
+});
+
+it('does not call a list empty when none of its rows could be read', () => {
+  expect(() => readableItems([null, null], () => { throw new TypeError('no name'); })).toThrow('no name');
+  expect(readableItems([], () => { throw new TypeError('no name'); })).toEqual([]);
 });
 
 it('reports the exception and leaves answers that do not wait alone', async () => {

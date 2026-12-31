@@ -100,7 +100,9 @@ export const configureRecipeDetailStore = (deps: RecipeDetailStoreDeps): StoreAp
         return null;
       },
 
-      put: (recipe) =>
+      put: (recipe) => {
+        // Newer than any read on its way: that one would bring "Only you can see this recipe" back.
+        loads.invalidate(recipe.id);
         set((s) => {
           const cached = s.byId[recipe.id];
           const loaded = cached?.status === StoreStatus.Loaded ? cached : null;
@@ -113,7 +115,8 @@ export const configureRecipeDetailStore = (deps: RecipeDetailStoreDeps): StoreAp
               [recipe.id]: { ...loaded, status: StoreStatus.Loaded, recipe, likedByMe: isLikedByMe, fetchedAt },
             },
           };
-        }),
+        });
+      },
 
       remove: (id) => {
         loads.invalidate(id);

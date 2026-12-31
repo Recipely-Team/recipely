@@ -72,9 +72,11 @@ export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): S
         deps.createRecipeUseCase.execute(input, onProgress),
         (recipe) => {
           const summary = recipeToSummary(recipe, false);
-          if (isCurrent() && summary.ok) deps.myRecipesStore.getState().addLocal(summary.value);
-          // The one copy of the recipe: a second one here kept saying "private" after a publish.
-          deps.recipeDetailStore.getState().put(recipe);
+          if (isCurrent()) {
+            if (summary.ok) deps.myRecipesStore.getState().addLocal(summary.value);
+            // The one copy of the recipe: a second one here kept saying "private" after a publish.
+            deps.recipeDetailStore.getState().put(recipe);
+          }
           return { status: StoreStatus.Success, recipe };
         },
       );

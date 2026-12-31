@@ -28,6 +28,9 @@ const LAYER_PROPS = new Set([
 ]);
 const CONSTANT_NAME = /^[A-Z][A-Z0-9_]*$/;
 
+/** Objects that carry a render's own values. */
+const CHANGING_OBJECT = /^(vm|props|state|panel|layout|item)$/;
+
 /** Whether the value can differ between two renders, as far as the file shows. */
 const canChange = (node) => {
   if (!node) return false;
@@ -36,6 +39,10 @@ const canChange = (node) => {
     case 'LogicalExpression':
     case 'CallExpression':
       return true;
+    case 'MemberExpression':
+      return node.object.type === 'Identifier' && CHANGING_OBJECT.test(node.object.name);
+    case 'TemplateLiteral':
+      return node.expressions.some(canChange);
     case 'UnaryExpression':
       return node.operator === '!' || canChange(node.argument);
     case 'BinaryExpression':
@@ -108,7 +115,8 @@ module.exports = {
       'Program:exit'() {
         for (const view of views) {
           const attributes = view.attributes.filter((item) => item.type === 'JSXAttribute');
-          if (attributes.some((item) => item.name.name === 'collapsable')) continue;
+          const collapsable = attributes.find((item) => item.name.name === 'collapsable');
+          if (collapsable?.value?.expression?.value === false) continue;
           for (const attribute of attributes) {
             const value = attribute.value?.expression;
             const what =

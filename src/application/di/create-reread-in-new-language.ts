@@ -9,8 +9,8 @@ import { StoreStatus } from '@application/store/store-status';
  *   already in the new language. Screens used to do this one by one; the recipe page and cook mode did not, and
  *   an open recipe stayed in the old language.
  * - **In place**: rows stay until the new ones land, and a failed read keeps them.
- * - **Recipes just created here are forgotten**, not re-read: the copy kept on the device is in the language it was
- *   written in, and the page then reads the server's.
+ * - **A recipe still being saved is not kept** when it lands: it is in the old language, and its page reads the
+ *   server's.
  * - **Not here**: the reader's own words (notes, drafts, shopping items) are nobody's to translate.
  */
 export const createRereadInNewLanguage = (stores: Omit<ApplicationStores, 'authStore'>): (() => void) => () => {

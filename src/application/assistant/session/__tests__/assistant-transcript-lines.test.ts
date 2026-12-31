@@ -18,6 +18,14 @@ describe('when the assistant panel shows a receipt', () => {
   });
 });
 
+describe('what the app adds beside the session', () => {
+  it('stays where it was said', () => {
+    const typed = { kind: 'speech', id: 'typed', speaker: 'user', text: 'hi' } as never;
+    const both = toTranscriptLines([ran({ ok: true })], [{ after: 0, line: typed }, { after: 1, line: typed }]);
+    expect(both.map((line) => line.id)).toEqual(['typed', '1', 'typed']);
+  });
+});
+
 describe('what a receipt in the assistant panel says beside the action', () => {
   it.each([
     [AssistantAction.Navigate, 'shoppingList'],
@@ -26,6 +34,11 @@ describe('what a receipt in the assistant panel says beside the action', () => {
   ])('never shows the app\'s own word: %s %s', (action, arg) => {
     expect(actionDetail(action, arg, undefined)).toBeUndefined();
   });
+
+  it.each([['an empty one', ''], ['one with structure', '{"name":"egg"}'], ['one too long for a chip', 'x'.repeat(41)]])(
+    'leaves out a detail nobody can read at a glance: %s',
+    (_what, arg) => expect(actionDetail(AssistantAction.Search, arg, undefined)).toBeUndefined(),
+  );
 
   it('shows what the user asked for, and the title once there is one', () => {
     expect(actionDetail(AssistantAction.Search, 'chicken', undefined)).toBe('chicken');

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { StoreStatus } from '@application/store/store-status';
 import { type Href, useRouter } from 'expo-router';
@@ -67,6 +67,7 @@ export const useRecipeSave = ({
   const isEditing = useStore(recipePublishingStore, (s) => s.isBusy);
   const { publish } = usePublishRecipe();
 
+  const savingRef = useRef<Promise<string | null> | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saveIssue, setSaveIssue] = useState<string | null>(null);
 
@@ -156,12 +157,26 @@ export const useRecipeSave = ({
     [router, editRecipeId, markSaved],
   );
 
+  /** A save asked for while one is on its way joins it: the button is off then, a spoken "save" is not. */
+  const saveOnce = (): Promise<string | null> => {
+    if (savingRef.current !== null) return savingRef.current;
+    const saving = persist()
+      .then((recipeId) => {
+        if (recipeId !== null) openSaved(recipeId);
+        return recipeId;
+      })
+      .finally(() => {
+        savingRef.current = null;
+      });
+    savingRef.current = saving;
+    return saving;
+  };
+
   const saveNow = async (): Promise<boolean> => {
-    const recipeId = await persist();
-    if (recipeId === null) return false;
-    openSaved(recipeId);
-    showSuccessToast(t.createRecipe.savedPrivately);
-    return true;
+    const isJoining = savingRef.current !== null;
+    const recipeId = await saveOnce();
+    if (recipeId !== null && !isJoining) showSuccessToast(t.createRecipe.savedPrivately);
+    return recipeId !== null;
   };
 
   const onSave = (): void => {
@@ -170,9 +185,8 @@ export const useRecipeSave = ({
 
   const onSaveAndPublish = (): void => {
     void (async () => {
-      const recipeId = await persist();
+      const recipeId = await saveOnce();
       if (recipeId === null) return;
-      openSaved(recipeId);
       await publish(recipeId);
     })();
   };

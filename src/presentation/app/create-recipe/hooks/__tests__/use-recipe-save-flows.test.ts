@@ -115,6 +115,20 @@ describe('useRecipeSave flows', () => {
       expect(mockRouter.replace).not.toHaveBeenCalled();
     });
 
+    // The button is off while a save runs; a spoken "save it" is not, and made a second recipe.
+    it('creates one recipe when "save it" is said while the Save button is already working', async () => {
+      const { hook, authoring } = mount();
+
+      await act(async () => {
+        hook.current.onSave();
+        await hook.current.saveNow();
+      });
+
+      expect(authoring.createRecipe).toHaveBeenCalledTimes(1);
+      expect(mockRouter.replace).toHaveBeenCalledTimes(1);
+      expect(showSuccessToast).toHaveBeenCalledTimes(1);
+    });
+
     it('publishes the new recipe too when asked to save and publish', async () => {
       const { hook } = mount();
 
