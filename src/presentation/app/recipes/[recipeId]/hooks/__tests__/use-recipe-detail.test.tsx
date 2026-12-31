@@ -217,8 +217,6 @@ interface StoreOverrides {
   signedOut?: boolean;
   /** Seeds the likes-store overlay; empty by default (nothing synced yet). */
   likesByRecipe?: Record<string, { likeCount: number; likedByMe: boolean; isLoading: boolean }>;
-  /** A recipe the user authored, which short-circuits the network store. */
-  local?: RecipeEntity;
   /** Stores (or fields of the defaults) replaced wholesale, e.g. a favorites store with spies. */
   stores?: Record<string, unknown>;
 }
@@ -254,7 +252,6 @@ const makeStores = (commentsStore: StoreApi<CommentsStore>, overrides: StoreOver
   const savedRecipesStore = create(() => ({ savedIds: new Set<string>() }));
   const favoritesStore = create(() => ({ isLoading: false, pending: new Set<string>(), error: null }));
   const recipeAuthoringStore = create(() => ({
-    findById: () => overrides.local,
     deleteState: { status: 'idle' as const },
     loadMyRecipes: jest.fn(),
   }));
@@ -615,14 +612,11 @@ describe('useRecipeDetail — which state the screen is in', () => {
     expect(latest().recipe?.name).toBe('Baklava');
   });
 
-  it('loads the recipe from the network on entry but not a recipe the user wrote', () => {
+  it('loads the recipe from the network on entry', () => {
     const load = jest.fn();
     const detail = create(() => ({ byId: {}, load }));
     driveHook(quiet(), { stores: { recipeDetailStore: detail } });
     expect(load).toHaveBeenCalledWith(RECIPE_ID);
-    load.mockClear();
-    driveHook(quiet(), { local: buildRecipe(), stores: { recipeDetailStore: detail } });
-    expect(load).not.toHaveBeenCalled();
   });
 
   // A page reload asked before the session was back: the reader's like and private note were missing.
@@ -638,10 +632,18 @@ describe('useRecipeDetail — which state the screen is in', () => {
     expect(load).toHaveBeenCalledTimes(2);
   });
 
-  it('shows a locally authored recipe straight away, without waiting for the network', () => {
-    const { latest } = driveHook(quiet(), { local: buildRecipe() });
-    expect(latest().status).toBe('content');
-    expect(latest().recipe?.id).toBe(RECIPE_ID);
+  // A second copy, kept since the recipe was created, won over the server's answer to the publish.
+  it('says a recipe just created is published once it is, not "Only you can see this recipe"', () => {
+    const mine = buildRecipe().withPublishOutcome({ isPublished: false, moderationStatus: 'draft' });
+    const detail = create(() => ({ byId: { [RECIPE_ID]: loadedState(mine) }, load: jest.fn() }));
+    const authoring = create(() => ({ findById: () => mine, deleteState: { status: 'idle' as const } }));
+    const { latest } = driveHook(quiet(), { stores: { recipeDetailStore: detail, recipeAuthoringStore: authoring } });
+    expect(latest().recipe?.ownerStatus).toBe('private');
+
+    const published = mine.withPublishOutcome({ isPublished: true, moderationStatus: 'approved' });
+    act(() => detail.setState({ byId: { [RECIPE_ID]: loadedState(published) } }));
+
+    expect(latest().recipe?.ownerStatus).toBe('published');
   });
 
   it('loads the comments once the recipe is on screen, and not again when they are known', () => {
@@ -824,7 +826,7 @@ describe('useRecipeDetail — sharing', () => {
 
 describe('useRecipeDetail — deleting the recipe', () => {
   const authoring = (afterDelete: { status: string }) => {
-    const state = { deleteState: { status: 'idle' as string }, findById: () => undefined };
+    const state = { deleteState: { status: 'idle' as string } };
     const store = create(() => state);
     const resetDeleteState = jest.fn();
     const deleteRecipe = jest.fn(async () => {

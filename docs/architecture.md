@@ -1150,6 +1150,18 @@ Recipes never crashed, because a different list sits under that route.
 mounted, and it was already tuned on the one list that carried this.
 **Enforced mechanically** by `check:structure` (rule R).
 
+### Rule 6d
+
+**No folding views** — Android removes a plain `View` that draws nothing of its own from
+the native tree ("flattening") and puts it back once a style needs it: opacity below 1, a
+transform, a clip. When two neighbours change at once while a child is being removed, Fabric
+inserts a view that still has its old parent: `addViewAt: cannot insert view … already has a
+parent`. React Native then tears the whole surface down, with no JavaScript error. It
+happened on the "reading your photo" checklist when the answer arrived before the checklist
+finished. `collapsable={false}` keeps the view in the tree. The eslint rule
+`recipely/no-folding-view` asks for it wherever the value can change; `Animated.View` and
+`.web.tsx` files are exempt, because neither is flattened this way.
+
 ### Rule 7
 
 **Component props interface** — every component's props typed as `ComponentNameProps`, exported,

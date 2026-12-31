@@ -7,6 +7,7 @@ import { SizedText } from '@presentation/base/widgets/text/sized-text';
 import { UnblockButton } from '@presentation/base/widgets/buttons/unblock-button';
 import { withName } from '@presentation/base/utils/with-name';
 import { useTranslations } from '@presentation/i18n';
+import { pluralCount } from '@presentation/i18n/plural-count';
 import { CreatorProfileHero } from '@presentation/app/creators/[userId]/body/creator-profile-hero';
 import { CreatorProfileStats } from '@presentation/app/creators/[userId]/body/creator-profile-stats';
 import { FollowButton } from '@presentation/app/creators/[userId]/items/follow-button';
@@ -77,7 +78,7 @@ export const CreatorProfileSummary = ({ viewed, vm }: CreatorProfileSummaryProps
           {t.creators.recipesTitle}
         </SizedText>
         <SizedText size={fontSizes.medium} color={colors.textSubtle}>
-          {t.creators.recipeCount.replace('{n}', vm.formatCount(profile.recipeCount))}
+          {pluralCount(t.recipes.resultsCount, profile.recipeCount, vm.formatCount(profile.recipeCount))}
         </SizedText>
       </View>
       )}

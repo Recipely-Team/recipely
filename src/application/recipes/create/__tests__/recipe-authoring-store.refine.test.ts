@@ -164,18 +164,7 @@ describe('recipeAuthoringStore.refineRecipe', () => {
     expect(returned).toBe(refined);
     // WHY: refine returns a NOT-persisted preview; prepending it to `recipes`
     // would surface a phantom "My Recipes" entry that does not exist on the server.
-    expect(s.localRecipes).toEqual([]);
-  });
-
-  it('leaves existing recipes untouched when a recipe is refined', async () => {
-    const existing = makeRecipe({ id: 'existing' });
-    const refined = makeRecipe({ id: 'refined' });
-    const store = makeStoreWithRefineResult(ok({ recipe: refined }));
-    store.getState().add(existing);
-
-    await store.getState().refineRecipe(snapshot, 'add garlic', []);
-
-    expect(store.getState().localRecipes.map((r) => r.id)).toEqual(['existing']);
+    expect(mineAdded).not.toHaveBeenCalled();
   });
 
   it('on failure sets refineState.error and returns null', async () => {
@@ -190,7 +179,7 @@ describe('recipeAuthoringStore.refineRecipe', () => {
       expect(s.refineState.failure).toBe(failure);
     }
     expect(returned).toBeNull();
-    expect(s.localRecipes).toEqual([]);
+    expect(mineAdded).not.toHaveBeenCalled();
   });
 
   it('resetRefineState returns refineState to idle', async () => {

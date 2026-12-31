@@ -38,7 +38,7 @@ export const OnboardingHero = ({ kind, web = false, active = true, style }: Onbo
       importantForAccessibility="no-hide-descendants"
       accessibilityElementsHidden
     >
-      <View style={web ? styles.contentWeb : styles.content}>
+      <View collapsable={false} style={web ? styles.contentWeb : styles.content}>
         <HeroContent kind={kind} active={active} />
       </View>
     </View>

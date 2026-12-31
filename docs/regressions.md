@@ -3381,3 +3381,60 @@ feed did, the recipe page did not.
 *Guard:* `createRereadInNewLanguage` is the one list, beside the sign-out one. Its test fails for a store that is in
 neither the re-read list nor the "holds no server text" list. `LocaleService.onSwitch` fires for a choice only, never
 for the language restored at start-up, so nothing loads twice.
+
+## The whole Android app went blank after an AI recipe (2026-12-31)
+
+**"Cooking up your recipe" finished and every pixel of the app disappeared until it was closed; the recipe was lost.**
+The tips card gave its rows `accessibilityRole="listitem"`. React Native's type ends in `| string`, iOS ignores an
+unknown role and the browser wants this one, but Android throws while drawing the view and React Native shuts the
+screen down. No JavaScript error happens, so the error boundary and the crash report both stayed silent.
+
+*Guard:* `check:structure` rule BK reads the roles Android knows from the installed React Native, and
+`recipe-tips-card.test.tsx`. **A value only the native side reads is tried on Android before a release; the AI
+create flow is part of that run.**
+
+**The same screen's language box sat under the clock and the battery icon.** It was added above the header, which
+still kept the status-bar space for itself. *Guard:* `language-preview.test.tsx`. **Whatever is drawn first on a
+screen owns the top inset.**
+
+## Four more ways to create a recipe that went wrong on a real Android phone (2026-12-31)
+
+Found by creating a recipe every way the app offers, on a device, with the log open.
+
+**The app went blank while reading a photo.** The answer came before the checklist had finished, two rows went from
+faded to solid at once, and Android was handed a view that already had a parent. *Guard:* eslint
+`recipely/no-folding-view` (rule 6d). **"It worked when I tried it" was a matter of timing: the fast answer was the
+one that broke.**
+
+**A published recipe said "Only you can see this recipe", under a message saying it was published.** Recipes made in
+this session were kept in a second store, and that copy won over the updated one on the recipe page and in cook mode.
+*Guard:* the second copy is gone, so there is nothing to disagree with; `use-recipe-detail.test.tsx`. **One recipe,
+one copy.**
+
+**Publishing failed after ten seconds and had in fact succeeded.** The server lets an AI look at the words and the
+photo, which takes up to 45 s; the app waited the ten seconds of an ordinary request. The same was true of adding a
+photo, a comment and a cooked photo. *Guard:* `ai-waits.test.ts` lists every request an AI stands behind.
+
+**A long recipe name lost its beginning in the editor**, and a recipe written by hand was labelled "AI draft".
+*Guard:* `create-recipe-preview.test.tsx`; the name field is `AutoGrowTextInput`, which wraps.
+
+## The assistant said what had not happened (2026-12-31)
+
+**"Save the recipe" asked to publish it to everyone, and the receipt already said "Published the recipe".** "Save" was
+wired to the publish question from when the button published. The receipt counted a question as a deed. Another receipt
+showed the app's own word, "Opened the page · shoppingList".
+*Guard:* `use-assistant-draft-actions.test.tsx` (save is private, and a refused save is not reported as saved),
+`assistant-transcript-lines.test.ts` and `run-assistant-action-use-case.test.ts` (no receipt while waiting for a yes, no
+internal words). **A receipt is for something done.**
+
+## An unreadable answer left the screen loading forever (2026-12-31)
+
+A server answer with a missing or malformed field threw inside a mapper. Nobody awaits that error, so the screen kept
+its skeleton. *Guard:* `check:structure` rule BL registers every repository through `registerRepository`, which turns a
+throw into a `Failure`; `strange-answers.test.ts` feeds each repository broken answers; one bad row no longer empties a
+list (`readable-items.ts`). **The error handling must hold for the error nobody typed.**
+
+## A crash report that did not say where (2026-12-31)
+
+The blank-screen reports named no screen: the native side dies without a JavaScript error. *Guard:*
+`use-screen-tracking.test.tsx`: every screen change leaves a breadcrumb in the crash log.

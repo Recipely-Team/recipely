@@ -131,7 +131,6 @@ describe('recipeAuthoringStore.generateRecipe', () => {
     const store = makeStoreWithGenerateResult(ok(makeRecipe()));
 
     expect(store.getState().generateState).toEqual({ status: 'idle' });
-    expect(store.getState().localRecipes).toEqual([]);
   });
 
   it('transitions to generating synchronously before the promise resolves', async () => {
@@ -169,19 +168,7 @@ describe('recipeAuthoringStore.generateRecipe', () => {
     // WHY: `/recipes/generate` does not persist the recipe — it returns a
     // preview with a throwaway id. Prepending it to `recipes` would show a
     // phantom entry in "My Recipes" that does not exist on the server.
-    expect(s.localRecipes).toEqual([]);
-  });
-
-  it('leaves existing recipes untouched when a recipe is generated', async () => {
-    const existing = makeRecipe({ id: 'existing' });
-    const generated = makeRecipe({ id: 'generated' });
-    const store = makeStoreWithGenerateResult(ok(generated));
-    store.getState().add(existing);
-
-    await store.getState().generateRecipe('pasta');
-
-    const s = store.getState();
-    expect(s.localRecipes.map((r) => r.id)).toEqual(['existing']);
+    expect(mineAdded).not.toHaveBeenCalled();
   });
 
   it("hands the cook's diet on with the prompt", async () => {
@@ -213,7 +200,7 @@ describe('recipeAuthoringStore.generateRecipe', () => {
     if (s.generateState.status === 'error') {
       expect(s.generateState.failure).toBe(failure);
     }
-    expect(s.localRecipes).toEqual([]);
+    expect(mineAdded).not.toHaveBeenCalled();
   });
 
   it('resetGenerateState returns generateState to idle', async () => {

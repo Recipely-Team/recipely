@@ -38,7 +38,7 @@ export const PhotoNoteField = ({ value, onChangeText, placeholder, editable }: P
   const counter = `${value.length}/${PHOTO_NOTE_MAX_CHARS}`;
 
   return (
-    <View style={[styles.root, editable ? null : styles.disabled]}>
+    <View collapsable={false} style={[styles.root, editable ? null : styles.disabled]}>
       <SizedText size={fontSizes.caption} weight={fontWeights.semibold} muted>
         {t.photoNote.label}
       </SizedText>

@@ -99,46 +99,15 @@ const makeStore = (overrides: Partial<Deps> = {}) => {
 };
 
 describe("recipeAuthoringStore CRUD", () => {
-  it("add keeps the full recipe for findById and puts its summary at the top of the Created list", () => {
-    const { store, mineAdded } = makeStore();
-    const recipe = makeRecipe({ id: "r-added", name: "Added Recipe" });
-
-    store.getState().add(recipe);
-
-    expect(store.getState().findById("r-added")).toBe(recipe);
-    expect(mineAdded).toHaveBeenCalledWith(expect.any(RecipeSummaryEntity));
-    expect((mineAdded.mock.calls[0][0] as RecipeSummaryEntity).name).toBe("Added Recipe");
-  });
-
-  it("remove forgets the local recipe and takes it off the Created list", () => {
-    const { store, mineRemoved } = makeStore();
-    store.getState().add(makeRecipe({ id: "r-kept" }));
-    store.getState().add(makeRecipe({ id: "r-removed" }));
-
-    store.getState().remove("r-removed");
-
-    expect(store.getState().localRecipes.map((r) => r.id)).toEqual(["r-kept"]);
-    expect(mineRemoved).toHaveBeenCalledWith("r-removed");
-  });
-
-  it("findById answers only recipes created on this device", () => {
-    const { store } = makeStore();
-    const localOnly = makeRecipe({ id: "local-only" });
-    store.getState().add(localOnly);
-
-    expect(store.getState().findById("network-only")).toBeUndefined();
-    expect(store.getState().findById("local-only")).toBe(localOnly);
-  });
-
   it("a created recipe lands in the Created list", async () => {
-    const createRecipeUseCase = { execute: () => Promise.resolve(ok(makeRecipe({ id: "r-created" }))) } as unknown as CreateRecipeUseCase;
+    const createRecipeUseCase = { execute: () => Promise.resolve(ok(makeRecipe({ id: "r-created", name: "Added Recipe" }))) } as unknown as CreateRecipeUseCase;
     const { store, mineAdded } = makeStore({ createRecipeUseCase });
 
     await store.getState().createRecipe(createInput);
 
     expect(store.getState().createState.status).toBe("success");
-    expect(store.getState().localRecipes.map((r) => r.id)).toEqual(["r-created"]);
     expect(mineAdded).toHaveBeenCalledTimes(1);
+    expect((mineAdded.mock.calls[0][0] as RecipeSummaryEntity).name).toBe("Added Recipe");
   });
 
   // Its text is in the old language; kept here, it would hide the server's translation for the whole session.
@@ -147,14 +116,14 @@ describe("recipeAuthoringStore CRUD", () => {
     const createRecipeUseCase = {
       execute: () => new Promise((resolve) => (finish = () => resolve(ok(makeRecipe({ id: "r-late" }))))),
     } as unknown as CreateRecipeUseCase;
-    const { store } = makeStore({ createRecipeUseCase });
+    const { store, mineAdded } = makeStore({ createRecipeUseCase });
     const creating = store.getState().createRecipe(createInput);
     store.getState().clear();
     finish();
     await creating;
 
     expect(store.getState().createState.status).toBe("success");
-    expect(store.getState().localRecipes).toEqual([]);
+    expect(mineAdded).not.toHaveBeenCalled();
   });
 
   it("a failed create changes no list", async () => {
@@ -165,17 +134,13 @@ describe("recipeAuthoringStore CRUD", () => {
     await store.getState().createRecipe(createInput);
 
     expect(store.getState().createState).toEqual({ status: "error", failure });
-    expect(store.getState().localRecipes).toEqual([]);
     expect(mineAdded).not.toHaveBeenCalled();
   });
 
   it("a deleted recipe leaves the Created list, the feed and the detail cache", async () => {
     const { store, recipeListStoreRemove, recipeDetailStoreRemove, mineRemoved } = makeStore();
-    store.getState().add(makeRecipe({ id: "r-to-delete" }));
-
     await store.getState().deleteRecipe("r-to-delete");
 
-    expect(store.getState().localRecipes).toEqual([]);
     expect(store.getState().deleteState).toEqual({ status: "success" });
     expect(mineRemoved).toHaveBeenCalledWith("r-to-delete");
     expect(recipeListStoreRemove).toHaveBeenCalledWith("r-to-delete");
@@ -186,12 +151,9 @@ describe("recipeAuthoringStore CRUD", () => {
     const failure = new UnknownFailure("cannot delete");
     const deleteRecipeUseCase = { execute: () => Promise.resolve(fail(failure)) } as unknown as DeleteRecipeUseCase;
     const { store, recipeListStoreRemove, mineRemoved } = makeStore({ deleteRecipeUseCase });
-    store.getState().add(makeRecipe({ id: "r-stays" }));
-
     await store.getState().deleteRecipe("r-stays");
 
     expect(store.getState().deleteState).toEqual({ status: "error", failure });
-    expect(store.getState().localRecipes.map((r) => r.id)).toEqual(["r-stays"]);
     expect(mineRemoved).not.toHaveBeenCalled();
     expect(recipeListStoreRemove).not.toHaveBeenCalled();
   });

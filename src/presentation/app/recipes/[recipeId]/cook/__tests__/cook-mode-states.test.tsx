@@ -32,7 +32,6 @@ const setup = (entry: Entry, wide = false) => {
   const stores = {
     stepProgressStore: configureStepProgressStore(),
     recipeDetailStore: create(() => ({ byId: entry === undefined ? {} : { r1: entry }, load })),
-    recipeAuthoringStore: create(() => ({ findById: () => undefined })),
   } as unknown as Partial<ApplicationStores>;
   const screen = <CookModeScreen />;
   const { root } = renderComponent(wide ? inLayout(screen) : screen, stores);

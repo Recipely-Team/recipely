@@ -669,7 +669,6 @@ export const ja = {
     recipeBy: 'レシピ作成者',
     yourRecipe: 'あなたのレシピ',
     youPill: 'あなた',
-    recipeCount: '{count}件のレシピ',
     aiPromoSubtitle: '作りたいものを教えてください — あとはお任せください',
     aiStart: '始める',
     viewRecipe: 'レシピを見る',
@@ -678,7 +677,6 @@ export const ja = {
     webAllRecipes: 'すべてのレシピ',
     webSearchResults: '検索結果',
     webCuisineRecipes: '{cuisine}のレシピ',
-    webRecipesCount: '{n}件のレシピ',
     difficultyAll: 'すべて',
     difficultyEasy: '簡単',
     difficultyMedium: '普通',
@@ -1798,7 +1796,6 @@ export const ja = {
   },
   creators: {
     title: 'シェフ',
-    recipeCount: '{n} 件のレシピ',
     itemLabel: '{name}、{platform} {handle}',
     platformInstagram: 'Instagram',
     platformTiktok: 'TikTok',

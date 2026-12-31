@@ -20,7 +20,7 @@ interface ActionLine {
  *
  * @remarks
  * - **A line only for an action the app knows**: one that ran but has no
- *   transcript name answers `null`.
+ *   transcript name answers `null`, and so does one that waits for the user's yes.
  * - **An action that could not run is a failure**: the user was told it was
  *   happening, so its not happening is news.
  */
@@ -32,8 +32,9 @@ export class RunAssistantActionUseCase {
     if (!result.ok) {
       return fail(new UnknownFailure(DiagnosticMessage.assistant.actionFailed(result.error ?? Chars.empty)));
     }
-    if (!isAssistantAction(action.name)) return ok(null);
-    const detail = actionDetail(action.arg, { ...result });
+    // "Published the recipe" while the sheet still asks would be a receipt for nothing.
+    if (!isAssistantAction(action.name) || result.awaiting === true) return ok(null);
+    const detail = actionDetail(action.name, action.arg, { ...result });
     return ok({
       kind: AssistantTranscriptLineKind.Action,
       action: action.name,

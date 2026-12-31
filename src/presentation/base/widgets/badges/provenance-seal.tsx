@@ -57,6 +57,7 @@ export const ProvenanceSeal = ({ marks, surface, size, label: override, decorati
 
   const face = (
     <View
+      collapsable={false}
       accessibilityElementsHidden={decorative}
       importantForAccessibility={decorative ? 'no-hide-descendants' : 'auto'}
       style={[

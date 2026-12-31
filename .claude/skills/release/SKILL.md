@@ -18,6 +18,9 @@ TestFlight, and deploys the production web build.
 Pattern from #447 and #449 (and #417, #420, #422, #426).
 
 1. `dev` is green: lint · tsc · jest (note the suite/test counts) · check:structure · web export · `npm run verify:pins` (the live API chain still matches the pinned roots — a miss means the release would be offline).
+   **And the Android run, on a local release build that talks to dev** (`recipely-tests`:
+   `npm run android:tour -- --create`): every screen, every way of creating a recipe, and the assistant. Required
+   by the owner (2026-12-31): 1.19.0 to 1.21.1 went blank on Android past every other green gate.
 2. **Release notes**, English and Turkish, in the six files a release touches (see #446), written
    for users, about what changed since the last release:
    - `distribution/whatsnew/whatsnew-en-US`, `distribution/whatsnew/whatsnew-tr-TR`

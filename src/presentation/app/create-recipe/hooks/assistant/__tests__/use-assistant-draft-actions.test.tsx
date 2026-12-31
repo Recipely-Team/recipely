@@ -54,6 +54,7 @@ function harness(
     onSubmitRefine: jest.fn(),
     onRegenerate: jest.fn(),
     onRequestPublish: jest.fn(),
+    onSaveNow: jest.fn(async () => true),
     onResumeDraft: jest.fn(),
     onGenerateAnother: jest.fn(() => true),
   };
@@ -319,13 +320,21 @@ describe('useAssistantDraftActions', () => {
    * down the page". There is no such button: the screen publishes.
    */
   describe('saving the draft the user is looking at', () => {
-    it('asks to publish when the user says save', async () => {
+    it('saves privately when the user says save, and does not ask to show it to everyone', async () => {
       const { registry, spies } = harness();
 
       const result = await act(async () => registry.run(AssistantAction.Save));
 
-      expect(spies.onRequestPublish).toHaveBeenCalled();
-      expect(result).toMatchObject({ ok: true, awaiting: true });
+      expect(spies.onSaveNow).toHaveBeenCalled();
+      expect(spies.onRequestPublish).not.toHaveBeenCalled();
+      expect(result).toMatchObject({ ok: true, title: 'Taslak' });
+    });
+
+    it('does not say it was saved when the save was refused', async () => {
+      const { registry, spies } = harness();
+      spies.onSaveNow.mockResolvedValueOnce(false);
+
+      expect(await act(async () => registry.run(AssistantAction.Save))).toMatchObject({ ok: false });
     });
 
     // The exit sheet's own `save` means "keep this draft and leave", and it
@@ -336,7 +345,7 @@ describe('useAssistantDraftActions', () => {
 
       await act(async () => registry.run(AssistantAction.Save));
 
-      expect(spies.onRequestPublish).not.toHaveBeenCalled();
+      expect(spies.onSaveNow).not.toHaveBeenCalled();
     });
   });
 

@@ -19,6 +19,7 @@ export const CheckChip = ({ decorative = false }: CheckChipProps): React.JSX.Ele
   const colors = useTheme().colors;
   return (
     <View
+      collapsable={false}
       style={[styles.chip, { backgroundColor: colors.chipBackground }]}
       accessible={!decorative}
       importantForAccessibility={decorative ? 'no-hide-descendants' : 'auto'}

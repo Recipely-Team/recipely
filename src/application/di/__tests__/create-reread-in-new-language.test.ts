@@ -73,9 +73,10 @@ describe('a language switch', () => {
 
   it('is what choosing another language in Settings sets off', async () => {
     const stores = registerApplication(inertContainer);
-    stores.recipeAuthoringStore.setState({ localRecipes: [{ id: 'just-created' }] as never });
+    const cleared = jest.fn();
+    stores.recipeAuthoringStore.setState({ clear: cleared });
     getLocaleService().setLocale('ar');
-    expect(stores.recipeAuthoringStore.getState().localRecipes).toEqual([]);
+    expect(cleared).toHaveBeenCalled();
     getLocaleService().setLocale('en');
   });
 });

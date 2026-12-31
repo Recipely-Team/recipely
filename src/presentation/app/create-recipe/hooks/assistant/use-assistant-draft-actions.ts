@@ -71,7 +71,12 @@ interface AssistantDraftActionsDeps {
   onSubmitRefine: (instruction: string) => void;
   onRegenerate: () => void;
   onRequestPublish: () => void;
+  /** The Save button's own act: private, and answers whether it landed. */
+  onSaveNow: () => Promise<boolean>;
 }
+
+/** For the model, which says it back in the user's language. */
+const SAVED_PRIVATELY = 'saved to their recipes; only they can see it until they publish';
 
 /** How the screen line names a publish the backend refused. */
 const PROBLEM = 'problem';
@@ -96,11 +101,9 @@ const PROBLEM = 'problem';
  *   and the user watches it land. Everything else ("make it spicier", "halve
  *   it") has no field to write to, so it goes to the same AI refine the chat
  *   box drives, and comes back as a proposal the user accepts or rejects.
- * - **`save` and `publishDraft` are the same act here.** The button says
- *   Publish and a person says "kaydet"; with nothing registered under `save`,
- *   the word fell through to a recipe handler that was not mounted and the
- *   model, told only `unavailable_here`, started guessing out loud that the
- *   button might be further down the screen.
+ * - **`save` is the Save button, and it is private.** It once opened the
+ *   publish question, from when that button published: "save the recipe" was
+ *   answered with "everyone can see it".
  * - **`publishDraft` asks; it does not publish.** A misheard "yayınla" that
  *   published immediately is not a mistake anyone can take back, and voice
  *   mishears. It opens the screen's confirm sheet and answers `awaiting`, so
@@ -126,6 +129,7 @@ export const useAssistantDraftActions = (deps: AssistantDraftActionsDeps): void 
     onSubmitRefine,
     onRegenerate,
     onRequestPublish,
+    onSaveNow,
   } = deps;
 
   // Ingredient names (first eight), so the assistant can read the draft aloud.
@@ -253,13 +257,12 @@ export const useAssistantDraftActions = (deps: AssistantDraftActionsDeps): void 
     isDraftVisible,
   );
 
-  // "save" here means publish: the same confirmation as publishDraft.
   useAssistantAction(
     AssistantAction.Save,
-    useCallback(async (): Promise<AssistantActionResultType> => {
-      onRequestPublish();
-      return { ok: true, awaiting: true, title: recipe.name, n: counts };
-    }, [onRequestPublish, recipe.name, counts]),
+    async (): Promise<AssistantActionResultType> =>
+      (await onSaveNow())
+        ? { ok: true, title: recipe.name, n: counts, summary: SAVED_PRIVATELY }
+        : { ok: false, error: AssistantActionError.NotApplied },
     isDraftVisible && !isExitPending,
   );
 

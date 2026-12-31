@@ -103,6 +103,7 @@ export const CookedPhotoViewer = (props: CookedPhotoViewerProps): React.JSX.Elem
       <View style={[styles.root, isExpanded ? [styles.centred, { backgroundColor: colors.overlay }] : null]}>
         {isExpanded ? <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessible={false} /> : null}
         <View
+          collapsable={false}
           accessibilityViewIsModal
           style={[
             styles.panel,

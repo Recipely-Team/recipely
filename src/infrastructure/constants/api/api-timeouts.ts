@@ -10,7 +10,13 @@
 export const DEFAULT_REQUEST_TIMEOUT_MS = 10_000;
 
 
-/** Generate/refine call the model synchronously; no download, so below the import budget. */
+/**
+ * Every request the backend answers only after asking a model: generate and
+ * refine, a meal or fridge photo, and the checks before a recipe, a comment or
+ * a photo goes public. One slow provider and its fallback take up to 90 s;
+ * publishing on the default 10 s went public while the app said it had not.
+ * `ai-waits.test.ts` lists them.
+ */
 export const AI_REQUEST_TIMEOUT_MS = 90_000;
 
 /** A 3 MB JPEG at 1 Mbps is ~25s — multipart needs its own budget. */

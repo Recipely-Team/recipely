@@ -65,6 +65,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
     onOpenPhotos: vm.onOpenPhotos,
     onSubmitRefine: vm.onSubmitRefine,
     onRegenerate: vm.onRegenerate,
+    onSaveNow: vm.saveNow,
     onRequestPublish: () => setAssistantPublishOpen(true),
   });
   useAssistantConfirmation(
@@ -130,7 +131,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
   return (
     <KeyboardAvoider style={[styles.root, { backgroundColor: colors.background }]}>
       <ResponsiveContainer route="createRecipe" gutter={false} fill>
-        <LanguagePreviewFrame>
+        <LanguagePreviewFrame topInset={vm.hasTopNavigation ? Numbers.zero : vm.insets.top}>
           <CreateRecipePreview vm={vm} />
         </LanguagePreviewFrame>
       </ResponsiveContainer>

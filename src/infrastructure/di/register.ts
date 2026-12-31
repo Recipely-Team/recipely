@@ -71,6 +71,7 @@ import { API_BASE_URL } from '@infrastructure/constants/api/api-hosts';
 import { isWeb } from '@infrastructure/constants/platform';
 import { logCrashBreadcrumb, recordCrash } from '@infrastructure/firebase/crashlytics-service';
 import type { AiUsageLimit } from '@domain/subscriptions/ai-usage-limit';
+import { withFailuresForThrows } from '@infrastructure/network/errors/with-failures-for-throws';
 
 /** Host-app callbacks and providers injected into the infrastructure wiring. */
 interface InfrastructureOptions {
@@ -172,43 +173,47 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
     httpClientOptions.onAiLimitReached = opts.onAiLimitReached;
   }
   const http = new AxiosHttpClient(httpClientOptions);
-  const authRepository = new AuthRepository(http, storage, deviceIdentity, isCookieSession);
-  const featureFlags = new FeatureFlagResolver(new FeatureFlagRepository(http), IS_DEV_BUILD);
-  const attestor = createAppAttestor(secureKvStore, new AttestationRepository(http));
+  const authRepository = withFailuresForThrows(new AuthRepository(http, storage, deviceIdentity, isCookieSession), recordCrash);
+  const featureFlags = new FeatureFlagResolver(withFailuresForThrows(new FeatureFlagRepository(http), recordCrash), IS_DEV_BUILD);
+  const attestor = createAppAttestor(secureKvStore, withFailuresForThrows(new AttestationRepository(http), recordCrash));
+
+  // Every repository answers a `Failure` where a mapper would throw on an odd answer (rule BL).
+  const registerRepository = <T extends object>(token: symbol, create: () => T): void =>
+    container.register(token, () => withFailuresForThrows(create(), recordCrash));
 
   container.register(TOKENS.AuthRepository, () => authRepository);
-  container.register(TOKENS.AccountRepository, () => new AccountRepository(http, storage));
-  container.register(TOKENS.CreatorClaimRepository, () => new CreatorClaimRepository(http, storage));
-  container.register(TOKENS.DeviceRepository, () => new DeviceRepository(http));
+  registerRepository(TOKENS.AccountRepository, () => new AccountRepository(http, storage));
+  registerRepository(TOKENS.CreatorClaimRepository, () => new CreatorClaimRepository(http, storage));
+  registerRepository(TOKENS.DeviceRepository, () => new DeviceRepository(http));
   // Not on the web: the page itself needs a connection, and a shared browser should keep no recipes.
   const recipeCopies = devicePlatform === DevicePlatform.Web ? undefined : new RecipeCopyStore(kvStore, RECIPE_COPIES_STORAGE_KEY, storage, () => container.resolve<LocaleService>(TOKENS.LocaleService).getLocale());
-  container.register(TOKENS.RecipeRepository, () => new RecipeRepository(http, new FirstPageCache(kvStore, FEED_FIRST_PAGE_STORAGE_KEY, storage), recipeCopies));
-  container.register(TOKENS.TaxonomyRepository, () => new TaxonomyRepository(http));
-  container.register(TOKENS.RecipeDraftRepository, () => new RecipeDraftRepository(http));
-  container.register(TOKENS.FavoritesRepository, () => new FavoritesRepository(http, new FirstPageCache(kvStore, SAVED_FIRST_PAGE_STORAGE_KEY, storage)));
-  container.register(TOKENS.FoodDiaryRepository, () => new FoodDiaryRepository(http));
-  container.register(TOKENS.FoodCatalogRepository, () => new FoodCatalogRepository(http));
-  container.register(TOKENS.InstagramRepository, () => new InstagramRepository(http));
-  container.register(TOKENS.CommentRepository, () => new CommentRepository(http));
-  container.register(TOKENS.CookedPhotoRepository, () => new CookedPhotoRepository(http));
-  container.register(TOKENS.HouseholdRepository, () => new HouseholdRepository(http));
-  container.register(TOKENS.BlockRepository, () => new BlockRepository(http));
-  container.register(TOKENS.CollectionRepository, () => new CollectionRepository(http));
-  container.register(TOKENS.LikeRepository, () => new LikeRepository(http));
-  container.register(TOKENS.NotificationRepository, () => new NotificationRepository(http));
-  container.register(TOKENS.ShoppingListRepository, () => new ShoppingListRepository(http, new FirstPageCache(kvStore, SHOPPING_FIRST_PAGE_STORAGE_KEY, storage)));
-  container.register(TOKENS.ShoppingOutboxRepository, () => new ShoppingOutboxRepository(kvStore));
-  container.register(TOKENS.MealPlanRepository, () => new MealPlanRepository(http));
-  container.register(TOKENS.FridgeRepository, () => new FridgeRepository(http));
-  container.register(TOKENS.SubscriptionVerifier, () => new SubscriptionVerifierRepository(http));
-  container.register(TOKENS.ChefLookRepository, () => new ChefLookRepository(http));
-  container.register(TOKENS.GameSessionRepository, () => new GameSessionRepository(http));
-  container.register(TOKENS.GameCatalogRepository, () => new GameCatalogRepository(http));
+  registerRepository(TOKENS.RecipeRepository, () => new RecipeRepository(http, new FirstPageCache(kvStore, FEED_FIRST_PAGE_STORAGE_KEY, storage), recipeCopies));
+  registerRepository(TOKENS.TaxonomyRepository, () => new TaxonomyRepository(http));
+  registerRepository(TOKENS.RecipeDraftRepository, () => new RecipeDraftRepository(http));
+  registerRepository(TOKENS.FavoritesRepository, () => new FavoritesRepository(http, new FirstPageCache(kvStore, SAVED_FIRST_PAGE_STORAGE_KEY, storage)));
+  registerRepository(TOKENS.FoodDiaryRepository, () => new FoodDiaryRepository(http));
+  registerRepository(TOKENS.FoodCatalogRepository, () => new FoodCatalogRepository(http));
+  registerRepository(TOKENS.InstagramRepository, () => new InstagramRepository(http));
+  registerRepository(TOKENS.CommentRepository, () => new CommentRepository(http));
+  registerRepository(TOKENS.CookedPhotoRepository, () => new CookedPhotoRepository(http));
+  registerRepository(TOKENS.HouseholdRepository, () => new HouseholdRepository(http));
+  registerRepository(TOKENS.BlockRepository, () => new BlockRepository(http));
+  registerRepository(TOKENS.CollectionRepository, () => new CollectionRepository(http));
+  registerRepository(TOKENS.LikeRepository, () => new LikeRepository(http));
+  registerRepository(TOKENS.NotificationRepository, () => new NotificationRepository(http));
+  registerRepository(TOKENS.ShoppingListRepository, () => new ShoppingListRepository(http, new FirstPageCache(kvStore, SHOPPING_FIRST_PAGE_STORAGE_KEY, storage)));
+  registerRepository(TOKENS.ShoppingOutboxRepository, () => new ShoppingOutboxRepository(kvStore));
+  registerRepository(TOKENS.MealPlanRepository, () => new MealPlanRepository(http));
+  registerRepository(TOKENS.FridgeRepository, () => new FridgeRepository(http));
+  registerRepository(TOKENS.SubscriptionVerifier, () => new SubscriptionVerifierRepository(http));
+  registerRepository(TOKENS.ChefLookRepository, () => new ChefLookRepository(http));
+  registerRepository(TOKENS.GameSessionRepository, () => new GameSessionRepository(http));
+  registerRepository(TOKENS.GameCatalogRepository, () => new GameCatalogRepository(http));
   container.register(TOKENS.RandomId, () => randomUUID);
-  container.register(TOKENS.UserProfileRepository, () => new UserProfileRepository(http));
-  container.register(TOKENS.FeedbackRepository, () => new FeedbackRepository(http));
-  container.register(TOKENS.AppVersionRepository, () => new AppVersionRepository(http, appBuild));
-  container.register(
+  registerRepository(TOKENS.UserProfileRepository, () => new UserProfileRepository(http));
+  registerRepository(TOKENS.FeedbackRepository, () => new FeedbackRepository(http));
+  registerRepository(TOKENS.AppVersionRepository, () => new AppVersionRepository(http, appBuild));
+  registerRepository(
     TOKENS.LaunchCampaignRepository,
     () =>
       new LaunchCampaignRepository(
@@ -218,7 +223,7 @@ export const registerInfrastructure = (container: Container, opts?: Infrastructu
         (urls) => void Image.prefetch(urls),
       ),
   );
-  container.register(TOKENS.AssistantTokenRepository, () => new AssistantTokenRepository(http));
+  registerRepository(TOKENS.AssistantTokenRepository, () => new AssistantTokenRepository(http));
   container.register(TOKENS.AssistantMessenger, () => new AssistantMessenger(http));
   container.register(TOKENS.FeatureFlagResolver, () => featureFlags);
 };

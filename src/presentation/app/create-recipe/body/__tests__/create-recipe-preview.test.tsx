@@ -68,9 +68,17 @@ describe('CreateRecipePreview', () => {
     expect(seen.header['showAiBadge']).toBe(false);
   });
 
+  it('does not call a recipe the cook typed by hand an AI draft', () => {
+    mount({ canRegenerate: false });
+    expect(seen.header['showAiBadge']).toBe(false);
+
+    mount({ canRegenerate: false, chatHistory: [{ role: 'user', content: 'make it vegan' }] as never });
+    expect(seen.header['showAiBadge']).toBe(true);
+  });
+
   it('passes the safe-area top to the header and the bottom to the dock on a phone, none on the wide shell', () => {
     mount();
-    expect(seen.header['topInset']).toBe(20);
+    expect(seen.header['topInset']).toBe(0);
     expect(seen.dock['bottomInset']).toBe(30);
 
     mount({ hasTopNavigation: true });

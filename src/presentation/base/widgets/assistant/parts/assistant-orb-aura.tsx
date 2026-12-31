@@ -109,6 +109,7 @@ export const AssistantOrbAura = ({ isSpeaking }: AssistantOrbAuraProps): React.J
           ]}
         >
           <View
+            collapsable={false}
             style={[
               index === Numbers.zero ? styles.leadPoint : styles.point,
               {

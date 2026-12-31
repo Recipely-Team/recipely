@@ -43,7 +43,7 @@ export const PlannedMealRow = ({ entry, onOpen, onStep, onOptions, first }: Plan
   return (
     <View style={[styles.row, first ? null : { borderTopColor: colors.cardBorder, borderTopWidth: borderWidths.hairline }]}>
       <Pressable onPress={onOpen} accessibilityRole="button" accessibilityLabel={recipe.name} style={styles.open}>
-        <View style={{ opacity: entry.eaten ? opacities.done : opacities.full }}>
+        <View collapsable={false} style={{ opacity: entry.eaten ? opacities.done : opacities.full }}>
           <FoodThumb imageUrl={recipe.imageUrl} icon={recipe.imageUrl === null ? FoodThumbIcon.Food : null} size={mealPlanSizes.plannedThumb} />
         </View>
         {entry.eaten ? <EatenBadge /> : null}

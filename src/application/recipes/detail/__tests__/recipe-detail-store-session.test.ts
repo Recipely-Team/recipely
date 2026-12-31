@@ -56,6 +56,18 @@ describe('recipeDetailStore — answers that outlive their request', () => {
     expect(state?.status === StoreStatus.Loaded && [state.recipe.name, state.likedByMe]).toEqual(['New', false]);
   });
 
+  it('a read that started before a publish does not bring "Only you can see this recipe" back', async () => {
+    const { store, pending } = deferredStore();
+    const loading = store.getState().load(RECIPE_ID);
+    const mine = recipeEntityOf({ id: RECIPE_ID }).withPublishOutcome({ isPublished: false, moderationStatus: 'draft' });
+    store.getState().put(mine.withPublishOutcome({ isPublished: true, moderationStatus: 'approved' }));
+    pending[0]!(ok({ recipe: mine, likedByMe: false }));
+    await loading;
+
+    const state = store.getState().byId[RECIPE_ID];
+    expect(state?.status === StoreStatus.Loaded && state.recipe.ownerStatus).toBe('published');
+  });
+
   // Changing the language left an open recipe, and cook mode, in the old one (2026-12-30).
   it('reads every cached recipe again, the last opened first, and keeps each on screen meanwhile', async () => {
     const asked: string[] = [];

@@ -36,6 +36,7 @@ function mount(options: { isDraftVisible?: boolean; saveProblem?: string | null;
     onSubmitRefine: jest.fn(),
     onRegenerate: jest.fn(),
     onRequestPublish: jest.fn(),
+    onSaveNow: jest.fn(async () => true),
     onResumeDraft: jest.fn(),
     onGenerateAnother: jest.fn(() => false),
   };

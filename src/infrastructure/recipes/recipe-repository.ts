@@ -163,6 +163,8 @@ export class RecipeRepository implements RecipeRepositoryInterface {
     const result = await this.http.uploadMultipart<MediaDto>(
       ApiRoutes.recipes.media(recipeId),
       formData,
+      undefined,
+      AI_REQUEST_TIMEOUT_MS,
     );
     if (!result.ok) return result;
 
@@ -306,7 +308,7 @@ export class RecipeRepository implements RecipeRepositoryInterface {
   }
 
   private async postOutcome(url: string): Promise<Result<PublishOutcome, Failure>> {
-    const result = await this.http.post<PublishOutcomeDto>(url);
+    const result = await this.http.post<PublishOutcomeDto>(url, undefined, { timeout: AI_REQUEST_TIMEOUT_MS });
     if (!result.ok) return result;
 
     return ok({ isPublished: result.value.isPublished, moderationStatus: result.value.moderationStatus });

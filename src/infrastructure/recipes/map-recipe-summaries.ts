@@ -1,6 +1,7 @@
 import { type Failure, ok, type Result } from '@shared-kernel/core';
 import type { RecipeSummaryEntity } from '@domain/recipes/recipe-summary-entity';
 import type { RecipeListItemDto } from '@infrastructure/recipes/dtos/recipe-list-item-dto';
+import { readableItems } from '@infrastructure/network/paging/readable-items';
 import { toRecipeSummary } from '@infrastructure/recipes/recipe-mapper';
 
 /**
@@ -15,11 +16,5 @@ import { toRecipeSummary } from '@infrastructure/recipes/recipe-mapper';
  * - The page's `total` still comes from the server; a skipped row is a data
  *   problem to fix there, not a reason to hide the other rows.
  */
-export const mapRecipeSummaries = (items: RecipeListItemDto[]): Result<RecipeSummaryEntity[], Failure> => {
-  const summaries: RecipeSummaryEntity[] = [];
-  for (const dto of items) {
-    const mapped = toRecipeSummary(dto);
-    if (mapped.ok) summaries.push(mapped.value);
-  }
-  return ok(summaries);
-};
+export const mapRecipeSummaries = (items: RecipeListItemDto[]): Result<RecipeSummaryEntity[], Failure> =>
+  ok(readableItems(items, toRecipeSummary));
