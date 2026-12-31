@@ -53,7 +53,6 @@ const setup = (over: Partial<{ servings: number; ingredients: string[] }> = {}, 
       byId: { r1: { status: StoreStatus.Loaded, recipe, likedByMe: false, fetchedAt: 0 } },
       load: jest.fn(),
     })),
-    recipeAuthoringStore: create(() => ({ findById: () => undefined })),
     ...extra,
   } as unknown as Partial<ApplicationStores>;
 

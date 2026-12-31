@@ -36,6 +36,7 @@ export const ImportStageList = ({ activeStage, labels, accent }: ImportStageList
         const isActive = index === activeStage;
         return (
           <View
+            collapsable={false}
             key={label}
             style={[styles.row, { opacity: isDone || isActive ? opacities.full : opacities.inactive }]}
           >

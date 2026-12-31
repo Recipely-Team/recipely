@@ -59,23 +59,11 @@ const runOperation = async <S, T>(
 export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): StoreApi<RecipeAuthoringStore> => {
   // Ends with the session and with the language: a recipe finished after either is not kept on the device.
   const epoch = new RequestEpoch();
-  return createStore<RecipeAuthoringStore>((set, get) => ({
-    localRecipes: [],
+  return createStore<RecipeAuthoringStore>((set) => ({
     createState: { status: StoreStatus.Idle },
     generateState: { status: StoreStatus.Idle },
     deleteState: { status: StoreStatus.Idle },
     refineState: { status: StoreStatus.Idle },
-    // localRecipes backs findById; the Created list is told about every recipe made or deleted here.
-    add: (recipe) => {
-      set((s) => ({ localRecipes: [recipe, ...s.localRecipes] }));
-      const summary = recipeToSummary(recipe, false);
-      if (summary.ok) deps.myRecipesStore.getState().addLocal(summary.value);
-    },
-    remove: (id) => {
-      set((s) => ({ localRecipes: s.localRecipes.filter((r) => r.id !== id) }));
-      deps.myRecipesStore.getState().removeLocal(id);
-    },
-    findById: (id) => get().localRecipes.find((r) => r.id === id),
     createRecipe: async (input, onProgress) => {
       const isCurrent = epoch.current();
       await runOperation(
@@ -83,8 +71,9 @@ export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): S
         { status: StoreStatus.Creating },
         deps.createRecipeUseCase.execute(input, onProgress),
         (recipe) => {
-          if (isCurrent()) get().add(recipe);
-          // The saved recipe's page opens next, and its status panel reads this cache.
+          const summary = recipeToSummary(recipe, false);
+          if (isCurrent() && summary.ok) deps.myRecipesStore.getState().addLocal(summary.value);
+          // The one copy of the recipe: a second one here kept saying "private" after a publish.
           deps.recipeDetailStore.getState().put(recipe);
           return { status: StoreStatus.Success, recipe };
         },
@@ -113,7 +102,7 @@ export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): S
         { status: StoreStatus.Deleting },
         deps.deleteRecipeUseCase.execute(id),
         () => {
-          get().remove(id);
+          deps.myRecipesStore.getState().removeLocal(id);
           deps.recipeListStore.getState().remove(id);
           deps.recipeDetailStore.getState().remove(id);
           return { status: StoreStatus.Success };
@@ -124,9 +113,6 @@ export const configureRecipeAuthoringStore = (deps: RecipeAuthoringStoreDeps): S
     resetGenerateState: () => set({ generateState: { status: StoreStatus.Idle } }),
     resetRefineState: () => set({ refineState: { status: StoreStatus.Idle } }),
     resetDeleteState: () => set({ deleteState: { status: StoreStatus.Idle } }),
-    clear: () => {
-      epoch.invalidate();
-      set({ localRecipes: [] });
-    },
+    clear: () => epoch.invalidate(),
   }));
 };

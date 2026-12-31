@@ -156,13 +156,16 @@ export const useRecipeSave = ({
     [router, editRecipeId, markSaved],
   );
 
+  const saveNow = async (): Promise<boolean> => {
+    const recipeId = await persist();
+    if (recipeId === null) return false;
+    openSaved(recipeId);
+    showSuccessToast(t.createRecipe.savedPrivately);
+    return true;
+  };
+
   const onSave = (): void => {
-    void (async () => {
-      const recipeId = await persist();
-      if (recipeId === null) return;
-      openSaved(recipeId);
-      showSuccessToast(t.createRecipe.savedPrivately);
-    })();
+    void saveNow();
   };
 
   const onSaveAndPublish = (): void => {
@@ -181,6 +184,7 @@ export const useRecipeSave = ({
 
   return {
     onSave,
+    saveNow,
     onSaveAndPublish,
     isSaving,
     saveLabel,

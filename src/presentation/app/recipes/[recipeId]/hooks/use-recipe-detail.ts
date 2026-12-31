@@ -32,7 +32,7 @@ const NO_MEDIA: readonly MediaItem[] = [];
 const NO_INGREDIENT_TICKS: { forCount: number; checked: readonly boolean[] } = { forCount: Numbers.zero, checked: NO_STEPS_DONE };
 
 /**
- * Orchestrates the recipe-detail screen: resolves the recipe (local or network),
+ * Orchestrates the recipe-detail screen: resolves the recipe,
  * author, likes, comments, and save/delete flows, and exposes guest-gated
  * handlers plus derived display values for the presentational body components.
  *
@@ -46,9 +46,11 @@ const NO_INGREDIENT_TICKS: { forCount: number; checked: readonly boolean[] } = {
  *   copy's like, comment and view counts have moved on. The store keeps the
  *   cached recipe on screen meanwhile, so re-entry shows content immediately
  *   and corrects itself.
- * - **That effect depends on primitives, not the state object** — the
- *   local-recipe path builds a fresh wrapper every render, and an object
- *   dependency re-fired the sync into an infinite update loop.
+ * - **The recipe comes from the detail store alone**, one just created
+ *   included. A second copy of those won here, so a publish left the page
+ *   saying "Only you can see this recipe".
+ * - **The like sync depends on primitives, not the state object**: an object
+ *   dependency re-fired it into an infinite update loop.
  * - **An owned recipe takes its author from the session** plus the shared
  *   profile store; resolving it through the shared store would clobber the
  *   signed-in user's cached profile, so other authors load in `useRecipeAuthor`.
@@ -64,9 +66,8 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
   const { recipeDetailStore, savedRecipesStore, recipeAuthoringStore, favoritesStore, commentsStore, likesStore, userProfileStore, stepProgressStore, dmArrivalStore } = useStores();
   useDmArrival(recipeId);
   const { cuisineLabel } = useTaxonomyLabel();
-  const networkState = useStore(recipeDetailStore, (s) => s.byId[recipeId]);
+  const recipeState = useStore(recipeDetailStore, (s) => s.byId[recipeId]);
   const load = useStore(recipeDetailStore, (s) => s.load);
-  const localRecipe = useStore(recipeAuthoringStore, (s) => s.findById(recipeId));
   const isSaved = useStore(savedRecipesStore, (s) => s.savedIds.has(recipeId));
   const isLoading = useStore(favoritesStore, (s) => s.pending.has(recipeId));
   const signedInUser = useSignedInUser();
@@ -78,7 +79,7 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
     // Cast: a runtime path is not in the typed-routes union.
     router.push(RoutePaths.loginWithRedirect(pathname) as Href);
   };
-  const shownRecipe = localRecipe ?? (networkState?.status === StoreStatus.Loaded ? networkState.recipe : null);
+  const shownRecipe = recipeState?.status === StoreStatus.Loaded ? recipeState.recipe : null;
   const recipeOwnerId = shownRecipe?.ownerId ?? null;
   const isOwner = shownRecipe?.isOwnedBy(userId) ?? false;
   const ownProfileState = useStore(userProfileStore, (s) => s.state);
@@ -92,7 +93,7 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
           isOwner: true,
         }
       : null;
-  const isCurated = localRecipe?.isCurated ?? (networkState?.status === StoreStatus.Loaded && networkState.recipe.isCurated);
+  const isCurated = shownRecipe?.isCurated ?? false;
   const authorState = useRecipeAuthor({
     ownerId: recipeOwnerId,
     owner,
@@ -158,17 +159,10 @@ export const useRecipeDetail = (scrollViewRef: RefObject<ScrollViewInstance | nu
   const completedSteps = useStore(stepProgressStore, (s) => s.byRecipe[recipeId]) ?? NO_STEPS_DONE;
   const toggleStoredStep = useStore(stepProgressStore, (s) => s.toggleStep);
 
-  // Local (user-created) recipes short-circuit the network store entirely.
-  const isLocal = localRecipe !== undefined;
-  const recipeState =
-    localRecipe !== undefined
-      ? ({ status: StoreStatus.Loaded, recipe: localRecipe, likedByMe: false, fetchedAt: Numbers.zero })
-      : networkState;
-
   // The like and the private note belong to the reader, so a session restored after a page reload reads it again.
   useEffect(() => {
-    if (!isLocal && recipeId.length > Numbers.zero) void load(recipeId);
-  }, [isLocal, recipeId, load, userId]);
+    if (recipeId.length > Numbers.zero) void load(recipeId);
+  }, [recipeId, load, userId]);
 
   useEffect(() => {
     if (recipeState?.status === StoreStatus.Loaded && commentState === undefined) {

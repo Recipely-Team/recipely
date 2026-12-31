@@ -672,7 +672,6 @@ export const zh = {
     recipeBy: '食谱作者',
     yourRecipe: '你的食谱',
     youPill: '你',
-    recipeCount: '{count} 份食谱',
     aiPromoSubtitle: '告诉我你想吃什么，剩下的交给我',
     aiStart: '开始',
     viewRecipe: '查看食谱',
@@ -681,7 +680,6 @@ export const zh = {
     webAllRecipes: '全部食谱',
     webSearchResults: '搜索结果',
     webCuisineRecipes: '{cuisine}食谱',
-    webRecipesCount: '{n} 份食谱',
     difficultyAll: '全部',
     difficultyEasy: '简单',
     difficultyMedium: '中等',
@@ -1802,7 +1800,6 @@ export const zh = {
   },
   creators: {
     title: '厨师',
-    recipeCount: '{n} 个食谱',
     itemLabel: '{name}，{platform} {handle}',
     platformInstagram: 'Instagram',
     platformTiktok: 'TikTok',

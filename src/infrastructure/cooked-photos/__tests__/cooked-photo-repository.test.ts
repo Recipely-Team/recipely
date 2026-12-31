@@ -40,7 +40,7 @@ describe('CookedPhotoRepository', () => {
     const { repo, uploadMultipart } = setup(ok(dto));
     const result = await repo.add('r1', { uri: 'file:///dish.jpg', fileName: 'dish.jpg', mimeType: 'image/jpeg' });
 
-    expect(uploadMultipart).toHaveBeenCalledWith('/recipes/r1/cooked-photos', expect.any(FormData));
+    expect(uploadMultipart).toHaveBeenCalledWith('/recipes/r1/cooked-photos', expect.any(FormData), undefined, expect.any(Number));
     expect(append.mock.calls[0]![0]).toBe('photo');
     expect(result.ok && result.value.id).toBe('p1');
     append.mockRestore();

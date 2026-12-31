@@ -70,6 +70,7 @@ export const useCreateRecipe = (): UseCreateRecipeResult => {
     saveLabel: save.saveLabel,
     isSaving: save.isSaving,
     onSave: save.onSave,
+    saveNow: save.saveNow,
     onSaveAndPublish: save.onSaveAndPublish,
     isEditingSaved: editRecipeId !== undefined,
     refining: generation.refining,

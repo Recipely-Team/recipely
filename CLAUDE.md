@@ -215,6 +215,9 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
 6c. **Every list says `removeClippedSubviews={false}`** — the prop re-parents views behind Fabric and crashed the app,
    and `FlatList` turns it ON by default on Android, so leaving it out is not enough (v1.7.0). Bound mounted rows with
    `windowSize` / `maxToRenderPerBatch` / `initialNumToRender` from `ListConstants`. `check:structure` rules R and AY.
+6d. **A plain `View` whose opacity, transform, `zIndex`, `overflow`, `display` or `pointerEvents` can change
+   says `collapsable={false}`** — Android folds it into its parent and back, and two at once blank the whole app.
+   eslint `recipely/no-folding-view`.
 7. **Component props interface** — `ComponentNameProps`, exported, above the component in the same file.
 7b. **Booleans read as questions** — a boolean variable or parameter we name starts with a verb: `isLoading`, `hasMore`,
    `canSave`, `shouldReduceMotion`, `wasSent`, `doPasswordsMatch`. Props and fields keep the name of the API they mirror
@@ -234,7 +237,8 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
 9. **FlatList keyExtractor** — always stable, never the array index for mutable lists.
 10. **Accessibility** — every `Pressable` / `TouchableOpacity` has `accessibilityRole`, and
     `accessibilityLabel` when the visual label is not plain text. Only a role Android knows: an unknown one
-    (`listitem`) blanks the whole Android app — use the `role` prop. `check:structure` rule BK.
+    (`listitem`) blanks the whole Android app — use the `role` prop. `check:structure` rule BK; `config/refuse-what-android-refuses.js` makes any
+    test that renders such a value fail.
 11. **i18n** — all user-visible strings from `src/presentation/i18n/`; every locale in sync (`i18n-copy`
     skill). The language is state: components and hooks read `const t = useTranslations()`, text helpers take
     the catalogue as their first parameter, and the global `t()` is only for code that runs at event time
@@ -260,7 +264,7 @@ read it before changing code a rule guards. Rule numbers are cited by scripts, a
     `docs/PROJECT-MAP.md`. `check:structure` rule J.
 16. **Structure gate** — `npm run check:structure` must be green before any commit/PR. It also runs `knip` (no unused files,
     exports or types in `src/`) and `assert-i18n-keys-used` (no translation key nothing reads). It enforces rules 1,
-    6b, 8, 14, 14c, 15, 15b, 18, 21, 22, 23, 23b, 23c, 25, 24 (rules AB, AC, AQ, AR, AS and others), 27 (rule AD), 29 (rules AY, AZ, BA), 30 (rule BF), 31 (rule BJ), 10 (rule BK), the recipe-link gate (rule BG) and the
+    6b, 8, 14, 14c, 15, 15b, 18, 21, 22, 23, 23b, 23c, 25, 24 (rules AB, AC, AQ, AR, AS and others), 27 (rule AD), 29 (rules AY, AZ, BA), 30 (rule BF), 31 (rule BJ), 10 (rule BK), 12 (rule BL), the recipe-link gate (rule BG) and the
     vocabulary half of rule 5 (rule P); the full letter list heads `scripts/check-structure.mjs`. `KNOWN_DEBT`
     only shrinks; never add to it without user approval. New rules land here from rule 24.
 17. **Ports over direct infrastructure** — presentation/application reach infrastructure capabilities only

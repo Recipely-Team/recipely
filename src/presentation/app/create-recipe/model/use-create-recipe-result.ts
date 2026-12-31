@@ -52,6 +52,8 @@ export interface UseCreateRecipeResult {
   isSaving: boolean;
   /** Saves privately and opens the recipe's page. */
   onSave: () => void;
+  /** The same private save, answering whether it landed: the assistant tells the user. */
+  saveNow: () => Promise<boolean>;
   /** The assistant's publish: the same private save, then the publish request. */
   onSaveAndPublish: () => void;
   /** True when the editor was opened on a saved private recipe (PATCH, no photos here). */

@@ -3,6 +3,7 @@ import { usePathname } from 'expo-router';
 import { Chars } from '@shared-kernel/core';
 import { AnalyticsScreen } from '@infrastructure/constants/analytics/analytics-screen';
 import { analyticsService } from '@infrastructure/firebase/analytics-service';
+import { logCrashBreadcrumb } from '@infrastructure/firebase/crashlytics-service';
 import { RoutePaths } from '@presentation/base/constants';
 
 /**
@@ -81,6 +82,8 @@ const resolveScreen = (pathname: string): string | null => {
  * - **Unknown paths report nothing.** The two redirect routes and the dev
  *   sitemap are not screens; logging a view for a route that immediately
  *   navigates away would count an impression nobody had.
+ * - **The crash trail names it too.** Android blanked the app after an AI recipe and
+ *   19 reports said only "app: launched"; the last screen is what finds such a bug.
  * - **It lives in `bootstrap/`** because it reaches into infrastructure, which
  *   only the composition root may do (rule 17).
  */
@@ -91,5 +94,6 @@ export const useScreenTracking = (): void => {
     const screen = resolveScreen(pathname);
     if (screen === null) return;
     void analyticsService.logScreen(screen);
+    logCrashBreadcrumb(`screen: ${screen}`);
   }, [pathname]);
 };

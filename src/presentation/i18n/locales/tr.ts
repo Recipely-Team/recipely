@@ -672,7 +672,6 @@ export const tr: TranslationsType = {
     recipeBy: 'Tarif sahibi',
     yourRecipe: 'Senin tarifin',
     youPill: 'Sen',
-    recipeCount: '{count} tarif',
     aiPromoSubtitle: 'Ne canın istiyorsa anlat — gerisini bana bırak',
     aiStart: 'Başla',
     viewRecipe: 'Tarifi gör',
@@ -681,7 +680,6 @@ export const tr: TranslationsType = {
     webAllRecipes: 'Tüm tarifler',
     webSearchResults: 'Arama sonuçları',
     webCuisineRecipes: '{cuisine} tarifleri',
-    webRecipesCount: '{n} tarif',
     difficultyAll: 'Tümü',
     difficultyEasy: 'Kolay',
     difficultyMedium: 'Orta',
@@ -1802,7 +1800,6 @@ export const tr: TranslationsType = {
   },
   creators: {
     title: 'Şefler',
-    recipeCount: '{n} tarif',
     itemLabel: '{name}, {platform} {handle}',
     platformInstagram: 'Instagram',
     platformTiktok: 'TikTok',

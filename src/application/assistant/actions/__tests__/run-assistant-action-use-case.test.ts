@@ -47,6 +47,15 @@ describe('RunAssistantActionUseCase edge answers', () => {
     expect(!ran.ok && ran.failure.message).toBe(DiagnosticMessage.assistant.actionFailed(''));
   });
 
+  it('does not say "Published the recipe" while the sheet is still asking', async () => {
+    const registry = new AssistantActionRegistry();
+    registry.register(AssistantAction.PublishDraft, async () => ({ ok: true, awaiting: true, title: 'Menemen' }));
+
+    const ran = await new RunAssistantActionUseCase(registry).execute({ name: AssistantAction.PublishDraft });
+
+    expect(ran).toEqual({ ok: true, value: null });
+  });
+
   it('writes no line for an action the transcript has no name for', async () => {
     const registry = new AssistantActionRegistry();
     registry.run = async () => ({ ok: true });

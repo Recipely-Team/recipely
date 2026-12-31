@@ -669,7 +669,6 @@ export const de = {
     recipeBy: 'Rezept von',
     yourRecipe: 'Dein Rezept',
     youPill: 'Du',
-    recipeCount: '{count} Rezepte',
     aiPromoSubtitle: 'Beschreibe, was du möchtest — ich kümmere mich um den Rest',
     aiStart: 'Starten',
     viewRecipe: 'Rezept ansehen',
@@ -678,7 +677,6 @@ export const de = {
     webAllRecipes: 'Alle Rezepte',
     webSearchResults: 'Suchergebnisse',
     webCuisineRecipes: '{cuisine}-Rezepte',
-    webRecipesCount: '{n} Rezepte',
     difficultyAll: 'Alle',
     difficultyEasy: 'Einfach',
     difficultyMedium: 'Mittel',
@@ -1798,7 +1796,6 @@ export const de = {
   },
   creators: {
     title: 'Köche',
-    recipeCount: '{n} Rezepte',
     itemLabel: '{name}, {platform} {handle}',
     platformInstagram: 'Instagram',
     platformTiktok: 'TikTok',

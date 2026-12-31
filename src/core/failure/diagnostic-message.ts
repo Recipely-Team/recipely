@@ -54,6 +54,8 @@ export const DiagnosticMessage = {
     /** No response at all: the transport's own code (ERR_NETWORK, ECONNABORTED…) and message. */
     noResponse: (code: string | undefined, message: string): string => `${code ?? 'no-code'}: ${message || 'Network unreachable'}`,
     unexpected: 'Unexpected error',
+    /** The server answered, but not with what a mapper can read. */
+    unreadableAnswer: (reason: string): string => `Unreadable answer: ${reason}`,
     badEnvelope: (reason: string): string => `Bad envelope: ${reason}`,
     uploadFailed: (status: number): string => `Network error (status ${status})`,
   },

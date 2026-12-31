@@ -73,3 +73,7 @@ jest.mock('react-native-mmkv', () => {
   const { createMockMMKV } = require('react-native-mmkv/lib/createMMKV/createMockMMKV');
   return { createMMKV: (config) => createMockMMKV(config) };
 });
+
+// Every element a suite renders is one Android would draw (docs/regressions.md, 2026-12-31).
+jest.mock('react/jsx-runtime', () => require('./refuse-what-android-refuses')(jest.requireActual('react/jsx-runtime')));
+jest.mock('react/jsx-dev-runtime', () => require('./refuse-what-android-refuses')(jest.requireActual('react/jsx-dev-runtime')));

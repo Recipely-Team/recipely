@@ -232,7 +232,7 @@ describe('useAssistantDiaryActions', () => {
 
     expect(water.title).toBeUndefined();
     expect(goals.title).toBeUndefined();
-    expect(actionDetail('1', { ...water })).toBe('1');
+    expect(actionDetail('addWater', '1', { ...water })).toBe('1');
   });
 
   it('setGoals merges, validates through NutritionGoals and saves', async () => {
