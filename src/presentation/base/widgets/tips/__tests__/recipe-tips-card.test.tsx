@@ -14,7 +14,7 @@ jest.mock('@expo/vector-icons/Ionicons', () => {
 const hostsWhere = (tips: readonly string[], match: (props: Record<string, unknown>) => boolean) =>
   renderComponent(<RecipeTipsCard tips={tips} />).root.findAllByType(View).filter((n) => match(n.props));
 
-const rowsOf = (tips: readonly string[]) => hostsWhere(tips, (p) => p['accessibilityRole'] === 'listitem');
+const rowsOf = (tips: readonly string[]) => hostsWhere(tips, (p) => p['role'] === 'listitem');
 
 describe('visibleRecipeTips', () => {
   it('drops blank lines before capping', () => {
@@ -44,6 +44,11 @@ describe('RecipeTipsCard', () => {
 
     expect(hostsWhere(['One', 'Two'], (p) => p['accessibilityRole'] === 'list')).toHaveLength(1);
     expect(textContent(root)).toEqual(expect.arrayContaining(['One', 'Two']));
+  });
+
+  // Android has no `listitem` accessibilityRole: it threw while drawing the card and took the whole app screen down.
+  it('does not blank the Android app after an AI recipe with tips', () => {
+    expect(hostsWhere(['One', 'Two'], (p) => p['accessibilityRole'] === 'listitem')).toHaveLength(0);
   });
 
   it('hides each bulb from screen readers', () => {

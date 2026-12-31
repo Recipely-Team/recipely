@@ -104,6 +104,8 @@
  *      `FlatList` (use `HorizontalList`) and no raw back, forward or send arrow under `presentation/`: Arabic reads from the right,
  *      and those stay put while the rest of the screen mirrors. `start` / `end`
  *      and `DirectionalIcon` follow the language; `// physical: <why>` opts out.
+ *   BK. Every `accessibilityRole` is one Android knows: an unknown one throws while
+ *      the view is drawn and blanks the whole app, and TypeScript accepts any string.
  *   T. Ads only on screens carrying publisher content, and the ad loader only
  *      in the widget that mounts a unit — never in a page and never in the web
  *      shell, which wraps every route. AdSense flagged both (CLAUDE.md §23e).
@@ -1282,6 +1284,29 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
     });
     if (!SIDEWAYS_OWNERS.has(file) && SIDEWAYS_LIST.test(src)) errors.push(`${file}: a horizontal FlatList stops paging in Arabic — use HorizontalList (rule BJ)`);
     if (RAW_ARROW.test(src)) errors.push(`${file}: a back/forward arrow drawn with Ionicons does not mirror in Arabic — use DirectionalIcon (rule BJ)`);
+  }
+}
+
+// --- BK: every accessibilityRole is one Android knows ------------------------
+// `accessibilityRole="listitem"` type-checks (React Native's type ends in `| string`), is
+// ignored on iOS and correct on the web; Android throws while drawing the view and tears
+// the whole screen down (docs/regressions.md). The list is read from the installed React Native.
+{
+  const DELEGATE = path.join(ROOT, 'node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/ReactAccessibilityDelegate.kt');
+  const kotlin = fs.existsSync(DELEGATE) ? fs.readFileSync(DELEGATE, 'utf8') : '';
+  const body = kotlin.match(/enum class AccessibilityRole \{([^;]*);/)?.[1] ?? '';
+  const known = new Set((body.match(/[A-Z_]+/g) ?? []).map((name) => name.toLowerCase()));
+  if (!known.has('button')) errors.push('cannot read AccessibilityRole from the installed React Native — point rule BK at its new file (rule BK)');
+  const USE = /\baccessibilityRole(?:=|:\s*)(?:"([^"]*)"|'([^']*)'|\{([^}]*)\})/g;
+  for (const file of known.has('button') ? files : []) {
+    if (isTest(file) || !file.startsWith('presentation/') || !/\.tsx?$/.test(file)) continue;
+    const src = fs.readFileSync(path.join(SRC, file), 'utf8');
+    for (const [, double, single, expression] of src.matchAll(USE)) {
+      const roles = expression === undefined ? [double ?? single] : [...expression.matchAll(/'([^']*)'/g)].map((m) => m[1]);
+      for (const role of roles.filter((name) => !known.has(name))) {
+        errors.push(`${file}: accessibilityRole '${role}' does not exist on Android and blanks the whole app there — use the \`role\` prop or a known role (rule BK)`);
+      }
+    }
   }
 }
 
