@@ -573,6 +573,7 @@ export const en = {
     photoAddFailed: 'That photo couldn\'t be added.',
     photoRemoveFailed: 'That photo couldn\'t be removed.',
     photoPermissionDenied: 'Recipely needs permission to use your camera or photos.',
+    photoPickInterrupted: 'Your phone closed Recipely while you were adding a photo. You can pick it again here.',
     removePhoto: 'Remove photo',
     removePhotoConfirm: 'Remove this photo from the recipe?',
     // Provenance. `originAiA11y` and `originAiDetailLabel` hold the same English

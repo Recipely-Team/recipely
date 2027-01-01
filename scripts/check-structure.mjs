@@ -108,6 +108,8 @@
  *      the view is drawn and blanks the whole app, and TypeScript accepts any string.
  *   BL. Repositories are registered through `registerRepository`, which turns a mapper's
  *      exception into a `Failure`: thrown, it leaves the screen loading for good.
+ *   BM. The camera and the gallery are opened through `launchPhotoPicker` only: Android can
+ *      close the app behind them, and a direct call loses the photo without a word.
  *   T. Ads only on screens carrying publisher content, and the ad loader only
  *      in the widget that mounts a unit — never in a page and never in the web
  *      shell, which wraps every route. AdSense flagged both (CLAUDE.md §23e).
@@ -1318,6 +1320,17 @@ if (nearSizeLimit.length > 0 && process.env.CI !== 'true') {
   const src = fs.readFileSync(path.join(SRC, REGISTRAR), 'utf8');
   for (const [, name] of src.matchAll(/container\.register\(\s*TOKENS\.\w+,\s*\(\) =>\s*new (\w+Repository)\(/g)) {
     errors.push(`${REGISTRAR}: ${name} is registered bare — use registerRepository, so a malformed answer becomes a Failure (rule BL)`);
+  }
+}
+
+// --- BM: a photo pick survives Android closing the app ------------------------
+{
+  const OPENER = 'presentation/base/photo-pick/launch-photo-picker.ts';
+  for (const file of files) {
+    if (file === OPENER || file.includes('__tests__')) continue;
+    if (/\b(launchCameraAsync|launchImageLibraryAsync)\b/.test(fs.readFileSync(path.join(SRC, file), 'utf8'))) {
+      errors.push(`${file}: opens the camera or gallery directly — use launchPhotoPicker and useRecoveredPhotos, or the photo is lost when Android closes the app (rule BM)`);
+    }
   }
 }
 

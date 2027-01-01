@@ -1,7 +1,6 @@
 import { useCallback, useReducer, useRef } from 'react';
 import { useLatestRef } from '@presentation/base/hooks/lifecycle/use-latest-ref';
 import { Numbers } from '@shared-kernel/core';
-import { FridgeLimits } from '@domain/fridge/fridge-limits';
 import { toPhotoNote } from '@domain/common/photo-note';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { useLocale, useTranslations } from '@presentation/i18n';
@@ -9,6 +8,10 @@ import { toastStore } from '@presentation/base/feedback/toast-store';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
 import type { PickSource } from '@presentation/base/utils/pick-source';
+import { useRecoveredPhotos } from '@presentation/base/hooks/photo-pick/use-recovered-photos';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import { shrinkToFridgePhotos } from '@presentation/app/fridge/model/photos/shrink-to-fridge-photos';
+import { toFridgePhotos } from '@presentation/app/fridge/model/photos/to-fridge-photos';
 import { useFridgePhotoPick } from '@presentation/app/fridge/hooks/use-fridge-photo-pick';
 import { fridgeFlowReducer } from '@presentation/app/fridge/model/flow/fridge-flow-reducer';
 import { initialFridgeFlow } from '@presentation/app/fridge/model/flow/initial-fridge-flow';
@@ -49,11 +52,18 @@ export const useFridgeFlow = () => {
 
   const addPhotos = useCallback(
     async (source: PickSource): Promise<void> => {
-      const photos = await pick(source, FridgeLimits.photosMax - latest.current.photos.length);
+      const photos = await pick(source, latest.current);
       if (photos.length > Numbers.zero) dispatch({ type: 'photosAdded', photos });
     },
     [pick, latest],
   );
+
+  useRecoveredPhotos(PhotoPickPurpose.Fridge, null, ({ note, photos }) => {
+    dispatch({ type: 'noteChanged', note: note.text });
+    void shrinkToFridgePhotos(photos).then((shrunk) =>
+      dispatch({ type: 'photosAdded', photos: [...toFridgePhotos(note.keptUris), ...shrunk] }),
+    );
+  });
 
   const findIngredients = useCallback(async (): Promise<void> => {
     const { photos, note } = latest.current;

@@ -1,11 +1,13 @@
 import { useCallback, useRef } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import type { MediaItem } from '@domain/recipes/media/media-item';
-import { MediaType } from '@domain/recipes/media/media-type';
 import { Numbers } from '@shared-kernel/core';
 import { askPickSource } from '@presentation/base/utils/ask-pick-source';
 import { PickSource } from '@presentation/base/utils/pick-source';
-import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';
+import { launchPhotoPicker } from '@presentation/base/photo-pick/launch-photo-picker';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import { shrinkToMedia } from '@presentation/app/create-recipe/model/photos/shrink-to-media';
+import type { EditorPickTarget } from '@presentation/app/create-recipe/model/photos/editor-pick-target';
 import { useTranslations } from '@presentation/i18n';
 import { photoPickLimits } from '@presentation/app/create-recipe/model/photos/photo-pick-limits';
 import { PhotoPickFeedback } from '@presentation/base/feedback/photo-pick-feedback';
@@ -24,6 +26,7 @@ const CAMERA_OPTIONS: ImagePicker.ImagePickerOptions = { mediaTypes: 'images' };
 /** Asks camera or library, then shrinks and hands over the photos; a throw is reported as a failed pick. */
 const pickPhotos = async (
   title: string,
+  onBeforePick: () => EditorPickTarget,
   onAdd: (items: MediaItem[]) => void,
   onSkip: ((skipped: number) => void) | undefined,
 ): Promise<void> => {
@@ -40,19 +43,15 @@ const pickPhotos = async (
       return;
     }
 
-    const result = isCamera
-      ? await ImagePicker.launchCameraAsync(CAMERA_OPTIONS)
-      : await ImagePicker.launchImageLibraryAsync(LIBRARY_OPTIONS);
+    const result = await launchPhotoPicker(source, isCamera ? CAMERA_OPTIONS : LIBRARY_OPTIONS, {
+      purpose: PhotoPickPurpose.RecipeEditor,
+      ...onBeforePick(),
+    });
     if (result.canceled) return;
 
     const accepted = result.assets.filter(withinLimit);
     onSkip?.(result.assets.length - accepted.length);
-    const shrunk = await Promise.all(
-      accepted.map((a) => shrinkForUpload({ uri: a.uri, width: a.width, height: a.height })),
-    );
-    if (shrunk.length > Numbers.zero) {
-      onAdd(shrunk.map((url) => ({ type: MediaType.Image, url })));
-    }
+    if (accepted.length > Numbers.zero) onAdd(await shrinkToMedia(accepted));
   } catch {
     PhotoPickFeedback.failed();
   }
@@ -73,6 +72,8 @@ const pickPhotos = async (
  *   it never asks again, so the way back is the Settings app.
  * - **A picker or re-encode that throws is said out loud**, not left as an
  *   unhandled rejection behind a button that did nothing.
+ * - **`onBeforePick` saves the draft and says how to reopen it**, in case
+ *   Android closes the app while the camera is open.
  * - **One flight at a time.** A second tap while the sheet or the re-encode is
  *   in flight is ignored rather than stacking a second picker.
  * - **A file over the size cap is skipped, not refused wholesale.** The rest of
@@ -80,6 +81,7 @@ const pickPhotos = async (
  *   say so; every completed pick reports, so a clean one clears the message.
  */
 export const useMediaPick = (
+  onBeforePick: () => EditorPickTarget,
   onAdd: (items: MediaItem[]) => void,
   onSkip?: (skipped: number) => void,
 ): (() => Promise<void>) => {
@@ -89,8 +91,8 @@ export const useMediaPick = (
   return useCallback(async (): Promise<void> => {
     if (busy.current) return;
     busy.current = true;
-    await pickPhotos(t.mediaPicker.add, onAdd, onSkip).finally(() => {
+    await pickPhotos(t.mediaPicker.add, onBeforePick, onAdd, onSkip).finally(() => {
       busy.current = false;
     });
-  }, [onAdd, onSkip, t]);
+  }, [onBeforePick, onAdd, onSkip, t]);
 };

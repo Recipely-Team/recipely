@@ -567,6 +567,7 @@ export const ar = {
     photoAddFailed: 'تعذّرت إضافة الصورة.',
     photoRemoveFailed: 'تعذّرت إزالة الصورة.',
     photoPermissionDenied: 'يحتاج Recipely إذنًا لاستخدام الكاميرا أو الصور.',
+    photoPickInterrupted: 'أغلق هاتفك Recipely أثناء إضافة صورة. يمكنك اختيارها من جديد هنا.',
     removePhoto: 'إزالة الصورة',
     removePhotoConfirm: 'هل تريد إزالة هذه الصورة من وصفتك؟',
     originAiA11y: 'وصفة كتبها الذكاء الاصطناعي',

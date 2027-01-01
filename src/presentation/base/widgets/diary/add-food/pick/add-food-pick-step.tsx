@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { LoggableFood } from '@domain/diary/entry/loggable-food';
+import type { RecoveredPhotos } from '@presentation/base/photo-pick/recovered-photos';
+import type { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import type { MealSlotType } from '@domain/diary/meal-slot';
 import type { FoodProduct } from '@domain/diary/foods/product/food-product';
 import type { RecentFoodType } from '@domain/diary/foods/search/recent-food';
@@ -25,6 +27,9 @@ export interface AddFoodPickStepProps {
   initialQuery: string;
   /** A description the meal panel opens on and reads at once (the assistant's `logMeal`); null otherwise. */
   initialMealText: string | null;
+  /** A meal photo that came back after Android closed the app; the meal panel reads it at once. */
+  initialMealPhoto: RecoveredPhotos | null;
+  date: CalendarDate;
   meal: MealSlotType;
   isSubmitting: boolean;
   onChoose: (food: LoggableFood) => void;
@@ -51,14 +56,14 @@ export interface AddFoodPickStepProps {
  */
 export const AddFoodPickStep = (props: AddFoodPickStepProps): React.JSX.Element => {
   const t = useTranslations();
-  const { initialQuery, initialMealText, meal, isSubmitting } = props;
+  const { initialQuery, initialMealText, initialMealPhoto, meal, isSubmitting } = props;
   const strings = t.diary;
   const [query, setQuery] = useState(initialQuery);
   const [seenQuery, setSeenQuery] = useState(initialQuery);
-  const [tab, setTab] = useState<PickTabType>(initialMealText === null ? PickTab.Recipes : PickTab.Meal);
+  const [tab, setTab] = useState<PickTabType>(initialMealText === null && initialMealPhoto === null ? PickTab.Recipes : PickTab.Meal);
   const [seenMealText, setSeenMealText] = useState(initialMealText);
   const [quickName, setQuickName] = useState(Chars.empty);
-  const mealLog = useMealLog({ initialText: initialMealText, onLog: props.onLogMeal });
+  const mealLog = useMealLog({ date: props.date.value, meal, initialText: initialMealText, initialPhoto: initialMealPhoto, onLog: props.onLogMeal });
   if (initialQuery !== seenQuery) {
     setSeenQuery(initialQuery);
     setQuery(initialQuery);

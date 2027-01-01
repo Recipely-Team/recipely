@@ -30,6 +30,7 @@ import { useDocumentLanguage } from '@presentation/base/widgets/direction/use-do
 import { WebHeader } from '@presentation/base/widgets/web-header/web-header';
 import { RootTabBar } from '@presentation/base/widgets/navigation/root-tab-bar';
 import { AlarmScreen } from '@presentation/navigation/alarm-screen';
+import { useLostPhotoRecovery } from '@presentation/navigation/photo-pick/use-lost-photo-recovery';
 import { useAuthGuard } from '@presentation/navigation/use-auth-guard';
 import { navigationTheme } from '@presentation/navigation/navigation-theme';
 import { useWindowBackground } from '@presentation/navigation/use-window-background';
@@ -106,7 +107,7 @@ const TAB_SCREEN_OPTIONS = { headerShown: false, animation: 'none' } as const;
 
 /**
  * The app-wide effects that listen to navigation: the auth guard, share
- * imports, notification taps, the window background.
+ * imports, notification taps, a photo pick Android interrupted, the window background.
  *
  * @remarks
  * - **A sibling that renders nothing, on purpose.** `useAuthGuard` reads
@@ -121,6 +122,7 @@ const RootEffects = (): null => {
   useAuthGuard();
   useInstagramShareImport();
   usePushNotificationTap();
+  useLostPhotoRecovery();
   usePortraitByDefault();
   useWindowBackground(colors.background);
   useDocumentLanguage();

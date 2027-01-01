@@ -569,6 +569,7 @@ export const ko: TranslationsType = {
     photoAddFailed: '사진을 추가하지 못했어요.',
     photoRemoveFailed: '사진을 삭제하지 못했어요.',
     photoPermissionDenied: 'Recipely에 카메라 또는 사진 접근 권한이 필요해요.',
+    photoPickInterrupted: '사진을 추가하는 동안 휴대전화가 Recipely를 종료했습니다. 여기에서 다시 선택할 수 있습니다.',
     removePhoto: '사진 삭제',
     removePhotoConfirm: '이 사진을 레시피에서 삭제할까요?',
     originAiA11y: 'AI가 작성한 레시피',

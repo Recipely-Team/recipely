@@ -567,6 +567,7 @@ export const pt = {
     photoAddFailed: 'Não foi possível adicionar a foto.',
     photoRemoveFailed: 'Não foi possível remover a foto.',
     photoPermissionDenied: 'O Recipely precisa de permissão para usar a câmara ou as fotos.',
+    photoPickInterrupted: 'Seu telefone fechou o Recipely enquanto você adicionava uma foto. Você pode escolhê-la de novo aqui.',
     removePhoto: 'Remover foto',
     removePhotoConfirm: 'Remover esta foto da tua receita?',
     originAiA11y: 'Receita escrita por IA',

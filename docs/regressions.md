@@ -3451,3 +3451,18 @@ marker was also set when Android started the process in the background for a pus
 *Guard:* `install-crash-handlers.test.ts` (an emulator sends nothing; a background start is not watched), `is-emulator.test.ts`
 (a real phone is never taken for one) and `crash-sentinel.test.ts` (the marker names the version that died). **A test run must not
 write to the list that says how users are doing.**
+
+## A photo lost because Android closed the app behind the camera (2027-01-01)
+
+*Symptom:* on a phone short of memory, taking or choosing a photo brought the user back to the first page. The photo, the pages
+photographed before it and the typed note were gone, without a message. All seven places that take a photo did it.
+
+*Cause:* the camera and gallery are other apps, and Android may close ours to make room. The pick's answer was only ever
+awaited in memory. Expo's `getPendingResultAsync` is no cure by itself: it restores its record of the open picker after the
+answer has already come, so when the whole process was closed it returns nothing (seen on an emulator with `am kill`).
+
+*Guard:* `launchPhotoPicker` writes down what the photo is for before it opens anything; after a restart `useLostPhotoRecovery`
+reads the camera's file from disk, reopens that screen and hands the photo over. Gallery picks that Android lost reopen the
+screen with everything else on it, and say so. Tests: `photo-lost-while-app-closed.test.ts`, `use-lost-photo-recovery.test.tsx`
+and one per screen ("… before Android closed the app"). `check:structure` rule BM refuses a direct call to the camera or
+gallery. **What a user is in the middle of must not live only in memory while another app is in front.**

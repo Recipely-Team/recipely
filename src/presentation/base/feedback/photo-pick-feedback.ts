@@ -1,4 +1,5 @@
 import { Linking } from 'react-native';
+import { ACTION_TOAST_DURATION_MS } from '@presentation/base/feedback/toast-model';
 import { showDangerToast } from '@presentation/base/feedback/show-toast';
 import { toastStore } from '@presentation/base/feedback/toast-store';
 import { SeverityType } from '@presentation/base/theme/colors/surfaces/severity-type';
@@ -17,6 +18,14 @@ export const PhotoPickFeedback = {
       message: t().recipes.photoPermissionDenied,
       actionLabel: t().common.openSettings,
       onAction: () => void Linking.openSettings().catch(() => undefined),
+    });
+  },
+  /** Android closed the app during the pick and the photo did not survive. Stays longer: the start screen covers its first seconds. */
+  interrupted: (): void => {
+    toastStore.getState().show({
+      severity: SeverityType.Warning,
+      message: t().recipes.photoPickInterrupted,
+      durationMs: ACTION_TOAST_DURATION_MS,
     });
   },
   /** The pick or its shrink failed for any other reason. */

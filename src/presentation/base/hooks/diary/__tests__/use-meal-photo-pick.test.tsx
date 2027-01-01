@@ -13,6 +13,7 @@ import { MealParseInputKind } from '@domain/diary/meal/meal-parse-input-kind';
 import { askPickSource } from '@presentation/base/utils/ask-pick-source';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { renderComponent } from '@presentation/base/test-support/render-component';
+import { MealSlot } from '@domain/diary/meal-slot';
 import { useMealPhotoPick } from '@presentation/base/hooks/diary/use-meal-photo-pick';
 
 /**
@@ -24,15 +25,15 @@ const picker = jest.mocked(ImagePicker);
 const ask = jest.mocked(askPickSource);
 const ASSET = { uri: 'file:///raw.jpg', width: 4000, height: 3000 };
 
-const pickWith = (locale = 'tr', note: string | null = null) => {
+const pickWith = (locale = 'tr', text = '') => {
   const box: { pick: ReturnType<typeof useMealPhotoPick> | null } = { pick: null };
   const Probe = (): null => {
-    box.pick = useMealPhotoPick(locale);
+    box.pick = useMealPhotoPick(locale, { date: '2027-01-01', slot: MealSlot.Lunch });
     return null;
   };
   renderComponent(<Probe />);
   if (box.pick === null) throw new Error('hook did not render');
-  return box.pick(note);
+  return box.pick(text);
 };
 
 describe('useMealPhotoPick', () => {

@@ -17,6 +17,8 @@ import type { ApplicationStores } from '@application/di/application-stores';
 import { showWarningToast } from '@presentation/base/feedback/show-toast';
 import { failureContent } from '@presentation/base/errors/failure-lookups';
 import { PickSource } from '@presentation/base/utils/pick-source';
+import { bringPhotoBack } from '@presentation/base/photo-pick/__fixtures__/bring-photo-back';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { t } from '@presentation/i18n';
 import { CookedPhotoDraftStatus } from '@presentation/app/recipes/[recipeId]/model/cooked-photos/cooked-photo-draft-status';
@@ -33,6 +35,20 @@ const mount = (add: jest.Mock = jest.fn(async () => null)) => {
 };
 
 const pickPhoto = (hook: ReturnType<typeof mount>['hook']) => act(async () => hook.current.pick());
+
+describe('a cooked photo taken before Android closed the app', () => {
+  it('waits on its own recipe, ready to share, and is not sent by itself', () => {
+    bringPhotoBack({ purpose: PhotoPickPurpose.CookedPhoto, subjectId: 'soup' });
+    const { hook, add } = mount();
+    expect(hook.current.draft).toMatchObject({ status: CookedPhotoDraftStatus.Ready, photo: { uri: 'file:///back.jpg' } });
+    expect(add).not.toHaveBeenCalled();
+  });
+
+  it('never shows on another recipe', () => {
+    bringPhotoBack({ purpose: PhotoPickPurpose.CookedPhoto, subjectId: 'salad' });
+    expect(mount().hook.current.draft).toBeNull();
+  });
+});
 
 describe('useCookedPhotoDraft', () => {
   beforeEach(() => {

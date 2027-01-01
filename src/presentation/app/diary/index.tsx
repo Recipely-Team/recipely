@@ -54,7 +54,7 @@ export const DiaryScreen = (): React.JSX.Element => {
   const { hasTopNavigation, isExpanded, width } = useLayout();
   const vm = useDiaryDay();
   const dayLook = useWeekLooks(vm.selected);
-  const sheets = useDiarySheets(vm.selected);
+  const sheets = useDiarySheets(vm.selected, vm.select);
   const isFirstDay = useFirstDay(vm.view.status === StoreStatus.Loaded ? vm.view.day : null);
   const scrollable = useAssistantScrollable();
   useAssistantDiaryActions({ view: vm.view, selected: vm.selected, today: vm.today, select: vm.select, sheets });

@@ -10,6 +10,8 @@ import { PickSource } from '@presentation/base/utils/pick-source';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
 
 /** The phone takes a recipe PDF from the device's files, the third row the design draws. */
+const NOTHING_YET = { pageUris: [], note: '' };
+
 describe('picking a PDF on the phone', () => {
   const pick = async (): Promise<ImportFile[]> => {
     let run!: ReturnType<typeof usePickImportFiles>;
@@ -20,7 +22,7 @@ describe('picking a PDF on the phone', () => {
     renderComponent(<Probe />);
     let out: ImportFile[] = [];
     await act(async () => {
-      out = await run(PickSource.File);
+      out = await run(PickSource.File, NOTHING_YET);
     });
     return out;
   };

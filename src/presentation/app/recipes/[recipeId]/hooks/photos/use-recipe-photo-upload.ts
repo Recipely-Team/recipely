@@ -2,6 +2,11 @@ import { useCallback, useState } from 'react';
 import { useStore } from 'zustand';
 import * as ImagePicker from 'expo-image-picker';
 import { failureKeyMessage } from '@presentation/base/errors/failure-lookups';
+import { RoutePaths } from '@presentation/base/constants';
+import { useRecoveredPhotos } from '@presentation/base/hooks/photo-pick/use-recovered-photos';
+import { launchPhotoPicker } from '@presentation/base/photo-pick/launch-photo-picker';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import type { PickedPhoto } from '@presentation/base/photo-pick/picked-photo';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { askPickSource } from '@presentation/base/utils/ask-pick-source';
 import type { RecipePhotoUpload } from '@presentation/app/recipes/[recipeId]/model/recipe-photo-upload';
@@ -51,6 +56,21 @@ export const useRecipePhotoUpload = (recipeId: string): RecipePhotoUpload => {
   const isBusy = useStore(recipeDetailStore, (s) => s.isPhotoBusy);
   const [error, setError] = useState<string | null>(null);
 
+  const upload = useCallback(
+    async (photo: PickedPhoto | undefined): Promise<void> => {
+      if (photo === undefined) return;
+      const { fileName, mimeType } = uploadFileMeta(photo.uri, RECIPE_FILE_PREFIX, String(Date.now()));
+      const failure = await addPhoto(recipeId, photo.uri, fileName, mimeType);
+      if (failure !== null) {
+        setError(failureKeyMessage(t, failure) ?? t.recipes.photoAddFailed);
+        return;
+      }
+      showSuccessToast(t.recipes.photoAdded);
+    },
+    [addPhoto, recipeId, t],
+  );
+  useRecoveredPhotos(PhotoPickPurpose.RecipePhoto, recipeId, ({ photos }) => void upload(photos[Numbers.zero]));
+
   const launch = useCallback(
     async (source: PickSource): Promise<void> => {
       const permission =
@@ -62,22 +82,14 @@ export const useRecipePhotoUpload = (recipeId: string): RecipePhotoUpload => {
         return;
       }
 
-      const result =
-        source === PickSource.Camera
-          ? await ImagePicker.launchCameraAsync(PICKER_OPTIONS)
-          : await ImagePicker.launchImageLibraryAsync(PICKER_OPTIONS);
-      const asset = result.canceled ? undefined : result.assets[Numbers.zero];
-      if (asset === undefined) return;
-
-      const { fileName, mimeType } = uploadFileMeta(asset.uri, RECIPE_FILE_PREFIX, String(Date.now()));
-      const failure = await addPhoto(recipeId, asset.uri, fileName, mimeType);
-      if (failure !== null) {
-        setError(failureKeyMessage(t, failure) ?? t.recipes.photoAddFailed);
-        return;
-      }
-      showSuccessToast(t.recipes.photoAdded);
+      const result = await launchPhotoPicker(source, PICKER_OPTIONS, {
+        purpose: PhotoPickPurpose.RecipePhoto,
+        route: RoutePaths.recipeDetail(recipeId),
+        subjectId: recipeId,
+      });
+      if (!result.canceled) await upload(result.assets[Numbers.zero]);
     },
-    [addPhoto, recipeId, t],
+    [recipeId, t, upload],
   );
 
   const pickAndAdd = useCallback(async (): Promise<void> => {

@@ -569,6 +569,7 @@ export const hi: TranslationsType = {
     photoAddFailed: 'फ़ोटो नहीं जोड़ी जा सकी।',
     photoRemoveFailed: 'फ़ोटो नहीं हटाई जा सकी।',
     photoPermissionDenied: 'Recipely को कैमरा या फ़ोटो के लिए अनुमति चाहिए।',
+    photoPickInterrupted: 'फ़ोटो जोड़ते समय आपके फ़ोन ने Recipely बंद कर दिया। आप यहाँ उसे फिर से चुन सकते हैं।',
     removePhoto: 'फ़ोटो हटाएँ',
     removePhotoConfirm: 'क्या यह फ़ोटो आपकी रेसिपी से हटा दें?',
     originAiA11y: 'AI द्वारा लिखी गई रेसिपी',

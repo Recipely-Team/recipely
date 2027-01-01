@@ -18,6 +18,7 @@ import { FoodSearchField } from '@presentation/base/widgets/diary/add-food/pick/
 import { ADD_FOOD_SEARCH_DEBOUNCE_MS } from '@presentation/base/widgets/diary/add-food/list/search-debounce';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { renderComponent } from '@presentation/base/test-support/render-component';
+import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { AddFoodPickStep } from '@presentation/base/widgets/diary/add-food/pick/add-food-pick-step';
 import { t } from '@presentation/i18n';
 import { upperCase } from '@presentation/i18n/upper-case';
@@ -48,6 +49,8 @@ const setup = async (initialQuery = 'tomato') => {
     <AddFoodPickStep
       initialQuery={initialQuery}
       initialMealText={null}
+      initialMealPhoto={null}
+      date={CalendarDate.of(2027, 1, 1)}
       meal={MealSlot.Lunch}
       isSubmitting={false}
       onChoose={onChoose}

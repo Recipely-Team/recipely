@@ -72,6 +72,8 @@ export const AddFoodSheet = ({ request, onClose, onOpenDiary }: AddFoodSheetProp
       <AddFoodPickStep
         initialQuery={request?.kind === AddFoodRequestKind.Pick ? (request.query ?? Chars.empty) : Chars.empty}
         initialMealText={request?.kind === AddFoodRequestKind.Pick ? (request.mealText ?? null) : null}
+        initialMealPhoto={request?.kind === AddFoodRequestKind.Pick ? (request.mealPhoto ?? null) : null}
+        date={flow.date}
         meal={flow.meal}
         isSubmitting={flow.isSubmitting}
         onChoose={flow.choose}

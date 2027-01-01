@@ -7,6 +7,9 @@ import { MealParseInputKind } from '@domain/diary/meal/meal-parse-input-kind';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { toPhotoNote } from '@domain/common/photo-note';
 import { useMealPhotoPick } from '@presentation/base/hooks/diary/use-meal-photo-pick';
+import { toMealPhotoInput } from '@presentation/base/utils/diary/to-meal-photo-input';
+import type { PickedPhoto } from '@presentation/base/photo-pick/picked-photo';
+import type { RecoveredPhotos } from '@presentation/base/photo-pick/recovered-photos';
 import { parseDecimalInput } from '@presentation/base/utils/diary/parse-decimal-input';
 import { MealLogPhase } from '@presentation/base/widgets/diary/add-food/meal/state/meal-log-phase';
 import type { MealLogState } from '@presentation/base/widgets/diary/add-food/meal/state/meal-log-state';
@@ -16,8 +19,13 @@ import { useLocale } from '@presentation/i18n';
 
 /** What the panel lends the hook. */
 interface MealLogOptions {
+  /** The day and meal the sheet logs to. */
+  date: string;
+  meal: MealSlotType;
   /** A description to parse at once (the assistant's `logMeal`); null waits for the user. */
   initialText: string | null;
+  /** A photo that came back after Android closed the app; read at once, like `initialText`. */
+  initialPhoto: RecoveredPhotos | null;
   /** Logs the chosen candidates in `meal`; resolves one flag per candidate, true when it was saved. */
   onLog: (candidates: readonly MealCandidate[], meal: MealSlotType) => Promise<readonly boolean[]>;
 }
@@ -43,15 +51,15 @@ const rowOf = (candidate: MealCandidate, index: number): MealReviewRow => ({
  * - **A partial save keeps the rows that failed**, so "Add" retries only them;
  *   a full save leaves the list as it was while the sheet closes.
  */
-export const useMealLog = ({ initialText, onLog }: MealLogOptions): MealLog => {
+export const useMealLog = ({ date, meal, initialText, initialPhoto, onLog }: MealLogOptions): MealLog => {
   const { parseMeal } = useStores();
   const locale = useLocale();
-  const pickPhotoInput = useMealPhotoPick(locale);
+  const pickPhotoInput = useMealPhotoPick(locale, { date, slot: meal });
   // A description handed in at mount is being parsed from the first render.
   const [state, setState] = useState<MealLogState>({
-    phase: initialText === null ? MealLogPhase.Compose : MealLogPhase.Parsing,
+    phase: initialText === null && initialPhoto?.photos[Numbers.zero] === undefined ? MealLogPhase.Compose : MealLogPhase.Parsing,
   });
-  const [text, setText] = useState(initialText ?? Chars.empty);
+  const [text, setText] = useState(initialText ?? initialPhoto?.note.text ?? Chars.empty);
   const [isPhotoDenied, setPhotoDenied] = useState(false);
   const latest = useRef(Numbers.zero);
 
@@ -95,6 +103,14 @@ export const useMealLog = ({ initialText, onLog }: MealLogOptions): MealLog => {
     if (initialText !== null) parseDescription(initialText);
   }, [initialText]);
 
+  const parseRecovered = useEffectEvent((photo: PickedPhoto) => {
+    void toMealPhotoInput(photo, locale, toPhotoNote(text)).then(request).then(land);
+  });
+  useEffect(() => {
+    const photo = initialPhoto?.photos[Numbers.zero];
+    if (photo !== undefined) parseRecovered(photo);
+  }, [initialPhoto]);
+
   const updateRows = (change: (row: MealReviewRow) => MealReviewRow) =>
     setState((s) => (s.phase === MealLogPhase.Review ? { ...s, rows: s.rows.map(change) } : s));
 
@@ -109,7 +125,7 @@ export const useMealLog = ({ initialText, onLog }: MealLogOptions): MealLog => {
     parseText: () => void parse({ kind: MealParseInputKind.Text, text, locale }),
     pickPhoto: () => {
       setPhotoDenied(false);
-      void pickPhotoInput(toPhotoNote(text)).then((picked) => {
+      void pickPhotoInput(text).then((picked) => {
         if (picked.photo !== null) void parse(picked.photo);
         else if (picked.denied) setPhotoDenied(true);
       });
@@ -131,9 +147,9 @@ export const useMealLog = ({ initialText, onLog }: MealLogOptions): MealLog => {
       }),
     selectedCount: chosen.length,
     selectedCalories: chosen.reduce((sum, row) => sum + row.candidate.nutrients().calories, Numbers.zero),
-    add: async (meal) => {
+    add: async (chosenMeal) => {
       if (chosen.length === Numbers.zero) return;
-      const saved = await onLog(chosen.map((row) => row.candidate), meal);
+      const saved = await onLog(chosen.map((row) => row.candidate), chosenMeal);
       if (saved.every(Boolean)) return;
       const savedKeys = new Set(chosen.filter((_, i) => saved[i] === true).map((row) => row.key));
       setState((s) => (s.phase === MealLogPhase.Review ? { ...s, rows: s.rows.filter((row) => !savedKeys.has(row.key)) } : s));

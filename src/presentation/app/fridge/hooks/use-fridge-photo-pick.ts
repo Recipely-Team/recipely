@@ -3,15 +3,22 @@ import * as ImagePicker from 'expo-image-picker';
 import { Numbers } from '@shared-kernel/core';
 import type { FridgePhoto } from '@domain/fridge/scan/fridge-photo';
 import { PickSource } from '@presentation/base/utils/pick-source';
-import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';
-import { uploadFileMeta } from '@presentation/base/utils/upload-file-meta';
+import { FridgeLimits } from '@domain/fridge/fridge-limits';
+import { RoutePaths } from '@presentation/base/constants';
+import { launchPhotoPicker } from '@presentation/base/photo-pick/launch-photo-picker';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import { shrinkToFridgePhotos } from '@presentation/app/fridge/model/photos/shrink-to-fridge-photos';
+import type { FridgeFlowState } from '@presentation/app/fridge/model/flow/fridge-flow-state';
 import { PhotoPickFeedback } from '@presentation/base/feedback/photo-pick-feedback';
 
-const FRIDGE_FILE_PREFIX = 'fridge';
 const CAMERA_OPTIONS: ImagePicker.ImagePickerOptions = { mediaTypes: 'images' };
 
+/** What the screen already holds: it sets the room left, and a restart must not lose it. */
+type HeldPhotos = Pick<FridgeFlowState, 'photos' | 'note'>;
+
 /** Camera or library, shrunk and named for upload; a throw is reported and picks nothing. */
-const pickFridgePhotos = async (source: PickSource, room: number): Promise<FridgePhoto[]> => {
+const pickFridgePhotos = async (source: PickSource, held: HeldPhotos): Promise<FridgePhoto[]> => {
+  const room = FridgeLimits.photosMax - held.photos.length;
   try {
     const isCamera = source === PickSource.Camera;
     const permission = isCamera ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -19,14 +26,17 @@ const pickFridgePhotos = async (source: PickSource, room: number): Promise<Fridg
       PhotoPickFeedback.permissionDenied();
       return [];
     }
-    const result = isCamera
-      ? await ImagePicker.launchCameraAsync(CAMERA_OPTIONS)
-      : await ImagePicker.launchImageLibraryAsync({ mediaTypes: 'images', allowsMultipleSelection: room > Numbers.one, orderedSelection: true, selectionLimit: room });
-    if (result.canceled) return [];
-    const stamp = String(Date.now());
-    const picked = result.assets.slice(Numbers.zero, room);
-    const uris = await Promise.all(picked.map((asset) => shrinkForUpload({ uri: asset.uri, width: asset.width, height: asset.height })));
-    return uris.map((uri, index) => ({ uri, ...uploadFileMeta(uri, FRIDGE_FILE_PREFIX, `${stamp}-${index}`) }));
+    const options = isCamera
+      ? CAMERA_OPTIONS
+      : { ...CAMERA_OPTIONS, allowsMultipleSelection: room > Numbers.one, orderedSelection: true, selectionLimit: room };
+    const result = await launchPhotoPicker(source, options, {
+      purpose: PhotoPickPurpose.Fridge,
+      route: RoutePaths.fridge,
+      subjectId: null,
+      keptUris: held.photos.map((photo) => photo.uri),
+      text: held.note,
+    });
+    return result.canceled ? [] : await shrinkToFridgePhotos(result.assets.slice(Numbers.zero, room));
   } catch {
     PhotoPickFeedback.failed();
     return [];
@@ -34,7 +44,7 @@ const pickFridgePhotos = async (source: PickSource, room: number): Promise<Fridg
 };
 
 /**
- * Camera or library → shrunk local photos for the fridge scan, at most `room`.
+ * Camera or library → shrunk local photos for the fridge scan, at most what still fits.
  *
  * @remarks
  * - **The diary's meal-photo path, for up to three**: the same picker,
@@ -46,12 +56,12 @@ const pickFridgePhotos = async (source: PickSource, room: number): Promise<Fridg
  *   "Find ingredients".
  * - **One picker at a time**: a second tap while one is open does nothing.
  */
-export const useFridgePhotoPick = (): ((source: PickSource, room: number) => Promise<FridgePhoto[]>) => {
+export const useFridgePhotoPick = (): ((source: PickSource, held: HeldPhotos) => Promise<FridgePhoto[]>) => {
   const busy = useRef(false);
-  return useCallback(async (source: PickSource, room: number): Promise<FridgePhoto[]> => {
-    if (busy.current || room <= Numbers.zero) return [];
+  return useCallback(async (source: PickSource, held: HeldPhotos): Promise<FridgePhoto[]> => {
+    if (busy.current || held.photos.length >= FridgeLimits.photosMax) return [];
     busy.current = true;
-    return pickFridgePhotos(source, room).finally(() => {
+    return pickFridgePhotos(source, held).finally(() => {
       busy.current = false;
     });
   }, []);

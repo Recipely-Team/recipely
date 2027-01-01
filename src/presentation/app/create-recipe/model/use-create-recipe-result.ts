@@ -4,6 +4,7 @@ import { type PhaseType } from '@presentation/app/create-recipe/model/phase-type
 import type { CreateRecipeFieldErrors } from '@presentation/app/create-recipe/model/validation/create-recipe-field-errors';
 import type { ChatMessage } from '@domain/drafts/chat-message';
 import type { RecipeDraft } from '@domain/drafts/recipe-draft';
+import type { EditorPickTarget } from '@presentation/app/create-recipe/model/photos/editor-pick-target';
 import type { MediaItem } from '@domain/recipes/media/media-item';
 import type { RefineProposal } from '@presentation/app/create-recipe/model/refine/refine-proposal';
 import type { ImportReview } from '@presentation/app/create-recipe/model/review/import-review';
@@ -100,6 +101,8 @@ export interface UseCreateRecipeResult {
   // Photos sheet.
   photosOpen: boolean;
   onClosePhotos: () => void;
+  /** Called just before the camera or gallery opens: saves the draft and says how to reopen it. */
+  onBeforePhotoPick: () => EditorPickTarget;
   onAddMedia: (items: MediaItem[]) => void;
   onRemoveMedia: (index: number) => void;
   onSetCover: (index: number) => void;

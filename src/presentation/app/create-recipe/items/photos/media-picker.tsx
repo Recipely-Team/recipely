@@ -6,6 +6,7 @@ import { lineHeightFor, lineHeights, fontSizes, spacing } from '@presentation/ba
 import { useTranslations } from '@presentation/i18n';
 import { Numbers } from '@shared-kernel/core';
 import type { MediaItem } from '@domain/recipes/media/media-item';
+import type { EditorPickTarget } from '@presentation/app/create-recipe/model/photos/editor-pick-target';
 import { useMediaPick } from '@presentation/app/create-recipe/hooks/use-media-pick';
 import { photoGridLayout } from '@presentation/app/create-recipe/model/photos/photo-grid-layout';
 import { PhotoGridTile } from '@presentation/app/create-recipe/items/photos/photo-grid-tile';
@@ -14,6 +15,8 @@ import { PhotoDropZone } from '@presentation/app/create-recipe/items/photos/phot
 
 export interface MediaPickerProps {
   media: readonly MediaItem[];
+  /** Called just before the camera or gallery opens; see `useMediaPick`. */
+  onBeforePick: () => EditorPickTarget;
   onAdd: (items: MediaItem[]) => void;
   onRemove: (index: number) => void;
   onSetCover: (index: number) => void;
@@ -29,13 +32,13 @@ export interface MediaPickerProps {
  * - **Nothing renders until the width is known.** Tiles are sized from it, so
  *   a first frame at width zero would draw every tile on top of the next.
  */
-export const MediaPicker = ({ media, onAdd, onRemove, onSetCover }: MediaPickerProps): React.JSX.Element => {
+export const MediaPicker = ({ media, onBeforePick, onAdd, onRemove, onSetCover }: MediaPickerProps): React.JSX.Element => {
   const t = useTranslations();
   const colors = useTheme().colors;
   const [width, setWidth] = useState(Numbers.zero);
   const [skipped, setSkipped] = useState(Numbers.zero);
   const onSkip = useCallback((count: number) => setSkipped(count), []);
-  const addPhotos = useMediaPick(onAdd, onSkip);
+  const addPhotos = useMediaPick(onBeforePick, onAdd, onSkip);
 
   const onLayout = (event: LayoutChangeEvent): void => setWidth(event.nativeEvent.layout.width);
   const layout = photoGridLayout(width, media.length);

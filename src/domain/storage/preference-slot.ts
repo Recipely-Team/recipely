@@ -17,6 +17,7 @@ export const PreferenceSlot = {
   GameGuestId: 'gameGuestId',
   /** How each person using this device eats and what they avoid (JSON by user id). */
   Diets: 'diets',
+  PhotoPickNote: 'photoPickNote',
 } as const;
 
 export type PreferenceSlotType = (typeof PreferenceSlot)[keyof typeof PreferenceSlot];

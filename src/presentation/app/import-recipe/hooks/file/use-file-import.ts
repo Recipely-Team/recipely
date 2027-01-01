@@ -13,6 +13,10 @@ import type { PickSource } from '@presentation/base/utils/pick-source';
 import { useTranslations } from '@presentation/i18n';
 import { useFilePages } from '@presentation/app/import-recipe/hooks/file/use-file-pages';
 import { usePickImportFiles } from '@presentation/app/import-recipe/hooks/file/use-pick-import-files';
+import { shrinkToPages } from '@presentation/app/import-recipe/model/file/shrink-to-pages';
+import { toImportPages } from '@presentation/app/import-recipe/model/file/to-import-pages';
+import { useRecoveredPhotos } from '@presentation/base/hooks/photo-pick/use-recovered-photos';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
 import { useFileDrop } from '@presentation/app/import-recipe/hooks/file/use-file-drop';
 import { FILE_STAGE_KEYS } from '@presentation/app/import-recipe/model/file/file-stage-keys';
 import { FILE_STAGE_TICK_MS } from '@presentation/app/import-recipe/model/file/file-reading-timing';
@@ -104,15 +108,20 @@ export const useFileImport = (): UseFileImportResult => {
     router.replace({ pathname: RoutePaths.createRecipe, params: { draftId } });
   }, [draftId, router]);
 
-  const { add, remove, move } = pages;
+  const { add, remove, move, pages: held, isPdf } = pages;
   const onPick = useCallback(
     (source: PickSource): void => {
-      void pick(source).then((files) => {
+      const pageUris = isPdf ? [] : held.map((page) => page.file.uri);
+      void pick(source, { pageUris, note }).then((files) => {
         if (files.length > Numbers.zero) add(files);
       });
     },
-    [pick, add],
+    [pick, add, held, isPdf, note],
   );
+  useRecoveredPhotos(PhotoPickPurpose.ImportPages, null, ({ note: saved, photos }) => {
+    setNote(saved.text);
+    void shrinkToPages(photos).then((files) => add([...toImportPages(saved.keptUris), ...files]));
+  });
 
   const onAddPage = useCallback((): void => {
     void askPickSource(t.fileImport.addSheet).then((source) => {

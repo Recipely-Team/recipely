@@ -570,6 +570,7 @@ export const tr: TranslationsType = {
     photoAddFailed: 'Fotoğraf eklenemedi.',
     photoRemoveFailed: 'Fotoğraf kaldırılamadı.',
     photoPermissionDenied: 'Recipely, kameranıza veya fotoğraflarınıza erişmek için izin istiyor.',
+    photoPickInterrupted: 'Fotoğraf eklerken telefonun Recipely’yi kapattı. Fotoğrafı buradan yeniden seçebilirsin.',
     removePhoto: 'Fotoğrafı kaldır',
     removePhotoConfirm: 'Bu fotoğraf tariften kaldırılsın mı?',
     originAiA11y: 'Yapay zekâ ile yazılmış tarif',
