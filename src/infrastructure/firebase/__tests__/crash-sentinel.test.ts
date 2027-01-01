@@ -21,6 +21,8 @@ jest.mock('expo-secure-store', () => ({
   }),
 }));
 
+jest.mock('expo-constants', () => ({ __esModule: true, default: { expoConfig: { version: '1.21.2' } } }));
+
 import { CrashSentinel } from '@infrastructure/firebase/crash-sentinel';
 
 beforeEach(async () => {
@@ -53,7 +55,7 @@ describe('CrashSentinel', () => {
     await CrashSentinel.noteStep('import: navigating to the editor');
 
     await expect(CrashSentinel.consumePreviousSession()).resolves.toBe(
-      'import: navigating to the editor',
+      'import: navigating to the editor (1.21.2)',
     );
   });
 
@@ -86,7 +88,7 @@ describe('CrashSentinel', () => {
     await CrashSentinel.arm();
 
     await expect(CrashSentinel.consumePreviousSession()).resolves.toBe(
-      'import: open-draft tapped',
+      'import: open-draft tapped (1.21.2)',
     );
   });
 });
