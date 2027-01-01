@@ -3438,3 +3438,16 @@ list (`readable-items.ts`). **The error handling must hold for the error nobody 
 
 The blank-screen reports named no screen: the native side dies without a JavaScript error. *Guard:*
 `use-screen-tracking.test.tsx`: every screen change leaves a breadcrumb in the crash log.
+
+## A crash list full of crashes nobody had (2026-12-25 to 2027-01-01)
+
+*Symptom:* 79 Android reports in a week, and "crash-free sessions" at 47 %. 74 came from our own test emulator, two from an
+automated scan of the store build that opens internal screens with no data. A real phone's report named 1.21.0 for a session
+that died on 1.19.0.
+
+*Cause:* local release builds carry the production app id, and a test that force-stops the app looks like a death. The silent-death
+marker was also set when Android started the process in the background for a push, where no goodbye ever comes.
+
+*Guard:* `install-crash-handlers.test.ts` (an emulator sends nothing; a background start is not watched), `is-emulator.test.ts`
+(a real phone is never taken for one) and `crash-sentinel.test.ts` (the marker names the version that died). **A test run must not
+write to the list that says how users are doing.**

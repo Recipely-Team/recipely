@@ -1,7 +1,8 @@
 import { AppState, type AppStateStatus } from 'react-native';
 import { isWeb } from '@infrastructure/constants/platform';
 import { AppStateStatusValue } from '@infrastructure/constants/app-state-status';
-import { recordCrash, warmUpCrashReporting } from '@infrastructure/firebase/crashlytics-service';
+import { isEmulator } from '@infrastructure/device/is-emulator';
+import { recordCrash, setCrashReportingEnabled, warmUpCrashReporting } from '@infrastructure/firebase/crashlytics-service';
 import { CrashSentinel } from '@infrastructure/firebase/crash-sentinel';
 
 /** Prefix that makes a silent-death report findable in the Crashlytics list. */
@@ -34,6 +35,10 @@ const isBackground = (status: AppStateStatus): boolean =>
  * - **The React tree keeps its own boundary.** `AppErrorBoundary` still catches
  *   render-time throws, because a caught render error should show the user a
  *   screen rather than take the app down — it reports through the same sink.
+ * - **An emulator sends nothing.** Local test builds carry the production app id, and a test that force-stops the
+ *   app reads as a death: 74 of 79 reports in one week were ours.
+ * - **Only a session someone can see is watched.** Android also starts the process for a push, and ends it without
+ *   a goodbye.
  * - **Never throws.** A crash reporter that can itself fail on launch is worse
  *   than none, so every step is wrapped and a failure here is silent.
  */
@@ -44,13 +49,18 @@ export const installCrashHandlers = (): void => {
   // Not in dev: reloads would report phantom crashes.
   if (__DEV__) return;
 
+  if (isEmulator()) {
+    void setCrashReportingEnabled(false);
+    return;
+  }
+
   void (async () => {
     try {
       const diedAt = await CrashSentinel.consumePreviousSession();
       if (diedAt !== null) {
         recordCrash(new Error(`${SILENT_DEATH} ${diedAt}`), 'CrashSentinel.previousSession');
       }
-      await CrashSentinel.arm();
+      if (AppState.currentState !== AppStateStatusValue.background) await CrashSentinel.arm();
     } catch {
       // no-op
     }

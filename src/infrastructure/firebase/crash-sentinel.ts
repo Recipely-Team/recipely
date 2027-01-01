@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { isWeb } from '@infrastructure/constants/platform';
 import { kvStore } from '@infrastructure/storage/kv-store';
 import { CRASH_SENTINEL_STORAGE_KEY } from '@infrastructure/constants/storage';
@@ -24,6 +25,7 @@ import { CRASH_SENTINEL_STORAGE_KEY } from '@infrastructure/constants/storage';
  *   control-centre swipe or an incoming call. Disarming there would erase the
  *   marker for a session that is still very much alive, so only a real
  *   `background` counts as a clean exit.
+ * - **The marker names the version that died.** The report is filed by the next launch, which may be a newer one.
  * - **Nothing here reports.** Detecting a silent death and reporting one stay
  *   separate: this module never imports Crashlytics, so the detection is
  *   testable on its own and the caller owns what a death is worth saying.
@@ -53,7 +55,7 @@ export const CrashSentinel = {
   async arm(): Promise<void> {
     if (isWeb()) return;
     isArmed = true;
-    await kvStore.write(CRASH_SENTINEL_STORAGE_KEY, lastStep);
+    await mark(lastStep);
   },
 
   /**
@@ -64,7 +66,7 @@ export const CrashSentinel = {
   async noteStep(step: string): Promise<void> {
     lastStep = step;
     if (isWeb() || !isArmed) return;
-    await kvStore.write(CRASH_SENTINEL_STORAGE_KEY, step);
+    await mark(step);
   },
 
   /** The user left on purpose: this session owes no explanation. */
@@ -78,3 +80,6 @@ export const CrashSentinel = {
 let isArmed = false;
 /** The step a session is on before it has reached anything of its own. */
 let lastStep = 'app: launched';
+
+const mark = (step: string): Promise<unknown> =>
+  kvStore.write(CRASH_SENTINEL_STORAGE_KEY, `${step} (${Constants.expoConfig?.version ?? 'unknown version'})`);

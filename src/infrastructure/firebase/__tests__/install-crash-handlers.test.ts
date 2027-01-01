@@ -1,14 +1,16 @@
 /* eslint-disable import/first -- jest.mock() must be hoisted above imports */
 let mockIsWeb = false;
 jest.mock('@infrastructure/constants/platform', () => ({ ...jest.requireActual<object>('@infrastructure/constants/platform'), isWeb: () => mockIsWeb }));
-jest.mock('@infrastructure/firebase/crashlytics-service', () => ({ recordCrash: jest.fn(), warmUpCrashReporting: jest.fn() }));
+jest.mock('@infrastructure/firebase/crashlytics-service', () => ({ recordCrash: jest.fn(), warmUpCrashReporting: jest.fn(), setCrashReportingEnabled: jest.fn() }));
+jest.mock('@infrastructure/device/is-emulator', () => ({ isEmulator: jest.fn(() => false) }));
 jest.mock('@infrastructure/firebase/crash-sentinel', () => ({
   CrashSentinel: { consumePreviousSession: jest.fn(), arm: jest.fn(), disarm: jest.fn() },
 }));
 
 import { setDevFlag } from '@infrastructure/diagnostics/__fixtures__/set-dev-flag';
 import { AppState } from 'react-native';
-import { recordCrash, warmUpCrashReporting } from '@infrastructure/firebase/crashlytics-service';
+import { recordCrash, setCrashReportingEnabled, warmUpCrashReporting } from '@infrastructure/firebase/crashlytics-service';
+import { isEmulator } from '@infrastructure/device/is-emulator';
 import { CrashSentinel } from '@infrastructure/firebase/crash-sentinel';
 import { installCrashHandlers } from '@infrastructure/firebase/install-crash-handlers';
 
@@ -73,6 +75,31 @@ describe('installCrashHandlers', () => {
     const [error, context] = jest.mocked(recordCrash).mock.calls[0] ?? [];
     expect((error as Error).message).toBe('app died without running any handler, last step: opened recipe');
     expect(context).toBe('CrashSentinel.previousSession');
+  });
+
+  it('sends nothing from an emulator: a test run is not a user', async () => {
+    jest.mocked(isEmulator).mockReturnValueOnce(true);
+    installCrashHandlers();
+    await settle();
+    expect(setCrashReportingEnabled).toHaveBeenCalledWith(false);
+    expect(CrashSentinel.arm).not.toHaveBeenCalled();
+  });
+
+  it('leaves reporting as it is on a phone', () => {
+    installCrashHandlers();
+    expect(setCrashReportingEnabled).not.toHaveBeenCalled();
+  });
+
+  // Android starts the process for a push too; killed there, it never says goodbye and read as a crash.
+  it('does not watch a process Android started in the background, until it is opened', async () => {
+    const shown = AppState.currentState;
+    AppState.currentState = 'background';
+    installCrashHandlers();
+    await settle();
+    expect(CrashSentinel.arm).not.toHaveBeenCalled();
+    listener?.('active');
+    expect(CrashSentinel.arm).toHaveBeenCalledTimes(1);
+    AppState.currentState = shown;
   });
 
   it('never throws at launch, even when the sentinel cannot read its marker', async () => {
