@@ -4,10 +4,37 @@ import { MealSlot } from '@domain/diary/meal-slot';
 import type { FoodLogEntryEntity } from '@domain/diary/food-log-entry-entity';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { AddFoodRequestKind } from '@presentation/base/widgets/diary/add-food/request/add-food-request-kind';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import { recoveredPhotosStore } from '@presentation/base/photo-pick/recovered-photos-store';
+import { PickSource } from '@presentation/base/utils/pick-source';
 import { useDiarySheets } from '@presentation/app/diary/hooks/use-diary-sheets';
 
 const day = CalendarDate.of(2026, 10, 12);
-const mount = () => renderHookIn(() => useDiarySheets(day));
+const selectDay = jest.fn();
+const mount = () => renderHookIn(() => useDiarySheets(day, selectDay));
+
+describe('a meal photo taken before Android closed the app', () => {
+  const comeBack = (meal: { date: string; slot: typeof MealSlot.Dinner } | null) => {
+    const recovered = {
+      note: { purpose: PhotoPickPurpose.MealLog, source: PickSource.Camera, openedAt: 1, route: '/diary', subjectId: null, keptUris: [], text: '', meal },
+      photos: [{ uri: 'file://meal.jpg', width: 4, height: 3 }],
+    };
+    recoveredPhotosStore.getState().put(recovered);
+    return recovered;
+  };
+
+  it('reopens Add food on the day and meal it was for, not on today', () => {
+    const recovered = comeBack({ date: '2026-10-09', slot: MealSlot.Dinner });
+    const hook = mount();
+    expect(hook.current.addRequest).toMatchObject({ kind: AddFoodRequestKind.Pick, meal: MealSlot.Dinner, mealPhoto: recovered });
+    expect(selectDay.mock.calls[0]?.[0].value).toBe('2026-10-09');
+  });
+
+  it('falls back to the day on screen when the note names none', () => {
+    comeBack(null);
+    expect(mount().current.addRequest).toMatchObject({ date: day, meal: null });
+  });
+});
 
 describe('useDiarySheets', () => {
   it('starts with both sheets closed', () => {

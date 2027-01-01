@@ -30,6 +30,7 @@ jest.mock('@presentation/base/utils/shrink-for-upload', () => ({
 jest.mock('@infrastructure/constants/platform', () => ({
   isWeb: () => true,
   isIos: () => false,
+  isAndroid: () => false,
 }));
 
 jest.mock('@presentation/bootstrap/use-stores', () => ({

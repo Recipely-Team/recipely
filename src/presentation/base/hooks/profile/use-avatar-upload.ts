@@ -8,6 +8,10 @@ import { useTranslations } from '@presentation/i18n';
 import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';
 import { AVATAR_UPLOAD_MAX_EDGE } from '@infrastructure/constants/media-upload';
 import type { AvatarUpload } from '@presentation/base/hooks/profile/avatar-upload';
+import { RoutePaths } from '@presentation/base/constants';
+import { launchPhotoPicker } from '@presentation/base/photo-pick/launch-photo-picker';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import type { PickedPhoto } from '@presentation/base/photo-pick/picked-photo';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { askPickSource } from '@presentation/base/utils/ask-pick-source';
 import { Numbers } from '@shared-kernel/core';
@@ -39,30 +43,15 @@ export const useAvatarUpload = (): AvatarUpload => {
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
-  const launch = useCallback(
-    async (source: PickSource): Promise<void> => {
-      const perm =
-        source === PickSource.Camera
-          ? await ImagePicker.requestCameraPermissionsAsync()
-          : await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (!perm.granted) {
-        setUploadError(t.profile.photoPermissionDenied);
-        return;
-      }
-
-      const result =
-        source === PickSource.Camera
-          ? await ImagePicker.launchCameraAsync(PICKER_OPTIONS)
-          : await ImagePicker.launchImageLibraryAsync(PICKER_OPTIONS);
-      const asset = result.canceled ? undefined : result.assets[Numbers.zero];
-      if (asset === undefined) return;
-
+  const send = useCallback(
+    async (photo: PickedPhoto | undefined): Promise<void> => {
+      if (photo === undefined) return;
       // Busy from the moment a photo exists: shrinking is real work.
       setIsUploading(true);
       const upload = async (): Promise<void> => {
         // Shrink before sending; the server renders 256 square.
         const uri = await shrinkForUpload(
-          { uri: asset.uri, width: asset.width, height: asset.height },
+          { uri: photo.uri, width: photo.width, height: photo.height },
           AVATAR_UPLOAD_MAX_EDGE,
         );
         const { fileName, mimeType } = uploadFileMeta(uri, AVATAR_FILE_PREFIX, String(Date.now()));
@@ -79,6 +68,27 @@ export const useAvatarUpload = (): AvatarUpload => {
         .finally(() => setIsUploading(false));
     },
     [uploadAvatar, t],
+  );
+
+  const launch = useCallback(
+    async (source: PickSource): Promise<void> => {
+      const perm =
+        source === PickSource.Camera
+          ? await ImagePicker.requestCameraPermissionsAsync()
+          : await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!perm.granted) {
+        setUploadError(t.profile.photoPermissionDenied);
+        return;
+      }
+
+      const result = await launchPhotoPicker(source, PICKER_OPTIONS, {
+        purpose: PhotoPickPurpose.Avatar,
+        route: RoutePaths.profile,
+        subjectId: null,
+      });
+      if (!result.canceled) await send(result.assets[Numbers.zero]);
+    },
+    [send, t],
   );
 
   const pickAndUpload = useCallback(async (): Promise<void> => {

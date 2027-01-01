@@ -23,7 +23,7 @@ const setup = (initialText: string | null = null, parsed: Result<MealParseResult
   const onLog = jest.fn(async (candidates: readonly MealCandidate[]) => candidates.map(() => true));
   const log: { current: MealLog | null } = { current: null };
   const Probe = (): null => {
-    log.current = useMealLog({ initialText, onLog });
+    log.current = useMealLog({ date: '2027-01-01', meal: MealSlot.Lunch, initialPhoto: null, initialText, onLog });
     return null;
   };
   renderComponent(<Probe />, { parseMeal } as unknown as Partial<ApplicationStores>);

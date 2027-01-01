@@ -6,6 +6,7 @@ import * as Crypto from 'expo-crypto';
 import { useLayout } from '@presentation/base/responsive/use-layout';
 import { useEditableRecipe } from '@presentation/app/create-recipe/hooks/use-editable-recipe';
 import { useRecipeGeneration } from '@presentation/app/create-recipe/hooks/session/use-recipe-generation';
+import { useEditorPhotoRecovery } from '@presentation/app/create-recipe/hooks/session/use-editor-photo-recovery';
 import { useRecipeSave } from '@presentation/app/create-recipe/hooks/use-recipe-save';
 import type { UseCreateRecipeResult } from '@presentation/app/create-recipe/model/use-create-recipe-result';
 
@@ -43,6 +44,18 @@ export const useCreateRecipe = (): UseCreateRecipeResult => {
     flushDraft: generation.flushDraft,
     stopAutosave: generation.stopAutosave,
     markSaved: generation.markSaved,
+  });
+
+  const onBeforePhotoPick = useEditorPhotoRecovery({
+    recipe: editable.recipe,
+    phase: generation.phase,
+    activeDraftId,
+    draftId,
+    editRecipeId,
+    flushDraft: generation.flushDraft,
+    onStartBlank: generation.onStartBlank,
+    onAddMedia: editable.onAddMedia,
+    onOpenPhotos: editable.onOpenPhotos,
   });
 
   return {
@@ -103,6 +116,7 @@ export const useCreateRecipe = (): UseCreateRecipeResult => {
     onRejectProposal: generation.onRejectProposal,
     photosOpen: editable.photosOpen,
     onClosePhotos: editable.onClosePhotos,
+    onBeforePhotoPick,
     onAddMedia: editable.onAddMedia,
     onRemoveMedia: editable.onRemoveMedia,
     onSetCover: editable.onSetCover,

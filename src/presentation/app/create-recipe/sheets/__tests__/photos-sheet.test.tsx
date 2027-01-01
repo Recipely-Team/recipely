@@ -8,7 +8,7 @@ import { pressByText, renderComponent, textContent } from '@presentation/base/te
 import { t } from '@presentation/i18n';
 
 const mount = (visible: boolean) => {
-  const fns = { onAdd: jest.fn(), onRemove: jest.fn(), onSetCover: jest.fn(), onClose: jest.fn() };
+  const fns = { onBeforePick: jest.fn(), onAdd: jest.fn(), onRemove: jest.fn(), onSetCover: jest.fn(), onClose: jest.fn() };
   return { fns, ...renderComponent(<PhotosSheet visible={visible} media={[]} {...fns} />) };
 };
 

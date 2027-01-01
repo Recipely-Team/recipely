@@ -23,6 +23,8 @@ import { NetworkFailure } from '@core/failure';
 import type { ApplicationStores } from '@application/di/application-stores';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
+import { bringPhotoBack } from '@presentation/base/photo-pick/__fixtures__/bring-photo-back';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { t } from '@presentation/i18n';
 import { useAvatarUpload } from '@presentation/base/hooks/profile/use-avatar-upload';
@@ -34,6 +36,15 @@ const mount = () => {
   const hook = renderHookIn(useAvatarUpload, { authStore: createStore(() => ({ uploadAvatar })) } as unknown as Partial<ApplicationStores>);
   return { hook, uploadAvatar };
 };
+
+describe('a profile photo taken before Android closed the app', () => {
+  it('is never made public without the user choosing it again', async () => {
+    bringPhotoBack({ purpose: PhotoPickPurpose.Avatar });
+    const profile = mount();
+    await act(async () => undefined);
+    expect(profile.uploadAvatar).not.toHaveBeenCalled();
+  });
+});
 
 describe('useAvatarUpload sources', () => {
   beforeEach(() => {

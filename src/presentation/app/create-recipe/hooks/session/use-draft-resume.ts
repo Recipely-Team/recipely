@@ -8,6 +8,7 @@ import { showDangerToast, showErrorToast } from '@presentation/base/feedback/sho
 import { FailureReporter } from '@presentation/base/errors/failure-reporter';
 import { ImportTrail } from '@presentation/base/errors/import-trail';
 import { RoutePaths } from '@presentation/base/constants';
+import { recoveredPhotosStore } from '@presentation/base/photo-pick/recovered-photos-store';
 
 /** What the editor does with the outcome of opening `?draftId=`. */
 interface DraftResumeHandlers {
@@ -27,6 +28,8 @@ interface DraftResumeHandlers {
  *   AI prompt, which says "your draft failed to open" about a draft they had
  *   already turned into a recipe. Nothing here can be retried, so it says so
  *   and leaves them among the drafts that DO exist.
+ * - **Unless a photo is waiting for that draft** (Android closed the app behind
+ *   the camera before the draft was saved): then a new recipe opens to take it.
  * - **Any other failure is reported and the param dropped**, or autosave would
  *   target the draft that failed to load.
  * - **Each step leaves a crash-report breadcrumb** (`ImportTrail`): imports
@@ -62,7 +65,8 @@ export const useDraftResume = (draftId: string | undefined, handlers: DraftResum
           return;
         }
         FailureReporter.trail(ImportTrail.draftFetchFailed);
-        if (result.failure.code === FailureCodes.notFound) {
+        const isPhotoWaiting = recoveredPhotosStore.getState().waiting?.note.subjectId === draftId;
+        if (result.failure.code === FailureCodes.notFound && !isPhotoWaiting) {
           draftGone();
           return;
         }

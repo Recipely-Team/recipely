@@ -18,6 +18,8 @@ import { createStore } from 'zustand/vanilla';
 import { ErrorMessageKey, NetworkFailure, ValidationFailure } from '@core/failure';
 import type { ApplicationStores } from '@application/di/application-stores';
 import type { MediaItem } from '@domain/recipes/media/media-item';
+import { bringPhotoBack } from '@presentation/base/photo-pick/__fixtures__/bring-photo-back';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { showSuccessToast } from '@presentation/base/feedback/show-toast';
 import { PickSource } from '@presentation/base/utils/pick-source';
@@ -33,6 +35,22 @@ const setup = (overrides: { addPhoto?: jest.Mock; removePhoto?: jest.Mock; isPho
   const hook = renderHookIn(() => useRecipePhotoUpload('r1'), { recipeDetailStore } as unknown as Partial<ApplicationStores>);
   return { hook, addPhoto, removePhoto };
 };
+
+describe('a recipe photo taken before Android closed the app', () => {
+  it('is added to the recipe it was taken for', async () => {
+    bringPhotoBack({ purpose: PhotoPickPurpose.RecipePhoto, subjectId: 'r1' });
+    const { addPhoto } = setup();
+    await act(async () => undefined);
+    expect(addPhoto).toHaveBeenCalledWith('r1', 'file:///back.jpg', expect.any(String), 'image/jpeg');
+  });
+
+  it('is never added to another recipe', async () => {
+    bringPhotoBack({ purpose: PhotoPickPurpose.RecipePhoto, subjectId: 'r2' });
+    const { addPhoto } = setup();
+    await act(async () => undefined);
+    expect(addPhoto).not.toHaveBeenCalled();
+  });
+});
 
 describe('useRecipePhotoUpload', () => {
   beforeEach(() => {

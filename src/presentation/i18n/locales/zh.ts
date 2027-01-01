@@ -570,6 +570,7 @@ export const zh = {
     photoAddFailed: '无法添加该照片。',
     photoRemoveFailed: '无法删除该照片。',
     photoPermissionDenied: 'Recipely 需要使用相机或照片的权限。',
+    photoPickInterrupted: '添加照片时，手机关闭了 Recipely。你可以在这里重新选择照片。',
     removePhoto: '删除照片',
     removePhotoConfirm: '要从菜谱中删除这张照片吗？',
     originAiA11y: 'AI 撰写的食谱',

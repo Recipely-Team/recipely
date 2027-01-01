@@ -5,6 +5,11 @@ import { ErrorMessageKey } from '@core/failure';
 import { useStores } from '@presentation/bootstrap/use-stores';
 import { failureContent } from '@presentation/base/errors/failure-lookups';
 import { showWarningToast } from '@presentation/base/feedback/show-toast';
+import { RoutePaths } from '@presentation/base/constants';
+import { useRecoveredPhotos } from '@presentation/base/hooks/photo-pick/use-recovered-photos';
+import { launchPhotoPicker } from '@presentation/base/photo-pick/launch-photo-picker';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import type { PickedPhoto } from '@presentation/base/photo-pick/picked-photo';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { askPickSource } from '@presentation/base/utils/ask-pick-source';
 import { uploadFileMeta } from '@presentation/base/utils/upload-file-meta';
@@ -35,6 +40,13 @@ export const useCookedPhotoDraft = (recipeId: string, onShared: () => void): Coo
   const [draft, setDraft] = useState<CookedPhotoDraft | null>(null);
   const isChecking = draft?.status === CookedPhotoDraftStatus.Checking;
 
+  const show = (picked: PickedPhoto | undefined): void => {
+    if (picked === undefined) return;
+    const photo = { uri: picked.uri, ...uploadFileMeta(picked.uri, FILE_PREFIX, String(Date.now())) };
+    setDraft({ photo, status: CookedPhotoDraftStatus.Ready, message: null });
+  };
+  useRecoveredPhotos(PhotoPickPurpose.CookedPhoto, recipeId, ({ photos }) => show(photos[Numbers.zero]));
+
   const pick = async (): Promise<void> => {
     if (isChecking) return;
     const source = await askPickSource(t.cookedPhotos.addPhoto);
@@ -47,13 +59,12 @@ export const useCookedPhotoDraft = (recipeId: string, onShared: () => void): Coo
       showWarningToast(t.recipes.photoPermissionDenied);
       return;
     }
-    const result = isCamera
-      ? await ImagePicker.launchCameraAsync(PICKER_OPTIONS)
-      : await ImagePicker.launchImageLibraryAsync(PICKER_OPTIONS);
-    const asset = result.canceled ? undefined : result.assets[Numbers.zero];
-    if (asset === undefined) return;
-    const photo = { uri: asset.uri, ...uploadFileMeta(asset.uri, FILE_PREFIX, String(Date.now())) };
-    setDraft({ photo, status: CookedPhotoDraftStatus.Ready, message: null });
+    const result = await launchPhotoPicker(source, PICKER_OPTIONS, {
+      purpose: PhotoPickPurpose.CookedPhoto,
+      route: RoutePaths.recipeDetail(recipeId),
+      subjectId: recipeId,
+    });
+    if (!result.canceled) show(result.assets[Numbers.zero]);
   };
 
   const share = async (): Promise<void> => {

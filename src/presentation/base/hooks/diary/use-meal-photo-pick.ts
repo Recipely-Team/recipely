@@ -2,17 +2,20 @@ import { useCallback } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import { Numbers } from '@shared-kernel/core';
 import type { MealParseInputType } from '@domain/diary/meal/meal-parse-input';
-import { MealParseInputKind } from '@domain/diary/meal/meal-parse-input-kind';
-import { MEDIA_UPLOAD_MAX_EDGE } from '@infrastructure/constants/media-upload';
 import { PickSource } from '@presentation/base/utils/pick-source';
 import { askPickSource } from '@presentation/base/utils/ask-pick-source';
-import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';
-import { uploadFileMeta } from '@presentation/base/utils/upload-file-meta';
+import { toMealPhotoInput } from '@presentation/base/utils/diary/to-meal-photo-input';
+import { toPhotoNote } from '@domain/common/photo-note';
+import { RoutePaths } from '@presentation/base/constants';
+import { launchPhotoPicker } from '@presentation/base/photo-pick/launch-photo-picker';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import type { PhotoPickNote } from '@presentation/base/photo-pick/photo-pick-note';
 import { useTranslations } from '@presentation/i18n';
 
-const MEAL_FILE_PREFIX = 'meal';
-
 const PICKER_OPTIONS: ImagePicker.ImagePickerOptions = { mediaTypes: 'images' };
+
+/** The day and meal the photo is logged to; a restart reopens the sheet on them. */
+type MealTarget = NonNullable<PhotoPickNote['meal']>;
 
 /** What a pick ended in: a photo to parse, nothing (cancelled), or no permission. */
 type MealPhotoPick = { photo: MealParseInputType } | { photo: null; denied: boolean };
@@ -21,22 +24,26 @@ type MealPhotoPick = { photo: MealParseInputType } | { photo: null; denied: bool
  * Camera or library → a shrunk local photo ready for the meal parser. The same
  * picker, permission checks and `shrinkForUpload` as the avatar and recipe
  * photos; no new native module. The camera-or-library question is skipped on web.
- * The caller passes the note typed beside the photo (`toPhotoNote`), sent with it to the AI.
+ * The caller passes the text typed beside the photo, sent with it to the AI as a note.
  */
-export const useMealPhotoPick = (locale: string): ((note: string | null) => Promise<MealPhotoPick>) =>
+export const useMealPhotoPick = (locale: string, meal: MealTarget): ((text: string) => Promise<MealPhotoPick>) =>
   {
   const t = useTranslations();
-  return useCallback(async (note: string | null): Promise<MealPhotoPick> => {
+  return useCallback(async (text: string): Promise<MealPhotoPick> => {
     const source = await askPickSource(t.diary.mealLogPhoto);
     if (source === null) return { photo: null, denied: false };
     const isCamera = source === PickSource.Camera;
     const perm = isCamera ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) return { photo: null, denied: true };
-    const result = isCamera ? await ImagePicker.launchCameraAsync(PICKER_OPTIONS) : await ImagePicker.launchImageLibraryAsync(PICKER_OPTIONS);
+    const result = await launchPhotoPicker(source, PICKER_OPTIONS, {
+      purpose: PhotoPickPurpose.MealLog,
+      route: RoutePaths.diary,
+      subjectId: null,
+      text,
+      meal,
+    });
     const asset = result.canceled ? undefined : result.assets[Numbers.zero];
     if (asset === undefined) return { photo: null, denied: false };
-    const uri = await shrinkForUpload({ uri: asset.uri, width: asset.width, height: asset.height }, MEDIA_UPLOAD_MAX_EDGE);
-    const { fileName, mimeType } = uploadFileMeta(uri, MEAL_FILE_PREFIX, String(Date.now()));
-    return { photo: { kind: MealParseInputKind.Photo, uri, fileName, mimeType, locale, note } };
-  }, [locale, t]);
+    return { photo: await toMealPhotoInput(asset, locale, toPhotoNote(text)) };
+  }, [locale, meal, t]);
 };

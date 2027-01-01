@@ -567,6 +567,7 @@ export const ru = {
     photoAddFailed: 'Не удалось добавить фото.',
     photoRemoveFailed: 'Не удалось удалить фото.',
     photoPermissionDenied: 'Recipely нужен доступ к камере или фото.',
+    photoPickInterrupted: 'Телефон закрыл Recipely, пока вы добавляли фото. Его можно выбрать здесь ещё раз.',
     removePhoto: 'Удалить фото',
     removePhotoConfirm: 'Удалить это фото из рецепта?',
     originAiA11y: 'Рецепт, написанный ИИ',

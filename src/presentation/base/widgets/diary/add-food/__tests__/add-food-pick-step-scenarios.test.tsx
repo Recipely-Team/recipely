@@ -23,6 +23,7 @@ import { LoggableFood } from '@domain/diary/entry/loggable-food';
 import { MealSlot } from '@domain/diary/meal-slot';
 import { RecentFoodKind } from '@domain/diary/foods/search/recent-food-kind';
 import { nutrientsOf } from '@domain/diary/__fixtures__/nutrients-of';
+import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { AddFoodPickStep } from '@presentation/base/widgets/diary/add-food/pick/add-food-pick-step';
 import { inLayout } from '@presentation/base/test-support/in-layout';
 import { pressByLabel, pressByText, renderComponent, resolvePressStyles, textContent, typeIntoLabel } from '@presentation/base/test-support/render-component';
@@ -59,6 +60,8 @@ const setup = async (options: SetupOptions = {}, configure: (repo: ReturnType<ty
     <AddFoodPickStep
       initialQuery={options.initialQuery ?? ''}
       initialMealText={options.initialMealText ?? null}
+      initialMealPhoto={null}
+      date={CalendarDate.of(2027, 1, 1)}
       meal={MealSlot.Lunch}
       isSubmitting={false}
       {...handlers}
@@ -211,6 +214,8 @@ describe('AddFoodPickStep when the sheet hands it a new request', () => {
       <AddFoodPickStep
         initialQuery={request.query}
         initialMealText={request.mealText}
+        initialMealPhoto={null}
+        date={CalendarDate.of(2027, 1, 1)}
         meal={MealSlot.Lunch}
         isSubmitting={false}
         onChoose={jest.fn()}

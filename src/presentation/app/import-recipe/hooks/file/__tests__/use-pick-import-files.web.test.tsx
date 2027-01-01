@@ -33,10 +33,12 @@ afterEach(() => {
   URL.createObjectURL = originalCreateObjectUrl;
 });
 
+const NOTHING_YET = { pageUris: [], note: '' };
+
 describe('usePickImportFiles (web)', () => {
   it('opens a multiple-file input that accepts photos and PDFs', () => {
     const pick = renderHookIn(() => usePickImportFiles());
-    void pick.current(PickSource.Library);
+    void pick.current(PickSource.Library, NOTHING_YET);
     expect(input.type).toBe('file');
     expect(input.multiple).toBe(true);
     expect(input.accept).toContain('application/pdf');
@@ -46,7 +48,7 @@ describe('usePickImportFiles (web)', () => {
 
   it('resolves the chosen files as pages', async () => {
     const pick = renderHookIn(() => usePickImportFiles());
-    const promise: Promise<ImportFile[]> = pick.current(PickSource.Library);
+    const promise: Promise<ImportFile[]> = pick.current(PickSource.Library, NOTHING_YET);
     input.files = [{ name: 'tarif.jpg', type: 'image/jpeg', size: 10 }];
     input.onchange?.();
     const files = await promise;
@@ -55,14 +57,14 @@ describe('usePickImportFiles (web)', () => {
 
   it('resolves empty when the dialog is cancelled', async () => {
     const pick = renderHookIn(() => usePickImportFiles());
-    const promise = pick.current(PickSource.Library);
+    const promise = pick.current(PickSource.Library, NOTHING_YET);
     input.listeners['cancel']?.();
     await expect(promise).resolves.toEqual([]);
   });
 
   it('resolves empty when the input reports no files', async () => {
     const pick = renderHookIn(() => usePickImportFiles());
-    const promise = pick.current(PickSource.Library);
+    const promise = pick.current(PickSource.Library, NOTHING_YET);
     input.files = null;
     input.onchange?.();
     await expect(promise).resolves.toEqual([]);
