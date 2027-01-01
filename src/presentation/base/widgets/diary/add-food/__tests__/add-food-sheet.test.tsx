@@ -4,6 +4,7 @@
  * The flow and the steps are stand-ins that record their props — each has its own suite.
  */
 import { Modal } from 'react-native';
+import { act } from 'react-test-renderer';
 import { CalendarDate } from '@domain/diary/calendar/calendar-date';
 import { LoggableFood } from '@domain/diary/entry/loggable-food';
 import { Servings } from '@domain/diary/entry/servings';
@@ -81,6 +82,14 @@ describe('AddFoodSheet', () => {
 
     expect(mockProps.pick['initialQuery']).toBe('pilav');
     expect(mockProps.pick['initialMealText']).toBe('iki yumurta');
+  });
+
+  it('does not send the same meal to the AI again after a look at a food', () => {
+    mount(flowOf({ choose: jest.fn() }), pickRequest({ query: 'pilav', mealText: 'iki yumurta' }));
+    act(() => (mockProps.pick['onChoose'] as (chosen: unknown) => void)({}));
+
+    expect(mockProps.pick['initialMealText']).toBeNull();
+    expect(mockProps.pick['initialQuery']).toBe('pilav');
   });
 
   it('opens the pick step empty when the request has no query', () => {

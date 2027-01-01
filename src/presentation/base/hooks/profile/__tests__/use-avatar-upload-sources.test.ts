@@ -38,13 +38,11 @@ const mount = () => {
 };
 
 describe('a profile photo taken before Android closed the app', () => {
-  it('is uploaded when the profile opens again, and only once', async () => {
+  it('is never made public without the user choosing it again', async () => {
     bringPhotoBack({ purpose: PhotoPickPurpose.Avatar });
     const profile = mount();
-    const editProfile = mount();
     await act(async () => undefined);
-    expect(profile.uploadAvatar.mock.calls.length + editProfile.uploadAvatar.mock.calls.length).toBe(1);
-    expect(showSuccessToast).toHaveBeenCalledWith(t().profile.photoUploadSuccess);
+    expect(profile.uploadAvatar).not.toHaveBeenCalled();
   });
 });
 

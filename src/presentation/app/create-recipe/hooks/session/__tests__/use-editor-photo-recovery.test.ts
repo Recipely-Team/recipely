@@ -28,6 +28,12 @@ describe('before the camera opens from the recipe editor', () => {
     expect(flushDraft).toHaveBeenCalled();
   });
 
+  it('notes the photos still on the phone beside the draft, which only holds uploaded ones', () => {
+    const media = [image('https://cdn.test/cover.jpg'), image('file:///1.jpg')];
+    const { hook } = setup({ recipe: { ...emptyEditable(), name: 'Menemen', media } });
+    expect(hook.current()).toMatchObject({ subjectId: 'd1', keptUris: ['file:///1.jpg'] });
+  });
+
   it('notes the earlier photos when there is no text yet, as no draft would hold them', () => {
     const { hook, flushDraft } = setup({ recipe: { ...emptyEditable(), media: [image('file:///1.jpg')] } });
     expect(hook.current()).toEqual({ route: '/create-recipe', subjectId: null, keptUris: ['file:///1.jpg'] });
@@ -58,6 +64,14 @@ describe('a photo taken in the recipe editor before Android closed the app', () 
     await act(async () => undefined);
     expect(onStartBlank).toHaveBeenCalledTimes(1);
     expect(onAddMedia).toHaveBeenCalledWith([image('file:///1.jpg'), image('file:///back.jpg')]);
+  });
+
+  it('goes to a new recipe when its draft could not be opened', async () => {
+    bringPhotoBack({ purpose: PhotoPickPurpose.RecipeEditor, subjectId: 'd1', route: '/create-recipe?draftId=d1' });
+    const { onStartBlank, onAddMedia } = setup({ phase: PhaseType.Prompt });
+    await act(async () => undefined);
+    expect(onStartBlank).toHaveBeenCalledTimes(1);
+    expect(onAddMedia).toHaveBeenCalledWith([image('file:///back.jpg')]);
   });
 
   it('never joins a different draft', async () => {

@@ -78,6 +78,30 @@ describe('a photo taken while Android had closed the app', () => {
     await expect(takeLostPhotos()).resolves.toEqual({ note: saved(PickSource.Camera), photos: [] });
   });
 
+  it('still brings back the earlier photos and the text when the shot cannot be read', async () => {
+    closedWhilePicking(PickSource.Camera);
+    await settle();
+    mockFile.mockReturnValue('file://cache/broken.jpg');
+    mockUpright.mockRejectedValue(new Error('out of memory'));
+    await expect(takeLostPhotos()).resolves.toEqual({ note: saved(PickSource.Camera), photos: [] });
+  });
+
+  it('is left alone when the app is opened much later', async () => {
+    closedWhilePicking(PickSource.Camera);
+    await settle();
+    mockFile.mockReturnValue('file://cache/raw.jpg');
+    jest.setSystemTime(NOW + 31 * 60 * 1000);
+    await expect(takeLostPhotos()).resolves.toBeNull();
+  });
+
+  it('never gives back a profile photo, which may be one the user turned down', async () => {
+    mockCamera.mockReturnValue(new Promise(() => undefined));
+    void launchPhotoPicker(PickSource.Camera, {}, { purpose: PhotoPickPurpose.Avatar, route: '/profile', subjectId: null });
+    await settle();
+    mockFile.mockReturnValue('file://cache/raw.jpg');
+    await expect(takeLostPhotos()).resolves.toMatchObject({ note: { route: '/profile' }, photos: [] });
+  });
+
   it('is acted on once: the next start finds nothing', async () => {
     closedWhilePicking(PickSource.Camera);
     await settle();

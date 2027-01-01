@@ -38,6 +38,9 @@ import type { DraftRecipeSnapshot } from '@domain/drafts/draft-recipe-snapshot';
 import { CuisineKey } from '@domain/recipes/taxonomy/cuisine-key';
 import { RecipeCategory } from '@domain/recipes/taxonomy/recipe-category';
 import { Difficulty } from '@domain/recipes/difficulty';
+import { bringPhotoBack } from '@presentation/base/photo-pick/__fixtures__/bring-photo-back';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import { recoveredPhotosStore } from '@presentation/base/photo-pick/recovered-photos-store';
 import { FakeRecipeRepository } from '@application/__fixtures__/fake-recipe-repository';
 import type { FakeRecipeRepositoryConfig } from '@application/__fixtures__/fake-recipe-repository-config';
 import { GenerateRecipeUseCase } from '@application/recipes/generate/generate-recipe-use-case';
@@ -935,6 +938,16 @@ describe('useRecipeGeneration — opening a draft', () => {
         params: { tab: RoutePaths.myRecipesDraftsTab },
       });
       expect(mockRouter.replace).not.toHaveBeenCalledWith(RoutePaths.createRecipe);
+    });
+
+    it('opens a new recipe when a photo taken for that draft is waiting, so the photo is not stranded', async () => {
+      const { settle } = driveHeldResume(gone());
+      bringPhotoBack({ purpose: PhotoPickPurpose.RecipeEditor, subjectId: 'draft-1' });
+
+      await settle();
+
+      expect(mockRouter.replace).toHaveBeenCalledWith(RoutePaths.createRecipe);
+      recoveredPhotosStore.getState().clear();
     });
 
     it('says the draft is gone rather than offering a retry that cannot work', async () => {

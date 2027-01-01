@@ -3463,6 +3463,7 @@ answer has already come, so when the whole process was closed it returns nothing
 
 *Guard:* `launchPhotoPicker` writes down what the photo is for before it opens anything; after a restart `useLostPhotoRecovery`
 reads the camera's file from disk, reopens that screen and hands the photo over. Gallery picks that Android lost reopen the
-screen with everything else on it, and say so. Tests: `photo-lost-while-app-closed.test.ts`, `use-lost-photo-recovery.test.tsx`
+screen with everything else on it, and say so. A note older than half an hour is ignored, and a profile photo is never
+sent by itself. Tests: `photo-lost-while-app-closed.test.ts`, `use-lost-photo-recovery.test.tsx`
 and one per screen ("… before Android closed the app"). `check:structure` rule BM refuses a direct call to the camera or
 gallery. **What a user is in the middle of must not live only in memory while another app is in front.**

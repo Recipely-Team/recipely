@@ -38,12 +38,13 @@ export const useLostPhotoRecovery = (): void => {
     hasLooked.current = true;
     void takeLostPhotos()
       .then((recovered) => {
-        if (recovered === null) return;
+        // Signed out while the photo was being read: it belonged to that account.
+        if (recovered === null || authStore.getState().state.status !== StoreStatus.Authenticated) return;
         recoveredPhotosStore.getState().put(recovered);
         if (recovered.photos.length === Numbers.zero) PhotoPickFeedback.interrupted();
         // Cast: a runtime path is not in the typed-routes union.
         router.push(recovered.note.route as Href);
       })
       .catch(PhotoPickFeedback.failed);
-  }, [status, router]);
+  }, [status, router, authStore]);
 };

@@ -9,7 +9,6 @@ import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';
 import { AVATAR_UPLOAD_MAX_EDGE } from '@infrastructure/constants/media-upload';
 import type { AvatarUpload } from '@presentation/base/hooks/profile/avatar-upload';
 import { RoutePaths } from '@presentation/base/constants';
-import { useRecoveredPhotos } from '@presentation/base/hooks/photo-pick/use-recovered-photos';
 import { launchPhotoPicker } from '@presentation/base/photo-pick/launch-photo-picker';
 import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
 import type { PickedPhoto } from '@presentation/base/photo-pick/picked-photo';
@@ -70,8 +69,6 @@ export const useAvatarUpload = (): AvatarUpload => {
     },
     [uploadAvatar, t],
   );
-  // The crop step is lost with the app; the server cuts the picture square.
-  useRecoveredPhotos(PhotoPickPurpose.Avatar, null, ({ photos }) => void send(photos[Numbers.zero]));
 
   const launch = useCallback(
     async (source: PickSource): Promise<void> => {

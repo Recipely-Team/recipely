@@ -60,6 +60,16 @@ describe('useLostPhotoRecovery', () => {
     expect(toastStore.getState().toasts).toMatchObject([{ message: en.recipes.photoPickInterrupted }]);
   });
 
+  it('drops the photo when the user signs out while it is being read', async () => {
+    let finish: (recovered: typeof RECOVERED) => void = () => undefined;
+    mockTake.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+    const become = await start(StoreStatus.Authenticated);
+    await become(StoreStatus.Unauthenticated);
+    await act(async () => finish(RECOVERED));
+    expect(recoveredPhotosStore.getState().waiting).toBeNull();
+    expect(mockRouter.push).not.toHaveBeenCalled();
+  });
+
   it('goes nowhere on an ordinary start', async () => {
     mockTake.mockResolvedValue(null);
     await start(StoreStatus.Authenticated);
