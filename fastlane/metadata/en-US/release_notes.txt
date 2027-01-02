@@ -1,8 +1,5 @@
-Creating a recipe is smoother, and the assistant does what you say.
+Small repairs behind the scenes.
 
-• The language box in the recipe editor no longer sits under the clock.
-• Publishing waits for the check to finish and shows the right state.
-• "Save the recipe" saves it just for you. The assistant asks before anything becomes public.
-• Long recipe names show in full.
+• Better crash reports, so we find and fix real problems sooner.
 
-Also new: 14 languages, now with Arabic, Hindi, Chinese, Japanese and Korean.
+See Recipely on Instagram and YouTube: @recipelyapp

@@ -1,8 +1,7 @@
-Creating a recipe works properly again on every phone, and the assistant does what you say.
+A safer photo step, and a few repairs.
 
-• Fixed on Android: the screen could go blank after an AI recipe, or while reading a photo or PDF.
-• Publishing waits for the check to finish and shows the right state.
-• "Save the recipe" saves it just for you. The assistant asks before anything becomes public.
-• Long recipe names show in full.
+• Android: if the phone closes Recipely while you take a photo, the photo is there when you come back.
+• That covers recipe photos, cooked-dish photos and the food diary.
+• Better behind-the-scenes crash reports, so we fix real problems sooner.
 
-Also new: 14 languages, now with Arabic, Hindi, Chinese, Japanese and Korean.
+See Recipely on Instagram and YouTube: @recipelyapp
