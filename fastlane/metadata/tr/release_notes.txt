@@ -1,8 +1,5 @@
-Tarif oluşturmak artık daha rahat, asistan da ne dersen onu yapıyor.
+Küçük düzeltmeler var.
 
-• Tarif düzenleyicideki dil kutusu artık saatin altında kalmıyor.
-• Yayınlama, kontrolün bitmesini bekliyor ve doğru durumu gösteriyor.
-• "Tarifi kaydet" yalnızca senin için kaydeder; asistan yayınlamadan önce sorar.
-• Uzun tarif adları tam görünüyor.
+• Hata raporlarımız iyileşti; gerçek sorunları daha çabuk bulup düzelteceğiz.
 
-Ayrıca: Arapça, Hintçe, Çince, Japonca ve Korece ile 14 dil.
+Recipely Instagram ve YouTube'da: @recipelyapp
