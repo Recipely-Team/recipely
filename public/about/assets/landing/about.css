@@ -321,6 +321,8 @@ section[id]{scroll-margin-top:70px}
 .ft nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px 20px;flex-wrap:wrap}
 .ft nav a{color:var(--text2);font-weight:600;font-size:14.5px;text-decoration:none;display:inline-block;padding:8px 0}
 .ft nav a:hover{color:var(--primary)}
+.ft nav .so{display:inline-flex;align-items:center;gap:6px}
+.ft .so svg{width:18px;height:18px}
 .ft .cp{margin-left:auto;color:var(--muted);font-size:13.5px}
 @media (max-width:640px){.ft .cp{margin-left:0;width:100%}}
 
