@@ -11,6 +11,8 @@ import type { ApplicationStores } from '@application/di/application-stores';
 import { FridgeConfidence } from '@domain/fridge/scan/fridge-confidence';
 import type { FridgeIngredient } from '@domain/fridge/scan/fridge-ingredient';
 import type { FridgeIdea } from '@domain/fridge/ideas/fridge-idea';
+import { bringPhotoBack } from '@presentation/base/photo-pick/__fixtures__/bring-photo-back';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { showErrorToast } from '@presentation/base/feedback/show-toast';
 import { toastStore } from '@presentation/base/feedback/toast-store';
@@ -47,21 +49,31 @@ const scanToIngredients = async (hook: ReturnType<typeof setup>['hook']) => {
   await act(async () => hook.current.findIngredients());
 };
 
+describe('fridge photos taken before Android closed the app', () => {
+  it('are all there again, with the note', async () => {
+    bringPhotoBack({ purpose: PhotoPickPurpose.Fridge, keptUris: ['file:///1.jpg'], text: 'old milk' });
+    const { hook } = setup();
+    await act(async () => undefined);
+    expect(hook.current.state.photos.map((p) => p.uri)).toEqual(['file:///1.jpg', 'file:///back.jpg']);
+    expect(hook.current.state.note).toBe('old milk');
+  });
+});
+
 describe('useFridgeFlow', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     toastStore.getState().clear();
   });
 
-  it('adds picked photos and asks the picker only for the room left', async () => {
+  it('adds picked photos and tells the picker what it already holds', async () => {
     const { hook } = setup();
     mockPick.mockResolvedValueOnce([photo]);
     await act(async () => hook.current.addPhotos(PickSource.Library));
-    expect(mockPick).toHaveBeenCalledWith(PickSource.Library, 3);
+    expect(mockPick).toHaveBeenCalledWith(PickSource.Library, expect.objectContaining({ photos: [] }));
     expect(hook.current.state.photos).toHaveLength(1);
     mockPick.mockResolvedValueOnce([]);
     await act(async () => hook.current.addPhotos(PickSource.Library));
-    expect(mockPick).toHaveBeenLastCalledWith(PickSource.Library, 2);
+    expect(mockPick).toHaveBeenLastCalledWith(PickSource.Library, expect.objectContaining({ photos: [photo] }));
     expect(hook.current.state.photos).toHaveLength(1);
   });
 

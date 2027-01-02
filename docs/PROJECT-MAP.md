@@ -5,7 +5,7 @@
 
 Read this before exploring: it answers "where does X live?" without a grep.
 Rules live in [CLAUDE.md](CLAUDE.md); the reasoning behind them in
-[architecture.md](architecture.md). 3021 source files.
+[architecture.md](architecture.md). 3044 source files.
 
 ## Layers
 
@@ -120,7 +120,7 @@ it has a nested page). Only `index.tsx`, `_layout.tsx`, `+special` and
 - `cooking/` _(2)_
 - `creators/` — dtos _(14)_
 - `crypto/` _(3)_
-- `device/` _(8)_
+- `device/` _(9)_
 - `di/` _(1)_
 - `diagnostics/` _(1)_
 - `diary/` — dtos, foods, meal, read, write _(62)_
@@ -164,13 +164,14 @@ locale list `application/i18n/locale-constants.ts`.
 - `errors/` — Failure → user-facing copy/severity lookups _(9)_
 - `feedback/` — toast store, host and helpers _(10)_
 - `forms/` — shared field limits _(1)_
-- `hooks/` (accessibility, ads, assistant, auth, chef, community, diary, diet, games, household, instagram, interaction, lifecycle, meal-plan, navigation, notifications, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(147)_
+- `hooks/` (accessibility, ads, assistant, auth, chef, community, diary, diet, games, household, instagram, interaction, lifecycle, meal-plan, navigation, notifications, photo-pick, profile, recipes, subscriptions, sync, timers) — shared hooks, grouped by capability _(148)_
+- `photo-pick/` —  _(11)_
 - `responsive/` (fold) — breakpoints, LayoutProvider, viewport metrics _(13)_
 - `taxonomy/` — cuisine/category/difficulty display vocabulary _(6)_
 - `test-support/` (clock) — render harness for component tests _(17)_
 - `theme/` (colors, context, tokens) — design tokens, palettes, active-theme context _(57)_
 - `timers/` — timer control helpers _(9)_
-- `utils/` (diary, household, instagram, meal-plan, subscriptions) — small pure helpers _(40)_
+- `utils/` (diary, household, instagram, meal-plan, subscriptions) — small pure helpers _(41)_
 - `web-shell/` — web-only shared UI state (header search query) _(3)_
 - `widgets/` (ads, app-update, assistant, badges, brand, buttons, cards, chef, collections, creators, dialogs, diary, diet, direction, feedback, head, household, inputs, instagram, launch-campaign, layout, lists, loading, meal-plan, media, navigation, notifications, settings, sheets, text, timers, tips, tooltip, web-header) — shared components, grouped by category _(351)_
 
@@ -205,4 +206,4 @@ Consumed through the `@presentation/base/theme` barrel. `colors/` holds
 
 All four gates must be green before anything is done.
 
-<!-- fingerprint: cbb88e6a22f0b85a -->
+<!-- fingerprint: f18b402c4562429c -->

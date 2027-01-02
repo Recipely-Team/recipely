@@ -51,10 +51,12 @@ beforeEach(() => {
   mockShrink.mockResolvedValue(SHRUNK);
 });
 
+const reopen = () => ({ route: '/create-recipe', subjectId: null, keptUris: [] });
+
 const pick = async (onAdd: jest.Mock, onSkip?: jest.Mock): Promise<void> => {
   let add!: () => Promise<void>;
   const Probe = (): null => {
-    add = useMediaPick(onAdd, onSkip);
+    add = useMediaPick(reopen, onAdd, onSkip);
     return null;
   };
   renderComponent(<Probe />);
@@ -180,7 +182,7 @@ describe('useMediaPick', () => {
     mockAsk.mockImplementationOnce(() => new Promise((resolve) => { finishAsking = resolve; }));
     let add!: () => Promise<void>;
     const Probe = (): null => {
-      add = useMediaPick(jest.fn());
+      add = useMediaPick(reopen, jest.fn());
       return null;
     };
     renderComponent(<Probe />);

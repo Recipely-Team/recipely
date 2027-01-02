@@ -18,6 +18,8 @@ import type { ApplicationStores } from '@application/di/application-stores';
 import type { FileImportState } from '@application/recipes/import-file/file-import-state';
 import type { ImportFile } from '@domain/recipes/import-file/import-file';
 import { ImportFileMimeType } from '@domain/recipes/import-file/import-file-mime-type';
+import { bringPhotoBack } from '@presentation/base/photo-pick/__fixtures__/bring-photo-back';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { RoutePaths } from '@presentation/base/constants';
 import { PickSource } from '@presentation/base/utils/pick-source';
@@ -39,6 +41,31 @@ const pickPhotos = async (hook: ReturnType<typeof setup>['hook'], ...names: stri
   mockPick.mockResolvedValueOnce(names.map(photo));
   await act(async () => hook.current.onPick(PickSource.Library));
 };
+
+describe('pages photographed before Android closed the app', () => {
+  it('are all there again, in order, with the note', async () => {
+    bringPhotoBack({ purpose: PhotoPickPurpose.ImportPages, keptUris: ['file:///1.jpg', 'file:///2.jpg'], text: 'only the soup' });
+    const { hook } = setup();
+    await act(async () => undefined);
+    expect(hook.current.pages.map((p) => p.file.uri)).toEqual(['file:///1.jpg', 'file:///2.jpg', 'file:///back.jpg']);
+    expect(hook.current.note).toBe('only the soup');
+  });
+
+  it('are kept even when the last one did not survive', async () => {
+    bringPhotoBack({ purpose: PhotoPickPurpose.ImportPages, keptUris: ['file:///1.jpg'] }, []);
+    const { hook } = setup();
+    await act(async () => undefined);
+    expect(hook.current.pages).toHaveLength(1);
+  });
+
+  it('are handed to the picker, so it can write them down', async () => {
+    const { hook } = setup();
+    await pickPhotos(hook, '1.jpg');
+    act(() => hook.current.onChangeNote('soup'));
+    await pickPhotos(hook);
+    expect(mockPick).toHaveBeenLastCalledWith(PickSource.Library, { pageUris: ['file:///1.jpg'], note: 'soup' });
+  });
+});
 
 describe('useFileImport', () => {
   beforeEach(() => {
@@ -64,7 +91,7 @@ describe('useFileImport', () => {
     mockAsk.mockResolvedValueOnce(PickSource.Camera);
     mockPick.mockResolvedValueOnce([photo('c.jpg')]);
     await act(async () => hook.current.onAddPage());
-    expect(mockPick).toHaveBeenCalledWith(PickSource.Camera);
+    expect(mockPick).toHaveBeenCalledWith(PickSource.Camera, { pageUris: [], note: '' });
     expect(hook.current.pages).toHaveLength(1);
   });
 

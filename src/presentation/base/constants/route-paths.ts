@@ -107,6 +107,8 @@ export const RoutePaths = {
    */
   createRecipeFromRecipe: (recipeId: string): string =>
     `/create-recipe?fromRecipeId=${encodeURIComponent(recipeId)}`,
+  /** The editor, opened on a saved draft. */
+  resumeDraft: (draftId: string): string => `/create-recipe?draftId=${encodeURIComponent(draftId)}`,
   /** The editor, opened on a private recipe the user owns; saving goes through PATCH. */
   editRecipe: (recipeId: string): string =>
     `/create-recipe?editRecipeId=${encodeURIComponent(recipeId)}`,

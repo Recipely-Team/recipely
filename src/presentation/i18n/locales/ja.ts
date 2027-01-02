@@ -567,6 +567,7 @@ export const ja = {
     photoAddFailed: '写真を追加できませんでした。',
     photoRemoveFailed: '写真を削除できませんでした。',
     photoPermissionDenied: 'Recipely がカメラまたは写真にアクセスする許可が必要です。',
+    photoPickInterrupted: '写真の追加中に、スマートフォンが Recipely を終了しました。ここでもう一度選べます。',
     removePhoto: '写真を削除',
     removePhotoConfirm: 'この写真をレシピから削除しますか？',
     originAiA11y: 'AI が書いたレシピ',

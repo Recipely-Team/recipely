@@ -139,6 +139,7 @@ const CreateRecipeContent = (): React.JSX.Element => {
       <PhotosSheet
         visible={vm.photosOpen}
         media={vm.recipe.media}
+        onBeforePick={vm.onBeforePhotoPick}
         onAdd={vm.onAddMedia}
         onRemove={vm.onRemoveMedia}
         onSetCover={vm.onSetCover}

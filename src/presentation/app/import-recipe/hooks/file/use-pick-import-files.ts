@@ -5,7 +5,11 @@ import type { ImportFile } from '@domain/recipes/import-file/import-file';
 import { ImportFileLimits } from '@domain/recipes/import-file/import-file-limits';
 import { ImportFileMimeType } from '@domain/recipes/import-file/import-file-mime-type';
 import { PickSource } from '@presentation/base/utils/pick-source';
-import { shrinkForUpload } from '@presentation/base/utils/shrink-for-upload';
+import { launchPhotoPicker } from '@presentation/base/photo-pick/launch-photo-picker';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import { RoutePaths } from '@presentation/base/constants';
+import { shrinkToPages } from '@presentation/app/import-recipe/model/file/shrink-to-pages';
+import type { ImportPickScreen } from '@presentation/app/import-recipe/model/file/import-pick-screen';
 import type { PickImportFilesCallback } from '@presentation/app/import-recipe/model/file/pick-import-files';
 import { Numbers } from '@shared-kernel/core';
 import { PhotoPickFeedback } from '@presentation/base/feedback/photo-pick-feedback';
@@ -18,11 +22,9 @@ const LIBRARY_OPTIONS: ImagePicker.ImagePickerOptions = {
   mediaTypes: 'images',
 };
 const CAMERA_OPTIONS: ImagePicker.ImagePickerOptions = { mediaTypes: 'images' };
-const PAGE_FILE_PREFIX = 'page-';
-const JPEG_EXTENSION = '.jpg';
 
 /** A PDF, or photos from the camera or library shrunk for upload; a throw is reported and picks nothing. */
-const pickImportFiles = async (source: PickSource): Promise<ImportFile[]> => {
+const pickImportFiles = async (source: PickSource, screen: ImportPickScreen): Promise<ImportFile[]> => {
   try {
     if (source === PickSource.File) {
       const doc = await DocumentPicker.getDocumentAsync({ type: ImportFileMimeType.Pdf, copyToCacheDirectory: true, multiple: false });
@@ -38,21 +40,14 @@ const pickImportFiles = async (source: PickSource): Promise<ImportFile[]> => {
       PhotoPickFeedback.permissionDenied();
       return [];
     }
-    const result = isCamera
-      ? await ImagePicker.launchCameraAsync(CAMERA_OPTIONS)
-      : await ImagePicker.launchImageLibraryAsync(LIBRARY_OPTIONS);
-    if (result.canceled) return [];
-
-    const stamp = Date.now();
-    const uris = await Promise.all(
-      result.assets.map((a) => shrinkForUpload({ uri: a.uri, width: a.width, height: a.height })),
-    );
-    return uris.map((uri, index) => ({
-      uri,
-      fileName: `${PAGE_FILE_PREFIX}${stamp}-${index}${JPEG_EXTENSION}`,
-      mimeType: ImportFileMimeType.Jpeg,
-      sizeBytes: null,
-    }));
+    const result = await launchPhotoPicker(source, isCamera ? CAMERA_OPTIONS : LIBRARY_OPTIONS, {
+      purpose: PhotoPickPurpose.ImportPages,
+      route: RoutePaths.importRecipeFromFile,
+      subjectId: null,
+      keptUris: screen.pageUris,
+      text: screen.note,
+    });
+    return result.canceled ? [] : await shrinkToPages(result.assets);
   } catch {
     PhotoPickFeedback.failed();
     return [];
@@ -75,10 +70,10 @@ const pickImportFiles = async (source: PickSource): Promise<ImportFile[]> => {
 export const usePickImportFiles = (): PickImportFilesCallback => {
   const busy = useRef(false);
 
-  return useCallback(async (source: PickSource): Promise<ImportFile[]> => {
+  return useCallback(async (source: PickSource, screen: ImportPickScreen): Promise<ImportFile[]> => {
     if (busy.current) return [];
     busy.current = true;
-    return pickImportFiles(source).finally(() => {
+    return pickImportFiles(source, screen).finally(() => {
       busy.current = false;
     });
   }, []);

@@ -36,6 +36,8 @@ export const ONBOARDING_SEEN_STORAGE_KEY = 'recipely.onboarding.seen.v1';
 export const REMINDERS_CHOICE_STORAGE_KEY = 'recipely.reminders.choice.v1';
 /** Diets and allergies by user id. Health data: never sent as such, and kept through sign-out under the account's own id. */
 export const DIETS_STORAGE_KEY = 'recipely.diets.v1';
+/** What the photo being picked is for, so the pick can be finished if Android closes the app meanwhile. */
+export const PHOTO_PICK_NOTE_STORAGE_KEY = 'recipely.photoPickNote.v1';
 export const FIRST_OPEN_AT_STORAGE_KEY = 'recipely.first-open-at.v1';
 export const UPDATE_SNOOZED_UNTIL_STORAGE_KEY = 'recipely.update.snoozed-until.v1';
 /** The last `GET /app/campaigns` answer, as received — the next launch picks from it without a request. */

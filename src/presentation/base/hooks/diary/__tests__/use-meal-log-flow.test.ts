@@ -10,6 +10,10 @@ import { MealParseInputKind } from '@domain/diary/meal/meal-parse-input-kind';
 import { MealParseNote } from '@domain/diary/meal/meal-parse-note';
 import { mealCandidateOf } from '@domain/diary/__fixtures__/meal-candidate-of';
 import type { ApplicationStores } from '@application/di/application-stores';
+import { bringPhotoBack } from '@presentation/base/photo-pick/__fixtures__/bring-photo-back';
+import { PhotoPickPurpose } from '@presentation/base/photo-pick/photo-pick-purpose';
+import { recoveredPhotosStore } from '@presentation/base/photo-pick/recovered-photos-store';
+import type { PickedPhoto } from '@presentation/base/photo-pick/picked-photo';
 import { renderHookIn } from '@presentation/base/test-support/render-hook';
 import { useMealLog } from '@presentation/base/hooks/diary/use-meal-log';
 import { MealLogPhase } from '@presentation/base/widgets/diary/add-food/meal/state/meal-log-phase';
@@ -30,13 +34,40 @@ const setup = (initialText: string | null = null) => {
   };
   const onLog = jest.fn(async (candidates: readonly MealCandidate[]) => candidates.map(() => true));
   const args = { initialText };
-  const hook = renderHookIn(() => useMealLog({ initialText: args.initialText, onLog }), { parseMeal } as unknown as Partial<ApplicationStores>);
+  const hook = renderHookIn(() => useMealLog({ date: '2027-01-01', meal: MealSlot.Lunch, initialPhoto: null, initialText: args.initialText, onLog }), { parseMeal } as unknown as Partial<ApplicationStores>);
   const answer = (index: number, labels: string[]) =>
     act(async () => {
       pending[index]?.resolve(ok({ items: labels.map((label) => mealCandidateOf({ label })), note: MealParseNote.SomeEstimated }));
     });
   return { hook, parseMeal, onLog, args, answer, pending };
 };
+
+describe('a meal photo taken before Android closed the app', () => {
+  const reopened = (photos: readonly PickedPhoto[]) => {
+    bringPhotoBack({ purpose: PhotoPickPurpose.MealLog, text: 'half a plate' }, photos);
+    const initialPhoto = recoveredPhotosStore.getState().take(PhotoPickPurpose.MealLog, null);
+    const parseMeal = { execute: jest.fn(() => new Promise(() => undefined)) };
+    const hook = renderHookIn(() => useMealLog({ date: '2027-01-01', meal: MealSlot.Lunch, initialText: null, initialPhoto, onLog: jest.fn() }), {
+      parseMeal,
+    } as unknown as Partial<ApplicationStores>);
+    return { hook, parseMeal };
+  };
+
+  it('is read at once, with the text that was typed beside it', async () => {
+    const { hook, parseMeal } = reopened([{ uri: 'file:///meal.jpg', width: 4, height: 3 }]);
+    await act(async () => undefined);
+    expect(hook.current.state.phase).toBe(MealLogPhase.Parsing);
+    expect(parseMeal.execute).toHaveBeenCalledWith(expect.objectContaining({ kind: MealParseInputKind.Photo, note: 'half a plate' }));
+  });
+
+  it('leaves the form open with that text when the photo did not survive', async () => {
+    const { hook, parseMeal } = reopened([]);
+    await act(async () => undefined);
+    expect(hook.current.state.phase).toBe(MealLogPhase.Compose);
+    expect(hook.current.text).toBe('half a plate');
+    expect(parseMeal.execute).not.toHaveBeenCalled();
+  });
+});
 
 describe('useMealLog flow', () => {
   beforeEach(() => mockPick.mockReset());

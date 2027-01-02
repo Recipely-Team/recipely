@@ -567,6 +567,7 @@ export const id = {
     photoAddFailed: 'Foto tidak dapat ditambahkan.',
     photoRemoveFailed: 'Foto tidak dapat dihapus.',
     photoPermissionDenied: 'Recipely butuh izin untuk kamera atau foto.',
+    photoPickInterrupted: 'Ponselmu menutup Recipely saat kamu menambahkan foto. Kamu bisa memilihnya lagi di sini.',
     removePhoto: 'Hapus foto',
     removePhotoConfirm: 'Hapus foto ini dari resep kamu?',
     originAiA11y: 'Resep yang ditulis AI',

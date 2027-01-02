@@ -5,7 +5,7 @@ let mockIsWeb = false;
 let mockOnSkip: ((count: number) => void) | undefined;
 jest.mock('@infrastructure/constants/platform', () => ({ ...jest.requireActual<object>('@infrastructure/constants/platform'), isWeb: () => mockIsWeb }));
 jest.mock('@presentation/app/create-recipe/hooks/use-media-pick', () => ({
-  useMediaPick: (_onAdd: unknown, onSkip?: (count: number) => void) => {
+  useMediaPick: (_onBeforePick: unknown, _onAdd: unknown, onSkip?: (count: number) => void) => {
     mockOnSkip = onSkip;
     return mockAdd;
   },
@@ -34,7 +34,7 @@ describe('MediaPicker', () => {
   beforeEach(() => mockAdd.mockClear());
 
   it('shows only the drop zone before any photo, and picking starts from it', () => {
-    const { root } = renderComponent(<MediaPicker media={[]} onAdd={jest.fn()} onRemove={jest.fn()} onSetCover={jest.fn()} />);
+    const { root } = renderComponent(<MediaPicker onBeforePick={jest.fn()} media={[]} onAdd={jest.fn()} onRemove={jest.fn()} onSetCover={jest.fn()} />);
 
     pressByLabel(root, t().mediaPicker.add);
 
@@ -43,7 +43,7 @@ describe('MediaPicker', () => {
   });
 
   it('draws nothing in the grid until it has been measured, then every photo and an Add tile', () => {
-    const { root } = renderComponent(<MediaPicker media={[photo(1), photo(2), photo(3)]} onAdd={jest.fn()} onRemove={jest.fn()} onSetCover={jest.fn()} />);
+    const { root } = renderComponent(<MediaPicker onBeforePick={jest.fn()} media={[photo(1), photo(2), photo(3)]} onAdd={jest.fn()} onRemove={jest.fn()} onSetCover={jest.fn()} />);
     expect(root.findAllByType(PhotoGridTile)).toHaveLength(0);
 
     layOut(root);
@@ -56,7 +56,7 @@ describe('MediaPicker', () => {
   it('marks the first photo as the cover and lets the others take its place', () => {
     const onSetCover = jest.fn();
     const onRemove = jest.fn();
-    const { root } = renderComponent(<MediaPicker media={[photo(1), photo(2), photo(3)]} onAdd={jest.fn()} onRemove={onRemove} onSetCover={onSetCover} />);
+    const { root } = renderComponent(<MediaPicker onBeforePick={jest.fn()} media={[photo(1), photo(2), photo(3)]} onAdd={jest.fn()} onRemove={onRemove} onSetCover={onSetCover} />);
     layOut(root);
 
     expect(textContent(root).filter((text) => text === t().mediaPicker.cover)).toHaveLength(1);
@@ -68,7 +68,7 @@ describe('MediaPicker', () => {
   });
 
   it('says some files were skipped, and clears the note after a clean pick', () => {
-    const { root } = renderComponent(<MediaPicker media={[]} onAdd={jest.fn()} onRemove={jest.fn()} onSetCover={jest.fn()} />);
+    const { root } = renderComponent(<MediaPicker onBeforePick={jest.fn()} media={[]} onAdd={jest.fn()} onRemove={jest.fn()} onSetCover={jest.fn()} />);
     expect(textContent(root)).not.toContain(t().mediaPicker.rejected);
 
     act(() => mockOnSkip?.(2));

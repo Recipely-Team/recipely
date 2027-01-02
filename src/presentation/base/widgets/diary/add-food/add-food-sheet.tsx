@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { BottomSheet } from '@presentation/base/widgets/sheets/bottom-sheet';
 import { useAddFoodFlow } from '@presentation/base/hooks/diary/use-add-food-flow';
 import { AddFoodPickStep } from '@presentation/base/widgets/diary/add-food/pick/add-food-pick-step';
@@ -30,10 +31,22 @@ export interface AddFoodSheetProps {
  *   paged `FlatList`s, which never reach their end inside a scroll view.
  * - **The last request stays on screen while closing**: the flow keeps its
  *   state when `request` turns null, so the exit animation is not blank.
+ * - **A meal text or photo is read once**: coming back from a chosen food does
+ *   not send it to the AI again.
  */
 export const AddFoodSheet = ({ request, onClose, onOpenDiary }: AddFoodSheetProps): React.JSX.Element => {
   const t = useTranslations();
   const flow = useAddFoodFlow(request, onClose, onOpenDiary);
+
+  const [usedRequest, setUsedRequest] = useState<AddFoodRequestType | null>(null);
+  const pick = request?.kind === AddFoodRequestKind.Pick ? request : null;
+  const freshMeal = pick === usedRequest ? null : pick;
+  const leavingPick =
+    <T,>(choose: (chosen: T) => void) =>
+    (chosen: T): void => {
+      setUsedRequest(pick);
+      choose(chosen);
+    };
 
   const body = (): React.JSX.Element => {
     if (flow.product !== null) {
@@ -70,13 +83,15 @@ export const AddFoodSheet = ({ request, onClose, onOpenDiary }: AddFoodSheetProp
     }
     return (
       <AddFoodPickStep
-        initialQuery={request?.kind === AddFoodRequestKind.Pick ? (request.query ?? Chars.empty) : Chars.empty}
-        initialMealText={request?.kind === AddFoodRequestKind.Pick ? (request.mealText ?? null) : null}
+        initialQuery={pick?.query ?? Chars.empty}
+        initialMealText={freshMeal?.mealText ?? null}
+        initialMealPhoto={freshMeal?.mealPhoto ?? null}
+        date={flow.date}
         meal={flow.meal}
         isSubmitting={flow.isSubmitting}
-        onChoose={flow.choose}
-        onChooseProduct={flow.chooseProduct}
-        onChooseRecent={flow.chooseRecent}
+        onChoose={leavingPick(flow.choose)}
+        onChooseProduct={leavingPick(flow.chooseProduct)}
+        onChooseRecent={leavingPick(flow.chooseRecent)}
         onQuickAdd={(quick, meal) => void flow.submitQuickAdd(quick, meal)}
         onLogMeal={flow.logMeal}
       />
